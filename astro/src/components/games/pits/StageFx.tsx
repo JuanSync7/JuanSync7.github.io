@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { burstArt } from '../../../figures/kit/cards/reactor';
+import { burstArt } from '../../../figures/kit/cards/burst';
 
 export interface Fx {
   /** The log entry that set it off: a new one replays the animation. */
@@ -7,7 +7,7 @@ export interface Fx {
   /** Shown over the core while it powers up; null when the blast is only now landing. */
   word: string | null;
   /** The core that went, and the plate of the player the blast lands on (none while it is in
-   *  flight), as shares of the table's width. */
+   *  flight), on the plant's sheet (hundredths of the stage's width). */
   from: readonly [number, number];
   to: readonly [number, number] | null;
   /** The control room, which a core that has gone is drained to. */
@@ -28,7 +28,7 @@ export default function StageFx({ fx }: { fx: Fx }) {
     const stage = el?.parentElement;
     if (!el || !stage || !fx.to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const dx = ((fx.to[0] - fx.from[0]) / 100) * stage.offsetWidth;
-    const dy = ((fx.to[1] - fx.from[1]) / 100) * stage.offsetHeight;
+    const dy = ((fx.to[1] - fx.from[1]) / 100) * stage.offsetWidth;
     const flight = el.animate(
       [
         { transform: 'translate(-50%, -50%) scale(0.6)', opacity: 0 },
@@ -40,7 +40,7 @@ export default function StageFx({ fx }: { fx: Fx }) {
     );
     // As the blast leaves, the control room draws the core's fluid off down the pipe.
     const tx = ((fx.control[0] - fx.from[0]) / 100) * stage.offsetWidth;
-    const ty = ((fx.control[1] - fx.from[1]) / 100) * stage.offsetHeight;
+    const ty = ((fx.control[1] - fx.from[1]) / 100) * stage.offsetWidth;
     const drawOff = drain.current?.animate(
       [
         { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
@@ -54,7 +54,7 @@ export default function StageFx({ fx }: { fx: Fx }) {
     };
   }, [fx]);
 
-  const at = (p: readonly [number, number]) => ({ left: `${p[0]}%`, top: `${p[1]}%` });
+  const at = (p: readonly [number, number]) => ({ left: `${p[0]}cqw`, top: `${p[1]}cqw` });
   // With no power-up before it, the burst lands as soon as the bolt arrives.
   const burstAt = fx.word ? BURST_AT : TRAVEL.duration;
   return (

@@ -59,7 +59,7 @@ await host.getByRole('button', { name: 'Fewer lives' }).click({ clickCount: 3 })
 await shot(host, '2-lobby-host');
 await shot(guests[0], '2-lobby-phone');
 await host.getByRole('button', { name: /Deal for/ }).click();
-for (const p of pages) await p.locator('.pits-stage').waitFor({ timeout: 20000 });
+for (const p of pages) await p.locator('.pits-plant').waitFor({ timeout: 20000 });
 await shot(host, '3-table-host');
 await shot(guests[0], '3-table-phone');
 if (guests[1]) await shot(guests[1], '3-table-dark');
@@ -100,11 +100,12 @@ while (moves < 400 && Date.now() - started < 240000) {
     const pick = card.nth(moves % (await card.count()));
     if (moves % 3 === 0) {
       // Every third move is a drag: carry the card to a pit and let go over it.
-      const all = p.locator('.pits-pit');
+      // Drops go to a courtyard one time and to the reactor itself the next.
+      const all = p.locator(drags % 2 ? '.pits-pit' : '.pits-yard');
       const target = all.nth((moves * 7) % (await all.count()));
       await target.scrollIntoViewIfNeeded();
       const from = await pick.boundingBox();
-      const to = await target.locator('.pits-pit-cards').boundingBox();
+      const to = await target.boundingBox();
       if (!from || !to) continue;
       await p.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
       await p.mouse.down();
@@ -120,7 +121,13 @@ while (moves < 400 && Date.now() - started < 240000) {
       await pick.click();
       if (moves === 4) await shot(p, '4-card-picked');
       const pits = p.locator('.pits-pit:not([disabled])');
-      await pits.nth((moves * 7) % (await pits.count())).click();
+      await pits.first().waitFor({ timeout: 3000 }).catch(() => {});
+      const open = await pits.count();
+      if (!open) {
+        console.log(`pits browser: no core took the card: ${(await p.locator('.pits-status').first().textContent())?.trim()}`);
+        continue;
+      }
+      await pits.nth((moves * 7) % open).click();
     }
     acted = true;
     break;

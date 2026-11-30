@@ -1,5 +1,4 @@
-import { CORE_SIZE, fluidArt, fluidLevel, FLUID_FLOOR, reactorBack, reactorFront } from '../../../figures/kit/cards/reactor';
-import type { Mark } from '../../../figures/kit/cards/geometry';
+import type { CoreSpot, PlantSheet } from '../../../figures/kit/cards/plantsheet';
 import type { Pit } from '../../../lib/games/pits/types';
 import { LIMITS } from '../../../lib/games/pits/types';
 import PlayingCard from '../cards/PlayingCard';
@@ -7,52 +6,67 @@ import PlayingCard from '../cards/PlayingCard';
 interface Props {
   pit: Pit;
   name: string;
-  at: readonly [number, number];
+  spot: CoreSpot;
+  sheet: PlantSheet;
   /** The total the picked card would make here, or null if no card may be played here now. */
   after: number | null;
   onPlay: () => void;
 }
 
-const draw = (marks: readonly Mark[]) => marks.map((m, i) => <path key={i} d={m.d} className={`pits-core-${m.role}${m.accent ? ' pits-core-hot' : ''}`} />);
+const cqw = (n: number): string => `${n}cqw`;
 
-/** One core: a reactor in its courtyard. The fluid in the vessel and the gauge on its foot both
- *  read the core's total, and the last card played lies in the courtyard. The whole plot takes a
- *  card, by a tap or a drop. With a card picked it says what that card would make of the core. */
-export default function PitSlot({ pit, name, at, after, onPlay }: Props) {
+/** The fluid in a vessel: it stands as high as the core's total is near 21, and sinks away when
+ *  the control room drains the core. It is one block the shape of the whole vessel, slid down
+ *  inside the vessel's outline, so it moves by transform alone. */
+export function Fluid({ total, spot, r }: { total: number; spot: CoreSpot; r: number }) {
+  const tall = spot.floor[1] - spot.top[1];
+  const whole = tall + r;
+  const level = Math.max(0, Math.min(1, total / LIMITS.target));
+  return (
+    <span
+      className="pits-fluid"
+      style={{ left: cqw(spot.top[0] - r), top: cqw(spot.top[1] - r / 2), width: cqw(r * 2), height: cqw(whole), borderRadius: `50% / ${(r / 2 / whole) * 100}%` }}
+      data-empty={total === 0 || undefined}
+      data-near={total >= LIMITS.target - 3 || undefined}
+      aria-hidden="true"
+    >
+      <i style={{ transform: `translateY(${((r / 2 + (1 - level) * tall) / whole) * 100}%)`, borderRadius: `50% / ${(r / 2 / whole) * 100}% ${(r / 2 / whole) * 100}% 0 0` }} />
+    </span>
+  );
+}
+
+/** One core: a reactor and its courtyard. The gauge on the reactor's foot reads the core's total
+ *  (21 breaks it) and the last card played lies in the courtyard. Both the reactor and the
+ *  courtyard take a card, by a tap or a drop. With a card picked the gauge says what that card
+ *  would make of the core. */
+export default function PitSlot({ pit, name, spot, sheet, after, onPlay }: Props) {
   const fate = after === null ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
   const label = `${name}: ${pit.total}${after === null ? '' : `. Your card would make ${after}${fate === 'hit' ? ', a meltdown' : fate === 'bust' ? ', an overload' : ''}`}`;
   const last = pit.cards[pit.cards.length - 1];
+  const shared = { 'data-pit': pit.id, 'data-fate': fate, disabled: after === null, onClick: onPlay } as const;
+  const [x, top, floor] = [spot.floor[0], spot.top[1], spot.floor[1]];
   return (
-    <button
-      type="button"
-      className="pits-pit"
-      style={{ left: `${at[0]}%`, top: `${at[1]}%` }}
-      data-pit={pit.id}
-      data-fate={fate}
-      data-shared={pit.owner === null || undefined}
-      data-full={pit.total === LIMITS.target || undefined}
-      disabled={after === null}
-      onClick={onPlay}
-      aria-label={label}
-    >
-      <span className="pits-pit-cards">
-        <svg className="pits-core" viewBox={`0 0 ${CORE_SIZE} ${CORE_SIZE}`} aria-hidden="true">
-          {draw(reactorBack())}
-          <g className="pits-core-fluid" style={{ transform: `scaleY(${fluidLevel(pit.total)})`, transformOrigin: `${FLUID_FLOOR[0]}px ${FLUID_FLOOR[1]}px` }}>
-            {draw(fluidArt())}
-          </g>
-          {draw(reactorFront(pit.total))}
-        </svg>
-        {last && (
-          <span className="pits-yard-card">
-            <PlayingCard compact card={last} />
-          </span>
-        )}
-      </span>
-      <span className="pits-pit-total">
-        {after === null ? pit.total : <em>→ {after}</em>}
-        {pit.owner === null && <small> shared</small>}
-      </span>
-    </button>
+    <>
+      <button type="button" className="pits-yard" style={{ left: cqw(spot.yard[0]), top: cqw(spot.yard[1]), width: cqw(sheet.yard) }} tabIndex={-1} aria-hidden="true" {...shared} />
+      {last && (
+        <span className="pits-yard-card" style={{ left: cqw(spot.yard[0]), top: cqw(spot.yard[1]) }}>
+          <PlayingCard compact card={last} />
+        </span>
+      )}
+      <button
+        type="button"
+        className="pits-pit"
+        style={{ left: cqw(x - sheet.foot), top: cqw(top - sheet.vessel / 2), width: cqw(sheet.foot * 2), height: cqw(floor - top + sheet.vessel / 2 + sheet.foot / 2) }}
+        data-full={pit.total === LIMITS.target || undefined}
+        aria-label={label}
+        {...shared}
+      >
+        <span className="pits-pit-ring" style={{ height: cqw(sheet.foot) }} />
+        <span className="pits-gauge">
+          {after === null ? pit.total : <em>→ {after}</em>}
+          <small>{pit.owner === null ? ' shared' : `/${LIMITS.target}`}</small>
+        </span>
+      </button>
+    </>
   );
 }

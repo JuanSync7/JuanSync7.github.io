@@ -12,13 +12,21 @@
   --pp-game-mark-tie: 4;
 
   /* The table: its widest, a card lying on it, and how far a played card slides off the last. */
-  --pp-game-table-max: 720px;
-  --pp-game-pit-card: 8.6cqw;
+  --pp-game-table-max: 880px;
+  --pp-game-pit-card: 5.4cqw;
   /* A reactor core on the table, and the blast when one goes. */
   --pp-game-core: 13.5cqw;
-  --pp-game-yard-card: 30%;
+  --pp-game-yard-card: 5.6cqw;
   --pp-game-drain: 1.6s;
-  --pp-game-fence-dash: 1.2;
+  /* The plant's drawing: its three line weights, how strongly the fluid shows in a vessel (and
+     in one that is three or fewer from going), the beacon, and the paper behind a name tag. */
+  --pp-game-plant-edge: clamp(0.9px, 0.2cqw, 1.5px);
+  --pp-game-plant-soft: clamp(0.7px, 0.15cqw, 1.1px);
+  --pp-game-plant-faint: clamp(0.5px, 0.11cqw, 0.8px);
+  --pp-game-fluid: 0.55;
+  --pp-game-fluid-near: 0.85;
+  --pp-game-beacon: 1.4cqw;
+  --pp-game-tag-veil: 78%;
   --pp-game-core-line: 2.4;
   --pp-game-core-hair: 1.1;
   --pp-game-blast: 26cqw;
@@ -31,20 +39,17 @@
   --pp-game-timer-w: 220px;
   --pp-game-timer-h: 6px;
   --pp-game-pit-fan: 1.5cqw;
-  --pp-game-plate-w: 17cqw;
-  --pp-game-plate-fs: clamp(11px, 3.3cqw, 14px);
+  --pp-game-plate-w: 13cqw;
+  --pp-game-plate-fs: clamp(9px, 2.3cqw, 14px);
   --pp-game-plate-tag: clamp(9px, 2.6cqw, 11px);
-  --pp-game-total: clamp(13px, 3.4cqw, 22px);
-  --pp-game-table-line: 0.45;
-  --pp-game-table-hair: 0.18;
+  --pp-game-total: clamp(10px, 2.5cqw, 18px);
 
   /* The hand: four cards across the column, capped so they stay card-sized on a desktop. */
   --pp-game-hand-card: 112px;
   --pp-game-hand-lift: -14px;
-  --pp-game-life: 9px;
+  --pp-game-life: clamp(5px, 1.1cqw, 9px);
   --pp-game-ring: 2px;
   /* Whose turn it is: a marker on that player's edge of the table, beating slowly. */
-  --pp-game-turn-mark: clamp(10px, 3cqw, 18px);
   --pp-game-turn-beat: 1.4s;
   --pp-game-manual-w: 620px;
   --pp-game-manual-h: 86vh;

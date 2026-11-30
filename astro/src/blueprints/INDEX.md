@@ -29,7 +29,7 @@ The 8-bit button: a signal or outlined face inset on its edge, with a stepped ha
 | 1 Button | link, pixel button | padding across | `--pb-padding-x` | src/styles/tokens/buttons.css:26 | calc(var(--hf-space-6) + 2px) | - |
 | 1 Button | link, pixel button | padding down | `--pb-padding-y` | src/styles/tokens/buttons.css:27 | var(--hf-space-4) → 16px | - |
 | 1 Button | link, pixel button | least height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | read in 32 files |
-| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 12 files |
+| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 11 files |
 | 3 Face | fill, background, outline variant | corner radius | `--pp-radius-sm` | src/styles/tokens/paper.css:125 | 5px | read in 5 files |
 
 ## SectionHead (`section-head`, JS-UI-0003 rev A)
