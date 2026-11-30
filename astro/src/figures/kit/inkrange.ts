@@ -4,7 +4,8 @@ import { chunkRng, type InkWorld } from './inkland';
 import { Ink, swell, type Mark } from './inkpath';
 import { mountainTemple } from './inkshrine';
 import { river } from './inkriver';
-import { distant, fog, hug } from './inkshade';
+import { distant, hug } from './inkshade';
+import { streaks } from './inksky';
 import type { Noise2 } from './noise';
 import { between, type Rng } from './rng';
 
@@ -22,7 +23,7 @@ interface RangeSpec {
 
 /** One mountain: hides what is behind it, a brushed ridge, its shading (kit/inkshade.ts), and
  *  nearer spurs standing in front of it. Returns the ridge. */
-function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, folds: number): Pt[] {
+function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, folds: number, spurs = k): Pt[] {
   const lift = 0.5 + 0.5 * noise(i * 0.71, L.salt);
   const broad = 0.5 + 0.5 * noise(i * 0.53 + 4.2, L.salt * 0.5);
   const width = L.span * (0.8 + 1.1 * broad);
@@ -50,9 +51,9 @@ function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, fold
       return [p[0] + 0.012 * w.u * f, y + (L.base - y) * Math.pow(Math.abs(2 * v - 1), 3)];
     });
     if (spur.some((p) => p[1] > L.base)) continue;
-    k.cover([...spur, ...[...spur].reverse().map((p): Pt => [p[0], L.base + 0.02 * w.u])]);
-    k.stroke(spur, L.width * 0.8, swell, 0.5, i + f);
-    hug(k, noise, spur, i * 7 + f, w.u, true);
+    spurs.cover([...spur, ...[...spur].reverse().map((p): Pt => [p[0], L.base + 0.02 * w.u])]);
+    spurs.stroke(spur, L.width * 0.8, swell, 0.5, i + f);
+    hug(spurs, noise, spur, i * 7 + f, w.u, true);
   }
   return top;
 }
@@ -118,7 +119,10 @@ export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) 
   return (i) => {
     const rng = chunkRng(base, 2, i);
     const k = new Ink(noise);
-    const top = range(k, noise, i, L, w, 2);
+    // The spurs are a mark of their own, drawn after the river: a river runs behind the nearer
+    // hills in front of it, never across them.
+    const spurs = new Ink(noise);
+    const top = range(k, noise, i, L, w, 2, spurs);
     const out = [k.done(null, 0.45, 0, 0, 0)];
     const at = (lo: number, hi: number): Pt => top[Math.floor(between(rng, lo, hi) * top.length)] ?? [0, 0];
     if (rng() < w.odds.stream) {
@@ -128,24 +132,22 @@ export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) 
         (q, j) => j > 2 && j < mid.length - 3 && q[1] >= (mid[j - 3]?.[1] ?? 0) && q[1] >= (mid[j + 3]?.[1] ?? 0),
       );
       const p = sad.reduce<Pt | null>((m, q) => (!m || q[1] > m[1] ? q : m), null) ?? at(0.15, 0.3);
-      out.push(river(new Ink(noise), rng, p[0], p[1] + 0.02 * w.u, L.base + 0.004 * w.u, w.u));
+      out.push(river(new Ink(noise), rng, top, p[0], p[1] + 0.02 * w.u, L.base + 0.004 * w.u, w.u));
     }
+    out.push(spurs.done(null, 0.45, 0, 0, 0));
     const g = new Ink(noise);
     const c = forest(g, rng, top, L.base, w.u);
     out.push(g.done('forest', 0.6, c[0], c[1], 0.08 * w.u));
+    // Now and then a few lines of cloud lie round the highest peak, just under its tip.
+    const tip = top.reduce<Pt | null>((m, q) => (!m || q[1] < m[1] ? q : m), null);
+    if (tip && rng() < 0.4 && L.base - tip[1] > 0.3 * w.u) {
+      const c = new Ink(noise);
+      streaks(c, rng, tip[0], tip[1] + between(rng, 0.03, 0.07) * w.u, between(rng, 0.14, 0.26) * w.u, w.u, true);
+      out.push(c.done(null, 0.35, 0, 0, 0));
+    }
     // The temple comes after the forest, so it hides the trees behind it and stands in a grove.
     const shrine = rng() < w.odds.temple ? mountainTemple(noise, rng, w, top, L.base) : null;
     if (shrine) out.push(shrine);
     return out;
-  };
-}
-
-/** Fog across the far ranges, a strip of its own between them and the near ranges. */
-export function fogChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
-  const span = 0.9 * w.u;
-  return (i) => {
-    const k = new Ink(noise);
-    fog(k, chunkRng(base, 5, i), i * span, span, w.water - 0.42 * w.u, w.water - 0.1 * w.u, w.u);
-    return [k.done(null, 0.14, 0, 0, 0)];
   };
 }

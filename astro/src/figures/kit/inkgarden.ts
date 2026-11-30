@@ -36,8 +36,38 @@ export function rock(k: Ink, noise: Noise2, rng: Rng, x: number, y: number, s: n
   return y - (rim[8]?.[1] ?? y);
 }
 
+/** A low stone table `wide` across standing on flat ground at y: a slab on two blocks. Returns
+ *  the height of its top, where a pot stands. */
+function stoneTable(k: Ink, x: number, y: number, wide: number): number {
+  const [half, tall, slab] = [wide / 2, 0.32 * wide, 0.09 * wide];
+  for (const sd of [-1, 1]) {
+    const leg: Pt[] = [
+      [x + sd * half * 0.78, y - tall + slab],
+      [x + sd * half * 0.5, y - tall + slab],
+      [x + sd * half * 0.5, y],
+      [x + sd * half * 0.78, y],
+    ];
+    k.cover(leg);
+    k.line([...leg, leg[0] ?? [x, y]]);
+  }
+  const top: Pt[] = [
+    [x - half, y - tall],
+    [x + half, y - tall],
+    [x + half, y - tall + slab],
+    [x - half, y - tall + slab],
+  ];
+  k.cover(top);
+  k.stroke([top[0] ?? [x, y], top[1] ?? [x, y]], 0.05 * wide, undefined, 0.2);
+  k.line([...top, top[0] ?? [x, y]]);
+  k.line([
+    [x - half * 1.1, y + 0.01 * wide],
+    [x + half * 1.1, y + 0.01 * wide],
+  ]);
+  return tall;
+}
+
 /** A bonsai `s` tall in a shallow pot standing on y: an S-bent trunk and cloud pads. */
-export function bonsai(k: Ink, rng: Rng, x: number, y: number, s: number): void {
+function bonsai(k: Ink, rng: Rng, x: number, y: number, s: number): void {
   const rimY = y - 0.16 * s;
   const pot: Pt[] = [
     [x - 0.42 * s, rimY],
@@ -79,6 +109,15 @@ export function bonsai(k: Ink, rng: Rng, x: number, y: number, s: number): void 
       0.014 * s,
     );
   }
+}
+
+/** A bonsai `s` tall on its stone table, the table's feet on flat ground at (x, y). This is
+ *  the only way a bonsai is drawn, so its pot cannot float or sit on a rock (Juan, 30 November
+ *  2026). Returns the height of the table's top. */
+export function tableBonsai(k: Ink, rng: Rng, x: number, y: number, s: number): number {
+  const lift = stoneTable(k, x, y, s);
+  bonsai(k, rng, x, y - lift, s);
+  return lift;
 }
 
 /** A pond `s` across, its middle at (x, y): a bank broken in two strokes, ripples, lily pads

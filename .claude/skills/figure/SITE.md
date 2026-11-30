@@ -36,3 +36,37 @@ The rule is R-FIG-32 (`references/rules.md`) and the code is the drawing kernel'
 synced from the vault. The site's side: `PX` in `kit/expbase.ts` is the cards' pixels per metre on
 a phone, `hiddenshared.ts` throws on `cableIssues()` beside `clashes()`, and
 `npm run figures:cable:selftest` (in `npm run check`) is the rule's eval.
+
+## The ink landscape (`ink-mountain`)
+
+Juan's rules for the endless ink landscape, set over 27 to 30 November 2026. Its kernel is
+`kit/ink*.ts`. `npm run figures:ink:selftest` (in `npm run check`) holds the rules marked *checked* and
+proves each check still catches a break. The rest are held by the kernel's own shape and by reading
+the seed sheet.
+
+- **One colour.** The moon or the setting sun is the only signal. Nothing is highlighted on hover:
+  the pointer holds the scroll and the read-out names what is under it. *Checked.*
+- **Shade hugs the ridge.** A shaded side is drawn again in two or three broken lines just under its
+  ridge and running with it. No hatching down the faces (he compared three versions and chose this).
+- **Rivers stay on their mountain.** A river rises in a saddle, falls, and runs to the lake inside the
+  outline of the mountain it rises on (`riverCourse`, `courseIssues` in `kit/inkcourse.ts`). Nearer
+  spurs are drawn over it, so it runs behind a hill, never across one. *Checked.*
+- **Temples are grown into the mountain.** Below the ridge on a natural rock ledge (no masonry), a
+  grove behind, bushes where walls meet rock, a path winding down, or at the mountain's foot or on the
+  near bank. Never on a summit.
+- **The lake has a far bank.** A low strip of ground with bushes, reeds and small trees separates the
+  mountains from the water, and the reflection starts under it.
+- **Water.** It mirrors the near ranges and the far bank in broken pieces. A fish is a soft shadow
+  with rings spreading above it, never a drawn fish. *Checked.*
+- **Grass and lilies.** Water grass grows only at a water's edge: between the bank's stones and on a
+  pond's rim. Ponds carry lily pads. *Checked.*
+- **The near ground is planted.** Flowers, ferns, bushes, stones and young trees on the flat ground
+  in front, clear of the ponds. Trees on the bank are small and scattered at random, in mixed groves.
+- **A bonsai stands on its stone table** on flat ground, never on a rock (`tableBonsai` is the only way
+  to draw one). *Checked.*
+- **People are simple.** Straight-backed: a robe that narrows from the hem and rounds over at the
+  shoulders (no cut corners), a touch for the head, and a crisp, solid conical hat sitting on the head.
+- **Clouds are lines** of varied length and thickness, each far longer than it is thick. No curls,
+  scroll clouds, ovals or soft banks. They are used sparingly in the open sky (most of it is empty),
+  and a few lines may lie round a mountain's top as cloud. Fog crosses the far ranges and thin mist the near ones. *Checked.*
+- **Birds.** Cranes glide in a loose V, small birds pass far off, a crane may stand in the shallows.
