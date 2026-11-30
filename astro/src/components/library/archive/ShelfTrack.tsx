@@ -103,7 +103,7 @@ export default function ShelfTrack({
                   onFocus={() => onHover(p)}
                   onBlur={() => onHover(null)}
                 >
-                  <BinderSpine piece={p} />
+                  <BinderSpine piece={p} lines={b.lines} />
                   {active ? (
                     <span className="bs-tip" aria-hidden="true">
                       {p.title}

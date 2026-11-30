@@ -1,5 +1,5 @@
 ---
-title: "Neural Networks on FPGAs: A Practical Guide"
+title: "Your first FPGA net is too slow"
 excerpt: "Deploying quantized models on Xilinx Zynq. Covers HLS, resource budgeting, and why your first attempt will always be too slow."
 category: silicon
 date: 2026-03-30
@@ -10,7 +10,7 @@ featured: false
 size: medium
 ---
 
-This is where the full **Neural Networks on FPGAs: A Practical Guide** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
+This is where the full **Your first FPGA net is too slow** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
 
 ## 0x01. background
 

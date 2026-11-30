@@ -1,5 +1,5 @@
 ---
-title: "// devlog: ranking every coffee near the office"
+title: "// devlog: 23 coffees, no verdict"
 excerpt: "An empirical study. N=23. Methodology: caffeine addiction. Results: inconclusive but delicious."
 category: thoughts
 date: 2025-11-18
@@ -10,7 +10,7 @@ featured: false
 size: small
 ---
 
-This is where the full **// devlog: ranking every coffee near the office** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
+This is where the full **// devlog: 23 coffees, no verdict** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
 
 ## 0x01. background
 

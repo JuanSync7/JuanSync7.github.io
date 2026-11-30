@@ -10,6 +10,8 @@ with its own check. Twice that day a file went over its budget and was split onl
 | ID | Requirement / rationale | Failure case | Implementation / proof |
 |---|---|---|---|
 | WEB-BUDGET | Before writing, read the file budgets (lint `max-lines`, with its larger three.js override). A file that would go past its budget is doing two jobs: name the second file and split by job before writing, never by packing lines. The numbers live only in the lint config, so changing one is one edit. | A split chosen after lint fails, or lines packed to fit. | `astro/eslint.config.js` and the figure check's `length` rule; `npm run lint`; `npm run budget:selftest` proves a file one line over each budget still fails |
+| WEB-CSS-1 | A shadow a box casts is its own element behind the box (a sibling at the same place, moved down and right), never the box's `::before` with a negative `z-index`: once the box makes a stacking context, that pseudo-element paints over the box's own background. | 27 November 2026: the directory board's hatched shadow covered the board itself. | The site's `ShelfDirectory.tsx` (`.ld-cast` beside `.lib-dir`) |
+| WEB-GEN-1 | A generated file in a merge conflict (an index, a lock, a manifest) is never merged by hand: take either side and run its generator, then its check. | 27 November 2026: `blueprints/INDEX.md` conflicted when `main` moved on. | `npm run blueprint:index` then `blueprint:index:check`; the same for any file a script writes |
 
 ## Motion and performance
 
@@ -27,8 +29,18 @@ Work through [the performance playbook](playbooks/performance.md). Its probes ar
 | WEB-PERF-5 | Build a page's figures one at a time, the one nearest the middle of the window first, with a painted frame between builds. | The same 1.5 s task: ten figures built in one go. Queued, it became tasks of 50 to 300 ms. | The site's `hooks/figureQueue.ts` and `checks/perf/lag.mjs` |
 | WEB-PERF-6 | A figure whose build cannot be baked or split is plotted in piece by piece as part of its look, so the reader sees it being drawn instead of an empty box, and each frame does a small share of the work. Under reduced motion the finished drawing shows at once. | The lab still has two figures that each block for about 1 s. | Not built yet: judgment per figure, checked with `lag.mjs` (each frame's share under the budget) |
 | WEB-PERF-7 | Measure the old and the new on the same machine and the same built pages, and check the picture as well as the counter. A machine without a GPU gives relative numbers only: never quote its frame rates as the site's. | A first block test counted 8 of 8 new frames for a turn whose layers had zero size: the counter passed a broken picture. | Screenshots of the turn at 25, 50 and 75 % beside the old one, with `smooth.mjs` and `block.mjs` run on both builds |
-
 | WEB-MOTION-1 | A thing that travels farther than the screen (a binder from its shelf to the desk and back) takes the page with it: the page follows over the move's own duration and ease, driven frame by frame, so the thing never leaves the screen. A way back retraces the way there with each ease mirrored. | 27 November 2026: the binder's return scrolled the page smoothly away while the binder rose on the outbound ease; it left the screen and popped back onto its shelf. | The site's `useFollowScroll` (library archive), the `--pp-lib-ease-*-back` tokens, a frame capture of the return (binder on screen in every frame) |
+
+## Text in fixed shapes
+
+Case: 30 November 2026. Long titles were clipped at the end of their binder spines: the spine was a
+fixed width and CSS wrapped and cut the title where it ran out. Juan asked for a deterministic kernel
+and a check, so a binder is as thick as its title needs and a title has a limit.
+
+| ID | Requirement / rationale | Failure case | Implementation / proof |
+|---|---|---|---|
+| WEB-TEXT-1 | Text set inside a shape of fixed size (a spine, a tag, a label) is laid out by a kernel from the font's measured advance widths, and the shape grows to fit its text, never the text cut to fit the shape (the same rule as boxes that grow to fit their arrows). The kernel's numbers and the CSS tokens that draw it are compared by a check, and a check in a browser proves nothing is cut at desktop and phone widths. | Titles over three spine lines were cut at the binder's foot at every width. | The site's `spine.ts` (layout and width), `spine-metrics.json` (measured from the loaded font by `npm run library:spines:metrics`), `npm run library:spines` (every title fits, tokens match), `--selftest`, `--url=` (no title cut at 1280 and 390) |
+| WEB-TEXT-2 | Text that has to fit has a limit the writer can see before the kernel runs: a title is at most 44 characters and three spine lines, and the check names the title and how many lines it needed. | Five titles of 41 to 60 characters, written before any limit existed. | `TITLE_MAX` and `SPINE.maxLines` in `spine.ts`; the writing deck's title rule says how to shorten one |
 
 ## Room lighting and seeded interiors
 

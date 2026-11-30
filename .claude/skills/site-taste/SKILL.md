@@ -233,3 +233,12 @@ Leave these visible, don't settle them yourself:
   microlearn field-note standard: close, fine, a gradient, bent over round forms, real object shapes
   ("the paper clip does not look like a proper paperclip"). Rejected: the first landscape ("missing the
   details and the shape of the objects").
+
+**Binder spines and titles, 30 November 2026**
+- "the binder need to have a deterministic kernel and check to build the correct width base on the title
+  length": a binder is as thick as its title needs (one to three lines, set by `spine.ts` from the font's
+  measured widths), which also gives the shelf its varied, unforced rhythm. Nothing on a spine is cut.
+- A title has a limit (44 characters, three spine lines) and a rule: one short line with a turn in it, a
+  punchline, that still carries the piece in a few words. Five titles were renamed to it: "Chip habits: most
+  help, a few lie", "// devlog: 23 coffees, no verdict", "A portfolio wired like a chip", "The terminal
+  that types itself", "Your first FPGA net is too slow".

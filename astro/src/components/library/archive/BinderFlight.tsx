@@ -55,7 +55,7 @@ export default function BinderFlight({ piece, box, phase, view, unit, wallH, ban
       <div className="lf-down">
         <div className="lf-turn">
           <div className="lf-face lf-spine lib-spine">
-            <BinderSpine piece={piece} />
+            <BinderSpine piece={piece} lines={box.lines} />
           </div>
           <div className="lf-face lf-fore" />
           <div className="lf-face lf-cover lf-front">
