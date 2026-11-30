@@ -14,6 +14,19 @@
   /* The table: its widest, a card lying on it, and how far a played card slides off the last. */
   --pp-game-table-max: 720px;
   --pp-game-pit-card: 8.6cqw;
+  /* A reactor core on the table, and the blast when one goes. */
+  --pp-game-core: 11cqw;
+  --pp-game-core-line: 2.4;
+  --pp-game-core-hair: 1.1;
+  --pp-game-blast: 26cqw;
+  --pp-game-bolt: 3.4cqw;
+  --pp-game-fx-word: clamp(11px, 3.4cqw, 20px);
+  --pp-game-fx-power: 0.7s;
+  --pp-game-fx-blast: 0.9s;
+  --pp-game-fx-blast-at: 1.05s;
+  --pp-game-fx-bolt: 0.42s;
+  --pp-game-timer-w: 220px;
+  --pp-game-timer-h: 6px;
   --pp-game-pit-fan: 1.5cqw;
   --pp-game-plate-w: 17cqw;
   --pp-game-plate-fs: clamp(11px, 3.3cqw, 14px);

@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
-import { tableLayout } from '../../../figures/kit/cards/table';
 import { cardValue } from '../../../lib/games/pits/deck';
 import type { RoomView, TableView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
-import PlayingCard from '../cards/PlayingCard';
+import { LIMITS, type Pit } from '../../../lib/games/pits/types';
+import GameButton from '../GameButton';
 import AcePrompt from './AcePrompt';
 import { describe, namer } from './describe';
 import Hand from './Hand';
-import PitSlot from './PitSlot';
 import Scoreboard from './Scoreboard';
-import SeatPlate from './SeatPlate';
+import Stage, { type Plan } from './Stage';
+import TurnTimer from './TurnTimer';
 import Verdict from './Verdict';
 
 interface Props {
@@ -23,87 +23,81 @@ interface Props {
 
 const LOG_SHOWN = 6;
 
-/** The table: a polygon with a side for each player (you at the bottom), every pit, the draw
- *  pile in the middle, and your hand under it. */
+/** The table and everything a player does at it: the plant, their hand, the clock, and what the
+ *  table is waiting on. A card is played on your turn; while a meltdown is aimed at you, the only
+ *  card you may play is one that passes it on. */
 export default function PitsTable({ view, table, session, host, notice }: Props) {
   const [picked, setPicked] = useState<string | null>(null);
   const [ace, setAce] = useState<{ card: string; pit: string } | null>(null);
-  const players = view.seats.filter((s) => s.playing);
-  const mine = Math.max(0, players.findIndex((s) => s.id === view.you));
-  const around = [...players.slice(mine), ...players.slice(0, mine)];
-  const layout = tableLayout(around.length);
   const { who, pit: pitName } = namer(view.seats, view.you);
 
   const myTurn = table.phase === 'play' && table.turn === view.you;
-  const card = myTurn ? table.hand.find((c) => c.id === picked) : undefined;
-  const adds = card ? cardValue(card.rank) : null;
+  const fire = table.phase === 'react' ? table.react : null;
+  const underFire = fire?.victim === view.you;
+  const canPlay = myTurn || (underFire && !fire?.yielded);
+  const card = canPlay ? table.hand.find((c) => c.id === picked) : undefined;
   const acePit = myTurn && ace ? table.pits.find((p) => p.id === ace.pit) : undefined;
 
-  // A pick does not outlive the turn it was made in.
+  /** What the picked card would do on a core, or null if it may not be played there. */
+  const plan = (pit: Pit, cardId = card?.id): Plan | null => {
+    const c = table.hand.find((x) => x.id === cardId);
+    if (!c || !canPlay) return null;
+    const flexible = c.rank === 'A' && view.settings.aceHigh;
+    if (!underFire) return { after: pit.total + cardValue(c.rank), ace: 1, ask: flexible };
+    if (pit.id === fire?.pit || pit.owner === view.you) return null;
+    const need = LIMITS.target - pit.total;
+    if (flexible && need === 11) return { after: LIMITS.target, ace: 11, ask: false };
+    return cardValue(c.rank) === need ? { after: LIMITS.target, ace: 1, ask: false } : null;
+  };
+
+  // A pick does not outlive the moment it was made in.
   useEffect(() => {
-    if (myTurn) return;
+    if (canPlay) return;
     setPicked(null);
     setAce(null);
-  }, [myTurn]);
+  }, [canPlay]);
 
-  /** A card lands on a pit, by a tap or at the end of a drag. An ace that may count 11 asks first. */
+  /** A card lands on a core, by a tap or at the end of a drag. An ace that may count 11 asks first. */
   const playOn = (pitId: string, cardId = card?.id) => {
-    const played = table.hand.find((c) => c.id === cardId);
-    if (!myTurn || !played) return;
+    const pit = table.pits.find((p) => p.id === pitId);
+    const todo = pit && plan(pit, cardId);
+    if (!cardId || !todo) return;
     setPicked(null);
-    if (played.rank === 'A' && view.settings.aceHigh) return setAce({ card: played.id, pit: pitId });
-    session.play(played.id, pitId, 1);
+    if (todo.ask) return setAce({ card: cardId, pit: pitId });
+    session.play(cardId, pitId, todo.ace);
   };
 
   const status =
     table.phase === 'over'
       ? 'The round is over.'
-      : table.phase === 'choose'
-        ? `${who(table.chooser ?? undefined)} melted down a shared core and ${table.chooser === view.you ? 'choose' : 'chooses'} who pays.`
-        : myTurn
-          ? card
-            ? 'Drop it on a core, or tap the core.'
-            : 'Your turn.'
-          : `Waiting for ${who(table.turn ?? undefined)}.`;
+      : fire
+        ? underFire
+          ? fire.yielded
+            ? 'You are taking it. It lands when the clock runs out.'
+            : 'Meltdown aimed at you! Pass it on with a card that makes 21 on another core, or take it.'
+          : `A meltdown is aimed at ${who(fire.victim)}. They can pass it on.`
+        : table.phase === 'choose'
+          ? `${who(table.chooser ?? undefined)} melted down a shared core and ${table.chooser === view.you ? 'choose' : 'chooses'} who it lands on.`
+          : myTurn
+            ? card
+              ? 'Drop it on a core, or tap the core.'
+              : 'Your turn.'
+            : `Waiting for ${who(table.turn ?? undefined)}.`;
 
   return (
     <div className="pits-game">
-      <p className="pits-status pits-turn" role="status" data-mine={myTurn || undefined}>
+      <p className="pits-status pits-turn" role="status" data-mine={canPlay || undefined}>
         {status}
       </p>
+      {table.timeLeft !== null && table.phase !== 'over' && (
+        <TurnTimer ms={table.timeLeft} moment={`${view.round}:${table.log[table.log.length - 1]?.n ?? 0}:${table.phase}`} />
+      )}
       {table.chain > 1 && (
         <p className="pits-chain" role="status">
           Chain reaction ×{table.chain}
         </p>
       )}
-      <div className="pits-stage" data-sides={layout.sides}>
-        <svg className="pits-felt" viewBox="0 0 100 100" aria-hidden="true">
-          {layout.marks.map((m, i) => (
-            <path key={i} d={m.d} className={`pits-felt-${m.role}`} />
-          ))}
-        </svg>
-        {around.map((seat, i) => {
-          const spot = layout.seats[i];
-          const own = table.pits.find((p) => p.owner === seat.id);
-          if (!spot) return null;
-          return (
-            <div key={seat.id} className="pits-seat">
-              {table.turn === seat.id && <span className="pits-turn-mark" style={{ left: `${spot.mark[0]}%`, top: `${spot.mark[1]}%` }} aria-hidden="true" />}
-              <SeatPlate seat={seat} at={spot.plate} you={seat.id === view.you} turn={table.turn === seat.id} lives={view.settings.lives} />
-              {own && <PitSlot pit={own} name={pitName(own.id)} at={spot.pit} adds={adds} onPlay={() => playOn(own.id)} />}
-            </div>
-          );
-        })}
-        {table.pits
-          .filter((p) => p.owner === null)
-          .map((p, i) => (
-            <PitSlot key={p.id} pit={p} name={pitName(p.id)} at={layout.middle[i === 0 ? 0 : 1]} adds={adds} onPlay={() => playOn(p.id)} />
-          ))}
-        <div className="pits-deck" style={{ left: `${layout.deck[0]}%`, top: `${layout.deck[1]}%` }}>
-          <PlayingCard />
-          <span className="pits-pit-total">{table.deckCount}</span>
-        </div>
-      </div>
+      <Stage view={view} table={table} plan={(pit) => plan(pit)} onPlay={(pitId) => playOn(pitId)} />
       <p className="pits-note pits-shoe">
         {table.deckCount} to draw · {table.discardCount} cleared · {table.shoeSize} cards in the shoe
         {view.settings.shoe === 'cut' ? ' · reshuffles at the cut card' : ' · reshuffles when the pile runs out'}
@@ -122,7 +116,14 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
         />
       )}
       {table.phase !== 'over' && (
-        <Hand cards={table.hand} picked={card?.id ?? null} onPick={setPicked} onDrop={(c, p) => playOn(p, c)} active={myTurn && !acePit} />
+        <Hand cards={table.hand} picked={card?.id ?? null} onPick={setPicked} onDrop={(c, p) => playOn(p, c)} active={Boolean(canPlay) && !acePit} />
+      )}
+      {underFire && !fire?.yielded && (
+        <div className="pits-actions">
+          <GameButton variant="outline" onClick={() => session.yield()}>
+            Take the hit
+          </GameButton>
+        </div>
       )}
       {notice && <p className="pits-status">{notice}</p>}
 

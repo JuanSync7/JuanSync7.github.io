@@ -51,6 +51,9 @@ for (const [i, g] of guests.entries()) {
   await g.locator('.pits-lobby').waitFor({ timeout: 20000 });
 }
 await host.locator('.pits-roster li').nth(PLAYERS - 1).waitFor();
+// A short fuse and a turn limit, so the clocks are exercised.
+await host.getByRole('group', { name: 'Time to react' }).getByRole('button', { name: '5s' }).click();
+await host.getByRole('group', { name: 'Turn timer' }).getByRole('button', { name: '30s' }).click();
 await host.getByRole('button', { name: 'More lives' }).click();
 await host.getByRole('button', { name: 'Fewer lives' }).click({ clickCount: 3 });
 await shot(host, '2-lobby-host');
@@ -65,10 +68,27 @@ let moves = 0;
 let reloaded = false;
 let drags = 0;
 let dragShot = false;
-for (; moves < 400; moves++) {
+let fired = 0;
+let hostReloaded = false;
+const started = Date.now();
+while (moves < 400 && Date.now() - started < 240000) {
   if (await host.locator('.pits-verdict[role="status"]').count()) break;
   let acted = false;
   for (const p of pages) {
+    // A meltdown aimed at this player: take it, and watch it land when the clock runs out.
+    const take = p.getByRole('button', { name: 'Take the hit' });
+    if (await take.count()) {
+      if (!fired) await shot(p, '6-under-fire');
+      await take.click();
+      fired += 1;
+      if (fired === 1) {
+        await p.locator('.pits-fx-burst').waitFor({ timeout: 14000 }).catch(() => problems.push('the blast was not shown when the meltdown landed'));
+        await p.waitForTimeout(650);
+        await shot(p, '6-blast');
+      }
+      acted = true;
+      break;
+    }
     const choosing = p.locator('.pits-verdict[role="dialog"] button');
     if (await choosing.count()) {
       await choosing.first().click();
@@ -105,13 +125,15 @@ for (; moves < 400; moves++) {
     acted = true;
     break;
   }
-  if (!acted) await host.waitForTimeout(150);
+  if (acted) moves += 1;
+  else await host.waitForTimeout(150);
   if (moves === 12 && !reloaded && guests[0]) {
     reloaded = true;
     await guests[0].reload();
     await guests[0].locator('.pits-stage').waitFor({ timeout: 30000 }).catch(() => problems.push('a guest did not get its seat back after a reload'));
   }
-  if (moves === 20) {
+  if (moves === 20 && !hostReloaded) {
+    hostReloaded = true;
     await host.reload();
     await host.locator('.pits-stage').waitFor({ timeout: 40000 }).catch(() => problems.push('the host did not get the room back after a reload'));
     await guests[0].locator('.pits-hand-card').first().waitFor({ timeout: 40000 }).catch(() => problems.push('a guest lost the room when the host reloaded'));
@@ -128,7 +150,7 @@ const scores = await Promise.all(
   pages.map((p) => p.locator('.pits-score tbody tr').evaluateAll((rows) => rows.map((r) => [...r.querySelectorAll('td')].slice(0, 5).map((c) => c.textContent?.trim()).join(' ')).join(' | '))),
 );
 if (new Set(scores).size !== 1) problems.push(`the players do not see the same score: ${scores.join(' // ')}`);
-console.log(`pits browser: ${moves} moves (${drags} by drag), round ${over ? 'ended' : 'did not end'}`);
+console.log(`pits browser: ${moves} moves (${drags} by drag, ${fired} meltdowns taken), round ${over ? 'ended' : 'did not end'}`);
 if (!drags) problems.push('no card was played by dragging');
 console.log(scores[0]);
 await browser.close();

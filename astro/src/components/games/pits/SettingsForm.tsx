@@ -94,9 +94,22 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         ]}
         onChange={set && ((v) => set({ end: v }))}
       />
+      <Pick
+        label="Turn timer"
+        value={String(settings.turnSeconds)}
+        options={LIMITS.timers.map((t) => ({ value: String(t), label: t ? `${t}s` : 'Off' }))}
+        onChange={set && ((v) => set({ turnSeconds: Number(v) }))}
+      />
+      <Pick
+        label="Time to react"
+        value={String(settings.reactSeconds)}
+        options={LIMITS.reactions.map((t) => ({ value: String(t), label: `${t}s` }))}
+        onChange={set && ((v) => set({ reactSeconds: Number(v) }))}
+      />
       <p className="pits-note">
         {settings.decks * 52} cards in the shoe. {floor > 1 ? 'Seven or more players need two decks. ' : ''}
         {settings.shoe === 'cut' ? 'The cut card sits somewhere in the last third, so nobody can count to the end.' : 'Cleared cards only come back when the draw pile is empty.'}
+        {settings.turnSeconds ? ` When a player's ${settings.turnSeconds} seconds run out, the table plays a random card for them.` : ''}
       </p>
     </div>
   );

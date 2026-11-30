@@ -24,6 +24,26 @@ const at = (deg: number, radius: number): Pt => {
   return [TABLE.centre + radius * Math.cos(a), TABLE.centre + radius * Math.sin(a)];
 };
 
+/** The half-width and half-height of the control block in the middle of the table. */
+const BLOCK = { w: TABLE.mid + 6, up: 9.5, down: 11.5 } as const;
+
+/** A pipe from a seat's core to the control block: every core is plumbed into the plant, so the
+ *  table reads as one system and not as parts set side by side. */
+function pipe(deg: number): Mark[] {
+  const a = (deg * Math.PI) / 180;
+  const [c, s] = [Math.cos(a), Math.sin(a)];
+  const reach = Math.min(BLOCK.w / Math.abs(c || 1e-6), (s > 0 ? BLOCK.down : BLOCK.up) / Math.abs(s || 1e-6));
+  const start = TABLE.pit - 7.5;
+  if (start <= reach + 1) return [];
+  return [-0.8, 0.8].map((off): Mark => {
+    const line: Poly = [
+      [TABLE.centre + start * c - off * s, TABLE.centre + start * s + off * c],
+      [TABLE.centre + reach * c - off * s, TABLE.centre + reach * s + off * c],
+    ];
+    return { d: pathOf(line, false), role: 'hatch' };
+  });
+}
+
 export function tableLayout(players: number): TableLayout {
   const { sides, step } = tableSides(players);
   const turn = 360 / sides;
@@ -42,8 +62,8 @@ export function tableLayout(players: number): TableLayout {
     marks.push({ d: pathOf(face), role: 'line' }, { d: hatch(face, 90, 1.5), role: 'hatch' });
   }
   marks.push({ d: pathOf(top), role: 'line' }, { d: pathOf(inner), role: 'frame' });
-  // The middle of the table is ruled off: the draw pile, with a shared pit on either side.
-  const [wx, wy] = [TABLE.mid + 6, 9.5];
+  // The control block in the middle: the draw pile, with a shared core on either side.
+  const [wx, wy] = [BLOCK.w, BLOCK.up];
   const c = TABLE.centre;
   marks.push({
     d: pathOf([
@@ -56,6 +76,7 @@ export function tableLayout(players: number): TableLayout {
   });
   const seats = Array.from({ length: players }, (_, k) => {
     const deg = 90 + turn * step * k;
+    marks.push(...pipe(deg));
     const [px, py] = at(deg, TABLE.seat);
     // A name plate at the far left or right stays on the sheet.
     const plate: Pt = [Math.min(100 - TABLE.plateMin, Math.max(TABLE.plateMin, px)), py];

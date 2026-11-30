@@ -16,6 +16,8 @@ export interface Session {
   subscribe(fn: () => void): () => void;
   play(card: string, pit: string, ace: 1 | 11): void;
   choose(victim: string): void;
+  /** Take the meltdown aimed at you instead of passing it on. */
+  yield(): void;
   /** Host only; a guest's do nothing. */
   setSettings(next: unknown): void;
   start(): void;

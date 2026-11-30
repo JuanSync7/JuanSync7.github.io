@@ -83,7 +83,7 @@ export function auditShoe(s: GameState): string[] {
   for (const p of s.pits) {
     const sum = p.cards.reduce((a, c) => a + c.value, 0);
     if (sum !== p.total) problems.push(`pit ${p.id} says ${p.total} but holds ${sum}`);
-    const waiting = s.phase === 'choose' && p.owner === null && p.total === LIMITS.target;
+    const waiting = p.total === LIMITS.target && ((s.phase === 'choose' && p.owner === null) || (s.phase === 'react' && s.react?.pit === p.id));
     if (p.total >= LIMITS.target && !waiting) problems.push(`pit ${p.id} was left at ${p.total}`);
   }
   return problems;

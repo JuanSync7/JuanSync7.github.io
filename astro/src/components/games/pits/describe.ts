@@ -25,7 +25,7 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
     case 'play':
       return `${by} played ${e.card ? cardText(e.card) : 'a card'} on ${pit(e.pit)}: ${e.total}.`;
     case 'twentyone':
-      return `Meltdown on ${pit(e.pit)}. ${target} ${e.target === you ? 'pay' : 'pays'}.`;
+      return `Meltdown on ${pit(e.pit)}, aimed at ${e.target === you ? 'you' : target}.`;
     case 'bust':
       return `${by} overloaded ${pit(e.pit)} with ${e.total}.`;
     case 'hit':
@@ -38,6 +38,8 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
       return 'Every card was on the table, so the cores were swept back into the deck.';
     case 'chain':
       return `Chain reaction: ${e.total} meltdowns in a row.`;
+    case 'timeout':
+      return `${target} ran out of time, so the table played for ${e.target === you ? 'you' : 'them'}.`;
     case 'left':
       return `${target} left the table.`;
   }
