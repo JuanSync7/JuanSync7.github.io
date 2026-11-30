@@ -1,0 +1,31 @@
+{
+  "schema": "plate/1",
+  "id": "lab-pen-and-ink",
+  "title": "Graphics card in pen and ink",
+  "alt": "A dual-fan graphics card drawn in isometric pen and ink: two fans sunk in a raised frame, heat pipes bending into the fins, the slot connector's gold teeth and the port bracket, all shaded by hatching.",
+  "group": "lab",
+  "style": "pen-and-ink",
+  "playbooks": ["pen-and-ink"],
+  "kernel": "scripts/pen-and-ink",
+  "sources": {
+    "light": {
+      "1x": "/lab/pen-and-ink-card-light-1x.webp",
+      "2x": "/lab/pen-and-ink-card-light-2x.webp"
+    },
+    "dark": {
+      "1x": "/lab/pen-and-ink-card-dark-1x.webp",
+      "2x": "/lab/pen-and-ink-card-dark-2x.webp"
+    }
+  },
+  "bytes": {
+    "light-1x": 73706,
+    "light-2x": 199420,
+    "dark-1x": 68036,
+    "dark-2x": 184524
+  },
+  "tokens": ["--pp-art-hatch-deep", "--pp-art-ink", "--pp-art-paper", "--pp-art-shade"],
+  "palette": "6d2aa04dfe39bbd88c2e61607971e233bbe8624a556e2d856eeaa14918e49fbf",
+  "anchors": {
+    "size": [720, 439]
+  }
+}
