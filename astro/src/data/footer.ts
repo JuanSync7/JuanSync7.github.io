@@ -16,6 +16,7 @@ export const FOOTER_GROUPS = [
       { label: 'Playbooks', href: '/playbooks/' },
       { label: 'Formats', href: '/formats/' },
       { label: 'Lab', href: '/lab/' },
+      { label: 'Games', href: '/games/' },
       { label: 'Vault', href: '/vault/' },
       { label: 'Anatomy', href: '/anatomy/chip-package/' },
       { label: 'Design system', href: '/design-system/' },
