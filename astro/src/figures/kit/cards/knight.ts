@@ -54,14 +54,15 @@ const STRANDS: readonly Poly[] = [0.08, 0.26, 0.44, 0.62, 0.8].map((t): Poly => 
     [x - 0.16 + t * 0.06, y + 0.12],
   ];
 });
-/** What is drawn on the face: the eye, the nostril, the line of the mouth, the cheek, the ear
- *  and a collar round the foot of the neck. */
+/** What is drawn on the face: the eye, the nostril, the line of the mouth, the ear and a collar
+ *  round the foot of the neck. Nothing runs down from the eye, and the head is shaded across,
+ *  not downward: a stroke falling from the eye reads as a tear. */
 const FEATURES: readonly Poly[] = [
   [
-    [-0.58, -0.38],
-    [-0.44, -0.52],
-    [-0.24, -0.44],
-    [-0.4, -0.3],
+    [-0.57, -0.42],
+    [-0.42, -0.55],
+    [-0.25, -0.46],
+    [-0.42, -0.35],
   ],
   [
     [-0.95, 0.1],
@@ -76,12 +77,6 @@ const FEATURES: readonly Poly[] = [
     [-0.74, 0.27],
   ],
   [
-    [-0.38, 0.12],
-    [-0.18, -0.16],
-    [-0.24, -0.46],
-    [-0.27, -0.16],
-  ],
-  [
     [0.1, -0.92],
     [0.0, -0.74],
     [0.16, -0.72],
@@ -94,11 +89,13 @@ const FEATURES: readonly Poly[] = [
   ],
 ];
 const PUPIL: Poly = [
-  [-0.46, -0.46],
-  [-0.35, -0.46],
-  [-0.35, -0.37],
-  [-0.46, -0.37],
+  [-0.47, -0.5],
+  [-0.37, -0.5],
+  [-0.37, -0.41],
+  [-0.47, -0.41],
 ];
+/** The slope of the pen strokes that shade the head. */
+const SHADE = 18;
 
 /** The knight stands on a foot with a collar, like the turned pieces. */
 const PLINTH: Profile = sized([...FOOT, [12, 10.5], [13.5, 10.5]]);
@@ -111,7 +108,7 @@ export function knight(accent: boolean): Mark[] {
   const line = (shape: Poly): string => pathOf(frontFace(shape, cx, cy, size, thick), false);
   return [
     ...turned(PLINTH, RIMS, accent),
-    ...extrude([HEAD], cx, cy, size, accent, accent ? 3.4 : 1.2, thick),
+    ...extrude([HEAD], cx, cy, size, accent, accent ? 3 : 1.2, thick, SHADE),
     { d: face(MANE), role: 'line', accent },
     ...STRANDS.map((s): Mark => ({ d: line(s), role: 'frame', accent })),
     ...FEATURES.map((f): Mark => ({ d: face(f), role: 'line', accent })),

@@ -21,6 +21,7 @@ export function extrude(
   accent: boolean,
   gap: number,
   thick = DEPTH,
+  slope = 60,
 ): Mark[] {
   const depth = size * thick;
   const layers = Math.max(2, Math.round(depth / 1.6));
@@ -32,7 +33,7 @@ export function extrude(
       marks.push({ d: pathOf(shift(face, f * ISO_RIGHT[0], f * ISO_RIGHT[1])), role: 'wall', accent });
     }
     marks.push({ d: pathOf(face), role: 'line', accent });
-    marks.push({ d: hatch(face, 60, gap), role: 'hatch', accent });
+    marks.push({ d: hatch(face, slope, gap), role: 'hatch', accent });
   }
   return marks;
 }
