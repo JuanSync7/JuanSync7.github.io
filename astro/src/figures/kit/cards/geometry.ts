@@ -68,36 +68,3 @@ export function hatch(poly: Poly, angleDeg: number, gap: number): string {
   }
   return d;
 }
-
-/** An isometric box standing on its base point: top, left face and right face, with the right
- *  face in shade (close hatching) and the left in half shade. */
-export function isoBox(cx: number, base: number, half: number, height: number, accent: boolean): Mark[] {
-  const lx = half * COS30;
-  const ly = half * 0.5;
-  const top = base - height;
-  const topFace: Poly = [
-    [cx, top - 2 * ly],
-    [cx + lx, top - ly],
-    [cx, top],
-    [cx - lx, top - ly],
-  ];
-  const left: Poly = [
-    [cx - lx, top - ly],
-    [cx, top],
-    [cx, base],
-    [cx - lx, base - ly],
-  ];
-  const right: Poly = [
-    [cx, top],
-    [cx + lx, top - ly],
-    [cx + lx, base - ly],
-    [cx, base],
-  ];
-  return [
-    { d: pathOf(left), role: 'line', accent },
-    { d: pathOf(right), role: 'line', accent },
-    { d: pathOf(topFace), role: 'line', accent },
-    { d: hatch(right, -30, 1.5), role: 'hatch', accent },
-    { d: hatch(left, 90, 3.2), role: 'hatch', accent },
-  ];
-}

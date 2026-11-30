@@ -1,6 +1,7 @@
 import { backArt, MONOGRAM, MONOGRAM_PLACE } from '../../../figures/kit/cards/back';
-import { CARD_H, CARD_W, faceArt, slab, suitGlyph, type RankId } from '../../../figures/kit/cards/faces';
+import { CARD_H, CARD_W, faceArt, suitGlyph, type RankId } from '../../../figures/kit/cards/faces';
 import type { Mark } from '../../../figures/kit/cards/geometry';
+import { slab } from '../../../figures/kit/cards/slab';
 import type { SuitId } from '../../../figures/kit/cards/suits';
 import './playing-card.css';
 
