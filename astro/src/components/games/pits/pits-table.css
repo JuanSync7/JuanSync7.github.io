@@ -1,0 +1,323 @@
+/* The table. Everything on it is placed and sized as a share of the stage's width, so the whole
+   drawing scales as one from a phone to a desktop. Nothing here animates but transform and
+   opacity. */
+.pits-turn[data-mine] {
+  color: var(--pp-signal-text);
+  font-weight: var(--pp-w-title);
+}
+
+.pits-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.pits-felt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pits-felt path {
+  fill: none;
+  stroke: var(--pp-ink-strong);
+  stroke-width: var(--pp-game-table-line);
+  stroke-linejoin: round;
+}
+
+.pits-felt .pits-felt-line {
+  fill: var(--pp-ground);
+}
+
+.pits-felt .pits-felt-hatch {
+  stroke-width: var(--pp-game-table-hair);
+}
+
+.pits-felt .pits-felt-frame {
+  stroke: var(--pp-rule);
+}
+
+.pits-plate,
+.pits-pit,
+.pits-deck {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.pits-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-space-1);
+  width: var(--pp-game-plate-w);
+  text-align: center;
+  line-height: var(--nt-lh-heading);
+}
+
+.pits-plate-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--pp-game-plate-fs);
+  font-weight: var(--pp-w-heading);
+  color: var(--pp-ink-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pits-plate[data-turn] .pits-plate-name {
+  color: var(--pp-signal-text);
+  text-decoration: underline;
+  text-underline-offset: var(--hf-space-1);
+}
+
+.pits-plate[data-out],
+.pits-plate[data-away] {
+  opacity: 0.55;
+}
+
+.pits-plate .pits-tag,
+.pits-pit .pits-tag {
+  font-size: var(--pp-game-plate-tag);
+  white-space: nowrap;
+}
+
+.pits-plate[data-you] .pits-plate-name {
+  font-weight: var(--pp-w-title);
+}
+
+.pits-lives {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-space-1);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-strong);
+}
+
+.pits-life-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1px;
+}
+
+.pits-life {
+  width: var(--pp-game-life);
+  height: var(--pp-game-life);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-pill);
+}
+
+.pits-life[data-on] {
+  background: var(--pp-signal);
+  border-color: var(--pp-signal);
+}
+
+.pits-pit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pp-ink-strong);
+  cursor: pointer;
+}
+
+.pits-pit:disabled {
+  cursor: default;
+}
+
+.pits-pit-cards {
+  position: relative;
+  display: block;
+  width: var(--pp-game-pit-card);
+  aspect-ratio: 5 / 7;
+}
+
+.pits-pit-card,
+.pits-pit-empty {
+  position: absolute;
+  inset: 0;
+}
+
+.pits-pit-empty {
+  border: 1px dashed var(--pp-outline);
+  border-radius: var(--pp-radius-sm);
+}
+
+.pits-pit-card:nth-child(2) {
+  transform: translate(var(--pp-game-pit-fan), calc(var(--pp-game-pit-fan) * -0.5));
+}
+
+.pits-pit-card:nth-child(3) {
+  transform: translate(calc(var(--pp-game-pit-fan) * 2), calc(var(--pp-game-pit-fan) * -1));
+}
+
+.pits-pit-total {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-total);
+  font-weight: var(--pp-w-title);
+  line-height: var(--nt-lh-heading);
+  white-space: nowrap;
+}
+
+.pits-pit-total em {
+  font-style: normal;
+  color: var(--pp-ink-muted);
+}
+
+.pits-pit:not(:disabled) .pits-pit-cards {
+  outline: var(--pp-game-ring) solid var(--pp-outline);
+  outline-offset: var(--pp-game-ring);
+  border-radius: var(--pp-radius-sm);
+}
+
+.pits-pit[data-fate='hit'] .pits-pit-cards,
+.pits-pit[data-fate='bust'] .pits-pit-cards,
+.pits-pit[data-full] .pits-pit-cards {
+  outline-color: var(--pp-signal);
+}
+
+.pits-pit[data-fate='hit'] em,
+.pits-pit[data-fate='bust'] em {
+  color: var(--pp-signal-text);
+}
+
+.pits-pit[data-fate='bust'] .pits-pit-cards {
+  outline-style: dashed;
+}
+
+.pits-deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--pp-game-pit-card);
+  color: var(--pp-ink-muted);
+}
+
+.pits-shoe {
+  text-align: center;
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.pits-hand-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-space-4);
+}
+
+.pits-hand {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--pp-game-hand-card)));
+  justify-content: center;
+  gap: var(--hf-space-2);
+  width: 100%;
+  padding-top: var(--hf-space-4);
+}
+
+.pits-hand-card {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--nt-dur-hover) var(--nt-ease-out);
+}
+
+.pits-hand-card:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pits-hand-card[aria-pressed='true'] {
+  transform: translateY(var(--pp-game-hand-lift));
+}
+
+.pits-hand-card[aria-pressed='true'] .pc-sheet {
+  stroke: var(--pp-signal);
+}
+
+.pits-ace {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink);
+}
+
+.pits-score-wrap {
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.pits-score {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pp-fs-small);
+  color: var(--pp-ink-strong);
+}
+
+.pits-score caption {
+  padding-bottom: var(--hf-space-2);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-signal-text);
+  text-align: left;
+}
+
+.pits-score th,
+.pits-score td {
+  padding: var(--hf-space-2);
+  border-bottom: 1px solid var(--pp-rule);
+  font-weight: var(--pp-w-body);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pits-score thead th {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+.pits-score th:first-child {
+  text-align: left;
+}
+
+.pits-score tr[data-turn] th {
+  color: var(--pp-signal-text);
+  font-weight: var(--pp-w-title);
+}
+
+.pits-score tr[data-out] {
+  color: var(--pp-ink-muted);
+}
+
+.pits-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-1);
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: var(--pp-fs-small);
+  color: var(--pp-ink-muted);
+}
+
+.pits-log li:first-child {
+  color: var(--pp-ink-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-hand-card {
+    transition: none;
+  }
+}
