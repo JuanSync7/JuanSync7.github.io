@@ -1,0 +1,94 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import PitsGame from '../../components/games/pits/PitsGame.tsx';
+import { RULES } from '../../data/games';
+---
+
+<NightPage title="21 Pits · Games · Juan Kok" description="21 Pits: a fast card game for 2 to 8 players. Open a room, share the code, and play from any phone or laptop.">
+  <NightNav current="games" />
+  <main class="nt-wrap nt-section game-page">
+    <header class="game-head">
+      <a class="game-label" href="/games/">// games</a>
+      <h1>21 Pits</h1>
+      <p>Play one card onto any pit. Land exactly 21 and someone loses a life. Go over and it is you.</p>
+    </header>
+
+    <section class="game-board" aria-label="The game">
+      <PitsGame client:only="react" />
+    </section>
+
+    <section class="game-rules" aria-label="House rules">
+      <h2>House rules</h2>
+      <dl>
+        {
+          RULES.map((r) => (
+            <div>
+              <dt>{r.title}</dt>
+              <dd>{r.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </main>
+  <NightFooter />
+</NightPage>
+
+<style>
+  .game-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-12);
+  }
+  .game-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-3);
+    max-width: var(--nt-measure);
+  }
+  .game-label {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-meta);
+    color: var(--nt-signal-text);
+    text-decoration: none;
+  }
+  .game-head h1 {
+    font-size: var(--nt-fs-h1);
+    letter-spacing: var(--nt-tracking-display);
+    line-height: var(--nt-lh-heading);
+  }
+  .game-head p {
+    color: var(--nt-ink-soft);
+  }
+  .game-board {
+    min-height: var(--pp-game-board-min);
+  }
+  .game-rules {
+    max-width: var(--nt-measure);
+  }
+  .game-rules h2 {
+    margin-bottom: var(--hf-space-4);
+    font-size: var(--nt-fs-h3);
+  }
+  .game-rules dl {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  .game-rules dl > div {
+    padding: var(--hf-space-4) 0;
+    border-top: 1px solid var(--nt-line);
+  }
+  .game-rules dt {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-meta);
+    color: var(--nt-signal-text);
+  }
+  .game-rules dd {
+    margin: var(--hf-space-1) 0 0;
+    color: var(--nt-ink-soft);
+    line-height: var(--nt-lh-body);
+  }
+</style>
