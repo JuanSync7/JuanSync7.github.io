@@ -10,6 +10,8 @@ export interface Fx {
    *  flight), as shares of the table's width. */
   from: readonly [number, number];
   to: readonly [number, number] | null;
+  /** The control room, which a core that has gone is drained to. */
+  control: readonly [number, number];
 }
 
 const TRAVEL = { delay: 650, duration: 420 } as const;
@@ -20,6 +22,7 @@ const BURST_AT = TRAVEL.delay + TRAVEL.duration;
  *  word and the burst show, still. */
 export default function StageFx({ fx }: { fx: Fx }) {
   const bolt = useRef<HTMLSpanElement | null>(null);
+  const drain = useRef<HTMLSpanElement | null>(null);
   useEffect(() => {
     const el = bolt.current;
     const stage = el?.parentElement;
@@ -35,7 +38,20 @@ export default function StageFx({ fx }: { fx: Fx }) {
       ],
       { duration: TRAVEL.duration, delay: fx.word ? TRAVEL.delay : 0, easing: 'ease-in', fill: 'both' },
     );
-    return () => flight.cancel();
+    // As the blast leaves, the control room draws the core's fluid off down the pipe.
+    const tx = ((fx.control[0] - fx.from[0]) / 100) * stage.offsetWidth;
+    const ty = ((fx.control[1] - fx.from[1]) / 100) * stage.offsetHeight;
+    const drawOff = drain.current?.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0.5)`, opacity: 0.2 },
+      ],
+      { duration: 900, delay: fx.word ? TRAVEL.delay : 0, easing: 'ease-in-out', fill: 'both', iterations: 2 },
+    );
+    return () => {
+      flight.cancel();
+      drawOff?.cancel();
+    };
   }, [fx]);
 
   const at = (p: readonly [number, number]) => ({ left: `${p[0]}%`, top: `${p[1]}%` });
@@ -55,6 +71,7 @@ export default function StageFx({ fx }: { fx: Fx }) {
       {fx.to && (
         <>
           <span ref={bolt} className="pits-fx-bolt" style={at(fx.from)} />
+          <span ref={drain} className="pits-fx-bolt pits-fx-drain" style={at(fx.from)} />
           <svg className="pits-fx-burst" viewBox="0 0 100 100" style={{ ...at(fx.to), animationDelay: `${burstAt}ms` }}>
             {burstArt().map((m, i) => (
               <path key={i} d={m.d} className={`pits-core-${m.role} pits-core-hot`} />

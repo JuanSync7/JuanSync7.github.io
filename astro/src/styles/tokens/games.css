@@ -15,7 +15,10 @@
   --pp-game-table-max: 720px;
   --pp-game-pit-card: 8.6cqw;
   /* A reactor core on the table, and the blast when one goes. */
-  --pp-game-core: 11cqw;
+  --pp-game-core: 13.5cqw;
+  --pp-game-yard-card: 30%;
+  --pp-game-drain: 1.6s;
+  --pp-game-fence-dash: 1.2;
   --pp-game-core-line: 2.4;
   --pp-game-core-hair: 1.1;
   --pp-game-blast: 26cqw;

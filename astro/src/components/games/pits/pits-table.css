@@ -41,6 +41,21 @@
   stroke: var(--pp-rule);
 }
 
+/* The site's fence, the beacon on the control room (it beats while a core is going). */
+.pits-felt .pits-felt-panel {
+  fill: var(--pp-ground);
+  stroke-dasharray: var(--pp-game-fence-dash);
+}
+
+.pits-felt .pits-felt-solid {
+  fill: var(--pp-signal);
+  stroke: var(--pp-signal);
+}
+
+.pits-stage[data-alarm] .pits-felt-solid {
+  animation: pits-beat var(--pp-game-fx-bolt) ease-in-out infinite;
+}
+
 .pits-plate,
 .pits-pit,
 .pits-deck {
@@ -175,6 +190,43 @@
 .pits-core .pits-core-solid,
 .pits-fx-burst .pits-core-solid {
   fill: var(--pp-signal);
+}
+
+.pits-core .pits-core-frame {
+  stroke: var(--pp-rule);
+}
+
+.pits-core .pits-core-solid:not(.pits-core-hot) {
+  fill: var(--pp-ink-strong);
+}
+
+/* The fluid is drawn brimming and squashed to its level, so it rises with every card and
+   drains, by transform, when the control room empties the core. */
+.pits-core-fluid {
+  transition: transform var(--pp-game-drain) ease-in-out;
+}
+
+.pits-pit-cards {
+  position: relative;
+}
+
+/* The last card played lies in the courtyard's bay. */
+.pits-yard-card {
+  position: absolute;
+  left: 62%;
+  top: 56%;
+  width: var(--pp-game-yard-card);
+}
+
+.pits-pit-total small {
+  font-size: var(--pp-game-plate-tag);
+  font-weight: var(--pp-w-body);
+  color: var(--pp-ink-muted);
+}
+
+.pits-fx-drain {
+  width: calc(var(--pp-game-bolt) * 0.7);
+  height: calc(var(--pp-game-bolt) * 0.7);
 }
 
 .pits-pit-total {
@@ -628,6 +680,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pits-fx-ring,
   .pits-fx-bolt,
+  .pits-stage[data-alarm] .pits-felt-solid,
   .pits-pit[data-full] .pits-core,
   .pits-plate[data-hit],
   .pits-life[data-lost] {
@@ -638,5 +691,9 @@
   .pits-fx-burst {
     animation: none;
     opacity: 1;
+  }
+
+  .pits-core-fluid {
+    transition: none;
   }
 }

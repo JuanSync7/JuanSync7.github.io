@@ -5,7 +5,7 @@ export type Pt = readonly [number, number];
 export type Poly = readonly Pt[];
 
 /** What a mark is, so the renderer can colour it: ink or the signal, outline, hatch or solid. */
-export type Role = 'line' | 'wall' | 'hatch' | 'solid' | 'frame' | 'panel';
+export type Role = 'line' | 'wall' | 'hatch' | 'solid' | 'frame' | 'panel' | 'glass';
 
 export interface Mark {
   d: string;

@@ -44,7 +44,7 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
   const to = blast?.victim ? seatOf(blast.victim)?.plate : undefined;
 
   return (
-    <div className="pits-stage" data-sides={layout.sides}>
+    <div className="pits-stage" data-sides={layout.sides} data-alarm={blast ? '' : undefined}>
       <svg className="pits-felt" viewBox="0 0 100 100" aria-hidden="true">
         {layout.marks.map((m, i) => (
           <path key={i} d={m.d} className={`pits-felt-${m.role}`} />
@@ -78,7 +78,7 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
         <PlayingCard />
         <span className="pits-pit-total">{table.deckCount}</span>
       </div>
-      {blast && from && <StageFx key={blast.n} fx={{ n: blast.n, word: blast.word, from, to: to ?? null }} />}
+      {blast && from && <StageFx key={blast.n} fx={{ n: blast.n, word: blast.word, from, to: to ?? null, control: layout.control }} />}
     </div>
   );
 }

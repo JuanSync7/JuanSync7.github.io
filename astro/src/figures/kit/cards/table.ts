@@ -1,82 +1,142 @@
 import { hatch, pathOf, type Mark, type Poly, type Pt } from './geometry';
+import { block, pipe, ring, SCENERY } from './plant';
 
-/** The table is drawn on a 100 by 100 sheet, seen from above, with you at the bottom edge. */
-export const TABLE = { centre: 50, apothem: 33, skirt: 2.6, seat: 44, pit: 24, mid: 10.5, plateMin: 9 } as const;
+/** The plant is drawn on a 100 by 100 sheet, seen from above with its buildings standing in
+ *  isometric view, and you at the bottom edge. */
+export const TABLE = { centre: 50, apothem: 36, seat: 45, pit: 27, mid: 14.5, main: 21, plateMin: 9 } as const;
 
 export interface TableLayout {
   sides: number;
   marks: Mark[];
-  /** Where each seat's name plate and pit stand, and the middle of its table edge, in play order from the bottom, clockwise. */
+  /** Where each seat's name plate and reactor stand, and the middle of its stretch of fence,
+   *  in play order from the bottom, clockwise. */
   seats: { plate: Pt; pit: Pt; mark: Pt }[];
-  /** The draw pile and the two shared pits. */
+  /** The fuel store, where the draw pile is kept, and the two shared reactors. */
   deck: Pt;
   middle: [Pt, Pt];
+  /** The control room, where a spent core is drained to. */
+  control: Pt;
 }
 
-/** A table has a side per player; with four or fewer it doubles its sides, so two sit at a
+/** The site has a side per player; with four or fewer it doubles its sides, so two sit at a
  *  square, three at a hexagon and four at an octagon, with an empty side between them. */
 export function tableSides(players: number): { sides: number; step: number } {
   return players >= 5 ? { sides: players, step: 1 } : { sides: Math.max(2, players) * 2, step: 2 };
 }
 
+const C = TABLE.centre;
 const at = (deg: number, radius: number): Pt => {
   const a = (deg * Math.PI) / 180;
-  return [TABLE.centre + radius * Math.cos(a), TABLE.centre + radius * Math.sin(a)];
+  return [C + radius * Math.cos(a), C + radius * Math.sin(a)];
 };
 
-/** The half-width and half-height of the control block in the middle of the table. */
-const BLOCK = { w: TABLE.mid + 6, up: 9.5, down: 11.5 } as const;
+const CONTROL: Pt = [C, 40];
+const STORE: Pt = [C, 60];
 
-/** A pipe from a seat's core to the control block: every core is plumbed into the plant, so the
- *  table reads as one system and not as parts set side by side. */
-function pipe(deg: number): Mark[] {
-  const a = (deg * Math.PI) / 180;
-  const [c, s] = [Math.cos(a), Math.sin(a)];
-  const reach = Math.min(BLOCK.w / Math.abs(c || 1e-6), (s > 0 ? BLOCK.down : BLOCK.up) / Math.abs(s || 1e-6));
-  const start = TABLE.pit - 7.5;
-  if (start <= reach + 1) return [];
-  return [-0.8, 0.8].map((off): Mark => {
-    const line: Poly = [
-      [TABLE.centre + start * c - off * s, TABLE.centre + start * s + off * c],
-      [TABLE.centre + reach * c - off * s, TABLE.centre + reach * s + off * c],
-    ];
-    return { d: pathOf(line, false), role: 'hatch' };
+/** The control room: a block with a lit window strip, a mast and a beacon on its roof. */
+function controlRoom(): Mark[] {
+  const [x, y] = CONTROL;
+  const window: Poly = [
+    [x - 4.4, y - 1.2],
+    [x - 0.6, y + 1],
+    [x - 0.6, y - 0.4],
+    [x - 4.4, y - 2.6],
+  ];
+  return [
+    ...block(x, y + 2.5, 7, 7, 4.5),
+    { d: pathOf(window), role: 'frame' },
+    {
+      d:
+        pathOf(
+          [
+            [x + 1.5, y - 3.6],
+            [x + 1.5, y - 8],
+          ],
+          false,
+        ) +
+        pathOf(
+          [
+            [x + 0.3, y - 6.4],
+            [x + 2.7, y - 6.4],
+          ],
+          false,
+        ),
+      role: 'hatch',
+    },
+    { d: pathOf(ring(x + 1.5, y - 8.4, 0.9, 0, 360, 8)), role: 'solid' },
+  ];
+}
+
+/** The fuel store: a shed with a pitched roof, open at the front, where the draw pile stands. */
+function fuelStore(): Mark[] {
+  const [x, y] = STORE;
+  const wall: Poly = [
+    [x - 6, y - 5.5],
+    [x + 6, y - 5.5],
+    [x + 6, y + 6.5],
+    [x - 6, y + 6.5],
+  ];
+  const roof: Poly = [
+    [x - 7, y - 5.5],
+    [x, y - 9.5],
+    [x + 7, y - 5.5],
+  ];
+  return [
+    { d: pathOf(wall), role: 'line' },
+    { d: pathOf(roof), role: 'line' },
+    { d: hatch(roof, 0, 0.8), role: 'hatch' },
+  ];
+}
+
+/** Everything is plumbed together: a ring main round the middle, a feed from every reactor to
+ *  it, and lines from it to the shared reactors, the control room and the fuel store. */
+function pipework(seatDegs: readonly number[]): Mark[] {
+  const main = Array.from({ length: 48 }, (_, i) => at(i * 7.5, TABLE.main));
+  const inner = main.map(([x, y]): Pt => [C + (x - C) * 0.94, C + (y - C) * 0.94]);
+  const marks: Mark[] = [{ d: pathOf(main) + pathOf(inner), role: 'hatch' }];
+  for (const deg of seatDegs) marks.push(...pipe(at(deg, TABLE.pit - 5), at(deg, TABLE.main)));
+  marks.push(
+    ...pipe([C - TABLE.main, C], [C - TABLE.mid - 5.5, C]),
+    ...pipe([C + TABLE.main, C], [C + TABLE.mid + 5.5, C]),
+  );
+  marks.push(...pipe([C, C - TABLE.main], [C, CONTROL[1] - 5]), ...pipe([C, C + TABLE.main], [C, STORE[1] + 6.5]));
+  return marks;
+}
+
+/** Scenery stands in the gaps between seats: a group where a whole side is empty, one small
+ *  piece where two players sit side by side. */
+function scenery(seatDegs: readonly number[], turn: number, step: number): Mark[] {
+  const marks: Mark[] = [];
+  seatDegs.forEach((deg, i) => {
+    const mid = deg + (turn * step) / 2;
+    const make = SCENERY[i % SCENERY.length] ?? SCENERY[0];
+    const next = SCENERY[(i + 1) % SCENERY.length] ?? SCENERY[0];
+    if (step > 1) {
+      const [bx, by] = at(mid, 30);
+      marks.push(...make(bx - 3.5, by + 1, 3), ...next(bx + 4, by + 2.5, 2.4));
+    } else {
+      const [sx, sy] = at(mid, 33.5);
+      marks.push(...make(sx, sy + 1.5, 1.9));
+    }
   });
+  return marks;
 }
 
 export function tableLayout(players: number): TableLayout {
   const { sides, step } = tableSides(players);
   const turn = 360 / sides;
   const radius = TABLE.apothem / Math.cos(Math.PI / sides);
-  const top: Poly = Array.from({ length: sides }, (_, i) => at(90 + turn * (i - 0.5), radius));
-  const inner: Poly = top.map(
-    ([x, y]) => [TABLE.centre + (x - TABLE.centre) * 0.93, TABLE.centre + (y - TABLE.centre) * 0.93] as const,
-  );
-  const marks: Mark[] = [];
-  // The table's thickness shows under every edge that faces the viewer, hatched in shade.
-  for (let i = 0; i < sides; i++) {
-    const p = top[i];
-    const q = top[(i + 1) % sides];
-    if (!p || !q || Math.sin(((90 + turn * i) * Math.PI) / 180) <= 0.05) continue;
-    const face: Poly = [p, q, [q[0], q[1] + TABLE.skirt], [p[0], p[1] + TABLE.skirt]];
-    marks.push({ d: pathOf(face), role: 'line' }, { d: hatch(face, 90, 1.5), role: 'hatch' });
-  }
-  marks.push({ d: pathOf(top), role: 'line' }, { d: pathOf(inner), role: 'frame' });
-  // The control block in the middle: the draw pile, with a shared core on either side.
-  const [wx, wy] = [BLOCK.w, BLOCK.up];
-  const c = TABLE.centre;
-  marks.push({
-    d: pathOf([
-      [c - wx, c - wy],
-      [c + wx, c - wy],
-      [c + wx, c + wy + 2],
-      [c - wx, c + wy + 2],
-    ]),
-    role: 'frame',
-  });
-  const seats = Array.from({ length: players }, (_, k) => {
-    const deg = 90 + turn * step * k;
-    marks.push(...pipe(deg));
+  const fence: Poly = Array.from({ length: sides }, (_, i) => at(90 + turn * (i - 0.5), radius));
+  const seatDegs = Array.from({ length: players }, (_, k) => 90 + turn * step * k);
+  const marks: Mark[] = [
+    { d: pathOf(fence), role: 'panel' },
+    { d: pathOf(fence.map(([x, y]): Pt => [C + (x - C) * 0.97, C + (y - C) * 0.97])), role: 'frame' },
+    ...pipework(seatDegs),
+    ...scenery(seatDegs, turn, step),
+    ...fuelStore(),
+    ...controlRoom(),
+  ];
+  const seats = seatDegs.map((deg) => {
     const [px, py] = at(deg, TABLE.seat);
     // A name plate at the far left or right stays on the sheet.
     const plate: Pt = [Math.min(100 - TABLE.plateMin, Math.max(TABLE.plateMin, px)), py];
@@ -86,10 +146,11 @@ export function tableLayout(players: number): TableLayout {
     sides,
     marks,
     seats,
-    deck: [TABLE.centre, TABLE.centre],
+    deck: [STORE[0], STORE[1] + 0.5],
     middle: [
-      [TABLE.centre - TABLE.mid, TABLE.centre],
-      [TABLE.centre + TABLE.mid, TABLE.centre],
+      [C - TABLE.mid, C],
+      [C + TABLE.mid, C],
     ],
+    control: CONTROL,
   };
 }
