@@ -18,7 +18,7 @@ export default function Verdict({ view, table, session, host }: Props) {
     if (table.chooser !== view.you) return null;
     return (
       <div className="pits-panel pits-verdict" role="dialog" aria-label="Choose who pays">
-        <span className="pits-kicker">// exact 21 on a shared pit</span>
+        <span className="pits-kicker">// meltdown on a shared core</span>
         <p>Your call. Who loses a life?</p>
         <div className="pits-actions">
           {view.seats

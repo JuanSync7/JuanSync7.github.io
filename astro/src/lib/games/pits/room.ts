@@ -1,5 +1,7 @@
 import { auditShoe, minDecks } from './deck';
+import { actFor } from './auto';
 import { choose, newGame, play, removePlayer } from './engine';
+import { yieldTo } from './react';
 import { cleanSettings, type Intent, type RoomView, type SeatView } from './protocol';
 import { DEFAULT_SETTINGS, LIMITS, type GameState, type Outcome, type Rng, type Settings } from './types';
 
@@ -21,6 +23,8 @@ export interface Room {
   round: number;
   /** The last round whose result is already on the seats' scores. */
   scored: number;
+  /** When the player to act runs out of time (host clock), or null with no timer running. */
+  deadline: number | null;
   game: GameState | null;
 }
 
@@ -33,6 +37,7 @@ export function openRoom(code: string, hostId: string, hostName: string): Room {
     seats: [{ id: hostId, name: hostName, connected: true, lost: 0, won: 0 }],
     round: 0,
     scored: 0,
+    deadline: null,
     game: null,
   };
 }
@@ -98,13 +103,21 @@ function closeRound(room: Room): void {
 export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome {
   const g = room.game;
   if (!g || intent.t === 'hello' || intent.t === 'leave') return { ok: false, error: 'No round is being played.' };
-  const result = intent.t === 'play' ? play(g, pid, intent.card, intent.pit, intent.ace, rng) : choose(g, pid, intent.victim, rng);
+  const result =
+    intent.t === 'play' ? play(g, pid, intent.card, intent.pit, intent.ace, rng) : intent.t === 'yield' ? yieldTo(g, pid) : choose(g, pid, intent.victim, rng);
   if (result.ok) {
     const problems = auditShoe(g);
-    if (problems.length) console.error('21 Pits: the shoe failed its audit', problems);
+    if (problems.length) console.error('Meltdown: the shoe failed its audit', problems);
     closeRound(room);
   }
   return result;
+}
+
+/** The clock ran out on whoever was to act: the table acts for them. */
+export function expire(room: Room, rng: Rng): void {
+  if (!room.game || !playing(room)) return;
+  actFor(room.game, rng);
+  closeRound(room);
 }
 
 /** The room as one seat may see it. */
@@ -146,9 +159,12 @@ export function viewFor(room: Room, pid: string): RoomView {
       discardCount: g.discard.length,
       shoeSize: g.settings.decks * 52,
       shuffles: g.shuffles,
+      chain: g.chain,
+      timeLeft: room.deadline === null || g.phase === 'over' ? null : Math.max(0, room.deadline - Date.now()),
       turn: g.phase === 'over' ? null : (g.players[g.turn]?.id ?? null),
       phase: g.phase,
       chooser: g.chooser,
+      react: g.react && { ...g.react, yielded: g.react.yielded && g.react.victim === pid },
       loser: g.loser,
       winner: g.winner,
       log: g.log,

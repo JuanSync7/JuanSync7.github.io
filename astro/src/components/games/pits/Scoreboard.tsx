@@ -19,10 +19,12 @@ export default function Scoreboard({ view, onKick }: Props) {
           <tr>
             <th scope="col">Player</th>
             <th scope="col">Lives</th>
-            <th scope="col" title="Exact 21s landed on someone else">
+            <th scope="col" title="Meltdowns landed on someone else">
               21s
             </th>
-            <th scope="col">Busts</th>
+            <th scope="col" title="Cores pushed past 21">
+              Over
+            </th>
             <th scope="col" title="Rounds lost since the room opened">
               Lost
             </th>

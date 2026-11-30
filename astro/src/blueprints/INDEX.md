@@ -29,8 +29,8 @@ The 8-bit button: a signal or outlined face inset on its edge, with a stepped ha
 | 1 Button | link, pixel button | padding across | `--pb-padding-x` | src/styles/tokens/buttons.css:26 | calc(var(--hf-space-6) + 2px) | - |
 | 1 Button | link, pixel button | padding down | `--pb-padding-y` | src/styles/tokens/buttons.css:27 | var(--hf-space-4) → 16px | - |
 | 1 Button | link, pixel button | least height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | read in 32 files |
-| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 11 files |
-| 3 Face | fill, background, outline variant | corner radius | `--pp-radius-sm` | src/styles/tokens/paper.css:125 | 5px | read in 6 files |
+| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 12 files |
+| 3 Face | fill, background, outline variant | corner radius | `--pp-radius-sm` | src/styles/tokens/paper.css:125 | 5px | read in 5 files |
 
 ## SectionHead (`section-head`, JS-UI-0003 rev A)
 
@@ -61,11 +61,11 @@ The top bar of every page: who, where and tools; a menu button on a phone.
 |---|---|---|---|---|---|---|
 | 2 Row | inner row, three zones | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-footer, blog-post, learn-article, writing-index, learn-index, lab, read in 5 files |
 | 2 Row | inner row, three zones | least height | `--pp-nav-h` | src/styles/tokens/paper.css:199 | 72px | read in 3 files |
-| 3 Brand | who, name, home link | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 61 files |
+| 3 Brand | who, name, home link | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 62 files |
 | 4 Monogram | logo, SJ | height | `--pp-nav-mark-h` | src/styles/tokens/paper.css:200 | 34px | - |
 | 5 Pages | where, menu, nav links | gap | `--hf-space-1` | src/styles/tokens/spacing.css:8 | 4px | read in 42 files |
-| 6 Page link | tab | padding across | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 61 files |
-| 7 Tools | right side | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 61 files |
+| 6 Page link | tab | padding across | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 62 files |
+| 7 Tools | right side | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 62 files |
 | 8 Theme button | dark mode, light mode, sun, moon | width | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
 | 8 Theme button | dark mode, light mode, sun, moon | height | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
 | 9 CV button | download CV | least height | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
@@ -87,7 +87,7 @@ The foot of every page as a drawing title block: who, three link indexes, then l
 | 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:207 | 40px | - |
 | 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 53 files |
 | 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 53 files |
-| 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 61 files |
+| 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 62 files |
 
 ## Home page (`home`, JS-TP-0002 rev A)
 
@@ -99,7 +99,7 @@ The landing page: a hero of copy and a drawing side by side, then the notepad se
 | 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 53 files |
 | 5 Stage | drawing, logo, picture | widest width | `--pp-stage-w` | src/styles/tokens/paper.css:149 | 540px | - |
 | 6 Lead | intro, paragraph | widest width | `--pp-lead-w` | src/styles/tokens/paper.css:168 | 600px | - |
-| 7 Actions | buttons | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, lab, read in 61 files |
+| 7 Actions | buttons | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, lab, read in 62 files |
 
 ## Blog post page (`blog-post`, JS-TP-0001 rev C)
 
@@ -201,7 +201,7 @@ The lab: a short head, the lab room drawing, then tools and templates as one car
 |---|---|---|---|---|---|---|
 | 1 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, learn-index, read in 5 files |
 | 2 Head | heading, intro | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, presentation, read in 33 files |
-| 2 Head | heading, intro | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, home, read in 61 files |
+| 2 Head | heading, intro | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, home, read in 62 files |
 | 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 44 files |
 | 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 44 files |
 | 6 Card | row, entry, panel | padding across | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, learn-article, read in 25 files |

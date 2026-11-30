@@ -1,6 +1,6 @@
 import { secureRng } from './deck';
 import { parseIntent, type HostMessage, type Intent } from './protocol';
-import { act, join, leave, setSettings, start, toLobby, viewFor, type Room } from './room';
+import { act, expire, join, leave, setSettings, start, toLobby, viewFor, type Room } from './room';
 import { Store, type Session, type SessionState } from './session';
 import { saveRoom } from './storage';
 import type { HostLink, Link } from './transport';
@@ -9,6 +9,9 @@ import type { HostLink, Link } from './transport';
 export class HostSession implements Session {
   private readonly store = new Store(true);
   private readonly links = new Map<string, Link>();
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  /** The moment of the game the clock is running on, so a view sent twice does not restart it. */
+  private armed: string | null = null;
 
   constructor(
     private readonly room: Room,
@@ -22,7 +25,24 @@ export class HostSession implements Session {
   get = (): SessionState => this.store.get();
   subscribe = (fn: () => void): (() => void) => this.store.subscribe(fn);
 
+  /** Start the clock for whoever is to act now, if the host set a limit. */
+  private clock(): void {
+    const g = this.room.game;
+    const seconds = g?.phase === 'react' ? this.room.settings.reactSeconds : this.room.settings.turnSeconds;
+    const moment = g && g.phase !== 'over' && seconds > 0 ? `${this.room.round}:${g.seq}:${g.phase}` : null;
+    if (moment === this.armed) return;
+    clearTimeout(this.timer);
+    this.armed = moment;
+    this.room.deadline = moment === null ? null : Date.now() + seconds * 1000;
+    if (moment === null) return;
+    this.timer = setTimeout(() => {
+      expire(this.room, secureRng);
+      this.publish();
+    }, seconds * 1000);
+  }
+
   private publish(notice: string | null = null): void {
+    this.clock();
     for (const [pid, guest] of this.links) guest.send({ t: 'view', view: viewFor(this.room, pid) } satisfies HostMessage);
     saveRoom(this.room);
     this.store.set({ view: viewFor(this.room, this.room.hostId), notice });
@@ -84,6 +104,10 @@ export class HostSession implements Session {
     this.mine({ t: 'choose', victim });
   }
 
+  yield(): void {
+    this.mine({ t: 'yield' });
+  }
+
   setSettings(next: unknown): void {
     setSettings(this.room, next);
     this.publish();
@@ -111,12 +135,14 @@ export class HostSession implements Session {
 
   leave(): void {
     for (const guest of this.links.values()) guest.send({ t: 'reject', reason: 'The host closed the room.' } satisfies HostMessage);
+    clearTimeout(this.timer);
     saveRoom(null);
     setTimeout(() => this.link.close(), 300);
     this.store.set({ status: 'closed', view: null });
   }
 
   dispose(): void {
+    clearTimeout(this.timer);
     this.link.close();
   }
 }

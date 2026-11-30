@@ -49,7 +49,7 @@ export default function Hand({ cards, picked, onPick, onDrop, active }: Props) {
         ))}
         {cards.length === 0 && <p className="pits-note">No cards in hand.</p>}
       </div>
-      {active && <p className="pits-note pits-hint">Drag a card onto a pit, or tap a card and then a pit.</p>}
+      {active && <p className="pits-note pits-hint">Drag a card onto a core, or tap a card and then a core.</p>}
       {held &&
         // On the body, not in the page: the page column is a size container, and a fixed box
         // inside one is placed against the column instead of the screen.

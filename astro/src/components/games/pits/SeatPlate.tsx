@@ -5,26 +5,30 @@ interface Props {
   seat: SeatView;
   at: readonly [number, number];
   you: boolean;
-  turn: boolean;
+  /** Set on the player the table is waiting on: what it is waiting on them for. */
+  badge?: string;
   lives: number;
+  /** Set while this player is taking a blast: the plate shakes and the lost life pops. */
+  hit?: 'late' | 'now';
 }
 
 /** A player's name plate at their side of the table: name, lives, and cards in hand. */
-export default function SeatPlate({ seat, at, you, turn, lives }: Props) {
+export default function SeatPlate({ seat, at, you, badge, lives, hit }: Props) {
   return (
     <div
       className="pits-plate"
       style={{ left: `${at[0]}%`, top: `${at[1]}%` }}
-      data-turn={turn || undefined}
+      data-turn={badge !== undefined || undefined}
       data-you={you || undefined}
+      data-hit={hit}
       data-out={seat.out || undefined}
       data-away={!seat.connected || undefined}
     >
-      {turn && <span className="pits-turn-badge">{you ? 'your turn' : 'to play'}</span>}
+      {badge && <span className="pits-turn-badge">{badge}</span>}
       <span className="pits-plate-name">
         {seat.name}
       </span>
-      {seat.out ? <span className="pits-tag">out</span> : <Lives left={seat.lives} of={lives} />}
+      {seat.out ? <span className="pits-tag">out</span> : <Lives left={seat.lives} of={lives} lost={hit !== undefined} />}
       {!seat.out && (
         <span className="pits-tag">
           {you ? 'you · ' : ''}

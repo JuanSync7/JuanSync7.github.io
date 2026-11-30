@@ -85,6 +85,10 @@ export class GuestSession implements Session {
     this.send({ t: 'choose', victim });
   }
 
+  yield(): void {
+    this.send({ t: 'yield' });
+  }
+
   setSettings(): void {}
   start(): void {}
   toLobby(): void {}

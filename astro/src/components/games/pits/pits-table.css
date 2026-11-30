@@ -133,29 +133,48 @@
 }
 
 .pits-pit-cards {
-  position: relative;
   display: block;
-  width: var(--pp-game-pit-card);
-  aspect-ratio: 5 / 7;
+  width: var(--pp-game-core);
+  aspect-ratio: 1;
 }
 
-.pits-pit-card,
-.pits-pit-empty {
-  position: absolute;
-  inset: 0;
+/* The reactor: ink on the table's ground, with its lit rods (and the whole vessel, once it is
+   one card from going) in the signal. */
+.pits-core {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.pits-pit-empty {
-  border: 1px dashed var(--pp-outline);
-  border-radius: var(--pp-radius-sm);
+.pits-core path,
+.pits-fx-burst path {
+  fill: none;
+  stroke: var(--pp-ink-strong);
+  stroke-width: var(--pp-game-core-line);
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
-.pits-pit-card:nth-child(2) {
-  transform: translate(var(--pp-game-pit-fan), calc(var(--pp-game-pit-fan) * -0.5));
+.pits-core .pits-core-line,
+.pits-fx-burst .pits-core-line {
+  fill: var(--pp-ground);
 }
 
-.pits-pit-card:nth-child(3) {
-  transform: translate(calc(var(--pp-game-pit-fan) * 2), calc(var(--pp-game-pit-fan) * -1));
+.pits-core .pits-core-hatch,
+.pits-core .pits-core-frame,
+.pits-fx-burst .pits-core-hatch {
+  stroke-width: var(--pp-game-core-hair);
+}
+
+.pits-core .pits-core-hot,
+.pits-fx-burst .pits-core-hot {
+  stroke: var(--pp-signal);
+}
+
+.pits-core .pits-core-solid,
+.pits-fx-burst .pits-core-solid {
+  fill: var(--pp-signal);
 }
 
 .pits-pit-total {
@@ -174,7 +193,7 @@
 .pits-pit:not(:disabled) .pits-pit-cards {
   outline: var(--pp-game-ring) solid var(--pp-outline);
   outline-offset: var(--pp-game-ring);
-  border-radius: var(--pp-radius-sm);
+  border-radius: var(--pp-radius-md);
 }
 
 .pits-pit[data-fate='hit'] .pits-pit-cards,
@@ -395,5 +414,229 @@
 @media (prefers-reduced-motion: reduce) {
   .pits-turn-mark {
     animation: none;
+  }
+}
+
+/* A run of meltdowns is called out above the table. */
+.pits-chain {
+  align-self: center;
+  padding: var(--hf-space-1) var(--hf-space-4);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  font-weight: var(--pp-w-title);
+}
+
+/* A core at 21, waiting for someone to be named, beats. */
+.pits-pit[data-full] .pits-core {
+  animation: pits-beat var(--pp-game-turn-beat) ease-in-out infinite;
+}
+
+/* A core goes: rings swell out of it as it powers up, the word names what happened, a bolt
+   carries the blast to the player who pays (moved in StageFx), and it bursts on them. */
+.pits-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pits-fx > * {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.pits-fx-ring {
+  width: var(--pp-game-core);
+  height: var(--pp-game-core);
+  border: var(--pp-game-ring) solid var(--pp-signal);
+  border-radius: var(--hf-radius-pill);
+  opacity: 0;
+  animation: pits-power var(--pp-game-fx-power) ease-out both;
+}
+
+.pits-fx-ring-2 {
+  animation-delay: calc(var(--pp-game-fx-power) / 3);
+}
+
+@keyframes pits-power {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+.pits-fx-word {
+  padding: 0 var(--hf-space-2);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-fx-word);
+  font-weight: var(--pp-w-title);
+  white-space: nowrap;
+  animation: pits-word var(--pp-game-fx-blast-at) ease-out both;
+}
+
+@keyframes pits-word {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  25%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -160%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -200%) scale(1);
+  }
+}
+
+.pits-fx-bolt {
+  width: var(--pp-game-bolt);
+  height: var(--pp-game-bolt);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  opacity: 0;
+}
+
+.pits-fx-burst {
+  width: var(--pp-game-blast);
+  height: var(--pp-game-blast);
+  opacity: 0;
+  animation: pits-burst var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
+}
+
+@keyframes pits-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(-20deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.3) rotate(10deg);
+  }
+}
+
+/* The player who takes the blast: their plate shakes and the lost life pops as it goes out. */
+.pits-plate[data-hit] {
+  animation: pits-shake var(--pp-game-fx-blast) ease-in-out var(--pp-game-fx-blast-at) both;
+}
+
+.pits-plate[data-hit='now'],
+.pits-plate[data-hit='now'] .pits-life[data-lost] {
+  animation-delay: var(--pp-game-fx-bolt);
+}
+
+@keyframes pits-shake {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  20% {
+    transform: translate(-58%, -50%) rotate(-3deg);
+  }
+  40% {
+    transform: translate(-42%, -50%) rotate(3deg);
+  }
+  60% {
+    transform: translate(-55%, -50%) rotate(-2deg);
+  }
+  80% {
+    transform: translate(-46%, -50%) rotate(1deg);
+  }
+}
+
+.pits-life[data-lost] {
+  animation: pits-life-out var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
+}
+
+@keyframes pits-life-out {
+  0% {
+    background: var(--pp-signal);
+    transform: scale(1);
+  }
+  40% {
+    background: var(--pp-signal);
+    transform: scale(2.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* The turn timer: a track that empties, by transform, and the seconds left. */
+.pits-timer {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--hf-space-3);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  color: var(--pp-ink-strong);
+}
+
+.pits-timer-track {
+  width: min(var(--pp-game-timer-w), 50vw);
+  height: var(--pp-game-timer-h);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--hf-radius-pill);
+  overflow: hidden;
+}
+
+.pits-timer-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--pp-ink-muted);
+  transform-origin: left center;
+  animation: pits-run-down linear both;
+}
+
+.pits-timer[data-low] .pits-timer-bar {
+  background: var(--pp-signal);
+}
+
+.pits-timer[data-low] b {
+  color: var(--pp-signal-text);
+}
+
+@keyframes pits-run-down {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-fx-ring,
+  .pits-fx-bolt,
+  .pits-pit[data-full] .pits-core,
+  .pits-plate[data-hit],
+  .pits-life[data-lost] {
+    animation: none;
+  }
+
+  .pits-fx-word,
+  .pits-fx-burst {
+    animation: none;
+    opacity: 1;
   }
 }

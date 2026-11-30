@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, LIMITS, type Card, type LogEntry, type Phase, type Pit, type PlayerStats, type Settings } from './types';
+import { DEFAULT_SETTINGS, LIMITS, type Card, type LogEntry, type Phase, type Pit, type PlayerStats, type Reaction, type Settings } from './types';
 import { minDecks } from './deck';
 
 /** What one seat is allowed to know: its own hand, and only the size of everyone else's. */
@@ -25,9 +25,15 @@ export interface TableView {
   discardCount: number;
   shoeSize: number;
   shuffles: number;
+  /** Meltdowns on back-to-back turns so far. */
+  chain: number;
+  /** Milliseconds the player to act had left when this view was sent, or null with no timer. */
+  timeLeft: number | null;
   turn: string | null;
   phase: Phase;
   chooser: string | null;
+  /** The meltdown in flight. `yielded` is only ever true in the view of the player it is aimed at. */
+  react: Reaction | null;
   loser: string | null;
   winner: string | null;
   log: LogEntry[];
@@ -46,6 +52,7 @@ export type Intent =
   | { t: 'hello'; pid: string; name: string }
   | { t: 'play'; card: string; pit: string; ace: 1 | 11 }
   | { t: 'choose'; victim: string }
+  | { t: 'yield' }
   | { t: 'leave' };
 
 export type HostMessage = { t: 'view'; view: RoomView } | { t: 'reject'; reason: string } | { t: 'error'; message: string };
@@ -61,6 +68,7 @@ export function parseIntent(u: unknown): Intent | null {
   if (u.t === 'play' && shortText(u.card, 12) && shortText(u.pit, 40))
     return { t: 'play', card: u.card, pit: u.pit, ace: u.ace === 11 ? 11 : 1 };
   if (u.t === 'choose' && shortText(u.victim, 40)) return { t: 'choose', victim: u.victim };
+  if (u.t === 'yield') return { t: 'yield' };
   if (u.t === 'leave') return { t: 'leave' };
   return null;
 }
@@ -100,6 +108,8 @@ export function cleanSettings(u: unknown): Settings {
     shoe: s.shoe === 'cut' ? 'cut' : 'empty',
     end: s.end === 'last-standing' ? 'last-standing' : 'first-out',
     aceHigh: s.aceHigh !== false,
+    turnSeconds: LIMITS.timers.find((t) => t === s.turnSeconds) ?? DEFAULT_SETTINGS.turnSeconds,
+    reactSeconds: LIMITS.reactions.find((t) => t === s.reactSeconds) ?? DEFAULT_SETTINGS.reactSeconds,
   };
 }
 

@@ -1,4 +1,4 @@
-/** 21 Pits: the shapes shared by the rules engine, the room and the table. */
+/** Meltdown: the shapes shared by the rules engine, the room and the table. */
 
 export type Suit = 'S' | 'H' | 'D' | 'C';
 export type Rank = 'A' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'J' | 'Q' | 'K';
@@ -56,6 +56,10 @@ export interface Settings {
   end: EndMode;
   /** An ace may be played as 11 as well as 1. */
   aceHigh: boolean;
+  /** Seconds a player has to act before the table acts for them; 0 is no limit. */
+  turnSeconds: number;
+  /** Seconds a player has to pass a meltdown on before it lands on them. */
+  reactSeconds: number;
 }
 
 export const LIMITS = {
@@ -66,6 +70,9 @@ export const LIMITS = {
   seatsPerDeck: 6,
   hand: 4,
   target: 21,
+  /** The turn timers a host may pick from, in seconds. */
+  timers: [0, 15, 30, 60],
+  reactions: [5, 8, 12],
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -75,9 +82,11 @@ export const DEFAULT_SETTINGS: Settings = {
   shoe: 'empty',
   end: 'first-out',
   aceHigh: true,
+  turnSeconds: 0,
+  reactSeconds: 8,
 };
 
-export type LogKind = 'play' | 'twentyone' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left';
+export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left' | 'timeout';
 
 export interface LogEntry {
   n: number;
@@ -89,7 +98,16 @@ export interface LogEntry {
   total?: number;
 }
 
-export type Phase = 'play' | 'choose' | 'over';
+export type Phase = 'play' | 'choose' | 'react' | 'over';
+
+/** A meltdown in flight: the pit that reached 21, who it is aimed at, and who aimed it. */
+export interface Reaction {
+  victim: string;
+  by: string;
+  pit: string;
+  /** The victim has decided to take it. It still lands only when the clock runs out. */
+  yielded: boolean;
+}
 
 export interface GameState {
   settings: Settings;
@@ -104,9 +122,12 @@ export interface GameState {
   phase: Phase;
   /** The player choosing who pays for a 21 on a shared pit. */
   chooser: string | null;
+  react: Reaction | null;
   loser: string | null;
   winner: string | null;
   shuffles: number;
+  /** Exact 21s on back-to-back turns: one meltdown tends to set off the next. */
+  chain: number;
   log: LogEntry[];
   seq: number;
 }
