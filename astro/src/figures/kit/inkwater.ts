@@ -22,16 +22,18 @@ export function ripples(k: Ink, rng: Rng, x0: number, x1: number, y0: number, y1
   }
 }
 
-/** A person `tall` high with seat or feet at (x, y), facing `dir`: a soft robe under a crisp
- *  hat. The robe is one bowed brush stroke, heavy at the hem and lifting off at the neck, its
- *  edges wobbling as a brush does, so the body is never angular. The head is a touch of the
- *  brush. The hat is a solid, angular cone (Juan preferred it to a brushed one, 30 November
- *  2026). A seated figure is the same, shorter. Returns where the hands are. */
+/** A person `tall` high with seat or feet at (x, y), facing `dir`, standing or sitting
+ *  straight: a robe that narrows from the hem and rounds over at the shoulders, a touch of
+ *  the brush for the head, and a solid, angular cone of a hat sitting on it (Juan's choices,
+ *  30 November 2026). A seated figure is the same, shorter. Returns where the hands are. */
 function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated: boolean): Pt {
   const body = (seated ? 0.42 : 0.72) * tall;
-  const neck: Pt = [x + dir * 0.08 * tall, y - body];
-  const robe: Pt[] = sample(6, (v) => [x + dir * (0.08 * v - Math.sin(v * Math.PI) * 0.05) * tall, y - body * v]);
-  k.stroke(robe, (seated ? 0.4 : 0.3) * tall, (v) => 1 - 0.6 * v, 0.4, x);
+  const neck: Pt = [x + dir * 0.04 * tall, y - body];
+  // Straight-backed. The robe narrows from hem to shoulders and then rounds over into the
+  // neck, so the shoulders are a curve, not a cut corner.
+  const robe: Pt[] = sample(12, (v) => [x + (neck[0] - x) * v, y - body * v]);
+  const shape = (v: number): number => (1 - 0.5 * v) * Math.min(1, Math.sqrt((1 - v) * 5));
+  k.stroke(robe, (seated ? 0.4 : 0.3) * tall, shape, 0.08, x);
   const head: Pt = [neck[0] + dir * 0.01 * tall, neck[1] - 0.06 * tall];
   k.dab(head[0], head[1], 0.065 * tall, 0.06 * tall, dir * 0.4);
   // The hat is the one crisp, angular shape: a solid cone whose brim sits down on the head.

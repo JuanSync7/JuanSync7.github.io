@@ -64,8 +64,8 @@ the seed sheet.
   in front, clear of the ponds. Trees on the bank are small and scattered at random, in mixed groves.
 - **A bonsai stands on its stone table** on flat ground, never on a rock (`tableBonsai` is the only way
   to draw one). *Checked.*
-- **People are simple.** A soft robe in one bowed brush stroke (never angular), a touch for the
-  head, and a crisp, solid conical hat sitting on the head.
+- **People are simple.** Straight-backed: a robe that narrows from the hem and rounds over at the
+  shoulders (no cut corners), a touch for the head, and a crisp, solid conical hat sitting on the head.
 - **Clouds are lines** of varied length and thickness, each far longer than it is thick. No curls,
   scroll clouds, ovals or soft banks. They are used sparingly in the open sky (most of it is empty),
   and a few lines may lie round a mountain's top as cloud. Fog crosses the far ranges and thin mist the near ones. *Checked.*
