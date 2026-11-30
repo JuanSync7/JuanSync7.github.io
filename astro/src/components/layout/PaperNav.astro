@@ -127,6 +127,8 @@ const { current } = Astro.props;
         if (open) li.removeAttribute('data-dismissed');
         report(li);
       }
+      // A window made narrow, or a pointer that stops hovering, closes the hover panel with no pointer event.
+      wide.addEventListener('change', function () { items.forEach(report); }, { signal: ac.signal });
       items.forEach(function (li) {
         var chev = li.querySelector('.chev');
         chev.addEventListener('click', function () {
