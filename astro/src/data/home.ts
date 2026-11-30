@@ -4,6 +4,7 @@
  * and Experience come from profile.ts, generated from the CV, so edit those in the career repo.
  */
 
+import { LIBRARY } from './library';
 import { PROFILE } from './profile';
 
 export interface Principle {
@@ -187,12 +188,35 @@ export const CONTACT_SECTION = {
   body: 'Happy to talk agentic systems, LLM platforms, or getting AI past an IT security review.',
 } as const;
 
+/** One row of a header menu: where it goes and a plain line on what is there. */
+export interface HeaderMenuItem {
+  readonly label: string;
+  readonly href: string;
+  readonly note: string;
+}
+
+/** A page in the header. Its own address stays a real link; a `menu` adds a panel of further pages under it. */
+export interface HeaderLink {
+  readonly label: string;
+  readonly href: string;
+  readonly menu?: readonly HeaderMenuItem[];
+}
+
 /** The header carries the pages; the footer carries every destination, grouped. */
-export const HEADER_LINKS = [
+export const HEADER_LINKS: readonly HeaderLink[] = [
   { label: 'About', href: '/about/' },
   { label: 'Work', href: '/#work' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'Library', href: '/library/' },
+  {
+    label: LIBRARY.label,
+    href: LIBRARY.href,
+    menu: [
+      { label: 'Library', href: LIBRARY.href, note: 'Every post and guide on one shelf.' },
+      { label: 'Lessons', href: LIBRARY.lessons, note: 'What each piece of work taught me, by category.' },
+      { label: 'Field guides', href: LIBRARY.articles, note: 'Long explainers on inference, silicon and agents.' },
+      { label: 'Playbooks', href: '/playbooks/', note: 'How the agents I work with do each kind of work.' },
+    ],
+  },
   { label: 'Lab', href: '/lab/' },
   { label: 'Vault', href: '/vault/' },
-] as const;
+];
