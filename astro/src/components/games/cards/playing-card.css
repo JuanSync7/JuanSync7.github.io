@@ -65,8 +65,9 @@
   fill: var(--pp-ink-strong);
 }
 
-.pc-rank.pc-accent {
-  fill: var(--pp-signal-text);
+.pc .pc-rank.pc-accent {
+  fill: var(--pp-signal);
+  stroke: none;
 }
 
 .pc-rank-big {

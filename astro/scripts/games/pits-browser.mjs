@@ -30,6 +30,12 @@ const [host, ...guests] = pages;
 const shot = (page, name) => page.locator('.game-board').screenshot({ path: `${OUT}/${name}.png` });
 
 await host.goto(`${URL_}/games/pits/`);
+// The rulebook opens over the page and closes again.
+await host.getByRole('button', { name: 'How to play' }).click();
+if (!(await host.locator('dialog.game-manual[open]').count())) problems.push('the rulebook did not open');
+await host.screenshot({ path: `${OUT}/0-rules.png` });
+await host.getByRole('button', { name: 'Close the rules' }).click();
+if (await host.locator('dialog.game-manual[open]').count()) problems.push('the rulebook did not close');
 await host.getByPlaceholder('Name at the table').fill('Host');
 await shot(host, '1-door');
 await host.getByRole('button', { name: 'Create room' }).click();
@@ -57,6 +63,8 @@ if (guests[1]) await shot(guests[1], '3-table-dark');
 
 let moves = 0;
 let reloaded = false;
+let drags = 0;
+let dragShot = false;
 for (; moves < 400; moves++) {
   if (await host.locator('.pits-verdict[role="status"]').count()) break;
   let acted = false;
@@ -69,12 +77,31 @@ for (; moves < 400; moves++) {
     }
     const card = p.locator('.pits-hand-card:not([disabled])');
     if (!(await card.count())) continue;
-    await card.nth(moves % (await card.count())).click();
-    const ace = p.locator('.pits-ace button');
-    if ((await ace.count()) && moves % 2) await ace.nth(1).click();
-    if (moves === 3) await shot(p, '4-card-picked');
-    const pits = p.locator('.pits-pit:not([disabled])');
-    await pits.nth((moves * 7) % (await pits.count())).click();
+    const pick = card.nth(moves % (await card.count()));
+    if (moves % 3 === 0) {
+      // Every third move is a drag: carry the card to a pit and let go over it.
+      const all = p.locator('.pits-pit');
+      const target = all.nth((moves * 7) % (await all.count()));
+      await target.scrollIntoViewIfNeeded();
+      const from = await pick.boundingBox();
+      const to = await target.locator('.pits-pit-cards').boundingBox();
+      if (!from || !to) continue;
+      await p.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+      await p.mouse.down();
+      await p.mouse.move(from.x + from.width / 2, from.y - 30, { steps: 4 });
+      await p.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+      if (!dragShot) {
+        dragShot = true;
+        await p.screenshot({ path: `${OUT}/4-dragging.png` });
+      }
+      await p.mouse.up();
+      drags += 1;
+    } else {
+      await pick.click();
+      if (moves === 4) await shot(p, '4-card-picked');
+      const pits = p.locator('.pits-pit:not([disabled])');
+      await pits.nth((moves * 7) % (await pits.count())).click();
+    }
     acted = true;
     break;
   }
@@ -101,7 +128,8 @@ const scores = await Promise.all(
   pages.map((p) => p.locator('.pits-score tbody tr').evaluateAll((rows) => rows.map((r) => [...r.querySelectorAll('td')].slice(0, 5).map((c) => c.textContent?.trim()).join(' ')).join(' | '))),
 );
 if (new Set(scores).size !== 1) problems.push(`the players do not see the same score: ${scores.join(' // ')}`);
-console.log(`pits browser: ${moves} moves, round ${over ? 'ended' : 'did not end'}`);
+console.log(`pits browser: ${moves} moves (${drags} by drag), round ${over ? 'ended' : 'did not end'}`);
+if (!drags) problems.push('no card was played by dragging');
 console.log(scores[0]);
 await browser.close();
 for (const p of problems) console.error(`pits browser: FAILED - ${p}`);

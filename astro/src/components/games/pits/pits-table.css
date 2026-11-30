@@ -263,6 +263,10 @@
   color: var(--pp-ink-strong);
 }
 
+.pits-score .pits-life-row {
+  flex-wrap: nowrap;
+}
+
 .pits-score caption {
   padding-bottom: var(--hf-space-2);
   font-family: var(--pp-mono);
@@ -319,5 +323,77 @@
 @media (prefers-reduced-motion: reduce) {
   .pits-hand-card {
     transition: none;
+  }
+}
+
+/* Dragging a card: the card in the hand fades, a copy follows the pointer (moved by transform
+   only), and the pit under it is ringed in the signal. The page must not scroll under a finger
+   that is carrying a card. */
+.pits-hand[data-active] .pits-hand-card {
+  touch-action: none;
+  cursor: grab;
+}
+
+.pits-hand-card[data-held] {
+  opacity: 0.3;
+}
+
+.pits-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--hf-z-overlay);
+  width: var(--pp-game-hand-card);
+  pointer-events: none;
+}
+
+.pits-pit[data-over] .pits-pit-cards {
+  outline-color: var(--pp-signal);
+  outline-width: calc(var(--pp-game-ring) * 2);
+}
+
+.pits-hint {
+  text-align: center;
+}
+
+/* Whose turn: a beating marker on that player's edge of the table, and a badge on their plate. */
+.pits-turn-mark {
+  position: absolute;
+  width: var(--pp-game-turn-mark);
+  height: var(--pp-game-turn-mark);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  transform: translate(-50%, -50%);
+  animation: pits-beat var(--pp-game-turn-beat) ease-in-out infinite;
+}
+
+@keyframes pits-beat {
+  50% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+}
+
+.pits-turn-badge {
+  padding: 0 var(--hf-space-2);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-plate-tag);
+  font-weight: var(--pp-w-title);
+  white-space: nowrap;
+}
+
+.pits-turn[data-mine] {
+  align-self: center;
+  padding: var(--hf-space-2) var(--hf-space-4);
+  border: 1px solid var(--pp-signal);
+  border-radius: var(--hf-radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-turn-mark {
+    animation: none;
   }
 }

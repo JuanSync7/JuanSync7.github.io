@@ -207,7 +207,7 @@
   --pp-foot-mark-h: 40px;
   --pp-foot-brand-w: 340px;
   /* The site search: the field in the bar, and the sheet it opens under the bar. */
-  --pp-search-field-w: 148px;
+  --pp-search-field-w: 116px;
   --pp-search-w: 640px;
   --pp-search-top: calc(var(--pp-nav-h) + var(--hf-space-4));
   --pp-search-list-h: min(56vh, 480px);

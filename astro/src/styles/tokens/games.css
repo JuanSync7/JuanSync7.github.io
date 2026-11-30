@@ -27,6 +27,12 @@
   --pp-game-hand-lift: -14px;
   --pp-game-life: 9px;
   --pp-game-ring: 2px;
+  /* Whose turn it is: a marker on that player's edge of the table, beating slowly. */
+  --pp-game-turn-mark: clamp(10px, 3cqw, 18px);
+  --pp-game-turn-beat: 1.4s;
+  --pp-game-manual-w: 620px;
+  --pp-game-manual-h: 86vh;
+  --pp-game-veil: 55%;
   --pp-game-code: clamp(40px, 12vw, 72px);
   --pp-game-panel-w: 520px;
   --pp-game-board-min: 60vh;

@@ -6,8 +6,8 @@ export const TABLE = { centre: 50, apothem: 33, skirt: 2.6, seat: 44, pit: 24, m
 export interface TableLayout {
   sides: number;
   marks: Mark[];
-  /** Where each seat's name plate and pit stand, in play order from the bottom, clockwise. */
-  seats: { plate: Pt; pit: Pt }[];
+  /** Where each seat's name plate and pit stand, and the middle of its table edge, in play order from the bottom, clockwise. */
+  seats: { plate: Pt; pit: Pt; mark: Pt }[];
   /** The draw pile and the two shared pits. */
   deck: Pt;
   middle: [Pt, Pt];
@@ -59,7 +59,7 @@ export function tableLayout(players: number): TableLayout {
     const [px, py] = at(deg, TABLE.seat);
     // A name plate at the far left or right stays on the sheet.
     const plate: Pt = [Math.min(100 - TABLE.plateMin, Math.max(TABLE.plateMin, px)), py];
-    return { plate, pit: at(deg, TABLE.pit) };
+    return { plate, pit: at(deg, TABLE.pit), mark: at(deg, TABLE.apothem) };
   });
   return {
     sides,

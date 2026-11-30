@@ -20,6 +20,7 @@ export default function SeatPlate({ seat, at, you, turn, lives }: Props) {
       data-out={seat.out || undefined}
       data-away={!seat.connected || undefined}
     >
+      {turn && <span className="pits-turn-badge">{you ? 'your turn' : 'to play'}</span>}
       <span className="pits-plate-name">
         {seat.name}
       </span>
