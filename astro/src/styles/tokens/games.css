@@ -13,10 +13,9 @@
 
   /* The table: its widest, a card lying on it, and how far a played card slides off the last. */
   --pp-game-table-max: 880px;
-  --pp-game-pit-card: 5.4cqw;
   /* A reactor core on the table, and the blast when one goes. */
   --pp-game-core: 13.5cqw;
-  --pp-game-yard-card: 5.6cqw;
+  --pp-game-yard-card: 4.2cqw;
   --pp-game-drain: 1.6s;
   /* The plant's drawing: its three line weights, how strongly the fluid shows in a vessel (and
      in one that is three or fewer from going), the beacon, and the paper behind a name tag. */

@@ -19,8 +19,9 @@ export function useBlast(log: readonly LogEntry[]): Blast | null {
   const seen = useRef<number | null>(null);
   const [blast, setBlast] = useState<Blast | null>(null);
 
+  // Keyed on the newest entry, not on the list: the host's own list grows in place.
+  const newest = log[log.length - 1]?.n ?? 0;
   useEffect(() => {
-    const newest = log[log.length - 1]?.n ?? 0;
     const since = seen.current;
     seen.current = newest;
     if (since === null || newest < since) return;
@@ -30,7 +31,7 @@ export function useBlast(log: readonly LogEntry[]): Blast | null {
     const word = fresh.some((e) => e.kind === 'bust') ? 'OVERLOAD' : went ? 'MELTDOWN' : null;
     if (landed?.pit && landed.target) setBlast({ n: landed.n, pit: landed.pit, word, victim: landed.target });
     else if (went?.pit) setBlast({ n: went.n, pit: went.pit, word: 'MELTDOWN', victim: null });
-  }, [log]);
+  }, [log, newest]);
 
   useEffect(() => {
     if (!blast) return;

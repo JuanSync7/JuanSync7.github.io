@@ -93,17 +93,25 @@
   animation: pits-beat var(--pp-game-fx-bolt) ease-in-out infinite;
 }
 
-.pits-plate,
-.pits-deck,
-.pits-yard-card {
+/* A name tag hangs over its reactor. */
+.pits-plate {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -100%);
 }
 
-/* A name tag hangs over its reactor; the deck stands on the fuel store's roof. */
-.pits-plate,
+/* The top card of the deck lies flat on the stack in the fuel store's cradle: the card is laid
+   on the ground plane of the drawing (a 2:1 isometric), its width along one ground axis and its
+   length along the other. */
 .pits-deck {
-  transform: translate(-50%, -100%);
+  position: absolute;
+  transform: translate(-50%, -50%) matrix(0.7071, 0.3536, -0.7071, 0.3536, 0, 0);
+  pointer-events: none;
+}
+
+.pits-deck svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .pits-plate {
@@ -179,8 +187,7 @@
 }
 
 /* A reactor takes a card anywhere on it. Its foot is ringed when a card may be played there. */
-.pits-pit,
-.pits-yard {
+.pits-pit {
   position: absolute;
   padding: 0;
   border: 0;
@@ -189,8 +196,7 @@
   cursor: pointer;
 }
 
-.pits-pit:disabled,
-.pits-yard:disabled {
+.pits-pit:disabled {
   cursor: default;
 }
 
@@ -207,28 +213,28 @@
   border-color: var(--pp-outline);
 }
 
-/* A courtyard is a square on the ground: turned and flattened, it is the isometric rhombus the
-   drawing shows, so a card dropped anywhere on its paving lands. */
-.pits-yard {
-  aspect-ratio: 1;
-  border: var(--pp-game-ring) solid transparent;
-  transform: translate(-50%, -50%) scaleY(0.5) rotate(45deg);
+/* On a reactor's foot: the last card played into it, and its gauge. */
+.pits-readout {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--hf-space-1);
+  transform: translate(-50%, 35%);
 }
 
-.pits-yard:not(:disabled) {
-  border-color: var(--pp-outline);
+.pits-deck-count {
+  bottom: auto;
+  transform: translate(-50%, 120%);
 }
 
-.pits-yard-card {
+.pits-last-card {
   width: var(--pp-game-yard-card);
-  pointer-events: none;
 }
 
 /* The gauge on a reactor's foot: the core's total out of 21. */
 .pits-gauge {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
   padding: 0 var(--hf-space-1);
   border: 1px solid var(--pp-ink-strong);
   border-radius: var(--hf-radius-sm);
@@ -238,7 +244,6 @@
   font-weight: var(--pp-w-title);
   line-height: var(--nt-lh-heading);
   white-space: nowrap;
-  transform: translate(-50%, 35%);
 }
 
 .pits-gauge small {
@@ -255,15 +260,11 @@
 .pits-pit[data-fate='hit'] .pits-pit-ring,
 .pits-pit[data-fate='bust'] .pits-pit-ring,
 .pits-pit[data-full] .pits-pit-ring,
-.pits-pit[data-over] .pits-pit-ring,
-.pits-yard[data-fate='hit'],
-.pits-yard[data-fate='bust'],
-.pits-yard[data-over] {
+.pits-pit[data-over] .pits-pit-ring {
   border-color: var(--pp-signal);
 }
 
-.pits-pit[data-fate='bust'] .pits-pit-ring,
-.pits-yard[data-fate='bust'] {
+.pits-pit[data-fate='bust'] .pits-pit-ring {
   border-style: dashed;
 }
 
@@ -296,11 +297,6 @@
 
 .pits-fx-burst .pits-core-solid {
   fill: var(--pp-signal);
-}
-
-.pits-deck {
-  width: var(--pp-game-pit-card);
-  color: var(--pp-ink-strong);
 }
 
 .pits-shoe {

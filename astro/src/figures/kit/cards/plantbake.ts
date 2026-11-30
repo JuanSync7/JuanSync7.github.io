@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import { bake } from '../drawing/monodraw';
 import { Sketch, type V3 } from '../drawing/monoline';
-import { CORE, YARD } from './plantparts';
+import { CORE, DECK } from './plantparts';
 import { plantScene } from './plantscene';
 import type { CoreSpot, PlantSheet, Pt, Weight } from './plantsheet';
 
@@ -134,11 +134,10 @@ export function bakePlant(players: number): PlantSheet {
       )
       .join('');
   const top = CORE.foot + CORE.h;
-  const spot = (c: { core: V3; yard: V3 }): CoreSpot => ({
-    floor: put(c.core, CORE.foot),
-    top: put(c.core, top),
-    tag: put(c.core, top + 2.6),
-    yard: put(c.yard, 0.12),
+  const spot = (core: V3): CoreSpot => ({
+    floor: put(core, CORE.foot),
+    top: put(core, top),
+    tag: put(core, top + 2.6),
   });
   const [a, b] = points.shared;
   return {
@@ -146,10 +145,10 @@ export function bakePlant(players: number): PlantSheet {
     lines: { edge: path('edge'), soft: path('soft'), faint: path('faint') },
     vessel: r2(CORE.r * scale),
     foot: r2(CORE.footR * scale),
-    yard: r2(YARD * 2 * scale),
+    deck: [r2(DECK.w * scale), r2(DECK.l * scale)],
     seats: points.seats.map(spot),
     shared: [spot(a), spot(b)],
-    store: put(points.store, 4.5),
+    store: put(points.store, DECK.top),
     control: put(points.control, 2),
     beacon: put(points.beacon, points.beacon[1]),
   };

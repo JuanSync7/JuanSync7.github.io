@@ -35,38 +35,39 @@ export function Fluid({ total, spot, r }: { total: number; spot: CoreSpot; r: nu
   );
 }
 
-/** One core: a reactor and its courtyard. The gauge on the reactor's foot reads the core's total
- *  (21 breaks it) and the last card played lies in the courtyard. Both the reactor and the
- *  courtyard take a card, by a tap or a drop. With a card picked the gauge says what that card
- *  would make of the core. */
+/** One core: a reactor. Cards go into the reactor itself, by a tap or a drop. On its foot the
+ *  last card played stands beside the gauge, which reads the core's total (21 breaks it). With a
+ *  card picked the gauge says what that card would make of the core. */
 export default function PitSlot({ pit, name, spot, sheet, after, onPlay }: Props) {
   const fate = after === null ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
   const label = `${name}: ${pit.total}${after === null ? '' : `. Your card would make ${after}${fate === 'hit' ? ', a meltdown' : fate === 'bust' ? ', an overload' : ''}`}`;
   const last = pit.cards[pit.cards.length - 1];
-  const shared = { 'data-pit': pit.id, 'data-fate': fate, disabled: after === null, onClick: onPlay } as const;
   const [x, top, floor] = [spot.floor[0], spot.top[1], spot.floor[1]];
   return (
-    <>
-      <button type="button" className="pits-yard" style={{ left: cqw(spot.yard[0]), top: cqw(spot.yard[1]), width: cqw(sheet.yard) }} tabIndex={-1} aria-hidden="true" {...shared} />
-      {last && (
-        <span className="pits-yard-card" style={{ left: cqw(spot.yard[0]), top: cqw(spot.yard[1]) }}>
-          <PlayingCard compact card={last} />
-        </span>
-      )}
-      <button
-        type="button"
-        className="pits-pit"
-        style={{ left: cqw(x - sheet.foot), top: cqw(top - sheet.vessel / 2), width: cqw(sheet.foot * 2), height: cqw(floor - top + sheet.vessel / 2 + sheet.foot / 2) }}
-        data-full={pit.total === LIMITS.target || undefined}
-        aria-label={label}
-        {...shared}
-      >
-        <span className="pits-pit-ring" style={{ height: cqw(sheet.foot) }} />
+    <button
+      type="button"
+      className="pits-pit"
+      style={{ left: cqw(x - sheet.foot), top: cqw(top - sheet.vessel / 2), width: cqw(sheet.foot * 2), height: cqw(floor - top + sheet.vessel / 2 + sheet.foot / 2) }}
+      data-pit={pit.id}
+      data-fate={fate}
+      data-shared={pit.owner === null || undefined}
+      data-full={pit.total === LIMITS.target || undefined}
+      disabled={after === null}
+      onClick={onPlay}
+      aria-label={label}
+    >
+      <span className="pits-pit-ring" style={{ height: cqw(sheet.foot) }} />
+      <span className="pits-readout">
+        {last && (
+          <span className="pits-last-card">
+            <PlayingCard compact card={last} />
+          </span>
+        )}
         <span className="pits-gauge">
           {after === null ? pit.total : <em>→ {after}</em>}
           <small>{pit.owner === null ? ' shared' : `/${LIMITS.target}`}</small>
         </span>
-      </button>
-    </>
+      </span>
+    </button>
   );
 }

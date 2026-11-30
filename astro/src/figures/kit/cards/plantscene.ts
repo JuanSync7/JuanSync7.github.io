@@ -6,29 +6,26 @@ import {
   coolingPond,
   coolingTower,
   CORE,
-  courtyard,
   fuelStore,
   office,
   reactor,
   silos,
   switchyard,
   wastePlant,
-  YARD,
 } from './plantparts';
 
 /** The plant for a number of players: where everything stands, and the pipes that join it.
  *  The site is a round slab inside a fence. The control room, the fuel store and the two shared
- *  reactors stand in the middle; the players' reactors stand in a ring round them, each with a
- *  courtyard; scenery fills the gaps between players; a ring main with a feed to every reactor
+ *  reactors stand in the middle; the players' reactors stand in a ring round them; scenery fills the gaps between players; a ring main with a feed to every reactor
  *  and every building makes one system of it. */
 
-export const SITE = { fence: 33.6, ring: 21, main: 15.6, shared: 8.6, scenery: 27.2 } as const;
+export const SITE = { fence: 31.5, ring: 21, main: 15.6, shared: 9.2, scenery: 27.2 } as const;
 
 /** Points of the plant the game hangs things on, in the scene's metres. */
 export interface PlantPoints {
-  /** Each player's reactor (the middle of its floor) and courtyard. */
-  seats: { core: V3; yard: V3 }[];
-  shared: [{ core: V3; yard: V3 }, { core: V3; yard: V3 }];
+  /** The middle of each reactor's floor: the players', then the two shared ones. */
+  seats: V3[];
+  shared: [V3, V3];
   store: V3;
   control: V3;
   beacon: V3;
@@ -47,25 +44,15 @@ const FRONT = 45;
 
 const rad = (deg: number): number => (deg * Math.PI) / 180;
 
-/** A reactor, its feed pipe leaving square toward the ring main, and its courtyard. The courtyard
- *  is square to the site (so it draws as a true isometric rhombus) and stands on whichever side
- *  of the vessel faces the viewer most: outward for the front of the site, along the ring for the
- *  rest. A card lying in it is never hidden behind the vessel, and no two courtyards share a gap. */
+/** A reactor and its feed pipe, which leaves square toward the ring main. The vessel is drawn in
+ *  a frame turned to its feed, so the box the clash check gives it is square to the pipe. */
 function plot(k: Sketch, name: string, at: V3, deg: number, shared: boolean): V3 {
-  const turn = ((deg % 360) + 360) % 360;
-  const toward = !shared && turn <= 90 ? deg : turn > 90 && turn <= 225 ? deg - 90 : deg + 90;
-  const [c, n] = [Math.cos(rad(toward)), Math.sin(rad(toward))];
-  // A square reaches further along a diagonal than along its sides.
-  const off = CORE.footR + 0.3 + YARD * (Math.abs(c) + Math.abs(n));
-  const yard: V3 = [at[0] + c * off, 0, at[2] + n * off];
   const out = shared ? 1 : -1;
-  // The vessel is drawn in a frame turned to its feed, so the box the clash check gives it is square to the pipe.
   k.at(at, -rad(deg), () => {
     reactor(k, name, [0, 0, 0], shared);
     k.object(name, () => pipe(k, [0, 0, 0], [out * (CORE.footR + (shared ? 0.6 : 0.15)), 0, 0]));
   });
-  courtyard(k, `${name}-yard`, yard);
-  return yard;
+  return at;
 }
 
 /** A piece of scenery: how to build it, and the ground it takes (x0, z0, x1, z1 about its point). */
@@ -135,28 +122,25 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   plantLand(k, SITE.fence);
   for (const y of [0.7, 1.3]) k.circle([0, y, 0], SITE.fence, 'y', 'faint', 72);
 
-  const control: V3 = [-4, 0, -4];
-  const store: V3 = [5.6, 0, 5.6];
+  const control: V3 = [-6.5, 0, -6.5];
+  const store: V3 = [0, 0, 0];
   const beacon = controlRoom(k, control);
   fuelStore(k, store);
   const sharedDegs = [FRONT + 90, FRONT - 90] as const;
   const shared = sharedDegs.map((deg, i) => {
     const core = polar(SITE.shared, deg);
-    return { core, yard: plot(k, `shared-${i}`, core, deg, true) };
+    return plot(k, `shared-${i}`, core, deg, true);
   });
   const seats = degs.map((deg, i) => {
     const core = polar(SITE.ring, deg);
-    return { core, yard: plot(k, `core-${i}`, core, deg, false) };
+    return plot(k, `core-${i}`, core, deg, false);
   });
 
   // Scenery goes wherever it fits between the players: each gap is tried at a few places, with
   // every piece in turn, and a piece is only built on ground nothing else stands on.
-  const taken: Ground[] = seats.flatMap((s) => [
-    groundAt(s.core, [-CORE.footR, -CORE.footR, CORE.footR, CORE.footR]),
-    groundAt(s.yard, [-YARD, -YARD, YARD, YARD]),
-  ]);
+  const taken: Ground[] = seats.map((core) => groundAt(core, [-CORE.footR, -CORE.footR, CORE.footR, CORE.footR]));
   const plots = taken.length;
-  /** A building's feed runs straight in to the ring main: it must cross no reactor or courtyard. */
+  /** A building's feed runs straight in to the ring main: it must cross no reactor. */
   const clear = (deg: number): boolean => {
     for (let r = SITE.main; r < SITE.scenery; r += 0.4) {
       const [x, , z] = polar(r, deg);
@@ -196,8 +180,8 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
     k.object(`scenery-${i}`, () => pipe(k, polar(SITE.scenery, b.deg), polar(edge, b.deg)));
     runs.push([polar(edge, b.deg), polar(SITE.main + 0.3, b.deg)]);
   });
-  runs.push([polar(SITE.main - 0.3, FRONT + 180), polar(10.1, FRONT + 180)]);
-  const storeEdge = Math.hypot(store[0], store[2]) + reach(2.7, FRONT) + 0.45;
+  runs.push([polar(SITE.main - 0.3, FRONT + 180), polar(14.1, FRONT + 180)]);
+  const storeEdge = Math.hypot(store[0], store[2]) + reach(3.4, FRONT) + 0.45;
   k.object('store', () => pipe(k, polar(Math.hypot(store[0], store[2]), FRONT), polar(storeEdge, FRONT)));
   runs.push([polar(SITE.main - 0.3, FRONT), polar(storeEdge, FRONT)]);
   k.object('pipes', () => {
@@ -207,6 +191,5 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
       k.circle(polar(SITE.main, deg, 1.15), 0.5, 'y', 'soft', 12);
   });
 
-  const none = { core: control, yard: control };
-  return { seats, shared: [shared[0] ?? none, shared[1] ?? none], store, control, beacon };
+  return { seats, shared: [shared[0] ?? control, shared[1] ?? control], store, control, beacon };
 }

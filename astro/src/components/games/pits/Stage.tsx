@@ -30,7 +30,7 @@ export const at = (p: readonly [number, number]) => ({ left: `${p[0]}cqw`, top: 
 
 /** The plant: a nuclear site in one isometric drawing, worked out at the build (usePlant). Each
  *  player has a reactor in the ring (you at the front left), the two shared reactors stand by the
- *  control room, and the fuel store holds the draw deck. The fluid in every vessel goes under the
+ *  control room, and the fuel store in the middle holds the draw deck, lying in the cradle on its roof. The fluid in every vessel goes under the
  *  drawing's lines, everything a player touches goes over them. */
 export default function Stage({ view, table, plan, onPlay }: Props) {
   const players = view.seats.filter((s) => s.playing);
@@ -70,10 +70,14 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
       {cores.map(({ pit, spot }) => (
         <PitSlot key={pit.id} pit={pit} name={pitName(pit.id)} spot={spot} sheet={sheet} after={plan(pit)?.after ?? null} onPlay={() => onPlay(pit.id)} />
       ))}
-      <div className="pits-deck" style={at(sheet.store)}>
+      <span className="pits-deck" style={{ ...at(sheet.store), width: `${sheet.deck[0]}cqw`, height: `${sheet.deck[1]}cqw` }} aria-hidden="true">
         <PlayingCard />
-        <span className="pits-gauge">{table.deckCount}</span>
-      </div>
+      </span>
+      <span className="pits-readout pits-deck-count" style={at(sheet.store)}>
+        <span className="pits-gauge" aria-label={`${table.deckCount} cards to draw`}>
+          {table.deckCount}
+        </span>
+      </span>
       {around.map((seat, i) => {
         const spot = sheet.seats[i];
         if (!spot) return null;

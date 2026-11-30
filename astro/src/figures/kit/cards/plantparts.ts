@@ -6,7 +6,6 @@ import type { Sketch, V3 } from '../drawing/monoline';
 
 export const CORE = { r: 3.2, h: 4.6, foot: 0.6, footR: 4.1 } as const;
 /** Half the side of a courtyard. */
-export const YARD = 2.6;
 
 /** A reactor: a glass vessel on a foot, under a lid with its valve. The glass has no plate, so
  *  what is behind it shows through, and the game fills it with its fluid. */
@@ -21,14 +20,6 @@ export function reactor(k: Sketch, name: string, [x, , z]: V3, shared: boolean):
     k.cyl(x, top + 1.2, z, 0.14, 0.9, { tier: 'soft', n: 8 });
     k.circle([x, top + 2.1, z], 0.75, 'y', 'soft', 16);
     for (const y of [1.9, 3.4]) k.circle([x, y, z], CORE.r, 'y', 'faint');
-  });
-}
-
-/** A courtyard: the paved pad where a core's cards are played, with its bay marked out. */
-export function courtyard(k: Sketch, name: string, [x, , z]: V3): void {
-  k.object(name, () => {
-    k.box(x - YARD, 0, z - YARD, x + YARD, 0.12, z + YARD, { tier: 'soft' });
-    k.rect('y', 0.13, x - 1.9, z - 1.9, x + 1.9, z + 1.9, 'faint');
   });
 }
 
@@ -54,23 +45,51 @@ export function controlRoom(k: Sketch, [x, , z]: V3): V3 {
   return [x - 1.4, 8.7, z];
 }
 
-/** The fuel store, where the draw pile is kept: a shed under a pitched roof, its door open. */
+/** The deck the fuel store holds: a card's width and length, and the height of the stack. */
+export const DECK = { w: 3, l: 4.2, h: 1, top: 3.5 } as const;
+
+/** The fuel store, in the middle of the site: a block whose roof is a cradle, four corner posts
+ *  and a kerb round a tray, holding the stack of cards everyone draws from. */
 export function fuelStore(k: Sketch, [x, , z]: V3): void {
+  const [hw, hl, roof] = [DECK.w / 2 + 1.3, DECK.l / 2 + 1.3, DECK.top - DECK.h];
   k.object('store', () => {
-    k.box(x - 2.4, 0, z - 2.2, x + 2.4, 3, z + 2.2);
-    k.at([x, 0, z], 0, () =>
-      k.slab(
+    k.box(x - hw, 0, z - hl, x + hw, roof, z + hl);
+    for (const [sx, sz] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ] as const) {
+      k.box(
+        x + sx * hw - (sx > 0 ? 0.6 : 0),
+        roof,
+        z + sz * hl - (sz > 0 ? 0.6 : 0),
+        x + sx * hw + (sx > 0 ? 0 : 0.6),
+        roof + 1.5,
+        z + sz * hl + (sz > 0 ? 0 : 0.6),
+      );
+    }
+    k.rect('y', roof + 0.01, x - hw + 0.6, z - hl + 0.6, x + hw - 0.6, z + hl - 0.6, 'soft');
+    k.box(x - DECK.w / 2, roof, z - DECK.l / 2, x + DECK.w / 2, DECK.top, z + DECK.l / 2);
+    // The edges of the cards in the stack, on the two sides that show.
+    for (let y = roof + 0.2; y < DECK.top - 0.05; y += 0.2) {
+      k.line(
         [
-          [-2.7, 3],
-          [2.7, 3],
-          [0, 4.5],
+          [x + DECK.w / 2 + 0.01, y, z - DECK.l / 2],
+          [x + DECK.w / 2 + 0.01, y, z + DECK.l / 2],
         ],
-        -2.4,
-        2.4,
-      ),
-    );
-    k.rect('z', z + 2.21, x - 1.5, 0, x + 1.5, 2.4, 'soft');
-    k.rect('x', x + 2.41, 0.4, z - 1.4, 2, z + 1.4, 'faint');
+        'faint',
+      );
+      k.line(
+        [
+          [x - DECK.w / 2, y, z + DECK.l / 2 + 0.01],
+          [x + DECK.w / 2, y, z + DECK.l / 2 + 0.01],
+        ],
+        'faint',
+      );
+    }
+    k.rect('z', z + hl + 0.01, x - 1.2, 0, x + 1.2, 1.7, 'soft');
+    k.rect('x', x + hw + 0.01, 0.5, z - 1.8, 1.6, z + 1.8, 'faint');
   });
 }
 

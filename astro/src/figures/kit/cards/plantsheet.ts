@@ -5,28 +5,28 @@
 export type Pt = readonly [number, number];
 export type Weight = 'edge' | 'soft' | 'faint';
 
-/** A reactor on the sheet: the middle of its vessel's floor and of its top, where its name tag
- *  hangs (over its mast), and the middle of its courtyard. */
+/** A reactor on the sheet: the middle of its vessel's floor and of its top, and where its name
+ *  tag hangs (over its mast). */
 export interface CoreSpot {
   floor: Pt;
   top: Pt;
   tag: Pt;
-  yard: Pt;
 }
 
 export interface PlantSheet {
   height: number;
   /** One path per line weight. */
   lines: Record<Weight, string>;
-  /** Half the width of a vessel and of its foot, and the side of a courtyard. A circle on the
-   *  ground draws half as tall as it is wide. */
+  /** Half the width of a vessel and of its foot. A circle on the ground draws half as tall as
+   *  it is wide. */
   vessel: number;
   foot: number;
-  yard: number;
+  /** The width and length of the top card of the deck, as lengths on the ground. */
+  deck: Pt;
   /** The players' reactors, from the front left round the site clockwise as drawn. */
   seats: CoreSpot[];
   shared: [CoreSpot, CoreSpot];
-  /** The ridge of the fuel store (the draw deck stands on it), the control room and its beacon. */
+  /** The middle of the top of the deck in the fuel store's cradle, the control room and its beacon. */
   store: Pt;
   control: Pt;
   beacon: Pt;
@@ -35,21 +35,20 @@ export interface PlantSheet {
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isPt = (v: unknown): v is Pt => Array.isArray(v) && v.length === 2 && v.every(isNum);
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
-const isSpot = (v: unknown): v is CoreSpot =>
-  isRecord(v) && isPt(v.floor) && isPt(v.top) && isPt(v.tag) && isPt(v.yard);
+const isSpot = (v: unknown): v is CoreSpot => isRecord(v) && isPt(v.floor) && isPt(v.top) && isPt(v.tag);
 
 /** Whether something fetched is a plant sheet. */
 export function isPlantSheet(v: unknown): v is PlantSheet {
   if (!isRecord(v) || !isRecord(v.lines)) return false;
   const { lines } = v;
   return (
-    [v.height, v.vessel, v.foot, v.yard].every(isNum) &&
+    [v.height, v.vessel, v.foot].every(isNum) &&
     ['edge', 'soft', 'faint'].every((w) => typeof lines[w] === 'string') &&
     Array.isArray(v.seats) &&
     v.seats.every(isSpot) &&
     Array.isArray(v.shared) &&
     v.shared.length === 2 &&
     v.shared.every(isSpot) &&
-    [v.store, v.control, v.beacon].every(isPt)
+    [v.deck, v.store, v.control, v.beacon].every(isPt)
   );
 }

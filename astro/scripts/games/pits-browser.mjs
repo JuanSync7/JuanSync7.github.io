@@ -75,6 +75,8 @@ while (moves < 400 && Date.now() - started < 240000) {
   if (await host.locator('.pits-verdict[role="status"]').count()) break;
   let acted = false;
   for (const p of pages) {
+    // After a reload the plant is fetched again; nothing can be played on it until it is drawn.
+    if (!(await p.locator('.pits-plant').count())) continue;
     // A meltdown aimed at this player: take it, and watch it land when the clock runs out.
     const take = p.getByRole('button', { name: 'Take the hit' });
     if (await take.count()) {
@@ -100,8 +102,7 @@ while (moves < 400 && Date.now() - started < 240000) {
     const pick = card.nth(moves % (await card.count()));
     if (moves % 3 === 0) {
       // Every third move is a drag: carry the card to a pit and let go over it.
-      // Drops go to a courtyard one time and to the reactor itself the next.
-      const all = p.locator(drags % 2 ? '.pits-pit' : '.pits-yard');
+      const all = p.locator('.pits-pit');
       const target = all.nth((moves * 7) % (await all.count()));
       await target.scrollIntoViewIfNeeded();
       const from = await pick.boundingBox();
