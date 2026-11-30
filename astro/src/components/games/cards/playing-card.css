@@ -1,0 +1,93 @@
+/* A playing card drawn in pen and ink: the sheet is the raised paper face, every line is the
+   page's ink, and hearts and diamonds take the one signal colour. Stroke widths are in the
+   card's own 100 by 140 units, so a card keeps its look at any size. */
+.pc {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  overflow: visible;
+}
+
+.pc-sheet {
+  fill: var(--pp-face);
+  stroke: var(--pp-face-line);
+  stroke-width: var(--pp-game-line);
+}
+
+.pc path {
+  fill: none;
+  stroke: var(--pp-ink-strong);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pc .pc-accent {
+  stroke: var(--pp-signal);
+}
+
+.pc .pc-line {
+  fill: var(--pp-face);
+  stroke-width: var(--pp-game-line);
+}
+
+.pc .pc-wall {
+  fill: var(--pp-face);
+  stroke-width: var(--pp-game-line-thin);
+}
+
+.pc .pc-hatch {
+  stroke-width: var(--pp-game-line-hair);
+}
+
+.pc .pc-frame {
+  stroke-width: var(--pp-game-line-thin);
+}
+
+.pc .pc-panel {
+  fill: var(--pp-face);
+  stroke-width: var(--pp-game-line);
+}
+
+.pc .pc-solid {
+  fill: var(--pp-ink-strong);
+  stroke: none;
+}
+
+.pc .pc-solid.pc-accent {
+  fill: var(--pp-signal);
+}
+
+.pc-rank {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-rank);
+  font-weight: 700;
+  fill: var(--pp-ink-strong);
+}
+
+.pc-rank.pc-accent {
+  fill: var(--pp-signal-text);
+}
+
+.pc-rank-big {
+  font-size: var(--pp-game-rank-big);
+}
+
+.pc .pc-mark path {
+  stroke-width: var(--pp-game-mark);
+}
+
+.pc .pc-mark-tie {
+  stroke: var(--pp-rule);
+  stroke-width: var(--pp-game-mark-tie);
+}
+
+.pc .pc-mark-j {
+  stroke: var(--pp-signal);
+}
+
+.pc-mark-pin {
+  fill: var(--pp-face);
+  stroke: var(--pp-ink-muted);
+  stroke-width: var(--pp-game-mark-tie);
+}

@@ -1,0 +1,33 @@
+/* Games (/games/): the playing cards and the table. Line weights are in a card's own 100 by 140
+   drawing units; sizes on the table are shares of the table's width (cqw), so the whole table
+   scales as one drawing from a phone to a desktop. Colours are the paper system's. */
+
+:root {
+  --pp-game-line: 1.5;
+  --pp-game-line-thin: 0.8;
+  --pp-game-line-hair: 0.55;
+  --pp-game-rank: 15px;
+  --pp-game-rank-big: 58px;
+  --pp-game-mark: 9;
+  --pp-game-mark-tie: 4;
+
+  /* The table: its widest, a card lying on it, and how far a played card slides off the last. */
+  --pp-game-table-max: 720px;
+  --pp-game-pit-card: 8.6cqw;
+  --pp-game-pit-fan: 1.5cqw;
+  --pp-game-plate-w: 17cqw;
+  --pp-game-plate-fs: clamp(11px, 3.3cqw, 14px);
+  --pp-game-plate-tag: clamp(9px, 2.6cqw, 11px);
+  --pp-game-total: clamp(13px, 3.4cqw, 22px);
+  --pp-game-table-line: 0.45;
+  --pp-game-table-hair: 0.18;
+
+  /* The hand: four cards across the column, capped so they stay card-sized on a desktop. */
+  --pp-game-hand-card: 112px;
+  --pp-game-hand-lift: -14px;
+  --pp-game-life: 9px;
+  --pp-game-ring: 2px;
+  --pp-game-code: clamp(40px, 12vw, 72px);
+  --pp-game-panel-w: 520px;
+  --pp-game-board-min: 60vh;
+}
