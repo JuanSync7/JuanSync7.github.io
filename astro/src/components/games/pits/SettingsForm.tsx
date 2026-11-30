@@ -96,7 +96,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
       />
       <p className="pits-note">
         {settings.decks * 52} cards in the shoe. {floor > 1 ? 'Seven or more players need two decks. ' : ''}
-        {settings.shoe === 'cut' ? 'The cut card sits somewhere in the last third, so nobody can count to the end.' : 'Cleared pit cards only come back when the draw pile is empty.'}
+        {settings.shoe === 'cut' ? 'The cut card sits somewhere in the last third, so nobody can count to the end.' : 'Cleared cards only come back when the draw pile is empty.'}
       </p>
     </div>
   );

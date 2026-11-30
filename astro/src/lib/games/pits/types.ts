@@ -1,4 +1,4 @@
-/** 21 Pits: the shapes shared by the rules engine, the room and the table. */
+/** Meltdown: the shapes shared by the rules engine, the room and the table. */
 
 export type Suit = 'S' | 'H' | 'D' | 'C';
 export type Rank = 'A' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'J' | 'Q' | 'K';
@@ -77,7 +77,7 @@ export const DEFAULT_SETTINGS: Settings = {
   aceHigh: true,
 };
 
-export type LogKind = 'play' | 'twentyone' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left';
+export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left';
 
 export interface LogEntry {
   n: number;
@@ -107,6 +107,8 @@ export interface GameState {
   loser: string | null;
   winner: string | null;
   shuffles: number;
+  /** Exact 21s on back-to-back turns: one meltdown tends to set off the next. */
+  chain: number;
   log: LogEntry[];
   seq: number;
 }

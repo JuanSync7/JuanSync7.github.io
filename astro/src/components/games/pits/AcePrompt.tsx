@@ -9,7 +9,7 @@ interface Props {
   onCancel: () => void;
 }
 
-const fate = (n: number): string => (n === LIMITS.target ? ', exactly 21' : n > LIMITS.target ? ', a bust' : '');
+const fate = (n: number): string => (n === LIMITS.target ? ', a meltdown' : n > LIMITS.target ? ', an overload' : '');
 
 /** An ace was put on a pit: it counts 1 or 11, and the player says which before it lands. */
 export default function AcePrompt({ pit, total, onPlay, onCancel }: Props) {

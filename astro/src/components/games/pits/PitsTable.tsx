@@ -59,10 +59,10 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
     table.phase === 'over'
       ? 'The round is over.'
       : table.phase === 'choose'
-        ? `${who(table.chooser ?? undefined)} hit 21 on a shared pit and ${table.chooser === view.you ? 'choose' : 'chooses'} who pays.`
+        ? `${who(table.chooser ?? undefined)} melted down a shared core and ${table.chooser === view.you ? 'choose' : 'chooses'} who pays.`
         : myTurn
           ? card
-            ? 'Drop it on a pit, or tap the pit.'
+            ? 'Drop it on a core, or tap the core.'
             : 'Your turn.'
           : `Waiting for ${who(table.turn ?? undefined)}.`;
 
@@ -71,6 +71,11 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
       <p className="pits-status pits-turn" role="status" data-mine={myTurn || undefined}>
         {status}
       </p>
+      {table.chain > 1 && (
+        <p className="pits-chain" role="status">
+          Chain reaction ×{table.chain}
+        </p>
+      )}
       <div className="pits-stage" data-sides={layout.sides}>
         <svg className="pits-felt" viewBox="0 0 100 100" aria-hidden="true">
           {layout.marks.map((m, i) => (

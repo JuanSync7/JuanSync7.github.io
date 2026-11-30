@@ -1,4 +1,4 @@
-// Proves the 21 Pits rules engine: the shoe is always whole, each scoring rule does what the
+// Proves the Meltdown rules engine: the shoe is always whole, each scoring rule does what the
 // house rules say, and thousands of random games end. Usage: npx tsx scripts/games/pits-selftest.ts
 import { auditShoe, buildShoe, seededRng, shuffle } from '../../src/lib/games/pits/deck';
 import { choose, newGame, play, removePlayer } from '../../src/lib/games/pits/engine';
@@ -81,6 +81,21 @@ expect('21 on a middle pit waits for a choice', g.phase === 'choose' && g.choose
 expect('nobody else may choose', !choose(g, 'p1', 'p0', rng).ok);
 choose(g, 'p0', 'p2', rng);
 expect('the chosen player pays', g.players[2]?.lives === 4 && g.phase === 'play' && g.turn === 1 && g.pits.find((p) => p.id === 'mid-0')?.total === 0);
+
+g = rigged({}, 3, ['5', 'K', '2', '3']);
+load(g, 'p1', ['K', '6']);
+play(g, 'p0', cardOf(g, '5').id, 'p1', 1, rng);
+const second = g.players[1];
+if (second) {
+  g.deck.push(...second.hand.splice(0, 1));
+  const at = g.deck.findIndex((c) => c.rank === '5');
+  second.hand.push(...g.deck.splice(at, 1));
+}
+load(g, 'p2', ['K', '6']);
+play(g, 'p1', cardOf(g, '5').id, 'p2', 1, rng);
+expect('two meltdowns on back-to-back turns are a chain reaction of 2', g.chain === 2 && g.log.some((e) => e.kind === 'chain' && e.total === 2) && auditShoe(g).length === 0);
+play(g, 'p2', g.players[2]?.hand.find((c) => c.rank !== 'A')?.id ?? '', 'mid-0', 1, rng);
+expect('a turn without a meltdown ends the chain', g.chain === 0);
 
 g = rigged({}, 2, ['A', 'K', '2', '3']);
 load(g, 'p1', ['K']);

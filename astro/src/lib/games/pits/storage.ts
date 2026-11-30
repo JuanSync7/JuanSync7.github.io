@@ -50,7 +50,7 @@ function isSeat(u: unknown): u is Seat {
 function isGame(u: unknown): u is GameState {
   if (!isRecord(u)) return false;
   const lists = [u.players, u.pits, u.deck, u.discard, u.log].every(Array.isArray);
-  return lists && isRecord(u.settings) && typeof u.turn === 'number' && typeof u.phase === 'string' && typeof u.seq === 'number';
+  return lists && isRecord(u.settings) && typeof u.turn === 'number' && typeof u.phase === 'string' && typeof u.seq === 'number' && typeof u.chain === 'number';
 }
 
 /** A saved room is only taken back if it is whole: right shape, and a shoe that passes its audit. */

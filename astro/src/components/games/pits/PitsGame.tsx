@@ -6,7 +6,7 @@ import { usePitsRoom } from './usePitsRoom';
 import './pits.css';
 import './pits-table.css';
 
-/** 21 Pits, start to finish: the door, the waiting room, then the table. */
+/** Meltdown, start to finish: the door, the waiting room, then the table. */
 export default function PitsGame() {
   const room = usePitsRoom();
   const { session, state } = room;

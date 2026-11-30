@@ -23,7 +23,7 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     };
-    if (typeof navigator.share === 'function') void navigator.share({ title: '21 Pits', text: `Join my 21 Pits room: ${view.code}`, url: link }).catch(() => undefined);
+    if (typeof navigator.share === 'function') void navigator.share({ title: 'Meltdown', text: `Join my Meltdown room: ${view.code}`, url: link }).catch(() => undefined);
     else void navigator.clipboard.writeText(link).then(done, () => undefined);
   };
 

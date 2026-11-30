@@ -101,7 +101,7 @@ export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome 
   const result = intent.t === 'play' ? play(g, pid, intent.card, intent.pit, intent.ace, rng) : choose(g, pid, intent.victim, rng);
   if (result.ok) {
     const problems = auditShoe(g);
-    if (problems.length) console.error('21 Pits: the shoe failed its audit', problems);
+    if (problems.length) console.error('Meltdown: the shoe failed its audit', problems);
     closeRound(room);
   }
   return result;
@@ -146,6 +146,7 @@ export function viewFor(room: Room, pid: string): RoomView {
       discardCount: g.discard.length,
       shoeSize: g.settings.decks * 52,
       shuffles: g.shuffles,
+      chain: g.chain,
       turn: g.phase === 'over' ? null : (g.players[g.turn]?.id ?? null),
       phase: g.phase,
       chooser: g.chooser,

@@ -18,7 +18,7 @@ const SHOWN = 3;
 export default function PitSlot({ pit, name, at, adds, onPlay }: Props) {
   const after = adds === null ? null : pit.total + adds;
   const fate = after === null ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
-  const label = `${name}: ${pit.total}${after === null ? '' : `. Your card would make ${after}${fate === 'hit' ? ', exactly 21' : fate === 'bust' ? ', a bust' : ''}`}`;
+  const label = `${name}: ${pit.total}${after === null ? '' : `. Your card would make ${after}${fate === 'hit' ? ', a meltdown' : fate === 'bust' ? ', an overload' : ''}`}`;
   return (
     <button
       type="button"

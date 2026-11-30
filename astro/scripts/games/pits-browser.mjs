@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Plays 21 Pits in real browsers: one host and several guests, each its own browser context,
+// Plays Meltdown in real browsers: one host and several guests, each its own browser context,
 // connected through a broker over WebRTC. They open a room, sit down, deal, and play legal moves
 // until the round ends; a guest reloads mid-round and must get the same seat back.
 // Usage: node scripts/games/pits-browser.mjs --url=http://127.0.0.1:4321 [--players=4] [--out=dir]
@@ -29,7 +29,7 @@ for (let i = 0; i < PLAYERS; i++) {
 const [host, ...guests] = pages;
 const shot = (page, name) => page.locator('.game-board').screenshot({ path: `${OUT}/${name}.png` });
 
-await host.goto(`${URL_}/games/pits/`);
+await host.goto(`${URL_}/games/meltdown/`);
 // The rulebook opens over the page and closes again.
 await host.getByRole('button', { name: 'How to play' }).click();
 if (!(await host.locator('dialog.game-manual[open]').count())) problems.push('the rulebook did not open');
@@ -45,7 +45,7 @@ console.log(`pits browser: room ${code}`);
 for (let i = 6; i < PLAYERS; i++) await host.getByRole('button', { name: 'More players' }).click();
 
 for (const [i, g] of guests.entries()) {
-  await g.goto(`${URL_}/games/pits/?room=${code}`);
+  await g.goto(`${URL_}/games/meltdown/?room=${code}`);
   await g.getByPlaceholder('Name at the table').fill(`Guest ${i + 1}`);
   await g.getByRole('button', { name: 'Join room' }).click();
   await g.locator('.pits-lobby').waitFor({ timeout: 20000 });

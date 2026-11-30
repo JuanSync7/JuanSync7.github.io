@@ -46,6 +46,7 @@ export function newGame(settings: Settings, seats: readonly { id: string; name: 
     loser: null,
     winner: null,
     shuffles: 1,
+    chain: 0,
     log: [],
     seq: 0,
   };
@@ -117,6 +118,16 @@ function hurt(s: GameState, victim: Player, by: Player): void {
   settle(s);
 }
 
+/** A pit at exactly 21 melts down on someone. Meltdowns on back-to-back turns are a chain reaction. */
+function melt(s: GameState, by: Player, pit: Pit, victim: Player): void {
+  note(s, { kind: 'twentyone', by: by.id, pit: pit.id, target: victim.id });
+  s.chain += 1;
+  if (s.chain > 1) note(s, { kind: 'chain', total: s.chain });
+  if (victim !== by) by.stats.hits += 1;
+  clearPit(s, pit);
+  hurt(s, victim, by);
+}
+
 /** Pass the turn to the next player who is in and holds a card. If nobody holds one (every card
  *  is sitting in a pit), the pits are swept back into the shoe and hands are dealt again. */
 function advance(s: GameState, rng: Rng): void {
@@ -157,6 +168,7 @@ export function play(s: GameState, pid: string, cardId: string, pitId: string, a
   pit.cards.push({ ...card, value, by: pid });
   pit.total += value;
   note(s, { kind: 'play', by: pid, pit: pit.id, card, total: pit.total });
+  if (pit.total !== LIMITS.target) s.chain = 0;
   if (pit.total === LIMITS.target) {
     if (pit.owner === null) {
       s.phase = 'choose';
@@ -164,10 +176,7 @@ export function play(s: GameState, pid: string, cardId: string, pitId: string, a
       return { ok: true };
     }
     const victim = s.players.find((x) => x.id === pit.owner) ?? p;
-    note(s, { kind: 'twentyone', by: pid, pit: pit.id, target: victim.id });
-    if (victim !== p) p.stats.hits += 1;
-    clearPit(s, pit);
-    hurt(s, victim, p);
+    melt(s, p, pit, victim);
   } else if (pit.total > LIMITS.target) {
     note(s, { kind: 'bust', by: pid, pit: pit.id, total: pit.total });
     p.stats.busts += 1;
@@ -185,12 +194,9 @@ export function choose(s: GameState, pid: string, victimId: string, rng: Rng): O
   const victim = s.players.find((x) => x.id === victimId && !x.out);
   const pit = s.pits.find((x) => x.owner === null && x.total === LIMITS.target);
   if (!p || !victim || !pit) return { ok: false, error: 'That player is not at the table.' };
-  note(s, { kind: 'twentyone', by: pid, pit: pit.id, target: victim.id });
-  if (victim !== p) p.stats.hits += 1;
-  clearPit(s, pit);
   s.phase = 'play';
   s.chooser = null;
-  hurt(s, victim, p);
+  melt(s, p, pit, victim);
   endTurn(s, p, rng);
   return { ok: true };
 }

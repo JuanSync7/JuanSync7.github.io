@@ -25,6 +25,8 @@ export interface TableView {
   discardCount: number;
   shoeSize: number;
   shuffles: number;
+  /** Meltdowns on back-to-back turns so far. */
+  chain: number;
   turn: string | null;
   phase: Phase;
   chooser: string | null;

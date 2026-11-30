@@ -397,3 +397,15 @@
     animation: none;
   }
 }
+
+/* A run of meltdowns is called out above the table. */
+.pits-chain {
+  align-self: center;
+  padding: var(--hf-space-1) var(--hf-space-4);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  font-weight: var(--pp-w-title);
+}
