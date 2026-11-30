@@ -19,13 +19,22 @@ interface RangeSpec {
   peak: number;
   width: number;
   salt: number;
+  /** The figure's seed, for the range's own random stream. */
+  seed: number;
 }
 
 /** One mountain: hides what is behind it, a brushed ridge, its shading (kit/inkshade.ts), and
  *  nearer spurs standing in front of it. Returns the ridge. */
+/** How tall and how broad mountain `i` of a range is, each 0..1. They come from the chunk's own
+ *  hashed stream, so they are uniform and one mountain says nothing about the next. (Smooth
+ *  noise read at steps gave heights that clustered round the middle and drifted together.) */
+export function rangeShape(base: number, salt: number, i: number): { lift: number; broad: number } {
+  const rng = chunkRng(base, salt, i);
+  return { lift: rng(), broad: rng() };
+}
+
 function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, folds: number, spurs = k): Pt[] {
-  const lift = 0.5 + 0.5 * noise(i * 0.71, L.salt);
-  const broad = 0.5 + 0.5 * noise(i * 0.53 + 4.2, L.salt * 0.5);
+  const { lift, broad } = rangeShape(L.seed, L.salt, i);
   const width = L.span * (0.8 + 1.1 * broad);
   const x0 = i * L.span - width * 0.15;
   const peak = L.peak * (0.35 + 0.6 * lift);
@@ -59,7 +68,7 @@ function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, fold
 }
 
 /** Far ranges: pale, half-length shading, and the minute marks of distant trees. */
-export function farChunk(w: InkWorld, noise: Noise2): (i: number) => Mark[] {
+export function farChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
   const L = {
     span: 0.75 * w.u,
     base: w.water - 0.02 * w.u,
@@ -67,6 +76,7 @@ export function farChunk(w: InkWorld, noise: Noise2): (i: number) => Mark[] {
     peak: 0.7,
     width: 0.005 * w.u,
     salt: 31,
+    seed: base,
   };
   return (i) => {
     const k = new Ink(noise);
@@ -76,8 +86,8 @@ export function farChunk(w: InkWorld, noise: Noise2): (i: number) => Mark[] {
 }
 
 /** Forest on a mountain: a few pines on the ridge, then groves of saplings laid along the
- *  contours (the ridge's own shape, lowered down the face) with foliage dots among them,
- *  sparser and smaller toward the foot. Returns the forest's middle, for the pointer. */
+ *  contours (the ridge's own shape, lowered down the face), sparser and smaller toward the
+ *  foot. Only whole trees: no loose leaf marks. Returns the forest's middle, for the pointer. */
 function forest(g: Ink, rng: Rng, top: readonly Pt[], base: number, u: number): Pt {
   let [sx, sy, n] = [0, 0, 0];
   for (let j = 1 + Math.floor(rng() * 4); j > 0; j--) {
@@ -97,7 +107,6 @@ function forest(g: Ink, rng: Rng, top: readonly Pt[], base: number, u: number): 
         if (rng() < 0.15 || y > base - 0.012 * u) continue;
         const x = q[0] + between(rng, -0.012, 0.012) * u;
         sapling(g, rng, x, y, between(rng, 0.016, 0.036) * u * (1 - reach * 0.35));
-        if (rng() < 0.4) g.dab(x + between(rng, -0.02, 0.02) * u, y + 0.005 * u, 0.007 * u, 0.004 * u, rng());
         [sx, sy, n] = [sx + x, sy + y, n + 1];
       }
     }
@@ -115,6 +124,7 @@ export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) 
     peak: w.peak,
     width: 0.008 * w.u,
     salt: 101,
+    seed: base,
   };
   return (i) => {
     const rng = chunkRng(base, 2, i);
