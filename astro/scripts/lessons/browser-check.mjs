@@ -93,7 +93,8 @@ try {
   // A jump to a distinct earlier visit must remain a router navigation, even at the same path.
   await page.locator('.lesson-back').click();
   await page.waitForURL('**/blog/#lessons');
-  await page.locator('a[href="/library/lessons/"]').click();
+  // The header's Library menu links there too; this is the blog's own link.
+  await page.locator('a[href="/library/lessons/"]:not(.pp-nav a)').click();
   await page.locator('[data-lesson-controls]').waitFor({ state: 'visible' });
   await page.selectOption('[name="category"]', category.id);
   await page.evaluate(() => window.history.go(-3));
