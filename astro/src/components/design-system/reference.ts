@@ -21,6 +21,8 @@ const files = import.meta.glob<string>(
     '/src/components/presentation/{heading-reveals.ts,landing-scroll.ts,motion.ts,motion-values.ts}',
     '/src/figures/vault-cabinet.ts',
     '/src/figures/kit/stickers.ts',
+    '/src/figures/kit/cards/faces.ts',
+    '/src/components/games/cards/PlayingCard.tsx',
     '/src/styles/tokens/palette.ts',
     '/src/figures/kit/ink.ts',
     '/src/blueprints/*.ts',

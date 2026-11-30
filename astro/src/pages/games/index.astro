@@ -1,0 +1,79 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import LabCard from '../../components/lab/LabCard.astro';
+import PlayingCard from '../../components/games/cards/PlayingCard.tsx';
+import { GAMES } from '../../data/games';
+
+const FAN = [
+  { rank: 'A', suit: 'S' },
+  { rank: 'K', suit: 'H' },
+  { rank: '7', suit: 'D' },
+] as const;
+---
+
+<NightPage title="Games · Juan Kok" description="Small games that run in the browser. Open a room, share the code and play with friends.">
+  <NightNav current="games" />
+  <main class="nt-wrap nt-section games-page">
+    <header class="games-head">
+      <span class="games-label">// games</span>
+      <h1>Games</h1>
+      <p>Small games that run in your browser. Open a room, share its code, and play with friends on any phone or laptop.</p>
+    </header>
+    <ul class="games-list">
+      {
+        GAMES.map((g) => (
+          <li>
+            <LabCard href={g.href} meta={[g.kind]} title={g.title} blurb={g.blurb} cta={g.cta} notes={g.notes}>
+              <div class="games-fan">
+                <span><PlayingCard /></span>
+                {FAN.map((card) => <span><PlayingCard card={card} /></span>)}
+              </div>
+            </LabCard>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <NightFooter />
+</NightPage>
+
+<style>
+  .games-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-3);
+    max-width: var(--nt-measure);
+    margin-bottom: var(--hf-space-8);
+  }
+  .games-label {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-meta);
+    color: var(--nt-signal-text);
+  }
+  .games-head h1 {
+    font-size: var(--nt-fs-h1);
+    letter-spacing: var(--nt-tracking-display);
+    line-height: var(--nt-lh-heading);
+  }
+  .games-head p {
+    color: var(--nt-ink-soft);
+  }
+  .games-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .games-fan {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--hf-space-3);
+    align-items: center;
+    height: 100%;
+    padding: var(--hf-space-6);
+  }
+</style>
