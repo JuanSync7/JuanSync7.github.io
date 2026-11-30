@@ -1,6 +1,16 @@
 import { hatch, ISO_LEFT, ISO_RIGHT, onWall, pathOf, shift, type Mark, type Poly } from './geometry';
 import { isRed, SUIT_SHAPES, type SuitId } from './suits';
 
+/** A slab's thickness, as a share of its size, unless a piece asks for another. */
+const DEPTH = 0.5;
+
+/** Where a flat shape lands as the front face of a slab centred on a point: detail drawn on a
+ *  slab's face is placed with this. */
+export function frontFace(shape: Poly, cx: number, cy: number, size: number, thick = DEPTH): Poly {
+  const depth = size * thick;
+  return onWall(shape, cx - (depth * ISO_RIGHT[0]) / 2, cy - (depth * ISO_RIGHT[1]) / 2, size);
+}
+
 /** Flat shapes stood on the left wall of an isometric view and given thickness along the right
  *  axis, drawn as the stacked contour lines of a pen drawing, with the front face hatched. */
 export function extrude(
@@ -10,14 +20,13 @@ export function extrude(
   size: number,
   accent: boolean,
   gap: number,
+  thick = DEPTH,
 ): Mark[] {
-  const depth = size * 0.5;
-  const layers = Math.max(2, Math.round(size / 3.2));
+  const depth = size * thick;
+  const layers = Math.max(2, Math.round(depth / 1.6));
   const marks: Mark[] = [];
-  const ox = cx - (depth * ISO_RIGHT[0]) / 2;
-  const oy = cy - (depth * ISO_RIGHT[1]) / 2;
   for (const shape of shapes) {
-    const face = onWall(shape, ox, oy, size);
+    const face = frontFace(shape, cx, cy, size, thick);
     for (let k = layers; k >= 1; k--) {
       const f = (k / layers) * depth;
       marks.push({ d: pathOf(shift(face, f * ISO_RIGHT[0], f * ISO_RIGHT[1])), role: 'wall', accent });
