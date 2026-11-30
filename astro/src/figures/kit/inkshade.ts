@@ -54,12 +54,12 @@ export function distant(k: Ink, noise: Noise2, top: readonly Pt[], seed: number,
 
 /** Fog lying across the far ranges between heights y0 and y1: long wisps that hide what is
  *  behind them, each with a faint line along part of its upper edge. */
-export function fog(k: Ink, rng: Rng, x0: number, span: number, y0: number, y1: number, u: number): void {
+export function fog(k: Ink, rng: Rng, x0: number, span: number, y0: number, y1: number, u: number, thick = 1): void {
   for (let n = 1 + Math.floor(rng() * 3); n > 0; n--) {
     const y = between(rng, y0, y1);
     const len = between(rng, 0.3, 0.7) * u;
     const xs = x0 + between(rng, -0.2, 0.8) * span;
-    const th = between(rng, 0.012, 0.03) * u;
+    const th = between(rng, 0.012, 0.03) * u * thick;
     const top = sample(12, (v): Pt => [xs + v * len, y - th * swell(v)]);
     const bottom = sample(12, (v): Pt => [xs + v * len, y + th * 0.5 * swell(v)]);
     k.cover([...top, ...bottom.reverse()]);

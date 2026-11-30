@@ -1,4 +1,5 @@
 import type { Pt } from './brush';
+import { bush, sapling } from './inkflora';
 import { sample, swell, type Ink } from './inkpath';
 import type { Noise2 } from './noise';
 import { between, type Rng } from './rng';
@@ -103,5 +104,30 @@ export function lilies(
           0.004 * u,
         );
     }
+  }
+}
+
+/** The far bank of a lake along y, from x0 to x1: a low, uneven strip of ground whose brushed
+ *  edge separates the mountains from the water, with bushes, reeds, stones and small trees
+ *  growing along it. It hides the feet of what stands behind it. */
+export function farBank(k: Ink, noise: Noise2, rng: Rng, x0: number, x1: number, y: number, u: number): void {
+  const edge = sample(24, (v): Pt => {
+    const x = x0 - 2 + (x1 - x0 + 4) * v;
+    return [x, y - (0.004 + 0.012 * Math.abs(noise((x / u) * 2.5, 55))) * u];
+  });
+  k.cover([...edge, [x1 + 2, y + 0.004 * u], [x0 - 2, y + 0.004 * u]]);
+  k.stroke(edge.slice(0, 11), 0.006 * u, swell, 0.5, x0);
+  k.stroke(edge.slice(12, 20), 0.005 * u, swell, 0.5, x0 + 1);
+  k.line([
+    [x0, y + 0.004 * u],
+    [x1, y + 0.004 * u],
+  ]);
+  for (let x = x0 + rng() * 0.03 * u; x < x1; x += between(rng, 0.012, 0.06) * u) {
+    const ground = heightAt(edge, x) + 0.002 * u;
+    const roll = rng();
+    if (roll < 0.34) bush(k, rng, x, ground, between(rng, 0.014, 0.03) * u);
+    else if (roll < 0.52) tuft(k, rng, x, ground, u);
+    else if (roll < 0.7) sapling(k, rng, x, ground, between(rng, 0.016, 0.034) * u);
+    else if (roll < 0.8) k.dab(x, ground - 0.003 * u, between(rng, 0.006, 0.012) * u, 0.004 * u);
   }
 }
