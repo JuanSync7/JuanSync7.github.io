@@ -120,6 +120,23 @@
       "astro/src/lib/lettering/metrics.ts": "f90aa13234116acd41434177495965738cd7e295ee0afc3b852071e50f19e4a6",
       "astro/src/lib/lettering/outline.ts": "1f3196468da08ffd110cff4206ac6aa1b523b5531ca2cd9aadf41a0f1cd71d21"
     },
+    "pen-and-ink": {
+      ".claude/skills/pen-and-ink/SKILL.md": "0bf68c28704136315a3bc2735ba954fce3f91237bb68c2759a3bf42a0d801c4a",
+      ".claude/skills/pen-and-ink/references/kernel.md": "e1847ad7a46fb1ad787a09cec6c034fefb17c77165e3bcd469e7a96c7608b60d",
+      ".claude/skills/pen-and-ink/references/look.md": "b9d1041bc55e4f02a5750cf17d8a9fd6907b34fa5a93a21689c9531b36fd9f0e",
+      ".claude/skills/pen-and-ink/references/rules.md": "3736cdb6ac6e161507e46cb187d7f5c95f230c47bc10af76da925edfda445c14"
+    },
+    "pen-and-ink code": {
+      "astro/scripts/pen-and-ink/checks/check_ink.py": "db3a763ab7996a0afa7abc25d99e092e81d77edbab572e2483c12a23a26934bd",
+      "astro/scripts/pen-and-ink/examples/gpu_card.py": "813d8daac7fdfa4dbd28fc3f9667835b21322674ed04d2dbc7318e95f7b42a61",
+      "astro/scripts/pen-and-ink/kernel/__init__.py": "c36f8aa006d0952249d9efb9a1a89de958b7893c05656ef2095c1a13eaa96230",
+      "astro/scripts/pen-and-ink/kernel/detail.py": "f570029413809a9a340250f4d71f8cef23401f800ea894c93aab56d5235f871d",
+      "astro/scripts/pen-and-ink/kernel/geom.py": "cf8f014e8d020f96c316b90194e83d6e6a4188daa7e4755f292d1455956761cc",
+      "astro/scripts/pen-and-ink/kernel/iso.py": "ca696283047d37bd323d87fd538f69fdc3aeaa3fe2443c715ea1cb7f3693f693",
+      "astro/scripts/pen-and-ink/kernel/palette.json": "2c8a05cf2c28a7b0ac2926bc9b4bf04468ae5c7d0ab2cc20e2156090ae1781ba",
+      "astro/scripts/pen-and-ink/kernel/scene.py": "946c6d56178f7a8bcd35291828945d5991d637a343c746a9965212e588a3af5d",
+      "astro/scripts/pen-and-ink/kernel/shade.py": "90e677f66a611daa25e088fee28c0e30f80a8f0967a3a7e4a5444b164427625a"
+    },
     "pen-and-wash": {
       ".claude/skills/pen-and-wash/SKILL.md": "0fb03a568c2bed8f514d58a29457fab9b4dee591df1b31db89798845f22ee883",
       ".claude/skills/pen-and-wash/references/kernel.md": "34f5baead0d79de19a34c5cf73f3e0cc8603b5fa8e26cba0bf91a46f861b97a2",
