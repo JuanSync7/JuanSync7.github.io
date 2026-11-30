@@ -15,6 +15,9 @@ function tree(k: Sketch, name: string, [x, , z]: V3, s: number): void {
   });
 }
 
+/** A pylon of the line that carries the plant's power away. The line runs along the site's z axis,
+ *  so it draws going up and to the right as every other line on that axis does; the arms cross it. */
+const ARM = { y: 5.6, half: 1.7, top: 7.2 } as const;
 function pylon(k: Sketch, name: string, [x, , z]: V3): void {
   k.object(name, () => {
     for (const [dx, dz] of [
@@ -26,28 +29,21 @@ function pylon(k: Sketch, name: string, [x, , z]: V3): void {
       k.line(
         [
           [x + dx, 0, z + dz],
-          [x, 7, z],
+          [x, 7.2, z],
         ],
         'soft',
       );
-    for (const y of [2.3, 4.6])
-      k.rect(
-        'y',
-        y,
-        x - 0.8 * (1 - y / 7),
-        z - 0.8 * (1 - y / 7),
-        x + 0.8 * (1 - y / 7),
-        z + 0.8 * (1 - y / 7),
-        'faint',
-      );
-    for (const y of [5.2, 6.3])
-      k.line(
-        [
-          [x - 1.6, y, z + 1.6],
-          [x + 1.6, y, z - 1.6],
-        ],
-        'soft',
-      );
+    for (const y of [2.3, 4.2]) {
+      const h = 0.8 * (1 - y / 7.2);
+      k.rect('y', y, x - h, z - h, x + h, z + h, 'faint');
+    }
+    k.line(
+      [
+        [x - ARM.half, ARM.y, z],
+        [x + ARM.half, ARM.y, z],
+      ],
+      'soft',
+    );
   });
 }
 
@@ -125,21 +121,22 @@ export function plantLand(k: Sketch, fence: number): void {
     [-21, -36, 0.9],
   ];
   woods.forEach(([x, z, s], i) => tree(k, `tree-${i}`, [x, 0, z], s));
-  const line: V3[] = [
-    [-12, 0, -37],
-    [-5, 0, -44],
-    [2, 0, -51],
-  ];
+  // The line leaves the back of the site and carries on out of the picture, its wires sagging
+  // between the pylons.
+  const line: V3[] = [-35, -43, -51].map((z): V3 => [-13, 0, z]);
   line.forEach((at, i) => pylon(k, `pylon-${i}`, at));
-  for (const [y, side] of [
-    [5.2, 1],
-    [5.2, -1],
-    [6.3, 1],
-    [6.3, -1],
+  // Three wires: one from each end of the arms and the earth wire along the tops.
+  for (const [dx, y] of [
+    [-ARM.half, ARM.y],
+    [ARM.half, ARM.y],
+    [0, ARM.top],
   ] as const) {
-    k.line(
-      line.map(([x, , z]): V3 => [x - 1.6 * side, y, z + 1.6 * side]),
-      'faint',
-    );
+    const wire: V3[] = [];
+    line.forEach(([x, , z], i) => {
+      const next = line[i + 1];
+      wire.push([x + dx, y, z]);
+      if (next) for (const t of [0.25, 0.5, 0.75]) wire.push([x + dx, y - 3.2 * t * (1 - t), z + (next[2] - z) * t]);
+    });
+    k.line(wire, 'faint');
   }
 }

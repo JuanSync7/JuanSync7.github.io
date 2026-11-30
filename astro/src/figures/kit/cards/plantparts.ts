@@ -46,7 +46,7 @@ export function controlRoom(k: Sketch, [x, , z]: V3): V3 {
 }
 
 /** The deck the fuel store holds: a card's width and length, and the height of the stack. */
-export const DECK = { w: 3, l: 4.2, h: 1, top: 3.5 } as const;
+export const DECK = { w: 4.4, l: 6.16, h: 1.4, top: 4.2 } as const;
 
 /** The fuel store, in the middle of the site: a block whose roof is a cradle, four corner posts
  *  and a kerb round a tray, holding the stack of cards everyone draws from. */

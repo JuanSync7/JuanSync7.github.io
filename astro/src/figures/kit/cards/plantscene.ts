@@ -19,7 +19,7 @@ import {
  *  reactors stand in the middle; the players' reactors stand in a ring round them; scenery fills the gaps between players; a ring main with a feed to every reactor
  *  and every building makes one system of it. */
 
-export const SITE = { fence: 31.5, ring: 21, main: 15.6, shared: 9.2, scenery: 27.2 } as const;
+export const SITE = { fence: 31.5, ring: 21.4, main: 16.4, shared: 10.2, scenery: 27.2 } as const;
 
 /** Points of the plant the game hangs things on, in the scene's metres. */
 export interface PlantPoints {
@@ -50,7 +50,9 @@ function plot(k: Sketch, name: string, at: V3, deg: number, shared: boolean): V3
   const out = shared ? 1 : -1;
   k.at(at, -rad(deg), () => {
     reactor(k, name, [0, 0, 0], shared);
-    k.object(name, () => pipe(k, [0, 0, 0], [out * (CORE.footR + (shared ? 0.6 : 0.15)), 0, 0]));
+    k.object(name, () =>
+      pipe(k, [out * (CORE.footR - 0.05), 0, 0], [out * (CORE.footR + (shared ? 0.6 : 0.15)), 0, 0]),
+    );
   });
   return at;
 }
@@ -59,17 +61,20 @@ function plot(k: Sketch, name: string, at: V3, deg: number, shared: boolean): V3
 interface Piece {
   make: (k: Sketch, name: string, at: V3) => void;
   ground: readonly [number, number, number, number];
+  /** Whether it is on the plant's water: towers, the pond, the waste plant and the silos are;
+   *  the office, the switchyard and the chimney are not, and get no feed. */
+  piped: boolean;
 }
 const SCENERY: readonly Piece[] = [
-  { make: (k, n, at) => coolingTower(k, n, at), ground: [-2.6, -2.6, 2.6, 2.6] },
-  { make: (k, n, at) => wastePlant(k, n, at), ground: [-2.4, -1.3, 2.6, 3.7] },
-  { make: (k, n, at) => coolingPond(k, n, at), ground: [-4.2, -2, 2.6, 2] },
-  { make: (k, n, at) => silos(k, n, at, 3), ground: [-1.1, -3.6, 1.1, 3.6] },
-  { make: (k, n, at) => chimney(k, n, at), ground: [-0.8, -1.1, 3.4, 1.1] },
-  { make: (k, n, at) => switchyard(k, n, at), ground: [-0.5, -2, 3.1, 2] },
-  { make: (k, n, at) => office(k, n, at), ground: [-1.5, -1.8, 1.5, 1.8] },
-  { make: (k, n, at) => coolingTower(k, n, at, 0.8), ground: [-2.1, -2.1, 2.1, 2.1] },
-  { make: (k, n, at) => silos(k, n, at, 2), ground: [-1.1, -2.4, 1.1, 2.4] },
+  { make: (k, n, at) => coolingTower(k, n, at), ground: [-2.6, -2.6, 2.6, 2.6], piped: true },
+  { make: (k, n, at) => wastePlant(k, n, at), ground: [-2.4, -1.3, 2.6, 3.7], piped: true },
+  { make: (k, n, at) => coolingPond(k, n, at), ground: [-4.2, -2, 2.6, 2], piped: true },
+  { make: (k, n, at) => silos(k, n, at, 3), ground: [-1.1, -3.6, 1.1, 3.6], piped: true },
+  { make: (k, n, at) => chimney(k, n, at), ground: [-0.8, -1.1, 3.4, 1.1], piped: false },
+  { make: (k, n, at) => switchyard(k, n, at), ground: [-0.5, -2, 3.1, 2], piped: false },
+  { make: (k, n, at) => office(k, n, at), ground: [-1.5, -1.8, 1.5, 1.8], piped: false },
+  { make: (k, n, at) => coolingTower(k, n, at, 0.8), ground: [-2.1, -2.1, 2.1, 2.1], piped: true },
+  { make: (k, n, at) => silos(k, n, at, 2), ground: [-1.1, -2.4, 1.1, 2.4], piped: true },
 ];
 
 type Ground = readonly [number, number, number, number];
@@ -80,6 +85,14 @@ const groundAt = (at: V3, g: Ground, room = 0.35): Ground => [
   at[2] + g[3] + room,
 ];
 const overlap = (a: Ground, b: Ground): boolean => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+
+/** How far it is from a piece's own point to the edge of its ground, going toward the middle of
+ *  the site from where it stands (at `deg` round the site). */
+function exitOf(g: Ground, deg: number): number {
+  const [ux, uz] = [-Math.cos(rad(deg)), -Math.sin(rad(deg))];
+  const along = (u: number, lo: number, hi: number): number => (Math.abs(u) < 1e-6 ? Infinity : (u > 0 ? hi : lo) / u);
+  return Math.min(along(ux, g[0], g[2]), along(uz, g[1], g[3]));
+}
 
 /** How far a box of half-side `half` reaches along a direction: where a pipe must stop to stay
  *  clear of it. */
@@ -112,8 +125,8 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   const degs = Array.from({ length: players }, (_, i) => FRONT + turn * step * (i + 0.5));
 
   k.object('ground', () => k.cyl(0, -0.2, 0, SITE.fence + 1.5, 0.2, { n: 72, tier: 'soft' }));
-  k.circle([0, 0.02, 0], 17.3, 'y', 'faint', 72);
-  k.circle([0, 0.02, 0], 23.6, 'y', 'faint', 72);
+  k.circle([0, 0.02, 0], 18.2, 'y', 'faint', 72);
+  k.circle([0, 0.02, 0], 26.2, 'y', 'faint', 72);
   k.object('fence', () => {
     const gate = (Math.asin(GATE.z / SITE.fence) * 180) / Math.PI;
     for (let d = 0; d < 360; d += 9)
@@ -122,7 +135,7 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   plantLand(k, SITE.fence);
   for (const y of [0.7, 1.3]) k.circle([0, y, 0], SITE.fence, 'y', 'faint', 72);
 
-  const control: V3 = [-6.5, 0, -6.5];
+  const control: V3 = [-7.4, 0, -7.4];
   const store: V3 = [0, 0, 0];
   const beacon = controlRoom(k, control);
   fuelStore(k, store);
@@ -148,7 +161,7 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
     }
     return true;
   };
-  const built: { deg: number; half: number }[] = [];
+  const built: { deg: number; exit: number; piped: boolean }[] = [];
   let next = 0;
   degs.forEach((deg) => {
     const gap = turn * step;
@@ -159,10 +172,10 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
         if (!piece) continue;
         const ground = groundAt(at, piece.ground);
         if (taken.some((t) => overlap(t, ground))) continue;
-        if (!clear(deg + gap * share)) break;
+        if (piece.piped && !clear(deg + gap * share)) continue;
         piece.make(k, `scenery-${built.length}`, at);
         taken.push(ground);
-        built.push({ deg: deg + gap * share, half: Math.max(...piece.ground.map(Math.abs)) });
+        built.push({ deg: deg + gap * share, exit: exitOf(piece.ground, deg + gap * share), piped: piece.piped });
         next += tries + 1;
         break;
       }
@@ -175,19 +188,21 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   const runs: [V3, V3][] = [];
   degs.forEach((deg) => runs.push([polar(SITE.ring - CORE.footR - 0.15, deg), polar(SITE.main + 0.3, deg)]));
   sharedDegs.forEach((deg) => runs.push([polar(SITE.shared + CORE.footR + 0.6, deg), polar(SITE.main - 0.3, deg)]));
+  // A building's feed leaves through its wall: a short stretch that is the building's own, from
+  // just inside the ground it stands on, so no pipe is seen running across a yard or a pond.
   built.forEach((b, i) => {
-    const edge = SITE.scenery - reach(b.half, b.deg) - 0.45;
-    k.object(`scenery-${i}`, () => pipe(k, polar(SITE.scenery, b.deg), polar(edge, b.deg)));
-    runs.push([polar(edge, b.deg), polar(SITE.main + 0.3, b.deg)]);
+    if (!b.piped) return;
+    const wall = SITE.scenery - b.exit;
+    k.object(`scenery-${i}`, () => pipe(k, polar(wall + 0.3, b.deg), polar(wall - 0.9, b.deg)));
+    runs.push([polar(wall - 0.9, b.deg), polar(SITE.main + 0.3, b.deg)]);
   });
-  runs.push([polar(SITE.main - 0.3, FRONT + 180), polar(14.1, FRONT + 180)]);
-  const storeEdge = Math.hypot(store[0], store[2]) + reach(3.4, FRONT) + 0.45;
+  const storeEdge = Math.hypot(store[0], store[2]) + reach(4.4, FRONT) + 0.45;
   k.object('store', () => pipe(k, polar(Math.hypot(store[0], store[2]), FRONT), polar(storeEdge, FRONT)));
   runs.push([polar(SITE.main - 0.3, FRONT), polar(storeEdge, FRONT)]);
   k.object('pipes', () => {
     for (let d = 0; d < 360; d += 6) pipe(k, polar(SITE.main, d), polar(SITE.main, d + 6), 0.34);
     for (const [from, to] of runs) pipe(k, from, to);
-    for (const deg of [...degs, ...built.map((b) => b.deg)])
+    for (const deg of [...degs, ...built.filter((b) => b.piped).map((b) => b.deg)])
       k.circle(polar(SITE.main, deg, 1.15), 0.5, 'y', 'soft', 12);
   });
 
