@@ -134,3 +134,18 @@ export function sapling(k: Ink, rng: Rng, x: number, y: number, s: number): void
       k.dab(x + lean + between(rng, -0.28, 0.28) * s, y - s * between(rng, 0.6, 1.05), 0.12 * s, 0.07 * s, rng() * 3);
   }
 }
+
+/** A bush `s` across sitting on y: a low dome of leaf dabs over a few short stems. */
+export function bush(k: Ink, rng: Rng, x: number, y: number, s: number): void {
+  k.coverOval(x, y - 0.3 * s, 0.5 * s, 0.34 * s);
+  for (const f of [-0.2, 0, 0.22])
+    k.line([
+      [x + f * s * 0.5, y],
+      [x + f * s, y - 0.3 * s],
+    ]);
+  for (let d = 0; d < 14; d++) {
+    const v = between(rng, -1, 1);
+    const top = Math.sqrt(1 - v * v) * 0.6 * s;
+    k.dab(x + v * 0.46 * s, y - between(rng, 0.12 * s, Math.max(0.14 * s, top)), 0.1 * s, 0.055 * s, rng() * 3);
+  }
+}

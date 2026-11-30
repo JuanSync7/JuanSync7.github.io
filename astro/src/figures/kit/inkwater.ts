@@ -3,7 +3,7 @@ import { root, sample, type Ink } from './inkpath';
 import { between, type Rng } from './rng';
 
 /** Water in ink: mostly bare paper, said with a few ripple lines that lengthen as they come
- *  near; a sampan with its crew; a fish under the surface. */
+ *  near; a sampan with its crew; the shadow of a fish under the surface. */
 
 export type BoatKind = 'fisherman' | 'boatman' | 'sampan';
 
@@ -22,26 +22,33 @@ export function ripples(k: Ink, rng: Rng, x0: number, x1: number, y0: number, y1
   }
 }
 
-/** A seated figure in a conical hat; returns where the hands are. */
-function figure(k: Ink, x: number, y: number, s: number, tall: number): Pt {
-  k.stroke(
-    [
-      [x, y],
-      [x + 0.015 * s, y - tall * s],
-    ],
-    0.075 * s,
-    undefined,
-    0.15,
-  );
-  const hy = y - tall * s - 0.01 * s;
+/** A person `tall` high (standing height) with seat or feet at (x, y), facing `dir`: a head
+ *  under a conical hat, a robed body, an arm reaching forward, and legs, folded forward when
+ *  seated. Returns where the forward hand is. */
+function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated: boolean): Pt {
+  const hip: Pt = [x, y - (seated ? 0.07 : 0.46) * tall];
+  const neck: Pt = [x + dir * 0.05 * tall, hip[1] - 0.4 * tall];
+  if (seated) {
+    const knee: Pt = [x + dir * 0.3 * tall, hip[1] - 0.03 * tall];
+    k.stroke([hip, knee, [knee[0] + dir * 0.03 * tall, y]], 0.11 * tall, undefined, 0.1);
+  } else {
+    for (const f of [-0.09, 0.1]) k.stroke([hip, [x + f * tall, y]], 0.1 * tall, root, 0.1);
+  }
+  k.stroke([hip, neck], 0.26 * tall, (v) => 1 - 0.4 * v, 0.1);
+  const head: Pt = [neck[0] + dir * 0.02 * tall, neck[1] - 0.08 * tall];
+  k.dab(head[0], head[1], 0.07 * tall, 0.075 * tall);
   const hat: Pt[] = [
-    [x - 0.075 * s, hy + 0.012 * s],
-    [x + 0.015 * s, hy - 0.07 * s],
-    [x + 0.105 * s, hy + 0.012 * s],
+    [head[0] - 0.21 * tall, head[1] - 0.03 * tall],
+    [head[0], head[1] - 0.17 * tall],
+    [head[0] + 0.21 * tall, head[1] - 0.03 * tall],
   ];
   k.cover(hat);
-  k.stroke(hat, 0.03 * s, undefined, 0.1);
-  return [x + 0.05 * s, y - tall * s * 0.55];
+  k.stroke(hat, 0.05 * tall, undefined, 0.1);
+  k.line([hat[0] ?? head, hat[2] ?? head]);
+  const shoulder: Pt = [neck[0], neck[1] + 0.07 * tall];
+  const hand: Pt = [shoulder[0] + dir * 0.3 * tall, shoulder[1] + 0.09 * tall];
+  k.stroke([shoulder, [shoulder[0] + dir * 0.13 * tall, shoulder[1] + 0.15 * tall], hand], 0.08 * tall, undefined, 0.1);
+  return hand;
 }
 
 /** A sampan: a crescent hull, and a fisherman with his rod, a boatman with his pole, or a
@@ -64,9 +71,9 @@ export function boat(k: Ink, kind: BoatKind, x: number, y: number, s: number): v
       const p = hood[j * 2 + 1];
       if (p) k.line([p, [p[0], y - 0.06 * s]]);
     }
-    figure(k, x + 0.3 * s, y - 0.06 * s, s, 0.12);
+    figure(k, x + 0.3 * s, y - 0.06 * s, 0.3 * s, 1, true);
   } else if (kind === 'fisherman') {
-    const hand = figure(k, x - 0.12 * s, y - 0.06 * s, s, 0.13);
+    const hand = figure(k, x - 0.12 * s, y - 0.06 * s, 0.34 * s, 1, true);
     const tip: Pt = [x + 0.85 * s, y - 0.4 * s];
     k.line(sample(8, (u) => [hand[0] + (tip[0] - hand[0]) * u, hand[1] + (tip[1] - hand[1]) * Math.pow(u, 0.6)]));
     k.line([tip, [tip[0] + 0.01 * s, y + 0.03 * s]]);
@@ -75,10 +82,10 @@ export function boat(k: Ink, kind: BoatKind, x: number, y: number, s: number): v
       [tip[0] + 0.06 * s, y + 0.035 * s],
     ]);
   } else {
-    const hand = figure(k, x + 0.3 * s, y - 0.06 * s, s, 0.24);
+    const hand = figure(k, x + 0.28 * s, y - 0.06 * s, 0.36 * s, -1, false);
     k.line([
-      [hand[0] - 0.12 * s, y - 0.42 * s],
-      [hand[0] + 0.22 * s, y + 0.06 * s],
+      [hand[0] + 0.08 * s, hand[1] - 0.3 * s],
+      [hand[0] - 0.12 * s, y + 0.07 * s],
     ]);
   }
   k.line([
@@ -91,21 +98,9 @@ export function boat(k: Ink, kind: BoatKind, x: number, y: number, s: number): v
   ]);
 }
 
-/** A fish just under the surface, `s` long, heading `dir` (1 right, -1 left): a body that
- *  swells behind the head, a forked tail and two small fins. */
-export function fish(k: Ink, x: number, y: number, s: number, dir: number, bend: number): void {
-  const body = sample(8, (v): Pt => [x + dir * (v - 0.5) * s, y + Math.sin(v * Math.PI) * bend * s]);
-  k.stroke(body, 0.26 * s, (t) => Math.pow(Math.sin(Math.pow(t, 0.75) * Math.PI), 0.8), 0.1);
-  const tail = body[0] ?? [x, y];
-  for (const sd of [-1, 1])
-    k.stroke(
-      [
-        [tail[0], tail[1]],
-        [tail[0] - dir * 0.2 * s, tail[1] + sd * 0.13 * s],
-      ],
-      0.07 * s,
-      root,
-      0.1,
-    );
-  for (const sd of [-1, 1]) k.dab(x + dir * 0.12 * s, y + sd * 0.12 * s, 0.07 * s, 0.025 * s, sd * dir * 0.6);
+/** A fish under the water, seen only as its shadow: a soft long shape, thinner toward the
+ *  tail, with no outline. `s` is its length and `dir` the way it heads. */
+export function fishShadow(k: Ink, x: number, y: number, s: number, dir: number): void {
+  k.dab(x + dir * 0.12 * s, y, 0.34 * s, 0.085 * s);
+  k.dab(x - dir * 0.25 * s, y, 0.26 * s, 0.045 * s);
 }

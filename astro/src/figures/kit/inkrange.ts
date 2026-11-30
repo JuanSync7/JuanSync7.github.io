@@ -4,7 +4,7 @@ import { chunkRng, type InkWorld } from './inkland';
 import { Ink, swell, type Mark } from './inkpath';
 import { mountainTemple } from './inkshrine';
 import { river } from './inkriver';
-import { distant, fog, hug } from './inkshade';
+import { distant, hug } from './inkshade';
 import type { Noise2 } from './noise';
 import { between, type Rng } from './rng';
 
@@ -137,15 +137,5 @@ export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) 
     const shrine = rng() < w.odds.temple ? mountainTemple(noise, rng, w, top, L.base) : null;
     if (shrine) out.push(shrine);
     return out;
-  };
-}
-
-/** Fog across the far ranges, a strip of its own between them and the near ranges. */
-export function fogChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
-  const span = 0.9 * w.u;
-  return (i) => {
-    const k = new Ink(noise);
-    fog(k, chunkRng(base, 5, i), i * span, span, w.water - 0.42 * w.u, w.water - 0.1 * w.u, w.u);
-    return [k.done(null, 0.14, 0, 0, 0)];
   };
 }
