@@ -13,12 +13,13 @@ import { between, type Rng } from './rng';
  *  each takes its own length (a short dash to the full run) and its own thickness (a hairline
  *  to a heavy stroke), so no two clouds look alike. */
 function streaks(k: Ink, rng: Rng, x: number, y: number, s: number, u: number): void {
-  const heavy = between(rng, 0.004, 0.014) * u;
+  const heavy = between(rng, 0.003, 0.009) * u;
   let sy = y;
   for (let j = 1 + Math.floor(rng() * 5); j > 0; j--) {
-    const len = between(rng, 0.2, 1) * s;
+    const len = between(rng, 0.3, 1) * s;
     const [sx, bow] = [x + between(rng, -0.4, 0.3) * s, between(rng, -0.015, 0.015) * s];
-    const thick = heavy * between(rng, 0.2, 1);
+    // A line stays a line: never thicker than a fortieth of its length, or it reads as an oval.
+    const thick = Math.min(heavy * between(rng, 0.2, 1), len / 40);
     k.stroke(
       sample(8, (v): Pt => [sx + v * len, sy + Math.sin(v * Math.PI) * bow]),
       thick,
@@ -29,7 +30,7 @@ function streaks(k: Ink, rng: Rng, x: number, y: number, s: number, u: number): 
   }
 }
 
-/** Clouds high in the sky: streaks of every length and weight, now and then a soft bank. */
+/** Clouds high in the sky: lines of every length and weight, and nothing else. */
 export function cloudChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
   const span = 0.8 * w.u;
   return (i) => {
@@ -37,9 +38,8 @@ export function cloudChunk(w: InkWorld, noise: Noise2, base: number): (i: number
     const k = new Ink(noise);
     for (let n = Math.floor(rng() * 3.6); n > 0; n--) {
       const [x, y] = [i * span + rng() * span, between(rng, 0.05, 0.34) * w.u];
-      const s = (rng() < 0.3 ? between(rng, 0.4, 0.75) : between(rng, 0.08, 0.35)) * w.u;
-      if (rng() < 0.8) streaks(k, rng, x, y, s, w.u);
-      else fog(k, rng, x, s, y - 0.02 * w.u, y + 0.02 * w.u, w.u);
+      const s = (rng() < 0.3 ? between(rng, 0.4, 0.75) : between(rng, 0.12, 0.35)) * w.u;
+      streaks(k, rng, x, y, s, w.u);
     }
     return [k.done(null, 0.32, 0, 0, 0)];
   };

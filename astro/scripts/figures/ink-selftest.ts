@@ -54,11 +54,15 @@ const RULES: [string, (kit: Files, template: string) => string[]][] = [
     (k) => (calls(k['inkriver.ts'] ?? '', 'riverCourse') === 1 ? [] : ['inkriver.ts does not use riverCourse']),
   ],
   [
-    'a fish is a shadow, never a drawn fish; clouds are streaks, never curls',
+    'a fish is a shadow, never a drawn fish; clouds are lines, never curls or soft banks',
     (k) =>
-      Object.keys(k).flatMap((f) =>
-        ['fish', 'scrollCloud'].filter((n) => calls(k[f] ?? '', n) > 0).map((n) => `${f} calls ${n}()`),
-      ),
+      Object.keys(k)
+        .flatMap((f) => ['fish', 'scrollCloud'].filter((n) => calls(k[f] ?? '', n) > 0).map((n) => `${f} calls ${n}()`))
+        .concat(
+          /fog\(/.test((k['inksky.ts'] ?? '').split('export function cloudChunk')[1]?.split('\n}')[0] ?? '')
+            ? ['clouds use fog banks']
+            : [],
+        ),
   ],
 ];
 
