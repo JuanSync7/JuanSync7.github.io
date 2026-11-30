@@ -25,7 +25,7 @@ export function ripples(k: Ink, rng: Rng, x0: number, x1: number, y0: number, y1
 /** A person `tall` high with seat or feet at (x, y), facing `dir`, laid down in the same hand
  *  as the rest of the painting: the robe is one bowed brush stroke, heavy at the hem and lifting
  *  off at the neck; the head a touch of the brush; the hat two short strokes pressed at the
- *  point and drawn out to the brim. Every edge wobbles as a brush does, so nothing is a clean
+ *  point and drawn out to the brim, which sits down over the head. Every edge wobbles as a brush does, so nothing is a clean
  *  shape. A seated figure is the same, shorter. Returns where the hands are. */
 function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated: boolean): Pt {
   const body = (seated ? 0.42 : 0.72) * tall;
@@ -34,7 +34,8 @@ function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated:
   k.stroke(robe, (seated ? 0.4 : 0.3) * tall, (v) => 1 - 0.6 * v, 0.4, x);
   const head: Pt = [neck[0] + dir * 0.01 * tall, neck[1] - 0.06 * tall];
   k.dab(head[0], head[1], 0.065 * tall, 0.06 * tall, dir * 0.4);
-  const point: Pt = [head[0] - dir * 0.02 * tall, head[1] - 0.2 * tall];
+  // The hat sits down on the head: its brim crosses the middle of the head, so they touch.
+  const point: Pt = [head[0], head[1] - 0.15 * tall];
   for (const sd of [-1, 1])
     k.stroke(
       [
@@ -43,8 +44,8 @@ function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated:
         [point[0] + sd * 0.23 * tall, point[1] + 0.15 * tall],
       ],
       0.1 * tall,
-      (v) => 1 - 0.55 * v,
-      0.35,
+      (v) => 1 - 0.4 * v,
+      0.3,
       x + sd,
     );
   return [neck[0] + dir * 0.1 * tall, neck[1] + 0.2 * tall];
