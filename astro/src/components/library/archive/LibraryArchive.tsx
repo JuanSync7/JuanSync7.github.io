@@ -50,7 +50,7 @@ export default function LibraryArchive({ shelves }: Props) {
   const [sheetEnd, setSheetEnd] = useState(0);
   const fit = useStageFit(box);
   const a = useArchive(shelves.length, box);
-  const boxes = shelves.map((s) => shelve(s.pieces.length));
+  const boxes = shelves.map((s) => shelve(s.pieces));
   const props = boxes.map((b, i) => furnish(b, i));
   const shelf = shelves[a.shelf];
   const sel = a.picked

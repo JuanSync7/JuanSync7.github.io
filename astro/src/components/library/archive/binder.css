@@ -140,19 +140,17 @@
   overflow: hidden;
 }
 
-/* Two lines of title down the spine: a thick binder holds most of a title, the tag the rest. */
+/* The title down the spine, in the lines the spine kernel set (spine.ts): the binder is as thick as
+   they need, so nothing wraps again here and nothing is clipped (npm run library:spines). */
 .bs-title span {
   box-sizing: border-box;
-  max-width: 100%;
-  max-height: 100%;
   padding: 0 var(--pp-lib-title-pad);
-  overflow: hidden;
   writing-mode: vertical-rl;
   font-family: var(--pp-sans);
   font-size: var(--pp-fs-micro);
   font-weight: var(--pp-w-statement);
   line-height: var(--pp-lib-title-lh);
-  overflow-wrap: anywhere;
+  white-space: pre;
 }
 
 .bs-hole {

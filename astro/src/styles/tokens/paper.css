@@ -263,16 +263,18 @@
   --pp-lib-band-h: 72px;
   --pp-lib-fade-w: 150px;
   --pp-lib-line-w: 1.25px;
-  --pp-lib-lift: 10px;
+  --pp-lib-lift: 6px;
   --pp-lib-label-x: 4px;
-  --pp-lib-label-y: 8px;
-  --pp-lib-label-h: 18px;
-  --pp-lib-title-top: 30px;
-  --pp-lib-title-bottom: 26px;
-  --pp-lib-title-pad: 3px;
+  --pp-lib-label-y: 6px;
+  --pp-lib-label-h: 16px;
+  /* The spine's title run: these four are the spine kernel's numbers (spine.ts SPINE), and
+     npm run library:spines fails when they differ. */
+  --pp-lib-title-top: 24px;
+  --pp-lib-title-bottom: 20px;
+  --pp-lib-title-pad: 6px;
   --pp-lib-title-lh: 1.15;
-  --pp-lib-ring: 12px;
-  --pp-lib-ring-y: 10px;
+  --pp-lib-ring: 10px;
+  --pp-lib-ring-y: 8px;
   /* The tag that names a binder above it on hover or focus. */
   --pp-lib-tip-w: 220px;
   --pp-lib-tip-gap: 8px;

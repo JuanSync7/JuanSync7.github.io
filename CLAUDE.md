@@ -101,6 +101,14 @@ index (`/library/`) lists every post and article. A piece is never read under `/
 `ArticlePage` (`src/components/library/`) by kind. Only `/learn/art-gallery/`, a reference
 sheet, keeps an old address.
 
+A piece's title is set down its binder's spine by the spine kernel (`components/library/archive/spine.ts`,
+with the font's advance widths in `spine-metrics.json`, made by `npm run library:spines:metrics`): the
+binder is as thick as its title needs, one to three lines, and never cuts it. A title is at most 44
+characters and three spine lines (the writing deck's title rule says how to make it short and still carry the
+piece). `npm run library:spines` (every title fits; the kernel's numbers match the `--pp-lib-*` tokens; every
+shelf stands) and `library:spines:selftest` are in `npm run check`; `npx tsx scripts/library/spines.ts
+--url=<site>` proves in a browser that no title is cut at 1280 and 390.
+
 `src/data/library-legacy.json` is frozen: the addresses the site served before the library, each
 built as a forwarding page (`redirects` in `astro.config.mjs`), and the feed id each piece had,
 so a reader's app does not show old pieces as new. A new piece adds nothing to it; an entry leaves
@@ -132,7 +140,10 @@ it, a sync never does). Each sync records the hash
 of what it wrote in `astro/scripts/playbooks/copies.lock.json`; `npm run playbooks:copies:check`
 (in `npm run check`, so in CI) fails when a recorded copy was changed or removed here, or when a
 sync script that copies from the vault's `Playbooks/` does not ask the card and record.
-`playbooks:copies:selftest` proves each refusal. An original and a copy are plain files reached through no link (the vault itself may be named through one; nothing inside it may be), named in letters, digits, `.`, `_` and `-`:
+`playbooks:copies:selftest` proves each refusal. When a session cannot reach the vault and a playbook must
+change with the work, it changes the copies here, re-records them with `record`, and hands over a patch of the
+originals (with the notes, key decisions and lessons the change came from); the pull request names the sync
+`--check` to run once the patch lands. That is the only time a copy is edited here. An original and a copy are plain files reached through no link (the vault itself may be named through one; nothing inside it may be), named in letters, digits, `.`, `_` and `-`:
 a sync refuses anything else before it writes. The reading of sync scripts catches a guard that was forgotten,
 not one written round; a change to `copies.lock.json` is read in review, and only a sync's `--check`, run with
 the vault, compares a copy with its original. A new sync uses `mustReveal` and `record`
