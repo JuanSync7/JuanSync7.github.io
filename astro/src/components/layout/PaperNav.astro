@@ -114,21 +114,37 @@ const { current } = Astro.props;
       var items = nav.querySelectorAll('.has-menu');
       var ac = new AbortController();
       document.addEventListener('astro:before-swap', function () { ac.abort(); }, { once: true });
+      // The panel also opens on hover in CSS, so what the button reports is what is shown, not only data-open.
+      var wide = matchMedia('(hover: hover) and (min-width: 800px)');
+      function hovered(li) {
+        return wide.matches && li.matches(':hover') && !li.hasAttribute('data-dismissed');
+      }
+      function report(li) {
+        li.querySelector('.chev').setAttribute('aria-expanded', String(li.hasAttribute('data-open') || hovered(li)));
+      }
       function set(li, open) {
         li.toggleAttribute('data-open', open);
-        li.querySelector('.chev').setAttribute('aria-expanded', String(open));
         if (open) li.removeAttribute('data-dismissed');
+        report(li);
       }
       items.forEach(function (li) {
         var chev = li.querySelector('.chev');
-        chev.addEventListener('click', function () { set(li, !li.hasAttribute('data-open')); });
+        chev.addEventListener('click', function () {
+          var shown = li.hasAttribute('data-open') || hovered(li);
+          if (shown) li.setAttribute('data-dismissed', '');
+          set(li, !shown);
+        });
+        li.addEventListener('pointerenter', function () { report(li); });
         li.addEventListener('focusin', function (e) {
           if (e.target.matches(':focus-visible')) set(li, true);
         });
         li.addEventListener('focusout', function (e) {
           if (!li.contains(e.relatedTarget)) set(li, false);
         });
-        li.addEventListener('pointerleave', function () { li.removeAttribute('data-dismissed'); });
+        li.addEventListener('pointerleave', function () {
+          li.removeAttribute('data-dismissed');
+          li.querySelector('.chev').setAttribute('aria-expanded', String(li.hasAttribute('data-open')));
+        });
       });
       document.addEventListener('pointerdown', function (e) {
         items.forEach(function (li) { if (!li.contains(e.target)) set(li, false); });
@@ -139,8 +155,8 @@ const { current } = Astro.props;
           var had = li.hasAttribute('data-open') || li.matches(':hover');
           if (!had) return;
           if (li.contains(document.activeElement)) li.querySelector('.chev').focus();
-          set(li, false);
           li.setAttribute('data-dismissed', '');
+          set(li, false);
         });
       }, { signal: ac.signal });
     }
@@ -615,7 +631,7 @@ const { current } = Astro.props;
       display: none;
     }
 
-    .sub {
+    .links .sub {
       position: static;
       width: auto;
       padding-left: var(--hf-space-4);
