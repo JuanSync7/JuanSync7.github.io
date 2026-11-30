@@ -2,7 +2,7 @@ import type { Pt } from './brush';
 import { leafy, pine, reeds, willow } from './inkflora';
 import { pond, rock, tableBonsai } from './inkgarden';
 import { Ink, swell, type Mark } from './inkpath';
-import { bankTemple } from './inkshrine';
+import { restHouse, shrine } from './inkrest';
 import { bankEdge, lilies } from './inkbank';
 import { standingCrane } from './inkbird';
 import { groundCover } from './inkground';
@@ -94,6 +94,13 @@ export function shoreChunk(w: InkWorld, noise: Noise2, base: number): (i: number
       boat(b, 'fisherman', bx, bank(bx) - 0.028 * w.u, s);
       out.push(b.done('fisherman', 0.7, bx, bank(bx) - 0.05 * w.u, s * 0.7, rng() * 6));
     }
+    if (rng() < 0.05) {
+      // Very occasionally a great rest house stands on the bank, far larger than anything by it.
+      const [x, s] = [x0 + between(rng, 0.3, 0.7) * span, between(rng, 0.3, 0.4) * w.u];
+      const h = new Ink(noise);
+      const tall = restHouse(h, x, bank(x) + 0.008 * w.u, s);
+      out.push(h.done('rest house', 0.75, x, bank(x) - tall / 2, s * 0.5));
+    }
     // Things land where they land: a random count at random places, not one per slot.
     const xs = Array.from({ length: Math.floor(rng() * 4) }, () => x0 + between(rng, 0.04, 0.96) * span).sort(
       (a, b) => a - b,
@@ -106,8 +113,11 @@ export function shoreChunk(w: InkWorld, noise: Noise2, base: number): (i: number
       let kind: string;
       let cy = y;
       let r = 0.06 * w.u;
-      if (roll < w.odds.temple * 0.06) {
-        out.push(bankTemple(noise, rng, w, x, y));
+      if (roll < w.odds.temple * 0.1) {
+        // A small wayside shrine, sized for the near bank (a pagoda here read as a toy).
+        const s = between(rng, 0.09, 0.12) * w.u;
+        const tall = shrine(t, x, y, s);
+        out.push(t.done('shrine', 0.75, x, y - tall / 2, s * 0.7));
         continue;
       } else if (roll > 0.92) {
         // A crane standing in the shallows just out from the bank.

@@ -63,11 +63,12 @@ export function leafy(k: Ink, rng: Rng, x: number, y: number, s: number): void {
     const cy = top[1] - between(rng, 0, 0.22) * s;
     const fork = t[Math.round(between(rng, 7, 12))] ?? top;
     k.stroke([fork, [cx, cy]], 0.035 * s, root, 0.2);
-    k.coverOval(cx, cy, 0.17 * s, 0.11 * s);
+    k.coverOval(cx, cy, 0.12 * s, 0.085 * s);
     for (let d = 0; d < 26; d++) {
       const a = rng() * Math.PI * 2;
       const r = Math.sqrt(rng());
-      k.dab(cx + Math.cos(a) * r * 0.16 * s, cy + Math.sin(a) * r * 0.1 * s, 0.022 * s, 0.011 * s, rng() * 3);
+      // Leaves stay packed round the end of their branch: none drifts off on its own.
+      k.dab(cx + Math.cos(a) * r * 0.11 * s, cy + Math.sin(a) * r * 0.075 * s, 0.024 * s, 0.012 * s, rng() * 3);
     }
   }
 }
@@ -81,8 +82,9 @@ export function willow(k: Ink, rng: Rng, x: number, y: number, s: number): void 
     const oy = top[1] - between(rng, 0, 0.12) * s;
     const fall = between(rng, 0.3, 0.55) * s;
     const out = (ox - top[0]) * 0.4;
+    // Every strand hangs from its own branch: none starts in the air.
+    k.stroke([top, [ox, oy]], 0.02 * s, root, 0.2);
     k.line(sample(8, (u) => [ox + out * Math.sin(u * 1.4), oy - 0.06 * s * Math.sin(u * 2) + fall * u * u]));
-    if (j % 3 === 0) k.stroke([top, [ox, oy]], 0.025 * s, root, 0.2);
   }
 }
 
@@ -130,22 +132,31 @@ export function sapling(k: Ink, rng: Rng, x: number, y: number, s: number): void
       );
     }
   } else {
-    for (let d = 0; d < 7; d++)
-      k.dab(x + lean + between(rng, -0.28, 0.28) * s, y - s * between(rng, 0.6, 1.05), 0.12 * s, 0.07 * s, rng() * 3);
+    // Leaves sit on the upper trunk, each touching it: none hangs off to the side.
+    for (let d = 0; d < 7; d++) {
+      const v = between(rng, 0.55, 0.98);
+      k.dab(x + lean * v + between(rng, -0.1, 0.1) * s, y - s * v, 0.12 * s, 0.07 * s, rng() * 3);
+    }
   }
 }
 
-/** A bush `s` across sitting on y: a low dome of leaf dabs over a few short stems. */
+/** A bush `s` across sitting on y: stems fanning from one root, and a low dome of leaf dabs
+ *  that each touch a stem. */
 export function bush(k: Ink, rng: Rng, x: number, y: number, s: number): void {
   k.coverOval(x, y - 0.3 * s, 0.5 * s, 0.34 * s);
-  for (const f of [-0.2, 0, 0.22])
-    k.line([
-      [x + f * s * 0.5, y],
-      [x + f * s, y - 0.3 * s],
-    ]);
+  const tips: Pt[] = [-0.42, -0.21, 0, 0.21, 0.42].map(
+    (f): Pt => [x + f * s, y - (0.18 + 0.32 * (1 - Math.abs(f) * 2)) * s],
+  );
+  for (const tip of tips) k.line([[x, y], tip]);
   for (let d = 0; d < 14; d++) {
-    const v = between(rng, -1, 1);
-    const top = Math.sqrt(1 - v * v) * 0.6 * s;
-    k.dab(x + v * 0.46 * s, y - between(rng, 0.12 * s, Math.max(0.14 * s, top)), 0.1 * s, 0.055 * s, rng() * 3);
+    const tip = tips[d % tips.length] ?? [x, y];
+    const v = between(rng, 0.45, 1.1);
+    k.dab(
+      x + (tip[0] - x) * v + between(rng, -0.05, 0.05) * s,
+      y + (tip[1] - y) * v + between(rng, -0.05, 0.05) * s,
+      0.1 * s,
+      0.055 * s,
+      rng() * 3,
+    );
   }
 }

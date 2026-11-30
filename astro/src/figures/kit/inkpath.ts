@@ -33,6 +33,8 @@ export interface Mark {
 
 /** Swells in the middle, tapers at both ends: the default brush. */
 export const swell = (t: number): number => Math.pow(Math.sin(t * Math.PI), 0.6);
+/** Nearly even from end to end, pressed a little in the middle: posts, beams, slabs. */
+export const even = (t: number): number => 0.8 + 0.2 * Math.sin(t * Math.PI);
 /** Thick at the root, thin at the tip: trunks, branches, blades. */
 export const root = (t: number): number => 1 - 0.85 * t;
 
@@ -70,6 +72,10 @@ export class Ink {
   /** A tapered brush stroke along `pts`, `width` px at its widest. */
   stroke(pts: readonly Pt[], width: number, profile = swell, wobble = 0.3, seed = 0): void {
     if (pts.length < 2) return;
+    // A stroke between two points gets a middle, or a profile that is zero at both ends
+    // (the default) would leave nothing on the paper.
+    const [p0, p1] = [pts[0], pts[1]];
+    if (pts.length === 2 && p0 && p1) pts = [p0, [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], p1];
     const left: Pt[] = [];
     const right: Pt[] = [];
     pts.forEach((p, i) => {

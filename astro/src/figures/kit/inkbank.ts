@@ -63,7 +63,8 @@ export function bankEdge(k: Ink, noise: Noise2, rng: Rng, edge: readonly Pt[], u
   }
 }
 
-/** A cluster of lily pads on the water, each an oval with its notch cut, and sometimes a lotus
+/** A cluster of lily pads on the water, each one turn of the brush with its notch left open
+ *  (a brush mark like the rest, never an outline), and sometimes a lotus
  *  bud on its stem. They float within `wide` either side of x and between y + y0 and y + y1
  *  (by default a strip just out from a bank at y). */
 export function lilies(
@@ -81,12 +82,15 @@ export function lilies(
     const py = y + between(rng, y0, y1);
     const rx = between(rng, 0.01, 0.02) * u;
     const notch = rng() * Math.PI * 2;
-    const pad = sample(14, (v): Pt => {
-      const a = notch + 0.35 + v * (Math.PI * 2 - 0.7);
-      return [px + Math.cos(a) * rx, py + Math.sin(a) * rx * 0.32];
+    // One turn of the brush round the pad's middle, stopping short of where it began: the
+    // gap is the pad's notch, and the stroke is thick enough to close the middle.
+    const ry = rx * 0.34;
+    const pad = sample(12, (v): Pt => {
+      const a = notch + 0.3 + v * (Math.PI * 2 - 0.6);
+      return [px + Math.cos(a) * rx * 0.52, py + Math.sin(a) * ry * 0.52];
     });
-    k.cover([[px, py], ...pad]);
-    k.line([[px, py], ...pad, [px, py]]);
+    k.coverOval(px, py, rx, ry);
+    k.stroke(pad, ry * 1.05, (v) => 0.8 + 0.2 * Math.sin(v * Math.PI), 0.35, px);
     if (rng() < 0.3) {
       k.line([
         [px, py],

@@ -4,8 +4,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { ridge, type Pt } from '../../src/figures/kit/brush';
 import { courseIssues, riverCourse } from '../../src/figures/kit/inkcourse';
+import { bush, leafy, pine, sapling, willow } from '../../src/figures/kit/inkflora';
+import { chunkRng } from '../../src/figures/kit/inkland';
+import { rangeShape } from '../../src/figures/kit/inkrange';
+import { standClear } from '../../src/figures/kit/inkshrine';
 import { noise2 } from '../../src/figures/kit/noise';
 import { mulberry32 } from '../../src/figures/kit/rng';
+import { loose, type Tree } from './ink-trees';
 
 const KIT = new URL('../../src/figures/kit/', import.meta.url);
 const TEMPLATE = new URL('../../src/figures/templates/ink-mountain.ts', import.meta.url);
@@ -54,6 +59,20 @@ const RULES: [string, (kit: Files, template: string) => string[]][] = [
     (k) => (calls(k['inkriver.ts'] ?? '', 'riverCourse') === 1 ? [] : ['inkriver.ts does not use riverCourse']),
   ],
   [
+    'a river runs in one unbroken flow: no waterfall or splash part way',
+    (k) =>
+      /\b(fall|drop|splash|lip)\b/.test(
+        (k['inkriver.ts'] ?? '') + (k['inkcourse.ts'] ?? '').replace(/\/\*[\s\S]*?\*\//g, ''),
+      )
+        ? ['the river has a fall or splash']
+        : [],
+  ],
+  [
+    'the near bank has a shrine and a rest house, never a pagoda or hall',
+    (k) =>
+      /\b(pagoda|hall|mountainTemple)\(/.test(k['inkland.ts'] ?? '') ? ['inkland.ts builds a temple on the bank'] : [],
+  ],
+  [
     'a fish is a shadow, never a drawn fish; clouds are lines, never curls or soft banks',
     (k) =>
       Object.keys(k)
@@ -85,7 +104,9 @@ const broken: [number, Files, string][] = [
   [2, { ...files, 'inkland.ts': 'rock(t); bonsai(t, rng, x, y, s);' }, template],
   [3, { ...files, 'inkground.ts': 'tuft(k, rng, x, y, u);' }, template],
   [4, { ...files, 'inkriver.ts': 'const x = x0 + drift * run;' }, template],
-  [5, { ...files, 'inkwater.ts': 'fish(k, x, y, s, dir, bend);' }, template],
+  [5, { ...files, 'inkriver.ts': 'const lip = at(fall);' }, template],
+  [6, { ...files, 'inkland.ts': 'pagoda(t, x, y, s, 5);' }, template],
+  [7, { ...files, 'inkwater.ts': 'fish(k, x, y, s, dir, bend);' }, template],
 ];
 for (const [j, k, t] of broken) say((RULES[j]?.[1](k, t).length ?? 0) > 0, `catches a break of: ${RULES[j]?.[0]}`);
 
@@ -115,4 +136,50 @@ const off = sample
     ])
   : [];
 say(off.length === 2, 'catches a river above the ridge and one beyond the mountain');
+
+// Trees: no leaf, needle or strand hangs in the air (the recording brush is in ink-trees.ts).
+const trees: [string, Tree][] = [['pine', pine], ['leafy', leafy], ['willow', willow], ['sapling', sapling], ['bush', bush]]; // prettier-ignore
+for (const [name, tree] of trees) {
+  const n = loose(tree, 200);
+  say(n === 0, `no leaf or strand hangs in the air on 200 ${name} trees (${n} loose)`);
+}
+say(loose((k, _r, x, y, s) => (k.stroke([[x, y], [x, y - s]], 3), k.dab(x + 0.5 * s, y - s, 2, 1)), 1) === 1, 'catches a leaf drawn away from its tree'); // prettier-ignore
+
+// Nothing grows in front of a temple: a tree's stand keeps its whole reach off the building.
+const clear = [0.02, 0.05, 0.1].every((half) =>
+  [0.01, 0.03, 0.06].every((size) => standClear(half, size) - 0.6 * size >= half),
+);
+say(clear, 'trees beside a temple stand clear of it by their own reach');
+
+// Randomness: the streams the landscape is built from are uniform and tell nothing about each
+// other, and so are the mountains' heights and widths (they once came from smooth noise, which
+// clustered round the middle and drifted from one mountain to the next).
+const stats = (xs: number[]): { chi: number; lag: number; lo: number; hi: number } => {
+  const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const bins = Array.from({ length: 10 }, () => 0);
+  for (const x of xs) bins[Math.min(9, Math.floor(x * 10))]! += 1;
+  const chi = bins.reduce((a, b) => a + (b - xs.length / 10) ** 2 / (xs.length / 10), 0);
+  let [num, den] = [0, 0];
+  xs.forEach((x, i) => {
+    den += (x - mean) ** 2;
+    if (i) num += (x - mean) * ((xs[i - 1] ?? mean) - mean);
+  });
+  return { chi, lag: num / den, lo: Math.min(...xs), hi: Math.max(...xs) };
+};
+/** Uniform on 10 bins (chi-square under 27.9, the 0.1% point for 9 degrees of freedom), no
+ *  drift from one to the next, and reaching both ends of its range. */
+const random = (xs: number[]): boolean => {
+  const s = stats(xs);
+  return s.chi < 27.9 && Math.abs(s.lag) < 0.1 && s.lo < 0.05 && s.hi > 0.95;
+};
+const N = 2000;
+const ids = Array.from({ length: N }, (_, i) => i - N / 2);
+for (const base of [1, 123456789, 0x7fffffff]) {
+  const first = [2, 3, 4, 6].every((salt) => random(ids.map((i) => chunkRng(base, salt, i)())));
+  const shapes = ids.map((i) => rangeShape(base, 101, i));
+  const ok = first && random(shapes.map((q) => q.lift)) && random(shapes.map((q) => q.broad));
+  say(ok, `seed ${base}: chunk streams and mountain shapes are uniform and independent over ${N} chunks`);
+}
+const smooth = noise2(mulberry32(5));
+say(!random(ids.map((i) => 0.5 + 0.5 * smooth(i * 0.71, 101))), 'catches heights read from smooth noise (the old way)');
 process.exit(bad ? 1 : 0);

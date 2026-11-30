@@ -39,53 +39,53 @@ export function rock(k: Ink, noise: Noise2, rng: Rng, x: number, y: number, s: n
 /** A low stone table `wide` across standing on flat ground at y: a slab on two blocks. Returns
  *  the height of its top, where a pot stands. */
 function stoneTable(k: Ink, x: number, y: number, wide: number): number {
-  const [half, tall, slab] = [wide / 2, 0.32 * wide, 0.09 * wide];
-  for (const sd of [-1, 1]) {
-    const leg: Pt[] = [
-      [x + sd * half * 0.78, y - tall + slab],
-      [x + sd * half * 0.5, y - tall + slab],
-      [x + sd * half * 0.5, y],
-      [x + sd * half * 0.78, y],
-    ];
-    k.cover(leg);
-    k.line([...leg, leg[0] ?? [x, y]]);
-  }
-  const top: Pt[] = [
-    [x - half, y - tall],
-    [x + half, y - tall],
+  const [half, tall, slab] = [wide / 2, 0.32 * wide, 0.1 * wide];
+  // Brushed, like the rocks: two stout legs and a slab laid across them, no ruled outlines.
+  for (const sd of [-1, 1])
+    k.stroke(
+      [
+        [x + sd * half * 0.62, y - tall + slab],
+        [x + sd * half * 0.66, y],
+      ],
+      0.16 * wide,
+      (v) => 0.85 + 0.15 * v,
+      0.3,
+      sd,
+    );
+  k.cover([
+    [x - half, y - tall - slab * 0.5],
+    [x + half, y - tall - slab * 0.5],
     [x + half, y - tall + slab],
     [x - half, y - tall + slab],
-  ];
-  k.cover(top);
-  k.stroke([top[0] ?? [x, y], top[1] ?? [x, y]], 0.05 * wide, undefined, 0.2);
-  k.line([...top, top[0] ?? [x, y]]);
-  k.line([
-    [x - half * 1.1, y + 0.01 * wide],
-    [x + half * 1.1, y + 0.01 * wide],
   ]);
+  k.stroke(
+    [
+      [x - half * 1.05, y - tall + slab * 0.5],
+      [x, y - tall + slab * 0.45],
+      [x + half * 1.05, y - tall + slab * 0.5],
+    ],
+    slab,
+    (v) => 0.75 + 0.25 * Math.sin(v * Math.PI),
+    0.35,
+  );
   return tall;
 }
 
-/** A bonsai `s` tall in a shallow pot standing on y: an S-bent trunk and cloud pads. */
+/** A bonsai `s` tall with its pot's foot on y: a shallow pot laid in one broad stroke, an S-bent
+ *  trunk and cloud pads. */
 function bonsai(k: Ink, rng: Rng, x: number, y: number, s: number): void {
-  const rimY = y - 0.16 * s;
-  const pot: Pt[] = [
-    [x - 0.42 * s, rimY],
-    [x + 0.42 * s, rimY],
-    [x + 0.34 * s, y - 0.03 * s],
-    [x - 0.34 * s, y - 0.03 * s],
-  ];
-  k.cover(pot);
-  k.line([...pot, pot[0] ?? [x, y]]);
-  k.line([
-    [x - 0.44 * s, rimY - 0.02 * s],
-    [x + 0.44 * s, rimY - 0.02 * s],
-  ]);
-  for (const f of [-0.26, 0.26])
-    k.line([
-      [x + f * s, y - 0.03 * s],
-      [x + f * s, y],
-    ]);
+  const rimY = y - 0.15 * s;
+  k.stroke(
+    [
+      [x - 0.4 * s, y - 0.08 * s],
+      [x, y - 0.07 * s],
+      [x + 0.4 * s, y - 0.08 * s],
+    ],
+    0.15 * s,
+    (v) => 0.7 + 0.3 * Math.sin(v * Math.PI),
+    0.3,
+    x,
+  );
   const dir = rng() < 0.5 ? -1 : 1;
   const stem = sample(12, (u): Pt => [x + dir * (Math.sin(u * 5) * 0.12 + u * 0.18) * s, rimY - u * 0.78 * s]);
   k.stroke(stem, 0.13 * s, root, 0.3);

@@ -16,7 +16,7 @@ function eave(x: number, y: number, half: number, lift: number): Pt[] {
 }
 
 /** One roof: a swept eave, a shorter ridge above it, tiles between them. */
-function roof(k: Ink, x: number, y: number, half: number, rise: number, s: number): void {
+export function roof(k: Ink, x: number, y: number, half: number, rise: number, s: number): void {
   const low = eave(x, y, half, 0.08 * s);
   const top = eave(x, y - rise, half * 0.55, 0.035 * s);
   k.cover([...low, ...[...top].reverse()]);

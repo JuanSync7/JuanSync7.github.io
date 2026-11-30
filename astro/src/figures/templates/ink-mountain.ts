@@ -148,7 +148,7 @@ export default defineTemplate<P, S>({
     const far = shape.water - 0.1;
     const builds = [
       [0.8, cloudChunk(world, noise, base)],
-      [0.75, farChunk(world, noise)],
+      [0.75, farChunk(world, noise, base)],
       [0.9, fogChunk(world, noise, base, 5, far - 0.32, far, 0.14)],
       [0.6, midChunk(world, noise, base)],
       [0.9, fogChunk(world, noise, base, 9, shape.water - shape.rise * 0.45, shape.water - 0.05, 0.22, 0.45)],
