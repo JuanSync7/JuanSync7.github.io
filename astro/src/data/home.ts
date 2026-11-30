@@ -194,5 +194,6 @@ export const HEADER_LINKS = [
   { label: 'Blog', href: '/blog/' },
   { label: 'Library', href: '/library/' },
   { label: 'Lab', href: '/lab/' },
+  { label: 'Games', href: '/games/' },
   { label: 'Vault', href: '/vault/' },
 ] as const;

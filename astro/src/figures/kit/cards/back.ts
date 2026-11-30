@@ -8,12 +8,12 @@ const rect = (inset: number): Poly => [
   [inset, CARD_H - inset],
 ];
 
-/** The lozenge the monogram sits in, cut on the isometric axes. */
+/** The lozenge the monogram sits in. */
 const WINDOW: Poly = [
-  [50, 30],
-  [84, 70],
-  [50, 110],
-  [16, 70],
+  [50, 22],
+  [89, 70],
+  [50, 118],
+  [11, 70],
 ];
 
 /** The SJ monogram's two nets and their ties, as on the site's mark (ui/Monogram.astro draws the
@@ -31,7 +31,8 @@ export const MONOGRAM = {
 
 /** Where the monogram is printed on the back, as a transform onto the card's sheet. */
 export const MONOGRAM_PLACE = (() => {
-  const scale = 0.4;
+  // Small enough that the whole mark, pins included, sits inside the window with room to spare.
+  const scale = 0.31;
   const { x, y, w, h } = MONOGRAM.view;
   return `translate(${50 - (x + w / 2) * scale} ${70 - (y + h / 2) * scale}) scale(${scale})`;
 })();

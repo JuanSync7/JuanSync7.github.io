@@ -28,8 +28,8 @@ The 8-bit button: a signal or outlined face inset on its edge, with a stepped ha
 |---|---|---|---|---|---|---|
 | 1 Button | link, pixel button | padding across | `--pb-padding-x` | src/styles/tokens/buttons.css:26 | calc(var(--hf-space-6) + 2px) | - |
 | 1 Button | link, pixel button | padding down | `--pb-padding-y` | src/styles/tokens/buttons.css:27 | var(--hf-space-4) → 16px | - |
-| 1 Button | link, pixel button | least height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | read in 31 files |
-| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 10 files |
+| 1 Button | link, pixel button | least height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | read in 32 files |
+| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 11 files |
 | 3 Face | fill, background, outline variant | corner radius | `--pp-radius-sm` | src/styles/tokens/paper.css:125 | 5px | read in 6 files |
 
 ## SectionHead (`section-head`, JS-UI-0003 rev A)
@@ -51,7 +51,7 @@ A die-cut sticker: hand-inked art at the sticker size, its caption under it.
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 2 Art | drawing, picture, icon | width | `--pp-sticker-size` | src/styles/tokens/paper.css:52 | clamp(76px, 9vw, 116px) | - |
-| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 51 files |
+| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 52 files |
 
 ## PaperNav (`paper-nav`, JS-LY-0001 rev C)
 
@@ -70,7 +70,7 @@ The top bar of every page: who, where and tools; a menu button on a phone.
 | 8 Theme button | dark mode, light mode, sun, moon | height | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
 | 9 CV button | download CV | least height | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
 | 10 Menu button | hamburger | height | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
-| 11 Search | search bar, search field, find, magnifier | width | `--pp-search-field-w` | src/styles/tokens/paper.css:210 | 148px | - |
+| 11 Search | search bar, search field, find, magnifier | width | `--pp-search-field-w` | src/styles/tokens/paper.css:210 | 116px | - |
 | 11 Search | search bar, search field, find, magnifier | width | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
 | 11 Search | search bar, search field, find, magnifier | height | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |
 
@@ -85,8 +85,8 @@ The foot of every page as a drawing title block: who, three link indexes, then l
 | 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:208 | 340px | - |
 | 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 51 files |
 | 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:207 | 40px | - |
-| 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 50 files |
-| 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 50 files |
+| 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 51 files |
+| 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 51 files |
 | 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 59 files |
 
 ## Home page (`home`, JS-TP-0002 rev A)
@@ -96,7 +96,7 @@ The landing page: a hero of copy and a drawing side by side, then the notepad se
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 2 Hero | opening, top section | padding down | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | writing-index, learn-index, lab, read in 42 files |
-| 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 50 files |
+| 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 51 files |
 | 5 Stage | drawing, logo, picture | widest width | `--pp-stage-w` | src/styles/tokens/paper.css:149 | 540px | - |
 | 6 Lead | intro, paragraph | widest width | `--pp-lead-w` | src/styles/tokens/paper.css:168 | 600px | - |
 | 7 Actions | buttons | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, lab, read in 59 files |
@@ -205,6 +205,6 @@ The lab: a short head, the lab room drawing, then tools and templates as one car
 | 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 42 files |
 | 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 42 files |
 | 6 Card | row, entry, panel | padding across | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, learn-article, read in 25 files |
-| 6 Card | row, entry, panel | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, home, read in 50 files |
+| 6 Card | row, entry, panel | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, home, read in 51 files |
 | 6 Card | row, entry, panel | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 42 files |
 | 6 Card | row, entry, panel | corner radius | `--hf-radius-2xl` | src/styles/tokens/spacing.css:46 | 20px | blog-post, learn-article, read in 8 files |

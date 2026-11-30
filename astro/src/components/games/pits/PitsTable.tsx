@@ -4,6 +4,7 @@ import { cardValue } from '../../../lib/games/pits/deck';
 import type { RoomView, TableView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
 import PlayingCard from '../cards/PlayingCard';
+import AcePrompt from './AcePrompt';
 import { describe, namer } from './describe';
 import Hand from './Hand';
 import PitSlot from './PitSlot';
@@ -26,7 +27,7 @@ const LOG_SHOWN = 6;
  *  pile in the middle, and your hand under it. */
 export default function PitsTable({ view, table, session, host, notice }: Props) {
   const [picked, setPicked] = useState<string | null>(null);
-  const [ace, setAce] = useState<1 | 11>(1);
+  const [ace, setAce] = useState<{ card: string; pit: string } | null>(null);
   const players = view.seats.filter((s) => s.playing);
   const mine = Math.max(0, players.findIndex((s) => s.id === view.you));
   const around = [...players.slice(mine), ...players.slice(0, mine)];
@@ -35,19 +36,23 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
 
   const myTurn = table.phase === 'play' && table.turn === view.you;
   const card = myTurn ? table.hand.find((c) => c.id === picked) : undefined;
-  const isAce = card?.rank === 'A' && view.settings.aceHigh;
-  const adds = card ? cardValue(card.rank, isAce ? ace : 1) : null;
+  const adds = card ? cardValue(card.rank) : null;
+  const acePit = myTurn && ace ? table.pits.find((p) => p.id === ace.pit) : undefined;
 
   // A pick does not outlive the turn it was made in.
   useEffect(() => {
-    if (!myTurn) setPicked(null);
+    if (myTurn) return;
+    setPicked(null);
+    setAce(null);
   }, [myTurn]);
 
-  const playOn = (pitId: string) => {
-    if (!card) return;
-    session.play(card.id, pitId, isAce ? ace : 1);
+  /** A card lands on a pit, by a tap or at the end of a drag. An ace that may count 11 asks first. */
+  const playOn = (pitId: string, cardId = card?.id) => {
+    const played = table.hand.find((c) => c.id === cardId);
+    if (!myTurn || !played) return;
     setPicked(null);
-    setAce(1);
+    if (played.rank === 'A' && view.settings.aceHigh) return setAce({ card: played.id, pit: pitId });
+    session.play(played.id, pitId, 1);
   };
 
   const status =
@@ -57,8 +62,8 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
         ? `${who(table.chooser ?? undefined)} hit 21 on a shared pit and ${table.chooser === view.you ? 'choose' : 'chooses'} who pays.`
         : myTurn
           ? card
-            ? 'Now tap the pit to play it on.'
-            : 'Your turn. Pick a card.'
+            ? 'Drop it on a pit, or tap the pit.'
+            : 'Your turn.'
           : `Waiting for ${who(table.turn ?? undefined)}.`;
 
   return (
@@ -78,6 +83,7 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
           if (!spot) return null;
           return (
             <div key={seat.id} className="pits-seat">
+              {table.turn === seat.id && <span className="pits-turn-mark" style={{ left: `${spot.mark[0]}%`, top: `${spot.mark[1]}%` }} aria-hidden="true" />}
               <SeatPlate seat={seat} at={spot.plate} you={seat.id === view.you} turn={table.turn === seat.id} lives={view.settings.lives} />
               {own && <PitSlot pit={own} name={pitName(own.id)} at={spot.pit} adds={adds} onPlay={() => playOn(own.id)} />}
             </div>
@@ -99,8 +105,19 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
       </p>
 
       <Verdict view={view} table={table} session={session} host={host} />
+      {ace && acePit && (
+        <AcePrompt
+          pit={pitName(acePit.id)}
+          total={acePit.total}
+          onCancel={() => setAce(null)}
+          onPlay={(as) => {
+            session.play(ace.card, ace.pit, as);
+            setAce(null);
+          }}
+        />
+      )}
       {table.phase !== 'over' && (
-        <Hand cards={table.hand} picked={card?.id ?? null} onPick={setPicked} ace={isAce ? ace : null} onAce={setAce} active={myTurn} />
+        <Hand cards={table.hand} picked={card?.id ?? null} onPick={setPicked} onDrop={(c, p) => playOn(p, c)} active={myTurn && !acePit} />
       )}
       {notice && <p className="pits-status">{notice}</p>}
 

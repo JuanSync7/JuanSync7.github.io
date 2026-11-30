@@ -24,6 +24,7 @@ export default function PitSlot({ pit, name, at, adds, onPlay }: Props) {
       type="button"
       className="pits-pit"
       style={{ left: `${at[0]}%`, top: `${at[1]}%` }}
+      data-pit={pit.id}
       data-fate={fate}
       data-shared={pit.owner === null || undefined}
       data-full={pit.total === LIMITS.target || undefined}

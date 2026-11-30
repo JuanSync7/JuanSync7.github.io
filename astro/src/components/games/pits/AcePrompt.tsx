@@ -1,0 +1,33 @@
+import { LIMITS } from '../../../lib/games/pits/types';
+import GameButton from '../GameButton';
+
+interface Props {
+  /** The pit's name and its total before the ace. */
+  pit: string;
+  total: number;
+  onPlay: (as: 1 | 11) => void;
+  onCancel: () => void;
+}
+
+const fate = (n: number): string => (n === LIMITS.target ? ', exactly 21' : n > LIMITS.target ? ', a bust' : '');
+
+/** An ace was put on a pit: it counts 1 or 11, and the player says which before it lands. */
+export default function AcePrompt({ pit, total, onPlay, onCancel }: Props) {
+  return (
+    <div className="pits-panel pits-verdict" role="dialog" aria-label="Play the ace as 1 or 11">
+      <span className="pits-kicker">// ace on {pit}</span>
+      <p>What does the ace count for?</p>
+      <div className="pits-actions">
+        {([1, 11] as const).map((as) => (
+          <GameButton key={as} variant={as === 1 ? 'outline' : 'signal'} onClick={() => onPlay(as)}>
+            {as}: makes {total + as}
+            {fate(total + as)}
+          </GameButton>
+        ))}
+        <button type="button" className="pits-remove" onClick={onCancel} aria-label="Take the ace back">
+          ×
+        </button>
+      </div>
+    </div>
+  );
+}
