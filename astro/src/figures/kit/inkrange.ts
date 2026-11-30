@@ -5,6 +5,7 @@ import { Ink, swell, type Mark } from './inkpath';
 import { mountainTemple } from './inkshrine';
 import { river } from './inkriver';
 import { distant, hug } from './inkshade';
+import { streaks } from './inksky';
 import type { Noise2 } from './noise';
 import { between, type Rng } from './rng';
 
@@ -137,6 +138,13 @@ export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) 
     const g = new Ink(noise);
     const c = forest(g, rng, top, L.base, w.u);
     out.push(g.done('forest', 0.6, c[0], c[1], 0.08 * w.u));
+    // Now and then a few lines of cloud lie round the highest peak, just under its tip.
+    const tip = top.reduce<Pt | null>((m, q) => (!m || q[1] < m[1] ? q : m), null);
+    if (tip && rng() < 0.4 && L.base - tip[1] > 0.3 * w.u) {
+      const c = new Ink(noise);
+      streaks(c, rng, tip[0], tip[1] + between(rng, 0.03, 0.07) * w.u, between(rng, 0.14, 0.26) * w.u, w.u, true);
+      out.push(c.done(null, 0.35, 0, 0, 0));
+    }
     // The temple comes after the forest, so it hides the trees behind it and stands in a grove.
     const shrine = rng() < w.odds.temple ? mountainTemple(noise, rng, w, top, L.base) : null;
     if (shrine) out.push(shrine);

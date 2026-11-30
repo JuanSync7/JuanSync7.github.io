@@ -11,8 +11,9 @@ import { between, type Rng } from './rng';
 
 /** A cloud as streaks: a few brushed lines stacked and staggered. `s` is the longest one;
  *  each takes its own length (a short dash to the full run) and its own thickness (a hairline
- *  to a heavy stroke), so no two clouds look alike. */
-function streaks(k: Ink, rng: Rng, x: number, y: number, s: number, u: number): void {
+ *  to a heavy stroke), so no two clouds look alike. With `hide`, each line also hides a thin
+ *  band under it, for cloud lying round a mountain's top. */
+export function streaks(k: Ink, rng: Rng, x: number, y: number, s: number, u: number, hide = false): void {
   const heavy = between(rng, 0.003, 0.009) * u;
   let sy = y;
   for (let j = 1 + Math.floor(rng() * 5); j > 0; j--) {
@@ -20,23 +21,22 @@ function streaks(k: Ink, rng: Rng, x: number, y: number, s: number, u: number): 
     const [sx, bow] = [x + between(rng, -0.4, 0.3) * s, between(rng, -0.015, 0.015) * s];
     // A line stays a line: never thicker than a fortieth of its length, or it reads as an oval.
     const thick = Math.min(heavy * between(rng, 0.2, 1), len / 40);
-    k.stroke(
-      sample(8, (v): Pt => [sx + v * len, sy + Math.sin(v * Math.PI) * bow]),
-      thick,
-      swell,
-      0.3,
-    );
+    const line = sample(8, (v): Pt => [sx + v * len, sy + Math.sin(v * Math.PI) * bow]);
+    // Around a peak a cloud hides the mountain in a thin band under each line.
+    if (hide) k.cover([...line, ...[...line].reverse().map((p, n): Pt => [p[0], p[1] + 0.012 * u * swell(1 - n / 8)])]);
+    k.stroke(line, thick, swell, 0.3);
     sy += thick + between(rng, 0.006, 0.02) * u;
   }
 }
 
-/** Clouds high in the sky: lines of every length and weight, and nothing else. */
+/** Clouds high in the sky: a few lines of varied length and weight, used sparingly. */
 export function cloudChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
   const span = 0.8 * w.u;
   return (i) => {
     const rng = chunkRng(base, 7, i);
     const k = new Ink(noise);
-    for (let n = Math.floor(rng() * 3.6); n > 0; n--) {
+    // Sparingly: most stretches of sky are empty, and a cloud is one small group of lines.
+    for (let n = rng() < 0.3 ? 1 : 0; n > 0; n--) {
       const [x, y] = [i * span + rng() * span, between(rng, 0.05, 0.34) * w.u];
       const s = (rng() < 0.3 ? between(rng, 0.4, 0.75) : between(rng, 0.12, 0.35)) * w.u;
       streaks(k, rng, x, y, s, w.u);

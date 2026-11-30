@@ -67,5 +67,6 @@ the seed sheet.
 - **People are simple.** A soft robe in one bowed brush stroke (never angular), a touch for the
   head, and a crisp, solid conical hat sitting on the head.
 - **Clouds are lines** of varied length and thickness, each far longer than it is thick. No curls,
-  scroll clouds, ovals or soft banks. Fog crosses the far ranges and thin mist the near ones. *Checked.*
+  scroll clouds, ovals or soft banks. They are used sparingly in the open sky (most of it is empty),
+  and a few lines may lie round a mountain's top as cloud. Fog crosses the far ranges and thin mist the near ones. *Checked.*
 - **Birds.** Cranes glide in a loose V, small birds pass far off, a crane may stand in the shallows.
