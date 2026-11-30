@@ -1,6 +1,6 @@
 import type { Pt } from './brush';
 import { leafy, pine, reeds, willow } from './inkflora';
-import { bonsai, pond, rock, stoneTable } from './inkgarden';
+import { pond, rock, tableBonsai } from './inkgarden';
 import { Ink, swell, type Mark } from './inkpath';
 import { bankTemple } from './inkshrine';
 import { bankEdge, lilies } from './inkbank';
@@ -125,8 +125,7 @@ export function shoreChunk(w: InkWorld, noise: Noise2, base: number): (i: number
       } else if (roll < w.odds.pond + w.odds.bonsai) {
         // On a stone table set on the flat ground, in from the water's edge: never on a rock.
         const ty = y + between(rng, 0.03, 0.06) * w.u;
-        const lift = stoneTable(t, x, ty, 0.085 * w.u);
-        bonsai(t, rng, x, ty - lift, 0.085 * w.u);
+        const lift = tableBonsai(t, rng, x, ty, 0.085 * w.u);
         [kind, cy] = ['bonsai', ty - lift - 0.04 * w.u];
         taken.push([x, ty, 0.07 * w.u]);
       } else if (roll < w.odds.pond + w.odds.bonsai + 0.45) {

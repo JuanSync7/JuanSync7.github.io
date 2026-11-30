@@ -38,7 +38,7 @@ export function rock(k: Ink, noise: Noise2, rng: Rng, x: number, y: number, s: n
 
 /** A low stone table `wide` across standing on flat ground at y: a slab on two blocks. Returns
  *  the height of its top, where a pot stands. */
-export function stoneTable(k: Ink, x: number, y: number, wide: number): number {
+function stoneTable(k: Ink, x: number, y: number, wide: number): number {
   const [half, tall, slab] = [wide / 2, 0.32 * wide, 0.09 * wide];
   for (const sd of [-1, 1]) {
     const leg: Pt[] = [
@@ -67,7 +67,7 @@ export function stoneTable(k: Ink, x: number, y: number, wide: number): number {
 }
 
 /** A bonsai `s` tall in a shallow pot standing on y: an S-bent trunk and cloud pads. */
-export function bonsai(k: Ink, rng: Rng, x: number, y: number, s: number): void {
+function bonsai(k: Ink, rng: Rng, x: number, y: number, s: number): void {
   const rimY = y - 0.16 * s;
   const pot: Pt[] = [
     [x - 0.42 * s, rimY],
@@ -109,6 +109,15 @@ export function bonsai(k: Ink, rng: Rng, x: number, y: number, s: number): void 
       0.014 * s,
     );
   }
+}
+
+/** A bonsai `s` tall on its stone table, the table's feet on flat ground at (x, y). This is
+ *  the only way a bonsai is drawn, so its pot cannot float or sit on a rock (Juan, 30 November
+ *  2026). Returns the height of the table's top. */
+export function tableBonsai(k: Ink, rng: Rng, x: number, y: number, s: number): number {
+  const lift = stoneTable(k, x, y, s);
+  bonsai(k, rng, x, y - lift, s);
+  return lift;
 }
 
 /** A pond `s` across, its middle at (x, y): a bank broken in two strokes, ripples, lily pads

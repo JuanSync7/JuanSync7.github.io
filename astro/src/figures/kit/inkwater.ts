@@ -1,5 +1,5 @@
 import type { Pt } from './brush';
-import { root, sample, type Ink } from './inkpath';
+import { sample, type Ink } from './inkpath';
 import { between, type Rng } from './rng';
 
 /** Water in ink: mostly bare paper, said with a few ripple lines that lengthen as they come
@@ -22,24 +22,16 @@ export function ripples(k: Ink, rng: Rng, x0: number, x1: number, y0: number, y1
   }
 }
 
-/** A person `tall` high (standing height) with seat or feet at (x, y), facing `dir`: a head
- *  under a conical hat, a robed body, an arm reaching forward, and legs, folded forward when
- *  seated. Returns where the forward hand is. */
+/** A person `tall` high with seat or feet at (x, y), facing `dir`, said in three marks as on
+ *  an old scroll: a robe (one stroke, wide at the hem), a head, and a conical hat. A seated
+ *  figure is the same, shorter. Returns where the hands are, for a rod or pole. */
 function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated: boolean): Pt {
-  const hip: Pt = [x, y - (seated ? 0.07 : 0.46) * tall];
-  const neck: Pt = [x + dir * 0.05 * tall, hip[1] - 0.4 * tall];
-  if (seated) {
-    const knee: Pt = [x + dir * 0.3 * tall, hip[1] - 0.03 * tall];
-    k.stroke([hip, knee, [knee[0] + dir * 0.03 * tall, y]], 0.11 * tall, undefined, 0.1);
-  } else {
-    for (const f of [-0.09, 0.1]) k.stroke([hip, [x + f * tall, y]], 0.1 * tall, root, 0.1);
-  }
-  k.stroke([hip, neck], 0.26 * tall, (v) => 1 - 0.4 * v, 0.1);
-  const head: Pt = [neck[0] + dir * 0.02 * tall, neck[1] - 0.08 * tall];
+  const body = (seated ? 0.42 : 0.72) * tall;
+  const neck: Pt = [x + dir * 0.05 * tall, y - body];
+  k.stroke([[x, y], neck], (seated ? 0.4 : 0.3) * tall, (v) => 1 - 0.55 * v, 0.1);
+  const head: Pt = [neck[0], neck[1] - 0.07 * tall];
   k.dab(head[0], head[1], 0.07 * tall, 0.075 * tall);
-  // The hat is one solid cone, brushed like the body, sitting on the head and a little wider
-  // than the shoulders: a filled wedge from its point down to its brim.
-  const brim = head[1] - 0.045 * tall;
+  const brim = head[1] - 0.04 * tall;
   k.stroke(
     [
       [head[0], brim - 0.13 * tall],
@@ -50,10 +42,7 @@ function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated:
     (v) => v,
     0,
   );
-  const shoulder: Pt = [neck[0], neck[1] + 0.07 * tall];
-  const hand: Pt = [shoulder[0] + dir * 0.3 * tall, shoulder[1] + 0.09 * tall];
-  k.stroke([shoulder, [shoulder[0] + dir * 0.13 * tall, shoulder[1] + 0.15 * tall], hand], 0.08 * tall, undefined, 0.1);
-  return hand;
+  return [neck[0] + dir * 0.1 * tall, neck[1] + 0.2 * tall];
 }
 
 /** A sampan: a crescent hull, and a fisherman with his rod, a boatman with his pole, or a
@@ -89,7 +78,7 @@ export function boat(k: Ink, kind: BoatKind, x: number, y: number, s: number): v
   } else {
     const hand = figure(k, x + 0.28 * s, y - 0.06 * s, 0.36 * s, -1, false);
     k.line([
-      [hand[0] + 0.08 * s, hand[1] - 0.3 * s],
+      [hand[0] + 0.06 * s, hand[1] - 0.24 * s],
       [hand[0] - 0.12 * s, y + 0.07 * s],
     ]);
   }
