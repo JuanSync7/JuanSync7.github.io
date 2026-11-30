@@ -22,11 +22,11 @@ export function ripples(k: Ink, rng: Rng, x0: number, x1: number, y0: number, y1
   }
 }
 
-/** A person `tall` high with seat or feet at (x, y), facing `dir`, laid down in the same hand
- *  as the rest of the painting: the robe is one bowed brush stroke, heavy at the hem and lifting
- *  off at the neck; the head a touch of the brush; the hat two short strokes pressed at the
- *  point and drawn out to the brim, which sits down over the head. Every edge wobbles as a brush does, so nothing is a clean
- *  shape. A seated figure is the same, shorter. Returns where the hands are. */
+/** A person `tall` high with seat or feet at (x, y), facing `dir`: a soft robe under a crisp
+ *  hat. The robe is one bowed brush stroke, heavy at the hem and lifting off at the neck, its
+ *  edges wobbling as a brush does, so the body is never angular. The head is a touch of the
+ *  brush. The hat is a solid, angular cone (Juan preferred it to a brushed one, 30 November
+ *  2026). A seated figure is the same, shorter. Returns where the hands are. */
 function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated: boolean): Pt {
   const body = (seated ? 0.42 : 0.72) * tall;
   const neck: Pt = [x + dir * 0.08 * tall, y - body];
@@ -34,20 +34,18 @@ function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated:
   k.stroke(robe, (seated ? 0.4 : 0.3) * tall, (v) => 1 - 0.6 * v, 0.4, x);
   const head: Pt = [neck[0] + dir * 0.01 * tall, neck[1] - 0.06 * tall];
   k.dab(head[0], head[1], 0.065 * tall, 0.06 * tall, dir * 0.4);
-  // The hat sits down on the head: its brim crosses the middle of the head, so they touch.
-  const point: Pt = [head[0], head[1] - 0.15 * tall];
-  for (const sd of [-1, 1])
-    k.stroke(
-      [
-        point,
-        [point[0] + sd * 0.1 * tall, point[1] + 0.07 * tall],
-        [point[0] + sd * 0.23 * tall, point[1] + 0.15 * tall],
-      ],
-      0.1 * tall,
-      (v) => 1 - 0.4 * v,
-      0.3,
-      x + sd,
-    );
+  // The hat is the one crisp, angular shape: a solid cone whose brim sits down on the head.
+  const brim = head[1] - 0.02 * tall;
+  k.stroke(
+    [
+      [head[0], brim - 0.14 * tall],
+      [head[0], brim - 0.07 * tall],
+      [head[0], brim],
+    ],
+    0.38 * tall,
+    (v) => v,
+    0,
+  );
   return [neck[0] + dir * 0.1 * tall, neck[1] + 0.2 * tall];
 }
 
