@@ -37,14 +37,19 @@ function figure(k: Ink, x: number, y: number, tall: number, dir: number, seated:
   k.stroke([hip, neck], 0.26 * tall, (v) => 1 - 0.4 * v, 0.1);
   const head: Pt = [neck[0] + dir * 0.02 * tall, neck[1] - 0.08 * tall];
   k.dab(head[0], head[1], 0.07 * tall, 0.075 * tall);
-  const hat: Pt[] = [
-    [head[0] - 0.21 * tall, head[1] - 0.03 * tall],
-    [head[0], head[1] - 0.17 * tall],
-    [head[0] + 0.21 * tall, head[1] - 0.03 * tall],
-  ];
-  k.cover(hat);
-  k.stroke(hat, 0.05 * tall, undefined, 0.1);
-  k.line([hat[0] ?? head, hat[2] ?? head]);
+  // The hat is one solid cone, brushed like the body, sitting on the head and a little wider
+  // than the shoulders: a filled wedge from its point down to its brim.
+  const brim = head[1] - 0.045 * tall;
+  k.stroke(
+    [
+      [head[0], brim - 0.13 * tall],
+      [head[0], brim - 0.06 * tall],
+      [head[0], brim],
+    ],
+    0.36 * tall,
+    (v) => v,
+    0,
+  );
   const shoulder: Pt = [neck[0], neck[1] + 0.07 * tall];
   const hand: Pt = [shoulder[0] + dir * 0.3 * tall, shoulder[1] + 0.09 * tall];
   k.stroke([shoulder, [shoulder[0] + dir * 0.13 * tall, shoulder[1] + 0.15 * tall], hand], 0.08 * tall, undefined, 0.1);
