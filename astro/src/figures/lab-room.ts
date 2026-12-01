@@ -1,11 +1,12 @@
-import { OrthographicCamera, Vector3, type Group, type InstancedMesh } from 'three';
+import { OrthographicCamera, type Group, type InstancedMesh } from 'three';
 import { defineThreeFigure } from './defineThree';
 import { camera } from './kit/camera';
 import { clear } from './kit/draw';
 import { solid, type Box } from './kit/hairline';
 import { COLONIES, grow, logged, plate, RUN } from './kit/labculture';
 import { labRoom } from './kit/labroom';
-import { ROOM } from './kit/labshell';
+import { LAB_FRAME, ROOM } from './kit/labshell';
+import { LOOK, frameCamera } from './kit/hiddenview';
 import { drawBaked, monodraw, reveal, Sketch, type Baked, type Drawing } from './kit/draft';
 import { loadBaked } from './kit/bakedio';
 import { withPlates } from './kit/bakedplates';
@@ -30,13 +31,6 @@ export const ready = loadBaked('lab-room').then((b) => {
 /** Seconds into a run that the page opens on: a grown plate and its finished curve, which clear a
  *  moment later for the next seed. */
 const OPEN = 9.6;
-// A 2:1 isometric: from the front right, 30° above the floor.
-const DIR = new Vector3(
-  Math.SQRT1_2 * Math.cos(Math.PI / 6),
-  Math.sin(Math.PI / 6),
-  Math.SQRT1_2 * Math.cos(Math.PI / 6),
-);
-const LOOK = DIR.clone().negate();
 
 interface State {
   draw: Drawing;
@@ -48,13 +42,10 @@ interface State {
   drawn: number;
   run: number;
   plate: ReturnType<typeof plate>;
-  corners: Vector3[];
   fit: string;
   frame: number;
   dpr: () => number;
 }
-
-const corner = new Vector3();
 
 export default defineThreeFigure<State>({
   id: 'lab-room',
@@ -73,9 +64,6 @@ export default defineThreeFigure<State>({
     if (clashes.length) throw new Error(`lab-room: parts stand inside each other: ${clashes.join(', ')}`);
     const draw = baked ? drawBaked(withPlates(baked, k), onDispose) : monodraw(k, LOOK, onDispose);
     scene.add(draw.root);
-    const { w, d, h, t } = ROOM;
-    const corners: Vector3[] = [];
-    for (const x of [-t, w]) for (const y of [-t, h]) for (const z of [-t, d]) corners.push(new Vector3(x, y, z));
     return {
       draw,
       rotor: draw.moving.get('rotor'),
@@ -85,7 +73,6 @@ export default defineThreeFigure<State>({
       drawn: 0,
       run: -1,
       plate: [],
-      corners,
       fit: '',
       frame: -1,
       dpr: () => renderer.getPixelRatio(),
@@ -98,31 +85,7 @@ export default defineThreeFigure<State>({
     const size = `${f.w}x${f.h}x${s.dpr()}`;
     if (size !== s.fit) {
       s.fit = size;
-      const target = new Vector3(ROOM.w / 2, ROOM.h / 2, ROOM.d / 2);
-      cam.position.copy(target).addScaledVector(DIR, 30);
-      cam.lookAt(target);
-      cam.near = 1;
-      cam.far = 60;
-      cam.updateMatrixWorld();
-      let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
-      for (const p of s.corners) {
-        corner.copy(p).applyMatrix4(cam.matrixWorldInverse);
-        [x0, x1, y0, y1] = [
-          Math.min(x0, corner.x),
-          Math.max(x1, corner.x),
-          Math.min(y0, corner.y),
-          Math.max(y1, corner.y),
-        ];
-      }
-      const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
-      const half = Math.max((x1 - x0) / 2, ((y1 - y0) / 2) * (f.w / f.h)) * 1.03;
-      Object.assign(cam, {
-        left: cx - half,
-        right: cx + half,
-        top: cy + (half * f.h) / f.w,
-        bottom: cy - (half * f.h) / f.w,
-      });
-      cam.updateProjectionMatrix();
+      frameCamera(cam, LAB_FRAME, f.w, f.h, 1.03);
       s.draw.fit(f.w, f.h, s.dpr());
     }
     // The run: which seeded plate, and how far into it.

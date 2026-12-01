@@ -5,6 +5,7 @@ import NightFooter from '../../components/layout/NightFooter.astro';
 import FigurePlate from '../../components/ui/FigurePlate';
 import { plate } from '../../figures/plates/registry';
 import { playbookHref } from '../../data/playbooks';
+import '../../styles/lab-style.css';
 
 const card = plate('lab-pen-and-ink');
 const playbook = playbookHref('pen_and_ink');
@@ -143,99 +144,9 @@ const levels = [
         )
       }
       <a href="/lab/pen-and-wash/">See its sibling, pen and wash</a>
+      <a href="/lab/hidden-line/">See hidden line, drawn live</a>
     </p>
   </main>
   <NightFooter />
 </NightPage>
 
-<style>
-  .ink-head {
-    max-width: var(--nt-measure);
-    display: grid;
-    gap: var(--hf-space-5);
-    margin-bottom: var(--hf-space-12);
-  }
-  .ink-head > a,
-  .ink-head > span,
-  .ink-meta,
-  .ink-caption {
-    font: var(--nt-fs-meta) / var(--nt-lh-body) var(--nt-mono);
-  }
-  .ink-head > a {
-    color: var(--nt-ink-muted);
-  }
-  .ink-head > span {
-    color: var(--nt-signal-text);
-  }
-  .ink-head h1 {
-    font-family: var(--nt-display);
-    font-size: var(--nt-fs-h1);
-    letter-spacing: var(--nt-tracking-display);
-    line-height: var(--nt-lh-heading);
-  }
-  .ink-head p,
-  .ink-lead {
-    color: var(--nt-ink-soft);
-    max-width: var(--nt-measure);
-  }
-  .ink-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--hf-space-3) var(--hf-space-6);
-    color: var(--nt-ink-muted);
-  }
-  .ink-plate {
-    position: relative;
-    margin: 0;
-  }
-  .ink-caption {
-    margin-top: var(--hf-space-4);
-    color: var(--nt-ink-muted);
-  }
-  .ink-section {
-    display: grid;
-    gap: var(--hf-space-6);
-    margin-top: var(--hf-space-16);
-  }
-  .ink-section h2 {
-    font-family: var(--nt-display);
-    font-size: var(--nt-fs-h2);
-    line-height: var(--nt-lh-heading);
-  }
-  .ink-grid,
-  .ink-levels {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--nt-card-min), 1fr));
-    gap: var(--hf-space-6);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .ink-grid li,
-  .ink-levels li {
-    display: grid;
-    align-content: start;
-    gap: var(--hf-space-2);
-    padding: var(--hf-space-5);
-    border: 1px solid var(--nt-rule);
-    border-radius: var(--hf-radius-xl);
-  }
-  .ink-grid h3,
-  .ink-levels h3 {
-    font-size: var(--nt-fs-h3);
-    line-height: var(--nt-lh-heading);
-  }
-  .ink-grid p,
-  .ink-levels p {
-    color: var(--nt-ink-soft);
-  }
-  .ink-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--hf-space-4) var(--hf-space-8);
-    margin-top: var(--hf-space-16);
-  }
-  .ink-links a {
-    color: var(--nt-signal-text);
-  }
-</style>

@@ -10,7 +10,7 @@ are paths in the site's `.claude/skills/`, where this agent runs.
 | The work | Open, after [figure](../../figure/SKILL.md) |
 |---|---|
 | A real object, assembly or part as an engineering drawing (views, dimensions, a sheet), and its words | [drawing](../../drawing/SKILL.md), which sets its words by the lettering playbook |
-| A 3D isometric hidden-line drawing, monoline (the lab hero, the home page's six work cards) | the figure playbook's hidden-line style (R-FIG-28), drawn with the [drawing](../../drawing/SKILL.md) kernel's pen |
+| A 3D isometric hidden-line drawing, monoline (the lab hero, the home page's six work cards): a scene, its registry entry, its checks | [hidden-line](../../hidden-line/SKILL.md), which draws with the [drawing](../../drawing/SKILL.md) kernel's pen |
 | Anything built in LEGO | [lego](../../lego/SKILL.md) |
 | Hardware atlas models, wiring, repeated parts, SVG exports | [hardware-atlas](../../hardware-atlas/SKILL.md) |
 | A seeded themed room: proportions, layout, furniture, materials | [tabletop-room](../../tabletop-room/SKILL.md), then [seeded rooms](seeded-room.md) |
