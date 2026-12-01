@@ -30,7 +30,15 @@ const CLOUD_DRIFT = 0.004;
 /** How long a day and its night last, in frame heights of scroll: the sky turns with the
  *  scroll, so holding the scroll holds the hour too. */
 const DAY = 110;
-const MOONS = ['crescent', 'half', 'gibbous', 'full', 'gibbous', 'half', 'crescent'] as const;
+const MOONS = [
+  'thin crescent',
+  'crescent',
+  'fat crescent',
+  'full',
+  'fat crescent',
+  'crescent',
+  'thin crescent',
+] as const;
 
 interface P {
   /** Where in its day the scroll starts (0 dawn, 0.5 dusk) and which night of the moon's seven. */

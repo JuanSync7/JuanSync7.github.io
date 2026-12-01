@@ -51,7 +51,8 @@ the seed sheet.
   the two water lines are constant, so nothing tears or clips. The seed says where the journey starts:
   the hour, the night of the moon, the pace. Dice still decide what stands where. *Checked.*
 - **Day and night turn with the scroll** (1 December 2026). The sun rises from behind the mountains,
-  crosses and sets; then the moon does the same in the next of seven shapes of its cycle, and small
+  crosses and sets; then the moon does the same in the next of seven shapes of its cycle (three crescents growing fatter, the full moon, three thinning; leaning
+  a little; never the straight-edged half, which he found out of shape, nor the gibbous, an egg in outline), and small
   stars (ink, never the signal) come out and fade before dawn (`kit/inkheaven.ts`). *Checked.*
 - **One colour.** The sun or moon is the only signal, taken once, in `kit/inkheaven.ts`. Nothing is highlighted on hover:
   the pointer holds the scroll and the read-out names what is under it. *Checked.*

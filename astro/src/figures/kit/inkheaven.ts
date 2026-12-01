@@ -14,13 +14,16 @@ export type Star = readonly [x: number, y: number, size: number, phase: number];
 function moon(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, f: number): void {
   const waxing = f < 0.5;
   const crescent = Math.abs(f - 0.5) > 0.25;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(LEAN);
   ctx.beginPath();
-  ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2, !waxing);
+  ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, !waxing);
   // From the bottom back to the top: through the lit side for a crescent, the dark side otherwise.
   const throughRight = waxing === crescent;
   ctx.ellipse(
-    x,
-    y,
+    0,
+    0,
     r * Math.abs(Math.cos(f * Math.PI * 2)),
     r,
     0,
@@ -29,8 +32,16 @@ function moon(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, f:
     throughRight,
   );
   ctx.closePath();
+  ctx.restore();
   ctx.stroke();
 }
+
+/** The moon's seven nights: a crescent growing fatter, the full moon, and a crescent thinning
+ *  again. The half is left out, because its straight edge looked out of shape beside the curved
+ *  ones (Juan), and the gibbous too: as a bare outline it reads as an egg. */
+const SHAPES = [0.08, 0.14, 0.2, 0.5, 0.8, 0.86, 0.92] as const;
+/** The moon leans a little, as a crescent does in the sky. */
+const LEAN = -0.4;
 
 /** Where the sun or moon is at the moment `day` (whole days since the journey began: the first
  *  half of each is daylight, the second night). It climbs from wholly under `line`, crosses
@@ -43,7 +54,7 @@ export function skyBody(day: number, w: number, h: number, line: number) {
   const x = w * (0.06 + 0.88 * across);
   // A flat-topped arc: it clears the mountains soon after rising and stays up most of its half.
   const y = line + 0.1 * h - Math.sin(across * Math.PI) ** 0.6 * (line * 0.82 + 0.1 * h);
-  return { night, across, x, y, r, shape: ((Math.floor(day) % 7) + 1) / 8 };
+  return { night, across, x, y, r, shape: SHAPES[Math.floor(day) % 7] ?? 0.5 };
 }
 
 /** Draws the sky above `line` for the moment `day`. `t` runs the stars' twinkle. */
