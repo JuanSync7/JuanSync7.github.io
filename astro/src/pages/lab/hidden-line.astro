@@ -1,0 +1,119 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import FigureCanvas from '../../components/ui/FigureCanvas';
+import { EXPERIENCE_TILES } from '../../data/home';
+import '../../styles/lab-style.css';
+
+const style = [
+  {
+    title: 'One line, one pixel',
+    body: 'Every edge is drawn with the same thin line. There is no shading and no lighting, so a scene with dozens of objects still reads clearly where shading would turn to mud.',
+  },
+  {
+    title: 'Hidden lines removed',
+    body: 'Solid things hide whatever stands behind them, the way an engineer draws a part. Glass hides nothing, so a fridge door or a flask shows what is inside.',
+  },
+  {
+    title: 'A true isometric view',
+    body: 'The camera turns 45 degrees and looks 30 degrees down, with no perspective. Nothing shrinks into the distance, so sizes can be compared across the room.',
+  },
+  {
+    title: 'Four tones of line',
+    body: 'Outlines are the strongest. Doors, shelves and liquids are softer, floor joints and keys fainter still. One thing takes the signal colour: the part of the scene that is working.',
+  },
+  {
+    title: 'Real parts, checked at build',
+    body: 'Every part belongs to a named object, and the build fails when one object stands inside another. Every cable must run from port to port along real surfaces, never through the air.',
+  },
+  {
+    title: 'One motion that tells the story',
+    body: 'Each scene has a single movement that says what the work did, and it is planned to read even when the drawing is small. In the lab, a culture grows in its dish while the monitor logs its curve.',
+  },
+];
+
+const scenes: Record<string, string> = {
+  adoption: 'Screens fill one desk after another while the padlocked policy cabinet stays shut.',
+  knowledge: 'The archive drawer slides out and a document lifts from it, beside two locked project cabinets.',
+  measurement: 'A bench meter needle drops below its old mark while the crate waits unshipped.',
+  agents: 'A part rides a conveyor through three task stations, its thread running back to the requirement.',
+  platform: "A request travels from a team's laptop through one gateway to a model and back.",
+  visibility: 'A chart recorder beside the compute rack plots licence use, then its forecast under the cap.',
+};
+---
+
+<NightPage
+  title="Hidden line · Lab · Juan Kok"
+  description="3D isometric hidden-line drawing, monoline: a live 3D scene drawn as an engineer's line drawing, one pixel thick, with hidden lines removed."
+>
+  <NightNav current="lab" />
+  <main class="nt-wrap nt-section ink-page">
+    <header class="ink-head">
+      <a href="/lab/">← the lab</a>
+      <span>// hidden_line · 3D isometric hidden-line drawing, monoline</span>
+      <h1>Every edge, one line.<br />Nothing seen through a wall.</h1>
+      <p>
+        How an engineer draws a machine: outlines only, with the lines a solid would hide left out. Here the scenes are real 3D
+        models drawn live in the browser, so they can move, and every line is the same thin pen.
+      </p>
+      <div class="ink-meta"><span>live 3D, drawn as lines</span><span>true isometric</span><span>clash and cable checks</span></div>
+    </header>
+
+    <figure class="ink-scene">
+      <FigureCanvas client:visible id="lab-room" />
+    </figure>
+    <p class="ink-caption">The lab, cut open at the corner. The same drawing opens the lab's front page.</p>
+
+    <section class="ink-section" aria-labelledby="line-style">
+      <h2 id="line-style">The style</h2>
+      <ul class="ink-grid">
+        {
+          style.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ink-section" aria-labelledby="line-small">
+      <h2 id="line-small">Six small scenes</h2>
+      <p class="ink-lead">
+        The same style at the size of a card. Each of the six cards on the home page draws the work it is about, and all six share one
+        hidden renderer, so the page holds one drawing context instead of six.
+      </p>
+      <ul class="ink-grid">
+        {
+          EXPERIENCE_TILES.map((t) => (
+            <li>
+              <div class="ink-small">
+                <FigureCanvas id="experience-icon" data={{ kind: t.kind }} label={t.title} ahead="150% 0px" client:idle />
+              </div>
+              <h3>{t.title}</h3>
+              <p>{scenes[t.kind]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ink-section" aria-labelledby="line-diff">
+      <h2 id="line-diff">Hidden line, pen and ink, pen and wash</h2>
+      <p class="ink-lead">
+        Pen and ink and pen and wash are drawn once and baked, and they get their depth from hatching or wash. Hidden line has no shading
+        at all. It gets its depth from what each solid hides, and because it is drawn live it can move.
+      </p>
+    </section>
+
+    <p class="ink-links">
+      <a href="/playbooks/#figure">Read the figure playbook</a>
+      <a href="/#work">See the six on the home page</a>
+      <a href="/lab/pen-and-ink/">Pen and ink</a>
+      <a href="/lab/pen-and-wash/">Pen and wash</a>
+    </p>
+  </main>
+  <NightFooter />
+</NightPage>
