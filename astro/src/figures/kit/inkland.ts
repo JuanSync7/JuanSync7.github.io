@@ -33,6 +33,13 @@ export interface InkWorld {
   boats: readonly BoatKind[];
 }
 
+/** The world along the journey: `at(x)` is the place where the scroll has gone `x` pixels
+ *  (kit/inkplace.ts). A chunk asks with its own place in the scroll, so every strip agrees. */
+export interface InkJourney {
+  u: number;
+  at: (x: number) => InkWorld;
+}
+
 /** One strip: chunks `span` px wide, built on demand and dropped once far behind. */
 export class Strip {
   private readonly cache = new Map<number, Mark[]>();
@@ -67,10 +74,11 @@ export const chunkRng = (base: number, salt: number, i: number): Rng =>
 
 /** The near bank: its edge, then trees, rocks, a bonsai, a pond or reeds, and plants on the
  *  flat ground in front. */
-export function shoreChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
-  const span = 0.9 * w.u;
-  const bank = (x: number): number => w.shore + noise(x / w.u, 77) * 0.02 * w.u;
+export function shoreChunk(j: InkJourney, noise: Noise2, base: number, speed: number): (i: number) => Mark[] {
+  const span = 0.9 * j.u;
+  const bank = (x: number): number => j.at(0).shore + noise(x / j.u, 77) * 0.02 * j.u;
   return (i) => {
+    const w = j.at((i * span) / speed);
     const rng = chunkRng(base, 4, i);
     const x0 = i * span;
     const k = new Ink(noise);

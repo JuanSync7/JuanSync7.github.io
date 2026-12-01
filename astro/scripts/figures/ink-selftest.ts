@@ -10,6 +10,7 @@ import { rangeShape } from '../../src/figures/kit/inkrange';
 import { standClear } from '../../src/figures/kit/inkshrine';
 import { noise2 } from '../../src/figures/kit/noise';
 import { mulberry32 } from '../../src/figures/kit/rng';
+import { journeyChecks } from './ink-journey';
 import { loose, type Tree } from './ink-trees';
 
 const KIT = new URL('../../src/figures/kit/', import.meta.url);
@@ -27,13 +28,18 @@ const calls = (src: string, name: string): number => (src.match(new RegExp(`(?<!
 type Files = Record<string, string>;
 const RULES: [string, (kit: Files, template: string) => string[]][] = [
   [
-    'the sun or moon is the only colour: no kit file takes the signal, the template takes it once',
+    'the sun or moon is the only colour: only the sky (inkheaven.ts) takes the signal, and once',
     (k, t) => [
       ...Object.keys(k)
-        .filter((f) => /ink\.signal/.test(k[f] ?? ''))
-        .map((f) => `${f} uses ink.signal`),
-      ...((t.match(/ink\.signal/g) ?? []).length === 1 ? [] : ['the template must use ink.signal exactly once']),
+        .filter((f) => (k[f]?.match(/ink\.signal/g) ?? []).length !== (f === 'inkheaven.ts' ? 1 : 0))
+        .map((f) => `${f} uses ink.signal ${f === 'inkheaven.ts' ? 'other than once' : ''}`),
+      ...(/ink\.signal/.test(t) ? ['the template takes the signal itself'] : []),
     ],
+  ],
+  [
+    'the kind of place drifts with the scroll and is never a seed choice: the grammar holds no scene',
+    (_k, t) =>
+      /\b(scene|odds|trees|boats|rise|peak|light)\??:/.test(t) ? ['the template fixes part of the place'] : [],
   ],
   [
     'nothing is highlighted on hover: drawMark takes no lit flag',
@@ -100,13 +106,14 @@ for (const [name, rule] of RULES) {
 // Each rule must catch a source that breaks it.
 const broken: [number, Files, string][] = [
   [0, { ...files, 'inkbird.ts': 'ctx.fillStyle = ink.signal(0.9);' }, template],
-  [1, { ...files, 'inkpath.ts': 'ctx.fillStyle = lit ? a : b;' }, template],
-  [2, { ...files, 'inkland.ts': 'rock(t); bonsai(t, rng, x, y, s);' }, template],
-  [3, { ...files, 'inkground.ts': 'tuft(k, rng, x, y, u);' }, template],
-  [4, { ...files, 'inkriver.ts': 'const x = x0 + drift * run;' }, template],
-  [5, { ...files, 'inkriver.ts': 'const lip = at(fall);' }, template],
-  [6, { ...files, 'inkland.ts': 'pagoda(t, x, y, s, 5);' }, template],
-  [7, { ...files, 'inkwater.ts': 'fish(k, x, y, s, dir, bend);' }, template],
+  [2, { ...files, 'inkpath.ts': 'ctx.fillStyle = lit ? a : b;' }, template],
+  [3, { ...files, 'inkland.ts': 'rock(t); bonsai(t, rng, x, y, s);' }, template],
+  [4, { ...files, 'inkground.ts': 'tuft(k, rng, x, y, u);' }, template],
+  [5, { ...files, 'inkriver.ts': 'const x = x0 + drift * run;' }, template],
+  [6, { ...files, 'inkriver.ts': 'const lip = at(fall);' }, template],
+  [7, { ...files, 'inkland.ts': 'pagoda(t, x, y, s, 5);' }, template],
+  [8, { ...files, 'inkwater.ts': 'fish(k, x, y, s, dir, bend);' }, template],
+  [1, files, `${template}\nconst p = { scene: 'lake' };`],
 ];
 for (const [j, k, t] of broken) say((RULES[j]?.[1](k, t).length ?? 0) > 0, `catches a break of: ${RULES[j]?.[0]}`);
 
@@ -182,4 +189,5 @@ for (const base of [1, 123456789, 0x7fffffff]) {
 }
 const smooth = noise2(mulberry32(5));
 say(!random(ids.map((i) => 0.5 + 0.5 * smooth(i * 0.71, 101))), 'catches heights read from smooth noise (the old way)');
+for (const [ok, text] of journeyChecks()) say(ok, text);
 process.exit(bad ? 1 : 0);
