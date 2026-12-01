@@ -1,5 +1,7 @@
 import { Box3 } from 'three';
 import { posOf } from './drawing/clash';
+import type { Vector3 } from 'three';
+import { unionIssues } from './drawing/monodraw';
 import type { Sketch } from './drawing/monoline';
 import { riseUnder, SINK, TOL } from './districtlayout';
 
@@ -22,4 +24,11 @@ export function districtClashes(k: Sketch, ground: ((x: number, z: number) => nu
         return box.min.y < -TOL || box.min.y < riseUnder(box, ground) - SINK - TOL;
       });
   });
+}
+
+/** The district's union check (R-DRW-23): every building drawn as one solid, with no line of a
+ *  block inside or along another, and no object whose parts stand in each other unmarked. The
+ *  ground ('board') is left to `districtClashes`, which holds it by its height field. */
+export function districtUnions(k: Sketch, look: Vector3): string[] {
+  return unionIssues(k, look, true).filter((issue) => !issue.startsWith('board:'));
 }

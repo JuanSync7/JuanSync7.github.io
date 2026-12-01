@@ -54,7 +54,7 @@
     },
     "drawing": {
       ".claude/skills/drawing/LOOK.md": "26fc887267cb28e8b5a345786d6efdb2c39edbffbe56ccfd24e0aaa41c483bb0",
-      ".claude/skills/drawing/RULES.md": "93f3e45b9b6db3a008a34356ea105c90a8435bc94cebc9f0dc823edd81f3d78e",
+      ".claude/skills/drawing/RULES.md": "7bc7ea52e3d141720f540a28e2ec4f790ade2d829e47fde72aadb9a674213a54",
       ".claude/skills/drawing/SKILL.md": "be34cc49264016470c538ae35d2a245872527ed6d365be7c6464ca3c15acdc7a",
       ".claude/skills/drawing/STANDARDS.md": "25b74c699a5787761b78d2ec9c5bd77d4a9ac8a7d5017cc5c93af28328c8950b",
       "astro/src/figures/kit/drawing/base.ts": "1fd83f8315abe0c14a54412cf16489b2f77daebafb58ae33857c375a32ba76e9",
@@ -64,13 +64,16 @@
       "astro/src/figures/kit/drawing/frame.ts": "0af9119c0579c4c1bdbb4f525d9b700ad3a8cc624c23b8e6dc107002886e41b0",
       "astro/src/figures/kit/drawing/ga.ts": "dc82125cd68a6fe76c5712cb2bfc07585bd2125e215c68fe778035ed944edd97",
       "astro/src/figures/kit/drawing/lines.ts": "20a8cfe2bfe3b3c3c09116f05d7bff496c3272f49cdeb3302205bd15403674f7",
-      "astro/src/figures/kit/drawing/monodraw.ts": "25321ab78d21b48a7bab8769e823f6ba401c61155dce12df956c22a8f278e2f8",
-      "astro/src/figures/kit/drawing/monoline.ts": "83b301510d94328c9c40bb5383a709ee335016078e9fc714b0a9dadc22fd88b1",
+      "astro/src/figures/kit/drawing/monodraw.ts": "3a20252fd4058ec3ea7b0756d61043fce01900bcd688eade70a3beda8f30026a",
+      "astro/src/figures/kit/drawing/monoline.ts": "1f916fcacedb48e6bfc852fa5f46a9cb2e638a040e6780b930f635b158f920c1",
       "astro/src/figures/kit/drawing/parts.ts": "f8e58594ef4e02a0823c58ef7ad049e3cae580ca680ffc9738498210a0410d17",
       "astro/src/figures/kit/drawing/plan.ts": "a46246455ea80dc8fe6c6de3bdb107e74af387e2db2e4c7f3b86e07714523c93",
       "astro/src/figures/kit/drawing/scene.ts": "472fe950626a4513370d1569b02ec50df6197de7b609807cdfbe7a3fbc1c7b39",
       "astro/src/figures/kit/drawing/sheet.ts": "c10a4ac13fa2a95eb11194d25125e10549bc15a155c9a491cd33416d7c66ed79",
-      "astro/src/figures/kit/drawing/sketch.ts": "c5f85f0e051b6b2f337513e358468701bc6527edde208be10d3ff1d11ab6a4cb"
+      "astro/src/figures/kit/drawing/sketch.ts": "c5f85f0e051b6b2f337513e358468701bc6527edde208be10d3ff1d11ab6a4cb",
+      "astro/src/figures/kit/drawing/solids.ts": "6536439714c9196a8e4ea8399dc0234be3f6656a27388cf13ee4d96f3a9f7a5e",
+      "astro/src/figures/kit/drawing/union.ts": "521b7994465ebb7dd8d460ac1ec255d3d6a977395389ce78ae727b2945df3a69",
+      "astro/src/figures/kit/drawing/views.ts": "abb50ad0df30f576328100eeca8e8a1a9d2e12d9141ab02d22327748c1cde915"
     },
     "figure": {
       ".claude/skills/figure/SKILL.md": "5c987451a39c5a3c5f719da4fd2fcf63b4e9ddadbb5c80796cbcd32ea8783d7d",
