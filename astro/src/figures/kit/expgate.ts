@@ -18,6 +18,8 @@ const TABLE = 0.72;
 const GATE = { x0: 1.18, x1: 1.62, z0: 1.1, z1: 1.6, y: 0.68 };
 /** The table's front edge, the one the leads go over. */
 const TABLE_X = 0.82;
+/** How far past the table's front edge a lead drops: its bend round the edge stays clear of the corner. */
+const EDGE = 0.016;
 /** The gateway's front ports, left to right: three in from the teams, two out to the models. */
 const PORT = (i: number): V3 => [GATE.x0 + 0.0675 + i * 0.05, GATE.y + 0.05, GATE.z1];
 /** Where a lead hangs in front of the gateway on its way down to the floor. */
@@ -33,7 +35,7 @@ function teamLead(i: number, c: number): V3[] {
   const [xa, zb] = [1.0 + 0.03 * i, 1.7 + 0.03 * i];
   const [px, py] = PORT(i);
   const z = c + 0.26;
-  return [[0.5, TABLE + 0.01, c + 0.18], [0.5, TABLE + 0.005, z], [TABLE_X + 0.006, TABLE + 0.005, z], [TABLE_X + 0.006, FLOOR, z], [xa, FLOOR, z], [xa, FLOOR, zb], [px, FLOOR, zb], [px, FLOOR, DRAPE], [px, py, DRAPE], [px, py, GATE.z1]]; // prettier-ignore
+  return [[0.5, TABLE + 0.01, c + 0.18], [0.5, TABLE + 0.005, z], [TABLE_X + EDGE, TABLE + 0.005, z], [TABLE_X + EDGE, FLOOR, z], [xa, FLOOR, z], [xa, FLOOR, zb], [px, FLOOR, zb], [px, FLOOR, DRAPE], [px, py, DRAPE], [px, py, GATE.z1]]; // prettier-ignore
 }
 
 /** The gateway's two leads out: to the rack's floor gland and to the tower's front port. */
