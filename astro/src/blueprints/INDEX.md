@@ -39,9 +39,9 @@ The opening of a section: a mono label, a two-tone heading and a lead, kept to t
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 1 Head | section heading, section head | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | presentation, lab, read in 33 files |
-| 1 Head | section heading, section head | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | paper-footer, presentation, read in 54 files |
+| 1 Head | section heading, section head | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | paper-footer, presentation, read in 55 files |
 | 2 Label | eyebrow, kicker, comment | type size | `--nt-fs-meta` | src/styles/tokens/typography.css:43 | 13px | read in 37 files |
-| 3 Title | heading, headline | type size | `--nt-fs-h2` | src/styles/tokens/typography.css:52 | clamp(30px, 3.6vw, 44px) | read in 8 files |
+| 3 Title | heading, headline | type size | `--nt-fs-h2` | src/styles/tokens/typography.css:52 | clamp(30px, 3.6vw, 44px) | read in 9 files |
 | 4 Lead | intro, summary, subtitle | type size | `--nt-fs-intro` | src/styles/tokens/typography.css:48 | 18px | read in 12 files |
 
 ## Sticker (`sticker`, JS-UI-0004 rev A)
@@ -51,7 +51,7 @@ A die-cut sticker: hand-inked art at the sticker size, its caption under it.
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 2 Art | drawing, picture, icon | width | `--pp-sticker-size` | src/styles/tokens/paper.css:52 | clamp(76px, 9vw, 116px) | - |
-| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 54 files |
+| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 55 files |
 
 ## PaperNav (`paper-nav`, JS-LY-0001 rev C)
 
@@ -83,7 +83,7 @@ The foot of every page as a drawing title block: who, three link indexes, then l
 | 2 Inner column | footer column | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, blog-post, learn-article, writing-index, learn-index, lab, read in 5 files |
 | 2 Inner column | footer column | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | writing-index, learn-index, presentation, read in 18 files |
 | 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:208 | 340px | - |
-| 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 54 files |
+| 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 55 files |
 | 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:207 | 40px | - |
 | 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 53 files |
 | 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 53 files |
@@ -168,8 +168,8 @@ A landing page that pitches, then leads to guides: hero copy beside a drawing, t
 | 2 Hero | opening, landing | gap | `--hf-space-16` | src/styles/tokens/spacing.css:19 | 64px | read in 13 files |
 | 2 Hero | opening, landing | gap | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, writing-index, learn-index, read in 18 files |
 | 5 Lead | intro, body | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, lab, read in 33 files |
-| 6 Actions | buttons | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | vault-guide, read in 43 files |
-| 6 Actions | buttons | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, paper-footer, read in 54 files |
+| 6 Actions | buttons | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | vault-guide, read in 44 files |
+| 6 Actions | buttons | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, paper-footer, read in 55 files |
 
 ## Vault guide page (`vault-guide`, JS-TP-0009 rev A)
 
@@ -180,7 +180,7 @@ A focused guide behind a presentation page: one reading column with its head, gu
 | 1 Guide | page, article | padding across | `--nt-gutter` | src/styles/tokens/spacing.css:24 | clamp(16px, 4vw, 48px) | read in 5 files |
 | 1 Guide | page, article | padding down | `--nt-section-y-tight` | src/styles/tokens/spacing.css:26 | clamp(48px, 6vw, 72px) | presentation, read in 9 files |
 | 2 Head | heading, title, intro | widest width | `--pr-guide-w` | src/styles/tokens/presentation.css:4 | calc(var(--nt-measure) + var(--hf-space-20)) | read in 2 files |
-| 2 Head | heading, title, intro | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | presentation, read in 43 files |
+| 2 Head | heading, title, intro | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | presentation, read in 44 files |
 | 4 Content | body, text | widest width | `--pr-guide-w` | src/styles/tokens/presentation.css:4 | calc(var(--nt-measure) + var(--hf-space-20)) | read in 2 files |
 
 ## Tracker page (`tracker`, JS-TP-0007 rev A)

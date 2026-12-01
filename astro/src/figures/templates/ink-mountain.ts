@@ -104,7 +104,7 @@ const GROVE_WORDS: Record<TreeKind, string> = { pine: 'pines', leafy: 'broadleaf
 export default defineTemplate<P, S>({
   id: 'ink-mountain',
   title: 'Ink mountain',
-  idea: 'An endless ink landscape unrolling like a hand scroll, each strip at its own depth: wooded mountains with temples set into them, boats on the water, trees and ponds on the near bank; the pointer holds the scroll.',
+  idea: 'An endless ink landscape unrolling like a hand scroll, each strip at its own depth: wooded mountains with temples set into them, boats on the water, trees and ponds on the near bank; the pointer holds the scroll. Drawn live from one seed number: dice decide what stands where, and fixed recipes brush it in.',
   style: 'ink',
   motion: 'ambient',
   answers: true,

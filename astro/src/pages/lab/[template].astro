@@ -3,6 +3,7 @@ import NightPage from '../../layouts/NightPage.astro';
 import NightNav from '../../components/layout/NightNav.astro';
 import NightFooter from '../../components/layout/NightFooter.astro';
 import TemplateLab from '../../components/lab/TemplateLab.tsx';
+import Diagram from '../../components/learn/Diagram.astro';
 import { loadTemplate, templateIds } from '../../figures/registry';
 
 export function getStaticPaths() {
@@ -26,6 +27,30 @@ const t = await loadTemplate(template);
     {template === 'voxcel-island' && <p class="tpl-back"><a href="/lab/voxel-scene/">Explore the larger Voxel Worlds</a></p>}
     {template === 'voxel-scene' && <p class="tpl-back"><a href="/lab/voxcel-island/">Also: the compact Voxel Island</a></p>}
     <TemplateLab client:only="react" template={template} />
+    {
+      template === 'ink-mountain' && (
+        <section class="tpl-how">
+          <h2>How it is drawn</h2>
+          <p>
+            Nothing here is a stored picture. One seed number picks the kind of scene. Dice made from that seed then decide what stands in each
+            stretch of the scroll, and fixed recipes turn those rolls into brush marks.
+          </p>
+          <Diagram id="ink-mountain-pipeline" />
+          <h3>What the seed changes</h3>
+          <ul>
+            <li><strong>The kind of water.</strong> A wide lake, a river, or a gorge between tall, sharp peaks.</li>
+            <li><strong>The light.</strong> A small moon, or a large setting sun, and where it hangs in the sky.</li>
+            <li><strong>What grows and sails.</strong> The mix of pines, willows and broadleaf trees, and whether the boats carry fishermen or boatmen.</li>
+            <li><strong>How busy it is.</strong> How often temples, rivers, boats, bonsai and ponds appear, and how fast the scroll moves.</li>
+            <li><strong>Every detail after that.</strong> The height of each mountain, the place of each tree, the shape of each stroke.</li>
+          </ul>
+          <p>
+            One seed is already endless, because the scroll never repeats. A different seed gives a different kind of place, not just a different
+            stretch of the same one.
+          </p>
+        </section>
+      )
+    }
   </main>
   <NightFooter />
 </NightPage>
@@ -55,4 +80,37 @@ const t = await loadTemplate(template);
   .tpl-head p {
     color: var(--nt-ink-soft);
   }
+  .tpl-how {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-4);
+    margin-top: var(--hf-space-10);
+    color: var(--nt-ink-soft);
+  }
+  /* The words keep the reading measure; the diagram takes its own, wider one. */
+  .tpl-how > h2,
+  .tpl-how > h3,
+  .tpl-how > p,
+  .tpl-how > ul {
+    max-width: var(--nt-measure);
+  }
+  .tpl-how h2 {
+    font-size: var(--nt-fs-h2);
+    line-height: var(--nt-lh-heading);
+    color: var(--nt-ink);
+  }
+  .tpl-how h3 {
+    font-size: var(--nt-fs-h4);
+    color: var(--nt-ink);
+  }
+  .tpl-how ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-2);
+    padding-left: var(--hf-space-5);
+  }
+  .tpl-how strong {
+    color: var(--nt-ink);
+  }
+
 </style>
