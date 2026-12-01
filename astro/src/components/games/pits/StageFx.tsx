@@ -16,6 +16,7 @@ export interface Fx {
   /** The top of the core that went (the toxic cloud rises from it) and the way its waste drains. */
   top: Pt;
   route: readonly Pt[];
+  seen: string;
   sheet: PlantSheet;
 }
 
@@ -63,7 +64,7 @@ export default function StageFx({ fx }: { fx: Fx }) {
       {fx.to && (
         <>
           <span ref={bolt} className="pits-fx-bolt" style={at(fx.from)} />
-          <DrainFx route={fx.route} sheet={fx.sheet} delay={fx.word ? TRAVEL.delay : 0} />
+          <DrainFx route={fx.route} seen={fx.seen} sheet={fx.sheet} delay={fx.word ? TRAVEL.delay : 0} />
           <svg className="pits-fx-burst" viewBox="0 0 100 100" style={{ ...at(fx.to), animationDelay: `${burstAt}ms` }}>
             {burstArt().map((m, i) => (
               <path key={i} d={m.d} className={`pits-core-${m.role} pits-core-hot`} />

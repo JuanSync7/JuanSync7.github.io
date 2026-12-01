@@ -73,6 +73,9 @@ export const LIMITS = {
   /** The turn timers a host may pick from, in seconds. */
   timers: [0, 15, 30, 60],
   reactions: [5, 8, 12],
+  /** The fewest and most seconds a custom turn timer, and a custom time to react, may run. */
+  timerRange: [5, 300],
+  reactRange: [3, 60],
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {

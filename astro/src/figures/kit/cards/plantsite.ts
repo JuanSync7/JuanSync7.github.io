@@ -9,12 +9,15 @@ export const polar = (r: number, deg: number, y = 0): V3 => [r * Math.cos(rad(de
 /** The view looks from the +x +z corner, so that corner is the bottom of the picture. */
 export const FRONT = 45;
 
+/** Every feed pipe: its radius and how high its middle runs. */
+export const PIPE = { r: 0.3, y: 0.5 } as const;
+
 /** A straight pipe just above the ground. It is drawn in its own frame, turned to run along it,
  *  so the box the clash check gives it is the pipe's own and not the whole stretch of site it crosses. */
-export function pipe(k: Sketch, from: V3, to: V3, r = 0.3): void {
+export function pipe(k: Sketch, from: V3, to: V3, r: number = PIPE.r): void {
   const [dx, dz] = [to[0] - from[0], to[2] - from[2]];
   const len = Math.hypot(dx, dz);
-  k.at([(from[0] + to[0]) / 2, 0.5, (from[2] + to[2]) / 2], -Math.atan2(dz, dx), () =>
+  k.at([(from[0] + to[0]) / 2, PIPE.y, (from[2] + to[2]) / 2], -Math.atan2(dz, dx), () =>
     k.tube(
       [
         [-len / 2, 0, 0],

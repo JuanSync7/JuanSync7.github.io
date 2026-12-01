@@ -148,7 +148,16 @@ load(g, 'mid-0', ['K', '6']);
 play(g, 'p0', cardOf(g, '5').id, 'mid-0', 1, rng);
 actFor(g, rng);
 expect('out of time while choosing who it lands on: it lands on you', g.phase === 'play' && g.players[0]?.lives === 4 && g.turn === 1);
-expect('timers are held to the offered lengths', cleanSettings({ turnSeconds: 30, reactSeconds: 5 }).turnSeconds === 30 && cleanSettings({ turnSeconds: 7, reactSeconds: 99 }).turnSeconds === 0 && cleanSettings({ reactSeconds: 99 }).reactSeconds === 8);
+expect(
+  'timers take a usual length or a custom one inside their range, and nothing else',
+  cleanSettings({ turnSeconds: 30, reactSeconds: 5 }).turnSeconds === 30 &&
+    cleanSettings({ turnSeconds: 47, reactSeconds: 20 }).turnSeconds === 47 &&
+    cleanSettings({ turnSeconds: 47, reactSeconds: 20 }).reactSeconds === 20 &&
+    cleanSettings({ turnSeconds: 2, reactSeconds: 99 }).turnSeconds === 0 &&
+    cleanSettings({ turnSeconds: 12.5 }).turnSeconds === 0 &&
+    cleanSettings({ reactSeconds: 99 }).reactSeconds === 8 &&
+    cleanSettings({ reactSeconds: 1 }).reactSeconds === 8,
+);
 
 g = rigged({}, 2, ['5', 'K', '2', '3']);
 expect('playing out of turn is refused', !play(g, 'p1', g.players[1]?.hand[0]?.id ?? '', 'p1', 1, rng).ok);
