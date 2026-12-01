@@ -189,8 +189,8 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   });
 
   const drains = [
-    ...degs.map((deg) => drainRoute(deg, SITE.ring, waste.inlet)),
-    ...sharedDegs.map((deg) => drainRoute(deg, SITE.shared, waste.inlet)),
+    ...degs.map((deg) => drainRoute(deg, SITE.ring - CORE.footR, waste)),
+    ...sharedDegs.map((deg) => drainRoute(deg, SITE.shared + CORE.footR, waste)),
   ];
   return { seats, shared: [shared[0] ?? control, shared[1] ?? control], drains, waste, towers, store, control, beacon };
 }

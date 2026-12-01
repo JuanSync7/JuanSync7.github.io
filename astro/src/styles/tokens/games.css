@@ -34,8 +34,22 @@
   --pp-game-fx-puff: 1.5s;
   --pp-game-fx-wisp: 5s;
   --pp-game-fx-drain: 2.6s;
-  --pp-game-drain-pipe: clamp(2px, 0.55cqw, 4px);
   --pp-game-wreck-veil: 70%;
+  /* Whose move it is: the banner's headline, how fast an alarm flashes, the frame it flashes
+     round the plant, how far back an idle hand sits, and the width of a custom clock's field. */
+  --pp-game-banner-fs: clamp(16px, 4.4vw, 24px);
+  --pp-game-alarm-beat: 0.7s;
+  --pp-game-alarm-dip: 0.55;
+  --pp-game-alarm-frame: clamp(4px, 1cqw, 8px);
+  --pp-game-idle: 0.5;
+  --pp-game-custom-w: 72px;
+  /* A step of the rulebook: its drawing's three line weights (on a sheet 100 wide), the tint of a
+     card that is in play, and the size of the words set over it. */
+  --pp-game-step-line: 0.5;
+  --pp-game-step-hair: 0.28;
+  --pp-game-step-bold: 0.8;
+  --pp-game-step-tint: 14%;
+  --pp-game-step-fs: clamp(9px, 3.1cqw, 15px);
   --pp-game-core-line: 2.4;
   --pp-game-core-hair: 1.1;
   --pp-game-blast: 26cqw;
@@ -60,9 +74,6 @@
   --pp-game-ring: 2px;
   /* Whose turn it is: a marker on that player's edge of the table, beating slowly. */
   --pp-game-turn-beat: 1.4s;
-  --pp-game-manual-w: 620px;
-  --pp-game-manual-h: 86vh;
-  --pp-game-veil: 55%;
   --pp-game-code: clamp(40px, 12vw, 72px);
   --pp-game-panel-w: 520px;
   --pp-game-board-min: 60vh;

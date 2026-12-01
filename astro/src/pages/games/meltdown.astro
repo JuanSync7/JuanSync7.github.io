@@ -3,7 +3,10 @@ import NightPage from '../../layouts/NightPage.astro';
 import NightNav from '../../components/layout/NightNav.astro';
 import NightFooter from '../../components/layout/NightFooter.astro';
 import PitsGame from '../../components/games/pits/PitsGame.tsx';
-import { RULES } from '../../data/games';
+import PaperDialog from '../../components/ui/PaperDialog.astro';
+import RuleStep from '../../components/games/RuleStep.astro';
+import { TUTORIAL } from '../../figures/kit/cards/tutorial';
+import { RULES, STEPS } from '../../data/games';
 import '../../components/ui/pixel-button.css';
 ---
 
@@ -14,7 +17,7 @@ import '../../components/ui/pixel-button.css';
       <a class="game-label" href="/games/">// games</a>
       <h1>Meltdown</h1>
       <p>Play one card onto any core. Take one to exactly 21 and it melts down on its owner. Push it past 21 and it is you who pays.</p>
-      <button type="button" class="pixel-button game-manual-open" data-variant="outline" data-manual-open>
+      <button type="button" class="pixel-button game-manual-open" data-variant="outline" data-dialog-open="game-manual">
         <span class="pb-edge"></span><span class="pb-face"></span><span class="pb-label">How to play</span>
       </button>
     </header>
@@ -23,22 +26,24 @@ import '../../components/ui/pixel-button.css';
       <PitsGame client:only="react" />
     </section>
 
-    <dialog class="game-manual" aria-labelledby="game-manual-title">
-      <header>
-        <h2 id="game-manual-title">How to play</h2>
-        <button type="button" class="game-manual-close" data-manual-close aria-label="Close the rules">×</button>
-      </header>
-      <dl>
-        {
-          RULES.map((r) => (
-            <div>
-              <dt>{r.title}</dt>
-              <dd>{r.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </dialog>
+    <PaperDialog id="game-manual" title="How to play" closeLabel="Close the rules">
+      <ol class="game-steps">
+        {STEPS.map((step, i) => <RuleStep n={i + 1} title={step.title} text={step.text} drawing={TUTORIAL[step.art]} />)}
+      </ol>
+      <details class="game-fine-print">
+        <summary>Every rule, in words</summary>
+        <dl>
+          {
+            RULES.map((r) => (
+              <div>
+                <dt>{r.title}</dt>
+                <dd>{r.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </details>
+    </PaperDialog>
   </main>
   <NightFooter />
 </NightPage>
@@ -81,78 +86,41 @@ import '../../components/ui/pixel-button.css';
   .game-manual-open .pb-label {
     background: var(--pb-face);
   }
-  .game-manual {
-    width: min(var(--pp-game-manual-w), calc(100vw - 2 * var(--hf-space-4)));
-    max-height: var(--pp-game-manual-h);
-    margin: auto;
-    padding: var(--hf-space-6);
-    border: 1px solid var(--nt-line);
-    border-radius: var(--pp-radius-lg);
-    background: var(--pp-ground);
-    color: var(--nt-ink);
-    overflow-y: auto;
+  .game-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .game-manual::backdrop {
-    background: color-mix(in srgb, var(--pp-ink-strong) var(--pp-game-veil), transparent);
+  .game-fine-print {
+    padding-top: var(--hf-space-4);
+    border-top: 1px solid var(--pp-rule);
   }
-  .game-manual header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--hf-space-4);
-    margin-bottom: var(--hf-space-2);
-  }
-  .game-manual h2 {
-    font-size: var(--nt-fs-h3);
-  }
-  .game-manual-close {
-    min-width: var(--nt-hit);
-    min-height: var(--nt-hit);
-    border: 1px solid var(--pp-outline);
-    border-radius: var(--pp-radius-md);
-    background: none;
-    color: var(--nt-ink);
-    font-size: var(--nt-fs-h3);
+  .game-fine-print summary {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-meta);
+    color: var(--nt-signal-text);
     cursor: pointer;
   }
-  .game-manual dl {
+  .game-fine-print dl {
     display: flex;
     flex-direction: column;
     margin: 0;
   }
-  .game-manual dl > div {
-    padding: var(--hf-space-4) 0;
-    border-top: 1px solid var(--nt-line);
+  .game-fine-print dl > div {
+    padding: var(--hf-space-3) 0;
+    border-top: 1px solid var(--pp-rule);
   }
-  .game-manual dl > div:first-child {
+  .game-fine-print dl > div:first-child {
     border-top: 0;
   }
-  .game-manual dt {
+  .game-fine-print dt {
     font-family: var(--nt-mono);
     font-size: var(--nt-fs-meta);
-    color: var(--nt-signal-text);
+    color: var(--nt-ink);
   }
-  .game-manual dd {
+  .game-fine-print dd {
     margin: var(--hf-space-1) 0 0;
     color: var(--nt-ink-soft);
     line-height: var(--nt-lh-body);
   }
 </style>
-
-<script>
-  // The rulebook opens over the table and closes with its button, Escape, or a click outside it.
-  function bindManual(): void {
-    const manual = document.querySelector<HTMLDialogElement>('dialog.game-manual');
-    const open = document.querySelector<HTMLButtonElement>('[data-manual-open]');
-    if (!manual || !open || open.dataset.bound) return;
-    open.dataset.bound = '1';
-    open.addEventListener('click', () => manual.showModal());
-    manual.querySelector('[data-manual-close]')?.addEventListener('click', () => manual.close());
-    manual.addEventListener('click', (e) => {
-      const box = manual.getBoundingClientRect();
-      const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
-      if (!inside) manual.close();
-    });
-  }
-  document.addEventListener('astro:page-load', bindManual);
-</script>

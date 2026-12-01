@@ -20,6 +20,8 @@ export interface Plan {
 interface Props {
   view: RoomView;
   table: TableView;
+  /** A meltdown is aimed at this player and they have not answered it: the stage flashes. */
+  alarm: boolean;
   /** What the picked card would do on a core, or null if it may not be played there. */
   plan: (pit: Pit) => Plan | null;
   onPlay: (pitId: string) => void;
@@ -33,7 +35,7 @@ export const at = (p: readonly [number, number]) => ({ left: `${p[0]}cqw`, top: 
  *  player has a reactor in the ring (you at the front left), the two shared reactors stand by the
  *  control room, and the fuel store in the middle holds the draw deck, lying in the cradle on its roof. The fluid in every vessel goes under the
  *  drawing's lines, everything a player touches goes over them. */
-export default function Stage({ view, table, plan, onPlay }: Props) {
+export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
   const players = view.seats.filter((s) => s.playing);
   const mine = Math.max(0, players.findIndex((s) => s.id === view.you));
   const around = [...players.slice(mine), ...players.slice(0, mine)];
@@ -61,7 +63,7 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
   const turnAt = acting ? seatOf(acting) : undefined;
 
   return (
-    <div className="pits-stage" style={{ aspectRatio: `100 / ${sheet.height}` }} data-alarm={blast ? '' : undefined}>
+    <div className="pits-stage" style={{ aspectRatio: `100 / ${sheet.height}` }} data-alarm={blast ? '' : undefined} data-fire={alarm || undefined}>
       {cores.map(({ pit, spot }) => (
         <Fluid key={pit.id} total={pit.total} spot={spot} r={sheet.vessel} />
       ))}
@@ -109,7 +111,7 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
           />
         );
       })}
-      {blast && gone && <StageFx key={blast.n} fx={{ n: blast.n, word: blast.word, from: gone.top, to: to ?? null, top: gone.top, route: gone.drain, sheet }} />}
+      {blast && gone && <StageFx key={blast.n} fx={{ n: blast.n, word: blast.word, from: gone.top, to: to ?? null, top: gone.top, route: gone.drain, seen: gone.drained, sheet }} />}
     </div>
   );
 }

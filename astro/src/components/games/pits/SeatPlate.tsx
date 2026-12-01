@@ -24,7 +24,12 @@ export default function SeatPlate({ seat, at, you, badge, lives, hit }: Props) {
       data-out={seat.out || undefined}
       data-away={!seat.connected || undefined}
     >
-      {badge && <span className="pits-turn-badge">{badge}</span>}
+      {badge && (
+        <span className="pits-turn-badge">
+          {badge}
+          <i aria-hidden="true">▼</i>
+        </span>
+      )}
       <span className="pits-plate-name">
         {seat.name}
       </span>

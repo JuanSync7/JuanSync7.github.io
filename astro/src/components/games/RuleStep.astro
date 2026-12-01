@@ -1,0 +1,34 @@
+---
+import type { Drawing } from '../../figures/kit/cards/tutorial';
+import './rule-step.css';
+
+interface Props {
+  /** The step's number, as it is counted off. */
+  n: number;
+  title: string;
+  text: string;
+  drawing: Drawing;
+}
+const { n, title, text, drawing } = Astro.props;
+// What the drawing says, for someone who cannot see it.
+const alt = drawing.labels.map((l) => l.text).join(', ');
+---
+
+<li class="rule-step">
+  <figure class="rule-step-art" role="img" aria-label={`Drawing: ${alt}`}>
+    <svg viewBox="0 0 100 56" aria-hidden="true">
+      {drawing.art.map((m) => <path d={m.d} class={`rs-${m.role}`} data-hot={m.accent || undefined} />)}
+    </svg>
+    {
+      drawing.labels.map((l) => (
+        <span class="rs-label" style={`left:${l.at[0]}%;top:${(l.at[1] / 56) * 100}%`} data-hot={l.hot || undefined} data-boxed={l.boxed || undefined} aria-hidden="true">
+          {l.text}
+        </span>
+      ))
+    }
+  </figure>
+  <div class="rule-step-words">
+    <h3><span class="rule-step-n">{n}</span>{title}</h3>
+    <p>{text}</p>
+  </div>
+</li>

@@ -1,11 +1,6 @@
 /* The table. Everything on it is placed and sized as a share of the stage's width, so the whole
    drawing scales as one from a phone to a desktop. Nothing here animates but transform and
    opacity. */
-.pits-turn[data-mine] {
-  color: var(--pp-signal-text);
-  font-weight: var(--pp-w-title);
-}
-
 .pits-stage {
   position: relative;
   width: 100%;
@@ -138,10 +133,14 @@
   white-space: nowrap;
 }
 
+.pits-plate[data-turn] {
+  background: var(--pp-ground);
+  outline: var(--pp-game-ring) solid var(--pp-signal);
+  z-index: 1;
+}
+
 .pits-plate[data-turn] .pits-plate-name {
   color: var(--pp-signal-text);
-  text-decoration: underline;
-  text-underline-offset: var(--hf-space-1);
 }
 
 .pits-plate[data-out],
@@ -470,13 +469,6 @@
   font-size: var(--pp-game-plate-tag);
   font-weight: var(--pp-w-title);
   white-space: nowrap;
-}
-
-.pits-turn[data-mine] {
-  align-self: center;
-  padding: var(--hf-space-2) var(--hf-space-4);
-  border: 1px solid var(--pp-signal);
-  border-radius: var(--hf-radius-pill);
 }
 
 @media (prefers-reduced-motion: reduce) {
