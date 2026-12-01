@@ -43,10 +43,15 @@ export interface Part {
   obj: string;
   /** The part's own box, turned with it: what `clashes` tests. */
   obb: OBB;
+  /** Drawn as one solid with the other parts of its object (`union.ts`, R-DRW-23). */
+  union: boolean;
 }
 export interface Lines {
   pts: number[];
   tier: Tier;
+  /** The object it was drawn in, and whether that object is a union (R-DRW-23). */
+  obj?: string;
+  union?: boolean;
 }
 export interface Live {
   name: string;
@@ -64,17 +69,22 @@ export class Sketch {
   private live: Live | null = null;
   private stack: Matrix4[] = [new Matrix4()];
   private obj = 'scene';
+  private union = false;
 
   private get m(): Matrix4 {
     return this.stack[this.stack.length - 1] ?? new Matrix4();
   }
 
-  /** Everything drawn inside `draw` belongs to the object `name` (for the clash check). */
-  object(name: string, draw: () => void): void {
-    const was = this.obj;
+  /** Everything drawn inside `draw` belongs to the object `name` (for the clash check). With
+   *  `union`, its parts are drawn as the one solid they make: no line inside or along another of
+   *  them, a seam where they meet (`union.ts`, R-DRW-23). Use it for a thing modelled as blocks
+   *  that stand in each other, a building's masses; not for parts whose joints are meant to show. */
+  object(name: string, draw: () => void, opts: { union?: boolean } = {}): void {
+    const [was, wasUnion] = [this.obj, this.union];
     this.obj = name;
+    this.union = opts.union ?? false;
     draw();
-    this.obj = was;
+    [this.obj, this.union] = [was, wasUnion];
   }
 
   /** Draws in a frame moved by `m` (applied after the current one). */
@@ -93,13 +103,14 @@ export class Sketch {
     this.frame(m, draw);
   }
 
-  /** Parts that move: drawn about `pivot`, kept apart, and handed back as their own group. */
-  moving(name: string, pivot: V3, draw: () => void): void {
+  /** Parts that move: drawn about `pivot`, kept apart, and handed back as their own group. With
+   *  `union`, drawn as the one solid they make (R-DRW-23), as `object` draws one. */
+  moving(name: string, pivot: V3, draw: () => void, opts: { union?: boolean } = {}): void {
     const live: Live = { name, pivot, parts: [], lines: [] };
     this.lives.push(live);
     this.live = live;
     this.stack.push(new Matrix4());
-    this.object(name, draw);
+    this.object(name, draw, opts);
     this.stack.pop();
     this.live = null;
   }
@@ -114,6 +125,7 @@ export class Sketch {
       tier: ink.tier ?? 'edge',
       obj: this.obj,
       obb,
+      union: this.union,
     };
     (this.live ? this.live.parts : this.parts).push(part);
   }
@@ -178,7 +190,7 @@ export class Sketch {
               .applyMatrix4(this.m)
               .toArray(),
           );
-    (this.live ? this.live.lines : this.lines).push({ pts: out, tier });
+    (this.live ? this.live.lines : this.lines).push({ pts: out, tier, obj: this.obj, union: this.union });
   }
 
   /** A circle of line about `c`, in the plane normal to `axis`. */
