@@ -29,9 +29,9 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
     case 'bust':
       return `${by} overloaded ${pit(e.pit)} with ${e.total}.`;
     case 'hit':
-      return `${target} lost a life: ${e.total} left.`;
+      return `${target} took the blame and lost a life: ${e.total} left.`;
     case 'out':
-      return `${target} ${e.target === you ? 'are' : 'is'} out of lives.`;
+      return `${target} ${e.target === you ? 'are' : 'is'} out of lives. ${e.target === you ? 'Your' : 'Their'} reactor is wasted.`;
     case 'shuffle':
       return `The cleared cards were shuffled back in: ${e.total} to draw.`;
     case 'reset':

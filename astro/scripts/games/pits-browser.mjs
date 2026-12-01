@@ -59,7 +59,7 @@ await host.getByRole('button', { name: 'Fewer lives' }).click({ clickCount: 3 })
 await shot(host, '2-lobby-host');
 await shot(guests[0], '2-lobby-phone');
 await host.getByRole('button', { name: /Deal for/ }).click();
-for (const p of pages) await p.locator('.pits-stage').waitFor({ timeout: 20000 });
+for (const p of pages) await p.locator('.pits-plant').waitFor({ timeout: 20000 });
 await shot(host, '3-table-host');
 await shot(guests[0], '3-table-phone');
 if (guests[1]) await shot(guests[1], '3-table-dark');
@@ -68,13 +68,22 @@ let moves = 0;
 let reloaded = false;
 let drags = 0;
 let dragShot = false;
+let drainShot = false;
 let fired = 0;
 let hostReloaded = false;
 const started = Date.now();
 while (moves < 400 && Date.now() - started < 240000) {
   if (await host.locator('.pits-verdict[role="status"]').count()) break;
+  // A core going (an overload is the common one): the cloud, the drained pipes, the waste yard.
+  if (!drainShot && (await host.locator('.pits-drain').count())) {
+    drainShot = true;
+    await host.waitForTimeout(1100);
+    await shot(host, '7-overload');
+  }
   let acted = false;
   for (const p of pages) {
+    // After a reload the plant is fetched again; nothing can be played on it until it is drawn.
+    if (!(await p.locator('.pits-plant').count())) continue;
     // A meltdown aimed at this player: take it, and watch it land when the clock runs out.
     const take = p.getByRole('button', { name: 'Take the hit' });
     if (await take.count()) {
@@ -85,6 +94,9 @@ while (moves < 400 && Date.now() - started < 240000) {
         await p.locator('.pits-fx-burst').waitFor({ timeout: 14000 }).catch(() => problems.push('the blast was not shown when the meltdown landed'));
         await p.waitForTimeout(650);
         await shot(p, '6-blast');
+        await p.locator('.pits-drain').waitFor({ timeout: 4000 }).catch(() => problems.push('the drain to the waste yard was not shown'));
+        await p.waitForTimeout(1300);
+        await shot(p, '6-drain');
       }
       acted = true;
       break;
@@ -104,7 +116,7 @@ while (moves < 400 && Date.now() - started < 240000) {
       const target = all.nth((moves * 7) % (await all.count()));
       await target.scrollIntoViewIfNeeded();
       const from = await pick.boundingBox();
-      const to = await target.locator('.pits-pit-cards').boundingBox();
+      const to = await target.boundingBox();
       if (!from || !to) continue;
       await p.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
       await p.mouse.down();
@@ -120,7 +132,13 @@ while (moves < 400 && Date.now() - started < 240000) {
       await pick.click();
       if (moves === 4) await shot(p, '4-card-picked');
       const pits = p.locator('.pits-pit:not([disabled])');
-      await pits.nth((moves * 7) % (await pits.count())).click();
+      await pits.first().waitFor({ timeout: 3000 }).catch(() => {});
+      const open = await pits.count();
+      if (!open) {
+        console.log(`pits browser: no core took the card: ${(await p.locator('.pits-status').first().textContent())?.trim()}`);
+        continue;
+      }
+      await pits.nth((moves * 7) % open).click();
     }
     acted = true;
     break;

@@ -29,7 +29,7 @@ The 8-bit button: a signal or outlined face inset on its edge, with a stepped ha
 | 1 Button | link, pixel button | padding across | `--pb-padding-x` | src/styles/tokens/buttons.css:26 | calc(var(--hf-space-6) + 2px) | - |
 | 1 Button | link, pixel button | padding down | `--pb-padding-y` | src/styles/tokens/buttons.css:27 | var(--hf-space-4) → 16px | - |
 | 1 Button | link, pixel button | least height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | read in 32 files |
-| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 12 files |
+| 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 11 files |
 | 3 Face | fill, background, outline variant | corner radius | `--pp-radius-sm` | src/styles/tokens/paper.css:125 | 5px | read in 5 files |
 
 ## SectionHead (`section-head`, JS-UI-0003 rev A)
@@ -63,7 +63,7 @@ The top bar of every page: who, where and tools; a menu button on a phone.
 | 2 Row | inner row, three zones | least height | `--pp-nav-h` | src/styles/tokens/paper.css:199 | 72px | read in 3 files |
 | 3 Brand | who, name, home link | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 62 files |
 | 4 Monogram | logo, SJ | height | `--pp-nav-mark-h` | src/styles/tokens/paper.css:200 | 34px | - |
-| 5 Pages | where, menu, nav links | gap | `--hf-space-1` | src/styles/tokens/spacing.css:8 | 4px | read in 42 files |
+| 5 Pages | where, menu, nav links | gap | `--hf-space-1` | src/styles/tokens/spacing.css:8 | 4px | read in 43 files |
 | 6 Page link | tab | padding across | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 62 files |
 | 7 Tools | right side | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 62 files |
 | 8 Theme button | dark mode, light mode, sun, moon | width | `--pp-nav-icon` | src/styles/tokens/paper.css:202 | 36px | read in 2 files |

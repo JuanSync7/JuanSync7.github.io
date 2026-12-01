@@ -12,12 +12,12 @@ interface Props {
   hit?: 'late' | 'now';
 }
 
-/** A player's name plate at their side of the table: name, lives, and cards in hand. */
+/** A player's name tag over their reactor: name, lives, and cards in hand. */
 export default function SeatPlate({ seat, at, you, badge, lives, hit }: Props) {
   return (
     <div
       className="pits-plate"
-      style={{ left: `${at[0]}%`, top: `${at[1]}%` }}
+      style={{ left: `${at[0]}cqw`, top: `${at[1]}cqw` }}
       data-turn={badge !== undefined || undefined}
       data-you={you || undefined}
       data-hit={hit}
