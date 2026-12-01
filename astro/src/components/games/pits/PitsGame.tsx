@@ -5,6 +5,7 @@ import PitsTable from './PitsTable';
 import { usePitsRoom } from './usePitsRoom';
 import './pits.css';
 import './pits-table.css';
+import './pits-fx.css';
 
 /** Meltdown, start to finish: the door, the waiting room, then the table. */
 export default function PitsGame() {

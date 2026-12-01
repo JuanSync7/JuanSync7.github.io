@@ -274,11 +274,6 @@
   color: var(--pp-signal-text);
 }
 
-.pits-fx-drain {
-  width: calc(var(--pp-game-bolt) * 0.7);
-  height: calc(var(--pp-game-bolt) * 0.7);
-}
-
 .pits-fx-burst path {
   fill: none;
   stroke: var(--pp-signal);

@@ -26,6 +26,16 @@
   --pp-game-fluid-near: 0.85;
   --pp-game-beacon: 1.4cqw;
   --pp-game-tag-veil: 78%;
+  /* A core goes: the cloud over it, the vent stack's plume and a wreck's wisp (a puff's size and
+     how long it rises), the drained pipes, and the waste in the yard's tank. */
+  --pp-game-cloud: 6cqw;
+  --pp-game-plume: 2.6cqw;
+  --pp-game-wisp: 1.8cqw;
+  --pp-game-fx-puff: 1.5s;
+  --pp-game-fx-wisp: 5s;
+  --pp-game-fx-drain: 2.6s;
+  --pp-game-drain-pipe: clamp(2px, 0.55cqw, 4px);
+  --pp-game-wreck-veil: 70%;
   --pp-game-core-line: 2.4;
   --pp-game-core-hair: 1.1;
   --pp-game-blast: 26cqw;

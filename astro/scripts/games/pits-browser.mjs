@@ -68,11 +68,18 @@ let moves = 0;
 let reloaded = false;
 let drags = 0;
 let dragShot = false;
+let drainShot = false;
 let fired = 0;
 let hostReloaded = false;
 const started = Date.now();
 while (moves < 400 && Date.now() - started < 240000) {
   if (await host.locator('.pits-verdict[role="status"]').count()) break;
+  // A core going (an overload is the common one): the cloud, the drained pipes, the waste yard.
+  if (!drainShot && (await host.locator('.pits-drain').count())) {
+    drainShot = true;
+    await host.waitForTimeout(500);
+    await shot(host, '7-overload');
+  }
   let acted = false;
   for (const p of pages) {
     // After a reload the plant is fetched again; nothing can be played on it until it is drawn.
@@ -87,6 +94,9 @@ while (moves < 400 && Date.now() - started < 240000) {
         await p.locator('.pits-fx-burst').waitFor({ timeout: 14000 }).catch(() => problems.push('the blast was not shown when the meltdown landed'));
         await p.waitForTimeout(650);
         await shot(p, '6-blast');
+        await p.locator('.pits-drain').waitFor({ timeout: 4000 }).catch(() => problems.push('the drain to the waste yard was not shown'));
+        await p.waitForTimeout(1300);
+        await shot(p, '6-drain');
       }
       acted = true;
       break;

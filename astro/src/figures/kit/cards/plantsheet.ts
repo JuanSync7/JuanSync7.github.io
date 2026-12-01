@@ -11,6 +11,8 @@ export interface CoreSpot {
   floor: Pt;
   top: Pt;
   tag: Pt;
+  /** The way its waste runs to the waste yard when it is drained: along the pipes. */
+  drain: Pt[];
 }
 
 export interface PlantSheet {
@@ -25,6 +27,9 @@ export interface PlantSheet {
   deck: Pt;
   /** The players' reactors, from the front left round the site clockwise as drawn. */
   seats: CoreSpot[];
+  /** The waste yard: the middle of the waste in its tank and half that surface's width, the
+   *  mouth of the spout over it, and the top of the vent stack. */
+  waste: { tank: Pt; r: number; spout: Pt; stack: Pt };
   shared: [CoreSpot, CoreSpot];
   /** The middle of the top of the deck in the fuel store's cradle, the control room and its beacon. */
   store: Pt;
@@ -35,7 +40,8 @@ export interface PlantSheet {
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isPt = (v: unknown): v is Pt => Array.isArray(v) && v.length === 2 && v.every(isNum);
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
-const isSpot = (v: unknown): v is CoreSpot => isRecord(v) && isPt(v.floor) && isPt(v.top) && isPt(v.tag);
+const isSpot = (v: unknown): v is CoreSpot =>
+  isRecord(v) && isPt(v.floor) && isPt(v.top) && isPt(v.tag) && Array.isArray(v.drain) && v.drain.every(isPt);
 
 /** Whether something fetched is a plant sheet. */
 export function isPlantSheet(v: unknown): v is PlantSheet {
@@ -44,6 +50,9 @@ export function isPlantSheet(v: unknown): v is PlantSheet {
   return (
     [v.height, v.vessel, v.foot].every(isNum) &&
     ['edge', 'soft', 'faint'].every((w) => typeof lines[w] === 'string') &&
+    isRecord(v.waste) &&
+    [v.waste.tank, v.waste.spout, v.waste.stack].every(isPt) &&
+    isNum(v.waste.r) &&
     Array.isArray(v.seats) &&
     v.seats.every(isSpot) &&
     Array.isArray(v.shared) &&

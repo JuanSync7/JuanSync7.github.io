@@ -1,7 +1,8 @@
 import type { Sketch, V3 } from '../drawing/monoline';
 import { GATE, plantLand } from './plantland';
+import { FRONT, pipe, polar, rad, SITE } from './plantsite';
+import { drainRoute, WASTE_ROOM, wasteYard, type WastePoints } from './plantwaste';
 import {
-  chimney,
   controlRoom,
   coolingPond,
   coolingTower,
@@ -11,7 +12,6 @@ import {
   reactor,
   silos,
   switchyard,
-  wastePlant,
 } from './plantparts';
 
 /** The plant for a number of players: where everything stands, and the pipes that join it.
@@ -19,13 +19,14 @@ import {
  *  reactors stand in the middle; the players' reactors stand in a ring round them; scenery fills the gaps between players; a ring main with a feed to every reactor
  *  and every building makes one system of it. */
 
-export const SITE = { fence: 31.5, ring: 21.4, main: 16.4, shared: 10.2, scenery: 27.2 } as const;
-
 /** Points of the plant the game hangs things on, in the scene's metres. */
 export interface PlantPoints {
   /** The middle of each reactor's floor: the players', then the two shared ones. */
   seats: V3[];
   shared: [V3, V3];
+  /** The way a drained core's waste takes to the waste yard, for each seat then each shared core. */
+  drains: V3[][];
+  waste: WastePoints;
   store: V3;
   control: V3;
   beacon: V3;
@@ -33,16 +34,6 @@ export interface PlantPoints {
 
 /** The site has a side per player; with four or fewer every other side is left empty. */
 export const seatStep = (players: number): number => (players >= 5 ? 1 : 2);
-
-const polar = (r: number, deg: number, y = 0): V3 => [
-  r * Math.cos((deg * Math.PI) / 180),
-  y,
-  r * Math.sin((deg * Math.PI) / 180),
-];
-/** The view looks from the +x +z corner, so that corner is the bottom of the picture: seat 0. */
-const FRONT = 45;
-
-const rad = (deg: number): number => (deg * Math.PI) / 180;
 
 /** A reactor and its feed pipe, which leaves square toward the ring main. The vessel is drawn in
  *  a frame turned to its feed, so the box the clash check gives it is square to the pipe. */
@@ -67,10 +58,8 @@ interface Piece {
 }
 const SCENERY: readonly Piece[] = [
   { make: (k, n, at) => coolingTower(k, n, at), ground: [-2.6, -2.6, 2.6, 2.6], piped: true },
-  { make: (k, n, at) => wastePlant(k, n, at), ground: [-2.4, -1.3, 2.6, 3.7], piped: true },
   { make: (k, n, at) => coolingPond(k, n, at), ground: [-4.2, -2, 2.6, 2], piped: true },
   { make: (k, n, at) => silos(k, n, at, 3), ground: [-1.1, -3.6, 1.1, 3.6], piped: true },
-  { make: (k, n, at) => chimney(k, n, at), ground: [-0.8, -1.1, 3.4, 1.1], piped: false },
   { make: (k, n, at) => switchyard(k, n, at), ground: [-0.5, -2, 3.1, 2], piped: false },
   { make: (k, n, at) => office(k, n, at), ground: [-1.5, -1.8, 1.5, 1.8], piped: false },
   { make: (k, n, at) => coolingTower(k, n, at, 0.8), ground: [-2.1, -2.1, 2.1, 2.1], piped: true },
@@ -98,24 +87,6 @@ function exitOf(g: Ground, deg: number): number {
  *  clear of it. */
 const reach = (half: number, deg: number): number =>
   half / Math.max(Math.abs(Math.cos((deg * Math.PI) / 180)), Math.abs(Math.sin((deg * Math.PI) / 180))) + 0.1;
-
-/** A straight pipe just above the ground. It is drawn in its own frame, turned to run along it,
- *  so the box the clash check gives it is the pipe's own and not the whole stretch of site it crosses. */
-function pipe(k: Sketch, from: V3, to: V3, r = 0.3): void {
-  const [dx, dz] = [to[0] - from[0], to[2] - from[2]];
-  const len = Math.hypot(dx, dz);
-  k.at([(from[0] + to[0]) / 2, 0.5, (from[2] + to[2]) / 2], -Math.atan2(dz, dx), () =>
-    k.tube(
-      [
-        [-len / 2, 0, 0],
-        [0, 0, 0],
-        [len / 2, 0, 0],
-      ],
-      r,
-      { tier: 'soft', sharp: true },
-    ),
-  );
-}
 
 export function plantScene(k: Sketch, players: number): PlantPoints {
   const step = seatStep(players);
@@ -153,6 +124,10 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   // every piece in turn, and a piece is only built on ground nothing else stands on.
   const taken: Ground[] = seats.map((core) => groundAt(core, [-CORE.footR, -CORE.footR, CORE.footR, CORE.footR]));
   const plots = taken.length;
+  // The waste yard always stands at the front of the site, where no player sits.
+  const wasteAt = polar(SITE.scenery - 1.8, FRONT);
+  const waste = wasteYard(k, wasteAt);
+  taken.push(groundAt(wasteAt, [-WASTE_ROOM, -WASTE_ROOM, WASTE_ROOM, WASTE_ROOM]));
   /** A building's feed runs straight in to the ring main: it must cross no reactor. */
   const clear = (deg: number): boolean => {
     for (let r = SITE.main; r < SITE.scenery; r += 0.4) {
@@ -199,6 +174,7 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   const storeEdge = Math.hypot(store[0], store[2]) + reach(4.4, FRONT) + 0.45;
   k.object('store', () => pipe(k, polar(Math.hypot(store[0], store[2]), FRONT), polar(storeEdge, FRONT)));
   runs.push([polar(SITE.main - 0.3, FRONT), polar(storeEdge, FRONT)]);
+  runs.push([polar(SITE.main + 0.3, FRONT), polar(waste.inlet, FRONT)]);
   k.object('pipes', () => {
     for (let d = 0; d < 360; d += 6) pipe(k, polar(SITE.main, d), polar(SITE.main, d + 6), 0.34);
     for (const [from, to] of runs) pipe(k, from, to);
@@ -206,5 +182,9 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
       k.circle(polar(SITE.main, deg, 1.15), 0.5, 'y', 'soft', 12);
   });
 
-  return { seats, shared: [shared[0] ?? control, shared[1] ?? control], store, control, beacon };
+  const drains = [
+    ...degs.map((deg) => drainRoute(deg, SITE.ring, waste.inlet)),
+    ...sharedDegs.map((deg) => drainRoute(deg, SITE.shared, waste.inlet)),
+  ];
+  return { seats, shared: [shared[0] ?? control, shared[1] ?? control], drains, waste, store, control, beacon };
 }

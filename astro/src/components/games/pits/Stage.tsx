@@ -5,6 +5,7 @@ import PlayingCard from '../cards/PlayingCard';
 import { namer } from './describe';
 import PitSlot, { Fluid } from './PitSlot';
 import SeatPlate from './SeatPlate';
+import Smoke from './Smoke';
 import StageFx from './StageFx';
 import { useBlast } from './useBlast';
 import { usePlant } from './usePlant';
@@ -51,8 +52,12 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
     const spot = spotOf(pit);
     return spot ? [{ pit, spot }] : [];
   });
-  const from = blast ? cores.find((c) => c.pit.id === blast.pit)?.spot.top : undefined;
+  // A player who is out has no core any more, but their reactor still stands, wrecked.
+  const gone = blast ? (cores.find((c) => c.pit.id === blast.pit)?.spot ?? seatOf(blast.pit)) : undefined;
   const to = blast?.victim ? seatOf(blast.victim)?.tag : undefined;
+  // The waste tank fills as lives are lost round the table.
+  const lost = around.reduce((n, seat) => n + (view.settings.lives - seat.lives), 0);
+  const spilt = Math.min(1, lost / Math.max(1, around.length * view.settings.lives));
   const turnAt = acting ? seatOf(acting) : undefined;
 
   return (
@@ -70,6 +75,16 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
       {cores.map(({ pit, spot }) => (
         <PitSlot key={pit.id} pit={pit} name={pitName(pit.id)} spot={spot} sheet={sheet} after={plan(pit)?.after ?? null} onPlay={() => onPlay(pit.id)} />
       ))}
+      <span className="pits-waste" style={{ ...at(sheet.waste.tank), width: `${sheet.waste.r * 2}cqw`, height: `${sheet.waste.r}cqw`, opacity: 0.25 + 0.75 * spilt }} aria-hidden="true" />
+      {around.map((seat, i) => {
+        const spot = sheet.seats[i];
+        return seat.out && spot ? (
+          <span key={seat.id} className="pits-wreck" style={{ left: `${spot.floor[0] - sheet.vessel}cqw`, top: `${spot.top[1] - sheet.vessel / 2}cqw`, width: `${sheet.vessel * 2}cqw`, height: `${spot.floor[1] - spot.top[1] + sheet.vessel}cqw`, borderRadius: `50% / ${(sheet.vessel / 2 / (spot.floor[1] - spot.top[1] + sheet.vessel)) * 100}%` }}>
+            <b>wasted</b>
+            <Smoke at={[sheet.vessel, 0]} kind="wisp" />
+          </span>
+        ) : null;
+      })}
       <span className="pits-deck" style={{ ...at(sheet.store), width: `${sheet.deck[0]}cqw`, height: `${sheet.deck[1]}cqw` }} aria-hidden="true">
         <PlayingCard />
       </span>
@@ -94,7 +109,7 @@ export default function Stage({ view, table, plan, onPlay }: Props) {
           />
         );
       })}
-      {blast && from && <StageFx key={blast.n} fx={{ n: blast.n, word: blast.word, from, to: to ?? null, control: sheet.control }} />}
+      {blast && gone && <StageFx key={blast.n} fx={{ n: blast.n, word: blast.word, from: gone.top, to: to ?? null, top: gone.top, route: gone.drain, sheet }} />}
     </div>
   );
 }

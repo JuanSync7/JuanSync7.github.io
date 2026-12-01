@@ -132,37 +132,6 @@ export function silos(k: Sketch, name: string, [x, , z]: V3, count: number): voi
   });
 }
 
-/** A chimney stack, banded, with a fan house at its foot. */
-export function chimney(k: Sketch, name: string, [x, , z]: V3): void {
-  k.object(name, () => {
-    k.cyl(x, 0, z, 0.8, 9, { r2: 0.5, n: 16 });
-    for (const y of [3, 6, 8.6]) k.circle([x, y, z], 0.8 - (0.3 * y) / 9, 'y', 'soft', 16);
-    k.box(x + 1.2, 0, z - 1.1, x + 3.4, 1.4, z + 1.1);
-    k.cyl(x + 2.3, 1.4, z, 0.8, 0.35, { n: 20 });
-    for (const a of [0, 1, 2]) {
-      const [c, s] = [Math.cos((a * Math.PI) / 3) * 0.7, Math.sin((a * Math.PI) / 3) * 0.7];
-      k.line(
-        [
-          [x + 2.3 - c, 1.76, z - s],
-          [x + 2.3 + c, 1.76, z + s],
-        ],
-        'soft',
-      );
-    }
-  });
-}
-
-/** The waste plant: a long shed, three drums of waste beside it and a settling tank. */
-export function wastePlant(k: Sketch, name: string, [x, , z]: V3): void {
-  k.object(name, () => {
-    k.box(x - 2.4, 0, z - 1.3, x + 1.2, 2.2, z + 1.3);
-    k.rect('x', x + 1.21, 0, z - 0.7, 1.6, z + 0.7, 'soft');
-    for (const dz of [-0.9, 0.1, 1.1]) k.cyl(x + 2.1, 0, z + dz, 0.42, 1.1, { n: 14 });
-    k.cyl(x - 0.6, 0, z + 2.5, 1.2, 0.5, { n: 20 });
-    k.circle([x - 0.6, 0.51, z + 2.5], 0.8, 'y', 'faint', 16);
-  });
-}
-
 /** The cooling pond: a walled basin of water with its ripples, and the pump house beside it. */
 export function coolingPond(k: Sketch, name: string, [x, , z]: V3): void {
   k.object(name, () => {

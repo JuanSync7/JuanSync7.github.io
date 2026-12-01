@@ -134,10 +134,11 @@ export function bakePlant(players: number): PlantSheet {
       )
       .join('');
   const top = CORE.foot + CORE.h;
-  const spot = (core: V3): CoreSpot => ({
+  const spot = (core: V3, i: number): CoreSpot => ({
     floor: put(core, CORE.foot),
     top: put(core, top),
     tag: put(core, top + 2.6),
+    drain: (points.drains[i] ?? []).map((p) => put(p, p[1])),
   });
   const [a, b] = points.shared;
   return {
@@ -147,7 +148,13 @@ export function bakePlant(players: number): PlantSheet {
     foot: r2(CORE.footR * scale),
     deck: [r2(DECK.w * scale), r2(DECK.l * scale)],
     seats: points.seats.map(spot),
-    shared: [spot(a), spot(b)],
+    waste: {
+      tank: put(points.waste.tank, points.waste.tank[1]),
+      r: r2(points.waste.tankR * scale),
+      spout: put(points.waste.spout, points.waste.spout[1]),
+      stack: put(points.waste.stack, points.waste.stack[1]),
+    },
+    shared: [spot(a, points.seats.length), spot(b, points.seats.length + 1)],
     store: put(points.store, DECK.top),
     control: put(points.control, 2),
     beacon: put(points.beacon, points.beacon[1]),
