@@ -49,10 +49,10 @@ the seed sheet.
   mountains are, which trees and boats belong and how often things appear (`journey` in
   `kit/inkplace.ts`); every strip asks with its own chunk's place in the scroll, so they agree. Only
   the two water lines are constant, so nothing tears or clips. The seed says where the journey starts:
-  the hour, the night of the moon, the pace. Dice still decide what stands where. *Checked.*
+  the hour and the pace. Dice still decide what stands where. *Checked.*
 - **Day and night turn with the scroll** (1 December 2026). The sun rises from behind the mountains,
-  crosses and sets; then the moon does the same in the next of seven shapes of its cycle (three crescents growing fatter, the full moon, three thinning; leaning
-  a little; never the straight-edged half, which he found out of shape, nor the gibbous, an egg in outline), and small
+  crosses and sets; then the moon does the same. Both are plain rounds, the moon the smaller: he tried
+  the crescents of the cycle and chose the simple round, which suits the look. Small
   stars (ink, never the signal) come out and fade before dawn (`kit/inkheaven.ts`). *Checked.*
 - **One colour.** The sun or moon is the only signal, taken once, in `kit/inkheaven.ts`. Nothing is highlighted on hover:
   the pointer holds the scroll and the read-out names what is under it. *Checked.*

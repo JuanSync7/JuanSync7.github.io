@@ -30,20 +30,10 @@ const CLOUD_DRIFT = 0.004;
 /** How long a day and its night last, in frame heights of scroll: the sky turns with the
  *  scroll, so holding the scroll holds the hour too. */
 const DAY = 110;
-const MOONS = [
-  'thin crescent',
-  'crescent',
-  'fat crescent',
-  'full',
-  'fat crescent',
-  'crescent',
-  'thin crescent',
-] as const;
 
 interface P {
-  /** Where in its day the scroll starts (0 dawn, 0.5 dusk) and which night of the moon's seven. */
+  /** Where in its day the scroll starts (0 dawn, 0.5 dusk). */
   hour: number;
-  moon: number;
   pace: number;
 }
 
@@ -95,15 +85,14 @@ export default defineTemplate<P, S>({
   answers: true,
   bleed: true,
   aspect: 2,
-  // The seed only says where the journey starts: the hour, the night of the moon, the pace.
+  // The seed only says where the journey starts: the hour and the pace.
   grammar: (rng) => ({
     hour: rng() < 0.55 ? between(rng, 0.14, 0.36) : between(rng, 0.64, 0.86),
-    moon: Math.floor(rng() * 7),
     pace: between(rng, 0.8, 1.25),
   }),
-  name: (p) => (p.hour < 0.5 ? (p.hour < 0.25 ? 'morning' : 'afternoon') : `${MOONS[p.moon] ?? 'full'} moon`),
+  name: (p) => (p.hour < 0.5 ? (p.hour < 0.25 ? 'morning' : 'afternoon') : 'full moon'),
   alt: (p) =>
-    `An ink-brush landscape scrolling without end, its country changing as it goes: wide calm water under low hills in one stretch, steep wooded gorges in the next. Clouds drift over pale far ranges dotted with distant trees and crossed by fog. Nearer ranges, wooded with groves and wreathed in mist, hold temples and pagodas grown into rock ledges on their faces, and a river winds down a mountain to the water. Along the far bank, bushes, reeds and small trees mark where the water begins. The water mirrors the mountains in broken, shimmering pieces, rings spread where the shadows of fish pass under it, and sampans carry fishermen in conical hats. The near bank has stones and water grass, lily pads, cranes in the shallows, pines, willows and broadleaf trees, ponds and a bonsai on a stone table, with flowers, ferns and bushes on the ground in front. ${p.hour < 0.5 ? 'An orange sun crosses the sky and sets behind the mountains; then the moon rises and small stars come out' : `An orange ${MOONS[p.moon] ?? 'full'} moon crosses a sky of small stars and sets behind the mountains; then the sun rises`}. The sun or moon is the only colour, and now and then cranes glide across in a loose V.`,
+    `An ink-brush landscape scrolling without end, its country changing as it goes: wide calm water under low hills in one stretch, steep wooded gorges in the next. Clouds drift over pale far ranges dotted with distant trees and crossed by fog. Nearer ranges, wooded with groves and wreathed in mist, hold temples and pagodas grown into rock ledges on their faces, and a river winds down a mountain to the water. Along the far bank, bushes, reeds and small trees mark where the water begins. The water mirrors the mountains in broken, shimmering pieces, rings spread where the shadows of fish pass under it, and sampans carry fishermen in conical hats. The near bank has stones and water grass, lily pads, cranes in the shallows, pines, willows and broadleaf trees, ponds and a bonsai on a stone table, with flowers, ferns and bushes on the ground in front. ${p.hour < 0.5 ? 'An orange sun crosses the sky and sets behind the mountains; then a round moon rises and small stars come out' : 'A round orange moon crosses a sky of small stars and sets behind the mountains; then the sun rises'}. The sun or moon is the only colour, and now and then cranes glide across in a loose V.`,
   setup: ({ h, rng, params }) => {
     const noise = noise2(rng);
     const base = Math.floor(rng() * 0x7fffffff);
@@ -124,8 +113,8 @@ export default defineTemplate<P, S>({
     ] as const;
     const strips = builds.map(([span, build], j) => new Strip(span * h, DEPTHS[j] ?? 0, build));
     const stars = Array.from({ length: 70 }, (): Star => [rng(), rng(), rng(), rng() * 7]);
-    // The seed says where on the journey to begin: a week of the moon's, a night of it, an hour.
-    const scroll = (7 * Math.floor(between(rng, 1, 5)) + params.moon + params.hour) * DAY * h;
+    // The seed says where on the journey to begin: which day of it, and the hour.
+    const scroll = (Math.floor(between(rng, 5, 40)) + params.hour) * DAY * h;
     return { noise, strips, stars, scroll, slow: 0, line: world.water + 0.01 * h, shore: world.shore };
   },
   draw: ({ ctx, w, h, t, dt, pointer, hover, still, params, state }) => {

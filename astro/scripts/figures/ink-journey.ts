@@ -67,11 +67,6 @@ export function journeyChecks(): [boolean, string][] {
   });
   const high = [0.25, 0.75].every((d) => skyBody(d, w, h, line).y < 0.3 * line);
   out.push([under && high, 'the sun and moon rise from under the waterline, climb high and set under it']);
-  const shapes = new Set(Array.from({ length: 7 }, (_, n) => skyBody(n + 0.75, w, h, line).shape));
-  out.push([
-    shapes.size === 7 && [...shapes].every((f) => f === 0.5 || (f > 0.05 && f < 0.95 && Math.abs(f - 0.5) > 0.29)),
-    'the moon takes seven shapes over seven nights, each a clear crescent or the full moon',
-  ]);
   out.push([
     !skyBody(3.2, w, h, line).night && skyBody(3.7, w, h, line).night,
     'half of each day is daylight and half is night',
