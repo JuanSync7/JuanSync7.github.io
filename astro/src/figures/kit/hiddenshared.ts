@@ -1,4 +1,4 @@
-import { Color, OrthographicCamera, Scene, Vector2, Vector3, WebGLRenderer } from 'three';
+import { Color, OrthographicCamera, Scene, Vector2, WebGLRenderer } from 'three';
 import { cableIssues } from './drawing/cable';
 import type { Drawing } from './drawing/monodraw';
 import { softwareGL } from './gpu';
@@ -6,6 +6,7 @@ import { drawBaked, monodraw, type Baked } from './drawing/monodraw';
 import { Sketch } from './drawing/monoline';
 import { loadBaked } from './bakedio';
 import { drawIn } from './drawin';
+import { CAMERA, LOOK, frameCamera, type Frame } from './hiddenview';
 
 /** Small hidden-line scenes (R-FIG-28) for figures that appear several times on one page, such as
  *  the home page's six experience cards. A page may hold one WebGL scene; six cards each with
@@ -18,31 +19,23 @@ import { drawIn } from './drawin';
  *  and a figure loads the numbers first (`preloadSmall`); drawing them is cheap. A scene with no
  *  baked numbers (a fetch that failed) is still built here, as before. */
 
-/** A 2:1 isometric: from the front right, 30° above the floor (as the lab room). */
-export const DIR = new Vector3(
-  Math.SQRT1_2 * Math.cos(Math.PI / 6),
-  Math.sin(Math.PI / 6),
-  Math.SQRT1_2 * Math.cos(Math.PI / 6),
-);
-
 /** One small scene: what it builds and how it moves at time `t` (seconds). */
 export interface Small {
   build(k: Sketch): void;
   move(d: Drawing, t: number): void;
   /** The box the camera frames: [x0, y0, z0, x1, y1, z1]. */
-  frame: readonly [number, number, number, number, number, number];
+  frame: Frame;
 }
 
 interface Built {
   scene: Scene;
   draw: Drawing;
-  corners: Vector3[];
 }
 
 let gl: WebGLRenderer | null | undefined;
 /** WebGL without a GPU: each picture costs about 100 ms, so it is redrawn a few times a second. */
 let slow = false;
-const cam = new OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
+const cam = new OrthographicCamera(-1, 1, 1, -1, CAMERA.near, CAMERA.far);
 const built = new Map<Small, Built>();
 const baked = new Map<Small, Baked>();
 
@@ -58,7 +51,6 @@ export async function preloadSmall(scenes: Record<string, Small>): Promise<void>
     }),
   );
 }
-const corner = new Vector3();
 
 function renderer(): WebGLRenderer | null {
   if (gl !== undefined) return gl;
@@ -82,7 +74,7 @@ function buildHere(s: Small): Drawing {
   if (clashes.length) throw new Error(`hidden-line scene: parts stand inside each other: ${clashes.join(', ')}`);
   const loose = cableIssues(k);
   if (loose.length) throw new Error(`hidden-line scene: cables break the cabling rule: ${loose.join('; ')}`);
-  return monodraw(k, DIR.clone().negate(), () => undefined);
+  return monodraw(k, LOOK, () => undefined);
 }
 
 function build(s: Small): Built {
@@ -93,31 +85,9 @@ function build(s: Small): Built {
   const ready = baked.get(s);
   const draw = ready ? drawBaked(ready, () => undefined) : buildHere(s);
   scene.add(draw.root);
-  const [x0, y0, z0, x1, y1, z1] = s.frame;
-  const corners: Vector3[] = [];
-  for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) corners.push(new Vector3(x, y, z));
-  const out = { scene, draw, corners };
+  const out = { scene, draw };
   built.set(s, out);
   return out;
-}
-
-function aim(b: Built, s: Small, w: number, h: number): void {
-  const [x0, y0, z0, x1, y1, z1] = s.frame;
-  const target = new Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-  cam.position.copy(target).addScaledVector(DIR, 30);
-  cam.lookAt(target);
-  cam.updateMatrixWorld();
-  let [l, r, d, u] = [Infinity, -Infinity, Infinity, -Infinity];
-  for (const p of b.corners) {
-    corner.copy(p).applyMatrix4(cam.matrixWorldInverse);
-    [l, r, d, u] = [Math.min(l, corner.x), Math.max(r, corner.x), Math.min(d, corner.y), Math.max(u, corner.y)];
-  }
-  const [cx, cy] = [(l + r) / 2, (d + u) / 2];
-  const half = Math.max((r - l) / 2, ((u - d) / 2) * (w / h)) * 1.02;
-  Object.assign(cam, { left: cx - half, right: cx + half, top: cy + (half * h) / w, bottom: cy - (half * h) / w });
-  cam.near = 1;
-  cam.far = 60;
-  cam.updateProjectionMatrix();
 }
 
 /** A figure's copy of its scene: redrawn only when the frame changes, pasted every frame. */
@@ -156,7 +126,7 @@ export function paintSmall(
     s.move(b.draw, t);
     const size = r.getSize(new Vector2());
     if (size.x !== W || size.y !== H) r.setSize(W, H, false);
-    aim(b, s, w, h);
+    frameCamera(cam, s.frame, w, h, 1.02);
     b.draw.fit(w, h, dpr);
     r.render(b.scene, cam);
     p.copy ??= document.createElement('canvas');

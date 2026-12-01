@@ -32,10 +32,10 @@ const shot = (page, name) => page.locator('.game-board').screenshot({ path: `${O
 await host.goto(`${URL_}/games/meltdown/`);
 // The rulebook opens over the page and closes again.
 await host.getByRole('button', { name: 'How to play' }).click();
-if (!(await host.locator('dialog.game-manual[open]').count())) problems.push('the rulebook did not open');
+if (!(await host.locator('dialog#game-manual[open]').count())) problems.push('the rulebook did not open');
 await host.screenshot({ path: `${OUT}/0-rules.png` });
 await host.getByRole('button', { name: 'Close the rules' }).click();
-if (await host.locator('dialog.game-manual[open]').count()) problems.push('the rulebook did not close');
+if (await host.locator('dialog#game-manual[open]').count()) problems.push('the rulebook did not close');
 await host.getByPlaceholder('Name at the table').fill('Host');
 await shot(host, '1-door');
 await host.getByRole('button', { name: 'Create room' }).click();

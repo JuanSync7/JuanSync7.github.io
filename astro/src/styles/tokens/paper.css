@@ -173,6 +173,11 @@
   /* Notepad furniture: the double margin line, where it and the punched strip sit from the page
      column's edge, and the strip's holes. */
   --pp-margin-line-w: 3px;
+  /* A paper dialog (a sheet of the notepad over the page): its width, the most of the window's
+     height it takes, and how dark the page behind it goes. */
+  --pp-dialog-w: 680px;
+  --pp-dialog-h: 88vh;
+  --pp-dialog-veil: 55%;
   --pp-margin-min: 10px;
   --pp-margin-inset: 28px;
   --pp-strip-inset: 78px;

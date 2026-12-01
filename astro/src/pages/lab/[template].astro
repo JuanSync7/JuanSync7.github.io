@@ -3,6 +3,7 @@ import NightPage from '../../layouts/NightPage.astro';
 import NightNav from '../../components/layout/NightNav.astro';
 import NightFooter from '../../components/layout/NightFooter.astro';
 import TemplateLab from '../../components/lab/TemplateLab.tsx';
+import Diagram from '../../components/learn/Diagram.astro';
 import { loadTemplate, templateIds } from '../../figures/registry';
 
 export function getStaticPaths() {
@@ -26,6 +27,32 @@ const t = await loadTemplate(template);
     {template === 'voxcel-island' && <p class="tpl-back"><a href="/lab/voxel-scene/">Explore the larger Voxel Worlds</a></p>}
     {template === 'voxel-scene' && <p class="tpl-back"><a href="/lab/voxcel-island/">Also: the compact Voxel Island</a></p>}
     <TemplateLab client:only="react" template={template} />
+    {
+      template === 'ink-mountain' && (
+        <section class="tpl-how">
+          <h2>How it is drawn</h2>
+          <p>
+            Nothing here is a stored picture. Slow waves of noise decide what kind of country the scroll is passing through. Dice made from the
+            seed then decide what stands in each stretch, and fixed recipes turn those rolls into brush marks.
+          </p>
+          <Diagram id="ink-mountain-pipeline" />
+          <h3>What changes as it scrolls</h3>
+          <ul>
+            <li><strong>The country.</strong> Low hills over calm water turn by degrees into tall, sharp gorges and back again.</li>
+            <li><strong>What grows and sails.</strong> The mix of pines, willows and broadleaf trees, and whether the boats carry fishermen or boatmen.</li>
+            <li><strong>How busy it is.</strong> Stretches full of temples and pagodas give way to empty ones with only rivers and trees.</li>
+            <li>
+              <strong>The hour.</strong> The sun rises behind the mountains, crosses and sets. Then a round moon does the same among small stars. Holding the scroll holds the hour too.
+            </li>
+          </ul>
+          <h3>What the seed changes</h3>
+          <p>
+            Only where the journey starts: the hour, the stretch of country and the pace. Any seed passes through every kind
+            of place in the end, so one seed is enough to see it all. A different seed is a different journey through the same world.
+          </p>
+        </section>
+      )
+    }
   </main>
   <NightFooter />
 </NightPage>
@@ -55,4 +82,37 @@ const t = await loadTemplate(template);
   .tpl-head p {
     color: var(--nt-ink-soft);
   }
+  .tpl-how {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-4);
+    margin-top: var(--hf-space-10);
+    color: var(--nt-ink-soft);
+  }
+  /* The words keep the reading measure; the diagram takes its own, wider one. */
+  .tpl-how > h2,
+  .tpl-how > h3,
+  .tpl-how > p,
+  .tpl-how > ul {
+    max-width: var(--nt-measure);
+  }
+  .tpl-how h2 {
+    font-size: var(--nt-fs-h2);
+    line-height: var(--nt-lh-heading);
+    color: var(--nt-ink);
+  }
+  .tpl-how h3 {
+    font-size: var(--nt-fs-h4);
+    color: var(--nt-ink);
+  }
+  .tpl-how ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-2);
+    padding-left: var(--hf-space-5);
+  }
+  .tpl-how strong {
+    color: var(--nt-ink);
+  }
+
 </style>

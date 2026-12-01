@@ -97,6 +97,9 @@ export function cleanName(raw: string): string {
 const clamp = (v: unknown, [lo, hi]: readonly [number, number], fallback: number): number =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v))) : fallback;
 
+const seconds = (v: unknown, [lo, hi]: readonly [number, number], fallback: number): number =>
+  typeof v === 'number' && Number.isInteger(v) && v >= lo && v <= hi ? v : fallback;
+
 /** Host settings kept inside their limits, with enough decks for the seats. */
 export function cleanSettings(u: unknown): Settings {
   const s = isRecord(u) ? u : {};
@@ -108,8 +111,9 @@ export function cleanSettings(u: unknown): Settings {
     shoe: s.shoe === 'cut' ? 'cut' : 'empty',
     end: s.end === 'last-standing' ? 'last-standing' : 'first-out',
     aceHigh: s.aceHigh !== false,
-    turnSeconds: LIMITS.timers.find((t) => t === s.turnSeconds) ?? DEFAULT_SETTINGS.turnSeconds,
-    reactSeconds: LIMITS.reactions.find((t) => t === s.reactSeconds) ?? DEFAULT_SETTINGS.reactSeconds,
+    // A clock is one of the usual lengths or any whole number of seconds in its range; 0 turns the turn timer off.
+    turnSeconds: s.turnSeconds === 0 ? 0 : seconds(s.turnSeconds, LIMITS.timerRange, DEFAULT_SETTINGS.turnSeconds),
+    reactSeconds: seconds(s.reactSeconds, LIMITS.reactRange, DEFAULT_SETTINGS.reactSeconds),
   };
 }
 

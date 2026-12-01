@@ -1,0 +1,104 @@
+/* One step of a game's rulebook: a drawing, and under it a numbered line of words. The drawing's
+   lines come from the card kit (figures/kit/cards/tutorial.ts); its words are text set over it. */
+.rule-step {
+  display: grid;
+  gap: var(--hf-space-3);
+  padding: var(--hf-space-4) 0;
+  border-top: 1px solid var(--pp-rule);
+}
+
+.rule-step:first-child {
+  border-top: 0;
+}
+
+.rule-step-art {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--pp-rule);
+  border-radius: var(--pp-radius-md);
+  container-type: inline-size;
+}
+
+.rule-step-art svg {
+  display: block;
+  width: 100%;
+}
+
+.rule-step-art path {
+  fill: none;
+  stroke: var(--pp-ink-strong);
+  stroke-width: var(--pp-game-step-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rule-step-art path[data-hot] {
+  stroke: var(--pp-signal);
+}
+
+.rule-step-art .rs-hatch {
+  stroke-width: var(--pp-game-step-hair);
+}
+
+.rule-step-art .rs-frame {
+  stroke-width: var(--pp-game-step-bold);
+}
+
+.rule-step-art .rs-panel {
+  fill: var(--pp-ground);
+}
+
+.rule-step-art .rs-solid {
+  fill: var(--pp-signal);
+  fill-opacity: var(--pp-game-fluid);
+}
+
+.rule-step-art .rs-panel[data-hot] {
+  fill: color-mix(in srgb, var(--pp-signal) var(--pp-game-step-tint), var(--pp-ground));
+}
+
+.rs-label {
+  position: absolute;
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-step-fs);
+  font-weight: var(--pp-w-heading);
+  line-height: var(--nt-lh-heading);
+  color: var(--pp-ink-strong);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.rs-label[data-hot] {
+  color: var(--pp-signal-text);
+}
+
+.rs-label[data-boxed] {
+  padding: 0 var(--hf-space-1);
+  border: 1px solid currentcolor;
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+}
+
+.rule-step-words h3 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hf-space-2);
+  font-size: var(--pp-fs-lead);
+  color: var(--pp-ink-strong);
+}
+
+.rule-step-n {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  color: var(--pp-signal-text);
+}
+
+.rule-step-n::before {
+  content: '0';
+}
+
+.rule-step-words p {
+  margin-top: var(--hf-space-1);
+  color: var(--pp-ink);
+  line-height: var(--nt-lh-body);
+}

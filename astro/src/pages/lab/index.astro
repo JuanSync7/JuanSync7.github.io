@@ -25,7 +25,7 @@ const templates = await Promise.all(
 );
 
 // The pieces with no seed: one fixed reference each, shown by its own drawing.
-type Art = 'monogram' | 'sheet' | 'icons' | { figure: string } | { plate: string };
+type Art = 'monogram' | 'sheet' | 'icons' | { figure: string; data?: Record<string, string> } | { plate: string };
 // A baked plate keeps its own shape inside the card's 2:1 frame: a wider plate fills the width, a taller one the height.
 const plateFit = (id: string) => {
   const [w, h] = plate(id).size;
@@ -105,6 +105,15 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
     art: { plate: 'library-desk' },
   },
   {
+    href: '/lab/hidden-line/',
+    kind: 'hidden line',
+    title: 'Hidden line',
+    blurb: 'Live 3D scenes drawn as an engineer\'s line drawing: one thin line, no shading, and every line a solid would hide left out.',
+    cta: 'See the line',
+    notes: ['live 3D, one pixel', 'clash and cable checks'],
+    art: { figure: 'experience-icon', data: { kind: 'platform' } },
+  },
+  {
     href: '/anatomy/chip-package/',
     kind: 'anatomy',
     title: 'Inside a chip package',
@@ -124,7 +133,7 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
       <h1>The lab</h1>
       <p>
         Where the drawings on this site are made and tested. The first pieces are fixed references the site is built and checked against,
-        including its two hand-drawn styles. The rest are figure templates, which draw a different picture from every seed.
+        including its three drawing styles. The rest are figure templates, which draw a different picture from every seed.
       </p>
     </header>
     <div class="lab-hero">
@@ -160,7 +169,7 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
                     </div>
                   </div>
                 ) : (
-                  <FigureCanvas client:visible id={t.art.figure} />
+                  <FigureCanvas client:visible id={t.art.figure} data={t.art.data} />
                 )}
               </LabCard>
             </li>

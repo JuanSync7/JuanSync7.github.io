@@ -1,4 +1,5 @@
 import { minDecks } from '../../../lib/games/pits/deck';
+import TimerSetting from './TimerSetting';
 import { LIMITS, type EndMode, type Settings, type ShoeMode } from '../../../lib/games/pits/types';
 
 interface Props {
@@ -58,7 +59,7 @@ function Pick<T extends string>({ label, value, options, onChange }: PickProps<T
   );
 }
 
-/** The host's rules for the room: seats, lives, decks, how the shoe reshuffles, aces and the ending. */
+/** The host's rules for the room: seats, lives, decks, how the shoe reshuffles, aces, the ending and the two clocks. */
 export default function SettingsForm({ settings, seated, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
@@ -94,18 +95,8 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         ]}
         onChange={set && ((v) => set({ end: v }))}
       />
-      <Pick
-        label="Turn timer"
-        value={String(settings.turnSeconds)}
-        options={LIMITS.timers.map((t) => ({ value: String(t), label: t ? `${t}s` : 'Off' }))}
-        onChange={set && ((v) => set({ turnSeconds: Number(v) }))}
-      />
-      <Pick
-        label="Time to react"
-        value={String(settings.reactSeconds)}
-        options={LIMITS.reactions.map((t) => ({ value: String(t), label: `${t}s` }))}
-        onChange={set && ((v) => set({ reactSeconds: Number(v) }))}
-      />
+      <TimerSetting label="Turn timer" value={settings.turnSeconds} presets={LIMITS.timers} range={LIMITS.timerRange} onChange={set && ((v) => set({ turnSeconds: v }))} />
+      <TimerSetting label="Time to react" value={settings.reactSeconds} presets={LIMITS.reactions} range={LIMITS.reactRange} onChange={set && ((v) => set({ reactSeconds: v }))} />
       <p className="pits-note">
         {settings.decks * 52} cards in the shoe. {floor > 1 ? 'Seven or more players need two decks. ' : ''}
         {settings.shoe === 'cut' ? 'The cut card sits somewhere in the last third, so nobody can count to the end.' : 'Cleared cards only come back when the draw pile is empty.'}

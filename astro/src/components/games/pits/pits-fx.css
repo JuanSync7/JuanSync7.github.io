@@ -73,16 +73,13 @@
 .pits-drain path {
   fill: none;
   stroke: var(--pp-signal);
-  stroke-width: var(--pp-game-drain-pipe);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+  stroke-linecap: butt;
 }
 
 @keyframes pits-drain {
-  15%,
-  75% {
-    opacity: 0.9;
+  12%,
+  80% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
@@ -147,8 +144,133 @@
   transform: rotate(-12deg);
 }
 
+/* Whose move it is: the loudest thing on the page. Your own turn fills the banner with the signal
+   colour; a meltdown aimed at you flashes it, and flashes a frame round the plant. */
+.pits-banner-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-space-1);
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  margin: 0 auto;
+  padding: var(--hf-space-3) var(--hf-space-4);
+  border: var(--pp-game-ring) solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+}
+
+.pits-banner-turn strong {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-banner-fs);
+  font-weight: var(--pp-w-title);
+  letter-spacing: var(--pp-tracking-label);
+  line-height: var(--nt-lh-heading);
+  text-transform: uppercase;
+  color: var(--pp-ink-strong);
+}
+
+.pits-banner-turn span {
+  font-size: var(--pp-fs-caption);
+}
+
+.pits-banner-turn[data-state='mine'],
+.pits-banner-turn[data-state='alarm'] {
+  border-color: var(--pp-signal);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+}
+
+.pits-banner-turn[data-state='mine'] strong,
+.pits-banner-turn[data-state='alarm'] strong {
+  color: var(--pp-on-signal);
+}
+
+.pits-banner-turn[data-state='braced'] {
+  border-color: var(--pp-signal);
+}
+
+.pits-banner-turn[data-state='alarm'] {
+  animation: pits-flash var(--pp-game-alarm-beat) steps(2, jump-none) infinite;
+}
+
+@keyframes pits-flash {
+  50% {
+    opacity: var(--pp-game-alarm-dip);
+  }
+}
+
+.pits-stage[data-fire]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--pp-game-alarm-frame) solid var(--pp-signal);
+  border-radius: var(--pp-radius-md);
+  pointer-events: none;
+  animation: pits-flash var(--pp-game-alarm-beat) steps(2, jump-none) infinite;
+}
+
+/* The arrow over the badge of whoever the table is waiting on: it bobs at their reactor. */
+.pits-turn-badge i {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  color: var(--pp-signal);
+  font-size: var(--pp-game-banner-fs);
+  font-style: normal;
+  line-height: 1;
+  transform: translateX(-50%);
+  animation: pits-bob var(--pp-game-turn-beat) ease-in-out infinite;
+}
+
+@keyframes pits-bob {
+  50% {
+    transform: translate(-50%, -35%);
+  }
+}
+
+.pits-turn-badge {
+  position: relative;
+}
+
+.pits-pick {
+  flex-wrap: wrap;
+}
+
+/* A hand that cannot be played yet sits back. */
+.pits-hand:not([data-active]) {
+  opacity: var(--pp-game-idle);
+}
+
+.pits-hand[data-active] {
+  border-top: var(--pp-game-ring) solid var(--pp-signal);
+}
+
+/* A clock set to a custom number of seconds. */
+.pits-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-space-1);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.pits-custom input {
+  width: var(--pp-game-custom-w);
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-2);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font: inherit;
+  text-align: right;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pits-smoke i,
+  .pits-banner-turn[data-state='alarm'],
+  .pits-stage[data-fire]::after,
+  .pits-turn-badge i,
   .pits-drain-slug,
   .pits-waste-splash {
     animation: none;

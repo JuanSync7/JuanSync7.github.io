@@ -13,6 +13,8 @@ export interface CoreSpot {
   tag: Pt;
   /** The way its waste runs to the waste yard when it is drained: along the pipes. */
   drain: Pt[];
+  /** That way as a path, cut to the stretches of pipe that show. */
+  drained: string;
 }
 
 export interface PlantSheet {
@@ -23,6 +25,8 @@ export interface PlantSheet {
    *  it is wide. */
   vessel: number;
   foot: number;
+  /** How wide a feed pipe draws. */
+  pipe: number;
   /** The width and length of the top card of the deck, as lengths on the ground. */
   deck: Pt;
   /** The players' reactors, from the front left round the site clockwise as drawn. */
@@ -43,14 +47,20 @@ const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFin
 const isPt = (v: unknown): v is Pt => Array.isArray(v) && v.length === 2 && v.every(isNum);
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
 const isSpot = (v: unknown): v is CoreSpot =>
-  isRecord(v) && isPt(v.floor) && isPt(v.top) && isPt(v.tag) && Array.isArray(v.drain) && v.drain.every(isPt);
+  isRecord(v) &&
+  isPt(v.floor) &&
+  isPt(v.top) &&
+  isPt(v.tag) &&
+  Array.isArray(v.drain) &&
+  v.drain.every(isPt) &&
+  typeof v.drained === 'string';
 
 /** Whether something fetched is a plant sheet. */
 export function isPlantSheet(v: unknown): v is PlantSheet {
   if (!isRecord(v) || !isRecord(v.lines)) return false;
   const { lines } = v;
   return (
-    [v.height, v.vessel, v.foot].every(isNum) &&
+    [v.height, v.vessel, v.foot, v.pipe].every(isNum) &&
     ['edge', 'soft', 'faint'].every((w) => typeof lines[w] === 'string') &&
     isRecord(v.waste) &&
     [v.waste.tank, v.waste.spout].every(isPt) &&

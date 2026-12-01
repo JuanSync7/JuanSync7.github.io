@@ -9,6 +9,7 @@ import { describe, namer } from './describe';
 import Hand from './Hand';
 import Scoreboard from './Scoreboard';
 import Stage, { type Plan } from './Stage';
+import TurnBanner, { type TurnState } from './TurnBanner';
 import TurnTimer from './TurnTimer';
 import Verdict from './Verdict';
 
@@ -67,28 +68,27 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
     session.play(cardId, pitId, todo.ace);
   };
 
-  const status =
+  const naming = (id: string | null): string => who(id ?? undefined);
+  const banner: { state: TurnState; head: string; line: string } =
     table.phase === 'over'
-      ? 'The round is over.'
+      ? { state: 'over', head: 'Round over', line: 'The round is over.' }
       : fire
         ? underFire
           ? fire.yielded
-            ? 'You are taking it. It lands when the clock runs out.'
-            : 'Meltdown aimed at you! Pass it on with a card that makes 21 on another core, or take it.'
-          : `A meltdown is aimed at ${who(fire.victim)}. They can pass it on.`
+            ? { state: 'braced', head: 'Taking the blame', line: 'It lands when the clock runs out.' }
+            : { state: 'alarm', head: 'Meltdown aimed at you', line: 'Pass the blame with a card that makes 21 on another core, or take it.' }
+          : { state: 'theirs', head: `${naming(fire.victim)} is under fire`, line: 'They can pass the blame on.' }
         : table.phase === 'choose'
-          ? `${who(table.chooser ?? undefined)} melted down a shared core and ${table.chooser === view.you ? 'choose' : 'chooses'} who it lands on.`
+          ? table.chooser === view.you
+            ? { state: 'mine', head: 'Your call', line: 'You melted down a shared core. Choose who is blamed.' }
+            : { state: 'theirs', head: `${naming(table.chooser)} is choosing`, line: 'They melted down a shared core and choose who is blamed.' }
           : myTurn
-            ? card
-              ? 'Drop it on a core, or tap the core.'
-              : 'Your turn.'
-            : `Waiting for ${who(table.turn ?? undefined)}.`;
+            ? { state: 'mine', head: 'Your turn', line: card ? 'Drop it on a reactor, or tap the reactor.' : 'Play a card into any reactor.' }
+            : { state: 'theirs', head: `${naming(table.turn)}'s turn`, line: 'Wait for their card.' };
 
   return (
     <div className="pits-game">
-      <p className="pits-status pits-turn" role="status" data-mine={canPlay || undefined}>
-        {status}
-      </p>
+      <TurnBanner {...banner} />
       {table.timeLeft !== null && table.phase !== 'over' && (
         <TurnTimer ms={table.timeLeft} moment={`${view.round}:${table.log[table.log.length - 1]?.n ?? 0}:${table.phase}`} />
       )}
@@ -97,7 +97,7 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
           Chain reaction ×{table.chain}
         </p>
       )}
-      <Stage view={view} table={table} plan={(pit) => plan(pit)} onPlay={(pitId) => playOn(pitId)} />
+      <Stage view={view} table={table} alarm={banner.state === 'alarm'} plan={(pit) => plan(pit)} onPlay={(pitId) => playOn(pitId)} />
       <p className="pits-note pits-shoe">
         {table.deckCount} to draw · {table.discardCount} cleared · {table.shoeSize} cards in the shoe
         {view.settings.shoe === 'cut' ? ' · reshuffles at the cut card' : ' · reshuffles when the pile runs out'}

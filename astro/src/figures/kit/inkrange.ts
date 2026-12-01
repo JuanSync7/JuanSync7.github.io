@@ -1,6 +1,6 @@
 import { ridge, type Pt } from './brush';
 import { pine, sapling } from './inkflora';
-import { chunkRng, type InkWorld } from './inkland';
+import { chunkRng, type InkJourney, type InkWorld } from './inkland';
 import { Ink, swell, type Mark } from './inkpath';
 import { mountainTemple } from './inkshrine';
 import { river } from './inkriver';
@@ -116,17 +116,19 @@ function forest(g: Ink, rng: Rng, top: readonly Pt[], base: number, u: number): 
 
 /** Near ranges: a mountain with, by chance, a stream down a flank, forest on its ridge and
  *  faces, and a temple or pagoda set into the face or standing at its foot. */
-export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
-  const L = {
-    span: 0.6 * w.u,
-    base: w.water + 0.01 * w.u,
-    height: w.rise * w.u,
-    peak: w.peak,
-    width: 0.008 * w.u,
-    salt: 101,
-    seed: base,
-  };
+export function midChunk(j: InkJourney, noise: Noise2, base: number, speed: number): (i: number) => Mark[] {
   return (i) => {
+    // This mountain's place on the journey decides how tall and sharp it may be.
+    const w = j.at((i * 0.6 * j.u) / speed);
+    const L = {
+      span: 0.6 * w.u,
+      base: w.water + 0.01 * w.u,
+      height: w.rise * w.u,
+      peak: w.peak,
+      width: 0.008 * w.u,
+      salt: 101,
+      seed: base,
+    };
     const rng = chunkRng(base, 2, i);
     const k = new Ink(noise);
     // The spurs are a mark of their own, drawn after the river: a river runs behind the nearer

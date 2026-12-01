@@ -1,0 +1,47 @@
+---
+import './paper-dialog.css';
+
+interface Props {
+  /** Names the dialog: a control with data-dialog-open="<id>" opens it. */
+  id: string;
+  title: string;
+  /** What the close button says to a screen reader. */
+  closeLabel?: string;
+  /** Shown in the flow of the page instead of over it: for a specimen, not for use. */
+  inline?: boolean;
+}
+const { id, title, closeLabel = 'Close', inline = false } = Astro.props;
+---
+
+<dialog class="paper-dialog" id={id} aria-labelledby={`${id}-title`} open={inline} data-inline={inline || undefined}>
+  <span class="paper-dialog-strip" aria-hidden="true"></span>
+  <header class="paper-dialog-head">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <button type="button" class="paper-dialog-close" data-dialog-close aria-label={closeLabel}>×</button>
+  </header>
+  <div class="paper-dialog-body"><slot /></div>
+</dialog>
+
+<script>
+  // A paper dialog opens from any control that names it, and closes with its button, Escape, or
+  // a click on the page behind it.
+  function bindPaperDialogs(): void {
+    for (const opener of document.querySelectorAll<HTMLElement>('[data-dialog-open]')) {
+      const dialog = document.getElementById(opener.dataset.dialogOpen ?? '');
+      if (!(dialog instanceof HTMLDialogElement) || opener.dataset.bound) continue;
+      opener.dataset.bound = '1';
+      opener.addEventListener('click', () => dialog.showModal());
+    }
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog.paper-dialog:not([data-inline])')) {
+      if (dialog.dataset.bound) continue;
+      dialog.dataset.bound = '1';
+      dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        const box = dialog.getBoundingClientRect();
+        const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+        if (!inside) dialog.close();
+      });
+    }
+  }
+  document.addEventListener('astro:page-load', bindPaperDialogs);
+</script>

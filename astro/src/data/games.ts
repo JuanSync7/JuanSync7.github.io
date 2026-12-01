@@ -11,6 +11,17 @@ export const GAMES = [
   },
 ] as const;
 
+/** How to play, a drawing a step (figures/kit/cards/tutorial.ts holds the drawings). */
+export const STEPS = [
+  { art: 'plant', title: 'You each run a reactor', text: 'You are operators at one nuclear plant. Each of you runs a reactor and two more are shared. Every reactor has a gauge that starts at 0, and everyone holds four cards and a few lives.' },
+  { art: 'play', title: 'Play one card into any reactor', text: 'On your turn, drag a card onto any reactor: yours, someone else’s or a shared one. Its gauge goes up by the card. Number cards count their number, face cards count 10, and an ace counts 1 (or 11 if the host allows). Then you draw back to four.' },
+  { art: 'meltdown', title: 'Exactly 21 is a meltdown', text: 'Take a reactor to exactly 21 and it melts down. Whoever runs it is blamed and stands to lose a life. On your own reactor that is you. On a shared reactor, you choose who is blamed.' },
+  { art: 'pass', title: 'Pass the blame', text: 'If a meltdown is aimed at you, the page flashes and a short clock starts. Play a card that takes another reactor to exactly 21 and the blame moves to its operator, who gets the same chance. One meltdown often sets off the next: a chain reaction.' },
+  { art: 'overload', title: 'Past 21 is an overload', text: 'Push any reactor past 21 and the blame is yours, whoever runs it. You must play a card every turn, so if every card you hold would overload every reactor, you still play one and lose a life.' },
+  { art: 'clocks', title: 'Two clocks', text: 'The host sets both. The turn timer is how long you have to play: when it runs out, the table plays a random card from your hand. The time to react is shorter, and it is how long you have to pass the blame. You can also choose to take the blame, and nobody can tell, because it only lands when that clock runs out.' },
+  { art: 'wasted', title: 'Out of lives, your reactor is wasted', text: 'Every blame costs a life and the reactor is drained back to 0. Run out of lives and your reactor is written off. By default the round ends when the first player is out. The host can play to the last one standing.' },
+] as const;
+
 export const RULES = [
   { title: 'The plant', text: 'You are all operators at one nuclear plant. Each of you runs a reactor, and two more are shared. When a reactor goes, the waste is drained to the waste yard and somebody is blamed for it. Every blame costs a life. Run out of lives and your reactor is written off: wasted.' },
   { title: 'The table', text: 'Each player has one core of their own, and two shared cores sit in the middle. Every core starts at 0. Everyone holds four cards.' },

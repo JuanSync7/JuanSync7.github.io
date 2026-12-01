@@ -1,5 +1,5 @@
 import type { Sketch, V3 } from '../drawing/monoline';
-import { FRONT, polar, rad, SITE } from './plantsite';
+import { FRONT, PIPE, polar, rad, SITE } from './plantsite';
 
 /** The waste yard, at the front of the site. A drained core's waste comes down the waste line
  *  from the ring main, up a riser and out of a spout into an open settling tank. Beside the tank
@@ -19,6 +19,8 @@ export interface WastePoints {
   tank: V3;
   tankR: number;
   spout: V3;
+  /** The riser and spout, from the end of the waste line to the spout's mouth. */
+  riser: V3[];
 }
 
 export function wasteYard(k: Sketch, at: V3): WastePoints {
@@ -89,15 +91,22 @@ export function wasteYard(k: Sketch, at: V3): WastePoints {
     tank: [x, TANK.h, z],
     tankR: TANK.r - 0.3,
     spout: polar(here - 1.1, FRONT, 2.2),
+    riser: [
+      polar(inlet, FRONT, PIPE.y),
+      polar(inlet + 0.5, FRONT, PIPE.y),
+      polar(inlet + 0.5, FRONT, 3),
+      polar(here - 1.1, FRONT, 3),
+      polar(here - 1.1, FRONT, 2.2),
+    ],
   };
 }
 
-/** The way waste takes from a reactor to the yard: along its feed to the ring main, round the
- *  main by the shorter way, and out along the waste line. */
-export function drainRoute(deg: number, r: number, inlet: number): V3[] {
-  const y = 0.5;
+/** The way waste takes from a reactor to the tank: out of the reactor's foot, along its feed to
+ *  the ring main, round the main by the shorter way, out along the waste line, then up the riser
+ *  and down the spout. `from` is where the feed leaves the reactor's foot. */
+export function drainRoute(deg: number, from: number, waste: WastePoints): V3[] {
   const turn = ((FRONT - deg + 540) % 360) - 180;
   const steps = Math.max(1, Math.ceil(Math.abs(turn) / 6));
-  const round = Array.from({ length: steps + 1 }, (_, i) => polar(SITE.main, deg + (turn * i) / steps, y));
-  return [polar(r, deg, y), ...round, polar(inlet, FRONT, y)];
+  const round = Array.from({ length: steps + 1 }, (_, i) => polar(SITE.main, deg + (turn * i) / steps, PIPE.y));
+  return [polar(from, deg, PIPE.y), ...round, ...waste.riser];
 }
