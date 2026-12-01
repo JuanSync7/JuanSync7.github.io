@@ -1,0 +1,150 @@
+---
+# Written by scripts/library/sync.mjs from its source note: change the note, not this file.
+title: "How hatching draws depth"
+summary: "Hatching shows depth by how close its lines sit, and drawing one graphics card in code taught me what that asks of every face."
+eyebrow: "Drawing with code"
+date: "2026-12-01"
+cover: "facet-solid~7"
+topic: "frontend-and-design"
+tags: ["art","design","frontend"]
+related: ["the-same-drawing-fifty-times","how-i-draw-figures"]
+---
+
+Hatching shades a drawing with rows of thin pen strokes, where close strokes read dark and spaced strokes read light. In the hatched drawings I measured, three that I admired, a face lit full on was about a fifth ink by area. The face beside it, turned half away, was about half ink. The strokes darken a little as a face turns away, but most of the change from face to face is in how close the lines sit. If you draw anything in code, a diagram, a figure, an icon, that spacing is one of the cheapest ways to make it look solid.
+
+A hiking map works the same way. Its contour lines are all the same thin brown line, and you still read a cliff at a glance, because the lines crowd together where the ground is steep. Hatching does for light what contours do for slope. Where the strokes crowd, the surface is turned away from the light, and your eye reads the turn without being told. Hatching has one extra help a map doesn't, because its strokes also get a little darker as they crowd.
+
+This article builds that idea up the way I had to learn it, drawing one object in code. It is a two-fan graphics card, an RTX 5060 Ti, drawn in my website's near-black ink on a cream paper colour. I come from chip design, where a drawing is usually a diagram. An AI agent, a language model that writes and runs code, wrote the drawing code. My part was to look at each picture it made and say what was wrong, and it took eight rounds before I said "Yes, this looks much better." The sections follow the order a drawing is built in, not the order the rounds happened. Here are the parts.
+
+- **The view** is an angle that keeps every size honest.
+- **One light** gives every face one number, its tone.
+- **The strokes** take their spacing, shade and weight from that number.
+- **More planes**, such as an edge cut at a slant, add depth where more lines only add clutter.
+- **Every hole** needs walls and a back.
+- **A drawing that refuses** to place a screw with nothing under it, and checks that read the finished picture, catch what the eye misses.
+
+## The view that keeps sizes honest
+
+The first card came back long and thin, with small fans and the metal bracket that screws a card into a computer's case hanging off one end like a sign. It looked like a flat box with a picture of fans on it.
+
+![Round one, a long and flat card with small fans and no depth](/library/hatching-for-depth/1-flat-box.webp)
+
+Part of the fix was the object itself. A real card of this kind is short and thick, with two big fans, and the drawing had to start from photos of one. The other part was the view. The card is now drawn in 2:1 isometric. Each of the three edges of a box runs along its own fixed direction on the page. The two that lie flat slant away to the left and right, stepping two pixels across for every one down, and the third stands straight up. A centimetre measures the same on the page along any of the three, so nothing shrinks into the distance, and a fan twice as wide as another still looks twice as wide. The box in the next section shows the three directions.
+
+![Round three, the card in 2:1 isometric and hatched along each face](/library/hatching-for-depth/2-isometric.webp)
+
+That gives every face of the card a fixed direction on the page. The next step is to decide how dark each one is.
+
+## One light, one number per face
+
+Every face points somewhere, whether up, off to the left, off to the right, or anywhere between. Put one light high above the object and a little to one side, and each face gets a single number from how squarely it meets that light. Call that number the tone. It is 0 for a face that looks straight at the light and 1 for a face that points straight away from it, with every slant in between.
+
+<Diagram id="hatch-tone" />
+
+Take a plain box under this card's light, which sits high and leans a little towards the box's right side. Its top looks almost straight at the light, so its tone is about 0.03. The right side tilts a little towards the light and comes out at about 0.53. The left side tilts a little away and comes out at about 0.80. The scale is set so that a side meeting the light edge-on is already fairly dark, about 0.67, which is why two upright sides land so far apart.
+
+The light is set once for the whole drawing, and every face takes its tone from it. Pick one face's spacing by hand instead, and the faces drift apart until the object reads flat.
+
+## The number decides the strokes
+
+Everything a stroke does follows from the tone. Below 0.15 a face stays bare paper. Above that, the gap between strokes shrinks in a straight line with the tone. The line runs from 8.5 pixels at a tone of 0 to 1.9 at a tone of 1, though nothing below 0.15 is hatched. The strokes also get darker, from a soft grey ink to a strong, near-black ink, and a little thicker. Only the darkest corners and gaps, above about 0.86, get a second set of strokes crossing the first.
+
+| Face of the box | Tone | Gap between strokes | Stroke |
+|---|---|---|---|
+| Top | 0.03 | none, bare paper | none |
+| Right side | 0.53 | about 5.0 pixels | mid grey, thin |
+| Left side | 0.80 | about 3.2 pixels | dark grey, thicker |
+
+![A box drawn by the same code under the same light, its top bare, its right side hatched 5 pixels apart and its left side 3.2 pixels apart](/library/hatching-for-depth/box-under-one-light.webp)
+
+The three reference drawings are where those numbers came from. None of their lines went into my card. What I took from them was measured. The lit top of a part was about 20% ink, a side band about 47%, the round hollow a fan sits in about 52%. The pale strokes were slightly warmer than the dark ones, where a single flat black would look printed, not drawn. Those measurements set how far apart the strokes run from the palest face to the darkest, and the warm inks. I made one change from them on purpose. The references put a light hatch even on tops that face the light. My card leaves a face lit almost full on as bare paper, for the strongest contrast, and a face a little off the light still gets its light hatch.
+
+A few smaller touches make a face read as curved or tucked away. Within one face the strokes close up a little towards an edge it shares with a darker face, so the shadow seems to gather there. Along an edge that catches the light, the strokes stop just short of it and leave a thin line of bare paper. On a round part, like a fan's rim, the strokes follow the curve instead of running straight across it.
+
+![Round eight, where one light sets every face's spacing and shade, after the planes and before the last fixes](/library/hatching-for-depth/5-tone-hatching.webp)
+
+The easy alternative is a pattern fill, a ready-made texture of diagonal lines laid over a shape. On a flat chart it is fine, and it was what the second round used. On an object it runs the same direction and the same spacing across every face, so every face reads as the same flat surface.
+
+## More angles, not more lines
+
+After the strokes, the card still looked plain, and I asked for more geometry. The first answer added more shading and more line detail on the faces that were already there. The extra lines made the card busier and no deeper. What I meant was more angles in the solid itself. A bevel, an edge cut at a slant, is a new, narrow face turned halfway between the top and the side, so it gets a tone halfway between theirs. A raised frame round a sunken deck, the shallow tray the fans sit in, gives the top three levels instead of one: the frame, the cover it stands on, and the deck below. Each new plane is a new face, and each new face gets its own spacing from the light.
+
+![Round seven, a raised frame round a sunken fan deck, giving the top three levels](/library/hatching-for-depth/4-more-planes.webp)
+
+Round five went wrong here. It changed the shading and the shapes at the same time. The result was worse than the round before, and the outline of the heat pipes, the copper pipes along the side that carry heat away from the chip, now twisted at every bend. The code drew each pipe's outline along one side of it, and at every bend it chose that side afresh, sometimes picking the other one, so the outline crossed over itself. Because both had changed, there was no way to tell which change had done the damage. We went back to the earlier round and changed one thing at a time from there.
+
+![Round five, rejected, with heat pipe outlines that twist at their bends](/library/hatching-for-depth/3-rejected-round.webp)
+
+## Every hole needs a back
+
+The ports on the card's bracket were among the last things I sent back. They were dark shapes on a flat plate, and a dark shape reads as a sticker, not a hole.
+
+![The ports and vents before, as flat dark shapes](/library/hatching-for-depth/ports-before.webp)
+
+A real hole shows you its inside. The wall nearest the light catches some of it and is hatched lightly. The far wall is in shade and hatched closely. The back, where little light reaches, is the darkest thing on the plate. A display port, the socket a monitor cable plugs into, goes one step further, with the plastic tongue a plug slides onto set back inside it, so you see the opening, then the walls, then the part waiting at the bottom. A vent shows the thickness of the sheet it is cut from, and the thin metal cooling fins behind it.
+
+![The ports after, each with a lit wall, a shaded wall, a dark back and its tongue](/library/hatching-for-depth/ports-after.webp)
+
+The fans follow the same idea. Each sits in a round well with its rim hatched along the curve, so the fan reads as sunk into the cover rather than painted on top of it.
+
+## A drawing that refuses
+
+By now the same few things had gone wrong in round after round. A corner was cut on the top cover but not on the circuit board under it, so the board stuck out as a ledge. A screw sat on a corner that had been cut away. A hole had no depth.
+
+![The corner before, with the board sticking out square under the cut cover](/library/hatching-for-depth/corner-before.webp)
+
+![The corner after, with every layer following the cut](/library/hatching-for-depth/corner-after.webp)
+
+In chip design nobody trusts a layout by eye. A set of rule checks reads every shape before anything is made, and the same habit fits a drawing. So the drawing was rebuilt on a small set of drawing functions, a kernel, where each of those is a call that gets it right by default. A part is placed on the surface that holds it, and a hole is drawn with its walls. In the lines below, one call each makes the card's body with bevelled edges, declares the frame that screws may sit on, sinks the deck, and places a screw.
+
+```python
+s = Scene(palette=my_inks)                               # one light, my inks
+s.body("card", outline, 0, top, edges="bevel")           # the card, edges cut at a slant
+s.host("frame", "z", top, frame_outline, holes=[deck])  # the frame, where screws may sit
+s.recess(deck, top, floor)                                # the sunken deck for the fans
+s.add(s.fastener("frame", at, r=3.6))                    # a screw, refused if nothing is under it
+```
+
+The first run refused two screws. The frame round the fan deck is about 8 pixels wide at its near edge. A screw head of radius 3.6 is 7.2 across, and with the room it needs around it, it takes more than 8. Those two screws had hung over the bevel in every round so far, and nobody had seen it. They were a different pair from the screw on the cut corner, which had been fixed by eye. The kernel stopped with a plain message saying the screw would float. They now take a 2.8 head. The kernel caught the pipes once more as well. Where a straight run met a bend, the same point was listed twice. Two points in the same place give the outline no direction there, so it folded into a small kink. The kernel now drops repeated points.
+
+Some faults only show in the finished picture, so a set of nine checks reads the drawing the kernel writes, never the code that wrote it. The card passes all nine.
+
+| The check | What it asks of the picture |
+|---|---|
+| Tone sets the ink | Does the ink on each face rise with its tone, and does a lit face stay bare? |
+| Inks | Does every colour come from the strong ink, the soft ink or a blend of the two? |
+| No pattern fills | Is every face hatched along itself, not with a ready-made texture? |
+| Seated screws | Does every screw sit on its surface, clear of the edge? |
+| Shared outlines | Does every layer of a part, such as the board under the cover, follow that part's outline? |
+| Declared edges | Does every edge say if it is bevelled, round or sharp? |
+| Openings with depth | Does every opening have walls and a dark back? |
+| Level reached | Did the drawing reach the level of detail asked for at the start, a sketch, an illustration or a showcase piece? |
+| No twisted pipes | Does any pipe's outline cross itself? |
+
+![The final card, with layers carried round the cut corners, seated screws and sockets with walls](/library/hatching-for-depth/6-final.webp)
+
+## Drawing your own
+
+Put together, the steps run in this order, and it is the order the card should have been drawn in from the start.
+
+<Diagram id="hatch-pipeline" />
+
+To draw your own object, change four things and keep the kernel and the checks as they are.
+
+- **The brief.** List the parts that make the object itself, find photos to check them against, and say how far to take the drawing. A quick sketch, a finished illustration and a showcase piece differ in how many passes they get, and the level decides when to stop.
+- **The light.** One direction, set once. Moving it changes every tone together, so the drawing stays consistent.
+- **The inks.** A strong ink, a soft ink and the paper. The card here takes them from my site's colours, so the same drawing works in its dark mode.
+- **The shapes.** Build each part as a solid with its planes, and give every opening its walls before any stroke is drawn.
+
+The code for the card, the kernel and the checks is open in my site's repository. One thing is still unproven. This was one object, with one person judging it. The kernel and the checks should cut the next drawing of this kind from eight rounds to two or three, and I won't know until I draw the next one.
+
+## What to remember
+
+- Draw in 2:1 isometric, so every size along the three edges stays true.
+- Hatching shows depth by spacing. One light gives every face a tone, and the tone sets the gap, the shade and the weight of its strokes.
+- Measure a drawing you admire instead of copying it, and turn what you find into the light and the inks.
+- Depth comes from planes. Add a bevel or a recess, not more lines, and change one thing per round.
+- Every hole needs walls and a back, and every curve is hatched along its curve.
+- The same few faults come back every time, so make them a kernel's defaults and let checks read the finished picture.
+
+The style lives on its own page in the lab section of my site, at [pen and ink](/lab/pen-and-ink/), with the card drawn in the site's own inks. The code is in [the site's repository](https://github.com/JuanSync7/JuanSync7.github.io).
