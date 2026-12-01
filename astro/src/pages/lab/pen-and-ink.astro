@@ -4,8 +4,10 @@ import NightNav from '../../components/layout/NightNav.astro';
 import NightFooter from '../../components/layout/NightFooter.astro';
 import FigurePlate from '../../components/ui/FigurePlate';
 import { plate } from '../../figures/plates/registry';
+import { playbookHref } from '../../data/playbooks';
 
 const card = plate('lab-pen-and-ink');
+const playbook = playbookHref('pen_and_ink');
 const [w, h] = card.size;
 
 const style = [
@@ -133,7 +135,13 @@ const levels = [
     </section>
 
     <p class="ink-links">
-      <a href="/playbooks/#pen_and_ink">Read the pen and ink playbook</a>
+      {
+        playbook ? (
+          <a href={playbook}>Read the pen and ink playbook</a>
+        ) : (
+          <span>The pen and ink playbook joins the register when the vault publishes its card</span>
+        )
+      }
       <a href="/lab/pen-and-wash/">See its sibling, pen and wash</a>
     </p>
   </main>

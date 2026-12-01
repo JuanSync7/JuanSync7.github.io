@@ -4,8 +4,10 @@ import NightNav from '../../components/layout/NightNav.astro';
 import NightFooter from '../../components/layout/NightFooter.astro';
 import FigurePlate from '../../components/ui/FigurePlate';
 import { plate } from '../../figures/plates/registry';
+import { playbookHref } from '../../data/playbooks';
 
 const desk = plate('library-desk');
+const playbook = playbookHref('pen_and_wash');
 const [w, h] = desk.size;
 
 const style = [
@@ -82,7 +84,13 @@ const style = [
     </section>
 
     <p class="ink-links">
-      <a href="/playbooks/#pen_and_wash">Read the pen and wash playbook</a>
+      {
+        playbook ? (
+          <a href={playbook}>Read the pen and wash playbook</a>
+        ) : (
+          <span>The pen and wash playbook joins the register when the vault publishes its card</span>
+        )
+      }
       <a href="/library/">See it in the library</a>
       <a href="/lab/pen-and-ink/">See its sibling, pen and ink</a>
     </p>
