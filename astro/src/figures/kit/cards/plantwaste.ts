@@ -4,7 +4,7 @@ import { FRONT, polar, rad, SITE } from './plantsite';
 /** The waste yard, at the front of the site. A drained core's waste comes down the waste line
  *  from the ring main, up a riser and out of a spout into an open settling tank. Beside the tank
  *  stand the drum store (a shed, with the filled drums racked outside it) and the vent stack with
- *  its fan house, which carries the fumes off. */
+ *  its fan house, which carries the fumes off. (The orange smoke of a core going leaves by the cooling towers.) */
 
 /** The yard keeps this much ground clear on every side of its middle. */
 export const WASTE_ROOM = 6.2;
@@ -14,12 +14,11 @@ const STACK = { h: 10, r: 0.8 } as const;
 export interface WastePoints {
   /** How far from the middle of the site the waste line ends, where the riser starts. */
   inlet: number;
-  /** The middle of the waste's surface in the tank, the radius of that surface, the mouth of
-   *  the spout over it and the top of the vent stack. */
+  /** The middle of the waste's surface in the tank, the radius of that surface and the mouth
+   *  of the spout over it. */
   tank: V3;
   tankR: number;
   spout: V3;
-  stack: V3;
 }
 
 export function wasteYard(k: Sketch, at: V3): WastePoints {
@@ -90,7 +89,6 @@ export function wasteYard(k: Sketch, at: V3): WastePoints {
     tank: [x, TANK.h, z],
     tankR: TANK.r - 0.3,
     spout: polar(here - 1.1, FRONT, 2.2),
-    stack: [stackAt[0], STACK.h, stackAt[2]],
   };
 }
 

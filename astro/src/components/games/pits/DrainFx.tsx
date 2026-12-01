@@ -13,7 +13,7 @@ interface Props {
 const RUN_MS = 1500;
 
 /** A core that has gone is drained: its pipes to the waste yard turn orange, a slug of waste runs
- *  along them and drops from the spout into the tank, and the vent stack smokes. The slug is moved
+ *  along them and drops from the spout into the tank, and the cooling towers pour orange smoke. The slug is moved
  *  by transform (one keyframe a bend); the pipes and the splash only fade. */
 export default function DrainFx({ route, sheet, delay }: Props) {
   const slug = useRef<HTMLSpanElement | null>(null);
@@ -38,7 +38,7 @@ export default function DrainFx({ route, sheet, delay }: Props) {
   const [first] = route;
   if (!first) return null;
   const d = route.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join('');
-  const { tank, r, stack } = sheet.waste;
+  const { tank, r } = sheet.waste;
   return (
     <>
       <svg className="pits-drain" viewBox={`0 0 100 ${sheet.height}`} style={{ animationDelay: `${delay}ms` }}>
@@ -46,7 +46,9 @@ export default function DrainFx({ route, sheet, delay }: Props) {
       </svg>
       <span ref={slug} className="pits-fx-bolt pits-drain-slug" style={{ left: `${first[0]}cqw`, top: `${first[1]}cqw` }} />
       <span className="pits-waste-splash" style={{ left: `${tank[0]}cqw`, top: `${tank[1]}cqw`, width: `${r * 2}cqw`, height: `${r}cqw`, animationDelay: `${delay + RUN_MS}ms` }} />
-      <Smoke at={stack} kind="plume" delay={delay + RUN_MS / 2} />
+      {sheet.towers.map((mouth, i) => (
+        <Smoke key={i} at={mouth} kind="plume" delay={delay + i * 120} />
+      ))}
     </>
   );
 }

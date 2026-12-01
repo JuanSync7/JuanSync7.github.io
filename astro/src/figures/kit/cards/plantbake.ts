@@ -148,11 +148,11 @@ export function bakePlant(players: number): PlantSheet {
     foot: r2(CORE.footR * scale),
     deck: [r2(DECK.w * scale), r2(DECK.l * scale)],
     seats: points.seats.map(spot),
+    towers: points.towers.map((t) => put(t, t[1])),
     waste: {
       tank: put(points.waste.tank, points.waste.tank[1]),
       r: r2(points.waste.tankR * scale),
       spout: put(points.waste.spout, points.waste.spout[1]),
-      stack: put(points.waste.stack, points.waste.stack[1]),
     },
     shared: [spot(a, points.seats.length), spot(b, points.seats.length + 1)],
     store: put(points.store, DECK.top),

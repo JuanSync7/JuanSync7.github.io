@@ -1,6 +1,6 @@
 interface Props {
   at: readonly [number, number];
-  /** A toxic cloud over a reactor, the vent stack's plume, or the wisp over a wrecked reactor. */
+  /** A toxic cloud over a reactor, a cooling tower's plume, or the wisp over a wrecked reactor. */
   kind: 'cloud' | 'plume' | 'wisp';
   /** When the first puff leaves, in milliseconds. */
   delay?: number;

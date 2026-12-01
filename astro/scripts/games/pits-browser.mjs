@@ -77,7 +77,7 @@ while (moves < 400 && Date.now() - started < 240000) {
   // A core going (an overload is the common one): the cloud, the drained pipes, the waste yard.
   if (!drainShot && (await host.locator('.pits-drain').count())) {
     drainShot = true;
-    await host.waitForTimeout(500);
+    await host.waitForTimeout(1100);
     await shot(host, '7-overload');
   }
   let acted = false;

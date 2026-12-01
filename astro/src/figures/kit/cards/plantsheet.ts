@@ -27,9 +27,11 @@ export interface PlantSheet {
   deck: Pt;
   /** The players' reactors, from the front left round the site clockwise as drawn. */
   seats: CoreSpot[];
-  /** The waste yard: the middle of the waste in its tank and half that surface's width, the
-   *  mouth of the spout over it, and the top of the vent stack. */
-  waste: { tank: Pt; r: number; spout: Pt; stack: Pt };
+  /** The waste yard: the middle of the waste in its tank and half that surface's width, and the
+   *  mouth of the spout over it. */
+  waste: { tank: Pt; r: number; spout: Pt };
+  /** The mouth of every cooling tower: they smoke when a core goes. */
+  towers: Pt[];
   shared: [CoreSpot, CoreSpot];
   /** The middle of the top of the deck in the fuel store's cradle, the control room and its beacon. */
   store: Pt;
@@ -51,7 +53,9 @@ export function isPlantSheet(v: unknown): v is PlantSheet {
     [v.height, v.vessel, v.foot].every(isNum) &&
     ['edge', 'soft', 'faint'].every((w) => typeof lines[w] === 'string') &&
     isRecord(v.waste) &&
-    [v.waste.tank, v.waste.spout, v.waste.stack].every(isPt) &&
+    [v.waste.tank, v.waste.spout].every(isPt) &&
+    Array.isArray(v.towers) &&
+    v.towers.every(isPt) &&
     isNum(v.waste.r) &&
     Array.isArray(v.seats) &&
     v.seats.every(isSpot) &&

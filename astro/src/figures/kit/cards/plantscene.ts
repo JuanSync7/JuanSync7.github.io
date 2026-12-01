@@ -27,6 +27,8 @@ export interface PlantPoints {
   /** The way a drained core's waste takes to the waste yard, for each seat then each shared core. */
   drains: V3[][];
   waste: WastePoints;
+  /** The mouth of every cooling tower. */
+  towers: V3[];
   store: V3;
   control: V3;
   beacon: V3;
@@ -55,14 +57,16 @@ interface Piece {
   /** Whether it is on the plant's water: towers, the pond, the waste plant and the silos are;
    *  the office, the switchyard and the chimney are not, and get no feed. */
   piped: boolean;
+  /** A cooling tower's mouth, as a height above its point: smoke leaves it when a core goes. */
+  mouth?: number;
 }
 const SCENERY: readonly Piece[] = [
-  { make: (k, n, at) => coolingTower(k, n, at), ground: [-2.6, -2.6, 2.6, 2.6], piped: true },
+  { make: (k, n, at) => coolingTower(k, n, at), ground: [-2.6, -2.6, 2.6, 2.6], piped: true, mouth: 6.2 },
   { make: (k, n, at) => coolingPond(k, n, at), ground: [-4.2, -2, 2.6, 2], piped: true },
   { make: (k, n, at) => silos(k, n, at, 3), ground: [-1.1, -3.6, 1.1, 3.6], piped: true },
   { make: (k, n, at) => switchyard(k, n, at), ground: [-0.5, -2, 3.1, 2], piped: false },
   { make: (k, n, at) => office(k, n, at), ground: [-1.5, -1.8, 1.5, 1.8], piped: false },
-  { make: (k, n, at) => coolingTower(k, n, at, 0.8), ground: [-2.1, -2.1, 2.1, 2.1], piped: true },
+  { make: (k, n, at) => coolingTower(k, n, at, 0.8), ground: [-2.1, -2.1, 2.1, 2.1], piped: true, mouth: 6.2 * 0.8 },
   { make: (k, n, at) => silos(k, n, at, 2), ground: [-1.1, -2.4, 1.1, 2.4], piped: true },
 ];
 
@@ -137,6 +141,7 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
     return true;
   };
   const built: { deg: number; exit: number; piped: boolean }[] = [];
+  const towers: V3[] = [];
   let next = 0;
   degs.forEach((deg) => {
     const gap = turn * step;
@@ -150,6 +155,7 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
         if (piece.piped && !clear(deg + gap * share)) continue;
         piece.make(k, `scenery-${built.length}`, at);
         taken.push(ground);
+        if (piece.mouth !== undefined) towers.push([at[0], piece.mouth, at[2]]);
         built.push({ deg: deg + gap * share, exit: exitOf(piece.ground, deg + gap * share), piped: piece.piped });
         next += tries + 1;
         break;
@@ -186,5 +192,5 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
     ...degs.map((deg) => drainRoute(deg, SITE.ring, waste.inlet)),
     ...sharedDegs.map((deg) => drainRoute(deg, SITE.shared, waste.inlet)),
   ];
-  return { seats, shared: [shared[0] ?? control, shared[1] ?? control], drains, waste, store, control, beacon };
+  return { seats, shared: [shared[0] ?? control, shared[1] ?? control], drains, waste, towers, store, control, beacon };
 }
