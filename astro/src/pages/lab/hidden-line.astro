@@ -4,7 +4,10 @@ import NightNav from '../../components/layout/NightNav.astro';
 import NightFooter from '../../components/layout/NightFooter.astro';
 import FigureCanvas from '../../components/ui/FigureCanvas';
 import { EXPERIENCE_TILES } from '../../data/home';
+import { playbookHref } from '../../data/playbooks';
 import '../../styles/lab-style.css';
+
+const playbook = playbookHref('hidden_line');
 
 const style = [
   {
@@ -109,7 +112,13 @@ const scenes: Record<string, string> = {
     </section>
 
     <p class="ink-links">
-      <a href="/playbooks/#figure">Read the figure playbook</a>
+      {
+        playbook ? (
+          <a href={playbook}>Read the hidden line playbook</a>
+        ) : (
+          <span>The hidden line playbook joins the register when the vault publishes its card</span>
+        )
+      }
       <a href="/#work">See the six on the home page</a>
       <a href="/lab/pen-and-ink/">Pen and ink</a>
       <a href="/lab/pen-and-wash/">Pen and wash</a>

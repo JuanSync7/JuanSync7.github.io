@@ -65,6 +65,17 @@ The design-system page contains the live component specimens and starting recipe
 
 10. **A hidden-line scene follows the hidden-line playbook** (`.claude/skills/hidden-line/SKILL.md`, the owner's request of 1 December 2026: every hidden line hidden, no clipping, proper build mechanics and checks for all of it). Every scene is registered in `HIDDEN` (`figures/kit/hiddenline.ts`); the build bakes each through `shipScene` (`kit/hiddenship.ts`), which removes every stretch of still line a still plate hides (`kit/hiddencull.ts`) and fails on a clash, a cable off its route, a part outside its frame at rest or in motion, a line that would show through a plate, or a sunk detail. `npm run hidden-line:check` and `hidden-line:selftest` are in `npm run check`. The pen itself is the drawing kernel's and is not edited here.
 
+## Links to a part of a page
+
+A link with `#name` lands on that part. `npm run site:anchors` (`scripts/site/anchor-check.mjs`, after
+every build) fails any link on the site whose `#name` no element on its page carries, and `site:anchors:selftest`
+is in `npm run check`. A link to something published elsewhere is built from the data that makes it, so it
+exists only when its target does: a playbook card through `playbookHref` (`src/data/playbooks.ts`).
+`components/layout/land-on-hash.ts`, carried by `PageTurn` on every public page, keeps the target at the top
+of the window while the page settles after a direct load or a page turn, until the reader scrolls. A step
+back or forward keeps the position the router restores. The rule is R-SHIP-15 in the experience vault's
+`Notes/Decks/Shipping the site.md`.
+
 ## Component blueprints
 
 A blueprint names every part of a shared component, piece of page chrome or page template, how each

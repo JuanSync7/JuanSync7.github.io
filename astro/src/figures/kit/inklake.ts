@@ -1,5 +1,5 @@
 import { farBank } from './inkbank';
-import { chunkRng, type InkWorld } from './inkland';
+import { chunkRng, type InkJourney, type InkWorld } from './inkland';
 import { Ink, type Mark } from './inkpath';
 import { boat, fishShadow, ripples } from './inkwater';
 import type { Noise2 } from './noise';
@@ -19,9 +19,10 @@ export function farBankChunk(w: InkWorld, noise: Noise2, base: number): (i: numb
 }
 
 /** The water: ripples, now and then a boat, and fish seen as shadows with rings above them. */
-export function waterChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
-  const span = w.u;
+export function waterChunk(j: InkJourney, noise: Noise2, base: number, speed: number): (i: number) => Mark[] {
+  const span = j.u;
   return (i) => {
+    const w = j.at((i * span) / speed);
     const rng = chunkRng(base, 3, i);
     const k = new Ink(noise);
     const x0 = i * span;
