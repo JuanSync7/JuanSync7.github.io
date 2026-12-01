@@ -63,6 +63,17 @@ The design-system page contains the live component specimens and starting recipe
 
 9. **A figure never holds the page.** Figures build one at a time, the one nearest the middle of the window first, with a painted frame between builds (`hooks/figureQueue.ts`). Work whose answer never changes is done at the site's build, not in a visitor's browser: a hidden-line scene's geometry is baked by the drawing kernel's `bake` in `pages/baked/[scene].json.ts`, which also runs its clash and cable checks. Unlike a plate (rule 7), such a figure still draws live, and only its numbers are made ahead. The figure module exports `ready`, which the registry awaits before mounting, so the first frame draws the baked numbers (`drawBaked`). A big scene ships its lines only and the page merges its plates from the sketch (`kit/bakedplates.ts`, the lab hero). A heavy figure draws itself in when the reader reaches it, part by part, so its arrival is part of its look (`kit/drawin.ts`: a hero 1.0 s, a card 0.6 s with a 0.08 s stagger, every draw-in done inside `REST_T`, so a still is whole); a figure below the fold builds ahead of the reader (`ahead` with `client:idle`) so only the pen is left when it scrolls in. The draw-in hides the arrival, not the work: bake and queue first. The rules and budgets are the web design playbook's performance rules in the experience vault.
 
+## Links to a part of a page
+
+A link with `#name` lands on that part. `npm run site:anchors` (`scripts/site/anchor-check.mjs`, after
+every build) fails any link on the site whose `#name` no element on its page carries, and `site:anchors:selftest`
+is in `npm run check`. A link to something published elsewhere is built from the data that makes it, so it
+exists only when its target does: a playbook card through `playbookHref` (`src/data/playbooks.ts`).
+`components/layout/land-on-hash.ts`, carried by `PageTurn` on every public page, keeps the target at the top
+of the window while the page settles after a direct load or a page turn, until the reader scrolls. A step
+back or forward keeps the position the router restores. The rule is R-SHIP-15 in the experience vault's
+`Notes/Decks/Shipping the site.md`.
+
 ## Component blueprints
 
 A blueprint names every part of a shared component, piece of page chrome or page template, how each
