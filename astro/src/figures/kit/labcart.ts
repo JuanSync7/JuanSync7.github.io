@@ -38,8 +38,12 @@ export function cage(k: Sketch): void {
   k.object('cage', () => {
     k.box(5.5, 0.79, 0.13, 6.2, 1.1, 0.64, { fill: 'none' });
     k.box(5.505, 0.79, 0.135, 6.195, 0.825, 0.635, { tier: 'soft' });
+    // Bedding strands, none under the hut or the wheel's foot: a strand there would be drawn into them.
+    const under = (x: number, z: number): boolean =>
+      (x > 5.9 && x < 6.14 && z > 0.4 && z < 0.62) || (x > 5.6 && x < 5.72 && z > 0.4 && z < 0.49);
     for (let i = 0; i < 40; i++) {
       const [x, z] = [5.52 + ((i * 37) % 67) / 100, 0.15 + ((i * 53) % 47) / 100];
+      if (under(x, z) || under(x + 0.012, z)) continue;
       k.line([[x, 0.8255, z], [x + 0.012, 0.8255, z + ((i % 3) - 1) * 0.006]], 'faint'); // prettier-ignore
     }
     // The wire lid and its hopper.
