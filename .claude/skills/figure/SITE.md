@@ -39,12 +39,21 @@ a phone, `hiddenshared.ts` throws on `cableIssues()` beside `clashes()`, and
 
 ## The ink landscape (`ink-mountain`)
 
-Juan's rules for the endless ink landscape, set over 27 to 30 November 2026. Its kernel is
+Juan's rules for the endless ink landscape, set from 27 November to 1 December 2026. Its kernel is
 `kit/ink*.ts`. `npm run figures:ink:selftest` (in `npm run check`) holds the rules marked *checked* and
 proves each check still catches a break. The rest are held by the kernel's own shape and by reading
 the seed sheet.
 
-- **One colour.** The moon or the setting sun is the only signal. Nothing is highlighted on hover:
+- **The place drifts, the seed does not fix it** (1 December 2026). Nothing about the kind of place is a
+  seed choice. Slow waves of smooth noise, each far longer than a mountain, steer how tall and sharp the
+  mountains are, which trees and boats belong and how often things appear (`journey` in
+  `kit/inkplace.ts`); every strip asks with its own chunk's place in the scroll, so they agree. Only
+  the two water lines are constant, so nothing tears or clips. The seed says where the journey starts:
+  the hour, the night of the moon, the pace. Dice still decide what stands where. *Checked.*
+- **Day and night turn with the scroll** (1 December 2026). The sun rises from behind the mountains,
+  crosses and sets; then the moon does the same in the next of seven shapes of its cycle, and small
+  stars (ink, never the signal) come out and fade before dawn (`kit/inkheaven.ts`). *Checked.*
+- **One colour.** The sun or moon is the only signal, taken once, in `kit/inkheaven.ts`. Nothing is highlighted on hover:
   the pointer holds the scroll and the read-out names what is under it. *Checked.*
 - **Shade hugs the ridge.** A shaded side is drawn again in two or three broken lines just under its
   ridge and running with it. No hatching down the faces (he compared three versions and chose this).

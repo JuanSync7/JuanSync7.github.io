@@ -1,7 +1,7 @@
 import type { Diagram } from '../diagram';
 
 // The Lab page of the `ink-mountain` template: how one seed number becomes an endless ink
-// landscape, in plain words.
+// journey, in plain words.
 
 export const DIAGRAMS: readonly Diagram[] = [
   {
@@ -10,7 +10,7 @@ export const DIAGRAMS: readonly Diagram[] = [
     h: 472,
     key: 'arrows show what feeds what · lit = where the drawing rules live',
     caption:
-      'How the landscape is made. Nothing is a stored picture. One seed number picks the kind of scene, then dice made from that seed decide what stands in each stretch of the scroll. Fixed recipes turn those rolls into brush marks, with smooth noise giving every line its wobble. Each stretch is drawn once and kept, and every frame only slides and fills what is kept.',
+      'How the landscape is made. Nothing is a stored picture. One seed number starts the journey. Slow waves decide the kind of country as it goes, and dice made from the seed decide what stands in each stretch of the scroll. Fixed recipes turn those rolls into brush marks, with fine noise giving every line its wobble. Each stretch is drawn once and kept, and every frame only slides and fills what is kept.',
     nodes: [
       {
         id: 'seed',
@@ -24,8 +24,8 @@ export const DIAGRAMS: readonly Diagram[] = [
       },
       {
         id: 'scene',
-        title: 'Scene choices',
-        sub: 'lake, river or gorge · moon or sun · which trees and boats · how often things appear',
+        title: 'Slow waves',
+        sub: 'drift as the scroll goes · calm lake or steep gorge · which trees and boats · how busy',
         kind: 'box',
         x: 244,
         y: 16,
@@ -74,8 +74,8 @@ export const DIAGRAMS: readonly Diagram[] = [
       },
       {
         id: 'noise',
-        title: 'Smooth noise',
-        sub: 'wobbles every line and shapes ridges and banks · never makes a choice',
+        title: 'Fine noise',
+        sub: 'wobbles every line and shapes ridges and banks · never decides what stands where',
         kind: 'box',
         x: 516,
         y: 360,
@@ -125,11 +125,11 @@ export const DIAGRAMS: readonly Diagram[] = [
     steps: [
       {
         label: 'seed',
-        text: 'The seed is one number in the page address. The same seed always gives the same landscape.',
+        text: 'The seed is one number in the page address. The same seed always gives the same journey, starting at the same hour.',
       },
       {
-        label: 'scene',
-        text: 'Its first rolls pick the kind of scene: lake, river or gorge, moon or sun, which trees and boats, and how often temples, streams and ponds appear.',
+        label: 'waves',
+        text: 'Slow waves of smooth noise, each far longer than a mountain, decide the kind of country as the scroll goes: how tall and sharp the mountains are, which trees and boats belong, and how often temples, rivers and ponds appear.',
       },
       {
         label: 'dice',
@@ -142,7 +142,7 @@ export const DIAGRAMS: readonly Diagram[] = [
       },
       {
         label: 'noise',
-        text: 'Smooth noise gives every brush line its wobble and shapes the ridges and banks. It never makes a choice.',
+        text: 'Fine noise gives every brush line its wobble and shapes the ridges and banks. It never decides what stands where.',
       },
       { label: 'marks', text: 'A stretch is drawn once, when it scrolls into view, and its brush marks are kept.' },
       {
