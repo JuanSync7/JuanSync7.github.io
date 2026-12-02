@@ -20,6 +20,23 @@ export default function Entry({ room }: { room: PitsRoom }) {
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={16} autoComplete="nickname" placeholder="Name at the table" />
       </label>
 
+      {room.last && (!room.invited || room.invited === room.last.code) && (
+        <div className="pits-entry-way pits-entry-back">
+          <span className="pits-kicker">// back to your room</span>
+          <p className="pits-note">
+            You were {room.last.host ? 'hosting' : 'in'} room <strong>{room.last.code}</strong> as {room.last.name}. Your seat is kept.
+          </p>
+          <div className="pits-actions">
+            <GameButton onClick={room.rejoin} disabled={room.busy}>
+              Rejoin room {room.last.code}
+            </GameButton>
+            <GameButton variant="outline" onClick={room.forget} disabled={room.busy}>
+              Forget it
+            </GameButton>
+          </div>
+        </div>
+      )}
+
       {room.invited ? (
         <p className="pits-note">
           You were invited to room <strong>{room.invited}</strong>.
