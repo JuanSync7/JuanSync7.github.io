@@ -1,7 +1,7 @@
 import { auditShoe, minDecks } from './deck';
 import { actFor } from './auto';
 import { choose, newGame, play, removePlayer } from './engine';
-import { yieldTo } from './react';
+import { land, yieldTo } from './react';
 import { cleanSettings, type Intent, type RoomView, type SeatView } from './protocol';
 import { DEFAULT_SETTINGS, LIMITS, type GameState, type Outcome, type Rng, type Settings } from './types';
 
@@ -107,6 +107,8 @@ export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome 
   if (!g || intent.t === 'hello' || intent.t === 'leave') return { ok: false, error: 'No round is being played.' };
   const result =
     intent.t === 'play' ? play(g, pid, intent.card, intent.pit, intent.ace, rng) : intent.t === 'yield' ? yieldTo(g, pid) : choose(g, pid, intent.victim, rng);
+  // With no clock to react to, there is nothing to wait for: taking it lands it.
+  if (result.ok && intent.t === 'yield' && g.settings.reactSeconds === 0) land(g, rng);
   if (result.ok) {
     const problems = auditShoe(g);
     if (problems.length) console.error('Meltdown: the shoe failed its audit', problems);

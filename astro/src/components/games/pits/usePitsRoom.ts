@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { createRoom, enterRoom, soloRoom, wasHosting } from '../../../lib/games/pits/connect';
 import { cleanCode, cleanName, CODE_LENGTH, SOLO_CODE } from '../../../lib/games/pits/protocol';
-import type { Session, SessionState } from '../../../lib/games/pits/session';
-import { saveName, savedName, savedSeat, saveSeat } from '../../../lib/games/pits/storage';
+import { forgetRoom, lastRoom, rememberRoom, resume, type LastRoom } from '../../../lib/games/pits/last-room';
+import { FAILURES, type Session, type SessionState } from '../../../lib/games/pits/session';
+import { playerId, saveName, savedName, savedSeat, saveSeat } from '../../../lib/games/pits/storage';
 
 const IDLE: SessionState = { status: 'closed', host: false, view: null, notice: null };
 const noop = () => undefined;
@@ -32,6 +33,11 @@ export interface PitsRoom {
   /** Sit down alone at a table of bots. */
   solo(name: string): void;
   join(code: string, name: string): void;
+  /** The room this browser was last in, if it may still be open. */
+  last: LastRoom | null;
+  /** Sit back down in it, in the same seat. */
+  rejoin(): void;
+  forget(): void;
   leave(): void;
 }
 
@@ -42,6 +48,7 @@ export function usePitsRoom(): PitsRoom {
   const [notice, setNotice] = useState<string | null>(null);
   const [invited] = useState(codeInAddress);
   const [name] = useState(savedName);
+  const [last, setLast] = useState(lastRoom);
 
   const subscribe = useCallback((fn: () => void) => (session ? session.subscribe(fn) : noop), [session]);
   const state = useSyncExternalStore(subscribe, () => (session ? session.get() : IDLE));
@@ -96,12 +103,16 @@ export function usePitsRoom(): PitsRoom {
     if (!code || code === SOLO_CODE) return;
     setAddress(code);
     if (!state.host) saveSeat(code);
+    rememberRoom({ code, pid: playerId(), name: cleanName(savedName()), host: state.host, at: Date.now() });
   }, [code, state.host]);
 
   // A room that closed under us: say why, and go back to the door.
   useEffect(() => {
     if (!session || state.status !== 'closed') return;
     setNotice(state.notice);
+    // A room that is gone is not offered again; one that only dropped still is.
+    if (state.notice === FAILURES.missing) forgetRoom();
+    setLast(lastRoom());
     setSession(null);
     saveSeat(null);
     setAddress(null);
@@ -109,7 +120,21 @@ export function usePitsRoom(): PitsRoom {
 
   useEffect(() => () => session?.dispose(), [session]);
 
-  const leave = useCallback(() => session?.leave(), [session]);
+  const forget = useCallback(() => {
+    forgetRoom();
+    setLast(null);
+  }, []);
 
-  return { session, state, busy, notice, invited, name, create, solo, join, leave };
+  const leave = useCallback(() => {
+    forgetRoom();
+    session?.leave();
+  }, [session]);
+
+  const rejoin = useCallback(() => {
+    if (!last) return;
+    resume(last);
+    open(() => enterRoom(last.code, last.name));
+  }, [last, open]);
+
+  return { session, state, busy, notice, invited, name, create, solo, join, leave, last, rejoin, forget };
 }

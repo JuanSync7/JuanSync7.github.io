@@ -198,6 +198,18 @@ expect('junk from a guest is dropped', parseIntent({ t: 'play', card: 5 }) === n
 expect('settings are held inside their limits', cleanSettings({ lives: 99, decks: 0, maxPlayers: 8 }).lives === 10 && cleanSettings({ maxPlayers: 8, decks: 1 }).decks === 2);
 expect('a room code is five unambiguous characters', /^[A-HJ-KM-NP-Z2-9]{5}$/.test(makeCode(rng)) && cleanCode(' ab-c0de1f ') === 'ABCDE');
 
+// 5. No clock to react to.
+const slow = openRoom('ABCDE', 'p0', 'P0');
+join(slow, 'p1', 'P1');
+join(slow, 'p2', 'P2');
+slow.settings = cleanSettings({ ...DEFAULT_SETTINGS, reactSeconds: 0 });
+slow.game = rigged({ reactSeconds: 0 }, 3, ['5', 'K', '2', '3']);
+load(slow.game, 'p1', ['K', '6']);
+act(slow, 'p0', { t: 'play', card: cardOf(slow.game, '5').id, pit: 'p1', ace: 1 }, rng);
+expect('the time to react can be turned off, and a custom one is kept', slow.settings.reactSeconds === 0 && cleanSettings({ reactSeconds: 20 }).reactSeconds === 20 && cleanSettings({ reactSeconds: 1 }).reactSeconds === DEFAULT_SETTINGS.reactSeconds);
+expect('with it off, a meltdown waits on the player it is aimed at', slow.game.phase === 'react' && slow.game.react?.victim === 'p1');
+act(slow, 'p1', { t: 'yield' }, rng);
+expect('with it off, taking it lands at once', slow.game.phase === 'play' && slow.game.players[1]?.lives === DEFAULT_SETTINGS.lives - 1 && auditShoe(slow.game).length === 0);
 
 if (failures()) {
   console.error(`pits selftest: ${failures()} failed`);

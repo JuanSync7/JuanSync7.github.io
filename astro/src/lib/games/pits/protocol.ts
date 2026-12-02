@@ -115,7 +115,7 @@ export function cleanSettings(u: unknown): Settings {
     aceHigh: s.aceHigh !== false,
     // A clock is one of the usual lengths or any whole number of seconds in its range; 0 turns the turn timer off.
     turnSeconds: s.turnSeconds === 0 ? 0 : seconds(s.turnSeconds, LIMITS.timerRange, DEFAULT_SETTINGS.turnSeconds),
-    reactSeconds: seconds(s.reactSeconds, LIMITS.reactRange, DEFAULT_SETTINGS.reactSeconds),
+    reactSeconds: s.reactSeconds === 0 ? 0 : seconds(s.reactSeconds, LIMITS.reactRange, DEFAULT_SETTINGS.reactSeconds),
   };
 }
 

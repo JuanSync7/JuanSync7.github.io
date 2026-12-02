@@ -5,7 +5,7 @@ import type { GameState } from './types';
 
 /** What a tab remembers: who it is, and (for a host) the room, so a reload does not end the game.
  *  Storage can be blocked; every read and write may quietly do nothing. */
-const KEYS = { pid: 'pits-pid', name: 'pits-name', room: 'pits-room', seat: 'pits-seat' } as const;
+const KEYS = { pid: 'pits-pid', name: 'pits-name', room: 'pits-room', seat: 'pits-seat', last: 'pits-last' } as const;
 
 const isRecord = (u: unknown): u is Record<string, unknown> => typeof u === 'object' && u !== null;
 
@@ -35,6 +35,12 @@ export function playerId(): string {
   write('session', KEYS.pid, id);
   return id;
 }
+
+/** Take a seat id from an earlier tab, to sit back down in the room it was in. */
+export const adoptPlayer = (id: string): void => write('session', KEYS.pid, id);
+
+export const savedLast = (): string | null => read('local', KEYS.last);
+export const saveLast = (value: string | null): void => write('local', KEYS.last, value);
 
 export const savedName = (): string => read('local', KEYS.name) ?? '';
 export const saveName = (name: string): void => write('local', KEYS.name, name);
@@ -73,7 +79,7 @@ export function parseRoom(u: unknown): Room | null {
 }
 
 export function savedRoom(code: string, hostId: string): Room | null {
-  const raw = read('session', KEYS.room);
+  const raw = read('local', KEYS.room);
   if (!raw) return null;
   try {
     const room = parseRoom(JSON.parse(raw));
@@ -83,4 +89,5 @@ export function savedRoom(code: string, hostId: string): Room | null {
   }
 }
 
-export const saveRoom = (room: Room | null): void => write('session', KEYS.room, room ? JSON.stringify(room) : null);
+// Kept past the tab's life, so a host who closed the tab can take the room back (see last-room.ts).
+export const saveRoom = (room: Room | null): void => write('local', KEYS.room, room ? JSON.stringify(room) : null);

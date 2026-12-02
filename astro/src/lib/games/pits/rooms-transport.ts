@@ -57,10 +57,10 @@ function keepAlive(ws: WebSocket): () => void {
 /** The host's key for a room: only the browser that opened a room can take it back after a reload. */
 function hostKey(code: string): string {
   const name = `pits-room-key-${code}`;
-  const kept = sessionStorage.getItem(name);
+  const kept = localStorage.getItem(name);
   if (kept) return kept;
   const key = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
-  sessionStorage.setItem(name, key);
+  localStorage.setItem(name, key);
   return key;
 }
 

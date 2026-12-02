@@ -58,7 +58,7 @@ export interface Settings {
   aceHigh: boolean;
   /** Seconds a player has to act before the table acts for them; 0 is no limit. */
   turnSeconds: number;
-  /** Seconds a player has to pass a meltdown on before it lands on them. */
+  /** Seconds a player has to pass a meltdown on before it lands on them; 0 is no limit. */
   reactSeconds: number;
 }
 
@@ -72,7 +72,8 @@ export const LIMITS = {
   target: 21,
   /** The turn timers a host may pick from, in seconds. */
   timers: [0, 15, 30, 60],
-  reactions: [5, 8, 12],
+  /** The times to react a host may pick from; 0 waits for the player to pass it on or take it. */
+  reactions: [0, 5, 8, 12],
   /** The fewest and most seconds a custom turn timer, and a custom time to react, may run. */
   timerRange: [5, 300],
   reactRange: [3, 60],
