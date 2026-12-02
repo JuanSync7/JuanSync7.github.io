@@ -1,3 +1,4 @@
+import { roomsBase } from '../../../lib/games/pits/transport';
 import { useState } from 'react';
 import { SOLO_CODE, type RoomView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
@@ -43,7 +44,15 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
           <GameButton variant="outline" onClick={share}>
             {copied ? 'Link copied' : 'Share the link'}
           </GameButton>
-          <p className="pits-note">Anyone with the code or the link can sit down, from any network.</p>
+          <p className="pits-note">
+            {roomsBase()
+              ? 'Anyone with the code or the link can sit down, from any network.'
+              : 'Anyone with the code or the link can sit down. Some office networks and VPNs may not connect.'}
+          </p>
+          <p className="pits-note" data-line={roomsBase() ? 'server' : 'direct'}>
+            Line: {roomsBase() ? 'room server' : 'browser to browser'}
+            {host ? '. Keep this tab open: the room lives in it.' : ''}
+          </p>
         </div>
       )}
 
