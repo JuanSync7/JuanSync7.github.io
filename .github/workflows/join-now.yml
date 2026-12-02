@@ -1,0 +1,23 @@
+name: Join a room now (temporary)
+on:
+  push:
+    branches: [tmp/join-room]
+permissions:
+  contents: read
+env:
+  ROOMS: https://meltdown-rooms.kokshewjuan7.workers.dev
+  ROOMS_ORIGIN: https://juansync.dev
+jobs:
+  join:
+    strategy:
+      fail-fast: false
+      matrix:
+        room: [BBW9W, 5N7XK]
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/join.mjs ${{ matrix.room }}
