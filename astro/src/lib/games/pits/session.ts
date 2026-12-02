@@ -55,4 +55,5 @@ export const FAILURES = {
   taken: 'That room code is already in use.',
   missing: 'No room has that code. Check it with whoever is hosting.',
   network: 'Could not reach the room. Check your connection and try again.',
+  blocked: 'The room is there, but your network and the host’s would not connect to each other. This happens on some office networks, VPNs and mobile data. Try another network, or turn a VPN off.',
 } as const;

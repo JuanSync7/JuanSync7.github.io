@@ -36,6 +36,10 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+        env:
+          # Meltdown's optional relay and broker (astro/docs/meltdown-relay.md). Empty when not set.
+          PUBLIC_PITS_RELAY: ${{ vars.PUBLIC_PITS_RELAY }}
+          PUBLIC_PITS_BROKER: ${{ vars.PUBLIC_PITS_BROKER }}
       - name: Public vault page and static data boundary
         run: npm run vault:page && npm run presentation:page && npm run library:pages
       - name: Upload artifact
