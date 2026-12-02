@@ -36,7 +36,7 @@ export default function SeatPlate({ seat, at, you, badge, lives, hit }: Props) {
       {seat.out ? <span className="pits-tag">out</span> : <Lives left={seat.lives} of={lives} lost={hit !== undefined} />}
       {!seat.out && (
         <span className="pits-tag">
-          {you ? 'you · ' : ''}
+          {you ? 'you · ' : seat.bot ? 'bot · ' : ''}
           {seat.connected ? `${seat.handCount} in hand` : 'away'}
         </span>
       )}

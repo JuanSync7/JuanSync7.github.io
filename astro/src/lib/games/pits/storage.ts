@@ -68,7 +68,7 @@ export function parseRoom(u: unknown): Room | null {
     }
     game = u.game;
   }
-  const seats = u.seats.map((s) => ({ ...s, connected: s.id === u.hostId }));
+  const seats = u.seats.map((s) => ({ ...s, connected: s.id === u.hostId || s.bot === true }));
   return { v: 1, code: u.code, hostId: u.hostId, settings: cleanSettings(u.settings), seats, round: u.round, scored: u.scored, deadline: null, game };
 }
 

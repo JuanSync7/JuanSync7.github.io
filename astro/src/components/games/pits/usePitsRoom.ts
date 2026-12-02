@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
-import { createRoom, enterRoom, wasHosting } from '../../../lib/games/pits/connect';
-import { cleanCode, cleanName, CODE_LENGTH } from '../../../lib/games/pits/protocol';
+import { createRoom, enterRoom, soloRoom, wasHosting } from '../../../lib/games/pits/connect';
+import { cleanCode, cleanName, CODE_LENGTH, SOLO_CODE } from '../../../lib/games/pits/protocol';
 import type { Session, SessionState } from '../../../lib/games/pits/session';
 import { saveName, savedName, savedSeat, saveSeat } from '../../../lib/games/pits/storage';
 
@@ -29,6 +29,8 @@ export interface PitsRoom {
   invited: string;
   name: string;
   create(name: string): void;
+  /** Sit down alone at a table of bots. */
+  solo(name: string): void;
   join(code: string, name: string): void;
   leave(): void;
 }
@@ -62,6 +64,15 @@ export function usePitsRoom(): PitsRoom {
     [open],
   );
 
+  const solo = useCallback(
+    (raw: string) => {
+      const who = cleanName(raw);
+      saveName(who);
+      open(() => Promise.resolve(soloRoom(who)));
+    },
+    [open],
+  );
+
   const join = useCallback(
     (raw: string, rawName: string) => {
       const code = cleanCode(raw);
@@ -75,13 +86,14 @@ export function usePitsRoom(): PitsRoom {
 
   // A reload: a host takes the room back, a guest takes the seat back.
   useEffect(() => {
-    if (invited && (wasHosting(invited) || savedSeat() === invited)) open(() => enterRoom(invited, cleanName(savedName())));
+    const back = invited || (wasHosting(SOLO_CODE) ? SOLO_CODE : '');
+    if (back && (wasHosting(back) || savedSeat() === back)) open(() => enterRoom(back, cleanName(savedName())));
   }, [invited, open]);
 
   // The address carries the room, so it can be shared and survives a reload.
   const code = state.view?.code ?? null;
   useEffect(() => {
-    if (!code) return;
+    if (!code || code === SOLO_CODE) return;
     setAddress(code);
     if (!state.host) saveSeat(code);
   }, [code, state.host]);
@@ -99,5 +111,5 @@ export function usePitsRoom(): PitsRoom {
 
   const leave = useCallback(() => session?.leave(), [session]);
 
-  return { session, state, busy, notice, invited, name, create, join, leave };
+  return { session, state, busy, notice, invited, name, create, solo, join, leave };
 }
