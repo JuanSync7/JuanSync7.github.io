@@ -1,0 +1,73 @@
+name: Meltdown rooms, live
+
+# Proves the deployed room server from outside: its rules, a host and guests on three different
+# machines and networks reaching each other through it, and a whole round played on the live site
+# in real browsers. It runs by hand, and when the room server or this check changes.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['rooms/**', '.github/workflows/rooms-live.yml']
+
+permissions:
+  contents: read
+
+env:
+  ROOMS: ${{ vars.PUBLIC_MELTDOWN_ROOMS || 'https://meltdown-rooms.kokshewjuan7.workers.dev' }}
+  ROOMS_ORIGIN: https://juansync.dev
+
+jobs:
+  rules:
+    name: The server's rules, on the deployed server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/check.mjs
+
+  host:
+    name: Host (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/pair.mjs host "${{ github.run_id }}-${{ github.run_attempt }}" 2
+
+  guest:
+    name: Guest (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/pair.mjs guest "${{ github.run_id }}-${{ github.run_attempt }}"
+
+  round:
+    name: A whole round on the live site, in browsers
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: astro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: astro/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/games/pits-browser.mjs --url=https://juansync.dev --players=3 --out=games-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meltdown-live-round
+          path: astro/games-out
