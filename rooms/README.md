@@ -6,7 +6,7 @@
 player only connects out to this address, as to any website, so a shared link works anywhere.
 **Who.** The site's owner deploys it once. Players do nothing.
 **Where.** A Cloudflare Worker with one Durable Object a room (`src/index.ts`). The site reads its
-address from `PUBLIC_PITS_ROOMS` (`astro/src/lib/games/pits/transport.ts`).
+address from `PUBLIC_MELTDOWN_ROOMS` (`astro/src/lib/games/pits/transport.ts`).
 **When.** A room exists while its host is connected. Nothing is stored.
 
 It runs no game. The host's browser still decides every move and is the only place that holds
@@ -22,15 +22,15 @@ the cards. This server sees the messages it passes and keeps none of them.
 4. **Deploy.** Actions, "Deploy Meltdown rooms", Run workflow. Its log ends with the address,
    like `https://meltdown-rooms.<your-name>.workers.dev`. Opening it shows "Meltdown rooms: up".
 5. **Tell the site.** Settings, Secrets and variables, Actions, Variables. Add
-   `PUBLIC_PITS_ROOMS` with that address. Then run "Deploy Astro site to Pages" once (or merge
+   `PUBLIC_MELTDOWN_ROOMS` with that address. Then run "Deploy Astro site to Pages" once (or merge
    anything): the game uses the room server from that build on.
 
 To put it on your own domain (for example `rooms.juansync.dev`), the domain must be on the same
 Cloudflare account. Add to `wrangler.jsonc`:
 `"routes": [{ "pattern": "rooms.juansync.dev", "custom_domain": true }]`, deploy, and set
-`PUBLIC_PITS_ROOMS` to `https://rooms.juansync.dev`.
+`PUBLIC_MELTDOWN_ROOMS` to `https://rooms.juansync.dev`.
 
-To turn it off, delete the `PUBLIC_PITS_ROOMS` variable and deploy the site. Rooms then run
+To turn it off, delete the `PUBLIC_MELTDOWN_ROOMS` variable and deploy the site. Rooms then run
 browser to browser again.
 
 ## Who may connect
@@ -53,4 +53,4 @@ npm run check    # types
 npm test         # the rules, against the running dev server
 ```
 
-To play against it locally, start the site with `PUBLIC_PITS_ROOMS=http://127.0.0.1:8787`.
+To play against it locally, start the site with `PUBLIC_MELTDOWN_ROOMS=http://127.0.0.1:8787`.

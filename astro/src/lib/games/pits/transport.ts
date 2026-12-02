@@ -1,6 +1,6 @@
 /** How a room's players are joined. Two ways, one shape.
  *
- *  With PUBLIC_PITS_ROOMS set, every player connects out to the site's room server (the Worker in
+ *  With PUBLIC_MELTDOWN_ROOMS set, every player connects out to the site's room server (the Worker in
  *  /rooms), which passes messages between the host and the guests. That works wherever a website
  *  works. Without it, browsers connect to each other directly (peer-transport.ts), which some
  *  networks refuse. Either way the host's browser runs the table and nothing else sees a hand. */
@@ -23,7 +23,7 @@ export interface HostLink {
 
 /** The room server's address, as ws(s):// with no trailing slash, or null when the site has none. */
 export function roomsBase(): string | null {
-  const raw: unknown = import.meta.env.PUBLIC_PITS_ROOMS;
+  const raw: unknown = import.meta.env.PUBLIC_MELTDOWN_ROOMS;
   if (typeof raw !== 'string' || !raw) return null;
   return raw.replace(/^http/, 'ws').replace(/\/+$/, '');
 }
