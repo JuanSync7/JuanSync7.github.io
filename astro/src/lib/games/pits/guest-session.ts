@@ -4,6 +4,8 @@ import { joinRoom, type Link } from './transport';
 
 const RETRY_MS = 2500;
 const RETRIES = 12;
+/** Someone who has not sat down yet is told what is wrong after two tries, not after twelve. */
+const FIRST_TRIES = 2;
 
 /** A guest's end: it sends what the player wants to do and shows what the host sends back. If
  *  the line drops it keeps trying, and the host gives the same seat back. */
@@ -37,7 +39,8 @@ export class GuestSession implements Session {
       const seated = this.store.get().view !== null;
       // A room that was never found is not retried; one we sat in may only be reloading.
       if (!seated && why === 'missing') return this.close(FAILURES.missing);
-      this.retry(seated ? 'The host cannot be reached. The room has closed.' : FAILURES.network);
+      const told = why === 'blocked' ? FAILURES.blocked : FAILURES.network;
+      this.retry(seated ? 'The host cannot be reached. The room has closed.' : told, seated ? RETRIES : FIRST_TRIES);
     }
   }
 
@@ -57,10 +60,10 @@ export class GuestSession implements Session {
     this.retry('The host cannot be reached. The room has closed.');
   }
 
-  private retry(giveUp: string): void {
+  private retry(giveUp: string, most = RETRIES): void {
     if (this.done) return;
     this.tries += 1;
-    if (this.tries > RETRIES) return this.close(giveUp);
+    if (this.tries >= most) return this.close(giveUp);
     this.store.set({ status: 'reconnecting' });
     this.timer = setTimeout(() => void this.connect(), RETRY_MS);
   }

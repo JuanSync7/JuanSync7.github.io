@@ -238,6 +238,7 @@ expect('junk from a guest is dropped', parseIntent({ t: 'play', card: 5 }) === n
 expect('settings are held inside their limits', cleanSettings({ lives: 99, decks: 0, maxPlayers: 8 }).lives === 10 && cleanSettings({ maxPlayers: 8, decks: 1 }).decks === 2);
 expect('a room code is five unambiguous characters', /^[A-HJ-KM-NP-Z2-9]{5}$/.test(makeCode(rng)) && cleanCode(' ab-c0de1f ') === 'ABCDE');
 
+
 if (failed) {
   console.error(`pits selftest: ${failed} failed`);
   process.exit(1);
