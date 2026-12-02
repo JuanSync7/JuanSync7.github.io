@@ -1,7 +1,8 @@
 import { secureRng } from './deck';
 import { GuestSession } from './guest-session';
 import { HostSession } from './host-session';
-import { makeCode } from './protocol';
+import { addBot } from './bots';
+import { makeCode, SOLO_CODE } from './protocol';
 import { openRoom, type Room } from './room';
 import { FAILURES, type Session } from './session';
 import { playerId, savedRoom } from './storage';
@@ -23,6 +24,17 @@ export async function createRoom(name: string): Promise<Session> {
   throw new Error(FAILURES.network);
 }
 
+/** The practice table has no line out: nobody can join it. */
+const NO_LINK: HostLink = { onGuest: () => undefined, close: () => undefined };
+const SOLO_BOTS = 3;
+
+/** Sit down alone at a table of bots. Nothing leaves the browser. */
+export function soloRoom(name: string): Session {
+  const room = openRoom(SOLO_CODE, playerId(), name);
+  for (let i = 0; i < SOLO_BOTS; i++) addBot(room);
+  return new HostSession(room, NO_LINK);
+}
+
 /** After a reload the broker may still hold the old claim on the code for a few seconds. */
 async function reclaim(room: Room): Promise<HostLink> {
   for (let attempt = 0; ; attempt++) {
@@ -39,7 +51,7 @@ async function reclaim(room: Room): Promise<HostLink> {
 export async function enterRoom(code: string, name: string): Promise<Session> {
   const pid = playerId();
   const mine = savedRoom(code, pid);
-  if (mine) return new HostSession(mine, await reclaim(mine));
+  if (mine) return new HostSession(mine, code === SOLO_CODE ? NO_LINK : await reclaim(mine));
   return new GuestSession(code, pid, name);
 }
 

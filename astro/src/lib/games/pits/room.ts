@@ -9,6 +9,8 @@ export interface Seat {
   id: string;
   name: string;
   connected: boolean;
+  /** Played by the host's browser (see bots.ts). */
+  bot?: boolean;
   lost: number;
   won: number;
 }
@@ -133,6 +135,7 @@ export function viewFor(room: Room, pid: string): RoomView {
       name: seat?.name ?? p.name,
       connected: seat?.connected ?? false,
       host: p.id === room.hostId,
+      bot: seat?.bot === true,
       lost: seat?.lost ?? 0,
       won: seat?.won ?? 0,
       playing: true,
@@ -144,7 +147,7 @@ export function viewFor(room: Room, pid: string): RoomView {
   });
   for (const seat of room.seats) {
     if (seats.some((s) => s.id === seat.id)) continue;
-    seats.push({ id: seat.id, name: seat.name, connected: seat.connected, host: seat.id === room.hostId, lost: seat.lost, won: seat.won, playing: false, lives: 0, out: false, handCount: 0, stats: { hits: 0, busts: 0, taken: 0 } });
+    seats.push({ id: seat.id, name: seat.name, connected: seat.connected, host: seat.id === room.hostId, bot: seat.bot === true, lost: seat.lost, won: seat.won, playing: false, lives: 0, out: false, handCount: 0, stats: { hits: 0, busts: 0, taken: 0 } });
   }
   return {
     code: room.code,

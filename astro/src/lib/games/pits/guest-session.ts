@@ -96,6 +96,7 @@ export class GuestSession implements Session {
   start(): void {}
   toLobby(): void {}
   kick(): void {}
+  addBot(): void {}
 
   leave(): void {
     this.send({ t: 'leave' });

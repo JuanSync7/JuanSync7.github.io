@@ -7,6 +7,8 @@ export interface SeatView {
   name: string;
   connected: boolean;
   host: boolean;
+  /** A seat the host's browser plays. */
+  bot: boolean;
   /** Rounds lost and won since the room opened. */
   lost: number;
   won: number;
@@ -120,6 +122,8 @@ export function cleanSettings(u: unknown): Settings {
 /** Room codes leave out the letters and digits that are misread aloud or on a phone (0/O, 1/I/L). */
 const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const CODE_LENGTH = 5;
+/** The practice table's code. It is shorter than a room code, so nobody can be invited to it. */
+export const SOLO_CODE = 'DESK';
 
 export function makeCode(rng: (n: number) => number): string {
   let code = '';

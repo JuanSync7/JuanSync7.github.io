@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { RoomView } from '../../../lib/games/pits/protocol';
+import { SOLO_CODE, type RoomView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
 import { LIMITS } from '../../../lib/games/pits/types';
 import GameButton from '../GameButton';
@@ -16,6 +16,8 @@ interface Props {
 export default function Lobby({ view, session, host, onLeave }: Props) {
   const [copied, setCopied] = useState(false);
   const link = `${window.location.origin}${window.location.pathname}?room=${view.code}`;
+  const solo = view.code === SOLO_CODE;
+  const full = view.seats.length >= view.settings.maxPlayers;
   const here = view.seats.filter((s) => s.connected).length;
 
   const share = () => {
@@ -29,14 +31,21 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
 
   return (
     <div className="pits-panel pits-lobby">
-      <div className="pits-code-block">
-        <span className="pits-kicker">// room code</span>
-        <strong className="pits-code">{view.code}</strong>
-        <GameButton variant="outline" onClick={share}>
-          {copied ? 'Link copied' : 'Share the link'}
-        </GameButton>
-        <p className="pits-note">Anyone with the code or the link can sit down, from any network.</p>
-      </div>
+      {solo ? (
+        <div className="pits-code-block">
+          <span className="pits-kicker">// practice table</span>
+          <p className="pits-note">You against the bots. They see only their own cards, as a person would. Nobody else can join this table.</p>
+        </div>
+      ) : (
+        <div className="pits-code-block">
+          <span className="pits-kicker">// room code</span>
+          <strong className="pits-code">{view.code}</strong>
+          <GameButton variant="outline" onClick={share}>
+            {copied ? 'Link copied' : 'Share the link'}
+          </GameButton>
+          <p className="pits-note">Anyone with the code or the link can sit down, from any network.</p>
+        </div>
+      )}
 
       <div>
         <span className="pits-kicker">
@@ -49,7 +58,7 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
                 {s.name}
                 {s.id === view.you ? ' (you)' : ''}
               </span>
-              <span className="pits-tag">{s.host ? 'host' : s.connected ? 'ready' : 'away'}</span>
+              <span className="pits-tag">{s.host ? 'host' : s.bot ? 'bot' : s.connected ? 'ready' : 'away'}</span>
               {host && !s.host && (
                 <button type="button" className="pits-remove" onClick={() => session.kick(s.id)} aria-label={`Remove ${s.name}`}>
                   ×
@@ -58,6 +67,11 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
             </li>
           ))}
         </ul>
+        {host && (
+          <GameButton variant="outline" onClick={() => session.addBot()} disabled={full}>
+            {full ? 'The table is full' : 'Add a bot'}
+          </GameButton>
+        )}
       </div>
 
       <div>
@@ -76,7 +90,7 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
           </p>
         )}
         <GameButton variant="outline" onClick={onLeave}>
-          {host ? 'Close the room' : 'Leave'}
+          {host && !solo ? 'Close the room' : 'Leave'}
         </GameButton>
       </div>
     </div>

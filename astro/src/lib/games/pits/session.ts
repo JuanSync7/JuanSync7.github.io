@@ -23,6 +23,8 @@ export interface Session {
   start(): void;
   toLobby(): void;
   kick(pid: string): void;
+  /** Seat a bot. */
+  addBot(): void;
   /** Leave the room for good. */
   leave(): void;
   /** Drop the connection but keep the seat (a reload, a page change). */

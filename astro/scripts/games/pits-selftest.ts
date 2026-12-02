@@ -5,49 +5,9 @@ import { actFor } from '../../src/lib/games/pits/auto';
 import { choose, newGame, play, removePlayer } from '../../src/lib/games/pits/engine';
 import { cleanCode, cleanSettings, makeCode, parseIntent } from '../../src/lib/games/pits/protocol';
 import { act, join, openRoom, start, viewFor } from '../../src/lib/games/pits/room';
+import { cardOf, expect, failures, load, rigged, seats } from './rig';
 import { DEFAULT_SETTINGS, type Card, type GameState, type Rank, type Settings } from '../../src/lib/games/pits/types';
 
-let failed = 0;
-function expect(name: string, ok: boolean, detail = ''): void {
-  if (!ok) failed += 1;
-  console.log(`pits selftest: ${ok ? 'ok' : 'FAILED'} - ${name}${ok || !detail ? '' : ` (${detail})`}`);
-}
-
-const seats = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `P${i}` }));
-
-/** A dealt game with the current player's hand swapped for the ranks asked for, shoe kept whole. */
-function rigged(settings: Partial<Settings>, n: number, ranks: Rank[]): GameState {
-  const g = newGame({ ...DEFAULT_SETTINGS, ...settings }, seats(n), seededRng(7));
-  g.turn = 0;
-  const me = g.players[0];
-  if (!me) throw new Error('no player');
-  g.deck.push(...me.hand);
-  me.hand = [];
-  for (const rank of ranks) {
-    const at = g.deck.findIndex((c) => c.rank === rank);
-    const [card] = g.deck.splice(at, 1);
-    if (card) me.hand.push(card);
-  }
-  return g;
-}
-const cardOf = (g: GameState, rank: Rank): Card => {
-  const c = g.players[g.turn]?.hand.find((x) => x.rank === rank);
-  if (!c) throw new Error(`no ${rank} in hand`);
-  return c;
-};
-/** Put a pit at a total by moving real cards from the draw pile onto it. */
-function load(g: GameState, pitId: string, ranks: Rank[]): void {
-  const pit = g.pits.find((p) => p.id === pitId);
-  if (!pit) throw new Error('no pit');
-  for (const rank of ranks) {
-    const at = g.deck.findIndex((c) => c.rank === rank);
-    const [card] = g.deck.splice(at, 1);
-    if (!card) throw new Error('no card');
-    const value = rank === 'K' ? 10 : Number(rank);
-    pit.cards.push({ ...card, value, by: 'p1' });
-    pit.total += value;
-  }
-}
 const rng = seededRng(11);
 
 // 1. The shoe.
@@ -239,7 +199,7 @@ expect('settings are held inside their limits', cleanSettings({ lives: 99, decks
 expect('a room code is five unambiguous characters', /^[A-HJ-KM-NP-Z2-9]{5}$/.test(makeCode(rng)) && cleanCode(' ab-c0de1f ') === 'ABCDE');
 
 
-if (failed) {
-  console.error(`pits selftest: ${failed} failed`);
+if (failures()) {
+  console.error(`pits selftest: ${failures()} failed`);
   process.exit(1);
 }
