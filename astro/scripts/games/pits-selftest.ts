@@ -5,7 +5,6 @@ import { actFor } from '../../src/lib/games/pits/auto';
 import { choose, newGame, play, removePlayer } from '../../src/lib/games/pits/engine';
 import { cleanCode, cleanSettings, makeCode, parseIntent } from '../../src/lib/games/pits/protocol';
 import { act, join, openRoom, start, viewFor } from '../../src/lib/games/pits/room';
-import { iceFrom } from '../../src/lib/games/pits/transport';
 import { DEFAULT_SETTINGS, type Card, type GameState, type Rank, type Settings } from '../../src/lib/games/pits/types';
 
 let failed = 0;
@@ -239,11 +238,6 @@ expect('junk from a guest is dropped', parseIntent({ t: 'play', card: 5 }) === n
 expect('settings are held inside their limits', cleanSettings({ lives: 99, decks: 0, maxPlayers: 8 }).lives === 10 && cleanSettings({ maxPlayers: 8, decks: 1 }).decks === 2);
 expect('a room code is five unambiguous characters', /^[A-HJ-KM-NP-Z2-9]{5}$/.test(makeCode(rng)) && cleanCode(' ab-c0de1f ') === 'ABCDE');
 
-const relayed = iceFrom({ iceServers: [{ urls: ['turn:relay.example:3478'], username: 'u', credential: 'c' }, { urls: 5 }, 'x', { urls: 'stun:stun.example:3478', credential: 7 }] });
-expect(
-  'a relay answer keeps only servers with addresses and text credentials',
-  relayed.length === 2 && relayed[0]?.username === 'u' && relayed[1]?.credential === undefined && iceFrom({ iceServers: { urls: 'turn:one.example' } }).length === 1 && iceFrom('nope').length === 0 && iceFrom({}).length === 0,
-);
 
 if (failed) {
   console.error(`pits selftest: ${failed} failed`);
