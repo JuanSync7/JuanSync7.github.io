@@ -40,7 +40,7 @@ jobs:
           # Meltdown's room server (rooms/README.md). Empty when not set: rooms then run browser to browser.
           PUBLIC_MELTDOWN_ROOMS: ${{ vars.PUBLIC_MELTDOWN_ROOMS }}
       - name: Public vault page and static data boundary
-        run: npm run vault:page && npm run presentation:page && npm run library:pages
+        run: npm run vault:page && npm run presentation:page && npm run library:pages && npm run radar:pages
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

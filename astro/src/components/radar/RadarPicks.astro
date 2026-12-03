@@ -1,0 +1,69 @@
+---
+// The repos a day kept, from the ledger: the table under a main article. On a phone each row becomes a
+// card with every value named by its column (the prose table rule in styles/night-prose.css).
+// The ledger's reason for each score (fitWhy) is not shown: it is the radar's reading, not a view the owner
+// stated, and beside a first-person article it would read as his. Showing it is the owner's call.
+import type { RadarPick } from '../../data/radar';
+import { dayLong } from './rows';
+
+export interface Props {
+  picks: readonly RadarPick[];
+}
+
+const { picks } = Astro.props;
+const stars = new Intl.NumberFormat('en-GB');
+---
+
+<div class="prose radar-table" data-radar-picks>
+  <table>
+    <thead>
+      <tr><th>Repo</th><th>What it is</th><th>Fit</th><th>Verdict</th></tr>
+    </thead>
+    <tbody>
+      {picks.map((pick) => (
+        <tr data-featured={pick.featured || undefined}>
+          <td data-label="Repo">
+            <span class="cell">
+              <a href={pick.url} rel="noopener">{pick.repo} ↗</a>
+              <span class="fine">{pick.language} · {pick.license}</span>
+              <span class="fine">{stars.format(pick.stars)} stars · last active {dayLong(pick.lastActivity)}</span>
+            </span>
+          </td>
+          <td data-label="What it is">
+            <span class="cell">
+              <span>{pick.what}</span>
+              {pick.caution ? <span class="fine">Caution: {pick.caution}</span> : null}
+            </span>
+          </td>
+          <td data-label="Fit">{pick.fit} of 5</td>
+          <td data-label="Verdict">{pick.verdict}{pick.featured ? ' · this article' : ''}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-1);
+  }
+
+  .fine {
+    font-size: var(--nt-fs-caption);
+    color: var(--nt-ink-muted);
+  }
+
+  th:nth-child(1) {
+    width: 24%;
+  }
+
+  th:nth-child(3) {
+    width: 10%;
+  }
+
+  th:nth-child(4) {
+    width: 12%;
+  }
+</style>

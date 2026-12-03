@@ -28,7 +28,7 @@ The 8-bit button: a signal or outlined face inset on its edge, with a stepped ha
 |---|---|---|---|---|---|---|
 | 1 Button | link, pixel button | padding across | `--pb-padding-x` | src/styles/tokens/buttons.css:26 | calc(var(--hf-space-6) + 2px) | - |
 | 1 Button | link, pixel button | padding down | `--pb-padding-y` | src/styles/tokens/buttons.css:27 | var(--hf-space-4) → 16px | - |
-| 1 Button | link, pixel button | least height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | paper-dialog, read in 33 files |
+| 1 Button | link, pixel button | least height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | paper-dialog, read in 36 files |
 | 2 Edge | outline, border | corner radius | `--pp-radius-md` | src/styles/tokens/paper.css:126 | 8px | read in 13 files |
 | 3 Face | fill, background, outline variant | corner radius | `--pp-radius-sm` | src/styles/tokens/paper.css:125 | 5px | read in 5 files |
 
@@ -38,11 +38,11 @@ The opening of a section: a mono label, a two-tone heading and a lead, kept to t
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 1 Head | section heading, section head | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | presentation, lab, read in 32 files |
-| 1 Head | section heading, section head | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | paper-footer, presentation, read in 57 files |
-| 2 Label | eyebrow, kicker, comment | type size | `--nt-fs-meta` | src/styles/tokens/typography.css:43 | 13px | read in 36 files |
-| 3 Title | heading, headline | type size | `--nt-fs-h2` | src/styles/tokens/typography.css:52 | clamp(30px, 3.6vw, 44px) | read in 8 files |
-| 4 Lead | intro, summary, subtitle | type size | `--nt-fs-intro` | src/styles/tokens/typography.css:48 | 18px | read in 12 files |
+| 1 Head | section heading, section head | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | presentation, lab, read in 33 files |
+| 1 Head | section heading, section head | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | paper-footer, presentation, read in 63 files |
+| 2 Label | eyebrow, kicker, comment | type size | `--nt-fs-meta` | src/styles/tokens/typography.css:43 | 13px | read in 40 files |
+| 3 Title | heading, headline | type size | `--nt-fs-h2` | src/styles/tokens/typography.css:52 | clamp(30px, 3.6vw, 44px) | read in 10 files |
+| 4 Lead | intro, summary, subtitle | type size | `--nt-fs-intro` | src/styles/tokens/typography.css:48 | 18px | read in 15 files |
 
 ## Sticker (`sticker`, JS-UI-0004 rev A)
 
@@ -51,7 +51,7 @@ A die-cut sticker: hand-inked art at the sticker size, its caption under it.
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 2 Art | drawing, picture, icon | width | `--pp-sticker-size` | src/styles/tokens/paper.css:52 | clamp(76px, 9vw, 116px) | - |
-| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 56 files |
+| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 61 files |
 
 ## PaperDialog (`paper-dialog`, JS-UI-0005 rev A)
 
@@ -61,8 +61,8 @@ A pop-up that is a sheet of the notepad: punched strip, a head with the title an
 |---|---|---|---|---|---|---|
 | 1 Sheet | dialog, pop-up, modal | width | `--pp-dialog-w` | src/styles/tokens/paper.css:178 | 680px | - |
 | 2 Punched strip | holes, binder edge | width | `--pp-strip-w` | src/styles/tokens/paper.css:122 | 38px | read in 3 files |
-| 4 Close | close button, x | width | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 33 files |
-| 4 Close | close button, x | height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 33 files |
+| 4 Close | close button, x | width | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 36 files |
+| 4 Close | close button, x | height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 36 files |
 
 ## PaperNav (`paper-nav`, JS-LY-0001 rev C)
 
@@ -70,13 +70,13 @@ The top bar of every page: who, where and tools; a menu button on a phone.
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Row | inner row, three zones | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-footer, blog-post, learn-article, writing-index, learn-index, lab, read in 5 files |
-| 2 Row | inner row, three zones | least height | `--pp-nav-h` | src/styles/tokens/paper.css:204 | 72px | read in 3 files |
-| 3 Brand | who, name, home link | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 63 files |
+| 2 Row | inner row, three zones | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-footer, blog-post, learn-article, writing-index, learn-index, lab, radar, read in 6 files |
+| 2 Row | inner row, three zones | least height | `--pp-nav-h` | src/styles/tokens/paper.css:204 | 72px | read in 5 files |
+| 3 Brand | who, name, home link | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 69 files |
 | 4 Monogram | logo, SJ | height | `--pp-nav-mark-h` | src/styles/tokens/paper.css:205 | 34px | - |
-| 5 Pages | where, menu, nav links | gap | `--hf-space-1` | src/styles/tokens/spacing.css:8 | 4px | read in 44 files |
-| 6 Page link | tab | padding across | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 63 files |
-| 7 Tools | right side | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 63 files |
+| 5 Pages | where, menu, nav links | gap | `--hf-space-1` | src/styles/tokens/spacing.css:8 | 4px | read in 48 files |
+| 6 Page link | tab | padding across | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 69 files |
+| 7 Tools | right side | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-footer, home, lab, read in 69 files |
 | 8 Theme button | dark mode, light mode, sun, moon | width | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 8 Theme button | dark mode, light mode, sun, moon | height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 9 CV button | download CV | least height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
@@ -91,14 +91,14 @@ The foot of every page as a drawing title block: who, three link indexes, then l
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Inner column | footer column | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, blog-post, learn-article, writing-index, learn-index, lab, read in 5 files |
+| 2 Inner column | footer column | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, blog-post, learn-article, writing-index, learn-index, lab, radar, read in 6 files |
 | 2 Inner column | footer column | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | writing-index, learn-index, presentation, read in 17 files |
 | 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:213 | 340px | - |
-| 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 57 files |
+| 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 63 files |
 | 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:212 | 40px | - |
-| 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 52 files |
-| 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 52 files |
-| 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 63 files |
+| 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 55 files |
+| 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 55 files |
+| 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 69 files |
 
 ## Home page (`home`, JS-TP-0002 rev A)
 
@@ -106,11 +106,11 @@ The landing page: a hero of copy and a drawing side by side, then the notepad se
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Hero | opening, top section | padding down | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | writing-index, learn-index, lab, read in 43 files |
-| 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 52 files |
+| 2 Hero | opening, top section | padding down | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | writing-index, learn-index, lab, read in 47 files |
+| 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 55 files |
 | 5 Stage | drawing, logo, picture | widest width | `--pp-stage-w` | src/styles/tokens/paper.css:149 | 540px | - |
 | 6 Lead | intro, paragraph | widest width | `--pp-lead-w` | src/styles/tokens/paper.css:168 | 600px | - |
-| 7 Actions | buttons | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, lab, read in 63 files |
+| 7 Actions | buttons | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, lab, read in 69 files |
 
 ## Blog post page (`blog-post`, JS-TP-0001 rev C)
 
@@ -119,15 +119,15 @@ A post in the docs layout: other posts on the left, the article, its contents on
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | learn-article |
-| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | learn-article, read in 3 files |
-| 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | learn-article, read in 3 files |
-| 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | learn-article, read in 3 files |
-| 4 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, learn-article, writing-index, learn-index, lab, read in 5 files |
+| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | learn-article, read in 4 files |
+| 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | learn-article, radar, read in 4 files |
+| 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | learn-article, radar, read in 4 files |
+| 4 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, learn-article, writing-index, learn-index, lab, radar, read in 6 files |
 | 6 Posts pane | sidebar, left column, navigation | width | `--pp-doc-nav-w` | src/styles/tokens/paper.css:161 | 220px | learn-article |
-| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | learn-article |
-| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | learn-article |
+| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | learn-article, read in 2 files |
+| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | learn-article, read in 2 files |
 | 8 On this page | contents, table of contents, right column | width | `--pp-doc-toc-w` | src/styles/tokens/paper.css:162 | 180px | learn-article |
-| 7 Article column | article, middle column, text column | gap | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | learn-article, lab, read in 25 files |
+| 7 Article column | article, middle column, text column | gap | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | learn-article, lab, read in 29 files |
 | 10 Cover | hero image, figure | corner radius | `--hf-radius-2xl` | src/styles/tokens/spacing.css:46 | 20px | learn-article, lab, read in 8 files |
 
 ## Learn article page (`learn-article`, JS-TP-0003 rev C)
@@ -137,26 +137,30 @@ An explainer in the docs layout, its body on a paper sheet, next reads at the en
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | blog-post |
-| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | blog-post, read in 3 files |
-| 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | blog-post, read in 3 files |
-| 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | blog-post, read in 3 files |
-| 4 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, writing-index, learn-index, lab, read in 5 files |
+| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | blog-post, read in 4 files |
+| 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | blog-post, radar, read in 4 files |
+| 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | blog-post, radar, read in 4 files |
+| 4 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, writing-index, learn-index, lab, radar, read in 6 files |
 | 6 Guides pane | sidebar, left column, navigation | width | `--pp-doc-nav-w` | src/styles/tokens/paper.css:161 | 220px | blog-post |
-| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | blog-post |
-| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | blog-post |
+| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | blog-post, read in 2 files |
+| 5 Document grid | layout, three columns | gap | `--pp-doc-gap` | src/styles/tokens/paper.css:164 | 56px | blog-post, read in 2 files |
 | 8 On this page | contents, right column | width | `--pp-doc-toc-w` | src/styles/tokens/paper.css:162 | 180px | blog-post |
-| 7 Article column | article, middle column | gap | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, lab, read in 25 files |
+| 7 Article column | article, middle column | gap | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, lab, read in 29 files |
 | 10 Cover | hero image, figure | corner radius | `--hf-radius-2xl` | src/styles/tokens/spacing.css:46 | 20px | blog-post, lab, read in 8 files |
 
-## Blog page (`writing-index`, JS-TP-0004 rev B)
+## Blog page (`writing-index`, JS-TP-0004 rev C)
 
-The blog: a hero, then featured, lessons and posts sections on the page column.
+The blog: a hero, then featured, lessons, posts and repo radar sections on the page column.
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 3 Posts section | posts, all posts | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, learn-index, lab, read in 5 files |
+| 3 Posts section | posts, all posts | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, learn-index, lab, radar, read in 6 files |
 | 3 Posts section | posts, all posts | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, learn-index, presentation, read in 17 files |
-| 3 Posts section | posts, all posts | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, learn-index, lab, read in 43 files |
+| 3 Posts section | posts, all posts | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, learn-index, lab, read in 47 files |
+| 8 Radar card | write-up, day card, article card | least height | `--pp-radar-card-h` | src/styles/tokens/paper.css:368 | 236px | radar |
+| 9 Radar figure | figure slot, figure, drawing | width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | radar |
+| 9 Radar figure | figure slot, figure, drawing | widest width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | radar |
+| 10 Search panel | the search, sources, aside | width | `--pp-radar-aside-w` | src/styles/tokens/paper.css:371 | 300px | - |
 
 ## Articles index page (`learn-index`, JS-TP-0005 rev A)
 
@@ -164,9 +168,9 @@ The list of guides: a heading, then a grid of guide cards.
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Guides section | section | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, lab, read in 5 files |
+| 2 Guides section | section | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, lab, radar, read in 6 files |
 | 2 Guides section | section | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, writing-index, presentation, read in 17 files |
-| 2 Guides section | section | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, lab, read in 43 files |
+| 2 Guides section | section | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, lab, read in 47 files |
 
 ## Presentation page (`presentation`, JS-TP-0006 rev A)
 
@@ -174,13 +178,13 @@ A landing page that pitches, then leads to guides: hero copy beside a drawing, t
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Hero | opening, landing | padding down | `--nt-section-y` | src/styles/tokens/spacing.css:25 | clamp(72px, 9vw, 120px) | read in 9 files |
-| 2 Hero | opening, landing | padding down | `--nt-section-y-tight` | src/styles/tokens/spacing.css:26 | clamp(48px, 6vw, 72px) | vault-guide, read in 9 files |
+| 2 Hero | opening, landing | padding down | `--nt-section-y` | src/styles/tokens/spacing.css:25 | clamp(72px, 9vw, 120px) | read in 10 files |
+| 2 Hero | opening, landing | padding down | `--nt-section-y-tight` | src/styles/tokens/spacing.css:26 | clamp(48px, 6vw, 72px) | vault-guide, read in 12 files |
 | 2 Hero | opening, landing | gap | `--hf-space-16` | src/styles/tokens/spacing.css:19 | 64px | read in 12 files |
 | 2 Hero | opening, landing | gap | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, writing-index, learn-index, read in 17 files |
-| 5 Lead | intro, body | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, lab, read in 32 files |
-| 6 Actions | buttons | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | vault-guide, read in 43 files |
-| 6 Actions | buttons | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, paper-footer, read in 57 files |
+| 5 Lead | intro, body | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, lab, read in 33 files |
+| 6 Actions | buttons | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | vault-guide, read in 45 files |
+| 6 Actions | buttons | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, paper-footer, read in 63 files |
 
 ## Vault guide page (`vault-guide`, JS-TP-0009 rev A)
 
@@ -189,9 +193,9 @@ A focused guide behind a presentation page: one reading column with its head, gu
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 1 Guide | page, article | padding across | `--nt-gutter` | src/styles/tokens/spacing.css:24 | clamp(16px, 4vw, 48px) | read in 5 files |
-| 1 Guide | page, article | padding down | `--nt-section-y-tight` | src/styles/tokens/spacing.css:26 | clamp(48px, 6vw, 72px) | presentation, read in 9 files |
+| 1 Guide | page, article | padding down | `--nt-section-y-tight` | src/styles/tokens/spacing.css:26 | clamp(48px, 6vw, 72px) | presentation, read in 12 files |
 | 2 Head | heading, title, intro | widest width | `--pr-guide-w` | src/styles/tokens/presentation.css:4 | calc(var(--nt-measure) + var(--hf-space-20)) | read in 2 files |
-| 2 Head | heading, title, intro | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | presentation, read in 43 files |
+| 2 Head | heading, title, intro | gap | `--hf-space-5` | src/styles/tokens/spacing.css:12 | 20px | presentation, read in 45 files |
 | 4 Content | body, text | widest width | `--pr-guide-w` | src/styles/tokens/presentation.css:4 | calc(var(--nt-measure) + var(--hf-space-20)) | read in 2 files |
 
 ## Tracker page (`tracker`, JS-TP-0007 rev A)
@@ -210,12 +214,35 @@ The lab: a short head, the lab room drawing, then tools and templates as one car
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 1 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, learn-index, read in 5 files |
-| 2 Head | heading, intro | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, presentation, read in 32 files |
-| 2 Head | heading, intro | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, home, read in 63 files |
-| 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 43 files |
-| 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 43 files |
-| 6 Card | row, entry, panel | padding across | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, learn-article, read in 25 files |
-| 6 Card | row, entry, panel | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, home, read in 52 files |
-| 6 Card | row, entry, panel | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 43 files |
+| 1 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, learn-index, radar, read in 6 files |
+| 2 Head | heading, intro | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, presentation, read in 33 files |
+| 2 Head | heading, intro | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, home, read in 69 files |
+| 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 47 files |
+| 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 47 files |
+| 6 Card | row, entry, panel | padding across | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, learn-article, read in 29 files |
+| 6 Card | row, entry, panel | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, home, read in 55 files |
+| 6 Card | row, entry, panel | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 47 files |
 | 6 Card | row, entry, panel | corner radius | `--hf-radius-2xl` | src/styles/tokens/spacing.css:46 | 20px | blog-post, learn-article, read in 8 files |
+
+## Repo radar page (`radar`, JS-TP-0010 rev A)
+
+The radar: a hero, then the commit timeline of days (date, trunk, card, figure) beside the filter rail.
+
+| Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
+|---|---|---|---|---|---|---|
+| 2 Hero | opening, mountains, top section | least height | `--pp-radar-hero-h` | src/styles/tokens/paper.css:339 | 280px | - |
+| 3 Timeline block | radar, shell, list and rail | distance from the left edge | `--pp-edge` | not defined in the token files |  | blog-post, learn-article, read in 4 files |
+| 3 Timeline block | radar, shell, list and rail | distance from the right edge | `--pp-radar-bleed` | src/styles/tokens/paper.css:337 | var(--hf-space-6) → 24px | - |
+| 3 Timeline block | radar, shell, list and rail | distance from the right edge | `--pp-edge` | not defined in the token files |  | blog-post, learn-article, read in 4 files |
+| 3 Timeline block | radar, shell, list and rail | widest width | `--pp-radar-max` | src/styles/tokens/paper.css:336 | 1560px | - |
+| 3 Timeline block | radar, shell, list and rail | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, learn-index, lab, read in 6 files |
+| 3 Timeline block | radar, shell, list and rail | gap | `--pp-radar-gap` | src/styles/tokens/paper.css:338 | var(--hf-space-8) → 32px | - |
+| 5 Filter rail | filters, settings, right column, sidebar | width | `--pp-radar-rail-w` | src/styles/tokens/paper.css:347 | 248px | read in 2 files |
+| 7 Date | day label, left column | width | `--pp-radar-date-w` | src/styles/tokens/paper.css:352 | 60px | - |
+| 8 Trunk | line, commit line, main branch | width | `--pp-radar-trunk-w` | src/styles/tokens/paper.css:354 | 2px | - |
+| 9 Day dot | commit dot, node, circle | width | `--pp-radar-dot` | src/styles/tokens/paper.css:355 | 12px | - |
+| 10 Branch line | side branch, fork, merge line | width | `--pp-radar-lane` | src/styles/tokens/paper.css:353 | 24px | - |
+| 11 Day card | article card, main card, write-up | least height | `--pp-radar-card-h` | src/styles/tokens/paper.css:368 | 236px | writing-index |
+| 13 Figure slot | figure, drawing, animation | width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | writing-index |
+| 13 Figure slot | figure, drawing, animation | widest width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | writing-index |
+| 14 Search card | search report, search branch card, branch card, compact row | least height | `--pp-radar-branch-h` | src/styles/tokens/paper.css:369 | 44px | - |

@@ -1,0 +1,280 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import RadarPicks from '../../components/radar/RadarPicks.astro';
+import RadarSources from '../../components/radar/RadarSources.astro';
+import { RADAR_KIND_LABEL, RADAR_VERDICT_LABEL, keptLine, reachedLine } from '../../components/radar/copy';
+import { dayLong } from '../../components/radar/rows';
+import taxonomy from '../../config/lesson-taxonomy.json';
+import { RADAR, radarHref, radarSearchSummary } from '../../data/radar';
+import { radarDayOf } from '../../data/radar-ledger';
+import { radarEntries, radarIndex, radarMeta, type RadarEntry } from '../../data/radar-pieces';
+import { topicLabel } from '../../data/learn';
+import '../../styles/night-prose.css';
+
+// One radar piece: an article about a repo, or a day's search report. The words sit at the reading
+// measure; the day's facts stand beside them, and the ledger's table for that day follows.
+export async function getStaticPaths() {
+  return (await radarEntries()).map((entry) => ({ params: { id: entry.slug }, props: { entry } }));
+}
+
+interface Props {
+  entry: RadarEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const piece = radarMeta(entry);
+const all = await radarIndex();
+const day = radarDayOf(piece.id);
+const find = (id: string | null | undefined) => all.find((other) => other.id === id);
+const main = find(day?.main);
+const report = find(day?.search);
+const search = day ? radarSearchSummary(day) : undefined;
+// The repo's address comes from the ledger's pick, so the link exists only when the ledger names it.
+const repoUrl = day?.picks.find((pick) => pick.repo === piece.repo)?.url;
+const tagLabel = new Map(taxonomy.tags.map((tag) => [tag.id, tag.label]));
+// The pager walks pieces of the same kind: article to article, search report to search report.
+const peers = all.filter((other) => other.kind === piece.kind);
+const at = peers.findIndex((other) => other.id === piece.id);
+const newer = at > 0 ? peers[at - 1] : undefined;
+const older = at >= 0 ? peers[at + 1] : undefined;
+---
+
+<NightPage title={`${piece.title} · ${RADAR.label} · Juan Kok`} description={piece.summary}>
+  <NightNav current="blog" />
+  <main class="nt-wrap piece" data-radar-piece={piece.kind}>
+    <a class="back" href={RADAR.href}>← {RADAR.label}</a>
+    <div class="cols">
+      <div class="col">
+        <header class="head">
+          <p class="meta">
+            <span class="cat">{topicLabel(piece.category)}</span>
+            <time datetime={piece.day}>{dayLong(piece.day)}</time>
+            <span>{RADAR_KIND_LABEL[piece.kind]}</span>
+          </p>
+          <h1>{piece.title}</h1>
+          <p class="summary">{piece.summary}</p>
+          <p class="meta">{piece.tags.map((tag) => tagLabel.get(tag) ?? tag).join(' · ')}</p>
+        </header>
+        <article class="prose">
+          <Content />
+        </article>
+      </div>
+      <aside class="facts" aria-label="This day on the radar">
+        <h2>{day ? dayLong(day.day) : dayLong(piece.day)}</h2>
+        <dl>
+          {day ? <div><dt>Focus</dt><dd>{day.focus}</dd></div> : null}
+          {piece.repo ? <div><dt>Repo</dt><dd>{repoUrl ? <a href={repoUrl} rel="noopener">{piece.repo} ↗</a> : piece.repo}</dd></div> : null}
+          {piece.verdict ? <div><dt>Verdict</dt><dd>{RADAR_VERDICT_LABEL[piece.verdict]}</dd></div> : null}
+          {search ? <div><dt>Search</dt><dd>{reachedLine(search)}, {keptLine(search)}</dd></div> : null}
+        </dl>
+        {piece.kind !== 'search' && report ? (
+          <a class="other" href={radarHref(report.id)} data-radar-other="search">
+            <span class="kind">the search behind it</span>
+            <span>{report.title}</span>
+          </a>
+        ) : null}
+        {piece.kind !== 'main' && main ? (
+          <a class="other" href={radarHref(main.id)} data-radar-other="main">
+            <span class="kind">the article it fed</span>
+            <span>{main.title}</span>
+          </a>
+        ) : null}
+      </aside>
+    </div>
+    {day && piece.kind === 'main' ? (
+      <section class="ledger">
+        <h2>What the day kept</h2>
+        <p class="note">Every repo the search kept on {dayLong(day.day)}, scored against the radar's list of interests.</p>
+        <RadarPicks picks={day.picks} />
+      </section>
+    ) : null}
+    {day && piece.kind === 'search' ? (
+      <section class="ledger">
+        <h2>Where it looked</h2>
+        <p class="note">The places the search tried on {dayLong(day.day)}, and what each gave.</p>
+        <RadarSources sources={day.sources} />
+      </section>
+    ) : null}
+    <nav class="pager" aria-label="More from the radar">
+      {newer ? (
+        <a class="newer" href={radarHref(newer.id)}>
+          <span class="dir">← newer</span>
+          <span>{newer.title}</span>
+        </a>
+      ) : <span />}
+      {older ? (
+        <a class="older" href={radarHref(older.id)}>
+          <span class="dir">older →</span>
+          <span>{older.title}</span>
+        </a>
+      ) : null}
+    </nav>
+  </main>
+  <NightFooter />
+</NightPage>
+
+<style>
+  .piece {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-10);
+    padding-top: var(--nt-section-y-tight);
+    padding-bottom: var(--nt-section-y);
+  }
+
+  .back,
+  .meta,
+  .dir,
+  .kind,
+  dt {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-caption);
+    color: var(--nt-ink-muted);
+  }
+
+  .back {
+    align-self: flex-start;
+    color: var(--nt-signal-text);
+  }
+
+  /* The words at the reading measure; the extra width is room between them and the day's facts. */
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, var(--pp-doc-measure)) minmax(0, var(--pp-radar-rail-w));
+    justify-content: space-between;
+    gap: var(--hf-space-10) var(--pp-doc-gap);
+    align-items: start;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-10);
+    min-width: 0;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-5);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hf-space-2) var(--hf-space-4);
+  }
+
+  .cat {
+    color: var(--nt-signal-text);
+  }
+
+  h1 {
+    font-size: var(--nt-fs-h2);
+    line-height: var(--nt-lh-heading);
+    letter-spacing: var(--nt-tracking-heading);
+  }
+
+  .summary {
+    font-size: var(--nt-fs-intro);
+    color: var(--nt-ink-soft);
+  }
+
+  .facts {
+    position: sticky;
+    top: calc(var(--pp-nav-h) + var(--hf-space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-5);
+    padding-left: var(--hf-space-5);
+    border-left: 1px solid var(--nt-rule);
+    font-size: var(--nt-fs-small);
+  }
+
+  .facts h2 {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-meta);
+    font-weight: var(--pp-w-label);
+    color: var(--nt-signal-text);
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-3);
+    margin: 0;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .other {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-1);
+    padding-top: var(--hf-space-4);
+    border-top: 1px solid var(--nt-rule);
+    font-weight: var(--pp-w-heading);
+  }
+
+  .kind {
+    font-weight: var(--pp-w-label);
+  }
+
+  .ledger {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-4);
+    padding-top: var(--hf-space-8);
+    border-top: 1px solid var(--nt-rule);
+  }
+
+  .ledger h2 {
+    font-size: var(--nt-fs-h3);
+    line-height: var(--nt-lh-heading);
+  }
+
+  .note {
+    max-width: var(--pp-doc-measure);
+    color: var(--nt-ink-soft);
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--hf-space-6);
+    padding-top: var(--hf-space-8);
+    border-top: 1px solid var(--nt-rule);
+  }
+
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-1);
+    max-width: 45%;
+    color: var(--nt-ink-2);
+  }
+
+  .older {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .facts {
+      position: static;
+      padding: var(--hf-space-5) 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--nt-rule);
+    }
+  }
+</style>

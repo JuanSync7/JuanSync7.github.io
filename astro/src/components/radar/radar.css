@@ -1,0 +1,408 @@
+/* The repo radar: the commit timeline of days and its cards. Tokens only (--pp-radar-* in
+   styles/tokens/paper.css). The lines and dots are boxes and borders, never a drawing: this is a
+   diagram of words. */
+
+/* The block that holds the list and the rail. It starts at the page column's left edge, clear of the
+   punched strip and the margin line, and runs almost to the window's right edge. */
+.radar-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pp-radar-rail-w);
+  grid-template-areas: 'main rail';
+  column-gap: var(--pp-radar-gap);
+  align-items: start;
+  max-width: var(--pp-radar-max);
+  margin: 0 var(--pp-radar-bleed) 0 var(--pp-edge);
+  padding: var(--hf-space-10) 0 var(--nt-section-y-tight) var(--pp-pad);
+}
+
+html[data-radar-rail] .radar-shell {
+  grid-template-columns: minmax(0, 1fr) var(--pp-radar-tab-w);
+}
+
+.radar-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.radar-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One day: the date, the graph's lanes (the trunk, then one for each branch), the cards. */
+.radar-day,
+.radar-end {
+  --radar-lanes: 1;
+  --radar-x0: calc(var(--pp-radar-date-w) + var(--pp-radar-lane) / 2);
+  --radar-pad: var(--hf-space-4);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--pp-radar-date-w) calc((1 + var(--radar-lanes)) * var(--pp-radar-lane)) minmax(0, 1fr);
+}
+
+/* The trunk: one line through every day. It starts at the first dot and ends on the last. */
+.radar-day::before,
+.radar-end::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--radar-x0) - var(--pp-radar-trunk-w) / 2);
+  width: var(--pp-radar-trunk-w);
+  background: var(--pp-radar-line);
+}
+
+.radar-day:first-child::before {
+  top: var(--pp-radar-dot-y);
+}
+
+.radar-end::before {
+  bottom: auto;
+  height: var(--pp-radar-dot-y);
+}
+
+.radar-date {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--pp-radar-dot-y) - var(--nt-fs-caption) * 0.6);
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-caption);
+  line-height: var(--pp-lh-h2);
+  color: var(--nt-ink-strong);
+}
+
+.radar-year {
+  color: var(--nt-ink-muted);
+}
+
+.radar-dot {
+  position: absolute;
+  top: calc(var(--pp-radar-dot-y) - var(--pp-radar-dot) / 2);
+  left: calc(var(--radar-x0) - var(--pp-radar-dot) / 2);
+  box-sizing: border-box;
+  width: var(--pp-radar-dot);
+  height: var(--pp-radar-dot);
+  border: var(--pp-radar-trunk-w) solid var(--nt-ink-strong);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-ground);
+}
+
+/* The newest day carries the page's one signal. */
+.radar-day[data-radar-head] .radar-dot {
+  border-color: var(--pp-signal);
+  background: var(--pp-signal);
+}
+
+/* A branch: it leaves the trunk at the foot of the day, runs up its lane and joins the trunk at the
+   day's dot. Three borders of one box, so it is as tall as the day. An inner lane forks a step higher
+   than the lane outside it, so two branches never share a line. */
+.radar-fork {
+  position: absolute;
+  top: var(--pp-radar-dot-y);
+  bottom: calc(var(--pp-radar-fork-step) * (1 + var(--radar-inner)));
+  left: var(--radar-x0);
+  width: calc(var(--radar-lane) * var(--pp-radar-lane));
+  border: 1px solid var(--pp-radar-line);
+  border-left: 0;
+  border-radius: 0 var(--pp-radar-turn) var(--pp-radar-turn) 0;
+}
+
+/* A card: transparent, a hairline above it, words on the left and the figure on the right. */
+.radar-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pp-radar-figure-w);
+  grid-template-rows: 1fr auto;
+  column-gap: var(--hf-space-6);
+  min-height: var(--pp-radar-card-h);
+  box-sizing: border-box;
+  padding: var(--radar-pad, var(--hf-space-4)) 0 var(--radar-pad, var(--hf-space-4)) var(--radar-pad, var(--hf-space-4));
+  border-top: 1px solid var(--nt-rule);
+}
+
+/* A day whose article the filters hide: its branch cards alone. */
+.radar-card-bare {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.radar-card-bare .radar-branches {
+  grid-row: 1;
+  margin-top: var(--hf-space-4);
+}
+
+.radar-card-bare .radar-branch:first-child .radar-branch-link {
+  border-top: 0;
+}
+
+.radar-card-link {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  min-width: 0;
+}
+
+/* The whole card is the one link. */
+.radar-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.paper .radar-card-link:focus-visible {
+  outline: none;
+}
+
+.radar-card-link:focus-visible::after {
+  outline: var(--hf-focus-w) solid var(--pp-signal);
+  outline-offset: calc(-1 * var(--hf-focus-w));
+}
+
+.radar-meta,
+.radar-tags,
+.radar-branch-note,
+.radar-end-label,
+.radar-note {
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-caption);
+  color: var(--nt-ink-muted);
+}
+
+.radar-meta,
+.radar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hf-space-4);
+  line-height: var(--pp-lh-lead);
+}
+
+.radar-repo {
+  color: var(--nt-ink);
+}
+
+.radar-cat {
+  color: var(--nt-signal-text);
+}
+
+.radar-title {
+  font-family: var(--nt-display);
+  font-size: var(--nt-fs-h4);
+  font-weight: var(--pp-w-heading);
+  line-height: var(--pp-lh-h2);
+  letter-spacing: var(--nt-tracking-heading);
+  color: var(--nt-ink-strong);
+  transition: color var(--nt-dur-hover) var(--nt-ease-out);
+}
+
+.radar-card-link:hover .radar-title,
+.radar-branch-link:hover .radar-branch-title {
+  color: var(--nt-signal-text);
+}
+
+.radar-summary {
+  font-size: var(--nt-fs-ui);
+  line-height: var(--pp-lh-lead);
+  color: var(--nt-ink-soft);
+}
+
+.radar-figure {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
+  width: var(--pp-radar-figure-w);
+  aspect-ratio: var(--pp-radar-figure-ratio);
+  pointer-events: none;
+}
+
+/* The branch cards sit under the article's words, above the card's link. */
+.radar-branches {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: var(--hf-z-content);
+  margin: var(--hf-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.radar-branch {
+  position: relative;
+}
+
+/* The branch's dot, on its lane, level with its row. */
+.radar-branch::before {
+  content: '';
+  position: absolute;
+  top: calc((var(--pp-radar-branch-h) - var(--pp-radar-dot-branch)) / 2);
+  left: calc(
+    -1 * ((var(--radar-lanes) - var(--radar-lane) + 0.5) * var(--pp-radar-lane) + var(--radar-pad)) -
+      var(--pp-radar-dot-branch) / 2
+  );
+  box-sizing: border-box;
+  width: var(--pp-radar-dot-branch);
+  height: var(--pp-radar-dot-branch);
+  border: 1px solid var(--nt-ink-strong);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-ground);
+}
+
+.radar-branch-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--hf-space-3);
+  min-height: var(--pp-radar-branch-h);
+  box-sizing: border-box;
+  padding: var(--hf-space-2) 0;
+  border-top: 1px dashed var(--nt-rule);
+}
+
+.radar-branch-title {
+  font-size: var(--nt-fs-small);
+  font-weight: var(--pp-w-heading);
+  color: var(--nt-ink-strong);
+  transition: color var(--nt-dur-hover) var(--nt-ease-out);
+}
+
+/* The end of the trunk: the dot it starts from, or the place where older days are added. */
+.radar-end {
+  min-height: var(--nt-hit);
+}
+
+.radar-end .radar-dot {
+  border-color: var(--pp-radar-line);
+}
+
+.radar-end-label {
+  grid-column: 3;
+  padding: calc(var(--pp-radar-dot-y) - var(--nt-fs-caption) * 0.6) 0 0 var(--radar-pad);
+  border-top: 1px solid var(--nt-rule);
+  line-height: var(--pp-lh-h2);
+}
+
+.radar-note,
+.radar-empty {
+  margin: 0 0 var(--hf-space-4);
+}
+
+.radar-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-space-4);
+  padding: var(--hf-space-8) 0;
+  color: var(--nt-ink-soft);
+}
+
+.radar-empty button {
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-4);
+  border: 1px solid var(--nt-line-2);
+  border-radius: 0;
+  background: var(--pp-ground);
+  color: var(--nt-signal-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The simple view: no figures and no summaries, so the rows close up into a list to scan. */
+html[data-radar-simple] .radar-card {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  padding: var(--hf-space-3) var(--radar-pad, var(--hf-space-4));
+}
+
+html[data-radar-simple] .radar-card-link {
+  gap: var(--hf-space-1);
+}
+
+html[data-radar-simple] .radar-title {
+  font-size: var(--nt-fs-intro);
+}
+
+html[data-radar-simple] :is(.radar-figure, .radar-summary) {
+  display: none;
+}
+
+/* Motion off: nothing on the page moves. Figures are held at their rest frame by the island. */
+html[data-radar-motion] *,
+html[data-radar-motion] *::before,
+html[data-radar-motion] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Beside the day's date, the card's own date would say it twice. */
+.radar-day .radar-card-date {
+  display: none;
+}
+
+/* The rail moves above the list (radar-rail.css), and the block sits in the page column. */
+@media (max-width: 1199px) {
+  .radar-shell,
+  html[data-radar-rail] .radar-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'rail' 'main';
+    row-gap: var(--hf-space-6);
+    margin-right: var(--pp-edge);
+    padding-right: var(--pp-pad);
+  }
+}
+
+/* A phone: the date is a line above its card, still beside the day's dot, and the figure leads the card. */
+@media (max-width: 719px) {
+  .radar-day,
+  .radar-end {
+    --radar-x0: calc(var(--pp-radar-lane) / 2);
+    --radar-pad: var(--hf-space-2);
+    grid-template-columns: calc((1 + var(--radar-lanes)) * var(--pp-radar-lane)) minmax(0, 1fr);
+  }
+
+  .radar-date {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row;
+    gap: var(--hf-space-2);
+    padding-left: var(--radar-pad);
+    border-top: 1px solid var(--nt-rule);
+  }
+
+  .radar-graph {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .radar-end-label {
+    grid-column: 2;
+  }
+
+  .radar-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: var(--hf-space-3);
+  }
+
+  /* On the timeline the hairline is above the date, so the card under it has none. */
+  .radar-day > .radar-card {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: var(--hf-space-2);
+    border-top: 0;
+  }
+
+  .radar-card-link,
+  .radar-branches {
+    grid-row: auto;
+  }
+
+  .radar-figure {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: 100%;
+    max-width: var(--pp-radar-figure-w);
+  }
+}

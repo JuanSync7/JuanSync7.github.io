@@ -1,0 +1,92 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import RadarHero from '../../components/radar/RadarHero.astro';
+import RadarTimeline from '../../components/radar/RadarTimeline';
+import { RADAR_DESCRIPTION, RADAR_KIND_LABEL } from '../../components/radar/copy';
+import { RADAR_KEYS } from '../../components/radar/prefs';
+import { dayLong, piecesOf, toRows } from '../../components/radar/rows';
+import { RADAR_FIRST, RADAR_INDEX_ATTR } from '../../components/radar/types';
+import taxonomy from '../../config/lesson-taxonomy.json';
+import { RADAR, radarHref } from '../../data/radar';
+import { radarTimeline } from '../../data/radar-pieces';
+
+// The radar: a commit timeline of days, newest first. The page draws the first days itself and carries
+// one index of every day (the JSON script below) for its island, which adds the older days as the
+// reader scrolls and filters them. Without script the first days and a plain list of every piece remain.
+const rows = toRows(await radarTimeline());
+const pieces = rows.flatMap(piecesOf);
+const used = new Set(pieces.flatMap((piece) => [piece.category, ...piece.tags]));
+const named = (list: { id: string; label: string }[]) => Object.fromEntries(list.filter((item) => used.has(item.id)).map((item) => [item.id, item.label]));
+const labels = { categories: named(taxonomy.categories), tags: named(taxonomy.tags) };
+// A JSON script ends at the first "</", so "<" is written as its escape.
+const index = JSON.stringify(rows).replace(/</g, '\\u003c');
+// Before first paint: the reader's kept settings, where the CSS reads them (components/radar/prefs.ts).
+const prepaint = `try{var d=document.documentElement,s=localStorage;` +
+  `if(s.getItem('${RADAR_KEYS.rail[0]}')==='${RADAR_KEYS.rail[1]}')d.setAttribute('data-radar-rail','min');` +
+  `if(s.getItem('${RADAR_KEYS.motion[0]}')==='${RADAR_KEYS.motion[1]}'||matchMedia('(prefers-reduced-motion: reduce)').matches)d.setAttribute('data-radar-motion','off');` +
+  `if(s.getItem('${RADAR_KEYS.simple[0]}')==='${RADAR_KEYS.simple[1]}')d.setAttribute('data-radar-simple','on')}catch(e){}`;
+---
+
+<NightPage title={`${RADAR.label} · Juan Kok`} description={RADAR_DESCRIPTION}>
+  <NightNav current="blog" />
+  <main>
+    <RadarHero days={rows.length} pieces={pieces.length} since={rows[rows.length - 1]?.day} />
+    <script is:inline set:html={prepaint} />
+    <script is:inline type="application/json" {...{ [RADAR_INDEX_ATTR]: '' }} set:html={index} />
+    <RadarTimeline client:load initial={rows.slice(0, RADAR_FIRST)} days={rows.length} labels={labels} />
+    <noscript>
+      <style>
+        .radar-shell {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: 'main';
+        }
+      </style>
+      <section class="nt-wrap radar-plain">
+        <h2>Every write-up</h2>
+        <ul>
+          {pieces.map((piece) => (
+            <li>
+              <a href={radarHref(piece.id)}>{piece.title}</a>
+              <span>{dayLong(piece.day)} · {RADAR_KIND_LABEL[piece.kind]}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </noscript>
+  </main>
+  <NightFooter />
+</NightPage>
+
+<style is:global>
+  .radar-plain {
+    padding-bottom: var(--nt-section-y-tight);
+  }
+
+  .radar-plain h2 {
+    margin-bottom: var(--hf-space-4);
+    font-size: var(--nt-fs-h4);
+  }
+
+  .radar-plain ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .radar-plain li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--hf-space-4);
+  }
+
+  .radar-plain span {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-caption);
+    color: var(--nt-ink-muted);
+  }
+</style>

@@ -187,6 +187,19 @@ time, and refuses (never repairs) a field it does not know, markup, or an empty 
 `playbooks:selftest` (in `npm run check`) proves each refusal. CI never reads the vault. The page's search
 filters on the words a card shows (`src/components/playbooks/match.ts`); `playbooks:search:selftest` holds it.
 
+## Repo radar
+
+The daily repo write-ups are owned by the experience vault, not here: its `_scripts/repo_radar.py` kernel,
+the pieces in `Site/Radar/` and the day ledgers in `Notes/Research/Repo radar/Days/` (procedure:
+`Notes/Protocols/Repo radar.md`). This repo only serves the view. `npm run radar:sync -- --vault <vault>`
+compares, `--write` writes `src/content/radar/<id>.md` (each day's main article, its search report and any
+further articles) and `src/data/radar/ledger.json`; never edit those by hand. Pages: `/radar/` (the commit
+timeline: one trunk, the search report as a branch that leaves and rejoins each day) and `/radar/<id>/`;
+the blog's `#radar` section shows the latest day. Links are built with `radarHref` (`src/data/radar.ts`).
+`radar:selftest` and `radar:check` are in `npm run check`; `radar:pages` runs after the build in CI, and
+`npm run radar:page -- --url=<served build>` is the browser check (figures only near the window, filters,
+settings, both sizes). Old `/trackers/releases/repo-radar/*` addresses forward (`src/data/radar-legacy.json`).
+
 ## Writing lessons
 
 Before generating, backfilling or editing a lesson, read the experience vault's

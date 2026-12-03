@@ -1,0 +1,1726 @@
+{
+  "schema": "radar-public/1",
+  "days": [
+    {
+      "day": "2026-11-21",
+      "focus": "inference and site tooling",
+      "main": "2026-11-21-trnrt",
+      "search": "2026-11-21-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 6,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "console.dev",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "RunanywhereAI/trnrt",
+          "url": "https://github.com/RunanywhereAI/trnrt",
+          "what": "An open inference engine that serves one large open model on a single AWS Trainium2 machine through an OpenAI-compatible API.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1658,
+          "lastActivity": "2026-11-21",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Serving on non-GPU silicon with a stated equivalence check and real cost figures; one model and one instance type only, so reading not adopting.",
+          "verdict": "study",
+          "caution": "The serve container runs privileged with host networking. Benchmarks are the project's own, measured on an earlier build. Stars measure attention, not quality.",
+          "featured": true
+        },
+        {
+          "repo": "jmaczan/tiny-vllm",
+          "url": "https://github.com/jmaczan/tiny-vllm",
+          "what": "A teaching-sized LLM inference engine in C++ and CUDA that rebuilds the core ideas of vLLM.",
+          "language": "C++",
+          "license": "Apache-2.0",
+          "stars": 1207,
+          "lastActivity": "2026-11-15",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "Explains the mechanisms behind the serving settings the radar's profile covers, in code small enough to read end to end.",
+          "verdict": "study",
+          "featured": false
+        },
+        {
+          "repo": "obsidianmd/pele",
+          "url": "https://github.com/obsidianmd/pele",
+          "what": "A fast renderer for Mermaid diagrams from the Obsidian team.",
+          "language": "TypeScript",
+          "license": "unconfirmed",
+          "stars": 4679,
+          "lastActivity": "2026-10-31",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "Diagram tooling is a profile area, so a faster Mermaid renderer that may run without a browser is worth a look.",
+          "verdict": "study",
+          "caution": "GitHub reports no recognised licence (NOASSERTION). Read the licence file before any use.",
+          "featured": false
+        },
+        {
+          "repo": "ddkbs/sketchy",
+          "url": "https://github.com/ddkbs/sketchy",
+          "what": "A layout engine for AI-drawn diagrams: the model names the boxes and links, the engine places them, in a hand-drawn style.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 496,
+          "lastActivity": "2026-11-13",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "Splitting what to draw from where it goes matches the profile's preference for layout rules in code rather than in prompts.",
+          "verdict": "study",
+          "caution": "Ships as an installable agent tool. Treat it as code that needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "sybil-solutions/inference-optimisation-skill",
+          "url": "https://github.com/sybil-solutions/inference-optimisation-skill",
+          "what": "An agent skill that tunes local LLM serving speed by trying one change at a time against a measured control.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1933,
+          "lastActivity": "2026-11-16",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "The control, candidate, control loop is a disciplined way to tune serving, but the repo is days old.",
+          "verdict": "watch",
+          "caution": "Installable skill: read SKILL.md and its scripts before running anything. Stars measure attention, not quality.",
+          "featured": false
+        },
+        {
+          "repo": "lightseekorg/tokenspeed",
+          "url": "https://github.com/lightseekorg/tokenspeed",
+          "what": "An LLM inference engine built around a state-machine scheduler and a registry of kernels.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 2950,
+          "lastActivity": "2026-11-22",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The scheduler design is worth reading for how typed resource ownership could look in an orchestrator.",
+          "verdict": "study",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-11-22",
+      "focus": "follow-up",
+      "main": "2026-11-22-rust-anything",
+      "search": "2026-11-22-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 7,
+          "picks": 7
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "erkamyaman/rust-anything",
+          "url": "https://github.com/erkamyaman/rust-anything",
+          "what": "A tool that records what an app does, lets a coding agent rewrite it in Rust piece by piece, and replays the recording to prove each piece behaves the same.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 7913,
+          "lastActivity": "2026-11-22",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The agent writes the port, but deterministic record, diff and gate steps decide when it is done, the kind of bounded agent the profile asks for.",
+          "verdict": "study",
+          "caution": "Created six days before this run, with most of its stars in that week. Speed and parity figures are the project's own. Its setup command writes into agent config folders in your home directory.",
+          "featured": true
+        },
+        {
+          "repo": "alexeyw/lot-map",
+          "url": "https://github.com/alexeyw/lot-map",
+          "what": "A live map beside Claude Code that shows tool calls, hooks, skills and subagents as they run, locally.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 1126,
+          "lastActivity": "2026-11-22",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "Seeing which skill or hook actually fired is the visibility the profile asks for in agents that must fire reliably.",
+          "verdict": "study",
+          "caution": "It sees every tool call, so read what it hooks into before installing.",
+          "featured": false
+        },
+        {
+          "repo": "janestreet/agent_skills",
+          "url": "https://github.com/janestreet/agent_skills",
+          "what": "A published set of agent skills from a large engineering firm.",
+          "language": "unconfirmed",
+          "license": "MIT",
+          "stars": 10652,
+          "lastActivity": "2026-11-17",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "A real firm's skill wording is a useful comparison for writing skill triggers.",
+          "verdict": "study",
+          "caution": "Stars measure attention, not quality.",
+          "featured": false
+        },
+        {
+          "repo": "Dodaios/ste80-humanizer",
+          "url": "https://github.com/Dodaios/ste80-humanizer",
+          "what": "An agent skill that rewrites text toward Simplified Technical English and strips common AI tells.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1078,
+          "lastActivity": "2026-11-18",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Its list of tells could be compared with written style rules, and some may be checkable by script.",
+          "verdict": "study",
+          "featured": false
+        },
+        {
+          "repo": "shanselman/gputaskman",
+          "url": "https://github.com/shanselman/gputaskman",
+          "what": "A terminal task manager for GPUs that shows per-process memory and KV-cache use.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3694,
+          "lastActivity": "2026-11-21",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Useful-looking for watching inference servers, but only the top of the README was read.",
+          "verdict": "watch",
+          "featured": false
+        },
+        {
+          "repo": "NiazMorshed2007/reanimate",
+          "url": "https://github.com/NiazMorshed2007/reanimate",
+          "what": "A Claude Code skill that copies an animation frame by frame and claims to prove the copy moves the same.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 2176,
+          "lastActivity": "2026-10-31",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "The proof claim is interesting for site motion work, but the proof step was not read.",
+          "verdict": "watch",
+          "caution": "Claim not verified. Installable skill: review before use.",
+          "featured": false
+        },
+        {
+          "repo": "BigPizzaV3/ClaudeMom",
+          "url": "https://github.com/BigPizzaV3/ClaudeMom",
+          "what": "A patch that unlocks a desktop AI app's features without an account.",
+          "language": "JavaScript",
+          "license": "AGPL-3.0",
+          "stars": 681,
+          "lastActivity": "2026-11-22",
+          "area": "outside profile",
+          "fit": 0,
+          "fitWhy": "Not recommended: it works around a platform's account rules.",
+          "verdict": "skip",
+          "caution": "Not recommended. It bypasses a platform's rules.",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-11-23",
+      "focus": "agent skills and playbooks",
+      "main": "2026-11-23-skillevaluator",
+      "search": "2026-11-23-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 7,
+          "picks": 7
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github topic pages",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "NVIDIA/SkillEvaluator",
+          "url": "https://github.com/NVIDIA/SkillEvaluator",
+          "what": "A command-line tool and CI template that checks agent skills in three tiers: static checks with no model key, overlap detection, and live agent runs with and without the skill.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 4607,
+          "lastActivity": "2026-11-26",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "Its first tier is deterministic and keyless, the way the profile wants skill checks to work, and it targets skills that must load and fire.",
+          "verdict": "use",
+          "caution": "Its own docs call it experimental with no support guarantee. The live tier sends work to a hosted model provider and can cost money.",
+          "featured": true
+        },
+        {
+          "repo": "NVIDIA/SkillSpector",
+          "url": "https://github.com/NVIDIA/SkillSpector",
+          "what": "A security scanner for agent skills that looks for malicious patterns, prompt injection, data exfiltration and supply-chain risks before you install them.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 27907,
+          "lastActivity": "2026-11-25",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile treats every installable skill as code to review, and this automates the first pass of that review.",
+          "verdict": "use",
+          "caution": "Check what its dependency checks send to outside services before running it on private skills. Stars measure attention, not quality.",
+          "featured": false
+        },
+        {
+          "repo": "therandomsecurityguy/signet",
+          "url": "https://github.com/therandomsecurityguy/signet",
+          "what": "A registry for agents and skills with lifecycle states and signed, logged publication.",
+          "language": "TypeScript",
+          "license": "BSD-3-Clause",
+          "stars": 228,
+          "lastActivity": "2026-11-27",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Lifecycle states for skills are worth reading, though a server-based registry is more than a solo setup needs.",
+          "verdict": "study",
+          "featured": false
+        },
+        {
+          "repo": "benchflow-ai/skillsbench",
+          "url": "https://github.com/benchflow-ai/skillsbench",
+          "what": "A benchmark of tasks that measures whether skills actually help agents.",
+          "language": "PDDL",
+          "license": "Apache-2.0",
+          "stars": 1939,
+          "lastActivity": "2026-11-24",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Its task folders show what a checkable outcome for a skill can look like.",
+          "verdict": "study",
+          "featured": false
+        },
+        {
+          "repo": "EL4CTEO/fast-anything",
+          "url": "https://github.com/EL4CTEO/fast-anything",
+          "what": "A tool that profiles an app and ports only its hot functions to Rust, checked against recorded calls.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 4417,
+          "lastActivity": "2026-11-27",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The same shape as rust-anything, a few days younger.",
+          "verdict": "watch",
+          "caution": "Very young, with fast star growth. Stars measure attention, not quality.",
+          "featured": false
+        },
+        {
+          "repo": "diego3g/craft",
+          "url": "https://github.com/diego3g/craft",
+          "what": "Design skills that write a design brief and review screens against a design system.",
+          "language": "JavaScript",
+          "license": "unconfirmed",
+          "stars": 520,
+          "lastActivity": "2026-11-23",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "Design review against a system is close to the profile's site work, but the review is prompt-driven.",
+          "verdict": "watch",
+          "caution": "GitHub reports no recognised licence (NOASSERTION). Installable skill: review before use.",
+          "featured": false
+        },
+        {
+          "repo": "pierridotite/mobile-agent-testers",
+          "url": "https://github.com/pierridotite/mobile-agent-testers",
+          "what": "Claude Code agents that test apps on phone simulators in CI.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 2587,
+          "lastActivity": "2026-11-26",
+          "area": "outside profile",
+          "fit": 2,
+          "fitWhy": "Interesting, but mobile apps are outside the profile.",
+          "verdict": "watch",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-11-27",
+      "focus": "chip design",
+      "main": "2026-11-27-silicon-forge",
+      "search": "2026-11-27-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 6,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 2,
+          "picks": 2
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "PundarikakshNTripathi/silicon-forge",
+          "url": "https://github.com/PundarikakshNTripathi/silicon-forge",
+          "what": "An open RTL toolkit where a language model may propose a design but formal proof, equivalence checking and layout on open-source EDA decide whether it is accepted.",
+          "language": "Python",
+          "license": "AGPL-3.0",
+          "stars": 5,
+          "lastActivity": "2026-11-27",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "Chip design is a core profile area, and every gate in its pipeline is a tool verdict rather than a model's opinion.",
+          "verdict": "study",
+          "caution": "A one-person project a week old with five stars. AGPL, with a separate commercial licence offered. Its own results are small samples and it says so.",
+          "featured": true
+        },
+        {
+          "repo": "xyjoey/Veri-Sure",
+          "url": "https://github.com/xyjoey/Veri-Sure",
+          "what": "A research multi-agent system that generates RTL and checks it with simulation, temporal tracing and formal verification.",
+          "language": "SystemVerilog",
+          "license": "unconfirmed",
+          "stars": 32,
+          "lastActivity": "2026-10-26",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "Combines simulation and formal checks around generated RTL, close to how the profile wants an agent bounded in hardware work.",
+          "verdict": "study",
+          "caution": "Research code from a paper. GitHub reports no recognised licence (NOASSERTION).",
+          "featured": false
+        },
+        {
+          "repo": "stable-lab/Pro-V",
+          "url": "https://github.com/stable-lab/Pro-V",
+          "what": "A research multi-agent system that writes Python-based testbenches to verify RTL automatically.",
+          "language": "Python",
+          "license": "none",
+          "stars": 38,
+          "lastActivity": "2025-12-11",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "Agent-written testbenches are worth reading for how they judge their own checks.",
+          "verdict": "study",
+          "caution": "No licence file, so reuse is not permitted by default. Last pushed in December 2025.",
+          "featured": false
+        },
+        {
+          "repo": "DebarghaG/formalkit",
+          "url": "https://github.com/DebarghaG/formalkit",
+          "what": "One interface for language models to call formal tools such as SMT and SAT solvers, model checkers and provers, each in its own container.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-10-31",
+          "area": "outside profile",
+          "fit": 3,
+          "fitWhy": "A uniform, containerised way to hand formal tools to an agent fits the profile's preference for deterministic checks.",
+          "verdict": "study",
+          "caution": "Very young, two stars.",
+          "featured": false
+        },
+        {
+          "repo": "jemkox/agent-riscv",
+          "url": "https://github.com/jemkox/agent-riscv",
+          "what": "A RISC-V CPU that its author says was designed and verified by a local AI agent, with the prompt and progress log published.",
+          "language": "C",
+          "license": "unconfirmed",
+          "stars": 2,
+          "lastActivity": "2026-11-11",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The published prompt and progress log could show how far an agent gets on real RTL, but the claims are the author's.",
+          "verdict": "watch",
+          "caution": "Claims not verified. GitHub reports no recognised licence.",
+          "featured": false
+        },
+        {
+          "repo": "SiliCAD/DV_MCP",
+          "url": "https://github.com/SiliCAD/DV_MCP",
+          "what": "An MCP server that connects AI agents to remote Linux EDA clusters for design and verification.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-10-05",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "Agent access to EDA tools is a real need, but this gives an agent a path into compute clusters.",
+          "verdict": "watch",
+          "caution": "It sits between an agent and remote machines. Review exactly what it can run before connecting it to anything real.",
+          "featured": false
+        },
+        {
+          "repo": "Promise-HIT/digital-ic-design-verification-skills",
+          "url": "https://github.com/Promise-HIT/digital-ic-design-verification-skills",
+          "what": "Agent skills for RTL design, SystemVerilog and UVM verification, written Chinese-first.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-11-25",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "Skills for a core profile area, worth comparing with other ways of writing them.",
+          "verdict": "watch",
+          "caution": "Installable skills: review before use.",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-11-28",
+      "focus": "inference and site tooling",
+      "main": "2026-11-28-open-diagram",
+      "search": "2026-11-28-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 6,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "console.dev",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "lukendeasy/open-diagram",
+          "url": "https://github.com/lukendeasy/open-diagram",
+          "what": "A Python library that lays out architecture diagrams from a short script, measures every label from the font and fails the build with a named list of layout problems.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 430,
+          "lastActivity": "2026-11-25",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "Turns written diagram layout rules into checks that fail the build, close to the profile's diagram work.",
+          "verdict": "study",
+          "caution": "Ten days old. Its comparison with other tools is its own. Installable MCP server and skill: review before use.",
+          "featured": true
+        },
+        {
+          "repo": "alesha-pro/inference-optimization-playbook",
+          "url": "https://github.com/alesha-pro/inference-optimization-playbook",
+          "what": "A public ledger of tested hypotheses for running large mixture-of-experts models fast on consumer GPUs, each with its verdict and measurements.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 118,
+          "lastActivity": "2026-11-26",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "A ledger of hypotheses with verdicts and conditions is a strong evidence trail, even though the hardware is outside the profile.",
+          "verdict": "study",
+          "caution": "All measurements are the author's own, on one rig.",
+          "featured": false
+        },
+        {
+          "repo": "dangxingyu/megakernel-zoo",
+          "url": "https://github.com/dangxingyu/megakernel-zoo",
+          "what": "Model-specific fused GPU kernels for LLM decoding, written by coding agents, behind an OpenAI-compatible server.",
+          "language": "Cuda",
+          "license": "Apache-2.0",
+          "stars": 66,
+          "lastActivity": "2026-11-23",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Shows how far coding agents get on low-level GPU work, with benchmarks to check against.",
+          "verdict": "study",
+          "caution": "Needs H100 or B200 class GPUs. Benchmarks are the project's own.",
+          "featured": false
+        },
+        {
+          "repo": "thu-nics/uni3sim",
+          "url": "https://github.com/thu-nics/uni3sim",
+          "what": "An open simulator for LLM serving at scale.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 147,
+          "lastActivity": "2026-11-24",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Simulating a serving setup before buying hardware could be useful, but how close it gets to real runs is unverified.",
+          "verdict": "watch",
+          "featured": false
+        },
+        {
+          "repo": "enwove/flyx",
+          "url": "https://github.com/enwove/flyx",
+          "what": "A local LLM inference engine shipped as one roughly 50 MB binary with no dependencies.",
+          "language": "C++",
+          "license": "Apache-2.0",
+          "stars": 118,
+          "lastActivity": "2026-11-28",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "A single binary is low upkeep, but it is days old.",
+          "verdict": "watch",
+          "caution": "Very young. Claims not verified.",
+          "featured": false
+        },
+        {
+          "repo": "jakubkrehel/outtrue",
+          "url": "https://github.com/jakubkrehel/outtrue",
+          "what": "Oxlint rules that keep React code on a design system, with each error naming its fix.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 97,
+          "lastActivity": "2026-11-27",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 2,
+          "fitWhy": "The idea matches design-token rules, but it reads Tailwind class names, and this site uses plain CSS variables.",
+          "verdict": "skip",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-11-29",
+      "focus": "follow-up",
+      "main": "2026-11-29-briefcheck",
+      "search": "2026-11-29-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 6,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "yulongwu-x/BriefCheck",
+          "url": "https://github.com/yulongwu-x/BriefCheck",
+          "what": "A zero-dependency command-line tool, Claude Code hook, MCP server and GitHub Action that checks every file-and-line citation in an AI code review against the real diff.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 21,
+          "lastActivity": "2026-11-29",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "A deterministic check on an agent's claims, run where the agent works, is the kind of guard the profile asks for around reviewer agents.",
+          "verdict": "study",
+          "caution": "A week old. The full review mode sends the issue and diff to a model provider. The citation check itself needs no model.",
+          "featured": true
+        },
+        {
+          "repo": "axelered/papyrus",
+          "url": "https://github.com/axelered/papyrus",
+          "what": "A self-hosted Docker service that converts PDFs, Office files, web pages and images to Markdown or chunks behind one API, with optional OCR on your own GPUs.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 70,
+          "lastActivity": "2026-11-28",
+          "area": "RAG and document ingestion",
+          "fit": 4,
+          "fitWhy": "Document to Markdown quality is a profile area, and keeping parsing in one isolated service is a design worth reading.",
+          "verdict": "study",
+          "caution": "Two weeks old. Mistral OCR, if chosen, sends page images outside your network.",
+          "featured": false
+        },
+        {
+          "repo": "kd-011/dossier-scribe",
+          "url": "https://github.com/kd-011/dossier-scribe",
+          "what": "A command-line tool where each claim in your docs cites the file it came from, and a check names the sentences to recheck when those files change.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-11-22",
+          "area": "RAG and document ingestion",
+          "fit": 4,
+          "fitWhy": "Per-claim documentation drift with a cited source is close to the profile's interest in tying evidence to notes.",
+          "verdict": "watch",
+          "caution": "One star and very new. Stars measure attention, not quality.",
+          "featured": false
+        },
+        {
+          "repo": "TarcisioPhilips/doc-lag",
+          "url": "https://github.com/TarcisioPhilips/doc-lag",
+          "what": "A local command-line tool that flags documentation made stale by a pull request's code changes.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-11-24",
+          "area": "RAG and document ingestion",
+          "fit": 3,
+          "fitWhy": "Another take on documentation drift, worth comparing with the per-claim approach.",
+          "verdict": "watch",
+          "caution": "Very new.",
+          "featured": false
+        },
+        {
+          "repo": "JimLiu/open-artifact",
+          "url": "https://github.com/JimLiu/open-artifact",
+          "what": "Agent-made artifacts such as slides and UI designs, saved locally as plain files you can edit, comment on and export.",
+          "language": "TypeScript",
+          "license": "Apache-2.0",
+          "stars": 749,
+          "lastActivity": "2026-11-29",
+          "area": "outside profile",
+          "fit": 2,
+          "fitWhy": "Local plain files are a good instinct, but it overlaps existing artifact tools.",
+          "verdict": "skip",
+          "featured": false
+        },
+        {
+          "repo": "DeadInternetStudios/100x-engineer-skill",
+          "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+          "what": "An agent skill that claims to turn prompts into formally verified, production-ready code.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 1907,
+          "lastActivity": "2026-11-28",
+          "area": "Coding-agent ecosystem",
+          "fit": 1,
+          "fitWhy": "Not recommended: its central claim cannot be verified from the repo.",
+          "verdict": "skip",
+          "caution": "Not recommended. The claim of formally verified, production-ready output is unverifiable. Stars measure attention, not quality.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "RunanywhereAI/trnrt",
+          "note": "2026-11-29 follow-up: release 0.2.0 adds agent-facing APIs and H100/H200 comparisons. Its own device check of that release had not been run."
+        },
+        {
+          "repo": "erkamyaman/rust-anything",
+          "note": "2026-11-29 follow-up: version 5, now dual licensed MIT OR Apache-2.0."
+        }
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "focus": "agent skills and playbooks",
+      "main": "2026-11-30-safe-anything",
+      "search": "2026-11-30-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 5,
+          "picks": 5
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "erkamyaman/safe-anything",
+          "url": "https://github.com/erkamyaman/safe-anything",
+          "what": "A local, rule-based security scanner in Rust for code, secrets, config, dependencies and the files that set what a coding agent may do.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 890,
+          "lastActivity": "2026-11-29",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "It checks agent settings, hooks, MCP servers and skills with fixed rules and no model, the shape the profile wants of a security gate.",
+          "verdict": "study",
+          "caution": "Eight days old. Its measurements are its own. The dependency check sends package names and versions to OSV.dev unless run offline.",
+          "featured": true
+        },
+        {
+          "repo": "Moh4696/inkworks-skill",
+          "url": "https://github.com/Moh4696/inkworks-skill",
+          "what": "An agent skill that builds interactive three.js how-it-works pages styled as engineering drawings, driven by one angle so every motion stays in step.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 665,
+          "lastActivity": "2026-11-25",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "Engineering-drawing pages for explaining machines sit close to the profile's drawing and figure work.",
+          "verdict": "study",
+          "caution": "Installable skill: review before use.",
+          "featured": false
+        },
+        {
+          "repo": "YusufSizmaz/bekci",
+          "url": "https://github.com/YusufSizmaz/bekci",
+          "what": "An offline scanner for skills, plugins, MCP servers, hooks and permissions, looking for prompt injection and credential theft.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-11-23",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Another skill-security scanner to compare with the others the radar has seen.",
+          "verdict": "watch",
+          "caution": "Very new, three stars.",
+          "featured": false
+        },
+        {
+          "repo": "B1MAS/agent-sentry",
+          "url": "https://github.com/B1MAS/agent-sentry",
+          "what": "A local-first scanner and policy gate for agent skills, MCP configurations, prompts and hooks.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 15,
+          "lastActivity": "2026-11-16",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Same ground as the other skill scanners, with a policy gate on top.",
+          "verdict": "watch",
+          "caution": "Very new.",
+          "featured": false
+        },
+        {
+          "repo": "tornikeo/declaude",
+          "url": "https://github.com/tornikeo/declaude",
+          "what": "An agent skill and read-only script that audits repos and agent configs for rules, denials and overrides it says one model family planted.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 64,
+          "lastActivity": "2026-11-28",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 1,
+          "fitWhy": "Not recommended: its central claims about deliberate sabotage cannot be checked from the repo.",
+          "verdict": "skip",
+          "caution": "Not recommended. Its claims are not backed by evidence in the repo, and it has no tests.",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-12-01",
+      "focus": "memory, knowledge graphs and RAG",
+      "main": "2026-12-01-diderot",
+      "search": "2026-12-01-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 5,
+          "picks": 5
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "huggingface.co/papers",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "bluesky-social/diderot",
+          "url": "https://github.com/bluesky-social/diderot",
+          "what": "A self-hosted server that ingests Slack, Discord, coding-agent sessions, Notion, Linear, Zendesk and Markdown folders into one store and answers questions with citations, in Slack and over MCP.",
+          "language": "Go",
+          "license": "MIT OR Apache-2.0",
+          "stars": 60,
+          "lastActivity": "2026-11-30",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "A team knowledge layer that treats coding-agent sessions as a source and enforces who may see what is close to the profile's knowledge work.",
+          "verdict": "study",
+          "caution": "Under active development with no compatibility promise between versions. Answers send the question and the text they read to the chosen model provider.",
+          "featured": true
+        },
+        {
+          "repo": "mvplab-ai/agentdream",
+          "url": "https://github.com/mvplab-ai/agentdream",
+          "what": "A local tool that reads an agent's memory notes and recent transcripts and proposes a cleaned-up store, with each correction cited to the transcript lines behind it, for you to accept or reject.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 33,
+          "lastActivity": "2026-11-30",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "Memory consolidation that cites its evidence and never edits the original until you accept is a design worth reading closely.",
+          "verdict": "study",
+          "caution": "A week old. The model backends send redacted text to the chosen provider. The deterministic backend runs offline.",
+          "featured": false
+        },
+        {
+          "repo": "amkkoussay/Mersad",
+          "url": "https://github.com/amkkoussay/Mersad",
+          "what": "A shared memory hub for agents over MCP, storing facts with two time axes and decisions as first-class records.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 13,
+          "lastActivity": "2026-11-24",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "Treating decisions as records with time is close to the profile's interest in decision records, but it is very young.",
+          "verdict": "watch",
+          "caution": "Very new.",
+          "featured": false
+        },
+        {
+          "repo": "abundantbeing/sourcebook",
+          "url": "https://github.com/abundantbeing/sourcebook",
+          "what": "Source-grounded research notebooks for a desktop agent app, with a claim ledger and checks for contradictions across sources.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 74,
+          "lastActivity": "2026-11-27",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "A claim ledger tied to sources is an interesting idea, but it is built for one desktop app.",
+          "verdict": "watch",
+          "featured": false
+        },
+        {
+          "repo": "yb-zhai/agent-memory",
+          "url": "https://github.com/yb-zhai/agent-memory",
+          "what": "A zero-dependency local memory engine for agents with four recall methods fused together and a visual panel.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 69,
+          "lastActivity": "2026-11-30",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 2,
+          "fitWhy": "Local and dependency-free, but its docs are mainly for one agent app and in Chinese, so only the summary was read.",
+          "verdict": "watch",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-12-02",
+      "focus": "platform plumbing",
+      "main": "2026-12-02-enterplace",
+      "search": "2026-12-02-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 5,
+          "picks": 5
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "eliransu/enterplace",
+          "url": "https://github.com/eliransu/enterplace",
+          "what": "A self-hosted AI gateway in Rust that gives every request a personal key, a policy decision, budgets and guardrails, and a hash-chained audit record before forwarding it to a model provider.",
+          "language": "Rust",
+          "license": "MIT, with a commercial enterprise folder",
+          "stars": 46,
+          "lastActivity": "2026-11-29",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "Per-person keys, budgets and policy as a checked file are the gateway features the profile lists, and it reads a LiteLLM config to migrate.",
+          "verdict": "study",
+          "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Open core: the enterprise folder needs a paid licence key. Two weeks old.",
+          "featured": true
+        },
+        {
+          "repo": "NeuralTrust/TrustGate",
+          "url": "https://github.com/NeuralTrust/TrustGate",
+          "what": "An open-source gateway in Go for LLM, MCP and agent-to-agent traffic, with routing, guardrails and semantic caching.",
+          "language": "Go",
+          "license": "Apache-2.0",
+          "stars": 31,
+          "lastActivity": "2026-12-01",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "Another gateway with guardrails and MCP support, worth comparing on how policy is written.",
+          "verdict": "watch",
+          "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Very new on GitHub.",
+          "featured": false
+        },
+        {
+          "repo": "mhmdsalahsebai/byrgi",
+          "url": "https://github.com/mhmdsalahsebai/byrgi",
+          "what": "Self-hosted infrastructure that deploys open models with vLLM, puts an OpenAI-compatible gateway with per-project keys in front, and runs agents with allowlisted MCP tools.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 23,
+          "lastActivity": "2026-11-29",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "Close to the serving and gateway setup in the profile, but it was created days ago.",
+          "verdict": "watch",
+          "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Very new.",
+          "featured": false
+        },
+        {
+          "repo": "jmmana/sqlguardllm",
+          "url": "https://github.com/jmmana/sqlguardllm",
+          "what": "A policy-based firewall that validates and rewrites SQL written by LLM agents before it runs.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 19,
+          "lastActivity": "2026-12-02",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "A deterministic check between an agent and a database is the right shape, though SQL agents are outside the profile's main areas.",
+          "verdict": "watch",
+          "featured": false
+        },
+        {
+          "repo": "runelay/runelay",
+          "url": "https://github.com/runelay/runelay",
+          "what": "A self-hosted MCP gateway that gives agents one endpoint for accounts, skills and memory.",
+          "language": "TypeScript",
+          "license": "FSL-1.1-MIT",
+          "stars": 32,
+          "lastActivity": "2026-11-30",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 2,
+          "fitWhy": "One MCP endpoint is tidy, but it centralises a lot of access in a young project under a source-available licence.",
+          "verdict": "skip",
+          "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Functional Source License, which becomes MIT later.",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    }
+  ],
+  "catalogue": [
+    {
+      "repo": "RunanywhereAI/trnrt",
+      "url": "https://github.com/RunanywhereAI/trnrt",
+      "what": "An open inference engine that serves one large open model on a single AWS Trainium2 machine through an OpenAI-compatible API.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "jmaczan/tiny-vllm",
+      "url": "https://github.com/jmaczan/tiny-vllm",
+      "what": "A teaching-sized LLM inference engine in C++ and CUDA that rebuilds the core ideas of vLLM.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "obsidianmd/pele",
+      "url": "https://github.com/obsidianmd/pele",
+      "what": "A fast renderer for Mermaid diagrams from the Obsidian team.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "ddkbs/sketchy",
+      "url": "https://github.com/ddkbs/sketchy",
+      "what": "A layout engine for AI-drawn diagrams: the model names the boxes and links, the engine places them, in a hand-drawn style.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "lightseekorg/tokenspeed",
+      "url": "https://github.com/lightseekorg/tokenspeed",
+      "what": "An LLM inference engine built around a state-machine scheduler and a registry of kernels.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "what": "A tool that records what an app does, lets a coding agent rewrite it in Rust piece by piece, and replays the recording to prove each piece behaves the same.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "repo": "alexeyw/lot-map",
+      "url": "https://github.com/alexeyw/lot-map",
+      "what": "A live map beside Claude Code that shows tool calls, hooks, skills and subagents as they run, locally.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "repo": "janestreet/agent_skills",
+      "url": "https://github.com/janestreet/agent_skills",
+      "what": "A published set of agent skills from a large engineering firm.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "repo": "Dodaios/ste80-humanizer",
+      "url": "https://github.com/Dodaios/ste80-humanizer",
+      "what": "An agent skill that rewrites text toward Simplified Technical English and strips common AI tells.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "what": "A command-line tool and CI template that checks agent skills in three tiers: static checks with no model key, overlap detection, and live agent runs with and without the skill.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "use",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "what": "A security scanner for agent skills that looks for malicious patterns, prompt injection, data exfiltration and supply-chain risks before you install them.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "use",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "therandomsecurityguy/signet",
+      "url": "https://github.com/therandomsecurityguy/signet",
+      "what": "A registry for agents and skills with lifecycle states and signed, logged publication.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "benchflow-ai/skillsbench",
+      "url": "https://github.com/benchflow-ai/skillsbench",
+      "what": "A benchmark of tasks that measures whether skills actually help agents.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "PundarikakshNTripathi/silicon-forge",
+      "url": "https://github.com/PundarikakshNTripathi/silicon-forge",
+      "what": "An open RTL toolkit where a language model may propose a design but formal proof, equivalence checking and layout on open-source EDA decide whether it is accepted.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "xyjoey/Veri-Sure",
+      "url": "https://github.com/xyjoey/Veri-Sure",
+      "what": "A research multi-agent system that generates RTL and checks it with simulation, temporal tracing and formal verification.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "stable-lab/Pro-V",
+      "url": "https://github.com/stable-lab/Pro-V",
+      "what": "A research multi-agent system that writes Python-based testbenches to verify RTL automatically.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "DebarghaG/formalkit",
+      "url": "https://github.com/DebarghaG/formalkit",
+      "what": "One interface for language models to call formal tools such as SMT and SAT solvers, model checkers and provers, each in its own container.",
+      "area": "outside profile",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "lukendeasy/open-diagram",
+      "url": "https://github.com/lukendeasy/open-diagram",
+      "what": "A Python library that lays out architecture diagrams from a short script, measures every label from the font and fails the build with a named list of layout problems.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-28"
+    },
+    {
+      "repo": "alesha-pro/inference-optimization-playbook",
+      "url": "https://github.com/alesha-pro/inference-optimization-playbook",
+      "what": "A public ledger of tested hypotheses for running large mixture-of-experts models fast on consumer GPUs, each with its verdict and measurements.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-28"
+    },
+    {
+      "repo": "dangxingyu/megakernel-zoo",
+      "url": "https://github.com/dangxingyu/megakernel-zoo",
+      "what": "Model-specific fused GPU kernels for LLM decoding, written by coding agents, behind an OpenAI-compatible server.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-28"
+    },
+    {
+      "repo": "yulongwu-x/BriefCheck",
+      "url": "https://github.com/yulongwu-x/BriefCheck",
+      "what": "A zero-dependency command-line tool, Claude Code hook, MCP server and GitHub Action that checks every file-and-line citation in an AI code review against the real diff.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-11-29"
+    },
+    {
+      "repo": "axelered/papyrus",
+      "url": "https://github.com/axelered/papyrus",
+      "what": "A self-hosted Docker service that converts PDFs, Office files, web pages and images to Markdown or chunks behind one API, with optional OCR on your own GPUs.",
+      "area": "RAG and document ingestion",
+      "verdict": "study",
+      "firstSeen": "2026-11-29"
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "url": "https://github.com/erkamyaman/safe-anything",
+      "what": "A local, rule-based security scanner in Rust for code, secrets, config, dependencies and the files that set what a coding agent may do.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-30"
+    },
+    {
+      "repo": "Moh4696/inkworks-skill",
+      "url": "https://github.com/Moh4696/inkworks-skill",
+      "what": "An agent skill that builds interactive three.js how-it-works pages styled as engineering drawings, driven by one angle so every motion stays in step.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-30"
+    },
+    {
+      "repo": "bluesky-social/diderot",
+      "url": "https://github.com/bluesky-social/diderot",
+      "what": "A self-hosted server that ingests Slack, Discord, coding-agent sessions, Notion, Linear, Zendesk and Markdown folders into one store and answers questions with citations, in Slack and over MCP.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "repo": "mvplab-ai/agentdream",
+      "url": "https://github.com/mvplab-ai/agentdream",
+      "what": "A local tool that reads an agent's memory notes and recent transcripts and proposes a cleaned-up store, with each correction cited to the transcript lines behind it, for you to accept or reject.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "repo": "eliransu/enterplace",
+      "url": "https://github.com/eliransu/enterplace",
+      "what": "A self-hosted AI gateway in Rust that gives every request a personal key, a policy decision, budgets and guardrails, and a hash-chained audit record before forwarding it to a model provider.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-02"
+    }
+  ],
+  "seen": [
+    {
+      "repo": "RunanywhereAI/trnrt",
+      "day": "2026-11-21"
+    },
+    {
+      "repo": "jmaczan/tiny-vllm",
+      "day": "2026-11-21"
+    },
+    {
+      "repo": "obsidianmd/pele",
+      "day": "2026-11-21"
+    },
+    {
+      "repo": "ddkbs/sketchy",
+      "day": "2026-11-21"
+    },
+    {
+      "repo": "sybil-solutions/inference-optimisation-skill",
+      "day": "2026-11-21"
+    },
+    {
+      "repo": "lightseekorg/tokenspeed",
+      "day": "2026-11-21"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "day": "2026-11-22"
+    },
+    {
+      "repo": "alexeyw/lot-map",
+      "day": "2026-11-22"
+    },
+    {
+      "repo": "janestreet/agent_skills",
+      "day": "2026-11-22"
+    },
+    {
+      "repo": "Dodaios/ste80-humanizer",
+      "day": "2026-11-22"
+    },
+    {
+      "repo": "shanselman/gputaskman",
+      "day": "2026-11-22"
+    },
+    {
+      "repo": "NiazMorshed2007/reanimate",
+      "day": "2026-11-22"
+    },
+    {
+      "repo": "BigPizzaV3/ClaudeMom",
+      "day": "2026-11-22"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "day": "2026-11-23"
+    },
+    {
+      "repo": "NVIDIA/SkillSpector",
+      "day": "2026-11-23"
+    },
+    {
+      "repo": "therandomsecurityguy/signet",
+      "day": "2026-11-23"
+    },
+    {
+      "repo": "benchflow-ai/skillsbench",
+      "day": "2026-11-23"
+    },
+    {
+      "repo": "EL4CTEO/fast-anything",
+      "day": "2026-11-23"
+    },
+    {
+      "repo": "diego3g/craft",
+      "day": "2026-11-23"
+    },
+    {
+      "repo": "pierridotite/mobile-agent-testers",
+      "day": "2026-11-23"
+    },
+    {
+      "repo": "PundarikakshNTripathi/silicon-forge",
+      "day": "2026-11-27"
+    },
+    {
+      "repo": "xyjoey/Veri-Sure",
+      "day": "2026-11-27"
+    },
+    {
+      "repo": "stable-lab/Pro-V",
+      "day": "2026-11-27"
+    },
+    {
+      "repo": "DebarghaG/formalkit",
+      "day": "2026-11-27"
+    },
+    {
+      "repo": "jemkox/agent-riscv",
+      "day": "2026-11-27"
+    },
+    {
+      "repo": "SiliCAD/DV_MCP",
+      "day": "2026-11-27"
+    },
+    {
+      "repo": "Promise-HIT/digital-ic-design-verification-skills",
+      "day": "2026-11-27"
+    },
+    {
+      "repo": "lukendeasy/open-diagram",
+      "day": "2026-11-28"
+    },
+    {
+      "repo": "alesha-pro/inference-optimization-playbook",
+      "day": "2026-11-28"
+    },
+    {
+      "repo": "dangxingyu/megakernel-zoo",
+      "day": "2026-11-28"
+    },
+    {
+      "repo": "thu-nics/uni3sim",
+      "day": "2026-11-28"
+    },
+    {
+      "repo": "enwove/flyx",
+      "day": "2026-11-28"
+    },
+    {
+      "repo": "jakubkrehel/outtrue",
+      "day": "2026-11-28"
+    },
+    {
+      "repo": "yulongwu-x/BriefCheck",
+      "day": "2026-11-29"
+    },
+    {
+      "repo": "axelered/papyrus",
+      "day": "2026-11-29"
+    },
+    {
+      "repo": "kd-011/dossier-scribe",
+      "day": "2026-11-29"
+    },
+    {
+      "repo": "TarcisioPhilips/doc-lag",
+      "day": "2026-11-29"
+    },
+    {
+      "repo": "JimLiu/open-artifact",
+      "day": "2026-11-29"
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "day": "2026-11-29"
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "day": "2026-11-30"
+    },
+    {
+      "repo": "Moh4696/inkworks-skill",
+      "day": "2026-11-30"
+    },
+    {
+      "repo": "YusufSizmaz/bekci",
+      "day": "2026-11-30"
+    },
+    {
+      "repo": "B1MAS/agent-sentry",
+      "day": "2026-11-30"
+    },
+    {
+      "repo": "tornikeo/declaude",
+      "day": "2026-11-30"
+    },
+    {
+      "repo": "bluesky-social/diderot",
+      "day": "2026-12-01"
+    },
+    {
+      "repo": "mvplab-ai/agentdream",
+      "day": "2026-12-01"
+    },
+    {
+      "repo": "amkkoussay/Mersad",
+      "day": "2026-12-01"
+    },
+    {
+      "repo": "abundantbeing/sourcebook",
+      "day": "2026-12-01"
+    },
+    {
+      "repo": "yb-zhai/agent-memory",
+      "day": "2026-12-01"
+    },
+    {
+      "repo": "eliransu/enterplace",
+      "day": "2026-12-02"
+    },
+    {
+      "repo": "NeuralTrust/TrustGate",
+      "day": "2026-12-02"
+    },
+    {
+      "repo": "mhmdsalahsebai/byrgi",
+      "day": "2026-12-02"
+    },
+    {
+      "repo": "jmmana/sqlguardllm",
+      "day": "2026-12-02"
+    },
+    {
+      "repo": "runelay/runelay",
+      "day": "2026-12-02"
+    }
+  ],
+  "featured": [
+    {
+      "repo": "RunanywhereAI/trnrt",
+      "day": "2026-11-21",
+      "id": "2026-11-21-trnrt"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "day": "2026-11-22",
+      "id": "2026-11-22-rust-anything"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "day": "2026-11-23",
+      "id": "2026-11-23-skillevaluator"
+    },
+    {
+      "repo": "PundarikakshNTripathi/silicon-forge",
+      "day": "2026-11-27",
+      "id": "2026-11-27-silicon-forge"
+    },
+    {
+      "repo": "lukendeasy/open-diagram",
+      "day": "2026-11-28",
+      "id": "2026-11-28-open-diagram"
+    },
+    {
+      "repo": "yulongwu-x/BriefCheck",
+      "day": "2026-11-29",
+      "id": "2026-11-29-briefcheck"
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "day": "2026-11-30",
+      "id": "2026-11-30-safe-anything"
+    },
+    {
+      "repo": "bluesky-social/diderot",
+      "day": "2026-12-01",
+      "id": "2026-12-01-diderot"
+    },
+    {
+      "repo": "eliransu/enterplace",
+      "day": "2026-12-02",
+      "id": "2026-12-02-enterplace"
+    }
+  ]
+}

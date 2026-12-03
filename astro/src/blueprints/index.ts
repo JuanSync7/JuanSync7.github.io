@@ -8,6 +8,7 @@ import { PAPER_FOOTER } from './paper-footer';
 import { PAPER_NAV } from './paper-nav';
 import { PIXEL_BUTTON } from './pixel-button';
 import { PRESENTATION } from './presentation';
+import { RADAR } from './radar';
 import { SECTION_HEAD } from './section-head';
 import { PAPER_DIALOG } from './paper-dialog';
 import { STICKER } from './sticker';
@@ -35,6 +36,7 @@ export const ALL: Blueprint[] = [
   VAULT_GUIDE,
   TRACKER,
   LAB,
+  RADAR,
 ];
 export const BLUEPRINTS: Record<string, Blueprint> = Object.fromEntries(ALL.map((b) => [b.id, b]));
 export type { Blueprint, Measure, Part, Size, Sizing } from './types';

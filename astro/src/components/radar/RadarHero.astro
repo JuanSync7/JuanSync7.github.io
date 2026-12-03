@@ -1,0 +1,117 @@
+---
+// The top of the radar page: what the radar is, in one line, and how much of it there is. The ink
+// mountains run behind the words, right of the notepad's margin line (as the blog's hero does). On a
+// phone there is no room beside the words, so the mountains become a band below them.
+import RadarHeroFigure from './RadarHeroFigure';
+import { RADAR_HERO } from './copy';
+import { dayLong } from './rows';
+
+export interface Props {
+  days: number;
+  pieces: number;
+  /** The first run day, `YYYY-MM-DD`. */
+  since?: string;
+}
+
+const { days, pieces, since } = Astro.props;
+const counts = [`${days} ${days === 1 ? 'day' : 'days'}`, `${pieces} write-ups`, ...(since ? [`since ${dayLong(since)}`] : [])];
+---
+
+<section class="radar-hero">
+  <div class="field" aria-hidden="true">
+    <RadarHeroFigure client:load />
+  </div>
+  <div class="fade" aria-hidden="true"></div>
+  <div class="nt-wrap copy">
+    <p class="eyebrow">{RADAR_HERO.eyebrow}</p>
+    <h1>{RADAR_HERO.title}</h1>
+    <p class="lead">{RADAR_HERO.lead}</p>
+    <p class="counts" data-radar-counts>{counts.join(' · ')}</p>
+  </div>
+</section>
+
+<style>
+  .radar-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--pp-radar-hero-h);
+    overflow: hidden;
+    border-bottom: 1px solid var(--nt-rule);
+  }
+
+  .field,
+  .fade {
+    position: absolute;
+    inset: 0 0 0 calc(var(--pp-margin-x) + var(--hf-space-2));
+  }
+
+  .fade {
+    background: var(--nt-grad-fade-left);
+    pointer-events: none;
+  }
+
+  .copy {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-3);
+    padding-top: var(--hf-space-10);
+    padding-bottom: var(--hf-space-10);
+    pointer-events: none;
+  }
+
+  .eyebrow,
+  .counts {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-meta);
+  }
+
+  .eyebrow {
+    color: var(--nt-signal-text);
+  }
+
+  h1 {
+    font-size: var(--nt-fs-h2);
+    line-height: var(--nt-lh-heading);
+    letter-spacing: var(--nt-tracking-heading);
+  }
+
+  .lead {
+    max-width: var(--nt-measure);
+    font-size: var(--nt-fs-intro);
+    color: var(--nt-ink-soft);
+  }
+
+  .counts {
+    color: var(--nt-ink-muted);
+  }
+
+  /* A media query cannot read a token: 719px is the phone width radar.css uses too. */
+  @media (max-width: 719px) {
+    .radar-hero {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .copy {
+      order: 0;
+      padding-bottom: var(--hf-space-4);
+    }
+
+    .field {
+      position: relative;
+      order: 1;
+      inset: auto;
+      height: var(--pp-radar-hero-band-h);
+      margin-left: calc(var(--pp-margin-x) + var(--hf-space-2));
+    }
+
+    /* The simple view draws no figure, so it keeps no empty band. */
+    .fade,
+    :global(html[data-radar-simple]) .field {
+      display: none;
+    }
+  }
+</style>
