@@ -30,6 +30,8 @@ export interface BinderBox {
   h: number;
   /** Which of the three spine fills it takes. */
   fill: 'a' | 'b' | 'c';
+  /** The title as the spine kernel set it, line by line (spine.ts). */
+  lines: string[];
 }
 
 /** The opening, step by step. Idle is the shelf; show is the paper open on the desk. Return

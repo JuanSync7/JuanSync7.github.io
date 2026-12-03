@@ -1,0 +1,152 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import FigurePlate from '../../components/ui/FigurePlate';
+import { plate } from '../../figures/plates/registry';
+import { playbookHref } from '../../data/playbooks';
+import '../../styles/lab-style.css';
+
+const card = plate('lab-pen-and-ink');
+const playbook = playbookHref('pen_and_ink');
+const [w, h] = card.size;
+
+const style = [
+  {
+    title: 'One light sets every tone',
+    body: 'Each face gets a tone from the way it turns to a single light, mostly from above. The tone decides everything else, so no spacing is ever picked by hand.',
+  },
+  {
+    title: 'Spacing, shade and weight follow the tone',
+    body: 'A lit face stays bare paper. As a face turns away, its strokes get closer together, darker and a little heavier, and the darkest pockets take a second, crossing direction.',
+  },
+  {
+    title: 'Each face is graded, not flat',
+    body: 'Strokes darken toward the edge where one part meets another, stop short of an edge that faces the light, and taper where the pen lifts off. That thin bare strip is what makes an edge read as turned.',
+  },
+  {
+    title: 'Strokes follow the form',
+    body: 'Flat faces are hatched along one of their own edges. Round parts, like a fan rim or a hub, get strokes that wrap around them and bunch up where the surface turns away.',
+  },
+  {
+    title: 'Ink from the palette',
+    body: "The strokes blend from the palette's soft ink to its strong ink, each one a touch lighter or darker than its neighbour. On this site the palette is the art tokens, so the same drawing is ink on cream by day and chalk on gunmetal by night.",
+  },
+];
+
+const design = [
+  {
+    title: 'Identity before detail',
+    body: 'The proportions and the parts that make the object itself come first, from real references. Detail on the wrong shape is wasted.',
+  },
+  {
+    title: 'Corners and edges carried through',
+    body: 'A cut corner runs down through every layer, and the edges that face you are bevelled. These are the first things a reader sees as wrong.',
+  },
+  {
+    title: 'Planes, not more lines',
+    body: 'Depth comes from new levels, such as a raised frame around a sunken fan deck or a fan sitting in its own well. Each new plane gets its own tone.',
+  },
+  {
+    title: 'Holes that have depth',
+    body: 'Every port, vent and well has a lit wall, a shaded wall and a dark back, and a socket shows its tongue set back inside. A flat dark shape reads as a sticker.',
+  },
+  {
+    title: 'Every small part sits somewhere',
+    body: 'A screw is placed on a real surface, clear of its edge, or the drawing refuses it. Tubes keep one smooth outline through every bend.',
+  },
+];
+
+const levels = [
+  { name: 'Sketch', body: 'The shape, its planes and one light. For agreeing on the object.' },
+  { name: 'Illustration', body: 'Adds the edges, the openings and contact shading. The default, for a figure in a post.' },
+  { name: 'Showcase', body: 'Adds the small parts, seated screws and contacts. For a hero, or anything seen up close.' },
+];
+---
+
+<NightPage
+  title="Pen and ink · Lab · Juan Kok"
+  description="Hatched technical illustration: a real object in isometric view, shaded only by hatching that one light drives."
+>
+  <NightNav current="lab" />
+  <main class="nt-wrap nt-section ink-page">
+    <header class="ink-head">
+      <a href="/lab/">← the lab</a>
+      <span>// pen_and_ink · hatched technical illustration</span>
+      <h1>One light.<br />Every stroke follows it.</h1>
+      <p>
+        The drawing style of old patent sheets and repair manuals. A real object is drawn in isometric view and shaded only with
+        lines. How close the lines sit, how dark they are and how heavy they get all come from one light, so the depth is in the
+        hatching itself.
+      </p>
+      <div class="ink-meta"><span>2:1 isometric</span><span>shaded by hatching only</span><span>9 checks</span></div>
+    </header>
+
+    <figure class="ink-plate" style={`aspect-ratio: ${w} / ${h}`}>
+      <FigurePlate id="lab-pen-and-ink" />
+    </figure>
+    <p class="ink-caption">
+      A dual-fan graphics card, drawn by the playbook's kernel in this site's art tokens. Switch the theme to see it in chalk.
+    </p>
+
+    <section class="ink-section" aria-labelledby="ink-style">
+      <h2 id="ink-style">The hatching</h2>
+      <ul class="ink-grid">
+        {
+          style.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ink-section" aria-labelledby="ink-design">
+      <h2 id="ink-design">The shape</h2>
+      <ul class="ink-grid">
+        {
+          design.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ink-section" aria-labelledby="ink-levels">
+      <h2 id="ink-levels">How far to draw</h2>
+      <p class="ink-lead">
+        The request sets a level before the first line, and the level says which passes the drawing must carry and how many rounds to
+        plan. The work stops when the level is met, not when it runs out of time.
+      </p>
+      <ol class="ink-levels">
+        {
+          levels.map((l) => (
+            <li>
+              <h3>{l.name}</h3>
+              <p>{l.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <p class="ink-links">
+      {
+        playbook ? (
+          <a href={playbook}>Read the pen and ink playbook</a>
+        ) : (
+          <span>The pen and ink playbook joins the register when the vault publishes its card</span>
+        )
+      }
+      <a href="/lab/pen-and-wash/">See its sibling, pen and wash</a>
+      <a href="/lab/hidden-line/">See hidden line, drawn live</a>
+    </p>
+  </main>
+  <NightFooter />
+</NightPage>
+

@@ -218,5 +218,6 @@ export const HEADER_LINKS: readonly HeaderLink[] = [
     ],
   },
   { label: 'Lab', href: '/lab/' },
+  { label: 'Games', href: '/games/' },
   { label: 'Vault', href: '/vault/' },
 ];

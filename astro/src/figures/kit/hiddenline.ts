@@ -1,0 +1,52 @@
+import type { Drawing } from './drawing/monodraw';
+import type { Sketch } from './drawing/monoline';
+import { SMALL } from './hiddenscenes';
+import type { Frame } from './hiddenview';
+import { labRoom } from './labroom';
+import { LAB_FRAME } from './labshell';
+
+/** Every hidden-line scene on the site, in one place: what builds it, the box its camera frames,
+ *  the figure that shows it and the sizes it is shown at. The build bakes each one
+ *  (`pages/baked/[scene].json.ts`) and the checks read each one (`npm run hidden-line:check`), so
+ *  a scene that is not here is neither baked nor checked, and the source check fails it. */
+
+export interface HiddenScene {
+  build(k: Sketch): void;
+  frame: Frame;
+  /** The figure (src/figures/<figure>.ts) that draws it. */
+  figure: string;
+  /** Ship the plates with the lines. A big scene ships lines only and the page merges its plates
+   *  from the sketch (kit/bakedplates.ts). */
+  plates: boolean;
+  /** Device pixels across the frame: the fewest it is drawn at (a phone's card, a narrow window)
+   *  and the most (a wide screen at twice the pixels). The fewest set the depth-buffer margin the
+   *  moving parts are checked by; the most set how finely the build hides lines. */
+  px: readonly [number, number];
+  /** How the scene moves at time t, when the scene says so itself (the small scenes). */
+  move?: (d: Drawing, t: number) => void;
+  /** Seconds of that motion to sweep: long enough to hold every cycle of it. */
+  cycle?: number;
+}
+
+/** A small scene is drawn in a card: about 260 device pixels across on a narrow desktop window, up
+ *  to about 1400 on a phone at three times the pixels. */
+const CARD = [260, 1400] as const;
+
+export const HIDDEN: Record<string, HiddenScene> = {
+  ...Object.fromEntries(
+    Object.entries(SMALL).map(([id, s]) => [
+      id,
+      {
+        build: (k: Sketch) => s.build(k),
+        frame: s.frame,
+        figure: 'experience-icon',
+        plates: true,
+        px: CARD,
+        move: s.move,
+        cycle: 24,
+      },
+    ]),
+  ),
+  // The lab hero (figures/lab-room.ts): 28,000 line segments. It moves in its figure, not here.
+  'lab-room': { build: labRoom, frame: LAB_FRAME, figure: 'lab-room', plates: false, px: [700, 3000] },
+};

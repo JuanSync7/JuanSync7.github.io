@@ -1,0 +1,106 @@
+import { placeCut, shuffle } from './deck';
+import { LIMITS, type Card, type GameState, type LogEntry, type Pit, type Player, type Rng } from './types';
+
+/** How a round moves along: its history, the shoe, lives, and whose turn is next. */
+
+const LOG_KEEP = 40;
+
+export function note(s: GameState, entry: Omit<LogEntry, 'n'>): void {
+  s.seq += 1;
+  s.log.push({ ...entry, n: s.seq });
+  if (s.log.length > LOG_KEEP) s.log.splice(0, s.log.length - LOG_KEEP);
+}
+
+export const alive = (s: GameState): Player[] => s.players.filter((p) => !p.out);
+
+/** Cleared pit cards go back under the draw pile, shuffled with whatever is left of it. */
+function reshuffle(s: GameState, rng: Rng): void {
+  s.deck = shuffle([...s.deck, ...s.discard], rng);
+  s.discard = [];
+  s.shuffles += 1;
+  s.cut = s.settings.shoe === 'cut' ? placeCut(s.deck.length, rng) : null;
+  note(s, { kind: 'shuffle', total: s.deck.length });
+}
+
+function drawOne(s: GameState, rng: Rng): Card | null {
+  if (s.deck.length === 0) {
+    if (s.discard.length === 0) return null;
+    reshuffle(s, rng);
+  }
+  const card = s.deck.pop() ?? null;
+  if (s.cut !== null && s.deck.length <= s.cut && s.discard.length > 0) reshuffle(s, rng);
+  return card;
+}
+
+export function refill(s: GameState, p: Player, rng: Rng): void {
+  while (p.hand.length < LIMITS.hand) {
+    const c = drawOne(s, rng);
+    if (!c) return;
+    p.hand.push(c);
+  }
+}
+
+export function clearPit(s: GameState, pit: Pit): void {
+  for (const c of pit.cards) s.discard.push({ id: c.id, suit: c.suit, rank: c.rank });
+  pit.cards = [];
+  pit.total = 0;
+}
+
+/** A player leaves the table for good: their hand and their pit go to the discards. */
+export function retire(s: GameState, p: Player): void {
+  p.out = true;
+  s.discard.push(...p.hand);
+  p.hand = [];
+  const pit = s.pits.find((x) => x.owner === p.id);
+  if (pit) clearPit(s, pit);
+  s.pits = s.pits.filter((x) => x.owner !== p.id);
+}
+
+export function settle(s: GameState): void {
+  const left = alive(s);
+  if (left.length > 1) return;
+  s.phase = 'over';
+  s.winner = left[0]?.id ?? null;
+}
+
+/** A player loses a life to what happened at a pit. */
+export function hurt(s: GameState, victim: Player, by: Player, pit: string): void {
+  victim.lives -= 1;
+  victim.stats.taken += 1;
+  note(s, { kind: 'hit', by: by.id, target: victim.id, pit, total: victim.lives });
+  if (victim.lives > 0) return;
+  note(s, { kind: 'out', target: victim.id });
+  if (s.settings.end === 'first-out') {
+    victim.out = true;
+    s.phase = 'over';
+    s.loser = victim.id;
+    return;
+  }
+  retire(s, victim);
+  settle(s);
+}
+
+/** Pass the turn to the next player who is in and holds a card. If nobody holds one (every card
+ *  is sitting in a pit), the pits are swept back into the shoe and hands are dealt again. */
+export function advance(s: GameState, rng: Rng): void {
+  const n = s.players.length;
+  for (let pass = 0; pass < 2; pass++) {
+    for (let step = 1; step <= n; step++) {
+      const i = (s.turn + step) % n;
+      const p = s.players[i];
+      if (!p || p.out) continue;
+      refill(s, p, rng);
+      if (p.hand.length === 0) continue;
+      s.turn = i;
+      return;
+    }
+    for (const pit of s.pits) clearPit(s, pit);
+    note(s, { kind: 'reset' });
+  }
+}
+
+export function endTurn(s: GameState, p: Player, rng: Rng): void {
+  if (s.phase === 'over') return;
+  if (!p.out) refill(s, p, rng);
+  advance(s, rng);
+}

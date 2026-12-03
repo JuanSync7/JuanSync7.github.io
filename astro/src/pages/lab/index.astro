@@ -10,6 +10,8 @@ import LabCard from '../../components/lab/LabCard.astro';
 import IconCycle from '../../components/lab/IconCycle.astro';
 import { ALL } from '../../blueprints';
 import { loadTemplate, templateIds } from '../../figures/registry';
+import FigurePlate from '../../components/ui/FigurePlate';
+import { plate } from '../../figures/plates/registry';
 
 // Every template, read from the registry, so a new file in src/figures/templates shows up
 // here with nothing else to edit. Each card shows one instance; seed 1 everywhere would
@@ -23,7 +25,12 @@ const templates = await Promise.all(
 );
 
 // The pieces with no seed: one fixed reference each, shown by its own drawing.
-type Art = 'monogram' | 'sheet' | 'icons' | { figure: string };
+type Art = 'monogram' | 'sheet' | 'icons' | { figure: string; data?: Record<string, string> } | { plate: string };
+// A baked plate keeps its own shape inside the card's 2:1 frame: a wider plate fills the width, a taller one the height.
+const plateFit = (id: string) => {
+  const [w, h] = plate(id).size;
+  return `aspect-ratio: ${w} / ${h}; ${w / h > 2 ? 'width' : 'height'}: 100%`;
+};
 const tools: { href: string; kind: string; title: string; blurb: string; cta: string; notes: [string, string]; art: Art }[] = [
   {
     href: '/design-system/',
@@ -80,6 +87,33 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
     art: { figure: 'hardware-atlas~7' },
   },
   {
+    href: '/lab/pen-and-ink/',
+    kind: 'pen and ink',
+    title: 'Pen and ink',
+    blurb: 'A real object drawn in isometric view and shaded only by hatching. One light sets how close, how dark and how heavy every stroke is.',
+    cta: 'See the hatching',
+    notes: ['one light, every stroke', '9 checks'],
+    art: { plate: 'lab-pen-and-ink' },
+  },
+  {
+    href: '/lab/pen-and-wash/',
+    kind: 'pen and wash',
+    title: 'Pen and wash',
+    blurb: 'An ink drawing under thin washes of watercolour: the pen for the edges, the wash for the light. It draws the library.',
+    cta: 'See the wash',
+    notes: ['front-on elevation', 'chalk by night'],
+    art: { plate: 'library-desk' },
+  },
+  {
+    href: '/lab/hidden-line/',
+    kind: 'hidden line',
+    title: 'Hidden line',
+    blurb: 'Live 3D scenes drawn as an engineer\'s line drawing: one thin line, no shading, and every line a solid would hide left out.',
+    cta: 'See the line',
+    notes: ['live 3D, one pixel', 'clash and cable checks'],
+    art: { figure: 'experience-icon', data: { kind: 'platform' } },
+  },
+  {
     href: '/anatomy/chip-package/',
     kind: 'anatomy',
     title: 'Inside a chip package',
@@ -98,8 +132,8 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
       <span class="lab-label">// lab</span>
       <h1>The lab</h1>
       <p>
-        Where the drawings on this site are made and tested. Six pieces are fixed references the site is built and checked against. The rest
-        are figure templates, which draw a different picture from every seed.
+        Where the drawings on this site are made and tested. The first pieces are fixed references the site is built and checked against,
+        including its three drawing styles. The rest are figure templates, which draw a different picture from every seed.
       </p>
     </header>
     <div class="lab-hero">
@@ -128,8 +162,14 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
                   </div>
                 ) : t.art === 'icons' ? (
                   <IconCycle />
+                ) : 'plate' in t.art ? (
+                  <div class="lab-plate">
+                    <div class="lab-plate-box" style={plateFit(t.art.plate)}>
+                      <FigurePlate id={t.art.plate} decorative />
+                    </div>
+                  </div>
                 ) : (
-                  <FigureCanvas client:visible id={t.art.figure} />
+                  <FigureCanvas client:visible id={t.art.figure} data={t.art.data} />
                 )}
               </LabCard>
             </li>
@@ -225,6 +265,16 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
     inset: var(--hf-space-8);
     display: flex;
     justify-content: center;
+  }
+  .lab-plate {
+    position: absolute;
+    inset: var(--hf-space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lab-plate-box {
+    position: relative;
   }
   .lab-sheet {
     height: 100%;

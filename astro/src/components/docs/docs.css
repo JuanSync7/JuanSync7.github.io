@@ -83,6 +83,16 @@
   color: var(--nt-ink-strong);
 }
 
+/* A diagram needs more room than the reading measure to draw (DIAGRAM_NARROWEST, src/data/diagram.ts),
+   so where the panels stand beside the article it reaches half a gap out of the column on each side.
+   Where it still has too little room it shows its steps. */
+@media (min-width: 901px) {
+  .doc-main .dg {
+    width: calc(100% + var(--pp-doc-gap));
+    margin-inline: calc(var(--pp-doc-gap) / -2);
+  }
+}
+
 @media (max-width: 1180px) {
   .doc {
     grid-template-columns: var(--pp-doc-nav-w) minmax(0, 1fr);

@@ -12,3 +12,5 @@ Answer each with the evidence named. Read the plate's sheet (the site writes `fi
 8. In a picture, does every object read as the real thing, with its parts and its depth (a top, a front, a side)? Name one object that is texture without shape. Evidence: the picture at 4x.
 9. Is the room ruled and the picture free? Evidence: a 4x crop where a picture meets its frame.
 10. Is anything over-hatched: a hatch on a face that already has its shadow, lines far apart, or hatching beside or behind words? Evidence: list each hatched area and why it is in shadow.
+11. Was the look matched by a study (one original subject in the reference's technique, side by side, its differences listed), and does nothing in the drawing come from the reference's own picture? Evidence: the study and its list.
+12. Was it judged at 1x and 2x, the sizes the page shows? Evidence: crops at both sizes.

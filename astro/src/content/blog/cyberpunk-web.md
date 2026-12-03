@@ -1,5 +1,5 @@
 ---
-title: "Building a Cyberpunk Portfolio with Astro"
+title: "A portfolio wired like a chip"
 excerpt: "How I turned terminal aesthetics and chip schematics into a personal site. Starfields, FSM diagrams, and unhealthy amounts of CSS."
 category: software
 date: 2026-04-15
@@ -10,7 +10,7 @@ featured: true
 size: medium
 ---
 
-This is where the full **Building a Cyberpunk Portfolio with Astro** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
+This is where the full **A portfolio wired like a chip** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
 
 ## 0x01. background
 

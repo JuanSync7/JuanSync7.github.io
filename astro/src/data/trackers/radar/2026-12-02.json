@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "lastUpdated": "2026-12-02",
+    "cadence": "daily",
+    "summary": "Enterplace puts a personal key, a policy check and a tamper-evident record in front of every model call, and refuses any request it cannot record."
+  },
+  "featuredRepo": "eliransu/enterplace",
+  "picks": [
+    {
+      "repo": "eliransu/enterplace",
+      "url": "https://github.com/eliransu/enterplace",
+      "what": "A self-hosted AI gateway in Rust that gives every request a personal key, a policy decision, budgets and guardrails, and a hash-chained audit record before forwarding it to a model provider.",
+      "language": "Rust",
+      "license": "MIT, with a commercial enterprise folder",
+      "stars": 46,
+      "lastActivity": "2026-11-29",
+      "area": "LLM gateways and platform plumbing",
+      "fit": 4,
+      "fitWhy": "Per-person keys, budgets and policy as a checked file are the gateway features I care about, and it reads a LiteLLM config to migrate.",
+      "verdict": "study",
+      "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Open core: the enterprise folder needs a paid licence key. Two weeks old.",
+      "foundVia": [
+        "github search"
+      ]
+    },
+    {
+      "repo": "NeuralTrust/TrustGate",
+      "url": "https://github.com/NeuralTrust/TrustGate",
+      "what": "An open-source gateway in Go for LLM, MCP and agent-to-agent traffic, with routing, guardrails and semantic caching.",
+      "language": "Go",
+      "license": "Apache-2.0",
+      "stars": 31,
+      "lastActivity": "2026-12-01",
+      "area": "LLM gateways and platform plumbing",
+      "fit": 3,
+      "fitWhy": "Another gateway with guardrails and MCP support, worth comparing on how policy is written.",
+      "verdict": "watch",
+      "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Very new on GitHub.",
+      "foundVia": [
+        "github search"
+      ]
+    },
+    {
+      "repo": "mhmdsalahsebai/byrgi",
+      "url": "https://github.com/mhmdsalahsebai/byrgi",
+      "what": "Self-hosted infrastructure that deploys open models with vLLM, puts an OpenAI-compatible gateway with per-project keys in front, and runs agents with allowlisted MCP tools.",
+      "language": "TypeScript",
+      "license": "MIT",
+      "stars": 23,
+      "lastActivity": "2026-11-29",
+      "area": "LLM gateways and platform plumbing",
+      "fit": 3,
+      "fitWhy": "Close to the serving and gateway setup I care about, but it was created days ago.",
+      "verdict": "watch",
+      "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Very new.",
+      "foundVia": [
+        "github search"
+      ]
+    },
+    {
+      "repo": "jmmana/sqlguardllm",
+      "url": "https://github.com/jmmana/sqlguardllm",
+      "what": "A policy-based firewall that validates and rewrites SQL written by LLM agents before it runs.",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "stars": 19,
+      "lastActivity": "2026-12-02",
+      "area": "LLM gateways and platform plumbing",
+      "fit": 3,
+      "fitWhy": "A deterministic check between an agent and a database is the right shape, though SQL agents are not my main work.",
+      "verdict": "watch",
+      "foundVia": [
+        "github search"
+      ]
+    },
+    {
+      "repo": "runelay/runelay",
+      "url": "https://github.com/runelay/runelay",
+      "what": "A self-hosted MCP gateway that gives agents one endpoint for accounts, skills and memory.",
+      "language": "TypeScript",
+      "license": "FSL-1.1-MIT",
+      "stars": 32,
+      "lastActivity": "2026-11-30",
+      "area": "LLM gateways and platform plumbing",
+      "fit": 2,
+      "fitWhy": "One MCP endpoint is tidy, but it centralises a lot of access in a young project under a source-available licence.",
+      "verdict": "skip",
+      "caution": "It sits between callers and the model API and sees all traffic, so it needs a careful look before use. Functional Source License, which becomes MIT later.",
+      "foundVia": [
+        "github search"
+      ]
+    }
+  ],
+  "catalogue": [
+    {
+      "repo": "RunanywhereAI/trnrt",
+      "url": "https://github.com/RunanywhereAI/trnrt",
+      "what": "An open inference engine that serves one large open model on a single AWS Trainium2 machine through an OpenAI-compatible API.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-21",
+      "note": "2026-11-29 follow-up: release 0.2.0 adds agent-facing APIs and H100/H200 comparisons. Its own device check of that release had not been run."
+    },
+    {
+      "repo": "jmaczan/tiny-vllm",
+      "url": "https://github.com/jmaczan/tiny-vllm",
+      "what": "A teaching-sized LLM inference engine in C++ and CUDA that rebuilds the core ideas of vLLM.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "obsidianmd/pele",
+      "url": "https://github.com/obsidianmd/pele",
+      "what": "A fast renderer for Mermaid diagrams from the Obsidian team.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "ddkbs/sketchy",
+      "url": "https://github.com/ddkbs/sketchy",
+      "what": "A layout engine for AI-drawn diagrams: the model names the boxes and links, the engine places them, in a hand-drawn style.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "lightseekorg/tokenspeed",
+      "url": "https://github.com/lightseekorg/tokenspeed",
+      "what": "An LLM inference engine built around a state-machine scheduler and a registry of kernels.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-21"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "what": "A tool that records what an app does, lets a coding agent rewrite it in Rust piece by piece, and replays the recording to prove each piece behaves the same.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-11-22",
+      "note": "2026-11-29 follow-up: version 5, now dual licensed MIT OR Apache-2.0."
+    },
+    {
+      "repo": "alexeyw/lot-map",
+      "url": "https://github.com/alexeyw/lot-map",
+      "what": "A live map beside Claude Code that shows tool calls, hooks, skills and subagents as they run, locally.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "repo": "janestreet/agent_skills",
+      "url": "https://github.com/janestreet/agent_skills",
+      "what": "A published set of agent skills from a large engineering firm.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "repo": "Dodaios/ste80-humanizer",
+      "url": "https://github.com/Dodaios/ste80-humanizer",
+      "what": "An agent skill that rewrites text toward Simplified Technical English and strips common AI tells.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-22"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "what": "A command-line tool and CI template that checks agent skills in three tiers: static checks with no model key, overlap detection, and live agent runs with and without the skill.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "use",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "what": "A security scanner for agent skills that looks for malicious patterns, prompt injection, data exfiltration and supply-chain risks before you install them.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "use",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "therandomsecurityguy/signet",
+      "url": "https://github.com/therandomsecurityguy/signet",
+      "what": "A registry for agents and skills with lifecycle states and signed, logged publication.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "benchflow-ai/skillsbench",
+      "url": "https://github.com/benchflow-ai/skillsbench",
+      "what": "A benchmark of tasks that measures whether skills actually help agents.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-23"
+    },
+    {
+      "repo": "PundarikakshNTripathi/silicon-forge",
+      "url": "https://github.com/PundarikakshNTripathi/silicon-forge",
+      "what": "An open RTL toolkit where a language model may propose a design but formal proof, equivalence checking and layout on open-source EDA decide whether it is accepted.",
+      "area": "AI for chip design (RTL, verification, lint, EDA flow automation, RISC-V)",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "xyjoey/Veri-Sure",
+      "url": "https://github.com/xyjoey/Veri-Sure",
+      "what": "A research multi-agent system that generates RTL and checks it with simulation, temporal tracing and formal verification.",
+      "area": "AI for chip design (RTL, verification, lint, EDA flow automation, RISC-V)",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "stable-lab/Pro-V",
+      "url": "https://github.com/stable-lab/Pro-V",
+      "what": "A research multi-agent system that writes Python-based testbenches to verify RTL automatically.",
+      "area": "AI for chip design (RTL, verification, lint, EDA flow automation, RISC-V)",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "DebarghaG/formalkit",
+      "url": "https://github.com/DebarghaG/formalkit",
+      "what": "One interface for language models to call formal tools such as SMT and SAT solvers, model checkers and provers, each in its own container.",
+      "area": "outside profile",
+      "verdict": "study",
+      "firstSeen": "2026-11-27"
+    },
+    {
+      "repo": "lukendeasy/open-diagram",
+      "url": "https://github.com/lukendeasy/open-diagram",
+      "what": "A Python library that lays out architecture diagrams from a short script, measures every label from the font and fails the build with a named list of layout problems.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-28"
+    },
+    {
+      "repo": "alesha-pro/inference-optimization-playbook",
+      "url": "https://github.com/alesha-pro/inference-optimization-playbook",
+      "what": "A public ledger of tested hypotheses for running large mixture-of-experts models fast on consumer GPUs, each with its verdict and measurements.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-28"
+    },
+    {
+      "repo": "dangxingyu/megakernel-zoo",
+      "url": "https://github.com/dangxingyu/megakernel-zoo",
+      "what": "Model-specific fused GPU kernels for LLM decoding, written by coding agents, behind an OpenAI-compatible server.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-11-28"
+    },
+    {
+      "repo": "yulongwu-x/BriefCheck",
+      "url": "https://github.com/yulongwu-x/BriefCheck",
+      "what": "A zero-dependency command-line tool, Claude Code hook, MCP server and GitHub Action that checks every file-and-line citation in an AI code review against the real diff.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-11-29"
+    },
+    {
+      "repo": "axelered/papyrus",
+      "url": "https://github.com/axelered/papyrus",
+      "what": "A self-hosted Docker service that converts PDFs, Office files, web pages and images to Markdown or chunks behind one API, with optional OCR on your own GPUs.",
+      "area": "RAG and document ingestion (document to Markdown conversion quality, chunking, retrieval evaluation, documentation drift detection)",
+      "verdict": "study",
+      "firstSeen": "2026-11-29"
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "url": "https://github.com/erkamyaman/safe-anything",
+      "what": "A local, rule-based security scanner in Rust for code, secrets, config, dependencies and the files that set what a coding agent may do.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-11-30"
+    },
+    {
+      "repo": "Moh4696/inkworks-skill",
+      "url": "https://github.com/Moh4696/inkworks-skill",
+      "what": "An agent skill that builds interactive three.js how-it-works pages styled as engineering drawings, driven by one angle so every motion stays in step.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-11-30"
+    },
+    {
+      "repo": "bluesky-social/diderot",
+      "url": "https://github.com/bluesky-social/diderot",
+      "what": "A self-hosted server that ingests Slack, Discord, coding-agent sessions, Notion, Linear, Zendesk and Markdown folders into one store and answers questions with citations, in Slack and over MCP.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "repo": "mvplab-ai/agentdream",
+      "url": "https://github.com/mvplab-ai/agentdream",
+      "what": "A local tool that reads an agent's memory notes and recent transcripts and proposes a cleaned-up store, with each correction cited to the transcript lines behind it, for you to accept or reject.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-01"
+    },
+    {
+      "repo": "eliransu/enterplace",
+      "url": "https://github.com/eliransu/enterplace",
+      "what": "A self-hosted AI gateway in Rust that gives every request a personal key, a policy decision, budgets and guardrails, and a hash-chained audit record before forwarding it to a model provider.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-02"
+    }
+  ],
+  "featured": [
+    {
+      "repo": "RunanywhereAI/trnrt",
+      "date": "2026-11-21",
+      "slug": "2026-11-21-trnrt"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "date": "2026-11-22",
+      "slug": "2026-11-22-rust-anything"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "date": "2026-11-23",
+      "slug": "2026-11-23-skillevaluator"
+    },
+    {
+      "repo": "PundarikakshNTripathi/silicon-forge",
+      "date": "2026-11-27",
+      "slug": "2026-11-27-silicon-forge"
+    },
+    {
+      "repo": "lukendeasy/open-diagram",
+      "date": "2026-11-28",
+      "slug": "2026-11-28-open-diagram"
+    },
+    {
+      "repo": "yulongwu-x/BriefCheck",
+      "date": "2026-11-29",
+      "slug": "2026-11-29-briefcheck"
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "date": "2026-11-30",
+      "slug": "2026-11-30-safe-anything"
+    },
+    {
+      "repo": "bluesky-social/diderot",
+      "date": "2026-12-01",
+      "slug": "2026-12-01-diderot"
+    },
+    {
+      "repo": "eliransu/enterplace",
+      "date": "2026-12-02",
+      "slug": "2026-12-02-enterplace"
+    }
+  ],
+  "seen": [
+    {
+      "repo": "RunanywhereAI/trnrt",
+      "date": "2026-11-21"
+    },
+    {
+      "repo": "jmaczan/tiny-vllm",
+      "date": "2026-11-21"
+    },
+    {
+      "repo": "obsidianmd/pele",
+      "date": "2026-11-21"
+    },
+    {
+      "repo": "ddkbs/sketchy",
+      "date": "2026-11-21"
+    },
+    {
+      "repo": "sybil-solutions/inference-optimisation-skill",
+      "date": "2026-11-21"
+    },
+    {
+      "repo": "lightseekorg/tokenspeed",
+      "date": "2026-11-21"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "date": "2026-11-22"
+    },
+    {
+      "repo": "alexeyw/lot-map",
+      "date": "2026-11-22"
+    },
+    {
+      "repo": "janestreet/agent_skills",
+      "date": "2026-11-22"
+    },
+    {
+      "repo": "Dodaios/ste80-humanizer",
+      "date": "2026-11-22"
+    },
+    {
+      "repo": "shanselman/gputaskman",
+      "date": "2026-11-22"
+    },
+    {
+      "repo": "NiazMorshed2007/reanimate",
+      "date": "2026-11-22"
+    },
+    {
+      "repo": "BigPizzaV3/ClaudeMom",
+      "date": "2026-11-22"
+    },
+    {
+      "repo": "NVIDIA/SkillEvaluator",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "NVIDIA/SkillSpector",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "therandomsecurityguy/signet",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "benchflow-ai/skillsbench",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "EL4CTEO/fast-anything",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "diego3g/craft",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "pierridotite/mobile-agent-testers",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "PundarikakshNTripathi/silicon-forge",
+      "date": "2026-11-27"
+    },
+    {
+      "repo": "xyjoey/Veri-Sure",
+      "date": "2026-11-27"
+    },
+    {
+      "repo": "stable-lab/Pro-V",
+      "date": "2026-11-27"
+    },
+    {
+      "repo": "DebarghaG/formalkit",
+      "date": "2026-11-27"
+    },
+    {
+      "repo": "jemkox/agent-riscv",
+      "date": "2026-11-27"
+    },
+    {
+      "repo": "SiliCAD/DV_MCP",
+      "date": "2026-11-27"
+    },
+    {
+      "repo": "Promise-HIT/digital-ic-design-verification-skills",
+      "date": "2026-11-27"
+    },
+    {
+      "repo": "lukendeasy/open-diagram",
+      "date": "2026-11-28"
+    },
+    {
+      "repo": "alesha-pro/inference-optimization-playbook",
+      "date": "2026-11-28"
+    },
+    {
+      "repo": "dangxingyu/megakernel-zoo",
+      "date": "2026-11-28"
+    },
+    {
+      "repo": "thu-nics/uni3sim",
+      "date": "2026-11-28"
+    },
+    {
+      "repo": "enwove/flyx",
+      "date": "2026-11-28"
+    },
+    {
+      "repo": "jakubkrehel/outtrue",
+      "date": "2026-11-28"
+    },
+    {
+      "repo": "yulongwu-x/BriefCheck",
+      "date": "2026-11-29"
+    },
+    {
+      "repo": "axelered/papyrus",
+      "date": "2026-11-29"
+    },
+    {
+      "repo": "kd-011/dossier-scribe",
+      "date": "2026-11-29"
+    },
+    {
+      "repo": "TarcisioPhilips/doc-lag",
+      "date": "2026-11-29"
+    },
+    {
+      "repo": "JimLiu/open-artifact",
+      "date": "2026-11-29"
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "date": "2026-11-29"
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "date": "2026-11-30"
+    },
+    {
+      "repo": "Moh4696/inkworks-skill",
+      "date": "2026-11-30"
+    },
+    {
+      "repo": "YusufSizmaz/bekci",
+      "date": "2026-11-30"
+    },
+    {
+      "repo": "B1MAS/agent-sentry",
+      "date": "2026-11-30"
+    },
+    {
+      "repo": "tornikeo/declaude",
+      "date": "2026-11-30"
+    },
+    {
+      "repo": "bluesky-social/diderot",
+      "date": "2026-12-01"
+    },
+    {
+      "repo": "mvplab-ai/agentdream",
+      "date": "2026-12-01"
+    },
+    {
+      "repo": "amkkoussay/Mersad",
+      "date": "2026-12-01"
+    },
+    {
+      "repo": "abundantbeing/sourcebook",
+      "date": "2026-12-01"
+    },
+    {
+      "repo": "yb-zhai/agent-memory",
+      "date": "2026-12-01"
+    },
+    {
+      "repo": "eliransu/enterplace",
+      "date": "2026-12-02"
+    },
+    {
+      "repo": "NeuralTrust/TrustGate",
+      "date": "2026-12-02"
+    },
+    {
+      "repo": "mhmdsalahsebai/byrgi",
+      "date": "2026-12-02"
+    },
+    {
+      "repo": "jmmana/sqlguardllm",
+      "date": "2026-12-02"
+    },
+    {
+      "repo": "runelay/runelay",
+      "date": "2026-12-02"
+    }
+  ],
+  "sourceStats": {
+    "github search": {
+      "checked": 9,
+      "candidates": 53,
+      "picks": 53,
+      "useful": 26
+    },
+    "web search": {
+      "checked": 6,
+      "candidates": 2,
+      "picks": 2,
+      "useful": 2
+    }
+  }
+}

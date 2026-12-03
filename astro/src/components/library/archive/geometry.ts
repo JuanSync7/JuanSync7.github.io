@@ -1,4 +1,5 @@
 import { anchor, anchors, plate } from '../../../figures/plates/registry';
+import { shelveOn } from './shelving';
 import type { BinderBox, Flame, Prop } from './types';
 
 /** The two baked figures the archive stands on. Where things are on them (the shelf boards, a
@@ -37,31 +38,9 @@ export const PLATE = {
   sheetInBinder: 86,
 } as const;
 
-/** Spines are thick enough for two lines of title and tall enough to fill a shelf: about nine
- *  stand on a level, so a shelf holds about thirty-six, room for the twenty a kind will reach. A
- *  binder's height plus its hover lift stays inside the lowest shelf's clear height (144). */
-const WIDTHS = [46, 50, 48, 52];
-const FILLS = ['a', 'b', 'a', 'c'] as const;
-const GAP = 2;
-
-/** Stands a shelf's binders left to right, top shelf first, the way a person files them. A
- *  shelf holds what fits; the archive never lets a binder hang past the run. */
-export function shelve(count: number): BinderBox[] {
-  const out: BinderBox[] = [];
-  let row = 0;
-  let x = PLATE.runFrom;
-  for (let i = 0; i < count; i++) {
-    const w = WIDTHS[(i * 3) % WIDTHS.length];
-    const h = 134 - ((i * 5) % 3) * 3;
-    if (x + w > PLATE.runTo) {
-      row += 1;
-      x = PLATE.runFrom;
-    }
-    if (row >= PLATE.rows.length) break;
-    out.push({ x, y: PLATE.rows[row] - h, w, h, fill: FILLS[i % FILLS.length] });
-    x += w + GAP;
-  }
-  return out;
+/** Stands a shelf's binders on this wall (shelving.ts). */
+export function shelve(pieces: readonly { title: string; slug: string }[]): BinderBox[] {
+  return shelveOn(pieces, { from: PLATE.runFrom, to: PLATE.runTo, rows: PLATE.rows });
 }
 
 /** The shelf fillers: baked figures that are plainly not binders. Each stands with its foot on a

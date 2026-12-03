@@ -1,0 +1,245 @@
+---
+# Written by scripts/library/sync.mjs from its source note: change the note, not this file.
+title: "A harness the size of a project"
+summary: "A coding agent's harness fits in one terminal, but a chip, a set of accounts or a building needs one the size of the whole project, with people standing where no check can reach."
+eyebrow: "Agents"
+tracker: "frontier-models"
+date: "2026-12-01"
+cover: "workflow~23"
+topic: "ai-and-agents"
+tags: ["agents","ledgers","process","teams","evals"]
+related: ["agents-you-can-repeat","agents-across-a-company"]
+---
+
+On a chip project, the failure I worry about most makes no noise. One piece of the chip changes, and a team whose work depends on that piece keeps going from the old version for another week. Nobody hid the change. The link between the two pieces of work was buried in a document, a chat and somebody's memory, so nothing pointed at the work that had just gone out of date.
+
+I build AI systems at a chip design company, and I spend most of my time on what people call a harness. A model is the AI itself, the thing that reads text and writes text. An agent is a model that has been given tools and a task, so it can act and not only answer. The harness is everything built around the agent that turns it into a worker you can rely on.
+
+When people say "we are building a harness", most of us picture a coding agent such as Claude Code, a program that sits in a programmer's terminal and writes software, because that is the one everybody has watched work. I found the others hard to picture too. What does a harness for chip design look like, or for a finance team, or for a building going up? This article is my answer, and it comes out larger than one agent. For work like this, I think the harness has to be the size of the project.
+
+The article has 5 parts.
+
+- What a harness is, and why software got one first.
+- Why one agent trying again and again stops being enough.
+- The project's record, the small units of work in it, and what runs inside each one.
+- What a company builds once it works this way, and how that is kept honest.
+- Where a person still signs, and what people do all day.
+
+## What a harness is
+
+Take the simplest case. A test is a small program that checks whether another piece of software does what it should. One fails, and you ask a coding agent to fix it. The agent reads the failing test, opens the file, changes a few lines, runs the test again, reads the result and tries once more if it still fails. A person never typed a command. Six things around the model made that possible.
+
+| Part | What it does | In the failing-test example |
+|---|---|---|
+| Loop | Act, look at the result, try again | Edit, run the test, read the output, edit again |
+| Tools | What the agent can do | Read a file, write a file, run a command |
+| Context | What the agent is shown, and when | The failing test and the file it points at, not all the code |
+| Permissions | What it may touch | This folder, and nothing outside it |
+| State | Where the work is remembered | The version history, so any change can be undone |
+| Checks | What says the work is right | The test passes |
+
+<Diagram id="harness-around-a-model" />
+
+None of the six is intelligence. They are plumbing, and the plumbing is why the same model can be useless in a chat window and productive in a terminal.
+
+## Why software got one first
+
+Software had most of this lying around before any agent arrived. The work is text. The tools already ran from typed commands. Teams already kept a full version history, usually in a tool called Git. And the check, a test that passes or fails in seconds, was already a habit. The coding harness added the loop and wired the rest together.
+
+Other fields have the same parts. They keep them in people and paper, and they lean on a seventh that software shows least.
+
+| Part | Software | Chip design | Month-end close in finance | A building |
+|---|---|---|---|---|
+| Loop | Edit and test again | Change the design, run the tools again | Find a mismatch, correct it, compare again | Mostly none, because built work is hard to redo |
+| Tools | Test runner | Design programs that run for hours on shared servers | The accounting system, the bank feed | Survey gear, cranes, drawing software |
+| Context | The files a task touches | The specification for one piece of the chip | This month's transactions | The drawings for one floor |
+| Permissions | Who may change the main copy | Who may see design parts licensed from other firms | One person prepares a payment, another approves it | Who may alter a structural drawing |
+| State | Version history | Versioned files, plus very large outputs kept elsewhere | The book of accounts | The drawing register |
+| Checks | Tests | Simulation, and timing analysis, which asks whether every signal arrives in time | Reconciliation, which asks whether two records of the same money agree | Inspections, load tests |
+| Sign-off | A reviewer approves | A named engineer signs each stage before the factory gets the design | The financial controller signs the close | The inspector signs before concrete is poured |
+
+Month-end close is the few days when a finance team makes sure the month's books are right and locks them. Sign-off is a person putting their name to a stage.
+
+So the harness for chip design or finance already exists. It is the company's process, its checklists and its signatures. You can't see it for the same reason you can't see the rules of a game you have played for years. Building an AI harness in these fields means writing that process down so exactly that a machine can follow it and a person can audit it.
+
+## Where trying again stops being enough
+
+If every field has the parts, why not copy the coding harness and swap the tools? The answer is in what one check costs.
+
+| Work | What checks it | What one check costs |
+|---|---|---|
+| A small piece of software | A test | Seconds |
+| One piece of a chip | Simulation and timing analysis | Hours, plus a licence for the design program that is shared and paid for |
+| The month's accounts | Reconciliation | Minutes for the sum, days to chase a mismatch |
+| A poured floor | Inspection | Days, and it cannot be un-poured |
+| A choice of chip architecture, a strategy | Nothing cheap | You find out months later |
+
+The loop from the first section works because trying again is nearly free. When a check takes hours, an agent that tries 20 times has used days of shared machines. When the check is a concrete pour, there is no second try.
+
+Some work, the last row, has no cheap check at all. Nobody can run a test on whether a company chose the right market, or whether a chip's overall design was the right trade. For that work a harness can still gather the material, lay out the options and keep the record, but it cannot say the answer is right. It takes a supporting role, and a person carries the decision.
+
+Real projects mix all of these rows. The chip plans I work with run to a few thousand steps. Some check in seconds, some in hours, and some only by a senior engineer's judgment. The steps depend on each other, they belong to different people, and they run for months. A single agent's loop, however good, has nowhere to keep all that.
+
+## The ledger
+
+A ledger is a record that is only ever added to, where every entry says who wrote it and when. The harness I'm building at work is an agentic ledger, which is a ledger for a whole project that agents and people both write to. Every piece of work is an entry in it.
+
+Go back to the quiet failure from the opening and run it through a ledger. Say the customer changes one requirement, and the chip must now run in a lower power mode.
+
+<Diagram id="one-change-goes-stale" />
+
+Stale means built from something that has since changed. Nobody had to remember to tell anybody. The link was never buried, because it was written down when the work was created.
+
+Two rules keep the ledger trustworthy. One process writes to it, taking one request at a time, so two changes can never land at the same moment and overwrite each other. And an approval is always a person. An agent can prepare the work, but it cannot sign.
+
+## One node, and what runs inside it
+
+Each piece of work in the ledger is called a node. A node is small and has a clear edge. Every node carries the same record. These 5 lines of it are the ones that matter here.
+
+| A node says | On a chip project | In a month-end close |
+|---|---|---|
+| What it needs | The design files for one piece, the speed target | The bank statement, the list of open invoices |
+| What it produces | A timing report | A reconciled account |
+| How it is done | A playbook, which is a written procedure with the scripts it uses | The same |
+| What checks it | Every signal arrives in time | The two totals agree, or each difference is explained |
+| Who owns it | A named engineer | A named accountant |
+
+You can call the playbook a work instruction or a recipe. What counts is that the work is cut small enough for one agent, or one person, to finish it and prove it.
+
+Inside a node I borrow a coding harness and do not write my own. Most of the hands-on work around a chip is scripting and sequencing. Run this program with these settings, read the report, decide what to run next. That is code, and it is not the hardest code there is. Tools like Claude Code are tested every day by a very large number of people on harder problems, so using one here makes sense. The same holds for a finance team closing the month's books, where much of the work is a query, a comparison and a short written explanation.
+
+What the node adds is a workspace, a fenced area the agent works in. The coding world calls it a sandbox. The agent may write only inside its own node. It can read the nodes that hand their results to it, and the larger task its node is one part of, so it understands why the work exists. It can still look things up in the company's knowledge base and in the ledger. Everything else is closed to it. The fence stops an agent doing something nobody asked for. It also hands the agent the right context without a person assembling it by hand. Models have become good at working out what they need to read, as long as the project's record sits right beside the work.
+
+<Diagram id="inside-one-node" />
+
+## What stays outside, and what moves in
+
+A harness that tried to include everything a company owns would never be finished. So I sort every component with one question. Does it belong to one project, or to all of them?
+
+What belongs to all projects stays outside, and an agent calls it when needed. The plug is a standard called MCP, the Model Context Protocol. It lets any agent use an outside service the way a laptop uses any USB device, without the two being built for each other.
+
+What every project repeats moves inside, as a small piece of software with a job title.
+
+<Diagram id="outside-and-inside" />
+
+| Stays outside, shared by every project | Moves in, because every project repeats it |
+|---|---|
+| The company knowledge base | The writer, the one process that records every change |
+| Each engineer's own store of lessons from past work | The storekeeper, which moves very large files to storage and leaves a ticket saying where they went |
+| The shared servers and the queue for using them | The project manager, which answers what is ready, what is blocked and what comes next |
+| Licences for design programs, and the dashboards that track them | The assistant, which answers questions about the project and changes nothing |
+| Any outside software the company pays for | A front door, the one place a person starts from |
+
+The roles on the right exist to take the tedious work away, and to make the work that must be the same every time actually the same. They do not all need AI. The storekeeper's path for large files has none in it today, because moving a file and writing down where it went is a job for plain code. I aim for roughly 80% of the system to be plain scripts, with the model kept for the 20% that needs judgment.
+
+## Two questions about any agent
+
+People talk about kinds of agents as if there were a long list. I find two questions cover it.
+
+How long does it live? A **resident** agent stays with the project for months and wakes when something happens, the way the storekeeper wakes when a large file appears. A **worker** is created for one node, does that node's work, and is gone.
+
+What is it wearing? An **identity** is the part of the company the agent stands in for. Think of it as a team or a field of work, such as timing, verification or accounts payable. A person on that team carries three things. They have the team's permissions, which say what they may open and change. They have the kind of task the team is trusted with. And they have the hard-won knowledge only that team holds, the things a newcomer gets wrong for a year. An identity gives the model the same three.
+
+A playbook is narrower. It is one job that team does, with the exact tools, rules and permissions for that job. The two go together the way a profession and a procedure do. The identity says whose work this is and what that team knows. The playbook says how this one piece of it is done. The same model can wear the timing team's identity in one node and a reviewer's in the next, and pick up a different playbook each time.
+
+| | Resident | Worker |
+|---|---|---|
+| Lives | As long as the project | As long as one node |
+| Wakes | When something happens | When the node starts |
+| Identity | One steady role, such as storekeeper | Whatever the node needs |
+
+A worker, then, is the ordinary agent wearing the identity a node asks for and holding that node's playbook.
+
+## Where the frameworks fit
+
+There are good software packages for building agent systems, often called frameworks. LangGraph is the one I use. A framework lets you write down a set of steps, the order they run in, and what happens when one fails.
+
+I use it inside a node. A playbook for timing analysis might have these steps.
+
+```
+1. Prepare the inputs.
+2. Run the timing program.
+3. Read the report it writes.
+4. Compare every signal against its target.     <- the check, which cannot be skipped
+5. Write the summary for the node's owner.
+```
+
+A framework is the right way to wire those 5 steps and to hook the check in so no agent can skip it.
+
+Writing a good playbook is less about AI than it sounds. Think of the steps you take every day to get a task done. Now picture handing that task to a junior engineer, so that your own time is free for something else. You would write the steps down, say what good looks like, and say when to come and ask. You would also leave room for them to learn, which means looking at what they produced and telling them what to change. That last part is the feedback loop, and for an agent it is the eval. A model needs the same handover a junior does.
+
+I keep the project itself out of the framework, and that is a choice more than a limit, since these packages can also pause and wait for a person. A project runs for months, belongs to many people, and changes shape halfway through. I want its record to be something an engineer or a manager can open and read without reading a program.
+
+## Where a company's work goes
+
+With the ledger in place, most of a company's effort moves to a new place. It goes into writing things that can be reused, at 4 levels.
+
+| Level | What it is | Like |
+|---|---|---|
+| Playbook and agent | How one kind of work is done, and who does it | An instruction sheet |
+| Node template | A reusable node with its needs, its product and its check filled in | One lego brick |
+| Standard operating procedure (SOP) | A short chain of nodes that always go together | A few bricks already clicked together |
+| Project template | The whole standard flow for a kind of product | The box, with its manual |
+
+A new project starts from the project template with every standard step present. Then the team removes the steps this customer does not need, and each removal needs a reason. The questions get asked on the first day, when changing course costs least.
+
+This is where I think the value has moved. Getting to the finished product used to be the hard part, and it was the thing a company guarded. With AI doing more of the hands-on work, the procedure that gets you there matters more than any single result. The procedure is what lets you go round again quickly when the constraints change.
+
+That is sharpest for a company like mine, which designs chips for other companies. Every customer brings different constraints. The finished design is what the customer values and what we are paid for. What we keep is the way we got there, and that is what we have to guard and improve. Every project hardens the template against one more set of constraints. If we get that right, a brand new design can move almost as fast as the next version of an old one.
+
+A company that ships versions of one product gains in a different way. From one version to the next, most requirements stay the same and a few change. The last version's ledger shows which ones changed and what each of them touches further down. The team puts its attention there and leaves the rest alone.
+
+Today each project almost starts from zero, because what the last team learned lives in their heads and their folders.
+
+A template that is wrong is now wrong everywhere it is used. So every playbook, agent and template sits in a registry, a list that gives each one a version and an owner. Each has evals. An eval is a test for AI work, which can come out slightly different on each run, so it scores many runs and not one. And a project records which version it used, so an upgrade is offered and never applied silently.
+
+## Where a person signs
+
+There is a serious view that all of this is too cautious. Some young companies are aiming to take a chip from its requirements to the finished layout the factory builds from, with agents doing the whole path. Their best argument is a good one. Chip design has strong checks, the models improve every few months, and every signature is a place where the work waits for a person.
+
+I still think the work needs places where a person signs.
+
+When a chip comes back from the factory and does not work, a company cannot point at an agent. Somebody chose that trade between power and speed, somebody accepted that risk, and their name has to be on it. In my design every node has a human owner, and I do not treat that as negotiable. Safety standards say the same thing in stricter words. ISO 26262, the safety standard for electronics in cars, expects named people to be responsible for the safety work and independent people to confirm it. It is a standard I want this ledger to serve one day.
+
+My other reason is that I do not know what a fully automatic flow would mean in practice. A project is a long argument between what the customer wants, what physics allows and what the budget covers. Requirements change in month 4. A run that goes straight from the first requirement to a layout answers a question that the customer stopped asking weeks ago.
+
+So the design is strict about the record and free about the pace. I think of a stretch of similar nodes as a lane, and lanes run at different speeds.
+
+| Lane | Example | How it runs |
+|---|---|---|
+| Fast, strong check | Tidying code so it passes style rules, matching bank lines to invoices | On its own, all night |
+| Slow or costly check | A full timing run, a large payment | An agent prepares it, a person releases it |
+| No check | The chip's overall design, writing off a debt | It stops and waits for a named person |
+
+## People walk the floor
+
+The picture I keep in my head is a car plant. Cars used to be built by hand. In a modern plant the welding and painting are done by machines, and the people have not left. They walk the floor. They watch the line, tune it, and step in where a job is too delicate or too new for a machine.
+
+Toyota built 2 ideas into its plants that map onto this closely.
+
+| In the plant | In a project ledger |
+|---|---|
+| A machine stops itself when it senses something wrong, so the fault is caught where it happens | The check on a node, which stops bad work from being handed on |
+| Any worker can pull a cord to call for help, and the line stops if the problem is not cleared | An agent or a person raises a question on a node, and the work that depends on it waits |
+| The way to build a door is worked out once and improved, never reinvented each morning | The step is a template, so effort goes into improving it |
+| Each station receives a part in a known state | A node says what it needs and what it produces |
+
+The last two rows are where the everyday gain is. Repeated work drops, because a step that was solved once stays solved and its last result is on record. Handover gets smooth, because the next person or agent starts from a record and not from a meeting. And people stop stepping on each other, because the ledger shows who owns each node and what is already under way.
+
+My bet is that the thing worth building sits one level above agents and harnesses. It is one view of the project that everyone works from, where progress and bottlenecks are visible without anyone asking.
+
+I think this is the biggest missing piece, and the one companies want most. The parts are being built across the industry right now. There are knowledge bases, which hold what a company knows. There are tools that record what every agent did, so a result can be traced back to its cause. There are evals, and there are harnesses. Each is a component, built or bought on its own. A company cannot run on a shelf of components. It needs them joined into one coherent view of the work, the way a plant manager sees one floor and not a catalogue of machines.
+
+The project's history belongs in that view, and I think it matters as much as the parts. A knowledge base tells an agent what the company knows. The history tells it what the company did, who decided it, what it was built from and how it turned out. That is what the next project starts from.
+
+All of this is an idea, and a work in progress. The shape will keep changing as real projects run through it. The part I am least sure of is work with no checks at all. There the ledger can keep the record and the names, and I do not yet know how much more it can do.
+
+## What to remember
+
+- A harness is 6 plain parts around a model, which are the loop, tools, context, permissions, state and checks. Every field already has them, mostly kept by people, plus sign-off.
+- What a check costs decides the shape. Cheap checks suit one fast loop. Slow, costly or missing checks need a record of the whole project, and a person where no check exists.
+- The project's harness is a ledger of small nodes. Each node says what it needs, what it produces, how it is checked and which person owns it, and a coding harness does the work inside it.
+- Shared services stay outside and are called when needed. What every project repeats moves in as resident roles, in plain code wherever plain code will do.
+- A company's effort moves into playbooks, templates and the registry that keeps them honest. People move from doing each step to running the line and signing where it matters.
+
+Next, the parts of one person's agent setup, from a single rule up to a team of workers, are in [Agents you can repeat](/library/agents-you-can-repeat/).

@@ -1,4 +1,5 @@
 import type { Pt } from './brush';
+import { bush, sapling } from './inkflora';
 import { sample, swell, type Ink } from './inkpath';
 import type { Noise2 } from './noise';
 import { between, type Rng } from './rng';
@@ -62,7 +63,8 @@ export function bankEdge(k: Ink, noise: Noise2, rng: Rng, edge: readonly Pt[], u
   }
 }
 
-/** A cluster of lily pads on the water, each an oval with its notch cut, and sometimes a lotus
+/** A cluster of lily pads on the water, each one turn of the brush with its notch left open
+ *  (a brush mark like the rest, never an outline), and sometimes a lotus
  *  bud on its stem. They float within `wide` either side of x and between y + y0 and y + y1
  *  (by default a strip just out from a bank at y). */
 export function lilies(
@@ -80,12 +82,15 @@ export function lilies(
     const py = y + between(rng, y0, y1);
     const rx = between(rng, 0.01, 0.02) * u;
     const notch = rng() * Math.PI * 2;
-    const pad = sample(14, (v): Pt => {
-      const a = notch + 0.35 + v * (Math.PI * 2 - 0.7);
-      return [px + Math.cos(a) * rx, py + Math.sin(a) * rx * 0.32];
+    // One turn of the brush round the pad's middle, stopping short of where it began: the
+    // gap is the pad's notch, and the stroke is thick enough to close the middle.
+    const ry = rx * 0.34;
+    const pad = sample(12, (v): Pt => {
+      const a = notch + 0.3 + v * (Math.PI * 2 - 0.6);
+      return [px + Math.cos(a) * rx * 0.52, py + Math.sin(a) * ry * 0.52];
     });
-    k.cover([[px, py], ...pad]);
-    k.line([[px, py], ...pad, [px, py]]);
+    k.coverOval(px, py, rx, ry);
+    k.stroke(pad, ry * 1.05, (v) => 0.8 + 0.2 * Math.sin(v * Math.PI), 0.35, px);
     if (rng() < 0.3) {
       k.line([
         [px, py],
@@ -103,5 +108,30 @@ export function lilies(
           0.004 * u,
         );
     }
+  }
+}
+
+/** The far bank of a lake along y, from x0 to x1: a low, uneven strip of ground whose brushed
+ *  edge separates the mountains from the water, with bushes, reeds, stones and small trees
+ *  growing along it. It hides the feet of what stands behind it. */
+export function farBank(k: Ink, noise: Noise2, rng: Rng, x0: number, x1: number, y: number, u: number): void {
+  const edge = sample(24, (v): Pt => {
+    const x = x0 - 2 + (x1 - x0 + 4) * v;
+    return [x, y - (0.004 + 0.012 * Math.abs(noise((x / u) * 2.5, 55))) * u];
+  });
+  k.cover([...edge, [x1 + 2, y + 0.004 * u], [x0 - 2, y + 0.004 * u]]);
+  k.stroke(edge.slice(0, 11), 0.006 * u, swell, 0.5, x0);
+  k.stroke(edge.slice(12, 20), 0.005 * u, swell, 0.5, x0 + 1);
+  k.line([
+    [x0, y + 0.004 * u],
+    [x1, y + 0.004 * u],
+  ]);
+  for (let x = x0 + rng() * 0.03 * u; x < x1; x += between(rng, 0.012, 0.06) * u) {
+    const ground = heightAt(edge, x) + 0.002 * u;
+    const roll = rng();
+    if (roll < 0.34) bush(k, rng, x, ground, between(rng, 0.014, 0.03) * u);
+    else if (roll < 0.52) tuft(k, rng, x, ground, u);
+    else if (roll < 0.7) sapling(k, rng, x, ground, between(rng, 0.016, 0.034) * u);
+    else if (roll < 0.8) k.dab(x, ground - 0.003 * u, between(rng, 0.006, 0.012) * u, 0.004 * u);
   }
 }

@@ -9,6 +9,7 @@ import { PAPER_NAV } from './paper-nav';
 import { PIXEL_BUTTON } from './pixel-button';
 import { PRESENTATION } from './presentation';
 import { SECTION_HEAD } from './section-head';
+import { PAPER_DIALOG } from './paper-dialog';
 import { STICKER } from './sticker';
 import { TRACKER } from './tracker';
 import { VAULT_GUIDE } from './vault-guide';
@@ -22,6 +23,7 @@ export const ALL: Blueprint[] = [
   PIXEL_BUTTON,
   SECTION_HEAD,
   STICKER,
+  PAPER_DIALOG,
   PAPER_NAV,
   PAPER_FOOTER,
   HOME,

@@ -27,10 +27,14 @@ export interface Mark {
   swim: number | null;
   /** True when its hairlines are moving water, drawn as dashes running downstream. */
   flow: boolean;
+  /** Widest radius, in pixels, of ripple rings spreading on the water from (cx, cy), or null. */
+  rings: number | null;
 }
 
 /** Swells in the middle, tapers at both ends: the default brush. */
 export const swell = (t: number): number => Math.pow(Math.sin(t * Math.PI), 0.6);
+/** Nearly even from end to end, pressed a little in the middle: posts, beams, slabs. */
+export const even = (t: number): number => 0.8 + 0.2 * Math.sin(t * Math.PI);
 /** Thick at the root, thin at the tip: trunks, branches, blades. */
 export const root = (t: number): number => 1 - 0.85 * t;
 
@@ -68,6 +72,10 @@ export class Ink {
   /** A tapered brush stroke along `pts`, `width` px at its widest. */
   stroke(pts: readonly Pt[], width: number, profile = swell, wobble = 0.3, seed = 0): void {
     if (pts.length < 2) return;
+    // A stroke between two points gets a middle, or a profile that is zero at both ends
+    // (the default) would leave nothing on the paper.
+    const [p0, p1] = [pts[0], pts[1]];
+    if (pts.length === 2 && p0 && p1) pts = [p0, [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2], p1];
     const left: Pt[] = [];
     const right: Pt[] = [];
     pts.forEach((p, i) => {
@@ -127,33 +135,34 @@ export class Ink {
       bob,
       swim: null,
       flow: false,
+      rings: null,
     };
   }
 }
 
 /** Draws a mark shifted by (dx, dy): ground under it, then its brush and its hairlines.
- *  `fade` weakens the ink (a reflection); `t` runs a flowing mark's current. */
-export function drawMark(
-  ctx: CanvasRenderingContext2D,
-  m: Mark,
-  dx: number,
-  dy: number,
-  lit: boolean,
-  fade = 1,
-  t = 0,
-): void {
+ *  `fade` weakens the ink (a reflection); `t` runs a flowing mark's current and its rings. */
+export function drawMark(ctx: CanvasRenderingContext2D, m: Mark, dx: number, dy: number, fade = 1, t = 0): void {
   ctx.save();
   ctx.translate(dx, dy);
   ctx.fillStyle = ink.ground();
   ctx.fill(m.hide);
-  ctx.fillStyle = lit ? ink.signal(0.9) : ink.line(m.a * fade);
+  ctx.fillStyle = ink.line(m.a * fade);
   ctx.fill(m.body);
-  ctx.strokeStyle = lit ? ink.signal(0.8) : ink.line(m.a * 0.7 * fade);
+  ctx.strokeStyle = ink.line(m.a * 0.7 * fade);
   if (m.flow) {
     ctx.setLineDash([7, 9]);
     ctx.lineDashOffset = -t * 14;
   }
   ctx.stroke(m.hair);
+  // Rings widen and fade as they go, three at a time, one after another.
+  for (let r = 0; m.rings !== null && r < 3; r++) {
+    const f = (t * 0.2 + r / 3 + (m.bob ?? 0)) % 1;
+    ctx.strokeStyle = ink.line(0.4 * (1 - f) * fade);
+    ctx.beginPath();
+    ctx.ellipse(m.cx, m.cy, m.rings * (0.15 + 0.85 * f), m.rings * (0.15 + 0.85 * f) * 0.26, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
   ctx.restore();
 }
 

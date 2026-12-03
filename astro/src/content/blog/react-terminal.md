@@ -1,5 +1,5 @@
 ---
-title: "Building an Interactive Terminal in React"
+title: "The terminal that types itself"
 excerpt: "State machines, command parsing, and typing animations. How the work experience section actually works under the hood."
 category: tutorials
 date: 2026-02-20
@@ -10,7 +10,7 @@ featured: false
 size: small
 ---
 
-This is where the full **Building an Interactive Terminal in React** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
+This is where the full **The terminal that types itself** write-up will live. The terminal-inspired layout carries through with monospace typography, code-comment section headers, and the same dark palette as the rest of the site.
 
 ## 0x01. background
 

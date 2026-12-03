@@ -17,7 +17,9 @@ export default defineConfig({
   // Astro's router prefetches every link already (hover, or touch on a phone). Said here so it is
   // a choice: the next page is usually fetched before the click, so the page turn starts at once.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  redirects: Object.fromEntries(legacy.forwards.map(({ from, to }) => [from, to])),
+  // Old addresses forward: the library's frozen list, and the card game's first address (it was
+  // published as 21 Pits before it was named Meltdown).
+  redirects: { ...Object.fromEntries(legacy.forwards.map(({ from, to }) => [from, to])), '/games/pits/': '/games/meltdown/' },
   // The sitemap lets search engines find every page, the design system and the lab's included;
   // the figure bench and the blueprint check page are tools, not pages to list.
   integrations: [

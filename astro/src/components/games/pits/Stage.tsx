@@ -1,0 +1,117 @@
+import type { CoreSpot, Weight } from '../../../figures/kit/cards/plantsheet';
+import type { RoomView, TableView } from '../../../lib/games/pits/protocol';
+import type { Pit } from '../../../lib/games/pits/types';
+import PlayingCard from '../cards/PlayingCard';
+import { namer } from './describe';
+import PitSlot, { Fluid } from './PitSlot';
+import SeatPlate from './SeatPlate';
+import Smoke from './Smoke';
+import StageFx from './StageFx';
+import { useBlast } from './useBlast';
+import { usePlant } from './usePlant';
+
+/** A card on a core: the total it makes, what an ace counts for, and whether to ask first. */
+export interface Plan {
+  after: number;
+  ace: 1 | 11;
+  ask: boolean;
+}
+
+interface Props {
+  view: RoomView;
+  table: TableView;
+  /** A meltdown is aimed at this player and they have not answered it: the stage flashes. */
+  alarm: boolean;
+  /** What the picked card would do on a core, or null if it may not be played there. */
+  plan: (pit: Pit) => Plan | null;
+  onPlay: (pitId: string) => void;
+}
+
+const WEIGHTS: readonly Weight[] = ['faint', 'soft', 'edge'];
+/** A place on the sheet, which is a hundred units wide whatever its height. */
+export const at = (p: readonly [number, number]) => ({ left: `${p[0]}cqw`, top: `${p[1]}cqw` });
+
+/** The plant: a nuclear site in one isometric drawing, worked out at the build (usePlant). Each
+ *  player has a reactor in the ring (you at the front left), the two shared reactors stand by the
+ *  control room, and the fuel store in the middle holds the draw deck, lying in the cradle on its roof. The fluid in every vessel goes under the
+ *  drawing's lines, everything a player touches goes over them. */
+export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
+  const players = view.seats.filter((s) => s.playing);
+  const mine = Math.max(0, players.findIndex((s) => s.id === view.you));
+  const around = [...players.slice(mine), ...players.slice(0, mine)];
+  const sheet = usePlant(around.length);
+  const { pit: pitName } = namer(view.seats, view.you);
+  const blast = useBlast(table.log);
+  if (!sheet) return <p className="pits-stage pits-stage-wait">Drawing the plant…</p>;
+
+  // Whoever the table is waiting on: the player in a meltdown's path, the one choosing, or the one to play.
+  const fire = table.phase === 'react' ? table.react : null;
+  const acting = fire?.victim ?? (table.phase === 'choose' ? table.chooser : table.turn);
+  const badge = fire ? 'under fire' : table.phase === 'choose' ? 'choosing' : 'to play';
+  const seatOf = (id: string): CoreSpot | undefined => sheet.seats[around.findIndex((s) => s.id === id)];
+  const spotOf = (pit: Pit): CoreSpot | undefined => (pit.owner === null ? sheet.shared[pit.id === 'mid-0' ? 0 : 1] : seatOf(pit.owner));
+  const cores = table.pits.flatMap((pit) => {
+    const spot = spotOf(pit);
+    return spot ? [{ pit, spot }] : [];
+  });
+  // A player who is out has no core any more, but their reactor still stands, wrecked.
+  const gone = blast ? (cores.find((c) => c.pit.id === blast.pit)?.spot ?? seatOf(blast.pit)) : undefined;
+  const to = blast?.victim ? seatOf(blast.victim)?.tag : undefined;
+  // The waste tank fills as lives are lost round the table.
+  const lost = around.reduce((n, seat) => n + (view.settings.lives - seat.lives), 0);
+  const spilt = Math.min(1, lost / Math.max(1, around.length * view.settings.lives));
+  const turnAt = acting ? seatOf(acting) : undefined;
+
+  return (
+    <div className="pits-stage" style={{ aspectRatio: `100 / ${sheet.height}` }} data-alarm={blast ? '' : undefined} data-fire={alarm || undefined}>
+      {cores.map(({ pit, spot }) => (
+        <Fluid key={pit.id} total={pit.total} spot={spot} r={sheet.vessel} />
+      ))}
+      <svg className="pits-plant" viewBox={`0 0 100 ${sheet.height}`} aria-hidden="true">
+        {WEIGHTS.map((w) => (
+          <path key={w} d={sheet.lines[w]} className={`pits-plant-${w}`} />
+        ))}
+      </svg>
+      <span className="pits-beacon" style={at(sheet.beacon)} aria-hidden="true" />
+      {turnAt && <span className="pits-turn-mark" style={{ ...at(turnAt.floor), width: `${sheet.foot * 2.5}cqw`, height: `${sheet.foot * 1.25}cqw` }} aria-hidden="true" />}
+      {cores.map(({ pit, spot }) => (
+        <PitSlot key={pit.id} pit={pit} name={pitName(pit.id)} spot={spot} sheet={sheet} after={plan(pit)?.after ?? null} onPlay={() => onPlay(pit.id)} />
+      ))}
+      <span className="pits-waste" style={{ ...at(sheet.waste.tank), width: `${sheet.waste.r * 2}cqw`, height: `${sheet.waste.r}cqw`, opacity: 0.25 + 0.75 * spilt }} aria-hidden="true" />
+      {around.map((seat, i) => {
+        const spot = sheet.seats[i];
+        return seat.out && spot ? (
+          <span key={seat.id} className="pits-wreck" style={{ left: `${spot.floor[0] - sheet.vessel}cqw`, top: `${spot.top[1] - sheet.vessel / 2}cqw`, width: `${sheet.vessel * 2}cqw`, height: `${spot.floor[1] - spot.top[1] + sheet.vessel}cqw`, borderRadius: `50% / ${(sheet.vessel / 2 / (spot.floor[1] - spot.top[1] + sheet.vessel)) * 100}%` }}>
+            <b>wasted</b>
+            <Smoke at={[sheet.vessel, 0]} kind="wisp" />
+          </span>
+        ) : null;
+      })}
+      <span className="pits-deck" style={{ ...at(sheet.store), width: `${sheet.deck[0]}cqw`, height: `${sheet.deck[1]}cqw` }} aria-hidden="true">
+        <PlayingCard />
+      </span>
+      <span className="pits-readout pits-deck-count" style={at(sheet.store)}>
+        <span className="pits-gauge" aria-label={`${table.deckCount} cards to draw`}>
+          {table.deckCount}
+        </span>
+      </span>
+      {around.map((seat, i) => {
+        const spot = sheet.seats[i];
+        if (!spot) return null;
+        const waiting = acting === seat.id;
+        return (
+          <SeatPlate
+            key={seat.id}
+            seat={seat}
+            at={spot.tag}
+            you={seat.id === view.you}
+            badge={waiting ? (seat.id === view.you && !fire ? 'your turn' : badge) : undefined}
+            lives={view.settings.lives}
+            hit={blast?.victim === seat.id ? (blast.word ? 'late' : 'now') : undefined}
+          />
+        );
+      })}
+      {blast && gone && <StageFx key={blast.n} fx={{ n: blast.n, word: blast.word, from: gone.top, to: to ?? null, top: gone.top, route: gone.drain, seen: gone.drained, sheet }} />}
+    </div>
+  );
+}

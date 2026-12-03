@@ -1,5 +1,5 @@
 ---
-title: "What chip design taught me about software, and where it lies"
+title: "Chip habits: most help, a few lie"
 excerpt: "The habits I brought from chip design mostly help, and the few that lie look exactly like the ones that don't."
 category: thoughts
 date: 2026-10-18

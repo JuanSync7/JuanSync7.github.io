@@ -1,10 +1,11 @@
 import { ridge, type Pt } from './brush';
 import { pine, sapling } from './inkflora';
-import { chunkRng, type InkWorld } from './inkland';
+import { chunkRng, type InkJourney, type InkWorld } from './inkland';
 import { Ink, swell, type Mark } from './inkpath';
 import { mountainTemple } from './inkshrine';
 import { river } from './inkriver';
-import { distant, fog, hug } from './inkshade';
+import { distant, hug } from './inkshade';
+import { streaks } from './inksky';
 import type { Noise2 } from './noise';
 import { between, type Rng } from './rng';
 
@@ -18,13 +19,22 @@ interface RangeSpec {
   peak: number;
   width: number;
   salt: number;
+  /** The figure's seed, for the range's own random stream. */
+  seed: number;
 }
 
 /** One mountain: hides what is behind it, a brushed ridge, its shading (kit/inkshade.ts), and
  *  nearer spurs standing in front of it. Returns the ridge. */
-function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, folds: number): Pt[] {
-  const lift = 0.5 + 0.5 * noise(i * 0.71, L.salt);
-  const broad = 0.5 + 0.5 * noise(i * 0.53 + 4.2, L.salt * 0.5);
+/** How tall and how broad mountain `i` of a range is, each 0..1. They come from the chunk's own
+ *  hashed stream, so they are uniform and one mountain says nothing about the next. (Smooth
+ *  noise read at steps gave heights that clustered round the middle and drifted together.) */
+export function rangeShape(base: number, salt: number, i: number): { lift: number; broad: number } {
+  const rng = chunkRng(base, salt, i);
+  return { lift: rng(), broad: rng() };
+}
+
+function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, folds: number, spurs = k): Pt[] {
+  const { lift, broad } = rangeShape(L.seed, L.salt, i);
   const width = L.span * (0.8 + 1.1 * broad);
   const x0 = i * L.span - width * 0.15;
   const peak = L.peak * (0.35 + 0.6 * lift);
@@ -50,15 +60,15 @@ function range(k: Ink, noise: Noise2, i: number, L: RangeSpec, w: InkWorld, fold
       return [p[0] + 0.012 * w.u * f, y + (L.base - y) * Math.pow(Math.abs(2 * v - 1), 3)];
     });
     if (spur.some((p) => p[1] > L.base)) continue;
-    k.cover([...spur, ...[...spur].reverse().map((p): Pt => [p[0], L.base + 0.02 * w.u])]);
-    k.stroke(spur, L.width * 0.8, swell, 0.5, i + f);
-    hug(k, noise, spur, i * 7 + f, w.u, true);
+    spurs.cover([...spur, ...[...spur].reverse().map((p): Pt => [p[0], L.base + 0.02 * w.u])]);
+    spurs.stroke(spur, L.width * 0.8, swell, 0.5, i + f);
+    hug(spurs, noise, spur, i * 7 + f, w.u, true);
   }
   return top;
 }
 
 /** Far ranges: pale, half-length shading, and the minute marks of distant trees. */
-export function farChunk(w: InkWorld, noise: Noise2): (i: number) => Mark[] {
+export function farChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
   const L = {
     span: 0.75 * w.u,
     base: w.water - 0.02 * w.u,
@@ -66,6 +76,7 @@ export function farChunk(w: InkWorld, noise: Noise2): (i: number) => Mark[] {
     peak: 0.7,
     width: 0.005 * w.u,
     salt: 31,
+    seed: base,
   };
   return (i) => {
     const k = new Ink(noise);
@@ -75,8 +86,8 @@ export function farChunk(w: InkWorld, noise: Noise2): (i: number) => Mark[] {
 }
 
 /** Forest on a mountain: a few pines on the ridge, then groves of saplings laid along the
- *  contours (the ridge's own shape, lowered down the face) with foliage dots among them,
- *  sparser and smaller toward the foot. Returns the forest's middle, for the pointer. */
+ *  contours (the ridge's own shape, lowered down the face), sparser and smaller toward the
+ *  foot. Only whole trees: no loose leaf marks. Returns the forest's middle, for the pointer. */
 function forest(g: Ink, rng: Rng, top: readonly Pt[], base: number, u: number): Pt {
   let [sx, sy, n] = [0, 0, 0];
   for (let j = 1 + Math.floor(rng() * 4); j > 0; j--) {
@@ -96,7 +107,6 @@ function forest(g: Ink, rng: Rng, top: readonly Pt[], base: number, u: number): 
         if (rng() < 0.15 || y > base - 0.012 * u) continue;
         const x = q[0] + between(rng, -0.012, 0.012) * u;
         sapling(g, rng, x, y, between(rng, 0.016, 0.036) * u * (1 - reach * 0.35));
-        if (rng() < 0.4) g.dab(x + between(rng, -0.02, 0.02) * u, y + 0.005 * u, 0.007 * u, 0.004 * u, rng());
         [sx, sy, n] = [sx + x, sy + y, n + 1];
       }
     }
@@ -106,19 +116,25 @@ function forest(g: Ink, rng: Rng, top: readonly Pt[], base: number, u: number): 
 
 /** Near ranges: a mountain with, by chance, a stream down a flank, forest on its ridge and
  *  faces, and a temple or pagoda set into the face or standing at its foot. */
-export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
-  const L = {
-    span: 0.6 * w.u,
-    base: w.water + 0.01 * w.u,
-    height: w.rise * w.u,
-    peak: w.peak,
-    width: 0.008 * w.u,
-    salt: 101,
-  };
+export function midChunk(j: InkJourney, noise: Noise2, base: number, speed: number): (i: number) => Mark[] {
   return (i) => {
+    // This mountain's place on the journey decides how tall and sharp it may be.
+    const w = j.at((i * 0.6 * j.u) / speed);
+    const L = {
+      span: 0.6 * w.u,
+      base: w.water + 0.01 * w.u,
+      height: w.rise * w.u,
+      peak: w.peak,
+      width: 0.008 * w.u,
+      salt: 101,
+      seed: base,
+    };
     const rng = chunkRng(base, 2, i);
     const k = new Ink(noise);
-    const top = range(k, noise, i, L, w, 2);
+    // The spurs are a mark of their own, drawn after the river: a river runs behind the nearer
+    // hills in front of it, never across them.
+    const spurs = new Ink(noise);
+    const top = range(k, noise, i, L, w, 2, spurs);
     const out = [k.done(null, 0.45, 0, 0, 0)];
     const at = (lo: number, hi: number): Pt => top[Math.floor(between(rng, lo, hi) * top.length)] ?? [0, 0];
     if (rng() < w.odds.stream) {
@@ -128,24 +144,22 @@ export function midChunk(w: InkWorld, noise: Noise2, base: number): (i: number) 
         (q, j) => j > 2 && j < mid.length - 3 && q[1] >= (mid[j - 3]?.[1] ?? 0) && q[1] >= (mid[j + 3]?.[1] ?? 0),
       );
       const p = sad.reduce<Pt | null>((m, q) => (!m || q[1] > m[1] ? q : m), null) ?? at(0.15, 0.3);
-      out.push(river(new Ink(noise), rng, p[0], p[1] + 0.02 * w.u, L.base + 0.004 * w.u, w.u));
+      out.push(river(new Ink(noise), rng, top, p[0], p[1] + 0.02 * w.u, L.base + 0.004 * w.u, w.u));
     }
+    out.push(spurs.done(null, 0.45, 0, 0, 0));
     const g = new Ink(noise);
     const c = forest(g, rng, top, L.base, w.u);
     out.push(g.done('forest', 0.6, c[0], c[1], 0.08 * w.u));
+    // Now and then a few lines of cloud lie round the highest peak, just under its tip.
+    const tip = top.reduce<Pt | null>((m, q) => (!m || q[1] < m[1] ? q : m), null);
+    if (tip && rng() < 0.4 && L.base - tip[1] > 0.3 * w.u) {
+      const c = new Ink(noise);
+      streaks(c, rng, tip[0], tip[1] + between(rng, 0.03, 0.07) * w.u, between(rng, 0.14, 0.26) * w.u, w.u, true);
+      out.push(c.done(null, 0.35, 0, 0, 0));
+    }
     // The temple comes after the forest, so it hides the trees behind it and stands in a grove.
     const shrine = rng() < w.odds.temple ? mountainTemple(noise, rng, w, top, L.base) : null;
     if (shrine) out.push(shrine);
     return out;
-  };
-}
-
-/** Fog across the far ranges, a strip of its own between them and the near ranges. */
-export function fogChunk(w: InkWorld, noise: Noise2, base: number): (i: number) => Mark[] {
-  const span = 0.9 * w.u;
-  return (i) => {
-    const k = new Ink(noise);
-    fog(k, chunkRng(base, 5, i), i * span, span, w.water - 0.42 * w.u, w.water - 0.1 * w.u, w.u);
-    return [k.done(null, 0.14, 0, 0, 0)];
   };
 }

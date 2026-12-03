@@ -1,0 +1,287 @@
+/* What a core going does to the plant: smoke, the drained pipes, the waste yard and a wrecked
+   reactor. Everything that moves here moves by transform and opacity. */
+
+/* Smoke: puffs that leave one after another, each rising, drifting and thinning. */
+.pits-smoke {
+  position: absolute;
+  pointer-events: none;
+}
+
+.pits-smoke i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--pits-puff);
+  height: var(--pits-puff);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: pits-puff var(--pp-game-fx-puff) ease-out both;
+}
+
+.pits-smoke[data-kind='cloud'] {
+  --pits-puff: var(--pp-game-cloud);
+}
+
+.pits-smoke[data-kind='plume'] {
+  --pits-puff: var(--pp-game-plume);
+}
+
+.pits-smoke[data-kind='wisp'] {
+  --pits-puff: var(--pp-game-wisp);
+}
+
+.pits-smoke[data-kind='wisp'] i {
+  background: var(--pp-ink-muted);
+  animation-duration: var(--pp-game-fx-wisp);
+  animation-iteration-count: infinite;
+}
+
+.pits-smoke i:nth-child(2n) {
+  --pits-drift: 45%;
+}
+
+.pits-smoke i:nth-child(3n) {
+  --pits-drift: -55%;
+}
+
+@keyframes pits-puff {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--pits-drift, 0%)), -260%) scale(1.7);
+  }
+}
+
+/* The drained pipes turn orange from the reactor to the waste yard, then fade back. */
+.pits-drain {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: none;
+  animation: pits-drain var(--pp-game-fx-drain) ease-in-out both;
+}
+
+.pits-drain path {
+  fill: none;
+  stroke: var(--pp-signal);
+  stroke-linecap: butt;
+}
+
+@keyframes pits-drain {
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.pits-drain-slug {
+  width: calc(var(--pp-game-bolt) * 0.7);
+  height: calc(var(--pp-game-bolt) * 0.7);
+}
+
+/* The waste in the yard's tank: it stands higher in colour as lives are lost, and flashes when
+   a slug of waste drops in. */
+.pits-waste,
+.pits-waste-splash {
+  position: absolute;
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pits-waste {
+  transition: opacity var(--pp-game-drain) ease-in-out;
+}
+
+.pits-waste-splash {
+  opacity: 0;
+  animation: pits-splash var(--pp-game-fx-blast) ease-out both;
+}
+
+@keyframes pits-splash {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+/* A reactor whose player is out: its vessel is veiled, stamped, and smoulders. */
+.pits-wreck {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--pp-ground) var(--pp-game-wreck-veil), transparent);
+  pointer-events: none;
+}
+
+.pits-wreck b {
+  padding: 0 var(--hf-space-1);
+  border: var(--pp-game-ring) solid var(--pp-signal);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+  color: var(--pp-signal-text);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-plate-tag);
+  font-weight: var(--pp-w-title);
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+}
+
+/* Whose move it is: the loudest thing on the page. Your own turn fills the banner with the signal
+   colour; a meltdown aimed at you flashes it, and flashes a frame round the plant. */
+.pits-banner-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-space-1);
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  margin: 0 auto;
+  padding: var(--hf-space-3) var(--hf-space-4);
+  border: var(--pp-game-ring) solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+}
+
+.pits-banner-turn strong {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-banner-fs);
+  font-weight: var(--pp-w-title);
+  letter-spacing: var(--pp-tracking-label);
+  line-height: var(--nt-lh-heading);
+  text-transform: uppercase;
+  color: var(--pp-ink-strong);
+}
+
+.pits-banner-turn span {
+  font-size: var(--pp-fs-caption);
+}
+
+.pits-banner-turn[data-state='mine'],
+.pits-banner-turn[data-state='alarm'] {
+  border-color: var(--pp-signal);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+}
+
+.pits-banner-turn[data-state='mine'] strong,
+.pits-banner-turn[data-state='alarm'] strong {
+  color: var(--pp-on-signal);
+}
+
+.pits-banner-turn[data-state='braced'] {
+  border-color: var(--pp-signal);
+}
+
+.pits-banner-turn[data-state='alarm'] {
+  animation: pits-flash var(--pp-game-alarm-beat) steps(2, jump-none) infinite;
+}
+
+@keyframes pits-flash {
+  50% {
+    opacity: var(--pp-game-alarm-dip);
+  }
+}
+
+.pits-stage[data-fire]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--pp-game-alarm-frame) solid var(--pp-signal);
+  border-radius: var(--pp-radius-md);
+  pointer-events: none;
+  animation: pits-flash var(--pp-game-alarm-beat) steps(2, jump-none) infinite;
+}
+
+/* The arrow over the badge of whoever the table is waiting on: it bobs at their reactor. */
+.pits-turn-badge i {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  color: var(--pp-signal);
+  font-size: var(--pp-game-banner-fs);
+  font-style: normal;
+  line-height: 1;
+  transform: translateX(-50%);
+  animation: pits-bob var(--pp-game-turn-beat) ease-in-out infinite;
+}
+
+@keyframes pits-bob {
+  50% {
+    transform: translate(-50%, -35%);
+  }
+}
+
+.pits-turn-badge {
+  position: relative;
+}
+
+.pits-pick {
+  flex-wrap: wrap;
+}
+
+/* A hand that cannot be played yet sits back. */
+.pits-hand:not([data-active]) {
+  opacity: var(--pp-game-idle);
+}
+
+.pits-hand[data-active] {
+  border-top: var(--pp-game-ring) solid var(--pp-signal);
+}
+
+/* A clock set to a custom number of seconds. */
+.pits-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-space-1);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.pits-custom input {
+  width: var(--pp-game-custom-w);
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-2);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font: inherit;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-smoke i,
+  .pits-banner-turn[data-state='alarm'],
+  .pits-stage[data-fire]::after,
+  .pits-turn-badge i,
+  .pits-drain-slug,
+  .pits-waste-splash {
+    animation: none;
+  }
+
+  .pits-drain {
+    animation: none;
+    opacity: 0.9;
+  }
+
+  .pits-waste {
+    transition: none;
+  }
+}

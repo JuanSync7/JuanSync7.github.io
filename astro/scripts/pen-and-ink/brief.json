@@ -1,0 +1,11 @@
+{
+  "object": "A dual-fan 8 GB graphics card of the RTX 5060 Ti class",
+  "purpose": "The pen-and-ink specimen on the lab, baked in the site's art tokens",
+  "level": "showcase",
+  "references": ["The playbook's worked example, examples/gpu_card.py, and its brief in the vault"],
+  "identity": [
+    "About 2:1 length to height, two slots thick, two large fans that fill almost the whole shroud",
+    "The PCIe x16 edge connector near the bracket, key notch near the bracket end",
+    "The I/O bracket with three DisplayPorts, one HDMI, vent slots and a bent screw tab"
+  ]
+}

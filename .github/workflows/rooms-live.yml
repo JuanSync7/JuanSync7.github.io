@@ -1,0 +1,67 @@
+name: Meltdown rooms, live
+
+# Proves the deployed room server from outside: its rules, and a host and guests on three different
+# machines and networks reaching each other through it. Run by hand with a room code, it also sits
+# down in a room a person has open. (A round on the live site cannot be played from here: the
+# site's bot protection turns a runner's browser away.) It also runs when rooms/ changes.
+on:
+  workflow_dispatch:
+    inputs:
+      room:
+        description: A room code a person has open, to join as a guest from another network (optional)
+        required: false
+  pull_request:
+    paths: ['rooms/**', '.github/workflows/rooms-live.yml']
+
+permissions:
+  contents: read
+
+env:
+  ROOMS: ${{ vars.PUBLIC_MELTDOWN_ROOMS || 'https://meltdown-rooms.kokshewjuan7.workers.dev' }}
+  ROOMS_ORIGIN: https://juansync.dev
+
+jobs:
+  rules:
+    name: The server's rules, on the deployed server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/check.mjs
+
+  join:
+    name: Join a room a person has open
+    if: ${{ inputs.room != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/join.mjs "${{ inputs.room }}"
+
+  host:
+    name: Host (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/pair.mjs host "${{ github.run_id }}-${{ github.run_attempt }}" 2
+
+  guest:
+    name: Guest (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rooms/test/pair.mjs guest "${{ github.run_id }}-${{ github.run_attempt }}"

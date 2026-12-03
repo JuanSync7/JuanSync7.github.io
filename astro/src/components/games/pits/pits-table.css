@@ -1,0 +1,745 @@
+/* The table. Everything on it is placed and sized as a share of the stage's width, so the whole
+   drawing scales as one from a phone to a desktop. Nothing here animates but transform and
+   opacity. */
+.pits-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.pits-stage-wait {
+  aspect-ratio: 2;
+  display: grid;
+  place-items: center;
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+/* The plant: one isometric drawing in three line weights, worked out at the build. Its lines
+   keep their weight whatever size the stage is drawn at. */
+.pits-plant {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pits-plant path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pits-plant-edge {
+  stroke: var(--pp-ink-strong);
+  stroke-width: var(--pp-game-plant-edge);
+}
+
+.pits-plant-soft {
+  stroke: var(--pp-ink-muted);
+  stroke-width: var(--pp-game-plant-soft);
+}
+
+.pits-plant-faint {
+  stroke: var(--pp-outline);
+  stroke-width: var(--pp-game-plant-faint);
+}
+
+/* The fluid in a vessel, under the drawing's lines: the outline of the vessel clips a block that
+   slides down inside it, so the level moves by transform alone. */
+.pits-fluid {
+  position: absolute;
+  overflow: hidden;
+  transition: opacity var(--pp-game-drain) ease-in-out;
+}
+
+.pits-fluid i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--pp-signal);
+  opacity: var(--pp-game-fluid);
+  transition: transform var(--pp-game-drain) ease-in-out;
+}
+
+.pits-fluid[data-near] i {
+  opacity: var(--pp-game-fluid-near);
+}
+
+.pits-fluid[data-empty] {
+  opacity: 0;
+}
+
+/* The beacon on the control room: lit, and beating while a core is going. */
+.pits-beacon {
+  position: absolute;
+  width: var(--pp-game-beacon);
+  height: var(--pp-game-beacon);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  transform: translate(-50%, -50%);
+}
+
+.pits-stage[data-alarm] .pits-beacon {
+  animation: pits-beat var(--pp-game-fx-bolt) ease-in-out infinite;
+}
+
+/* A name tag hangs over its reactor. */
+.pits-plate {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+/* The top card of the deck lies flat on the stack in the fuel store's cradle: the card is laid
+   on the ground plane of the drawing (a 2:1 isometric), its width along one ground axis and its
+   length along the other. */
+.pits-deck {
+  position: absolute;
+  transform: translate(-50%, -50%) matrix(0.7071, 0.3536, -0.7071, 0.3536, 0, 0);
+  pointer-events: none;
+}
+
+.pits-deck svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pits-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0 var(--hf-space-1);
+  border-radius: var(--hf-radius-sm);
+  background: color-mix(in srgb, var(--pp-ground) var(--pp-game-tag-veil), transparent);
+  pointer-events: none;
+  width: var(--pp-game-plate-w);
+  text-align: center;
+  line-height: var(--nt-lh-heading);
+}
+
+.pits-plate-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--pp-game-plate-fs);
+  font-weight: var(--pp-w-heading);
+  color: var(--pp-ink-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pits-plate[data-turn] {
+  background: var(--pp-ground);
+  outline: var(--pp-game-ring) solid var(--pp-signal);
+  z-index: 1;
+}
+
+.pits-plate[data-turn] .pits-plate-name {
+  color: var(--pp-signal-text);
+}
+
+.pits-plate[data-out],
+.pits-plate[data-away] {
+  opacity: 0.55;
+}
+
+.pits-plate .pits-tag {
+  font-size: var(--pp-game-plate-tag);
+  white-space: nowrap;
+}
+
+.pits-plate[data-you] .pits-plate-name {
+  font-weight: var(--pp-w-title);
+}
+
+.pits-lives {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-space-1);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-strong);
+}
+
+.pits-life-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1px;
+}
+
+.pits-life {
+  width: var(--pp-game-life);
+  height: var(--pp-game-life);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-pill);
+}
+
+.pits-life[data-on] {
+  background: var(--pp-signal);
+  border-color: var(--pp-signal);
+}
+
+/* A reactor takes a card anywhere on it. Its foot is ringed when a card may be played there. */
+.pits-pit {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pp-ink-strong);
+  cursor: pointer;
+}
+
+.pits-pit:disabled {
+  cursor: default;
+}
+
+.pits-pit-ring {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  border: var(--pp-game-ring) solid transparent;
+  border-radius: var(--hf-radius-pill);
+}
+
+.pits-pit:not(:disabled) .pits-pit-ring {
+  border-color: var(--pp-outline);
+}
+
+/* On a reactor's foot: the last card played into it, and its gauge. */
+.pits-readout {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--hf-space-1);
+  transform: translate(-50%, 35%);
+}
+
+.pits-deck-count {
+  bottom: auto;
+  transform: translate(-50%, 120%);
+}
+
+.pits-last-card {
+  width: var(--pp-game-yard-card);
+}
+
+/* The gauge on a reactor's foot: the core's total out of 21. */
+.pits-gauge {
+  padding: 0 var(--hf-space-1);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-total);
+  font-weight: var(--pp-w-title);
+  line-height: var(--nt-lh-heading);
+  white-space: nowrap;
+}
+
+.pits-gauge small {
+  font-size: var(--pp-game-plate-tag);
+  font-weight: var(--pp-w-body);
+  color: var(--pp-ink-muted);
+}
+
+.pits-gauge em {
+  font-style: normal;
+  color: var(--pp-ink-muted);
+}
+
+.pits-pit[data-fate='hit'] .pits-pit-ring,
+.pits-pit[data-fate='bust'] .pits-pit-ring,
+.pits-pit[data-full] .pits-pit-ring,
+.pits-pit[data-over] .pits-pit-ring {
+  border-color: var(--pp-signal);
+}
+
+.pits-pit[data-fate='bust'] .pits-pit-ring {
+  border-style: dashed;
+}
+
+.pits-pit[data-fate='hit'] em,
+.pits-pit[data-fate='bust'] em,
+.pits-pit[data-full] .pits-gauge {
+  color: var(--pp-signal-text);
+}
+
+.pits-fx-burst path {
+  fill: none;
+  stroke: var(--pp-signal);
+  stroke-width: var(--pp-game-core-line);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pits-fx-burst .pits-core-line {
+  fill: var(--pp-ground);
+}
+
+.pits-fx-burst .pits-core-hatch {
+  stroke-width: var(--pp-game-core-hair);
+}
+
+.pits-fx-burst .pits-core-solid {
+  fill: var(--pp-signal);
+}
+
+.pits-shoe {
+  text-align: center;
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.pits-hand-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-space-4);
+}
+
+.pits-hand {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--pp-game-hand-card)));
+  justify-content: center;
+  gap: var(--hf-space-2);
+  width: 100%;
+  padding-top: var(--hf-space-4);
+}
+
+.pits-hand-card {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--nt-dur-hover) var(--nt-ease-out);
+}
+
+.pits-hand-card:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pits-hand-card[aria-pressed='true'] {
+  transform: translateY(var(--pp-game-hand-lift));
+}
+
+.pits-hand-card[aria-pressed='true'] .pc-sheet {
+  stroke: var(--pp-signal);
+}
+
+.pits-ace {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink);
+}
+
+.pits-score-wrap {
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.pits-score {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pp-fs-small);
+  color: var(--pp-ink-strong);
+}
+
+.pits-score .pits-life-row {
+  flex-wrap: nowrap;
+}
+
+.pits-score caption {
+  padding-bottom: var(--hf-space-2);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-signal-text);
+  text-align: left;
+}
+
+.pits-score th,
+.pits-score td {
+  padding: var(--hf-space-2);
+  border-bottom: 1px solid var(--pp-rule);
+  font-weight: var(--pp-w-body);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pits-score thead th {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+.pits-score th:first-child {
+  text-align: left;
+}
+
+.pits-score tr[data-turn] th {
+  color: var(--pp-signal-text);
+  font-weight: var(--pp-w-title);
+}
+
+.pits-score tr[data-out] {
+  color: var(--pp-ink-muted);
+}
+
+.pits-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-1);
+  width: 100%;
+  max-width: var(--pp-game-table-max);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: var(--pp-fs-small);
+  color: var(--pp-ink-muted);
+}
+
+.pits-log li:first-child {
+  color: var(--pp-ink-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-hand-card {
+    transition: none;
+  }
+}
+
+/* Dragging a card: the card in the hand fades, a copy follows the pointer (moved by transform
+   only), and the pit under it is ringed in the signal. The page must not scroll under a finger
+   that is carrying a card. */
+.pits-hand[data-active] .pits-hand-card {
+  touch-action: none;
+  cursor: grab;
+}
+
+.pits-hand-card[data-held] {
+  opacity: 0.3;
+}
+
+.pits-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--hf-z-overlay);
+  width: var(--pp-game-hand-card);
+  pointer-events: none;
+}
+
+.pits-hint {
+  text-align: center;
+}
+
+/* Whose turn: a ring beating round the foot of that player's reactor, and a badge on their tag. */
+.pits-turn-mark {
+  position: absolute;
+  border: var(--pp-game-ring) solid var(--pp-signal);
+  border-radius: var(--hf-radius-pill);
+  transform: translate(-50%, -50%);
+  animation: pits-beat var(--pp-game-turn-beat) ease-in-out infinite;
+}
+
+@keyframes pits-beat {
+  50% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+}
+
+.pits-turn-badge {
+  padding: 0 var(--hf-space-2);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-plate-tag);
+  font-weight: var(--pp-w-title);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-turn-mark {
+    animation: none;
+  }
+}
+
+/* A run of meltdowns is called out above the table. */
+.pits-chain {
+  align-self: center;
+  padding: var(--hf-space-1) var(--hf-space-4);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  font-weight: var(--pp-w-title);
+}
+
+/* A core at 21, waiting for someone to be named: its gauge beats. */
+.pits-pit[data-full] .pits-gauge {
+  animation: pits-gauge-beat var(--pp-game-turn-beat) ease-in-out infinite;
+}
+
+@keyframes pits-gauge-beat {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* A core goes: rings swell out of it as it powers up, the word names what happened, a bolt
+   carries the blast to the player who pays (moved in StageFx), and it bursts on them. */
+.pits-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pits-fx > * {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.pits-fx-ring {
+  width: var(--pp-game-core);
+  height: var(--pp-game-core);
+  border: var(--pp-game-ring) solid var(--pp-signal);
+  border-radius: var(--hf-radius-pill);
+  opacity: 0;
+  animation: pits-power var(--pp-game-fx-power) ease-out both;
+}
+
+.pits-fx-ring-2 {
+  animation-delay: calc(var(--pp-game-fx-power) / 3);
+}
+
+@keyframes pits-power {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+.pits-fx-word {
+  padding: 0 var(--hf-space-2);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-fx-word);
+  font-weight: var(--pp-w-title);
+  white-space: nowrap;
+  animation: pits-word var(--pp-game-fx-blast-at) ease-out both;
+}
+
+@keyframes pits-word {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+  25%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -160%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -200%) scale(1);
+  }
+}
+
+.pits-fx-bolt {
+  width: var(--pp-game-bolt);
+  height: var(--pp-game-bolt);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-signal);
+  opacity: 0;
+}
+
+.pits-fx-burst {
+  width: var(--pp-game-blast);
+  height: var(--pp-game-blast);
+  opacity: 0;
+  animation: pits-burst var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
+}
+
+@keyframes pits-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(-20deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.3) rotate(10deg);
+  }
+}
+
+/* The player who takes the blast: their plate shakes and the lost life pops as it goes out. */
+.pits-plate[data-hit] {
+  animation: pits-shake var(--pp-game-fx-blast) ease-in-out var(--pp-game-fx-blast-at) both;
+}
+
+.pits-plate[data-hit='now'],
+.pits-plate[data-hit='now'] .pits-life[data-lost] {
+  animation-delay: var(--pp-game-fx-bolt);
+}
+
+@keyframes pits-shake {
+  0%,
+  100% {
+    transform: translate(-50%, -100%);
+  }
+  20% {
+    transform: translate(-58%, -100%) rotate(-3deg);
+  }
+  40% {
+    transform: translate(-42%, -100%) rotate(3deg);
+  }
+  60% {
+    transform: translate(-55%, -100%) rotate(-2deg);
+  }
+  80% {
+    transform: translate(-46%, -100%) rotate(1deg);
+  }
+}
+
+.pits-life[data-lost] {
+  animation-delay: var(--pp-game-fx-bolt);
+}
+
+@keyframes pits-shake {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  20% {
+    transform: translate(-58%, -50%) rotate(-3deg);
+  }
+  40% {
+    transform: translate(-42%, -50%) rotate(3deg);
+  }
+  60% {
+    transform: translate(-55%, -50%) rotate(-2deg);
+  }
+  80% {
+    transform: translate(-46%, -50%) rotate(1deg);
+  }
+}
+
+.pits-life[data-lost] {
+  animation: pits-life-out var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
+}
+
+@keyframes pits-life-out {
+  0% {
+    background: var(--pp-signal);
+    transform: scale(1);
+  }
+  40% {
+    background: var(--pp-signal);
+    transform: scale(2.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* The turn timer: a track that empties, by transform, and the seconds left. */
+.pits-timer {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--hf-space-3);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  color: var(--pp-ink-strong);
+}
+
+.pits-timer-track {
+  width: min(var(--pp-game-timer-w), 50vw);
+  height: var(--pp-game-timer-h);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--hf-radius-pill);
+  overflow: hidden;
+}
+
+.pits-timer-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--pp-ink-muted);
+  transform-origin: left center;
+  animation: pits-run-down linear both;
+}
+
+.pits-timer[data-low] .pits-timer-bar {
+  background: var(--pp-signal);
+}
+
+.pits-timer[data-low] b {
+  color: var(--pp-signal-text);
+}
+
+@keyframes pits-run-down {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-fx-ring,
+  .pits-fx-bolt,
+  .pits-stage[data-alarm] .pits-beacon,
+  .pits-pit[data-full] .pits-gauge,
+  .pits-plate[data-hit],
+  .pits-life[data-lost] {
+    animation: none;
+  }
+
+  .pits-fx-word,
+  .pits-fx-burst {
+    animation: none;
+    opacity: 1;
+  }
+
+  .pits-fluid,
+  .pits-fluid i {
+    transition: none;
+  }
+}
+
+/* On a small stage the tags and gauges keep to what is needed to play: a name, lives, a number. */
+@container (max-width: 560px) {
+  .pits-plate .pits-tag,
+  .pits-gauge small {
+    display: none;
+  }
+}

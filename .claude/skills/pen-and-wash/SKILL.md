@@ -27,6 +27,10 @@ green: a kernel change is its own reviewed change, made here and synced to the s
 4. **Draw back to front** with `D(P)`: wall, recess, cast shadows, then the shapes that cast them, then their
    details (R-BAKE-2). Reuse the components (`raised_panel`, `sconce`, `candle`, `crest`, `scaled`); a part used
    twice becomes a kernel function in a separate change.
+4b. **Against a reference, study first** (R-BAKE-19): draw one original subject in its technique, set it
+   beside the reference, list the differences, and change the kernel by the list. Never trace the
+   reference. **Model what has a shape** (R-BAKE-21): build a clip, a hinge or a stack in 3D with the
+   scene's axes, then project it.
 5. **Shade with hatching only, in tiers** (R-BAKE-16): the pattern fills (`url(#hatch)`, `url(#hatch2)` deep,
    `url(#xhatch)` deepest), which `wrap()` turns into clean ruled hatching on the plate's grid, or
    `hatching.hatch(d, shape, tone, hand="ruled", wash=False, clean=True, tile=W)` for a shadow you shape
@@ -40,6 +44,7 @@ green: a kernel change is its own reviewed change, made here and synced to the s
    (R-BAKE-4). Tile at the unit width, with a part that crosses the edge drawn at both edges (R-BAKE-3).
 7. **Anchors.** Name in constants where every live part will stand (rows, plaque, rest, spot, flames) and draw
    with those constants, so the manifest's anchors and the drawing are one source (R-FIG-33).
+7b. **Look at 1x and 2x** (R-BAKE-20), the sizes the page shows, before any zoomed sheet.
 8. **Check:** `python3 checks/check_penwash.py light.svg dark.svg [--tile-width W]`, every line PASS, and
    `--selftest light.svg` (each new rule still catches its breakage).
 9. **Hand over** to `art_render`, then answer `references/look.md`.

@@ -1,0 +1,102 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import FigurePlate from '../../components/ui/FigurePlate';
+import { plate } from '../../figures/plates/registry';
+import { playbookHref } from '../../data/playbooks';
+import '../../styles/lab-style.css';
+
+const desk = plate('library-desk');
+const playbook = playbookHref('pen_and_wash');
+const [w, h] = desk.size;
+
+const style = [
+  {
+    title: 'Ink for the edges, wash for the light',
+    body: 'Pen and wash is an ink drawing with thin, see-through washes of watercolour laid over it in a few flat layers. The pen draws the edges and the detail, and the wash carries the soft tone.',
+  },
+  {
+    title: 'Straight on, with no perspective',
+    body: 'Rooms and furniture are drawn front-on, like an architect\'s elevation. Nothing shrinks into the distance, so a wall of shelves can repeat side by side without a seam.',
+  },
+  {
+    title: 'Even lines in three weights',
+    body: 'Every outline is one steady pen line, in a hairline, a line or an accent weight. No line swells or fades.',
+  },
+  {
+    title: 'Hatching only inside a wash',
+    body: 'A shadow is always a wash first. Clean hatching is laid over it to deepen it, stays inside it, and sits behind whatever stands in front. Hatching on its own reads as a diagram, not a room.',
+  },
+  {
+    title: 'One light, from the upper left',
+    body: 'Lit faces look up and left, shadows fall down and right, the same for every object, so separate pieces read as one room.',
+  },
+  {
+    title: 'Chalk by night',
+    body: 'The dark theme is the same drawing in chalk on a dark board, with the lines roughened and no glow. The only colour is the signal, kept for a flame or a mark that glows.',
+  },
+];
+---
+
+<NightPage
+  title="Pen and wash · Lab · Juan Kok"
+  description="Pen and wash: an ink drawing under thin washes of watercolour, drawn as code in the site palette and baked once."
+>
+  <NightNav current="lab" />
+  <main class="nt-wrap nt-section ink-page">
+    <header class="ink-head">
+      <a href="/lab/">← the lab</a>
+      <span>// pen_and_wash · ink and watercolour wash</span>
+      <h1>Ink for the edges.<br />Wash for the light.</h1>
+      <p>
+        The old way of drawing a building or a room for a client. A steady pen line gives every edge, then a few thin washes of colour
+        give it light and air. Here it is drawn as code in the site's palette, baked once, and used for the library's wall of shelves and
+        its desk.
+      </p>
+      <div class="ink-meta"><span>front-on elevation</span><span>wash under hatching</span><span>baked in both themes</span></div>
+    </header>
+
+    <figure class="ink-plate" style={`aspect-ratio: ${w} / ${h}`}>
+      <FigurePlate id="library-desk" />
+    </figure>
+    <p class="ink-caption">The library's desk, drawn by the pen-and-wash kernel. Switch the theme to see it in chalk.</p>
+
+    <section class="ink-section" aria-labelledby="wash-style">
+      <h2 id="wash-style">The style</h2>
+      <ul class="ink-grid">
+        {
+          style.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ink-section" aria-labelledby="wash-diff">
+      <h2 id="wash-diff">Pen and wash, or pen and ink</h2>
+      <p class="ink-lead">
+        Both use one light and a pen. Pen and wash gets its shadows from washes and draws flat, front-on rooms. Pen and ink has no wash at
+        all, so every shadow is hatching, and it draws a single object turned in isometric view.
+      </p>
+    </section>
+
+    <p class="ink-links">
+      {
+        playbook ? (
+          <a href={playbook}>Read the pen and wash playbook</a>
+        ) : (
+          <span>The pen and wash playbook joins the register when the vault publishes its card</span>
+        )
+      }
+      <a href="/library/">See it in the library</a>
+      <a href="/lab/pen-and-ink/">See its sibling, pen and ink</a>
+      <a href="/lab/hidden-line/">See hidden line, drawn live</a>
+    </p>
+  </main>
+  <NightFooter />
+</NightPage>
+

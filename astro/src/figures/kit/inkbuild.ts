@@ -1,6 +1,7 @@
 import type { Pt } from './brush';
-import { rect, root, sample, type Ink } from './inkpath';
-import type { Rng } from './rng';
+import { rect, sample, type Ink } from './inkpath';
+import type { Noise2 } from './noise';
+import { between, type Rng } from './rng';
 
 /** Old Chinese temples in ink: a hall on a stone terrace and a pagoda. Both are built from
  *  the same parts as the real thing: a raised platform, columns, and roofs whose eaves sweep
@@ -15,7 +16,7 @@ function eave(x: number, y: number, half: number, lift: number): Pt[] {
 }
 
 /** One roof: a swept eave, a shorter ridge above it, tiles between them. */
-function roof(k: Ink, x: number, y: number, half: number, rise: number, s: number): void {
+export function roof(k: Ink, x: number, y: number, half: number, rise: number, s: number): void {
   const low = eave(x, y, half, 0.08 * s);
   const top = eave(x, y - rise, half * 0.55, 0.035 * s);
   k.cover([...low, ...[...top].reverse()]);
@@ -53,52 +54,39 @@ function bays(k: Ink, x: number, y: number, half: number, tall: number): void {
   }
 }
 
-/** The ledge a temple stands on, cut into a mountain face: a level shelf wider than the
- *  building with its ends turned down into the slope, a stone retaining wall under it in
- *  courses, and a stair zigzagging down from one end. `u` is the frame's height. */
-export function terrace(k: Ink, rng: Rng, x: number, y: number, half: number, u: number): void {
-  const drop = 0.035 * u;
-  const lip = sample(12, (v): Pt => [x + (v * 2 - 1) * half, y + Math.pow(Math.abs(v * 2 - 1), 5) * 0.012 * u]);
-  k.cover([...lip, [x + half * 0.9, y + drop], [x - half * 0.9, y + drop]]);
-  k.stroke(lip, 0.006 * u, undefined, 0.3);
-  for (let c = 1; c <= 2; c++) {
-    const cy = y + (drop * c) / 3;
+/** The ground a temple stands on in a mountain face: a natural rock ledge, level under the
+ *  building and breaking down into the slope at both ends, with cracks in the rock under it
+ *  (no masonry, so it reads as part of the mountain), and a path winding down from one end,
+ *  narrowing as it goes. `u` is the frame's height. */
+export function ledge(k: Ink, noise: Noise2, rng: Rng, x: number, y: number, half: number, u: number): void {
+  const seed = rng() * 40;
+  const fall = (v: number): number => Math.pow(Math.abs(v * 2 - 1), 4);
+  const lip = sample(
+    16,
+    (v): Pt => [x + (v * 2 - 1) * half, y + fall(v) * 0.03 * u + (fall(v) > 0.1 ? noise(v * 6, seed) * 0.005 * u : 0)],
+  );
+  const deep = (v: number): number => (0.025 + 0.03 * Math.abs(noise(v * 3, seed + 1))) * u * (1 - fall(v) * 0.8);
+  const under = lip.map((p, j): Pt => [p[0], p[1] + deep(j / 16)]);
+  k.cover([...lip, ...[...under].reverse()]);
+  k.stroke(lip, 0.006 * u, undefined, 0.4, seed);
+  k.stroke(under.slice(3, 8), 0.004 * u, undefined, 0.5, seed + 2);
+  k.stroke(under.slice(10, 14), 0.003 * u, undefined, 0.5, seed + 3);
+  for (let j = 2; j < 15; j += 2) {
+    const p = lip[j];
+    if (!p || noise(j, seed + 4) < -0.2) continue;
     k.line([
-      [x - half * 0.88, cy],
-      [x + half * 0.88, cy],
+      [p[0], p[1] + 2],
+      [p[0] + noise(j, seed + 5) * 0.01 * u, p[1] + deep(j / 16) * between(rng, 0.4, 0.95)],
     ]);
-    for (let j = 0; j < 6; j++) {
-      const jx = x + (-0.8 + (j + (c % 2) * 0.5) * 0.28) * half;
-      k.line([
-        [jx, cy - drop / 3],
-        [jx, cy],
-      ]);
-    }
   }
-  for (const sd of [-1, 1])
-    k.stroke(
-      sample(6, (v): Pt => [x + sd * (half * 0.9 + v * 0.03 * u), y + drop * 0.4 + v * 0.06 * u]),
-      0.006 * u,
-      root,
-      0.4,
-    );
   const sd = rng() < 0.5 ? -1 : 1;
-  let [sx, sy] = [x + sd * half * 0.6, y + drop];
-  for (let leg = 0; leg < 3; leg++) {
-    const dx = (leg % 2 ? -sd : sd) * 0.03 * u;
-    const dy = 0.024 * u;
-    for (const off of [0, 0.005 * u])
-      k.line([
-        [sx + off, sy],
-        [sx + dx + off, sy + dy],
-      ]);
-    for (let t = 1; t < 6; t++)
-      k.line([
-        [sx + (dx * t) / 6, sy + (dy * t) / 6],
-        [sx + (dx * t) / 6 + 0.005 * u, sy + (dy * t) / 6],
-      ]);
-    [sx, sy] = [sx + dx, sy + dy];
-  }
+  const [sx, sy] = [x + sd * half * 0.55, y + 0.03 * u];
+  const mid = (v: number): Pt => [sx + sd * (Math.sin(v * 5) * 0.03 * (1 - v * 0.3) + v * 0.02) * u, sy + v * 0.08 * u];
+  const wide = (v: number): number => (0.007 - 0.004 * v) * u;
+  const rails = [-1, 1].map((r) => sample(14, (v): Pt => [mid(v)[0] + r * wide(v), mid(v)[1]]));
+  k.cover([...(rails[0] ?? []), ...[...(rails[1] ?? [])].reverse()]);
+  for (const rail of rails) k.line(rail);
+  for (let t = 1; t < 14; t += 2) k.line([rails[0]?.[t] ?? [sx, sy], rails[1]?.[t] ?? [sx, sy]]);
 }
 
 /** A hall: a stone platform with steps, columns with a door and lattice windows between them,

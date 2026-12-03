@@ -33,38 +33,46 @@ function plane(k: Sketch): void {
 export function movers(k: Sketch, { city }: Plan): void {
   const turbines = city.parts.filter((p) => p.kind === 'turbine');
   turbines.forEach((p, i) =>
-    k.moving(`rotor-${i}`, hubOf(p), () => {
-      // A rotor never sweeps into its neighbour's: its blades are under half the way to the
-      // nearest hub, as a wind farm is spaced.
-      const near = Math.min(
-        ...turbines.filter((q) => q !== p).map((q) => Math.hypot(...hubOf(q).map((v, n) => v - (hubOf(p)[n] ?? 0)))),
-      );
-      const tip = Math.min(p.h * BLADE, near * 0.45);
-      // Three blades, each broad at its root and tapering to its tip, on a rounded hub.
-      for (let b = 0; b < 3; b++)
-        k.at(
-          [0, 0, 0],
-          0,
-          () =>
-            k.slab(
-              [
-                [-0.0035, 0.004],
-                [0.0045, 0.004],
-                [0.0012, tip],
-                [-0.0012, tip],
-              ],
-              -0.001,
-              0.001,
-            ),
-          0,
-          (b * Math.PI * 2) / 3,
+    k.moving(
+      `rotor-${i}`,
+      hubOf(p),
+      () => {
+        // A rotor never sweeps into its neighbour's: its blades are under half the way to the
+        // nearest hub, as a wind farm is spaced.
+        const near = Math.min(
+          ...turbines.filter((q) => q !== p).map((q) => Math.hypot(...hubOf(q).map((v, n) => v - (hubOf(p)[n] ?? 0)))),
         );
-      k.ball(0, 0, 0.002, 0.0055);
-    }),
+        const tip = Math.min(p.h * BLADE, near * 0.45);
+        // Three blades, each broad at its root and tapering to its tip, on a rounded hub.
+        for (let b = 0; b < 3; b++)
+          k.at(
+            [0, 0, 0],
+            0,
+            () =>
+              k.slab(
+                [
+                  [-0.0035, 0.004],
+                  [0.0045, 0.004],
+                  [0.0012, tip],
+                  [-0.0012, tip],
+                ],
+                -0.001,
+                0.001,
+              ),
+            0,
+            (b * Math.PI * 2) / 3,
+          );
+        k.ball(0, 0, 0.002, 0.0055);
+      },
+      { union: true },
+    ),
   );
-  for (const [at, nose] of city.apron ?? []) k.object('apron', () => k.at(v3(at), -nose, () => plane(k)));
+  // Each plane is one solid: its wings and tail run through the fuselage (R-DRW-23).
+  (city.apron ?? []).forEach(([at, nose], i) =>
+    k.object(`apron-${i}`, () => k.at(v3(at), -nose, () => plane(k)), { union: true }),
+  );
   const runway = city.runway;
-  if (runway) k.moving('plane', v3(runway[0]), () => plane(k));
+  if (runway) k.moving('plane', v3(runway[0]), () => plane(k), { union: true });
   (city.lines ?? []).forEach(([a, b], i) => {
     for (let n = 0; n < ON_LINE; n++) {
       const u = (n + 0.5) / ON_LINE;

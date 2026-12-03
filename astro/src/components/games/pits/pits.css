@@ -1,0 +1,256 @@
+/* Meltdown: the door, the waiting room and the panels around the table. Hairline panels on the
+   page ground, mono labels, the one signal for the thing to do next. */
+.pits-room,
+.pits-game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-6);
+}
+
+.pits-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-6);
+  width: 100%;
+  max-width: var(--pp-game-panel-w);
+  margin: 0 auto;
+  padding: var(--hf-space-6);
+  border: 1px solid var(--pp-rule);
+  border-radius: var(--pp-radius-lg);
+}
+
+.pits-kicker,
+.pits-tag {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+.pits-kicker {
+  display: block;
+  margin-bottom: var(--hf-space-3);
+  color: var(--pp-signal-text);
+}
+
+.pits-note {
+  font-size: var(--pp-fs-small);
+  line-height: var(--pp-lh-body);
+  color: var(--pp-ink-muted);
+}
+
+.pits-status {
+  min-height: var(--hf-space-6);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  color: var(--pp-ink);
+  text-align: center;
+}
+
+.pits-banner {
+  padding: var(--hf-space-3);
+  border: 1px solid var(--pp-signal);
+  border-radius: var(--pp-radius-md);
+}
+
+.pits-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+.pits-field input {
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-3);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  background: transparent;
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-sans);
+  font-size: var(--pp-fs-body);
+}
+
+.pits-field .pits-code-input {
+  font-family: var(--pp-mono);
+  letter-spacing: var(--pp-tracking-hero);
+  text-transform: uppercase;
+}
+
+.pits-field input:focus-visible,
+.pits-room button:focus-visible,
+.pits-entry button:focus-visible {
+  outline: var(--pp-game-ring) solid var(--pp-signal);
+  outline-offset: var(--pp-game-ring);
+}
+
+.pits-entry-ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--hf-space-6);
+}
+
+.pits-entry-way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hf-space-3);
+}
+
+.pits-entry-way .pits-field {
+  width: 100%;
+}
+
+.game-button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.game-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pits-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hf-space-4);
+}
+
+.pits-foot {
+  justify-content: space-between;
+}
+
+.pits-code-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hf-space-3);
+  text-align: center;
+}
+
+.pits-code {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-code);
+  line-height: var(--nt-lh-tight);
+  letter-spacing: var(--pp-tracking-hero);
+  color: var(--pp-ink-strong);
+}
+
+.pits-roster {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pits-roster li {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-space-3);
+  min-height: var(--nt-hit);
+  border-bottom: 1px solid var(--pp-rule);
+  color: var(--pp-ink-strong);
+}
+
+.pits-roster li > :first-child {
+  flex: 1;
+}
+
+.pits-roster [data-away] > :first-child {
+  color: var(--pp-ink-muted);
+}
+
+.pits-remove {
+  min-width: var(--nt-hit);
+  min-height: var(--nt-hit);
+  border: 0;
+  background: none;
+  color: var(--pp-ink-muted);
+  font-size: var(--pp-fs-lead);
+  cursor: pointer;
+}
+
+.pits-settings {
+  display: flex;
+  flex-direction: column;
+}
+
+.pits-setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-space-2) var(--hf-space-4);
+  min-height: var(--hf-space-14);
+  border-bottom: 1px solid var(--pp-rule);
+  color: var(--pp-ink-strong);
+}
+
+.pits-settings .pits-note {
+  margin-top: var(--hf-space-3);
+}
+
+.pits-stepper,
+.pits-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-space-2);
+}
+
+.pits-stepper output {
+  min-width: var(--hf-space-8);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-lead);
+  text-align: center;
+}
+
+.pits-stepper button,
+.pits-pick button {
+  min-width: var(--nt-hit);
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-3);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  background: transparent;
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  cursor: pointer;
+}
+
+.pits-stepper button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pits-pick button[aria-pressed='true'] {
+  border-color: var(--pp-signal);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+}
+
+.pits-pick button:disabled {
+  cursor: default;
+}
+
+.pits-verdict {
+  align-items: center;
+  border-color: var(--pp-signal);
+  text-align: center;
+  color: var(--pp-ink-strong);
+}
+
+.pits-verdict .pits-kicker {
+  margin-bottom: 0;
+}
+
+/* The label carries its face's colour itself, so its contrast is measured against what it sits on. */
+.game-button .pb-label {
+  background: var(--pb-face);
+}

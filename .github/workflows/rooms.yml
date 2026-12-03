@@ -1,0 +1,41 @@
+name: Deploy Meltdown rooms
+
+# The room server for Meltdown (rooms/README.md). It deploys when its code changes on main, or
+# by hand. Without the two Cloudflare secrets it does nothing, so the site works without it.
+on:
+  push:
+    branches: [main]
+    paths: ['rooms/**', '.github/workflows/rooms.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rooms
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rooms
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: rooms/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler deploy
+      - name: Not set up yet
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "No CLOUDFLARE_API_TOKEN secret, so nothing was deployed. See rooms/README.md."
