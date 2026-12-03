@@ -34,7 +34,7 @@ if ((due)); then
   # Two terminals opened together: the first takes the lock, the second leaves quietly.
   mkdir "$JS_STATE/daily.lock" 2>/dev/null || {
     # a lock older than ten minutes was left by a killed run
-    [[ -n $(find "$JS_STATE/daily.lock" -maxdepth 0 -mmin +10 2>/dev/null) ]] && rmdir "$JS_STATE/daily.lock" 2>/dev/null
+    [[ -n $(find "$JS_STATE/daily.lock" -maxdepth 0 -mmin "+$JS_LOCK_STALE_MIN" 2>/dev/null) ]] && rmdir "$JS_STATE/daily.lock" 2>/dev/null
     exit 0
   }
   trap 'rmdir "$JS_STATE/daily.lock" 2>/dev/null' EXIT
@@ -77,17 +77,20 @@ run() {
   case $JS_WORST in 0) verdict="${JS_F_green}all clear" ;; 1) verdict="${JS_F_amber}worth a look" ;; *) verdict="${JS_F_red}needs attention" ;; esac
   printf '\n  %s%s%s  %stook %s%s\n' "$JS_BOLD" "$verdict" "$JS_RST" "$JS_F_muted" "$(js_since "$t0")" \
     "$([[ $mode == daily ]] && echo '  ·  full check: js health')$JS_RST"
+  ((JS_WORST < 2))
 }
 
 file=$JS_STATE/reports/$mode-$today.txt
 # Show it as it runs, and keep a plain copy without the colour codes.
 run | tee >(sed -E $'s/\e\\[[0-9;]*m//g' >"$file")
+rc=${PIPESTATUS[0]}
 if [[ $mode == daily ]]; then
   echo "$today" >"$JS_STATE/last-daily"
 else
   printf '%(%s)T\n' -1 >"$JS_STATE/last-full"
   printf '  %ssaved to %s%s\n' "$JS_F_muted" "${file/#$HOME/\~}" "$JS_RST"
 fi
-# keep 60 days of reports
-find "$JS_STATE/reports" -name '*.txt' -mtime +60 -delete 2>/dev/null
-exit 0
+# keep the reports for JS_REPORT_KEEP_DAYS
+find "$JS_STATE/reports" -name '*.txt' -mtime "+$JS_REPORT_KEEP_DAYS" -delete
+# 0 all clear or worth a look, 1 needs attention (a crit), 2 wrong usage
+exit "$rc"

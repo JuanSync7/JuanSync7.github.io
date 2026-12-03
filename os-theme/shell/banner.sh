@@ -111,12 +111,12 @@ js_banner() {
   local frame=$JS_F_line
   [[ $JS_THEME_NOW == night ]] && _js_side=$JS_F_signalShade || _js_side=$JS_F_muted
   _js_facts
-  if ((cols < 64)); then
+  if ((cols < JS_BANNER_MIN_COLS)); then
     printf '%s%s%s %s%sjuansync%s %s%s%s\n' "$JS_F_signal" "${JS_G[10]}" "$JS_RST" "$JS_BOLD" "$JS_F_strong" "$JS_RST" \
       "$JS_F_muted" "${JS_FACTS[6]}" "$JS_RST"
     return
   fi
-  local width=$((cols > 78 ? 78 : cols - 1))
+  local width=$((cols > JS_BANNER_MAX_COLS ? JS_BANNER_MAX_COLS : cols - 1))
   local inner=$((width - 2))
   local title=" ${USER:-me}@${HOSTNAME%%.*} "
   local dots="$JS_F_dot1$DOT $JS_F_dot2$DOT $JS_F_dot3$DOT$JS_RST"

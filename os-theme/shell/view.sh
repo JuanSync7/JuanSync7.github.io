@@ -4,12 +4,12 @@
 # cat stays cat for pipes, flags and stdin; a file shown on the terminal is coloured by its language,
 # and a Markdown file is rendered (JS_CAT_MD=source shows it highlighted instead).
 cat() {
-  if [[ ! -t 1 || $# -eq 0 || $JS_DEPTH == 0 || ${JS_CAT:-1} != 1 ]]; then command cat "$@"; return; fi
+  if [[ ! -t 1 || $# -eq 0 || $JS_DEPTH == 0 || $JS_CAT != 1 ]]; then command cat "$@"; return; fi
   local a
   for a in "$@"; do
     if [[ $a == -* || ! -f $a ]]; then command cat "$@"; return; fi
   done
-  if (($# == 1)) && [[ $1 == *.md || $1 == *.markdown ]] && [[ ${JS_CAT_MD:-render} == render ]]; then
+  if (($# == 1)) && [[ $1 == *.md || $1 == *.markdown ]] && [[ $JS_CAT_MD == render ]]; then
     JS_MD_PAGER=0 js-md "$1"
   else
     js-hl "$@"

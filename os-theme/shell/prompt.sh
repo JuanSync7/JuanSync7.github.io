@@ -44,7 +44,7 @@ _js_prompt() {
 }
 
 js_prompt_init() {
-  [[ ${JS_PROMPT:-1} == 1 ]] || return 0
+  [[ $JS_PROMPT == 1 ]] || return 0
   case ";${PROMPT_COMMAND-};" in
     *";_js_prompt;"*) ;;
     *) PROMPT_COMMAND="_js_prompt${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;;

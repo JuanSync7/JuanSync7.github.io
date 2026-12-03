@@ -18,7 +18,7 @@ case $JS_DEPTH in
 esac
 row colour "$d  TERM=${TERM-} COLORTERM=${COLORTERM-}"
 row glyphs "$( ((JS_UNICODE)) && echo 'Unicode frames' || echo 'ASCII frames (locale is not UTF-8)')"
-row theme "$JS_THEME_NOW  (JS_THEME=${JS_THEME:-auto})"
+row theme "$JS_THEME_NOW  (JS_THEME=$JS_THEME)"
 if command -v fc-list >/dev/null; then
   for f in 'JetBrains Mono:Ubuntu Mono, DejaVu Sans Mono' 'Manrope:Ubuntu, Cantarell'; do
     if fc-list : family | grep -qiF "${f%%:*}"; then row font "$(yes "${f%%:*}")"

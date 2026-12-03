@@ -108,7 +108,7 @@
     "breadcrumb.foreground": "#8a909a",
     "breadcrumb.focusForeground": "#fbf7ee",
     "minimap.background": "#0f1216",
-    "widget.shadow": "#00000066"
+    "widget.shadow": "#0f121699"
   },
   "tokenColors": [
     {

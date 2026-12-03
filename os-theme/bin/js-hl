@@ -33,7 +33,7 @@ if ((${#files[@]} == 0)); then
 fi
 
 bat_bin=$(command -v bat || command -v batcat || true)
-if [[ -n $bat_bin && ${JS_HL_ENGINE:-auto} =~ ^(auto|bat)$ ]]; then
+if [[ -n $bat_bin && $JS_HL_ENGINE =~ ^(auto|bat)$ ]]; then
   theme_dir=${XDG_CONFIG_HOME:-$HOME/.config}/bat/themes
   args=(--paging=never --style=plain --color=always)
   if ((JS_DEPTH == 16)); then args+=(--theme=ansi)
@@ -46,7 +46,7 @@ if [[ -n $bat_bin && ${JS_HL_ENGINE:-auto} =~ ^(auto|bat)$ ]]; then
   "$bat_bin" "${args[@]}" -- "${files[@]}" 2>/dev/null && exit 0
 fi
 
-if command -v python3 >/dev/null && [[ ${JS_HL_ENGINE:-auto} =~ ^(auto|pygments)$ ]]; then
+if command -v python3 >/dev/null && [[ $JS_HL_ENGINE =~ ^(auto|pygments)$ ]]; then
   python3 -I "$JS_ROOT/share/hl.py" "$JS_ROOT/share/palette.json" "$JS_THEME_NOW" "$JS_DEPTH" "$lang" "${files[@]}"
   rc=$?
   ((rc == 0)) && exit 0

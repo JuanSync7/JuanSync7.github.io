@@ -100,7 +100,7 @@ function colors(th, day) {
     'breadcrumb.foreground': th.muted,
     'breadcrumb.focusForeground': th.strong,
     'minimap.background': th.bg,
-    'widget.shadow': day ? '#16191e22' : '#00000066',
+    'widget.shadow': (day ? th.strong : th.bg) + (day ? '22' : '99'),
   };
 }
 

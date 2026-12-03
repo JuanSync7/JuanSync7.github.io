@@ -25,7 +25,7 @@ chk_cpu() {
 _js_cpu_busy() {
   local a b
   read -r -a a </proc/stat
-  sleep 0.2
+  sleep "$JS_CPU_SAMPLE_S"
   read -r -a b </proc/stat
   local ta=0 tb=0 i
   for i in 1 2 3 4 5 6 7 8; do ta=$((ta + a[i])) tb=$((tb + b[i])); done
@@ -67,14 +67,14 @@ chk_disks() {
     st=$(js_level "$pct" "$JS_WARN_DISK" "$JS_CRIT_DISK")
     js_row "$st" "disk" "$(js_bar "$pct" "$st") $(js_gib "$used") of $(js_gib "$size")  ${mnt}"
     shown=$((shown + 1))
-  done < <(timeout 2 df -Pk -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs -x fuse.snapfuse -x nsfs 2>/dev/null)
-  ((shown == 0)) && js_row warn disk 'df did not answer in 2 s'
+  done < <(timeout "$JS_T_DF" df -Pk -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs -x fuse.snapfuse -x nsfs 2>/dev/null)
+  ((shown == 0)) && js_row warn disk "df did not answer in ${JS_T_DF} s"
   local ipct imnt
   while read -r _ _ _ _ ipct imnt; do
     ipct=${ipct%\%}
     [[ $ipct =~ ^[0-9]+$ ]] || continue
     ((ipct >= JS_WARN_INODE)) && js_row "$(js_level "$ipct" "$JS_WARN_INODE" "$JS_CRIT_INODE")" inodes "${ipct}% used on ${imnt}"
-  done < <(timeout 2 df -Pi -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs 2>/dev/null)
+  done < <(timeout "$JS_T_DF" df -Pi -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs 2>/dev/null)
 }
 
 chk_temperature() {
@@ -95,12 +95,16 @@ chk_temperature() {
 
 chk_gpu() {
   command -v nvidia-smi >/dev/null || return 0
-  local line name util memu memt temp
+  local out rc name util memu memt temp
+  out=$(timeout "$JS_T_GPU" nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu \
+    --format=csv,noheader,nounits 2>/dev/null)
+  rc=$?
+  js_timed_out "$rc" gpu nvidia-smi && return
+  if ((rc != 0)); then js_row warn gpu "nvidia-smi failed (exit $rc)"; return; fi
   while IFS=, read -r name util memu memt temp; do
     js_row "$(js_level "${temp// /}" "$JS_WARN_TEMP" "$JS_CRIT_TEMP")" gpu \
       "${name# }  ${util// /}% busy  ${memu// /}/${memt// /} MiB  ${temp// /} °C"
-  done < <(timeout 3 nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu \
-    --format=csv,noheader,nounits 2>/dev/null)
+  done <<<"$out"
 }
 
 chk_battery() {
@@ -130,11 +134,14 @@ chk_battery() {
 
 chk_services() {
   command -v systemctl >/dev/null || return 0
-  local sys user
-  sys=$(timeout 2 systemctl --failed --no-legend --plain 2>/dev/null | awk '{print $1}')
-  user=$(timeout 2 systemctl --user --failed --no-legend --plain 2>/dev/null | awk '{print $1}')
+  local sys user rc
+  sys=$(timeout "$JS_T_SYSTEMCTL" systemctl --failed --no-legend --plain 2>/dev/null)
+  rc=$?
+  js_timed_out "$rc" services systemctl && return
+  # --user has no manager outside a login session; its silence there is not a failure
+  user=$(timeout "$JS_T_SYSTEMCTL" systemctl --user --failed --no-legend --plain 2>/dev/null)
   local all
-  all=$(printf '%s\n%s' "$sys" "$user" | sed '/^$/d' | tr '\n' ' ')
+  all=$(printf '%s\n%s\n' "$sys" "$user" | awk 'NF {print $1}' | tr '\n' ' ')
   if [[ -z ${all// /} ]]; then js_row ok services 'no failed units'
   else js_row crit services "failed: ${all% }"
   fi
@@ -161,11 +168,15 @@ chk_updates() {
 
 chk_errors() {
   command -v journalctl >/dev/null || return 0
-  local n
-  n=$(timeout 3 journalctl -b -p 3 -q --no-pager -o cat 2>/dev/null | wc -l) || n=''
-  [[ -z $n ]] && return 0
+  local out rc n
+  out=$(timeout "$JS_T_JOURNAL" journalctl -b -p 3 -q --no-pager -o cat 2>/dev/null)
+  rc=$?
+  js_timed_out "$rc" errors journalctl && return
+  if ((rc != 0)); then js_row warn errors "journal not readable (journalctl exit $rc)"; return; fi
+  n=0
+  [[ -n $out ]] && n=$(wc -l <<<"$out")
   if ((n == 0)); then js_row ok errors 'none logged since boot'
-  else js_row "$( ((n > 50)) && echo warn || echo info)" errors "${n} logged since boot  (journalctl -b -p 3)"
+  else js_row "$( ((n > JS_WARN_ERRORS)) && echo warn || echo info)" errors "${n} logged since boot  (journalctl -b -p 3)"
   fi
 }
 
@@ -178,7 +189,7 @@ chk_processes() {
 
 chk_network() {
   local route ip dev
-  route=$(ip -o route get 1.1.1.1 2>/dev/null) || { js_row warn network 'no default route'; return; }
+  route=$(ip -o route get "$JS_PING_HOST" 2>/dev/null) || { js_row warn network 'no default route'; return; }
   [[ $route =~ dev\ ([^ ]+) ]] && dev=${BASH_REMATCH[1]}
   [[ $route =~ src\ ([^ ]+) ]] && ip=${BASH_REMATCH[1]}
   js_row info network "${dev:-?}  ${ip:-?}"
@@ -189,7 +200,7 @@ chk_last_full() {
   if [[ -r $f ]]; then
     read -r last <"$f"
     days=$((($(printf '%(%s)T' -1) - last) / 86400))
-    ((days >= ${JS_FULL_EVERY_DAYS:-7})) && js_row warn full "last full check ${days} days ago: js health"
+    ((days >= $JS_FULL_EVERY_DAYS)) && js_row warn full "last full check ${days} days ago: js health"
   else
     js_row info full 'no full check yet: js health (takes a few minutes)'
   fi

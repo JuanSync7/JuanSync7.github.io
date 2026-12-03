@@ -20,6 +20,10 @@ BACKUP=$STATE/install-backup.txt
 FONT_DIR=${XDG_DATA_HOME:-$HOME/.local/share}/fonts/juansync
 MARK_BEGIN='# >>> juansync >>>'
 MARK_END='# <<< juansync <<<'
+# shellcheck source=/dev/null
+[[ -r $CONF/config.sh ]] && . "$CONF/config.sh"
+# shellcheck source=share/defaults.sh
+. "$SRC/share/defaults.sh"
 
 do_fonts=1 do_desktop=1 do_terminal=1 do_vscode=1 do_apt=0 dry=0 uninstall=0
 for a in "$@"; do
@@ -187,7 +191,7 @@ if ((do_fonts)); then
       elif have wget; then wget -q -T 60 -O "$2" "$1"
       else return 1; fi
     }
-    base=https://github.com/google/fonts/raw/main/ofl
+    base=$JS_FONT_URL
     declare -A want=(
       ['JetBrains Mono']="jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf jetbrainsmono/JetBrainsMono-Italic%5Bwght%5D.ttf"
       [Manrope]="manrope/Manrope%5Bwght%5D.ttf"
@@ -213,8 +217,6 @@ if ((do_fonts)); then
 fi
 MONO=$(font_has 'JetBrains Mono' && echo 'JetBrains Mono' || { font_has 'Ubuntu Mono' && echo 'Ubuntu Mono'; } || echo 'DejaVu Sans Mono')
 SANS=$(font_has Manrope && echo Manrope || { font_has Ubuntu && echo Ubuntu; } || echo Cantarell)
-# 16 px, the site's body size, is 12 pt on a 96 dpi screen.
-MONO_PT=12
 
 # -------------------------------------------------------------------------------------- terminal
 if ((do_terminal)); then
@@ -247,7 +249,7 @@ if ((do_terminal)); then
       run gsettings set "$p" highlight-background-color "'$(pal "$theme" selection)'"
       run gsettings set "$p" highlight-foreground-color "'$(pal "$theme" strong)'"
       run gsettings set "$p" use-system-font false
-      run gsettings set "$p" font "'$MONO $MONO_PT'"
+      run gsettings set "$p" font "'$MONO $JS_TERMINAL_PT'"
       run gsettings set "$p" audible-bell false
       list=$(gsettings get "$plist" list)
       if [[ $list != *"$uuid"* ]]; then
@@ -269,7 +271,7 @@ if ((do_terminal)); then
       gset "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$uuid/" palette-id "'juansync'"
     fi
     gset org.gnome.Ptyxis use-system-font false
-    gset org.gnome.Ptyxis font-name "'$MONO $MONO_PT'"
+    gset org.gnome.Ptyxis font-name "'$MONO $JS_TERMINAL_PT'"
     ok 'Ptyxis: the Juansync palette (light and dark), font set'
     done_any=1
   fi
@@ -315,9 +317,9 @@ if ((do_desktop)); then
     [[ -d /usr/share/themes/Yaru-dark ]] && gset org.gnome.desktop.interface gtk-theme "'Yaru-dark'"
     # GNOME 47 and later have an accent colour; orange is the signal.
     gsettings range org.gnome.desktop.interface accent-color >/dev/null 2>&1 && gset org.gnome.desktop.interface accent-color "'orange'"
-    gset org.gnome.desktop.interface font-name "'$SANS 11'"
-    gset org.gnome.desktop.interface document-font-name "'$SANS $MONO_PT'"
-    gset org.gnome.desktop.interface monospace-font-name "'$MONO $MONO_PT'"
+    gset org.gnome.desktop.interface font-name "'$SANS $JS_UI_PT'"
+    gset org.gnome.desktop.interface document-font-name "'$SANS $JS_TERMINAL_PT'"
+    gset org.gnome.desktop.interface monospace-font-name "'$MONO $JS_TERMINAL_PT'"
     ok "wallpaper (day and night), dark scheme, orange accent, fonts $SANS and $MONO"
     ok "logo: ${data/#$HOME/\~}/icons/hicolor/scalable/apps/juansync.svg (icon name: juansync)"
   else

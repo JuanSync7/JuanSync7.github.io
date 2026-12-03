@@ -13,30 +13,34 @@ _js_time() { # _js_time <command...> -> seconds with one decimal, the command's 
 full_cpu_bench() {
   local cores t one all
   cores=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)
-  one=$(_js_time sh -c 'head -c 1073741824 /dev/zero | sha256sum')
+  local one_b=$((JS_BENCH_CPU_MIB * 1048576)) each_b=$((JS_BENCH_CPU_EACH_MIB * 1048576))
+  one=$(_js_time sh -c "head -c $one_b /dev/zero | sha256sum")
   t=${one%s}
-  js_row info 'cpu 1x' "sha256 of 1 GiB in ${one}  ($(awk -v t="$t" 'BEGIN{printf "%.0f", 1024/t}') MiB/s, one core)"
-  all=$(_js_time sh -c "for i in \$(seq $cores); do head -c 536870912 /dev/zero | sha256sum & done; wait")
+  js_row info 'cpu 1x' "sha256 of ${JS_BENCH_CPU_MIB} MiB in ${one}  ($(awk -v t="$t" -v m="$JS_BENCH_CPU_MIB" 'BEGIN{printf "%.0f", m/t}') MiB/s, one core)"
+  all=$(_js_time sh -c "for i in \$(seq $cores); do head -c $each_b /dev/zero | sha256sum & done; wait")
   t=${all%s}
-  js_row info "cpu ${cores}x" "${cores} x 512 MiB in ${all}  ($(awk -v t="$t" -v n="$cores" 'BEGIN{printf "%.0f", 512*n/t}') MiB/s, all cores)"
+  js_row info "cpu ${cores}x" "${cores} x ${JS_BENCH_CPU_EACH_MIB} MiB in ${all}  ($(awk -v t="$t" -v n="$cores" -v m="$JS_BENCH_CPU_EACH_MIB" 'BEGIN{printf "%.0f", m*n/t}') MiB/s, all cores)"
 }
 
 full_memory_bench() {
   local out
-  out=$(LC_ALL=C dd if=/dev/zero of=/dev/null bs=1M count=16384 2>&1 | tail -1)
-  js_row info 'mem copy' "${out##*, }  (16 GiB through dd)"
+  out=$(LC_ALL=C dd if=/dev/zero of=/dev/null bs=1M count="$JS_BENCH_MEM_MIB" 2>&1 | tail -1)
+  js_row info 'mem copy' "${out##*, }  (${JS_BENCH_MEM_MIB} MiB through dd)"
 }
 
 full_disk_bench() {
   local dir=${JS_BENCH_DIR:-$JS_STATE} avail f w r
   mkdir -p "$dir"
   avail=$(df -Pk "$dir" | awk 'NR==2{print $4}')
-  if ((avail < 4 * 1048576)); then js_row warn 'disk io' "skipped: under 4 GiB free in $dir"; return; fi
+  if ((avail < JS_BENCH_MIN_FREE_GIB * 1048576)); then
+    js_row warn 'disk io' "skipped: under ${JS_BENCH_MIN_FREE_GIB} GiB free in $dir"
+    return
+  fi
   f=$dir/.bench.$$
-  w=$(LC_ALL=C dd if=/dev/zero of="$f" bs=1M count=1024 oflag=direct conv=fdatasync 2>&1 | tail -1)
+  w=$(LC_ALL=C dd if=/dev/zero of="$f" bs=1M count="$JS_BENCH_DISK_MIB" oflag=direct conv=fdatasync 2>&1 | tail -1)
   r=$(LC_ALL=C dd if="$f" of=/dev/null bs=1M iflag=direct 2>&1 | tail -1)
   rm -f "$f"
-  js_row info 'disk io' "write ${w##*, }  read ${r##*, }  (1 GiB, direct, on $(df -P "$dir" | awk 'NR==2{print $6}'))"
+  js_row info 'disk io' "write ${w##*, }  read ${r##*, }  (${JS_BENCH_DISK_MIB} MiB, direct, on $(df -P "$dir" | awk 'NR==2{print $6}'))"
 }
 
 full_smart() {
@@ -58,33 +62,33 @@ full_smart() {
     if [[ $d == nvme* ]]; then
       local wear
       wear=$(sudo -n smartctl -A "/dev/$d" 2>/dev/null | awk -F: '/Percentage Used/{gsub(/ /,"",$2); print $2}')
-      [[ -n $wear ]] && js_row "$(js_level "${wear%\%}" 70 90)" wear "/dev/$d ${wear} of rated endurance used"
+      [[ -n $wear ]] && js_row "$(js_level "${wear%\%}" "$JS_WARN_WEAR" "$JS_CRIT_WEAR")" wear "/dev/$d ${wear} of rated endurance used"
     fi
   done
 }
 
 full_space() {
   js_row info 'home' 'largest folders in ~:'
-  timeout 180 du -xk --max-depth=1 "$HOME" 2>/dev/null | sort -rn | sed -n '2,9p' |
+  timeout "$JS_T_DU" du -xk --max-depth=1 "$HOME" 2>/dev/null | sort -rn | sed -n '2,9p' |
     while read -r k p; do printf '  %14s %s  %s\n' '' "$(js_gib "$k")" "${p/#$HOME/\~}"; done
   local big
-  big=$(timeout 120 find "$HOME" -xdev -type f -size +1G -printf '%s %p\n' 2>/dev/null | sort -rn | head -5)
+  big=$(timeout "$JS_T_FIND" find "$HOME" -xdev -type f -size "$JS_BIG_FILE" -printf '%s %p\n' 2>/dev/null | sort -rn | head -5)
   if [[ -n $big ]]; then
-    js_row info 'big files' 'over 1 GiB:'
+    js_row info 'big files' "over ${JS_BIG_FILE#+}:"
     while read -r s p; do printf '  %14s %s  %s\n' '' "$(js_gib $((s / 1024)))" "${p/#$HOME/\~}"; done <<<"$big"
   fi
   local d k
   for d in "$HOME/.cache" "$HOME/.local/share/Trash" /var/cache/apt/archives; do
     [[ -d $d ]] || continue
-    k=$(timeout 60 du -sk "$d" 2>/dev/null | cut -f1)
-    [[ -n $k ]] && js_row "$( ((k > 10485760)) && echo warn || echo info)" cache "$(js_gib "$k")  ${d/#$HOME/\~}"
+    k=$(timeout "$JS_T_DU" du -sk "$d" 2>/dev/null | cut -f1)
+    [[ -n $k ]] && js_row "$( ((k > JS_CACHE_WARN_GIB * 1048576)) && echo warn || echo info)" cache "$(js_gib "$k")  ${d/#$HOME/\~}"
   done
   command -v journalctl >/dev/null && js_row info journal "$(journalctl --disk-usage 2>/dev/null | grep -o '[0-9.]*[KMGT]\?B\?' | head -1) of logs"
   if command -v docker >/dev/null && timeout 10 docker info >/dev/null 2>&1; then
     js_row info docker "$(timeout 30 docker system df --format '{{.Type}} {{.Size}} ({{.Reclaimable}} reclaimable)' | tr '\n' ' ')"
   fi
   local broken
-  broken=$(timeout 60 find "$HOME" -xdev -maxdepth 5 -xtype l -not -path '*/.cache/*' 2>/dev/null | wc -l)
+  broken=$(timeout "$JS_T_FIND" find "$HOME" -xdev -maxdepth "$JS_SYMLINK_DEPTH" -xtype l -not -path '*/.cache/*' 2>/dev/null | wc -l)
   ((broken > 0)) && js_row info symlinks "${broken} broken links under ~ (find ~ -xtype l)"
 }
 
@@ -100,22 +104,22 @@ full_packages() {
     ((audit > 0)) && js_row crit dpkg 'half-installed packages: sudo dpkg --configure -a'
     local kernels
     kernels=$(dpkg -l 'linux-image-[0-9]*' 2>/dev/null | grep -c '^ii')
-    ((kernels > 3)) && js_row info kernels "${kernels} kernels installed"
+    ((kernels > JS_KERNELS_KEEP)) && js_row info kernels "${kernels} kernels installed"
   fi
   if command -v snap >/dev/null; then
     local s old
-    s=$(timeout 60 snap refresh --list 2>/dev/null | tail -n +2 | wc -l)
+    s=$(timeout "$JS_T_PKG" snap refresh --list 2>/dev/null | tail -n +2 | wc -l)
     old=$(snap list --all 2>/dev/null | grep -c disabled)
     js_row info snap "${s} refreshes waiting, ${old} old revisions kept"
   fi
   if command -v flatpak >/dev/null; then
     local f
-    f=$(timeout 90 flatpak remote-ls --updates 2>/dev/null | wc -l)
+    f=$(timeout "$JS_T_PKG" flatpak remote-ls --updates 2>/dev/null | wc -l)
     js_row info flatpak "${f} updates"
   fi
   if command -v fwupdmgr >/dev/null; then
     local fw
-    fw=$(timeout 90 fwupdmgr get-updates --no-unreported-check 2>/dev/null | grep -c 'New version')
+    fw=$(timeout "$JS_T_PKG" fwupdmgr get-updates --no-unreported-check 2>/dev/null | grep -c 'New version')
     ((fw > 0)) && js_row warn firmware "${fw} firmware updates (fwupdmgr update)"
   fi
   [[ -r /etc/apt/apt.conf.d/20auto-upgrades ]] && grep -q 'Unattended-Upgrade "1"' /etc/apt/apt.conf.d/20auto-upgrades &&
@@ -137,13 +141,19 @@ full_logs() {
 
 full_network() {
   local ping dns t0 speed
-  ping=$(LC_ALL=C timeout 15 ping -c 5 -q 1.1.1.1 2>/dev/null | awk -F/ '/rtt|round-trip/{print $5}')
-  if [[ -n $ping ]]; then js_row ok latency "${ping} ms to 1.1.1.1 (5 pings)"; else js_row warn latency 'no reply from 1.1.1.1'; fi
+  ping=$(LC_ALL=C timeout "$JS_T_NET" ping -c "$JS_PING_COUNT" -q "$JS_PING_HOST" 2>/dev/null | awk -F/ '/rtt|round-trip/{print $5}')
+  if [[ -n $ping ]]; then js_row ok latency "${ping} ms to ${JS_PING_HOST} (${JS_PING_COUNT} pings)"
+  else js_row warn latency "no reply from ${JS_PING_HOST}"; fi
   t0=$(js_now)
-  if timeout 5 getent hosts example.com >/dev/null; then js_row ok dns "lookup in $(js_since "$t0")"; else js_row crit dns 'example.com did not resolve'; fi
-  if command -v curl >/dev/null && [[ ${JS_SPEEDTEST:-1} == 1 ]]; then
-    speed=$(timeout 40 curl -s -o /dev/null -w '%{speed_download}' 'https://speed.cloudflare.com/__down?bytes=50000000')
-    [[ ${speed%.*} -gt 0 ]] 2>/dev/null && js_row info download "$(awk -v s="$speed" 'BEGIN{printf "%.0f Mbit/s", s*8/1e6}') (50 MB from Cloudflare)"
+  if timeout "$JS_T_NET" getent hosts "$JS_DNS_NAME" >/dev/null; then js_row ok dns "lookup in $(js_since "$t0")"
+  else js_row crit dns "${JS_DNS_NAME} did not resolve"; fi
+  if command -v curl >/dev/null && [[ $JS_SPEEDTEST == 1 ]]; then
+    speed=$(timeout "$JS_T_NET" curl -s -o /dev/null -w '%{speed_download}' "$JS_SPEED_URL")
+    if [[ ${speed%.*} =~ ^[0-9]+$ ]] && ((${speed%.*} > 0)); then
+      js_row info download "$(awk -v s="$speed" 'BEGIN{printf "%.0f Mbit/s", s*8/1e6}') (${JS_SPEED_MB} MB from ${JS_SPEED_URL#https://})"
+    else
+      js_row warn download "no answer from ${JS_SPEED_URL%%/__*}"
+    fi
   fi
   command -v ss >/dev/null && js_row info listening "$(ss -tulnH 2>/dev/null | awk '{split($5,a,":"); print a[length(a)]}' | sort -un | tr '\n' ' ')"
   if command -v timedatectl >/dev/null; then

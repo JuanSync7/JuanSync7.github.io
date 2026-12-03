@@ -178,6 +178,5 @@ export function buildPalette(css) {
   }
   const pad = (sc) => ({ rule: get('--pp-rule', sc), strip: get('--pp-strip', sc), hole: get('--pp-hole-edge', sc) });
   const notepad = { night: pad('night'), day: pad('day') };
-  const chalk = get('--pp-chalk-d', 'night');
-  return { night, day, notepad, chalk, fonts, scale, to256, ansi16: ANSI16, report, failures };
+  return { night, day, notepad, fonts, scale, to256, ansi16: ANSI16, report, failures };
 }

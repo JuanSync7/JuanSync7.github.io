@@ -38,7 +38,7 @@ To use the kit without installing it, run `source os-theme/shell/juansync.sh` in
 | **Size.** 12 pt in the terminal and 16 px in VS Code. | `--nt-fs-body` is 16 px, which is 12 pt at 96 dpi. |
 | **Markdown headings.** The title (h1) is 42 px, h2 is 24 px, h3 is 19 px and the body is 16 px. | The reading scale of a post or field guide (`PostPage`, `night-prose.css`). |
 | **The startup window.** It has a macOS-style title bar with the three dots, the isometric J and a few facts about the machine. | "If there is code, it goes in a macOS-style terminal window." |
-| **The logo and wallpapers.** The block J is drawn in the signal orange. The wallpapers are a notepad with a punched strip, an orange margin line and rules. | `--pp-signal`, `--pp-signal-shadow`, `--pp-chalk-d`, `--pp-strip` and `--pp-rule`. |
+| **The logo and wallpapers.** The block J has its face and top in the exact signal orange and its side in the signal's shadow. The wallpapers are a notepad with a punched strip, an orange margin line and rules. | `--pp-signal`, `--pp-signal-shadow`, `--pp-strip` and `--pp-rule` (R-COL-2: no tinted orange). |
 
 ## In the terminal
 
@@ -64,6 +64,13 @@ shows the exit code when a command fails.
 | Text sizing | Larger headings need kitty 0.40 or later, which is checked, not guessed. Anywhere else, size shows as weight and rules. |
 | Detection is wrong | Set `JS_COLOR_DEPTH`, `JS_THEME` or `JS_ASCII` in `~/.config/juansync/config.sh`. `js doctor` shows what it found. |
 
+## Settings
+
+Every setting the kit reads is in `share/defaults.sh`, with its default and a comment. That covers
+thresholds, timeouts, benchmark sizes, the hosts the network check uses, font sizes and the font
+download address. Set any of them in `~/.config/juansync/config.sh` (`config.example.sh` shows a
+few), or in the environment, and that value wins.
+
 ## Health checks
 
 | Run | Time | What it checks |
@@ -71,9 +78,12 @@ shows the exit code when a command fails.
 | **The daily report** | Under a second | It runs by itself in the first terminal you open each day. If two terminals open at once, a lock lets only one run it. It checks CPU load and how busy the CPU is, memory, swap, every real disk and its inodes, the hottest sensor, the GPU (`nvidia-smi`), battery health, failed systemd units, pending and security updates, whether a reboot is needed, errors logged since boot, the heaviest processes, the network, and how long since the last full check. Each check that can hang has a timeout. |
 | **The full check** (`js health`) | A few minutes | Everything in the daily report, plus CPU and memory benchmarks, disk write and read speed, SMART and NVMe wear (through `sudo -n` only, so it never prompts), the largest folders and files in `~`, caches, journal, Docker, broken links, apt, snap, flatpak and firmware updates, autoremovable packages, kernels, OOM kills, top errors, failed SSH logins, latency, DNS, download speed, listening ports, clock sync and the firewall. |
 
-Reports are saved as plain text in `~/.local/state/juansync/reports/` for 60 days. Thresholds and
-skips are in `config.sh`. To add your own checks, put `NAME.daily.sh` or `NAME.full.sh` in
-`~/.config/juansync/checks.d/`. `examples/checks.d.example.sh` shows the two functions they use.
+Reports are saved as plain text in `~/.local/state/juansync/reports/` for `JS_REPORT_KEEP_DAYS`
+days. A tool that does not answer within its timeout (`JS_T_*`) shows as a warning, not a gap.
+`js-health` exits 0 when the verdict is all clear or worth a look, 1 when something needs attention,
+and 2 on a wrong option. To add your own checks, put `NAME.daily.sh` or `NAME.full.sh` in
+`~/.config/juansync/checks.d/`. `examples/checks.d.example.sh` shows the functions they use. A crit
+from one of your checks counts in the verdict.
 
 ## VS Code
 
@@ -84,6 +94,18 @@ the site's scale. The installer packs it as a `.vsix` and installs it with `code
 If your `settings.json` has comments, copy the settings over by hand.
 
 ## Changing it
+
+- **Tests.** `bash os-theme/test/run.sh` runs the tests, and so does `npm run check` in `astro/`
+  (as `os-theme:check`). Each test runs in its own temporary home folder. They cover:
+  - the generator and contrast;
+  - that no setting is typed outside `defaults.sh`;
+  - that every colour is a palette colour and the logo orange is the exact signal;
+  - colour and glyph detection;
+  - each highlighter fallback, with empty input;
+  - Markdown;
+  - the banner's widths;
+  - the daily report's once-a-day lock and exit codes, and a tool that hangs;
+  - install, reinstall, uninstall and dry run.
 
 - **Colours, fonts and sizes.** Change the token in `astro/src/styles/tokens/`, then run
   `node os-theme/generate.mjs`. `--check` fails when a generated file is out of date, or when a text

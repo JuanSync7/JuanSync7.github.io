@@ -1,12 +1,7 @@
 # shellcheck shell=bash
 # The report's building blocks. A check calls js_row with a status (ok, warn, crit, info), a short
 # label and the text; js_bar draws a usage bar. Your own checks in ~/.config/juansync/checks.d use
-# the same two functions (see checks.d.example.sh).
-
-: "${JS_WARN_DISK:=80}" "${JS_CRIT_DISK:=90}" "${JS_WARN_MEM:=80}" "${JS_CRIT_MEM:=92}"
-: "${JS_WARN_SWAP:=50}" "${JS_CRIT_SWAP:=80}" "${JS_WARN_LOAD:=100}" "${JS_CRIT_LOAD:=200}"
-: "${JS_WARN_TEMP:=80}" "${JS_CRIT_TEMP:=92}" "${JS_WARN_INODE:=80}" "${JS_CRIT_INODE:=90}"
-: "${JS_WARN_BATTERY_HEALTH:=70}"
+# the same two functions (see examples/checks.d.example.sh). Thresholds are in share/defaults.sh.
 
 JS_WORST=0 # 0 ok, 1 warn, 2 crit
 
@@ -65,6 +60,14 @@ js_since() {
   b=${b/./}
   local us=$((10#${b:0:16} - 10#${a:0:16}))
   printf '%d.%01ds' $((us / 1000000)) $((us % 1000000 / 100000))
+}
+
+# js_timed_out <exit code> <label> <tool>: true, after reporting it, when `timeout` stopped the tool.
+# A check uses it so a tool that hangs shows as a warning instead of a silent gap (R-CODE-7).
+js_timed_out() {
+  (($1 == 124)) || return 1
+  js_row warn "$2" "$3 did not answer in time"
+  return 0
 }
 
 # js_can_sudo: true when sudo works without a password prompt (never prompts)

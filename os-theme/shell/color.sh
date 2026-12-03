@@ -25,7 +25,7 @@ _js_unicode() {
 }
 
 _js_theme() {
-  local want=${JS_THEME:-auto}
+  local want=$JS_THEME
   if [[ $want == night || $want == day ]]; then echo "$want"; return; fi
   if [[ -z ${SSH_CONNECTION-} && -n ${DISPLAY-}${WAYLAND_DISPLAY-} ]] && command -v gsettings >/dev/null; then
     case $(timeout 1 gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) in

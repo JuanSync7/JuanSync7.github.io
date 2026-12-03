@@ -9,17 +9,17 @@ if [[ ${1-} == -h || ${1-} == --help ]]; then sed -n '2,3p' "$0" | sed 's/^# \{0
 if ((JS_DEPTH == 0)) || [[ ! -t 1 && ${JS_MD_FORCE:-0} != 1 ]]; then exec cat -- "$@"; fi
 
 cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 80)}
-measure=$((cols - 2 > ${JS_MD_MEASURE:-100} ? ${JS_MD_MEASURE:-100} : cols - 2))
+measure=$((cols - 2 > $JS_MD_MEASURE ? $JS_MD_MEASURE : cols - 2))
 size=0
 # kitty draws text at several sizes from 0.40 (OSC 66); an older kitty would drop the text, so ask.
-if [[ ${JS_TEXT_SIZING:-auto} == 1 ]]; then size=1
-elif [[ ${JS_TEXT_SIZING:-auto} == auto && ${TERM-} == xterm-kitty ]] && command -v kitty >/dev/null; then
+if [[ $JS_TEXT_SIZING == 1 ]]; then size=1
+elif [[ $JS_TEXT_SIZING == auto && ${TERM-} == xterm-kitty ]] && command -v kitty >/dev/null; then
   v=$(kitty --version 2>/dev/null | awk '{print $2}')
   IFS=. read -r ma mi _ <<<"${v:-0.0.0}"
   ((ma > 0 || mi >= 40)) && size=1
 fi
 links=0
-if [[ ${JS_HYPERLINKS:-auto} == 1 ]] || { [[ ${JS_HYPERLINKS:-auto} == auto ]] &&
+if [[ $JS_HYPERLINKS == 1 ]] || { [[ $JS_HYPERLINKS == auto ]] &&
   [[ -n ${KITTY_WINDOW_ID-}${WEZTERM_PANE-} || ${TERM_PROGRAM-} == vscode || ${VTE_VERSION:-0} -ge 5000 ]]; }; then
   links=1
 fi
