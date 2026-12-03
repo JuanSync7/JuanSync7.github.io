@@ -25,11 +25,32 @@ const { current } = Astro.props;
 
     <nav id="pp-menu" class="links" aria-label="Primary">
       <ul>
-        {HEADER_LINKS.map((l) => (
-          <li>
-            <a href={l.href} aria-current={l.label.toLowerCase() === current ? 'page' : undefined}>{l.label}</a>
-          </li>
-        ))}
+        {HEADER_LINKS.map((l) => {
+          const slug = l.label.toLowerCase();
+          const isCurrent = slug === current;
+          return (
+            <li class:list={[l.menu && 'has-menu']} data-menu={l.menu ? slug : undefined}>
+              <a href={l.href} aria-current={isCurrent ? 'page' : undefined}>{l.label}</a>
+              {l.menu && (
+                <>
+                  <button class="chev" type="button" aria-expanded="false" aria-controls={`pp-sub-${slug}`} aria-label={`${l.label}: more pages`}>
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+                  </button>
+                  <ul class="sub" id={`pp-sub-${slug}`}>
+                    {l.menu.map((m) => (
+                      <li>
+                        <a href={m.href}>
+                          <span class="sub-title">{m.label}</span>
+                          <span class="sub-note">{m.note}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </li>
+          );
+        })}
       </ul>
       <PixelButton class="cv cv-menu" href={IDENTITY.cvFile}>Download CV ↓</PixelButton>
     </nav>
@@ -83,6 +104,64 @@ const { current } = Astro.props;
       nav.addEventListener('click', function (e) { if (e.target.closest('.links a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     }
+    // A page with pages under it (Library) opens a panel below its label: on hover (CSS), on keyboard
+    // focus and on the chevron's click or tap. The label stays a link. Escape, a press outside and
+    // focus leaving close it. Document listeners are dropped before a swap so they never pile up.
+    function sub() {
+      var nav = document.querySelector('.pp-nav');
+      if (!nav || nav.dataset.sub) return;
+      nav.dataset.sub = '1';
+      var items = nav.querySelectorAll('.has-menu');
+      var ac = new AbortController();
+      document.addEventListener('astro:before-swap', function () { ac.abort(); }, { once: true });
+      // The panel also opens on hover in CSS, so what the button reports is what is shown, not only data-open.
+      var wide = matchMedia('(hover: hover) and (min-width: 800px)');
+      function hovered(li) {
+        return wide.matches && li.matches(':hover') && !li.hasAttribute('data-dismissed');
+      }
+      function report(li) {
+        li.querySelector('.chev').setAttribute('aria-expanded', String(li.hasAttribute('data-open') || hovered(li)));
+      }
+      function set(li, open) {
+        li.toggleAttribute('data-open', open);
+        if (open) li.removeAttribute('data-dismissed');
+        report(li);
+      }
+      // A window made narrow, or a pointer that stops hovering, closes the hover panel with no pointer event.
+      wide.addEventListener('change', function () { items.forEach(report); }, { signal: ac.signal });
+      items.forEach(function (li) {
+        var chev = li.querySelector('.chev');
+        chev.addEventListener('click', function () {
+          var shown = li.hasAttribute('data-open') || hovered(li);
+          if (shown) li.setAttribute('data-dismissed', '');
+          set(li, !shown);
+        });
+        li.addEventListener('pointerenter', function () { report(li); });
+        li.addEventListener('focusin', function (e) {
+          if (e.target.matches(':focus-visible')) set(li, true);
+        });
+        li.addEventListener('focusout', function (e) {
+          if (!li.contains(e.relatedTarget)) set(li, false);
+        });
+        li.addEventListener('pointerleave', function () {
+          li.removeAttribute('data-dismissed');
+          li.querySelector('.chev').setAttribute('aria-expanded', String(li.hasAttribute('data-open')));
+        });
+      });
+      document.addEventListener('pointerdown', function (e) {
+        items.forEach(function (li) { if (!li.contains(e.target)) set(li, false); });
+      }, { signal: ac.signal });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        items.forEach(function (li) {
+          var had = li.hasAttribute('data-open') || li.matches(':hover');
+          if (!had) return;
+          if (li.contains(document.activeElement)) li.querySelector('.chev').focus();
+          li.setAttribute('data-dismissed', '');
+          set(li, false);
+        });
+      }, { signal: ac.signal });
+    }
     // The bar draws its hairline once the page has scrolled under it.
     function stuck() {
       var nav = document.querySelector('.pp-nav');
@@ -94,8 +173,9 @@ const { current } = Astro.props;
     }
     apply();
     menu();
+    sub();
     stuck();
-    document.addEventListener('astro:page-load', function () { apply(); menu(); stuck(); });
+    document.addEventListener('astro:page-load', function () { apply(); menu(); sub(); stuck(); });
     document.addEventListener('astro:after-swap', function () {
       try {
         var t = localStorage.getItem('pp-theme');
@@ -174,20 +254,24 @@ const { current } = Astro.props;
     display: flex;
   }
 
-  ul {
-    display: flex;
-    align-items: stretch;
-    gap: var(--hf-space-1);
+  .links ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .links li {
+  .links > ul {
+    display: flex;
+    align-items: stretch;
+    gap: var(--hf-space-1);
+  }
+
+  .links > ul > li {
+    position: relative;
     display: flex;
   }
 
-  .links ul a {
+  .links > ul > li > a {
     position: relative;
     display: flex;
     align-items: center;
@@ -198,7 +282,7 @@ const { current } = Astro.props;
     transition: color var(--pa-motion-duration) ease;
   }
 
-  .links ul a::after {
+  .links > ul > li > a::after {
     content: '';
     position: absolute;
     left: var(--hf-space-3);
@@ -210,20 +294,148 @@ const { current } = Astro.props;
     transition: transform var(--pa-motion-duration) var(--pp-ease-rise);
   }
 
-  .links ul a:hover {
+  .links > ul > li > a:hover {
     color: var(--pp-ink-strong);
   }
 
-  .links ul a:hover::after {
+  .links > ul > li > a:hover::after {
     transform: scaleX(0.5);
   }
 
-  .links ul a[aria-current='page'] {
+  .links > ul > li > a[aria-current='page'] {
     color: var(--pp-ink-strong);
   }
 
-  .links ul a[aria-current='page']::after {
+  .links > ul > li > a[aria-current='page']::after {
     transform: scaleX(1);
+  }
+
+  /* A page with pages under it: the label stays a link and a chevron button opens the panel. The
+     chevron sits in the link's right padding, so the tab runs under both. */
+  .links > ul > li.has-menu > a {
+    padding-right: var(--pp-nav-chevron-w);
+  }
+
+  .links > ul > li.has-menu > a::after {
+    right: var(--hf-space-1);
+  }
+
+  .chev {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pp-nav-chevron-w);
+    padding: 0;
+    color: var(--pp-ink-muted);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color var(--pa-motion-duration) ease;
+  }
+
+  .chev svg {
+    width: var(--hf-space-3);
+    height: var(--hf-space-3);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--pa-motion-duration) var(--pp-ease-rise);
+  }
+
+  .chev:hover,
+  .has-menu:hover > .chev,
+  .has-menu[data-open] > .chev {
+    color: var(--pp-ink-strong);
+  }
+
+  .has-menu[data-open] .chev svg {
+    transform: rotate(180deg);
+  }
+
+  /* The panel is the search sheet's paper: the page's ground, a hairline edge and the hard step
+     shadow. It is hidden by visibility, not removed, so it keeps its box and nothing in it can be
+     reached by Tab while it is shut. Only transform and opacity move. */
+  .sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: var(--hf-z-content);
+    width: var(--pp-nav-menu-w);
+    background: var(--pp-ground);
+    border: 1px solid var(--pp-outline);
+    border-radius: var(--pp-radius-md);
+    box-shadow: var(--pp-shadow-step) var(--pp-shadow-step) 0 var(--pp-outline);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--hf-space-2)));
+    transition:
+      opacity var(--pa-motion-duration) ease,
+      transform var(--pa-motion-duration) var(--pp-ease-rise),
+      visibility var(--pa-motion-duration) step-end;
+  }
+
+  .has-menu[data-open] > .sub {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--pa-motion-duration) ease,
+      transform var(--pa-motion-duration) var(--pp-ease-rise),
+      visibility var(--pa-motion-duration) step-start;
+  }
+
+  @media (hover: hover) and (min-width: 800px) {
+    .has-menu:not([data-dismissed]):hover > .sub {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--pa-motion-duration) ease,
+        transform var(--pa-motion-duration) var(--pp-ease-rise),
+        visibility var(--pa-motion-duration) step-start;
+    }
+
+    .has-menu:not([data-dismissed]):hover > .chev svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  .sub li {
+    border-bottom: 1px solid var(--pp-rule);
+  }
+
+  .sub li:last-child {
+    border-bottom: 0;
+  }
+
+  .sub a {
+    display: grid;
+    gap: var(--hf-space-1);
+    padding: var(--hf-space-3) var(--hf-space-4);
+    color: var(--pp-ink-strong);
+    transition: background-color var(--pa-motion-duration) ease;
+  }
+
+  .sub a:hover,
+  .sub a:focus-visible {
+    background: var(--pp-face);
+  }
+
+  .sub-title {
+    font-size: var(--pp-fs-nav);
+    font-weight: var(--pp-w-nav);
+  }
+
+  .sub-note {
+    font-size: var(--pp-fs-caption);
+    line-height: var(--pp-lh-statement);
+    color: var(--pp-ink-muted);
   }
 
   /* The CV is the hero's pixel button at bar height. It is another component's element, so
@@ -337,13 +549,21 @@ const { current } = Astro.props;
       display: none;
     }
 
-    .links ul a {
+    .links > ul > li > a {
       padding: 0 var(--hf-space-2);
     }
 
-    .links ul a::after {
+    .links > ul > li.has-menu > a {
+      padding-right: var(--pp-nav-chevron-w);
+    }
+
+    .links > ul > li > a::after {
       left: var(--hf-space-2);
       right: var(--hf-space-2);
+    }
+
+    .links > ul > li.has-menu > a::after {
+      right: var(--hf-space-1);
     }
   }
 
@@ -389,19 +609,50 @@ const { current } = Astro.props;
       display: flex;
     }
 
-    ul {
+    .links > ul {
       flex-direction: column;
       gap: 0;
     }
 
-    .links ul a {
+    .links > ul > li.has-menu {
+      flex-direction: column;
+    }
+
+    .links > ul > li > a {
       flex: 1;
       padding: var(--hf-space-3) 0;
       font-size: var(--pp-fs-lead);
       border-bottom: 1px solid var(--pp-rule);
     }
 
-    .links ul a::after {
+    .links > ul > li.has-menu > a {
+      flex: none;
+    }
+
+    /* The pages under Library are an indented group in the open menu, with no panel and no chevron. */
+    .chev {
+      display: none;
+    }
+
+    .links .sub {
+      position: static;
+      width: auto;
+      padding-left: var(--hf-space-4);
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .sub a {
+      padding: var(--hf-space-3) 0;
+    }
+
+    .links > ul > li > a::after {
       left: 0;
       right: auto;
       top: 0;
@@ -411,11 +662,11 @@ const { current } = Astro.props;
       transform: scaleY(0);
     }
 
-    .links ul a[aria-current='page'] {
+    .links > ul > li > a[aria-current='page'] {
       padding-left: var(--hf-space-4);
     }
 
-    .links ul a[aria-current='page']::after {
+    .links > ul > li > a[aria-current='page']::after {
       transform: scaleY(1);
     }
 
@@ -427,8 +678,15 @@ const { current } = Astro.props;
       font-size: var(--pp-fs-label);
     }
 
-    .links ul a:hover::after {
+    .links > ul > li > a:hover::after {
       transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sub,
+    .chev svg {
+      transition: none;
     }
   }
 

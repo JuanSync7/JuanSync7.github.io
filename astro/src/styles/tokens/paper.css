@@ -205,6 +205,9 @@
   --pp-nav-mark-h: 34px;
   --pp-nav-tab: 2px;
   --pp-nav-icon: 36px;
+  /* The menu that opens under a nav entry (Library): its width and the chevron that opens it. */
+  --pp-nav-menu-w: 320px;
+  --pp-nav-chevron-w: 16px;
   --pp-fs-nav: 15px;
   --pp-fs-micro: 11px;
   --pp-w-nav: 600;

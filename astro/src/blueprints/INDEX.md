@@ -64,7 +64,7 @@ A pop-up that is a sheet of the notepad: punched strip, a head with the title an
 | 4 Close | close button, x | width | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 33 files |
 | 4 Close | close button, x | height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 33 files |
 
-## PaperNav (`paper-nav`, JS-LY-0001 rev C)
+## PaperNav (`paper-nav`, JS-LY-0001 rev D)
 
 The top bar of every page: who, where and tools; a menu button on a phone.
 
@@ -81,9 +81,11 @@ The top bar of every page: who, where and tools; a menu button on a phone.
 | 8 Theme button | dark mode, light mode, sun, moon | height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 9 CV button | download CV | least height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 10 Menu button | hamburger | height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
-| 11 Search | search bar, search field, find, magnifier | width | `--pp-search-field-w` | src/styles/tokens/paper.css:215 | 116px | - |
+| 11 Search | search bar, search field, find, magnifier | width | `--pp-search-field-w` | src/styles/tokens/paper.css:218 | 116px | - |
 | 11 Search | search bar, search field, find, magnifier | width | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 11 Search | search bar, search field, find, magnifier | height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
+| 12 Menu chevron | dropdown arrow, library chevron, submenu button | width | `--pp-nav-chevron-w` | src/styles/tokens/paper.css:210 | 16px | - |
+| 13 Menu panel | dropdown, library menu, submenu | width | `--pp-nav-menu-w` | src/styles/tokens/paper.css:209 | 320px | - |
 
 ## PaperFooter (`paper-footer`, JS-LY-0002 rev B)
 
@@ -93,9 +95,9 @@ The foot of every page as a drawing title block: who, three link indexes, then l
 |---|---|---|---|---|---|---|
 | 2 Inner column | footer column | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, blog-post, learn-article, writing-index, learn-index, lab, read in 5 files |
 | 2 Inner column | footer column | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | writing-index, learn-index, presentation, read in 17 files |
-| 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:213 | 340px | - |
+| 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:216 | 340px | - |
 | 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 57 files |
-| 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:212 | 40px | - |
+| 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:215 | 40px | - |
 | 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 52 files |
 | 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 52 files |
 | 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 63 files |

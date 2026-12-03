@@ -2,7 +2,8 @@ import { onPage, type Blueprint } from './types';
 
 /** The paper navigation bar at the top of every public page, in three zones: who (monogram, name
  *  and role), where (the pages, the current one tabbed) and tools (search, theme and CV). On a phone the
- *  pages fold behind a menu button into a list under the bar. */
+ *  pages fold behind a menu button into a list under the bar. A page with pages under it (Library) carries a
+ *  chevron that opens a panel below it; on a phone those pages are an indented group in the open list. */
 export const PAPER_NAV: Blueprint = {
   id: 'paper-nav',
   kind: 'template',
@@ -24,12 +25,12 @@ export const PAPER_NAV: Blueprint = {
     {
       id: 5,
       name: 'Pages',
-      selector: '.links ul',
+      selector: '.links > ul',
       sizing: 'hug',
       views: ['desktop'],
       aliases: ['where', 'menu', 'nav links'],
     },
-    { id: 6, name: 'Page link', selector: '.links ul a', sizing: 'hug', views: ['desktop'], aliases: ['tab'] },
+    { id: 6, name: 'Page link', selector: '.links > ul > li > a', sizing: 'hug', views: ['desktop'], aliases: ['tab'] },
     { id: 7, name: 'Tools', selector: '.tools', sizing: 'fill', phone: 'hug', aliases: ['right side'] },
     {
       id: 8,
@@ -47,6 +48,22 @@ export const PAPER_NAV: Blueprint = {
       sizing: 'fixed',
       aliases: ['search bar', 'search field', 'find', 'magnifier'],
     },
+    {
+      id: 12,
+      name: 'Menu chevron',
+      selector: '.has-menu > .chev',
+      sizing: 'fixed',
+      views: ['desktop'],
+      aliases: ['dropdown arrow', 'library chevron', 'submenu button'],
+    },
+    {
+      id: 13,
+      name: 'Menu panel',
+      selector: '.has-menu > .sub',
+      sizing: 'fixed',
+      views: ['desktop'],
+      aliases: ['dropdown', 'library menu', 'submenu'],
+    },
   ],
   sizes: [
     { measure: 'padding-x', part: 2, token: '--pp-pad' },
@@ -63,8 +80,10 @@ export const PAPER_NAV: Blueprint = {
     { measure: 'width', part: 11, token: '--pp-search-field-w', views: ['desktop'] },
     { measure: 'width', part: 11, token: '--pp-nav-icon', views: ['phone'] },
     { measure: 'height', part: 11, token: '--pp-nav-icon' },
+    { measure: 'width', part: 12, token: '--pp-nav-chevron-w', views: ['desktop'] },
+    { measure: 'width', part: 13, token: '--pp-nav-menu-w', views: ['desktop'] },
   ],
   number: 'JS-LY-0001',
-  revision: 'C',
-  drawn: '2026-11-27',
+  revision: 'D',
+  drawn: '2026-11-30',
 };
