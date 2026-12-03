@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# js-hl [--lang LANG] [--color] [--frame] [FILE...]: print files (or stdin) with syntax colours in
+# the theme. Tries, in order: bat/batcat with the Juansync theme, Pygments (python3) with the same
+# palette, a small built-in highlighter (awk), then plain text.
+set -u
+JS_ROOT=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+# shellcheck source=../share/standalone.sh
+. "$JS_ROOT/share/standalone.sh"
+
+lang='' force=0 files=()
+while (($#)); do
+  case $1 in
+    --lang) lang=${2-}; shift ;;
+    --lang=*) lang=${1#--lang=} ;;
+    --color | --colour) force=1 ;;
+    -h | --help) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --) shift; files+=("$@"); break ;;
+    *) files+=("$1") ;;
+  esac
+  shift
+done
+
+if ((JS_DEPTH == 0)) || { ((force == 0)) && [[ ! -t 1 ]]; }; then
+  exec cat -- "${files[@]}"
+fi
+
+# stdin is read once into a file, so each engine that is tried sees the whole text
+if ((${#files[@]} == 0)); then
+  tmp=$(mktemp "${TMPDIR:-/tmp}/js-hl.XXXXXX") || exit 1
+  trap 'rm -f "$tmp"' EXIT
+  cat >"$tmp"
+  files=("$tmp")
+fi
+
+bat_bin=$(command -v bat || command -v batcat || true)
+if [[ -n $bat_bin && ${JS_HL_ENGINE:-auto} =~ ^(auto|bat)$ ]]; then
+  theme_dir=${XDG_CONFIG_HOME:-$HOME/.config}/bat/themes
+  args=(--paging=never --style=plain --color=always)
+  if ((JS_DEPTH == 16)); then args+=(--theme=ansi)
+  elif [[ -f "$theme_dir/Juansync Night.tmTheme" ]]; then
+    [[ $JS_THEME_NOW == day ]] && args+=(--theme='Juansync Day') || args+=(--theme='Juansync Night')
+  fi
+  [[ -n $lang ]] && args+=(--language="$lang")
+  ((JS_DEPTH == 24)) && export COLORTERM=truecolor
+  # an unknown --language makes bat fail before it prints anything; then the next engine is tried
+  "$bat_bin" "${args[@]}" -- "${files[@]}" 2>/dev/null && exit 0
+fi
+
+if command -v python3 >/dev/null && [[ ${JS_HL_ENGINE:-auto} =~ ^(auto|pygments)$ ]]; then
+  python3 -I "$JS_ROOT/share/hl.py" "$JS_ROOT/share/palette.json" "$JS_THEME_NOW" "$JS_DEPTH" "$lang" "${files[@]}"
+  rc=$?
+  ((rc == 0)) && exit 0
+  ((rc != 3)) && exit "$rc"
+fi
+
+# The built-in highlighter: comments, strings, numbers and common keywords.
+awk -v K="$JS_F_syn_keyword" -v S="$JS_F_syn_string" -v C="$JS_ITAL$JS_F_syn_comment" -v N="$JS_F_syn_number" \
+  -v R="$JS_RST" -f "$JS_ROOT/share/hl.awk" -- "${files[@]}"

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# js-md [FILE...]: read Markdown in the terminal, set to the juansync.dev reading scale.
+# Pipes into less -R when the page is taller than the window (JS_MD_PAGER=0 to turn that off).
+set -u
+JS_ROOT=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+# shellcheck source=../share/standalone.sh
+. "$JS_ROOT/share/standalone.sh"
+if [[ ${1-} == -h || ${1-} == --help ]]; then sed -n '2,3p' "$0" | sed 's/^# \{0,1\}//'; exit 0; fi
+if ((JS_DEPTH == 0)) || [[ ! -t 1 && ${JS_MD_FORCE:-0} != 1 ]]; then exec cat -- "$@"; fi
+
+cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 80)}
+measure=$((cols - 2 > ${JS_MD_MEASURE:-100} ? ${JS_MD_MEASURE:-100} : cols - 2))
+size=0
+# kitty draws text at several sizes from 0.40 (OSC 66); an older kitty would drop the text, so ask.
+if [[ ${JS_TEXT_SIZING:-auto} == 1 ]]; then size=1
+elif [[ ${JS_TEXT_SIZING:-auto} == auto && ${TERM-} == xterm-kitty ]] && command -v kitty >/dev/null; then
+  v=$(kitty --version 2>/dev/null | awk '{print $2}')
+  IFS=. read -r ma mi _ <<<"${v:-0.0.0}"
+  ((ma > 0 || mi >= 40)) && size=1
+fi
+links=0
+if [[ ${JS_HYPERLINKS:-auto} == 1 ]] || { [[ ${JS_HYPERLINKS:-auto} == auto ]] &&
+  [[ -n ${KITTY_WINDOW_ID-}${WEZTERM_PANE-} || ${TERM_PROGRAM-} == vscode || ${VTE_VERSION:-0} -ge 5000 ]]; }; then
+  links=1
+fi
+tmp=$(mktemp "${TMPDIR:-/tmp}/js-md.XXXXXX") || exit 1
+trap 'rm -f "$tmp"' EXIT
+
+render() {
+  awk -v W="$measure" -v U="$JS_UNICODE" -v SIZE="$size" -v LINKS="$links" -v HL="$JS_ROOT/bin/js-hl" -v TMP="$tmp" \
+    -v RST="$JS_RST" -v BOLD="$JS_BOLD" -v ITAL="$JS_ITAL" -v UL="$JS_ULINE" -v BODY="$JS_F_fg" -v STRONG="$JS_F_strong" \
+    -v MUTED="$JS_F_muted" -v SIGNAL="$JS_F_signal" -v LINK="$JS_F_link" -v LINE="$JS_F_line" \
+    -v H1="$JS_F_h1" -v H2="$JS_F_h2" -v H3="$JS_F_h3" -v H4="$JS_F_h4" \
+    -v CODEBG="$JS_K_panel" -v CODEFG="$JS_F_strong" -v DOT1="$JS_F_dot1" -v DOT2="$JS_F_dot2" -v DOT3="$JS_F_dot3" \
+    -f "$JS_ROOT/share/md.awk" -- "$@" | command cat -s
+}
+export JS_DEPTH JS_THEME_NOW JS_UNICODE
+if [[ -t 1 && ${JS_MD_PAGER:-1} == 1 ]] && command -v less >/dev/null; then
+  out=$(render "$@")
+  lines=$(printf '%s\n' "$out" | wc -l)
+  if ((lines > $(tput lines 2>/dev/null || echo 40))); then printf '%s\n' "$out" | less -R; else printf '%s\n' "$out"; fi
+else
+  render "$@"
+fi

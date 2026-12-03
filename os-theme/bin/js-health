@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# js-health --daily [--if-due]   the quick report (a second or so); --if-due runs it only once a day
+# js-health --full               everything, with benchmarks (minutes)
+# Reports are kept in ~/.local/state/juansync/reports/. Add checks in ~/.config/juansync/checks.d/:
+# NAME.daily.sh runs with the daily report, NAME.full.sh with the full one.
+set -u
+JS_ROOT=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+# shellcheck source=../share/standalone.sh
+. "$JS_ROOT/share/standalone.sh"
+# shellcheck source=../share/health/lib.sh
+. "$JS_ROOT/share/health/lib.sh"
+# shellcheck source=../share/health/daily.sh
+. "$JS_ROOT/share/health/daily.sh"
+# shellcheck source=../share/health/full.sh
+. "$JS_ROOT/share/health/full.sh"
+
+if [[ ! -t 1 ]]; then JS_COLOR_DEPTH=0; unset JS_DEPTH; js_colors_init; fi
+mode=daily due=0
+for a in "$@"; do
+  case $a in
+    --daily) mode=daily ;;
+    --full) mode=full ;;
+    --if-due) due=1 ;;
+    -h | --help) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "js-health: unknown option $a" >&2; exit 2 ;;
+  esac
+done
+
+mkdir -p "$JS_STATE/reports"
+printf -v today '%(%Y-%m-%d)T' -1
+
+if ((due)); then
+  [[ -r $JS_STATE/last-daily && $(<"$JS_STATE/last-daily") == "$today" ]] && exit 0
+  # Two terminals opened together: the first takes the lock, the second leaves quietly.
+  mkdir "$JS_STATE/daily.lock" 2>/dev/null || {
+    # a lock older than ten minutes was left by a killed run
+    [[ -n $(find "$JS_STATE/daily.lock" -maxdepth 0 -mmin +10 2>/dev/null) ]] && rmdir "$JS_STATE/daily.lock" 2>/dev/null
+    exit 0
+  }
+  trap 'rmdir "$JS_STATE/daily.lock" 2>/dev/null' EXIT
+fi
+
+user_checks() { # user_checks daily|full
+  local f
+  for f in "$JS_CONFIG"/checks.d/*."$1".sh; do
+    # shellcheck source=/dev/null
+    [[ -r $f ]] && . "$f"
+  done
+}
+
+run() {
+  local t0 c sect name list
+  t0=$(js_now)
+  if [[ $mode == daily ]]; then
+    js_section "Daily report  $(printf '%(%a %-d %b)T' -1)"
+    for c in "${JS_DAILY_CHECKS[@]}"; do
+      [[ " ${JS_SKIP_CHECKS-} " == *" $c "* ]] || "$c"
+    done
+    user_checks daily
+  else
+    js_section "Full check  $(printf '%(%a %-d %b %Y  %H:%M)T' -1)"
+    for c in "${JS_DAILY_CHECKS[@]}"; do
+      [[ $c == chk_last_full || " ${JS_SKIP_CHECKS-} " == *" $c "* ]] || "$c"
+    done
+    for sect in "${JS_FULL_SECTIONS[@]}"; do
+      name=${sect%%:*} list=${sect#*:}
+      js_section "$name"
+      for c in $list; do
+        [[ " ${JS_SKIP_CHECKS-} " == *" $c "* ]] || "$c"
+      done
+    done
+    js_section 'Yours'
+    if compgen -G "$JS_CONFIG/checks.d/*.full.sh" >/dev/null; then user_checks full
+    else js_row info '' "none yet: add NAME.full.sh to ${JS_CONFIG/#$HOME/\~}/checks.d"; fi
+  fi
+  local verdict
+  case $JS_WORST in 0) verdict="${JS_F_green}all clear" ;; 1) verdict="${JS_F_amber}worth a look" ;; *) verdict="${JS_F_red}needs attention" ;; esac
+  printf '\n  %s%s%s  %stook %s%s\n' "$JS_BOLD" "$verdict" "$JS_RST" "$JS_F_muted" "$(js_since "$t0")" \
+    "$([[ $mode == daily ]] && echo '  ·  full check: js health')$JS_RST"
+}
+
+file=$JS_STATE/reports/$mode-$today.txt
+# Show it as it runs, and keep a plain copy without the colour codes.
+run | tee >(sed -E $'s/\e\\[[0-9;]*m//g' >"$file")
+if [[ $mode == daily ]]; then
+  echo "$today" >"$JS_STATE/last-daily"
+else
+  printf '%(%s)T\n' -1 >"$JS_STATE/last-full"
+  printf '  %ssaved to %s%s\n' "$JS_F_muted" "${file/#$HOME/\~}" "$JS_RST"
+fi
+# keep 60 days of reports
+find "$JS_STATE/reports" -name '*.txt' -mtime +60 -delete 2>/dev/null
+exit 0

@@ -1,0 +1,33 @@
+{
+  "name": "juansync-theme",
+  "displayName": "Juansync",
+  "description": "The juansync.dev paper palette: night and day, with the terminal and Markdown to match.",
+  "version": "1.0.0",
+  "publisher": "juansync7",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Juansync Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/juansync-night-color-theme.json"
+      },
+      {
+        "label": "Juansync Day",
+        "uiTheme": "vs",
+        "path": "./themes/juansync-day-color-theme.json"
+      }
+    ],
+    "markdown": {
+      "previewStyles": [
+        "./markdown.css"
+      ]
+    }
+  }
+}
