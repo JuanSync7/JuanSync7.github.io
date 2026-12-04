@@ -64,7 +64,7 @@ A pop-up that is a sheet of the notepad: punched strip, a head with the title an
 | 4 Close | close button, x | width | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 36 files |
 | 4 Close | close button, x | height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 36 files |
 
-## PaperNav (`paper-nav`, JS-LY-0001 rev C)
+## PaperNav (`paper-nav`, JS-LY-0001 rev D)
 
 The top bar of every page: who, where and tools; a menu button on a phone.
 
@@ -81,9 +81,11 @@ The top bar of every page: who, where and tools; a menu button on a phone.
 | 8 Theme button | dark mode, light mode, sun, moon | height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 9 CV button | download CV | least height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 10 Menu button | hamburger | height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
-| 11 Search | search bar, search field, find, magnifier | width | `--pp-search-field-w` | src/styles/tokens/paper.css:215 | 116px | - |
+| 11 Search | search bar, search field, find, magnifier | width | `--pp-search-field-w` | src/styles/tokens/paper.css:218 | 116px | - |
 | 11 Search | search bar, search field, find, magnifier | width | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
 | 11 Search | search bar, search field, find, magnifier | height | `--pp-nav-icon` | src/styles/tokens/paper.css:207 | 36px | read in 2 files |
+| 12 Menu chevron | dropdown arrow, library chevron, submenu button | width | `--pp-nav-chevron-w` | src/styles/tokens/paper.css:210 | 16px | - |
+| 13 Menu panel | dropdown, library menu, submenu | width | `--pp-nav-menu-w` | src/styles/tokens/paper.css:209 | 320px | - |
 
 ## PaperFooter (`paper-footer`, JS-LY-0002 rev B)
 
@@ -93,9 +95,9 @@ The foot of every page as a drawing title block: who, three link indexes, then l
 |---|---|---|---|---|---|---|
 | 2 Inner column | footer column | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, blog-post, learn-article, writing-index, learn-index, lab, radar, read in 6 files |
 | 2 Inner column | footer column | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | writing-index, learn-index, presentation, read in 17 files |
-| 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:213 | 340px | - |
+| 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:216 | 340px | - |
 | 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 63 files |
-| 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:212 | 40px | - |
+| 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:215 | 40px | - |
 | 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 55 files |
 | 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 55 files |
 | 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 69 files |
@@ -157,10 +159,10 @@ The blog: a hero, then featured, lessons, posts and repo radar sections on the p
 | 3 Posts section | posts, all posts | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, learn-index, lab, radar, read in 6 files |
 | 3 Posts section | posts, all posts | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, learn-index, presentation, read in 17 files |
 | 3 Posts section | posts, all posts | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, learn-index, lab, read in 47 files |
-| 8 Radar card | write-up, day card, article card | least height | `--pp-radar-card-h` | src/styles/tokens/paper.css:368 | 236px | radar |
-| 9 Radar figure | figure slot, figure, drawing | width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | radar |
-| 9 Radar figure | figure slot, figure, drawing | widest width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | radar |
-| 10 Search panel | the search, sources, aside | width | `--pp-radar-aside-w` | src/styles/tokens/paper.css:371 | 300px | - |
+| 8 Radar card | write-up, day card, article card | least height | `--pp-radar-card-h` | src/styles/tokens/paper.css:371 | 236px | radar |
+| 9 Radar figure | figure slot, figure, drawing | width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:369 | 264px | radar |
+| 9 Radar figure | figure slot, figure, drawing | widest width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:369 | 264px | radar |
+| 10 Search panel | the search, sources, aside | width | `--pp-radar-aside-w` | src/styles/tokens/paper.css:374 | 300px | - |
 
 ## Articles index page (`learn-index`, JS-TP-0005 rev A)
 
@@ -230,19 +232,19 @@ The radar: a hero, then the commit timeline of days (date, trunk, card, figure) 
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Hero | opening, mountains, top section | least height | `--pp-radar-hero-h` | src/styles/tokens/paper.css:339 | 280px | - |
+| 2 Hero | opening, mountains, top section | least height | `--pp-radar-hero-h` | src/styles/tokens/paper.css:342 | 280px | - |
 | 3 Timeline block | radar, shell, list and rail | distance from the left edge | `--pp-edge` | not defined in the token files |  | blog-post, learn-article, read in 4 files |
-| 3 Timeline block | radar, shell, list and rail | distance from the right edge | `--pp-radar-bleed` | src/styles/tokens/paper.css:337 | var(--hf-space-6) → 24px | - |
+| 3 Timeline block | radar, shell, list and rail | distance from the right edge | `--pp-radar-bleed` | src/styles/tokens/paper.css:340 | var(--hf-space-6) → 24px | - |
 | 3 Timeline block | radar, shell, list and rail | distance from the right edge | `--pp-edge` | not defined in the token files |  | blog-post, learn-article, read in 4 files |
-| 3 Timeline block | radar, shell, list and rail | widest width | `--pp-radar-max` | src/styles/tokens/paper.css:336 | 1560px | - |
+| 3 Timeline block | radar, shell, list and rail | widest width | `--pp-radar-max` | src/styles/tokens/paper.css:339 | 1560px | - |
 | 3 Timeline block | radar, shell, list and rail | padding across | `--pp-pad` | src/styles/tokens/paper.css:121 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, learn-index, lab, read in 6 files |
-| 3 Timeline block | radar, shell, list and rail | gap | `--pp-radar-gap` | src/styles/tokens/paper.css:338 | var(--hf-space-8) → 32px | - |
-| 5 Filter rail | filters, settings, right column, sidebar | width | `--pp-radar-rail-w` | src/styles/tokens/paper.css:347 | 248px | read in 2 files |
-| 7 Date | day label, left column | width | `--pp-radar-date-w` | src/styles/tokens/paper.css:352 | 60px | - |
-| 8 Trunk | line, commit line, main branch | width | `--pp-radar-trunk-w` | src/styles/tokens/paper.css:354 | 2px | - |
-| 9 Day dot | commit dot, node, circle | width | `--pp-radar-dot` | src/styles/tokens/paper.css:355 | 12px | - |
-| 10 Branch line | side branch, fork, merge line | width | `--pp-radar-lane` | src/styles/tokens/paper.css:353 | 24px | - |
-| 11 Day card | article card, main card, write-up | least height | `--pp-radar-card-h` | src/styles/tokens/paper.css:368 | 236px | writing-index |
-| 13 Figure slot | figure, drawing, animation | width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | writing-index |
-| 13 Figure slot | figure, drawing, animation | widest width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:366 | 264px | writing-index |
-| 14 Search card | search report, search branch card, branch card, compact row | least height | `--pp-radar-branch-h` | src/styles/tokens/paper.css:369 | 44px | - |
+| 3 Timeline block | radar, shell, list and rail | gap | `--pp-radar-gap` | src/styles/tokens/paper.css:341 | var(--hf-space-8) → 32px | - |
+| 5 Filter rail | filters, settings, right column, sidebar | width | `--pp-radar-rail-w` | src/styles/tokens/paper.css:350 | 248px | read in 2 files |
+| 7 Date | day label, left column | width | `--pp-radar-date-w` | src/styles/tokens/paper.css:355 | 60px | - |
+| 8 Trunk | line, commit line, main branch | width | `--pp-radar-trunk-w` | src/styles/tokens/paper.css:357 | 2px | - |
+| 9 Day dot | commit dot, node, circle | width | `--pp-radar-dot` | src/styles/tokens/paper.css:358 | 12px | - |
+| 10 Branch line | side branch, fork, merge line | width | `--pp-radar-lane` | src/styles/tokens/paper.css:356 | 24px | - |
+| 11 Day card | article card, main card, write-up | least height | `--pp-radar-card-h` | src/styles/tokens/paper.css:371 | 236px | writing-index |
+| 13 Figure slot | figure, drawing, animation | width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:369 | 264px | writing-index |
+| 13 Figure slot | figure, drawing, animation | widest width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:369 | 264px | writing-index |
+| 14 Search card | search report, search branch card, branch card, compact row | least height | `--pp-radar-branch-h` | src/styles/tokens/paper.css:372 | 44px | - |
