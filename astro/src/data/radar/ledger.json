@@ -1238,6 +1238,149 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-04",
+      "focus": "chip design",
+      "main": "2026-12-04-ai4fpv",
+      "search": "2026-12-04-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 12,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 4,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "arxiv cs.AR listing",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "percyff-go/ai4fpv",
+          "url": "https://github.com/percyff-go/ai4fpv",
+          "what": "An MCP server and an agent skill that let a coding agent run RTL formal verification, equivalence checks and mutation checks on the open-source OSS CAD Suite, returning the exact script each run used.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 31,
+          "lastActivity": "2026-12-04",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "Formal verification and equivalence checking for RTL, with the solvers doing the proving and the skill holding the rules, which is the deterministic-tools-under-an-agent shape the profile asks for.",
+          "verdict": "study",
+          "caution": "Created three days before this run and developed on Windows first. Run records live in memory and the report is not tamper-evident, so it is a helper, not a sign-off tool.",
+          "featured": true
+        },
+        {
+          "repo": "fischeti/astli",
+          "url": "https://github.com/fischeti/astli",
+          "what": "A SystemVerilog toolchain in one Rust binary that formats, lints, checks, builds and tests a package and manages its dependencies without a filelist.",
+          "language": "Rust",
+          "license": "MIT or Apache-2.0",
+          "stars": 5,
+          "lastActivity": "2026-12-03",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "Lint and checks for SystemVerilog behind one command line with a language server, a deterministic tool an agent could call, in the lint line of the profile.",
+          "verdict": "study",
+          "caution": "Few stars so far. How its lint compares with established linters is not yet shown.",
+          "featured": false
+        },
+        {
+          "repo": "sboorlagadda/dv-harness",
+          "url": "https://github.com/sboorlagadda/dv-harness",
+          "what": "An agent harness for design verification where hooks keep the agent from editing the simulator, scoreboard and validated assertions, and new assertions are linted for vacuity.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-12-01",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "Mechanical guardrails around an agent in verification, so it cannot weaken a check to pass a test, match the profile's preference for checks over prompts.",
+          "verdict": "watch",
+          "caution": "Created three days before this run with two stars. Much of it is templates to fill in.",
+          "featured": false
+        },
+        {
+          "repo": "hudson-trading/slang-server",
+          "url": "https://github.com/hudson-trading/slang-server",
+          "what": "A SystemVerilog language server built on the Slang compiler, for editors.",
+          "language": "C++",
+          "license": "MIT",
+          "stars": 357,
+          "lastActivity": "2026-12-02",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "A fast, standards-based parser behind a language server is the kind of structured interface the profile wants agents to reach, though it has no agent layer itself.",
+          "verdict": "watch",
+          "featured": false
+        },
+        {
+          "repo": "RayChang987/Attar",
+          "url": "https://github.com/RayChang987/Attar",
+          "what": "A PyTorch environment that loads placement and routing benchmarks onto the GPU so new physical design algorithms can be tried and scored against OpenROAD.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 44,
+          "lastActivity": "2026-12-03",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "EDA flow work with numbers checked against OpenROAD, but physical design sits later in the flow than the RTL and verification the profile names.",
+          "verdict": "watch",
+          "caution": "Created in November. A first timing run compiles GPU kernels.",
+          "featured": false
+        },
+        {
+          "repo": "bmha2001/tb_eval_harness",
+          "url": "https://github.com/bmha2001/tb_eval_harness",
+          "what": "A harness that grades testbenches written by language models by how many deliberately broken copies of a design they catch, with no model as judge.",
+          "language": "Python",
+          "license": "none stated",
+          "stars": 0,
+          "lastActivity": "2026-12-03",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "Mutation-kill grading is a deterministic measure of verification quality, close to the evaluation interest in the profile.",
+          "verdict": "watch",
+          "caution": "No licence file, so it cannot be reused as it stands. Created the day before this run.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -1456,6 +1599,22 @@
       "area": "LLM gateways and platform plumbing",
       "verdict": "study",
       "firstSeen": "2026-12-02"
+    },
+    {
+      "repo": "percyff-go/ai4fpv",
+      "url": "https://github.com/percyff-go/ai4fpv",
+      "what": "An MCP server and an agent skill that let a coding agent run RTL formal verification, equivalence checks and mutation checks on the open-source OSS CAD Suite, returning the exact script each run used.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-04"
+    },
+    {
+      "repo": "fischeti/astli",
+      "url": "https://github.com/fischeti/astli",
+      "what": "A SystemVerilog toolchain in one Rust binary that formats, lints, checks, builds and tests a package and manages its dependencies without a filelist.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-04"
     }
   ],
   "seen": [
@@ -1674,6 +1833,30 @@
     {
       "repo": "runelay/runelay",
       "day": "2026-12-02"
+    },
+    {
+      "repo": "percyff-go/ai4fpv",
+      "day": "2026-12-04"
+    },
+    {
+      "repo": "fischeti/astli",
+      "day": "2026-12-04"
+    },
+    {
+      "repo": "sboorlagadda/dv-harness",
+      "day": "2026-12-04"
+    },
+    {
+      "repo": "hudson-trading/slang-server",
+      "day": "2026-12-04"
+    },
+    {
+      "repo": "RayChang987/Attar",
+      "day": "2026-12-04"
+    },
+    {
+      "repo": "bmha2001/tb_eval_harness",
+      "day": "2026-12-04"
     }
   ],
   "featured": [
@@ -1721,6 +1904,11 @@
       "repo": "eliransu/enterplace",
       "day": "2026-12-02",
       "id": "2026-12-02-enterplace"
+    },
+    {
+      "repo": "percyff-go/ai4fpv",
+      "day": "2026-12-04",
+      "id": "2026-12-04-ai4fpv"
     }
   ]
 }
