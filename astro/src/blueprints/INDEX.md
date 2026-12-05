@@ -60,7 +60,7 @@ A pop-up that is a sheet of the notepad: punched strip, a head with the title an
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 1 Sheet | dialog, pop-up, modal | width | `--pp-dialog-w` | src/styles/tokens/paper.css:183 | 680px | - |
-| 2 Punched strip | holes, binder edge | width | `--pp-strip-w` | src/styles/tokens/paper.css:124 | 38px | read in 3 files |
+| 2 Punched strip | holes, binder edge | width | `--pp-strip-w` | src/styles/tokens/paper.css:124 | 38px | read in 4 files |
 | 4 Close | close button, x | width | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 33 files |
 | 4 Close | close button, x | height | `--nt-hit` | src/styles/tokens/spacing.css:29 | 44px | pixel-button, read in 33 files |
 
@@ -120,7 +120,7 @@ A post in the docs layout: other posts on the left, the article, its contents on
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | learn-article |
+| 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | learn-article, read in 2 files |
 | 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | learn-article, read in 3 files |
 | 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | learn-article, read in 3 files |
 | 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | learn-article, read in 3 files |
@@ -138,7 +138,7 @@ An explainer in the docs layout, its body on a paper sheet, next reads at the en
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | blog-post |
+| 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | blog-post, read in 2 files |
 | 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | blog-post, read in 3 files |
 | 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | blog-post, read in 3 files |
 | 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | blog-post, read in 3 files |
