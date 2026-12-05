@@ -26,6 +26,7 @@ const files = import.meta.glob<string>(
     '/src/styles/tokens/palette.ts',
     '/src/figures/kit/ink.ts',
     '/src/blueprints/*.ts',
+    '/src/lib/mark/sj.ts',
   ],
   { query: '?raw', import: 'default', eager: true },
 );
