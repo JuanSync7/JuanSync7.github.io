@@ -182,6 +182,12 @@ body.paper {
 }
 
 /* Type styles */
+/* A paragraph keeps a reading measure however wide its box grows; the room left over is the
+   page's breathing room. Zero specificity, so a component that sets its own width still wins. */
+:where(.pp-page) :where(p) {
+  max-inline-size: var(--pp-text-measure);
+}
+
 .pp-label {
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-label);
