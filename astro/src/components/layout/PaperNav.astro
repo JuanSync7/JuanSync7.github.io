@@ -177,31 +177,39 @@ const { current } = Astro.props;
 
 <style>
   /* The scrim runs the full width of the page (17 Nov 2026), so content scrolling under the bar
-     is covered edge to edge, the punched strip and margin line included. The bar is the notepad's
-     head (Juan, 6 Dec 2026): the margin line's orange double rule runs across under it, and the
-     punched strip carries on up through it. */
+     is covered edge to edge. The bar is the notepad's head (Juan, 6 Dec 2026): the margin line's
+     orange double rule runs across under it, and the scrim is cut open over the punched strip, so
+     the page's own strip shows through. One strip, so its holes line up wherever the page has
+     scrolled. The scrim is its own layer so the cut leaves the rule, the menus and the search
+     sheet whole. */
   .pp-nav {
     position: sticky;
     top: 0;
     z-index: var(--hf-z-nav);
-    background: var(--nt-scrim);
-    backdrop-filter: blur(var(--pp-nav-blur));
     border-bottom: var(--pp-margin-line-w) double color-mix(in srgb, var(--pp-signal) var(--pp-margin-mix), transparent);
   }
 
-  /* The strip's holes start where the page's do, so at the top of a page the two run as one. */
   .pp-nav::before {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--pp-strip-x);
-    width: var(--pp-strip-w);
-    display: var(--pp-notepad-display);
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
-    background:
-      var(--pp-holes) 0 0 / var(--pp-strip-w) var(--pp-hole-pitch) repeat-y,
-      var(--pp-strip);
+    background: var(--nt-scrim);
+    backdrop-filter: blur(var(--pp-nav-blur));
+    mask-image: var(--pp-mask-fill), var(--pp-mask-fill);
+    mask-position:
+      0 0,
+      calc(var(--pp-strip-x) + var(--pp-strip-w)) 0;
+    mask-size:
+      max(0px, var(--pp-strip-x)) 100%,
+      100% 100%;
+    mask-repeat: no-repeat;
+  }
+
+  /* A room page has no strip to show through. */
+  :global(.pp-page[data-room]) .pp-nav::before {
+    mask: none;
   }
 
   /* One bar, three zones: who (left), where (centre), tools (right). */
