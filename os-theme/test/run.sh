@@ -97,6 +97,16 @@ check 'a UTF-8 locale gives Unicode' uni 1 LANG=en_US.UTF-8 TERM=xterm
 check 'the C locale gives ASCII' uni 0 LANG=C TERM=xterm
 check 'the Linux console gives ASCII' uni 0 LANG=en_US.UTF-8 TERM=linux
 
+theme_with() { # theme_with PTYXIS-STYLE GNOME-SCHEME: what auto picks inside Ptyxis, via a stand-in dconf
+  local bin; bin=$(mktemp -d "$ROOT/bin.XXXXXX")
+  printf '#!/bin/sh\ncase $2 in *Ptyxis*) echo "%s" ;; *) echo "%s" ;; esac\n' "'$1'" "'$2'" >"$bin/dconf"
+  chmod +x "$bin/dconf"
+  env -i PATH="$bin:$PATH" HOME="$ROOT" DISPLAY=:0 PTYXIS_VERSION=50 JS_THEME=auto bash -c ". '$HERE/shell/color.sh'; _js_theme"
+}
+check "Ptyxis's light style wins over a dark desktop" test "$(theme_with light prefer-dark)" = day
+check "Ptyxis's dark style wins over a light desktop" test "$(theme_with dark prefer-light)" = night
+check 'Ptyxis following the system follows the desktop' test "$(theme_with system prefer-light)" = day
+
 echo 'highlighting'
 H=$(newhome)
 printf 'if x then\n  return "s" # c\nfi\n' >"$ROOT/a.sh"
@@ -139,19 +149,20 @@ check 'an empty Markdown file prints nothing' bash -c "[[ -z \$(env -i TERM=xter
 check 'not a terminal: plain cat' bash -c "cmp <(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor '$HERE/bin/js-md' '$ROOT/a.md') '$ROOT/a.md'"
 
 echo 'banner'
-width_ok() { # every framed line is the window's width
-  local cols=$1 want
-  want=$((cols > 78 ? 78 : cols - 1))
-  local line n=0 bad=0
+width_ok() { # every line of the window has one width, and it fits the terminal
+  local cols=$1 line n=0 w=''
   while IFS= read -r line; do
     n=$((n + 1))
-    ((${#line} == want)) || { echo "line $n is ${#line} wide, want $want"; bad=1; }
+    w=${w:-${#line}}
+    ((${#line} == w)) || { echo "line $n is ${#line} wide, line 1 is $w"; return 1; }
+    ((${#line} < cols)) || { echo "line $n is ${#line} wide in $cols columns"; return 1; }
   done < <(env -i TERM=xterm-256color PATH="$PATH" HOME="$H" COLORTERM=truecolor LANG=C.UTF-8 COLUMNS="$cols" bash -c \
     ". '$HERE/share/standalone.sh'; . '$HERE/shell/banner.sh'; js_banner" | strip)
-  ((n > 0 && !bad))
+  ((n > 1))
 }
-check 'banner lines are 78 wide at 120 columns' width_ok 120
-check 'banner lines fit 70 columns' width_ok 70
+check 'the window is one width and fits 120 columns' width_ok 120
+check 'the window is one width and fits 70 columns' width_ok 70
+check 'the window is one width and fits 64 columns' width_ok 64
 check 'a narrow terminal gets one line' bash -c "[[ \$(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor LANG=C.UTF-8 COLUMNS=50 bash -c \". '$HERE/share/standalone.sh'; . '$HERE/shell/banner.sh'; js_banner\" | wc -l) == 1 ]]"
 check 'ASCII mode prints ASCII only' bash -c "! env -i PATH='$PATH' HOME='$H' LANG=C COLUMNS=90 TERM=xterm bash -c \". '$HERE/share/standalone.sh'; . '$HERE/shell/banner.sh'; js_banner\" | sed -E \$'s/\\e\\\\[[0-9;]*m//g' | LC_ALL=C grep -q '[^ -~]'"
 
@@ -231,6 +242,30 @@ branch_of() { # branch_of HEAD-CONTENT: what the prompt shows
 check 'a branch with a slash shows in full' test "$(branch_of 'ref: refs/heads/claude/linux-theme')" = claude/linux-theme
 check 'a plain branch shows as is' test "$(branch_of 'ref: refs/heads/main')" = main
 check 'a detached HEAD shows the short hash' test "$(branch_of 3d3b3e9a1b2c3d4e5f60718293a4b5c6d7e8f901)" = 3d3b3e9
+
+echo 'claude status line'
+SJ='{"model":{"id":"claude-opus-5-5"},"context_window":{"used_percentage":90,"context_window_size":200000,"current_usage":{"input_tokens":180000,"output_tokens":2000}},"cost":{"total_duration_ms":125000}}'
+cs() { clean "$H" "$@" "$HERE/bin/js-claude-status" <<<"$SJ"; }
+starts() { [[ $1 == "$2"* ]]; } # the python segment after it depends on the machine
+check 'plain: model, bar, percent, tokens, uptime' starts "$(cs NO_COLOR=1)" '● opus-5-5 │ ━━━━━━━━━─ 90% 180k/200k │ up 2m'
+check 'the C locale draws it in ASCII' starts "$(cs NO_COLOR=1 LANG=C)" 'o opus-5-5 | =========- 90% 180k/200k | up 2m'
+CJ='{"context_window":{"used_percentage":37,"context_window_size":1000000,"current_usage":{"input_tokens":148000}},"cost":{"total_lines_added":12,"total_lines_removed":3}}'
+check 'context counts to auto-compact and names that point' starts "$(clean "$H" NO_COLOR=1 "$HERE/bin/js-claude-status" <<<"$CJ")" '━━━━────── 37% 148k/400k compact │ +12 −3'
+red_at() { cs COLORTERM=truecolor JS_THEME="$1" | grep -qF "$(printf '\e[38;2;%sm90%%' "$2")"; }
+check 'a full context is red by night' red_at night '255;95;86'
+check 'a full context is red by day' red_at day '169;69;65'
+check 'empty or broken input prints a line and exits 0' bash -c "
+  env -i PATH='$PATH' HOME='$H' '$HERE/bin/js-claude-status' <<<'not json' >/dev/null"
+H=$(newhome)
+mkdir -p "$H/.claude"
+echo '{"model":"opus","statusLine":{"type":"command","command":"mine.sh"}}' >"$H/.claude/settings.json"
+inst --no-fonts --no-desktop --no-terminal --no-vscode
+check 'install sets the status line and keeps other settings' bash -c "
+  jq -e '.statusLine.command == \"~/.local/share/juansync/bin/js-claude-status\" and .model == \"opus\"' '$H/.claude/settings.json' >/dev/null"
+inst --no-fonts --no-desktop --no-terminal --no-vscode
+inst --uninstall
+check 'uninstall puts the old status line back, even after two installs' bash -c "
+  jq -e '.statusLine.command == \"mine.sh\" and .model == \"opus\"' '$H/.claude/settings.json' >/dev/null"
 
 H=$(newhome)
 before=$(find "$H" | sort)

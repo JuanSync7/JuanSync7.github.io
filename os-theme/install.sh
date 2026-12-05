@@ -6,7 +6,7 @@
 #   ./install.sh --apt           also apt-install the helpers (bat, pygments, smartmontools, fonts)
 #   ./install.sh --dry-run       say what would change, change nothing
 #   ./install.sh --uninstall     undo it: shell line, profiles, desktop settings, files
-#   ./install.sh --no-fonts --no-desktop --no-terminal --no-vscode   leave a part out
+#   ./install.sh --no-fonts --no-desktop --no-terminal --no-vscode --no-claude   leave a part out
 #
 # Nothing needs root unless you pass --apt. Settings it changes are saved first and put back by
 # --uninstall. Run it again at any time to update.
@@ -25,14 +25,15 @@ MARK_END='# <<< juansync <<<'
 # shellcheck source=share/defaults.sh
 . "$SRC/share/defaults.sh"
 
-do_fonts=1 do_desktop=1 do_terminal=1 do_vscode=1 do_apt=0 dry=0 uninstall=0
+do_fonts=1 do_desktop=1 do_terminal=1 do_vscode=1 do_claude=$JS_CLAUDE_STATUS do_apt=0 dry=0 uninstall=0
 for a in "$@"; do
   case $a in
-    --shell-only) do_fonts=0 do_desktop=0 do_terminal=0 do_vscode=0 ;;
+    --shell-only) do_fonts=0 do_desktop=0 do_terminal=0 do_vscode=0 do_claude=0 ;;
     --no-fonts) do_fonts=0 ;;
     --no-desktop) do_desktop=0 ;;
     --no-terminal) do_terminal=0 ;;
     --no-vscode) do_vscode=0 ;;
+    --no-claude) do_claude=0 ;;
     --apt) do_apt=1 ;;
     --dry-run) dry=1 ;;
     --uninstall) uninstall=1 ;;
@@ -81,6 +82,42 @@ pal() {
 
 font_has() { have fc-list && fc-list : family 2>/dev/null | grep -qiF "$1"; }
 
+# Claude Code's status line, in ~/.claude/settings.json. The statusLine it had before the first install is
+# kept in $STATE/claude-statusline.json and put back by --uninstall; every other setting is left alone.
+CLAUDE_SETTINGS=${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json
+claude_settings() { # claude_settings set COMMAND | restore
+  python3 -I - "$1" "$CLAUDE_SETTINGS" "$STATE/claude-statusline.json" "${2-}" <<'PY'
+import json, os, sys
+op, path, saved, command = sys.argv[1:5]
+try:
+    cur = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+except ValueError:
+    sys.exit(3)  # not plain JSON: leave it to the person
+if op == "set":
+    if not os.path.exists(saved):
+        json.dump({"statusLine": cur.get("statusLine")}, open(saved, "w", encoding="utf-8"))
+    cur["statusLine"] = {"type": "command", "command": command, "padding": 0}
+elif os.path.exists(saved):
+    old = json.load(open(saved, encoding="utf-8")).get("statusLine")
+    if old is None:
+        cur.pop("statusLine", None)
+    else:
+        cur["statusLine"] = old
+    os.remove(saved)
+else:
+    sys.exit(4)  # nothing of ours to put back
+os.makedirs(os.path.dirname(path), exist_ok=True)
+tmp = path + ".juansync-tmp"
+json.dump(cur, open(tmp, "w", encoding="utf-8"), indent=2)
+os.replace(tmp, path)
+PY
+}
+claude_status_restore() {
+  [[ -f $STATE/claude-statusline.json ]] && have python3 || return 0
+  if ((dry)); then echo "  would put back the Claude Code status line"; return 0; fi
+  claude_settings restore && ok 'Claude Code status line put back' || note "could not edit $CLAUDE_SETTINGS; set statusLine back by hand"
+}
+
 # ---------------------------------------------------------------------------------------- remove
 if ((uninstall)); then
   step 'Removing Juansync'
@@ -109,9 +146,16 @@ if ((uninstall)); then
     ok 'GNOME Terminal profiles removed'
   fi
   run rm -f "${XDG_DATA_HOME:-$HOME/.local/share}/org.gnome.Ptyxis/palettes/juansync.palette"
+  gtk4=${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0
+  if [[ -f $gtk4/gtk.css ]] && grep -qF 'juansync.css' "$gtk4/gtk.css"; then
+    run sed -i '/>>> juansync >>>/,/<<< juansync <<</d' "$gtk4/gtk.css"
+    ok 'GNOME app colours removed'
+  fi
+  run rm -f "$gtk4/juansync.css"
   for b in "${XDG_CONFIG_HOME:-$HOME/.config}/bat/themes/Juansync Night.tmTheme" "${XDG_CONFIG_HOME:-$HOME/.config}/bat/themes/Juansync Day.tmTheme"; do
     [[ -f $b ]] && run rm -f "$b"
   done
+  claude_status_restore
   for c in code codium code-insiders; do have "$c" && run "$c" --uninstall-extension juansync7.juansync-theme >/dev/null 2>&1 || true; done
   run rm -rf "$DEST" "$FONT_DIR" "${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds/juansync" \
     "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps/juansync.svg"
@@ -274,11 +318,18 @@ if ((do_terminal)); then
     run cp "$SRC/themes/ptyxis/juansync.palette" "$pdir/"
     uuid=$(gsettings get org.gnome.Ptyxis default-profile-uuid 2>/dev/null | tr -d "'")
     if [[ -n $uuid ]]; then
-      gset "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$uuid/" palette-id "'juansync'"
+      gset "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$uuid/" palette "'juansync'"
     fi
     gset org.gnome.Ptyxis use-system-font false
     gset org.gnome.Ptyxis font-name "'$MONO $JS_TERMINAL_PT'"
-    ok 'Ptyxis: the Juansync palette (light and dark), font set'
+    if ((dry)) || [[ -z $uuid ]] ||
+      [[ $(gsettings get "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$uuid/" palette 2>/dev/null) == "'juansync'" ]]; then
+      ok 'Ptyxis: the Juansync palette (light and dark), font set'
+      # Ptyxis reads palettes when it starts; a new window is the same running program.
+      pgrep -x ptyxis >/dev/null 2>&1 && note 'Ptyxis is running: close every Ptyxis window and reopen it to load the palette'
+    else
+      note 'Ptyxis: font set, but the palette did not take; pick Juansync in Preferences > Profiles > Colors'
+    fi
     done_any=1
   fi
   cfg=${XDG_CONFIG_HOME:-$HOME/.config}
@@ -323,11 +374,25 @@ if ((do_desktop)); then
     [[ -d /usr/share/themes/Yaru-dark ]] && gset org.gnome.desktop.interface gtk-theme "'Yaru-dark'"
     # GNOME 47 and later have an accent colour; orange is the signal.
     gsettings range org.gnome.desktop.interface accent-color >/dev/null 2>&1 && gset org.gnome.desktop.interface accent-color "'orange'"
+    # Ubuntu colours folders by icon theme, not by the accent: Yaru's plain variant is its orange one.
+    [[ -d /usr/share/icons/Yaru-dark ]] && gset org.gnome.desktop.interface icon-theme "'Yaru-dark'"
     gset org.gnome.desktop.interface font-name "'$SANS $JS_UI_PT'"
     gset org.gnome.desktop.interface document-font-name "'$SANS $JS_TERMINAL_PT'"
     gset org.gnome.desktop.interface monospace-font-name "'$MONO $JS_TERMINAL_PT'"
-    ok "wallpaper (day and night), dark scheme, orange accent, fonts $SANS and $MONO"
+    ok "wallpaper (day and night), dark scheme, orange accent and folders, fonts $SANS and $MONO"
     ok "logo: ${data/#$HOME/\~}/icons/hicolor/scalable/apps/juansync.svg (icon name: juansync)"
+    # GNOME's own apps (libadwaita) read colours from ~/.config/gtk-4.0/gtk.css: the paper in light
+    # mode, the night page in dark. One marked import line; whatever else gtk.css holds is kept.
+    gtk4=${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0
+    run mkdir -p "$gtk4"
+    run cp "$SRC/desktop/gtk4.css" "$gtk4/juansync.css"
+    if ! grep -qF 'juansync.css' "$gtk4/gtk.css" 2>/dev/null; then
+      if ((!dry)); then
+        [[ -s $gtk4/gtk.css && -n $(tail -c1 "$gtk4/gtk.css") ]] && echo >>"$gtk4/gtk.css"
+        printf '/* >>> juansync >>> */\n@import '"'"'juansync.css'"'"';\n/* <<< juansync <<< */\n' >>"$gtk4/gtk.css"
+      fi
+    fi
+    ok 'GNOME apps: paper colours in light mode, the night page in dark (reopen an app to see it)'
   else
     skip 'no GNOME session here; the wallpapers and logo are in desktop/'
   fi
@@ -378,6 +443,26 @@ PY
     fi
   else
     skip 'VS Code not found; the extension is in vscode/juansync-theme'
+  fi
+fi
+
+# ---------------------------------------------------------------------------------------- claude
+if ((do_claude)); then
+  step 'Claude Code'
+  if [[ ! -d ${CLAUDE_SETTINGS%/*} ]] && ! have claude; then
+    skip 'Claude Code not found'
+  elif ! have jq || ! have python3; then
+    note 'the status line needs jq (sudo apt install jq) and python3 to install; skipped'
+  else
+    # shellcheck disable=SC2016 # written as text, so it still works if the home moves
+    [[ $DEST == "$HOME"/* ]] && cmd='~'${DEST#"$HOME"}/bin/js-claude-status || cmd=$DEST/bin/js-claude-status
+    if ((dry)); then echo "  would set statusLine in $CLAUDE_SETTINGS to $cmd"
+    elif mkdir -p "$STATE" && claude_settings set "$cmd"; then
+      ok "status line: $cmd (the one before is kept; --uninstall puts it back)"
+    else
+      note "$CLAUDE_SETTINGS is not plain JSON; set statusLine.command to $cmd by hand"
+    fi
+    note 'for Claude Code itself in these colours, pick a "(ANSI colors only)" theme in /theme: it then uses the terminal palette'
   fi
 fi
 

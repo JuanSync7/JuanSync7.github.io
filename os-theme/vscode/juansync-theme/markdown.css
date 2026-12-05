@@ -5,7 +5,7 @@ body.vscode-dark, body.vscode-high-contrast {
   --js-h1: #fdfbf5; --js-h2: #fbf8ef; --js-h3: #efede6; --js-h4: #e9e5dc;
 }
 body.vscode-light, body.vscode-high-contrast-light {
-  --js-ground: #faf4e6; --js-panel: #ece2cd; --js-line: #d9cfbb; --js-ink: #282b31;
+  --js-ground: #ece2cd; --js-panel: #ece2cd; --js-line: #d9cfbb; --js-ink: #282b31;
   --js-strong: #16191e; --js-muted: #555a62; --js-signal: #a8340c; --js-signal-fill: #f04a0e;
   --js-h1: #07080a; --js-h2: #0c0d10; --js-h3: #16191d; --js-h4: #1d1f23;
 }

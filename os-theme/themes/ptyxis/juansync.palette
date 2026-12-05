@@ -5,23 +5,23 @@ Primary=true
 
 [Light]
 Foreground=#33383f
-Background=#faf4e6
+Background=#ece2cd
 Cursor=#f04a0e
 Color0=#16191e
-Color1=#bb4b46
-Color2=#218032
-Color3=#8a6a26
-Color4=#3f62cc
-Color5=#7d669b
-Color6=#457688
+Color1=#a94541
+Color2=#1f7430
+Color3=#7c6125
+Color4=#3d5ec3
+Color5=#6f5c8a
+Color6=#3f6b7c
 Color7=#555a62
 Color8=#555a62
-Color9=#97403d
-Color10=#1f692e
-Color11=#705824
-Color12=#3652a6
-Color13=#665580
-Color14=#3b6271
+Color9=#893b39
+Color10=#1d602c
+Color11=#665123
+Color12=#344f9f
+Color13=#5b4d72
+Color14=#365967
 Color15=#281e12
 
 [Dark]

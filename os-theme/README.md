@@ -31,14 +31,14 @@ To use the kit without installing it, run `source os-theme/shell/juansync.sh` in
 
 | Part | Where it comes from in the design system |
 | --- | --- |
-| **Palette.** Night is the gunmetal code window (`--pp-term-ground #0f1216`). Day is the warm white one (`#faf4e6`). | The paper system (`tokens/paper.css`) and the terminal dots (`--nt-term-*`). |
+| **Palette.** Night is the gunmetal code window (`--pp-term-ground #0f1216`). Day is the notepad's punched strip (`--pp-strip #ece2cd`): the code window's cream read as white filling a screen. | The paper system (`tokens/paper.css`) and the terminal dots (`--nt-term-*`). |
 | **The 16 ANSI colours.** Red, amber and green are the macOS window dots. Blue is the second accent, cyan is `--cp-eda` and magenta is `--lofi-accent`. | On the cream ground, each is darkened until it reads at WCAG AA (4.5:1). The generator measures every text colour in both themes. |
 | **Syntax roles.** Keywords are the signal orange. Function calls are the second accent. Strings are green, numbers amber and types cyan. Comments are the muted ink, in italics. | The site has one orange accent and one blue "sliver" (the 60/30/10 rule). |
 | **Fonts.** JetBrains Mono for code. Manrope for the interface. | `--pp-mono` and `--pp-sans`. |
 | **Size.** 12 pt in the terminal and 16 px in VS Code. | `--nt-fs-body` is 16 px, which is 12 pt at 96 dpi. |
 | **Markdown headings.** The title (h1) is 42 px, h2 is 24 px, h3 is 19 px and the body is 16 px. | The reading scale of a post or field guide (`PostPage`, `night-prose.css`). |
-| **The startup window.** It has a macOS-style title bar with the three dots, the site's SJ monogram drawn in half blocks, and a few facts about the machine. | "If there is code, it goes in a macOS-style terminal window." |
-| **The logo and wallpapers.** The site's SJ monogram: the S net in strong ink, the J net in the exact signal orange, two ties and two pins. Its geometry is read from the site (`MONOGRAM` in `figures/kit/cards/back.ts`, stroke widths from `ui/Monogram.astro`), so it cannot drift. The wallpapers are a notepad with a punched strip, an orange margin line and rules, with the mark in the middle. | `--pp-ink-strong`, `--pp-signal`, `--pp-outline`, `--pp-ink-muted`, `--pp-ground`, as the paper pages colour the mark in each theme; `--pp-strip` and `--pp-rule` (R-COL-2: no tinted orange). |
+| **The startup window.** It has a macOS-style title bar with the three dots, SJ in figlet's ANSI Shadow lettering (solid blocks with a box-drawn shadow; the S in strong ink, the J in the signal), and a few facts about the machine. | "If there is code, it goes in a macOS-style terminal window." |
+| **The logo and wallpapers.** The site's SJ block mark (`ui/MonogramBlock.astro`): each net a solid bar pushed back up and to the right, the S face in the hero's gloss, the J in the exact signal with the signal's shadow on its side, two ties and two pins. The theme imports its geometry and paint order from `astro/src/lib/mark/sj.ts`, the module the site renders, so it cannot drift. The pins are vias: holes drilled through the block, front face to back, built like the ties (one flat colour), the ring on the face and the bore open so the ground shows through. `astro/src/lib/mark/hidden.ts` works out which stretch of each wall shows and the order they are painted in, so the flat drawing hides what the solid would; it was checked against the mark built as real solids and rendered in Blender. The wallpapers are the site's notepad page (punched strip, holes and orange margin line) with one of the site's blueprint sheets laid on it right of the margin, about three quarters of the screen (`astro/src/blueprints/sheet.ts`): trimmed sheet, framed zones 1 to 8 and A to F, centring marks and a title block, lettered in the site's ISO 3098 lettering. Its main view is the site's lab drawing (`figures/lab-room.ts`), its hidden lines removed by the site's own kit; the mark is detail A. `node gen/bake.mjs` lays the lab and the lettering's pen strokes flat in `share/lab.json` and `share/lettering.json`, so the wallpaper needs no font (run it after either changes, with `npm ci` done in `astro/`). On Ubuntu the folders turn orange too: the installer sets the Yaru icon theme, since Ubuntu colours folders by icon theme, not by the accent. | `--pp-gloss-0`, `--pp-gloss-1`, `--pp-signal`, `--pp-signal-shadow`, `--pp-outline`, `--pp-ink-muted`, `--pp-ground`, in each theme; the sheet by night in the blueprint sheet's `--nt-ground` and `--nt-ink-2`, by day on a card's `--pp-face` in `--pp-art-ink`; the page around it `--pp-ground`; the lab's lines in the figure's tiers mixed onto that ground, its curve in the signal (R-COL-2: no tinted orange). |
 
 ## In the terminal
 
@@ -57,15 +57,37 @@ and an orange `❯`. The arrow turns red and shows the exit code when a command 
 started in `~/.bashrc` (Starship, Oh My Posh and the like) draws over it: the installer and `js doctor`
 say so, and `JS_PROMPT=0` keeps yours.
 
+## Claude Code
+
+The installer points Claude Code's status line (`statusLine` in `~/.claude/settings.json`) at
+`bin/js-claude-status`, keeping the one you had in `~/.local/state/juansync/claude-statusline.json`;
+`--uninstall` puts it back and `--no-claude` (or `JS_CLAUDE_STATUS=0`) leaves it alone.
+
+```
+● opus-5-5 │ ━━━━────── 37% 149k/403k compact │ 7d 5% ↻ 5d19h │ up 1h4m │ os-theme/ main*? PR #171 ✓ │ +1007 −149
+```
+
+The model is in the signal orange. Context counts to auto-compact, as Claude Code does, and names the
+point it counts to. The 5-hour and 7-day limits (a plan may report only one) show the time left until they
+reset; these and the context bar are green, amber from 60% and red from 85%. Then the folder (when it is not
+the project's root), the branch in the second accent as the prompt has it, its pull request and checks (from
+`gh`, cached two minutes and fetched in the background), and the lines the session added and removed.
+A Python virtualenv shows when one is active. Labels are in the muted ink.
+It detects the theme on every redraw, so it follows a light/dark switch at once. For Claude Code's own
+text, pick a "(ANSI colors only)" theme in `/theme`: Claude Code then draws in the terminal's 16
+colours, which are the Juansync ones.
+
 ## Fallbacks
 
 | When | What happens |
 | --- | --- |
 | No 24-bit colour | It uses the nearest xterm-256 colour. With only 16 colours it uses the ANSI slots, which match once a Juansync profile is installed. With `NO_COLOR` or `TERM=dumb` it prints no colour. |
-| Not UTF-8, or the Linux console | It draws ASCII frames (`+-|`, `o o o`) and the monogram in ASCII (`#` the S, `@` the J). |
+| Not UTF-8, or the Linux console | It draws ASCII frames (`+-|`, `o o o`) The lettering is ASCII anyway. |
 | Fonts missing | The installer tries to download them, then apt (`--apt`). The stack then falls back to Ubuntu Mono or DejaVu Sans Mono, and Ubuntu or Cantarell. |
 | No `bat` (Ubuntu names it `batcat`, and either name works) | It uses Pygments in the same palette. Without Pygments it uses a small awk highlighter, and failing that, plain text. |
 | Text sizing | Larger headings need kitty 0.40 or later, which is checked, not guessed. Anywhere else, size shows as weight and rules. |
+| Claude Code status line | ASCII glyphs (`o`, `=====---`, `|`) without UTF-8, plain text with `NO_COLOR`, one plain word without `jq`; a field Claude Code does not send is left out, never shown empty. |
+| A setting not set | Every setting has its default in `share/defaults.sh`; your `config.sh` or the environment only overrides. |
 | Detection is wrong | Set `JS_COLOR_DEPTH`, `JS_THEME` or `JS_ASCII` in `~/.config/juansync/config.sh`. `js doctor` shows what it found. |
 
 ## Settings
@@ -114,7 +136,7 @@ If your `settings.json` has comments, copy the settings over by hand.
 - **Colours, fonts and sizes.** Change the token in `astro/src/styles/tokens/`, then run
   `node os-theme/generate.mjs`. `--check` fails when a generated file is out of date, or when a text
   colour drops under 4.5:1.
-- **Generated files.** These are `shell/palette.sh`, `shell/logo.sh`, `share/palette.json`, `themes/`, `vscode/` and
+- **Generated files.** These are `shell/palette.sh`, `share/palette.json`, `themes/`, `vscode/` and
   `desktop/`. Never edit them by hand.
 - **Hand-written files.** These are `shell/*.sh` (apart from the palette), `bin/`, `share/*.awk`,
   `share/hl.py`, `share/health/` and `install.sh`.

@@ -2,12 +2,10 @@
 import { shellPalette, jsonPalette, batTheme, ptyxisPalette, kittyConf, alacrittyToml, weztermToml, fontNames } from './term.mjs';
 import { vscodeFiles } from './vscode.mjs';
 import { desktopFiles } from './desktop.mjs';
-import { shellLogo } from './monogram.mjs';
 
 export function outputs(p) {
   const files = {
     'shell/palette.sh': shellPalette(p),
-    'shell/logo.sh': shellLogo(),
     'share/palette.json': jsonPalette(p),
     'themes/ptyxis/juansync.palette': ptyxisPalette(p),
     ...vscodeFiles(p),

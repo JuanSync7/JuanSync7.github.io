@@ -40,7 +40,7 @@ _js_palette_night() {
   JS_ANSI=(272c34 ff5f56 28c840 febc2e 7498ff b08cd8 6ec8e6 d9d2c3 8a909a fe8077 56d266 fdc958 92adfb c1a4dd 8dd2e8 fbf7ee)
 }
 _js_palette_day() {
-  JS_HEX_bg=faf4e6; JS_256_bg=255
+  JS_HEX_bg=ece2cd; JS_256_bg=254
   JS_HEX_ground=f3ecdf; JS_256_ground=255
   JS_HEX_panel=ece2cd; JS_256_panel=254
   JS_HEX_line=d9cfbb; JS_256_line=187
@@ -52,12 +52,12 @@ _js_palette_day() {
   JS_HEX_signalFill=f04a0e; JS_256_signalFill=202
   JS_HEX_signalShade=a8340c; JS_256_signalShade=130
   JS_HEX_onSignal=1a0800; JS_256_onSignal=232
-  JS_HEX_signal2=3f62cc; JS_256_signal2=62
-  JS_HEX_red=bb4b46; JS_256_red=131
-  JS_HEX_amber=8a6a26; JS_256_amber=94
-  JS_HEX_green=218032; JS_256_green=29
-  JS_HEX_cyan=457688; JS_256_cyan=66
-  JS_HEX_violet=7d669b; JS_256_violet=96
+  JS_HEX_signal2=3d5ec3; JS_256_signal2=61
+  JS_HEX_red=a94541; JS_256_red=131
+  JS_HEX_amber=7c6125; JS_256_amber=94
+  JS_HEX_green=1f7430; JS_256_green=29
+  JS_HEX_cyan=3f6b7c; JS_256_cyan=60
+  JS_HEX_violet=6f5c8a; JS_256_violet=60
   JS_HEX_dot1=f04a0e; JS_256_dot1=202
   JS_HEX_dot2=8a909a; JS_256_dot2=246
   JS_HEX_dot3=b9ae99; JS_256_dot3=144
@@ -68,14 +68,14 @@ _js_palette_day() {
   JS_HEX_link=a8340c; JS_256_link=130
   JS_HEX_syn_comment=555a62; JS_256_syn_comment=240
   JS_HEX_syn_keyword=a8340c; JS_256_syn_keyword=130
-  JS_HEX_syn_function=3f62cc; JS_256_syn_function=62
-  JS_HEX_syn_string=218032; JS_256_syn_string=29
-  JS_HEX_syn_number=8a6a26; JS_256_syn_number=94
-  JS_HEX_syn_type=457688; JS_256_syn_type=66
+  JS_HEX_syn_function=3d5ec3; JS_256_syn_function=61
+  JS_HEX_syn_string=1f7430; JS_256_syn_string=29
+  JS_HEX_syn_number=7c6125; JS_256_syn_number=94
+  JS_HEX_syn_type=3f6b7c; JS_256_syn_type=60
   JS_HEX_syn_operator=555a62; JS_256_syn_operator=240
   JS_HEX_syn_tag=a8340c; JS_256_syn_tag=130
-  JS_HEX_syn_attribute=7d669b; JS_256_syn_attribute=96
-  JS_ANSI=(16191e bb4b46 218032 8a6a26 3f62cc 7d669b 457688 555a62 555a62 97403d 1f692e 705824 3652a6 665580 3b6271 281e12)
+  JS_HEX_syn_attribute=6f5c8a; JS_256_syn_attribute=60
+  JS_ANSI=(16191e a94541 1f7430 7c6125 3d5ec3 6f5c8a 3f6b7c 555a62 555a62 893b39 1d602c 665123 344f9f 5b4d72 365967 281e12)
 }
 
 JS_16_fg=39

@@ -86,7 +86,9 @@ const ANSI16 = {
 
 function theme(get, scheme) {
   const t = (n) => get(n, scheme);
-  const bg = t('--pp-term-ground');
+  // Night is the code window's gunmetal. Day is the notepad's punched strip: the code window's cream and
+  // even the page paper read as white when they fill a screen (Juan chose the strip, 5 December 2026).
+  const bg = scheme === 'day' ? t('--pp-strip') : t('--pp-term-ground');
   const strong = t('--pp-term-ink');
   const darkest = scheme === 'day' ? strong : bg;
   const lightest = scheme === 'day' ? bg : strong;
@@ -176,13 +178,30 @@ export function buildPalette(css) {
     }
     report.push(`${name}: ground ${th.bg}, lowest text contrast ${worst.toFixed(2)}:1 (AA ${AA}:1)`);
   }
-  const pad = (sc) => ({ rule: get('--pp-rule', sc), strip: get('--pp-strip', sc), hole: get('--pp-hole-edge', sc) });
+  const pad = (sc) => ({
+    rule: get('--pp-rule', sc), strip: get('--pp-strip', sc), hole: get('--pp-hole-edge', sc), art: get('--pp-art-ink', sc),
+  });
   const notepad = { night: pad('night'), day: pad('day') };
-  // The SJ monogram's colours, as the paper pages give them (styles/paper.css maps --nt-* to these).
+  // The blueprint wallpaper's sheet, laid on the page: by night the site's blueprint sheet (ground and line of
+  // astro/src/blueprints), by day the same drawing on the paper of a card (--pp-face) in the drawings' ink.
+  const sheet = {
+    night: { ground: get('--nt-ground', 'night'), ink: get('--nt-ink-2', 'night') },
+    day: { ground: get('--pp-face', 'day'), ink: get('--pp-art-ink', 'day') },
+  };
+  // The block mark's colours (lib/mark/sj.ts MarkColours), from the tokens MonogramBlock uses.
   const markOf = (sc) => ({
-    s: get('--pp-ink-strong', sc), j: get('--pp-signal', sc), tie: get('--pp-outline', sc),
-    pin: get('--pp-ink-muted', sc), pinFill: get('--pp-ground', sc),
+    gloss0: get('--pp-gloss-0', sc), gloss1: get('--pp-gloss-1', sc), signal: get('--pp-signal', sc),
+    signalShadow: get('--pp-signal-shadow', sc), tie: get('--pp-outline', sc), pin: get('--pp-ink-muted', sc),
+    ground: get('--pp-ground', sc),
   });
   const mark = { night: markOf('night'), day: markOf('day') };
-  return { night, day, notepad, mark, fonts, scale, to256, ansi16: ANSI16, report, failures };
+  // GNOME (libadwaita) apps: the page is the paper, content sits on the code-window ground, bars and
+  // sidebars on the punched strip, the accent is the signal (as text, its AA shade on the light page).
+  const appOf = (sc) => ({
+    window: get('--pp-ground', sc), view: get('--pp-term-ground', sc), bar: get('--pp-strip', sc),
+    ink: get('--pp-ink-strong', sc), muted: get('--pp-ink-muted', sc), rule: get('--pp-rule', sc),
+    accent: get('--pp-signal', sc), accentText: sc === 'day' ? get('--pp-signal-shadow', sc) : get('--pp-signal', sc),
+  });
+  const apps = { night: appOf('night'), day: appOf('day') };
+  return { night, day, notepad, sheet, mark, apps, fonts, scale, to256, ansi16: ANSI16, report, failures };
 }

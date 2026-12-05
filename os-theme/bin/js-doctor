@@ -39,6 +39,27 @@ if [[ $JS_PROMPT != 1 ]]; then row prompt 'off (JS_PROMPT=0): your own prompt is
 elif rival=$(js_prompt_rival); then row prompt "$(no "${rival#* } (~/.bashrc line ${rival%% *}) draws over it; comment that out, or set JS_PROMPT=0")"
 else row prompt "$(yes 'Juansync')"
 fi
+# Ask the terminal what background it is really drawing (OSC 11), and compare it with the palette.
+if [[ -t 0 && -t 1 ]] && exec 3<>/dev/tty 2>/dev/null; then
+  saved=$(stty -g <&3) && stty -echo -icanon min 0 time 5 <&3
+  printf '\e]11;?\e\\' >&3
+  IFS= read -r -s -d '\' -t 1 reply <&3 || true
+  stty "$saved" <&3
+  exec 3>&-
+  if [[ $reply =~ rgb:([0-9a-fA-F]{2})[0-9a-fA-F]*/([0-9a-fA-F]{2})[0-9a-fA-F]*/([0-9a-fA-F]{2}) ]]; then
+    got="${BASH_REMATCH[1]}${BASH_REMATCH[2]}${BASH_REMATCH[3]}"
+    got=${got,,}
+    if [[ $got == "${JS_HEX_bg,,}" ]]; then row background "$(yes "#$got, the Juansync $JS_THEME_NOW ground")"
+    else row background "$(no "#$got, not the Juansync $JS_THEME_NOW ground #$JS_HEX_bg: the terminal is not using the Juansync palette")"
+    fi
+  else
+    row background 'the terminal did not say'
+  fi
+fi
+cs=$(jq -r '.statusLine.command // ""' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" 2>/dev/null || true)
+if [[ $cs == *js-claude-status* ]]; then row claude "$(yes 'status line in the palette')"
+elif [[ -n $cs ]]; then row claude "$(no "status line is $cs (./install.sh sets the Juansync one)")"
+fi
 row reports "${JS_STATE/#$HOME/\~}/reports"
 echo
 for r in fg strong muted signal signal2 red amber green cyan violet; do

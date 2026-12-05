@@ -24,11 +24,25 @@ _js_unicode() {
   if [[ $loc == *UTF-8* || $loc == *UTF8* ]]; then echo 1; else echo 0; fi
 }
 
+# _js_setting <dconf key> <gsettings schema> <key>: a desktop setting, fast (dconf reads its file directly).
+_js_setting() {
+  if command -v dconf >/dev/null; then dconf read "$1" 2>/dev/null
+  elif command -v gsettings >/dev/null; then timeout 1 gsettings get "$2" "$3" 2>/dev/null
+  fi
+}
+
 _js_theme() {
   local want=$JS_THEME
   if [[ $want == night || $want == day ]]; then echo "$want"; return; fi
-  if [[ -z ${SSH_CONNECTION-} && -n ${DISPLAY-}${WAYLAND_DISPLAY-} ]] && command -v gsettings >/dev/null; then
-    case $(timeout 1 gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) in
+  if [[ -z ${SSH_CONNECTION-} && -n ${DISPLAY-}${WAYLAND_DISPLAY-} ]]; then
+    # Ptyxis has its own light/dark choice in its main menu; it wins unless it follows the system.
+    if [[ -n ${PTYXIS_VERSION-} ]]; then
+      case $(_js_setting /org/gnome/Ptyxis/interface-style org.gnome.Ptyxis interface-style) in
+        *light*) echo day; return ;;
+        *dark*) echo night; return ;;
+      esac
+    fi
+    case $(_js_setting /org/gnome/desktop/interface/color-scheme org.gnome.desktop.interface color-scheme) in
       *prefer-light* | *default*) echo day; return ;;
       *prefer-dark*) echo night; return ;;
     esac
@@ -86,6 +100,9 @@ js_colors_init() {
     _js_sgr_into "JS_F_$r" "$r"
     _js_sgr_into "JS_K_$r" "$r" bg
   done
+  # The main ink is the terminal's own foreground, not a fixed colour: when the terminal switches
+  # between light and dark, text already on screen in it is recoloured too (a fixed colour never is).
+  if ((JS_DEPTH > 0)); then JS_F_fg=$'\e[39m' JS_F_strong=$'\e[39m'; fi
   if ((JS_DEPTH > 0)); then
     JS_RST=$'\e[0m' JS_BOLD=$'\e[1m' JS_DIM=$'\e[2m' JS_ITAL=$'\e[3m' JS_ULINE=$'\e[4m'
   else

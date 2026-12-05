@@ -1,5 +1,6 @@
 import { hatch, pathOf, type Mark, type Poly } from './geometry';
 import { CARD_H, CARD_W } from './faces';
+import { MONOGRAM } from '../../../lib/mark/sj';
 
 const rect = (inset: number): Poly => [
   [inset, inset],
@@ -16,18 +17,8 @@ const WINDOW: Poly = [
   [11, 70],
 ];
 
-/** The SJ monogram's two nets and their ties, as on the site's mark (ui/Monogram.astro draws the
- *  same geometry animated; this is the printed copy, on the mark's own 62 22 72 138 sheet). */
-export const MONOGRAM = {
-  view: { x: 62, y: 22, w: 72, h: 138 },
-  s: 'M122 34 H74 V62 H108 V126 H74',
-  j: 'M122 34 V126 Q122 150 98 150 Q74 150 74 128',
-  ties: ['M108 82 H122', 'M108 104 H122'],
-  pins: [
-    [122, 34],
-    [74, 127],
-  ],
-} as const;
+/** The SJ monogram's geometry lives with the block mark built from it (lib/mark/sj.ts). */
+export { MONOGRAM };
 
 /** Where the monogram is printed on the back, as a transform onto the card's sheet. */
 export const MONOGRAM_PLACE = (() => {

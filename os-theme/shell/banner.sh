@@ -1,41 +1,44 @@
 # shellcheck shell=bash
-# The startup window: a macOS-style title bar (three dots), the site's SJ monogram in half blocks, and a few
+# The startup window: a macOS-style title bar (three dots), SJ in ANSI Shadow lettering, and a few
 # facts about the machine. Falls back to a one-line banner on narrow terminals, and to plain
 # ASCII frames when the locale is not UTF-8.
 
-# shellcheck source=logo.sh
-. "${BASH_SOURCE[0]%/*}/logo.sh"
+# SJ in figlet's ANSI Shadow lettering: solid blocks with a box-drawn shadow. The S is in strong ink
+# and the J in the signal, as on the site's mark; each shadow is a shade darker than its letter.
+JS_LOGO_BLOCK=(
+'███████╗     ██╗'
+'██╔════╝     ██║'
+'███████╗     ██║'
+'╚════██║██   ██║'
+'███████║╚█████╔╝'
+'╚══════╝ ╚════╝ '
+)
+# The same in plain ASCII, for a terminal that is not UTF-8.
+JS_LOGO_ASCII=(
+' ____           _____    '
+'/\  _`\        /\___ \   '
+'\ \,\L\_\      \/__/\ \  '
+' \/_\__ \         _\ \ \ '
+'   /\ \L\ \      /\ \_\ \'
+'   \ `\____\     \ \____/'
+'    \/_____/      \/___/ '
+)
 
-# One text row of the mark: two pixel rows in half blocks, the upper in the foreground and the lower in
-# the background. In ASCII or without colour, the ASCII mark.
-# _js_logo_px <var> <pixel>: the colour of a pixel into <var> (none for the ground); no subshell, as
-# the banner asks this some five hundred times.
-_js_logo_px() {
-  local c=''
-  case $2 in S) c=$JS_F_strong ;; J) c=$JS_F_signalFill ;; t) c=$JS_F_line ;; P) c=$JS_F_muted ;; esac
-  printf -v "$1" '%s' "$c"
-}
-
+# One row of the banner's left column: the lettering, centred on the rows the facts take. The J
+# starts at column _js_split; _js_logo, _js_split and _js_top are js_banner's.
 _js_logo_line() {
-  local row=$1
-  if ((!JS_UNICODE || JS_DEPTH == 0)); then
-    local line=${JS_LOGO[$row]}
-    line=${line//#/"$JS_F_strong#"}
-    line=${line//@/"$JS_F_signalFill@"}
-    line=${line//-/"$JS_F_line-"}
-    printf '%s%s' "${line//o/"$JS_F_muted"o}" "$JS_RST"
+  local row=$(($1 - _js_top)) line out='' i ch face shade last=''
+  if ((row < 0 || row >= ${#_js_logo[@]})); then
+    printf '%*s' "${#_js_logo[0]}" ''
     return
   fi
-  local up=${JS_LOGO_PX[row * 2]} down=${JS_LOGO_PX[row * 2 + 1]} out='' i fa fb
-  for ((i = 0; i < ${#up}; i++)); do
-    _js_logo_px fa "${up:i:1}"
-    _js_logo_px fb "${down:i:1}"
-    if [[ -z $fa && -z $fb ]]; then out+="$JS_RST "
-    elif [[ -z $fa ]]; then out+="$JS_RST$fb▄"
-    elif [[ -z $fb ]]; then out+="$JS_RST$fa▀"
-    elif [[ $fa == "$fb" ]]; then out+="$JS_RST$fa█"
-    else out+="$JS_RST$fa${fb/\[38/\[48}▀"
-    fi
+  line=${_js_logo[row]}
+  for ((i = 0; i < ${#line}; i++)); do
+    ch=${line:i:1}
+    if ((i < _js_split)); then face=$JS_BOLD$JS_F_strong shade=$JS_F_muted; else face=$JS_F_signalFill shade=$JS_F_signalShade; fi
+    [[ $ch == '█' || ! $JS_UNICODE == 1 ]] || face=$shade
+    [[ $ch == ' ' ]] || [[ $face == "$last" ]] || { out+=$JS_RST$face; last=$face; }
+    out+=$ch
   done
   printf '%s%s' "$out" "$JS_RST"
 }
@@ -62,19 +65,14 @@ _js_facts() {
   case $JS_DEPTH in 24) depth=truecolor ;; 256) depth='256 colours' ;; 16) depth='16 colours' ;; *) depth='no colour' ;; esac
   local date
   printf -v date '%(%a %-d %b %Y  %H:%M)T' -1
-  # Each fact: plain text, then the colour it is printed in.
+  # Each fact: plain text, then the colour it is printed in. One beside each row of the lettering.
   JS_FACTS=(
-    "juansync  ${USER:-$(id -un)}@${HOSTNAME%%.*}" "$JS_BOLD$JS_F_strong"
-    "" ""
-    "$(_js_greeting), ${JS_NAME:-${USER:-friend}}." "$JS_F_fg"
+    "$(_js_greeting), ${JS_NAME:-${USER:-friend}}." "$JS_BOLD$JS_F_strong"
     "$date" "$JS_F_muted"
-    "" ""
     "${os:-$(uname -s)}" "$JS_F_fg"
     "kernel ${kernel}" "$JS_F_muted"
     "up ${up}  load ${load}" "$JS_F_muted"
     "bash ${BASH_VERSION%%(*}  ${depth}  ${JS_THEME_NOW}" "$JS_F_muted"
-    "" ""
-    "$(_js_tagline)" "$JS_ITAL$JS_F_signal2"
   )
 }
 
@@ -97,42 +95,57 @@ _js_rule() {
   printf '%s' "${s// /$2}"
 }
 
+# _js_row <inner> <text> <visible width>: one body row of the window, padded to its inside width.
+_js_row() {
+  printf '%s%s%s%s%*s%s%s%s\n' "$JS_F_muted" "${JS_G[5]}" "$JS_RST" "$2" "$(($1 - $3))" '' "$JS_F_muted" "${JS_G[5]}" "$JS_RST"
+}
+
+# The startup window: rounded frame, a title bar with the three dots and the host, the
+# lettering with the facts beside it, and the day's line under them. As wide as its content.
 js_banner() {
   local cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 80)}
-  local G0=${JS_G[0]} G1=${JS_G[1]} G2=${JS_G[2]} G3=${JS_G[3]} H=${JS_G[4]} V=${JS_G[5]} DOT=${JS_G[6]}
-  local frame=$JS_F_line
+  # The frame is in muted ink: the line colour is a hairline on the site and all but vanishes here (1.5:1).
+  local H=${JS_G[4]} DOT=${JS_G[6]} frame=$JS_F_muted
+  local tagline
+  tagline=$(_js_tagline)
   _js_facts
   if ((cols < JS_BANNER_MIN_COLS)); then
     printf '%s%s%s %s%sjuansync%s %s%s%s\n' "$JS_F_signal" "${JS_G[10]}" "$JS_RST" "$JS_BOLD" "$JS_F_strong" "$JS_RST" \
-      "$JS_F_muted" "${JS_FACTS[6]}" "$JS_RST"
+      "$JS_F_muted" "${JS_FACTS[0]}" "$JS_RST"
     return
   fi
-  local width=$((cols > JS_BANNER_MAX_COLS ? JS_BANNER_MAX_COLS : cols - 1))
-  local inner=$((width - 2))
-  local title=" ${USER:-me}@${HOSTNAME%%.*} "
-  local dots="$JS_F_dot1$DOT $JS_F_dot2$DOT $JS_F_dot3$DOT$JS_RST"
-  local pad=$((inner - 7 - ${#title}))
-  local left=$((pad / 2))
+  local -n _js_logo=JS_LOGO_ASCII
+  local _js_split=14
+  ((JS_UNICODE)) && { local -n _js_logo=JS_LOGO_BLOCK; _js_split=8; }
+  local lw=${#_js_logo[0]} i fw=0 text color
+  for ((i = 0; i < ${#JS_FACTS[@]}; i += 2)); do ((${#JS_FACTS[i]} > fw)) && fw=${#JS_FACTS[i]}; done
+  # Inside: two spaces, the lettering, three, the facts, two. The tagline and the title must fit too.
+  local title="juansync ${JS_G[8]} ${USER:-me}@${HOSTNAME%%.*}"
+  local inner=$((2 + lw + 3 + fw + 2)) most=$(((cols > JS_BANNER_MAX_COLS ? JS_BANNER_MAX_COLS : cols - 1) - 2))
+  ((${#tagline} + 4 > inner)) && inner=$((${#tagline} + 4))
+  ((${#title} + 16 > inner)) && inner=$((${#title} + 16))
+  ((inner > most)) && inner=$most
+  local avail=$((inner - 2 - lw - 3 - 2))
+  ((${#tagline} > inner - 4)) && tagline=${tagline:0:inner-7}...
+  ((${#title} > inner - 16)) && title=${title:0:inner-19}...
   # Title bar
-  printf '%s%s%s%s\n' "$frame" "$G0" "$(_js_rule "$inner" "$H")" "$G1$JS_RST"
-  printf '%s%s%s %s%*s%s%s%s%*s%s%s%s\n' "$frame" "$V" "$JS_RST" "$dots" "$left" '' "$JS_F_muted" "$title" "$JS_RST" \
-    "$((pad - left + 1))" '' "$frame" "$V" "$JS_RST"
+  local left=$(((inner - ${#title}) / 2))
+  printf '%s%s%s%s%s\n' "$frame" "${JS_G[0]}" "$(_js_rule "$inner" "$H")" "${JS_G[1]}" "$JS_RST"
+  printf '%s%s%s %s%s %s%s %s%s%s%*s%s%s%*s%s%s%s%s\n' "$frame" "${JS_G[5]}" "$JS_RST" \
+    "$JS_F_dot1" "$DOT" "$JS_F_dot2" "$DOT" "$JS_F_dot3" "$DOT" "$JS_RST" "$((left - 6))" '' \
+    "$JS_F_muted" "$title" "$((inner - left - ${#title}))" '' "$JS_RST" "$frame" "${JS_G[5]}" "$JS_RST"
   printf '%s%s%s%s%s\n' "$frame" "${JS_G[11]}" "$(_js_rule "$inner" "$H")" "${JS_G[12]}" "$JS_RST"
-  # Body: logo on the left, facts on the right
-  local i n=${#JS_LOGO[@]} text color avail=$((inner - 2 - ${#JS_LOGO[0]} - 2)) fi
-  for ((i = -1; i <= n; i++)); do
-    printf '%s%s%s ' "$frame" "$V" "$JS_RST"
-    if ((i < 0 || i == n)); then
-      printf '%*s' "$((inner - 2))" ''
-    else
-      _js_logo_line "$i"
-      fi=$(((i - 2) * 2))
-      text='' color=''
-      if ((i >= 2 && fi < ${#JS_FACTS[@]})); then text=${JS_FACTS[fi]} color=${JS_FACTS[fi + 1]}; fi
-      ((${#text} > avail)) && text=${text:0:avail-3}...
-      printf '  %s%s%s%*s' "$color" "$text" "$JS_RST" "$((avail - ${#text}))" ''
-    fi
-    printf ' %s%s%s\n' "$frame" "$V" "$JS_RST"
+  # Body
+  local n=${#_js_logo[@]} _js_top=0
+  ((${#JS_FACTS[@]} / 2 > n)) && n=$((${#JS_FACTS[@]} / 2)) _js_top=$(((n - ${#_js_logo[@]}) / 2))
+  _js_row "$inner" '' 0
+  for ((i = 0; i < n; i++)); do
+    text=${JS_FACTS[i * 2]-} color=${JS_FACTS[i * 2 + 1]-}
+    ((${#text} > avail)) && text=${text:0:avail-3}...
+    _js_row "$inner" "  $(_js_logo_line "$i")   $color$text$JS_RST" $((2 + lw + 3 + ${#text}))
   done
-  printf '%s%s%s%s%s\n' "$frame" "$G2" "$(_js_rule "$inner" "$H")" "$G3" "$JS_RST"
+  _js_row "$inner" '' 0
+  _js_row "$inner" "  $JS_ITAL$JS_F_signal2$tagline$JS_RST" $((2 + ${#tagline}))
+  _js_row "$inner" '' 0
+  printf '%s%s%s%s%s\n' "$frame" "${JS_G[2]}" "$(_js_rule "$inner" "$H")" "${JS_G[3]}" "$JS_RST"
 }

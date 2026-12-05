@@ -33,3 +33,5 @@
 : "${JS_FONT_URL:=https://github.com/google/fonts/raw/main/ofl}"
 # 16 px, the site's body size (--nt-fs-body), is 12 pt on a 96 dpi screen.
 : "${JS_TERMINAL_PT:=12}" "${JS_UI_PT:=11}"
+# Claude Code: install.sh sets its status line to bin/js-claude-status (0 leaves it alone)
+: "${JS_CLAUDE_STATUS:=1}"

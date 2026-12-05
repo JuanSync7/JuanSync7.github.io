@@ -31,6 +31,11 @@ _js_git_branch() {
 
 _js_prompt() {
   local code=$? b='' p host='' venv='' arrow
+  # Follow a light/dark switch made while this shell is open (the terminal's menu or the desktop's).
+  if [[ $JS_THEME == auto ]] && [[ $(_js_theme) != "$JS_THEME_NOW" ]]; then
+    js_colors_init
+    js_env_init
+  fi
   local o='\[' c='\]'
   p=${PWD/#$HOME/\~}
   b=$(_js_git_branch)
