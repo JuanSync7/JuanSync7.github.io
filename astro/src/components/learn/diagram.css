@@ -13,6 +13,7 @@
 
 .dg-key {
   margin: 0;
+  max-inline-size: none;
   font-family: var(--nt-mono);
   font-size: var(--nt-fs-caption);
   color: var(--nt-ink-muted);
