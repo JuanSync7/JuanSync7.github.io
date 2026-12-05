@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# js-doctor: what the kit detected (colours, glyphs, theme, fonts, tools) and what falls back to what.
+set -u
+JS_ROOT=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+# shellcheck source=../share/standalone.sh
+. "$JS_ROOT/share/standalone.sh"
+unset JS_DEPTH JS_THEME_NOW JS_UNICODE
+js_colors_init
+
+row() { printf '  %s%-14s%s %s\n' "$JS_F_muted" "$1" "$JS_RST" "$2"; }
+yes() { printf '%s%s%s %s' "$JS_F_green" "${JS_G[15]}" "$JS_RST" "$1"; }
+no() { printf '%s%s%s %s' "$JS_F_amber" "${JS_G[16]}" "$JS_RST" "$1"; }
+
+printf '\n  %sJuansync doctor%s  %s\n\n' "$JS_BOLD$JS_F_strong" "$JS_RST" "${JS_ROOT/#$HOME/\~}"
+case $JS_DEPTH in
+  24) d='24-bit (exact token colours)' ;; 256) d='256 colours (nearest xterm colours)' ;;
+  16) d='16 colours (the terminal palette; install a Juansync profile for the right ones)' ;; *) d='none' ;;
+esac
+row colour "$d  TERM=${TERM-} COLORTERM=${COLORTERM-}"
+row glyphs "$( ((JS_UNICODE)) && echo 'Unicode frames' || echo 'ASCII frames (locale is not UTF-8)')"
+row theme "$JS_THEME_NOW  (JS_THEME=$JS_THEME)"
+if command -v fc-list >/dev/null; then
+  for f in 'JetBrains Mono:Ubuntu Mono, DejaVu Sans Mono' 'Manrope:Ubuntu, Cantarell'; do
+    if fc-list : family | grep -qiF "${f%%:*}"; then row font "$(yes "${f%%:*}")"
+    else row font "$(no "${f%%:*} missing, falls back to ${f#*:}")"; fi
+  done
+else
+  row font 'no fontconfig: the terminal'"'"'s own font is used'
+fi
+b=$(command -v bat || command -v batcat || true)
+if [[ -n $b ]]; then row highlight "$(yes "${b##*/}")"
+elif python3 -c 'import pygments' 2>/dev/null; then row highlight "$(yes 'Pygments')  (bat is faster: sudo apt install bat)"
+else row highlight "$(no 'built-in awk highlighter only')"
+fi
+if [[ ${TERM-} == xterm-kitty ]]; then row headings 'kitty: larger headings when 0.40 or later'; else row headings 'bold and rules (larger text needs kitty 0.40+)'; fi
+# shellcheck source=../shell/prompt.sh
+. "$JS_ROOT/shell/prompt.sh"
+if [[ $JS_PROMPT != 1 ]]; then row prompt 'off (JS_PROMPT=0): your own prompt is used'
+elif rival=$(js_prompt_rival); then row prompt "$(no "${rival#* } (~/.bashrc line ${rival%% *}) draws over it; comment that out, or set JS_PROMPT=0")"
+else row prompt "$(yes 'Juansync')"
+fi
+# Ask the terminal what background it is really drawing (OSC 11), and compare it with the palette.
+if [[ -t 0 && -t 1 ]] && exec 3<>/dev/tty 2>/dev/null; then
+  saved=$(stty -g <&3) && stty -echo -icanon min 0 time 5 <&3
+  printf '\e]11;?\e\\' >&3
+  IFS= read -r -s -d '\' -t 1 reply <&3 || true
+  stty "$saved" <&3
+  exec 3>&-
+  if [[ $reply =~ rgb:([0-9a-fA-F]{2})[0-9a-fA-F]*/([0-9a-fA-F]{2})[0-9a-fA-F]*/([0-9a-fA-F]{2}) ]]; then
+    got="${BASH_REMATCH[1]}${BASH_REMATCH[2]}${BASH_REMATCH[3]}"
+    got=${got,,}
+    if [[ $got == "${JS_HEX_bg,,}" ]]; then row background "$(yes "#$got, the Juansync $JS_THEME_NOW ground")"
+    else row background "$(no "#$got, not the Juansync $JS_THEME_NOW ground #$JS_HEX_bg: the terminal is not using the Juansync palette")"
+    fi
+  else
+    row background 'the terminal did not say'
+  fi
+fi
+cs=$(jq -r '.statusLine.command // ""' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" 2>/dev/null || true)
+if [[ $cs == *js-claude-status* ]]; then row claude "$(yes 'status line in the palette')"
+elif [[ -n $cs ]]; then row claude "$(no "status line is $cs (./install.sh sets the Juansync one)")"
+fi
+row reports "${JS_STATE/#$HOME/\~}/reports"
+echo
+for r in fg strong muted signal signal2 red amber green cyan violet; do
+  n="JS_F_$r"
+  printf '  %s%s%s' "${!n}" "${JS_G[13]}${JS_G[13]}" "$JS_RST"
+done
+printf '   '
+for i in {0..15}; do printf '\e[%sm  ' "$( ((i < 8)) && echo $((40 + i)) || echo $((100 + i - 8)))"; done
+printf '\e[0m\n\n'
