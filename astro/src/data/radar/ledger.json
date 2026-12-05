@@ -1381,6 +1381,180 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-05",
+      "focus": "inference and site tooling",
+      "main": "2026-12-05-tesseract-npu",
+      "search": "2026-12-05-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 20,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 9,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "console.dev",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "jwkim04/tesseract-npu",
+          "url": "https://github.com/jwkim04/tesseract-npu",
+          "what": "An open LLM inference NPU in SystemVerilog with a RISC-V control core, firmware SDK and llama.cpp and PyTorch backends, built on an AMD Alveo U200 FPGA and checked against a bit-exact simulator.",
+          "language": "C++",
+          "license": "Apache-2.0",
+          "stars": 26,
+          "lastActivity": "2026-11-25",
+          "area": "Inference engines and inference silicon",
+          "fit": 5,
+          "fitWhy": "Inference silicon from RTL up to llama.cpp, with a written chain of reference models that check the hardware bit for bit, which is the inference silicon line of the profile and its preference for deterministic checks.",
+          "verdict": "study",
+          "caution": "One author and few stars. It is an FPGA overlay on one card, not a chip, and many model features still fall back to the CPU.",
+          "featured": true
+        },
+        {
+          "repo": "ngocanhnckh/renderlint",
+          "url": "https://github.com/ngocanhnckh/renderlint",
+          "what": "A linter that opens built pages in a headless browser at many widths and reports overflow, clipping, contrast, overlap and focus defects with the element, the source file, a screenshot and a fix.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 817,
+          "lastActivity": "2026-12-04",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 5,
+          "fitWhy": "Deterministic checks on the rendered page, with a report an agent can act on and an exit code a build can gate on. It reads Astro routes, so it fits the static-site line of the profile.",
+          "verdict": "study",
+          "caution": "Version 0.2.0 and six weeks old. Contrast follows WCAG 2 only, and the success figures in its README come from the author's own runs.",
+          "featured": false
+        },
+        {
+          "repo": "Aaryan1524/Visualize",
+          "url": "https://github.com/Aaryan1524/Visualize",
+          "what": "An agent skill that builds an interactive 3D or 2D explainer page from a tested simulation model, gated by a browser check and two fresh-context reviewers.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 380,
+          "lastActivity": "2026-12-04",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "Figure tooling where a tested model sits under the drawing and a browser gate and review seal stand before it ships, close to the figure line of the profile.",
+          "verdict": "watch",
+          "caution": "It makes standalone pages in its own look, not figures inside an existing design system.",
+          "featured": false
+        },
+        {
+          "repo": "heavyball-research/flywheel-tpu",
+          "url": "https://github.com/heavyball-research/flywheel-tpu",
+          "what": "Attention, linear attention and fused MoE kernels for TPU v6e and v7x in JAX Pallas, behind the flash-attn interface and used as an attention backend for vLLM and SGLang on TPU.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 20,
+          "lastActivity": "2026-12-04",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Serving kernels for custom silicon, written as one library behind a known interface, in the inference silicon line of the profile.",
+          "verdict": "watch",
+          "caution": "Needs TPU access to run. Speed-ups are the authors' own benchmarks.",
+          "featured": false
+        },
+        {
+          "repo": "opensetlabs/openset-llm",
+          "url": "https://github.com/opensetlabs/openset-llm",
+          "what": "A CPU-only inference engine that runs one ternary 27B model in 8 GB of RAM behind an OpenAI-compatible server, built as new kernels on a llama.cpp fork.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3442,
+          "lastActivity": "2026-12-04",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "A new inference engine with measured limits written down, in the inference engines line of the profile, though only on x86 CPUs.",
+          "verdict": "watch",
+          "caution": "One supported model so far, the fast path needs AVX-512, and its install is a piped shell script.",
+          "featured": false
+        },
+        {
+          "repo": "zellige-ai/basinkv",
+          "url": "https://github.com/zellige-ai/basinkv",
+          "what": "Sparse KV cache offload to host RAM and NVMe for llama.cpp, SGLang and vLLM, keeping a fixed GPU working set per attention head and prefetching the blocks it needs.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 198,
+          "lastActivity": "2026-12-05",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Long-context serving plumbing across three engines, in the inference engines line of the profile.",
+          "verdict": "watch",
+          "caution": "Created four days before this run. It patches pinned engine commits, and GitHub does not detect its licence although the file is Apache-2.0.",
+          "featured": false
+        },
+        {
+          "repo": "paoloanzn/ane-native",
+          "url": "https://github.com/paoloanzn/ane-native",
+          "what": "A C and C++ library that runs graphs on the Apple Neural Engine without Core ML, from a small graph builder or hand-written MIL.",
+          "language": "C++",
+          "license": "BSD-3-Clause",
+          "stars": 223,
+          "lastActivity": "2026-12-04",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Direct access to a phone and laptop NPU from plain C, in the inference silicon line of the profile.",
+          "verdict": "watch",
+          "caution": "It relies on a private Apple framework, so an operating system update can break it. Verified on one Mac only.",
+          "featured": false
+        },
+        {
+          "repo": "ManuelFontRodriguez/molde",
+          "url": "https://github.com/ManuelFontRodriguez/molde",
+          "what": "A static site generator in one Rust binary that checks links, titles, sitemap and metadata on every build and returns one JSON report, publishing only when every check passes.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 4,
+          "lastActivity": "2026-12-01",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "A build that refuses to publish until its checks pass, with one structured report, matches the profile's checks over prompts, but it would replace a site's framework rather than sit beside it.",
+          "verdict": "watch",
+          "caution": "Four stars and one author. Moving an Astro site onto it would be a rewrite.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -1615,6 +1789,22 @@
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2026-12-04"
+    },
+    {
+      "repo": "jwkim04/tesseract-npu",
+      "url": "https://github.com/jwkim04/tesseract-npu",
+      "what": "An open LLM inference NPU in SystemVerilog with a RISC-V control core, firmware SDK and llama.cpp and PyTorch backends, built on an AMD Alveo U200 FPGA and checked against a bit-exact simulator.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "repo": "ngocanhnckh/renderlint",
+      "url": "https://github.com/ngocanhnckh/renderlint",
+      "what": "A linter that opens built pages in a headless browser at many widths and reports overflow, clipping, contrast, overlap and focus defects with the element, the source file, a screenshot and a fix.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-05"
     }
   ],
   "seen": [
@@ -1857,6 +2047,38 @@
     {
       "repo": "bmha2001/tb_eval_harness",
       "day": "2026-12-04"
+    },
+    {
+      "repo": "jwkim04/tesseract-npu",
+      "day": "2026-12-05"
+    },
+    {
+      "repo": "ngocanhnckh/renderlint",
+      "day": "2026-12-05"
+    },
+    {
+      "repo": "Aaryan1524/Visualize",
+      "day": "2026-12-05"
+    },
+    {
+      "repo": "heavyball-research/flywheel-tpu",
+      "day": "2026-12-05"
+    },
+    {
+      "repo": "opensetlabs/openset-llm",
+      "day": "2026-12-05"
+    },
+    {
+      "repo": "zellige-ai/basinkv",
+      "day": "2026-12-05"
+    },
+    {
+      "repo": "paoloanzn/ane-native",
+      "day": "2026-12-05"
+    },
+    {
+      "repo": "ManuelFontRodriguez/molde",
+      "day": "2026-12-05"
     }
   ],
   "featured": [
@@ -1909,6 +2131,11 @@
       "repo": "percyff-go/ai4fpv",
       "day": "2026-12-04",
       "id": "2026-12-04-ai4fpv"
+    },
+    {
+      "repo": "jwkim04/tesseract-npu",
+      "day": "2026-12-05",
+      "id": "2026-12-05-tesseract-npu"
     }
   ]
 }
