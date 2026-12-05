@@ -121,7 +121,7 @@ A post in the docs layout: other posts on the left, the article, its contents on
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | learn-article, read in 2 files |
-| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | learn-article, read in 3 files |
+| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | learn-article, read in 4 files |
 | 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | learn-article, read in 3 files |
 | 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | learn-article, read in 3 files |
 | 4 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, learn-article, writing-index, learn-index, lab, read in 5 files |
@@ -139,7 +139,7 @@ An explainer in the docs layout, its body on a paper sheet, next reads at the en
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 3 Punched strip | holes, punch holes, binding | distance from the left edge | `--pp-strip-x` | not defined in the token files |  | blog-post, read in 2 files |
-| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | blog-post, read in 3 files |
+| 2 Margin line | orange line, red line, punch hole line | distance from the left edge | `--pp-margin-x` | not defined in the token files |  | blog-post, read in 4 files |
 | 4 Page column | page, main | distance from the left edge | `--pp-edge` | not defined in the token files |  | blog-post, read in 3 files |
 | 4 Page column | page, main | distance from the right edge | `--pp-edge` | not defined in the token files |  | blog-post, read in 3 files |
 | 4 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, writing-index, learn-index, lab, read in 5 files |

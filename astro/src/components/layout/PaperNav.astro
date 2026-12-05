@@ -177,39 +177,55 @@ const { current } = Astro.props;
 
 <style>
   /* The scrim runs the full width of the page (17 Nov 2026), so content scrolling under the bar
-     is covered edge to edge. The bar is the notepad's head (Juan, 6 Dec 2026): the margin line's
-     orange double rule runs across under it, and the scrim is cut open over the punched strip, so
-     the page's own strip shows through. One strip, so its holes line up wherever the page has
-     scrolled. The scrim is its own layer so the cut leaves the rule, the menus and the search
-     sheet whole. */
+     is covered edge to edge. The bar is the notepad's head (Juan, 6 Dec 2026): the scrim is cut
+     open over the punched strip and the margin line, so the page's own strip and line run up
+     through the bar to the top (one strip, its holes in line wherever the page has scrolled), and
+     an orange double rule like the margin line runs from the margin line to the right edge under
+     the bar. The scrim is its own layer so the cut leaves the menus and the search sheet whole. */
   .pp-nav {
     position: sticky;
     top: 0;
     z-index: var(--hf-z-nav);
-    border-bottom: var(--pp-margin-line-w) double color-mix(in srgb, var(--pp-signal) var(--pp-margin-mix), transparent);
+  }
+
+  .pp-nav::before,
+  .pp-nav::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
   }
 
   .pp-nav::before {
-    content: '';
-    position: absolute;
     inset: 0;
     z-index: -1;
-    pointer-events: none;
     background: var(--nt-scrim);
     backdrop-filter: blur(var(--pp-nav-blur));
-    mask-image: var(--pp-mask-fill), var(--pp-mask-fill);
+    mask-image: var(--pp-mask-fill), var(--pp-mask-fill), var(--pp-mask-fill);
     mask-position:
       0 0,
-      calc(var(--pp-strip-x) + var(--pp-strip-w)) 0;
+      calc(var(--pp-strip-x) + var(--pp-strip-w)) 0,
+      calc(var(--pp-margin-x) + var(--pp-margin-line-w)) 0;
     mask-size:
       max(0px, var(--pp-strip-x)) 100%,
+      max(0px, calc(var(--pp-margin-x) - var(--pp-strip-x) - var(--pp-strip-w))) 100%,
       100% 100%;
     mask-repeat: no-repeat;
   }
 
-  /* A room page has no strip to show through. */
+  .pp-nav::after {
+    left: calc(var(--pp-margin-x) + var(--pp-margin-line-w));
+    right: 0;
+    bottom: 0;
+    border-bottom: var(--pp-margin-line-w) double color-mix(in srgb, var(--pp-signal) var(--pp-margin-mix), transparent);
+  }
+
+  /* A room page has no strip or margin line: the scrim is whole and the rule runs edge to edge. */
   :global(.pp-page[data-room]) .pp-nav::before {
     mask: none;
+  }
+
+  :global(.pp-page[data-room]) .pp-nav::after {
+    left: 0;
   }
 
   /* One bar, three zones: who (left), where (centre), tools (right). */
@@ -580,10 +596,13 @@ const { current } = Astro.props;
   /* On a phone the pages fold into a menu, as in an app: a list under the bar with the CV at
      its foot. The scrim is dropped so the margin line and punched strip run to the top. */
   @media (max-width: 799px) {
+    /* The bar scrolls away with the page on a phone: no scrim, but it still holds its rule. */
     .pp-nav {
-      position: static;
-      background: none;
-      backdrop-filter: none;
+      position: relative;
+    }
+
+    .pp-nav::before {
+      display: none;
     }
 
     .pp-nav-inner {
