@@ -1,0 +1,244 @@
+#!/usr/bin/env bash
+# os-theme tests: run from anywhere; `npm run os-theme:check` in astro/ runs it inside `npm run check`.
+# Each test runs in its own HOME under a temporary root, so nothing touches the real account.
+# Exit 0 when every test passes, 1 when one fails, 2 when the tests could not run.
+set -u
+HERE=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+# The tests count characters, not bytes, whatever locale the caller has.
+export LC_ALL=C.UTF-8
+command -v node >/dev/null || { echo 'os-theme tests: node is needed (exit 2, could not run)'; exit 2; }
+ROOT=$(mktemp -d "${TMPDIR:-/tmp}/os-theme-test.XXXXXX") || exit 2
+trap 'rm -rf "$ROOT"' EXIT
+# shellcheck source=../share/defaults.sh
+[[ -r $HERE/share/defaults.sh ]] && . "$HERE/share/defaults.sh"
+
+pass=0 fail=0 failed=()
+ok() { pass=$((pass + 1)); printf '  ok    %s\n' "$1"; }
+no() { fail=$((fail + 1)); failed+=("$1"); printf '  FAIL  %s\n        %s\n' "$1" "$2"; }
+# check NAME CONDITION-COMMAND... : passes when the command exits 0
+check() { local n=$1; shift; if "$@"; then ok "$n"; else no "$n" "$*"; fi; }
+newhome() { local h; h=$(mktemp -d "$ROOT/home.XXXXXX"); touch "$h/.bashrc"; echo "$h"; }
+strip() { sed -E $'s/\e\\[[0-9;]*m//g'; }
+# A clean environment: no colour hints from the machine running the tests.
+clean() { env -i PATH="$PATH" HOME="$1" TERM=xterm-256color LANG=C.UTF-8 "${@:2}"; }
+
+echo 'generator'
+check 'generated files match the tokens and every text colour meets AA' node "$HERE/generate.mjs" --check
+
+echo 'values live in one config file (R-CODE-3)'
+literals() {
+  grep -rnE '1\.1\.1\.1|example\.com|speed\.cloudflare\.com|github\.com/google/fonts|count=16384|-mmin \+10|-mtime \+60' \
+    "$HERE/bin" "$HERE/shell" "$HERE/share/health" "$HERE/install.sh" | grep -v defaults.sh
+}
+no_literals() { ! literals; }
+check 'no host, URL, size or age typed outside share/defaults.sh' no_literals
+check 'defaults.sh sets every setting the health checks read' bash -c "
+  . '$HERE/share/defaults.sh'
+  for v in JS_PING_HOST JS_DNS_NAME JS_SPEED_URL JS_BENCH_CPU_MIB JS_BENCH_MEM_MIB JS_BENCH_DISK_MIB \
+    JS_BENCH_MIN_FREE_GIB JS_REPORT_KEEP_DAYS JS_LOCK_STALE_MIN JS_FONT_URL JS_TERMINAL_PT JS_WARN_DISK; do
+    [[ -n \${!v-} ]] || { echo missing \$v; exit 1; }
+  done"
+
+echo 'colours (R-COL-2, R-COL-4)'
+allowed=$(node -e '
+  const p = require(process.argv[1]); const s = new Set();
+  for (const t of [p.night, p.day]) for (const [k, v] of Object.entries(t)) {
+    if (typeof v === "string") s.add(v.toLowerCase());
+    if (Array.isArray(v)) v.forEach((h) => s.add(h.toLowerCase()));
+    if (v && typeof v === "object" && !Array.isArray(v)) Object.values(v).forEach((h) => typeof h === "string" && s.add(h.toLowerCase()));
+  }
+  console.log([...s].join(" "));' "$HERE/share/palette.json")
+only_palette() { # every #rrggbb in the files is a palette colour (alpha suffixes allowed)
+  local h
+  for h in $(grep -ohiE '#[0-9a-f]{6}' "$@" | tr 'A-F' 'a-f' | sort -u); do
+    [[ " $allowed " == *" $h "* ]] || { echo "not in the palette: $h"; return 1; }
+  done
+}
+check 'VS Code themes use palette colours only' only_palette "$HERE"/vscode/juansync-theme/themes/*.json
+signal_only() { # orange in the logo is the signal or its shadow, never a tint
+  local th=$1 f=$2 fills
+  fills=$(grep -oE '(fill|stroke)="#[0-9a-f]{6}"' "$f" | sort -u | cut -d'"' -f2)
+  local sig shade
+  sig=$(node -e "console.log(require('$HERE/share/palette.json').$th.signalFill)")
+  shade=$(node -e "console.log(require('$HERE/share/palette.json').$th.signalShade)")
+  for h in $fills; do
+    [[ $h == "$sig" || $h == "$shade" ]] && continue
+    # a non-orange fill (ground, strip, holes) is fine; an orange that is not the signal is not
+    local r=$((16#${h:1:2})) g=$((16#${h:3:2})) b=$((16#${h:5:2}))
+    ((r > 200 && g > 60 && g < 200 && b < 140)) && { echo "tinted orange $h in $f"; return 1; }
+  done
+  return 0
+}
+check 'logo orange is the exact signal' signal_only night "$HERE/desktop/juansync-logo.svg"
+check 'night wallpaper orange is the exact signal' signal_only night "$HERE/desktop/wallpaper-night.svg"
+check 'day wallpaper orange is the exact signal' signal_only day "$HERE/desktop/wallpaper-day.svg"
+
+echo 'detection'
+depth() { # depth EXPECTED ENV...
+  local want=$1 got
+  shift
+  got=$(env -i PATH="$PATH" HOME="$ROOT" "$@" bash -c ". '$HERE/shell/color.sh'; _js_depth")
+  [[ $got == "$want" ]] || { echo "want $want got $got for $*"; return 1; }
+}
+check 'NO_COLOR turns colour off' depth 0 TERM=xterm-256color COLORTERM=truecolor NO_COLOR=1
+check 'TERM=dumb turns colour off' depth 0 TERM=dumb
+check 'COLORTERM=truecolor gives 24-bit' depth 24 TERM=xterm-256color COLORTERM=truecolor
+check 'a 256-colour TERM gives 256' depth 256 TERM=xterm-256color
+check 'an 8-colour TERM gives 16' depth 16 TERM=xterm
+check 'JS_COLOR_DEPTH overrides' depth 16 TERM=xterm-256color COLORTERM=truecolor JS_COLOR_DEPTH=16
+check 'an old VTE without truecolor gives 256' depth 256 TERM=xterm-256color VTE_VERSION=3405
+uni() {
+  local want=$1 got
+  shift
+  got=$(env -i PATH="$PATH" "$@" bash -c ". '$HERE/shell/color.sh'; _js_unicode")
+  [[ $got == "$want" ]] || { echo "want $want got $got for $*"; return 1; }
+}
+check 'a UTF-8 locale gives Unicode' uni 1 LANG=en_US.UTF-8 TERM=xterm
+check 'the C locale gives ASCII' uni 0 LANG=C TERM=xterm
+check 'the Linux console gives ASCII' uni 0 LANG=en_US.UTF-8 TERM=linux
+
+echo 'highlighting'
+H=$(newhome)
+printf 'if x then\n  return "s" # c\nfi\n' >"$ROOT/a.sh"
+: >"$ROOT/empty.txt"
+check 'no colour: output is the input, byte for byte' bash -c \
+  "cmp <(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' JS_COLOR_DEPTH=0 '$HERE/bin/js-hl' --color '$ROOT/a.sh') '$ROOT/a.sh'"
+check 'built-in highlighter colours a keyword' bash -c \
+  "env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor JS_HL_ENGINE=awk '$HERE/bin/js-hl' --color '$ROOT/a.sh' | grep -q $'\e\\[38;2;[0-9;]*mif'"
+check 'built-in highlighter keeps the text' bash -c \
+  "cmp <(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor JS_HL_ENGINE=awk '$HERE/bin/js-hl' --color '$ROOT/a.sh' | sed -E \$'s/\\e\\\\[[0-9;]*m//g') '$ROOT/a.sh'"
+check 'an empty file prints nothing and exits 0' bash -c \
+  "[[ -z \$(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor JS_HL_ENGINE=awk '$HERE/bin/js-hl' --color '$ROOT/empty.txt') ]]"
+check 'stdin is highlighted' bash -c \
+  "printf 'return 1\n' | env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor JS_HL_ENGINE=awk '$HERE/bin/js-hl' --color | grep -q return"
+
+echo 'markdown'
+cat >"$ROOT/a.md" <<'EOF'
+# Title
+
+Body with `code`.
+
+## Second
+
+```mermaid
+graph TD
+```
+
+```bash
+if true; then echo hi; fi
+```
+EOF
+md() { env -i TERM=xterm-256color PATH="$PATH" HOME="$H" COLORTERM=truecolor LANG=C.UTF-8 COLUMNS=80 JS_MD_FORCE=1 JS_MD_PAGER=0 JS_HL_ENGINE=awk "$@"; }
+out=$(md "$HERE/bin/js-md" "$ROOT/a.md" | strip)
+check 'h1 is printed with its heavy rule' grep -qE '^  Title$' <<<"$out"
+check 'h1 rule runs the measure, less the indent' grep -q '━\{76\}' <<<"$out"
+check 'a fence opens a window with its language' grep -q 'bash ─╮' <<<"$out"
+check 'an unknown language still prints its code' grep -q 'graph TD' <<<"$out"
+check 'code inside a fence is kept' grep -q 'echo hi' <<<"$out"
+check 'an empty Markdown file prints nothing' bash -c "[[ -z \$(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor JS_MD_FORCE=1 JS_MD_PAGER=0 '$HERE/bin/js-md' '$ROOT/empty.txt' | tr -d '\n') ]]"
+check 'not a terminal: plain cat' bash -c "cmp <(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor '$HERE/bin/js-md' '$ROOT/a.md') '$ROOT/a.md'"
+
+echo 'banner'
+width_ok() { # every framed line is the window's width
+  local cols=$1 want
+  want=$((cols > 78 ? 78 : cols - 1))
+  local line n=0 bad=0
+  while IFS= read -r line; do
+    n=$((n + 1))
+    ((${#line} == want)) || { echo "line $n is ${#line} wide, want $want"; bad=1; }
+  done < <(env -i TERM=xterm-256color PATH="$PATH" HOME="$H" COLORTERM=truecolor LANG=C.UTF-8 COLUMNS="$cols" bash -c \
+    ". '$HERE/share/standalone.sh'; . '$HERE/shell/banner.sh'; js_banner" | strip)
+  ((n > 0 && !bad))
+}
+check 'banner lines are 78 wide at 120 columns' width_ok 120
+check 'banner lines fit 70 columns' width_ok 70
+check 'a narrow terminal gets one line' bash -c "[[ \$(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' COLORTERM=truecolor LANG=C.UTF-8 COLUMNS=50 bash -c \". '$HERE/share/standalone.sh'; . '$HERE/shell/banner.sh'; js_banner\" | wc -l) == 1 ]]"
+check 'ASCII mode prints ASCII only' bash -c "! env -i PATH='$PATH' HOME='$H' LANG=C COLUMNS=90 TERM=xterm bash -c \". '$HERE/share/standalone.sh'; . '$HERE/shell/banner.sh'; js_banner\" | sed -E \$'s/\\e\\\\[[0-9;]*m//g' | LC_ALL=C grep -q '[^ -~]'"
+
+echo 'health'
+H=$(newhome)
+hl() { clean "$H" JS_COLOR_DEPTH=0 "$HERE/bin/js-health" "$@"; }
+daily_in_time() { # exit 124 is timeout's; any other code is the report's verdict
+  timeout "$JS_DAILY_TIMEOUT" env -i PATH="$PATH" HOME="$H" TERM=xterm-256color "$HERE/bin/js-health" --daily >/dev/null
+  [[ $? != 124 ]]
+}
+check 'the daily report finishes within the daily timeout' daily_in_time
+H=$(newhome)
+first=$(hl --daily --if-due)
+second=$(hl --daily --if-due)
+check 'first terminal of the day runs it' grep -q 'Daily report' <<<"$first"
+check 'the second terminal is silent' test -z "$second"
+check 'the report is kept as plain text' bash -c "ls '$H'/.local/state/juansync/reports/daily-*.txt >/dev/null && ! grep -q $'\e' '$H'/.local/state/juansync/reports/daily-*.txt"
+H=$(newhome)
+mkdir -p "$H/.local/state/juansync/daily.lock"
+check 'a held lock makes a second run leave quietly' bash -c "[[ -z \$(env -i TERM=xterm-256color PATH='$PATH' HOME='$H' JS_COLOR_DEPTH=0 '$HERE/bin/js-health' --daily --if-due) ]]"
+touch -d '1 hour ago' "$H/.local/state/juansync/daily.lock"
+hl --daily --if-due >/dev/null
+check 'a stale lock from a killed run is cleared' test ! -d "$H/.local/state/juansync/daily.lock"
+H=$(newhome)
+mkdir -p "$H/.config/juansync/checks.d"
+echo "js_row crit planted 'a planted failure'" >"$H/.config/juansync/checks.d/planted.daily.sh"
+hl --daily >"$ROOT/planted.out"
+rc=$?
+check 'a crit from your own check reaches the verdict' grep -q 'needs attention' "$ROOT/planted.out"
+check 'a crit makes js-health exit 1' test "$rc" = 1
+H=$(newhome)
+mkdir -p "$ROOT/stub"
+printf '#!/bin/sh\nsleep 30\n' >"$ROOT/stub/journalctl"
+chmod +x "$ROOT/stub/journalctl"
+check 'a journal that does not answer is reported, not skipped' bash -c \
+  "env -i PATH='$ROOT/stub:$PATH' HOME='$H' JS_COLOR_DEPTH=0 '$HERE/bin/js-health' --daily | grep -E '^  ! errors .*(did not answer|not readable)'"
+for tool in systemctl nvidia-smi; do
+  rm -f "$ROOT/stub/"*
+  printf '#!/bin/sh\nsleep 30\n' >"$ROOT/stub/$tool"
+  chmod +x "$ROOT/stub/$tool"
+  check "a $tool that does not answer is reported, not skipped" bash -c \
+    "env -i PATH='$ROOT/stub:$PATH' HOME='$H' JS_COLOR_DEPTH=0 '$HERE/bin/js-health' --daily | grep -E 'did not answer'"
+done
+check 'a wrong option is a usage error (exit 2)' bash -c "env -i TERM=xterm-256color PATH='$PATH' HOME='$H' '$HERE/bin/js-health' --nope 2>/dev/null; [[ \$? == 2 ]]"
+
+echo 'installer'
+H=$(newhome)
+inst() { clean "$H" "$HERE/install.sh" "$@" >/dev/null 2>&1; }
+inst --shell-only
+inst --shell-only
+check 'two installs leave one block in .bashrc' test "$(grep -c '# >>> juansync >>>' "$H/.bashrc")" = 1
+echo "JS_NAME='kept'" >"$H/.config/juansync/config.sh"
+inst --shell-only
+check 'a reinstall keeps your config' grep -q "JS_NAME='kept'" "$H/.config/juansync/config.sh"
+check 'the installed shell loads in an interactive bash' bash -c \
+  "env -i TERM=xterm-256color PATH='$PATH' HOME='$H' TERM=xterm-256color JS_BANNER=0 bash -ic 'type -t js' 2>/dev/null | grep -q function"
+inst --uninstall
+check 'uninstall removes the block' bash -c "! grep -q juansync '$H/.bashrc'"
+check 'uninstall removes the kit' test ! -d "$H/.local/share/juansync"
+H=$(newhome)
+printf 'alias ls="eza --git"\neval "$(starship init bash)"\n' >"$H/.bashrc"
+check 'the installer names a prompt tool that would hide the Juansync prompt' bash -c \
+  "env -i PATH='$PATH' HOME='$H' TERM=xterm-256color '$HERE/install.sh' --shell-only 2>&1 | grep -q 'starts Starship on line 2'"
+check 'an ls alias you set (eza) stays yours' bash -c \
+  "env -i TERM=xterm-256color PATH='$PATH' HOME='$H' JS_BANNER=0 bash -ic 'alias ls' 2>/dev/null | grep -q eza"
+check 'eza gets the palette for permissions, sizes and git' bash -c \
+  "env -i TERM=xterm-256color COLORTERM=truecolor PATH='$PATH' HOME='$H' JS_BANNER=0 bash -ic 'echo \$EZA_COLORS' 2>/dev/null | grep -q 'ux=1;38;2;.*gm='"
+sed -i 's/^eval/# eval/' "$H/.bashrc"
+check 'a commented-out prompt tool is not reported' bash -c \
+  "! env -i PATH='$PATH' HOME='$H' TERM=xterm-256color '$HERE/install.sh' --shell-only 2>&1 | grep -q 'draws over'"
+
+echo 'prompt'
+branch_of() { # branch_of HEAD-CONTENT: what the prompt shows
+  local d; d=$(mktemp -d "$ROOT/repo.XXXXXX"); mkdir "$d/.git"; echo "$1" >"$d/.git/HEAD"
+  (cd "$d" && bash -c ". '$HERE/shell/prompt.sh'; _js_git_branch")
+}
+check 'a branch with a slash shows in full' test "$(branch_of 'ref: refs/heads/claude/linux-theme')" = claude/linux-theme
+check 'a plain branch shows as is' test "$(branch_of 'ref: refs/heads/main')" = main
+check 'a detached HEAD shows the short hash' test "$(branch_of 3d3b3e9a1b2c3d4e5f60718293a4b5c6d7e8f901)" = 3d3b3e9
+
+H=$(newhome)
+before=$(find "$H" | sort)
+inst --dry-run --shell-only
+check 'a dry run changes nothing' test "$before" = "$(find "$H" | sort)"
+
+echo
+printf '%d passed, %d failed\n' "$pass" "$fail"
+((pass > 0)) || { echo 'no test ran (exit 2, could not run)'; exit 2; }
+if ((fail)); then printf 'failed: %s\n' "${failed[@]}"; echo 'exit 1: a test failed'; exit 1; fi
+echo 'exit 0: every test passed'
