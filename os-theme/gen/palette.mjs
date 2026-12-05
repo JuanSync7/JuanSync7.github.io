@@ -178,5 +178,11 @@ export function buildPalette(css) {
   }
   const pad = (sc) => ({ rule: get('--pp-rule', sc), strip: get('--pp-strip', sc), hole: get('--pp-hole-edge', sc) });
   const notepad = { night: pad('night'), day: pad('day') };
-  return { night, day, notepad, fonts, scale, to256, ansi16: ANSI16, report, failures };
+  // The SJ monogram's colours, as the paper pages give them (styles/paper.css maps --nt-* to these).
+  const markOf = (sc) => ({
+    s: get('--pp-ink-strong', sc), j: get('--pp-signal', sc), tie: get('--pp-outline', sc),
+    pin: get('--pp-ink-muted', sc), pinFill: get('--pp-ground', sc),
+  });
+  const mark = { night: markOf('night'), day: markOf('day') };
+  return { night, day, notepad, mark, fonts, scale, to256, ansi16: ANSI16, report, failures };
 }

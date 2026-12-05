@@ -57,7 +57,7 @@ only_palette() { # every #rrggbb in the files is a palette colour (alpha suffixe
 check 'VS Code themes use palette colours only' only_palette "$HERE"/vscode/juansync-theme/themes/*.json
 signal_only() { # orange in the logo is the signal or its shadow, never a tint
   local th=$1 f=$2 fills
-  fills=$(grep -oE 'fill="#[0-9a-f]{6}"' "$f" | sort -u | cut -d'"' -f2)
+  fills=$(grep -oE '(fill|stroke)="#[0-9a-f]{6}"' "$f" | sort -u | cut -d'"' -f2)
   local sig shade
   sig=$(node -e "console.log(require('$HERE/share/palette.json').$th.signalFill)")
   shade=$(node -e "console.log(require('$HERE/share/palette.json').$th.signalShade)")
@@ -211,6 +211,27 @@ check 'the installed shell loads in an interactive bash' bash -c \
 inst --uninstall
 check 'uninstall removes the block' bash -c "! grep -q juansync '$H/.bashrc'"
 check 'uninstall removes the kit' test ! -d "$H/.local/share/juansync"
+H=$(newhome)
+printf 'alias ls="eza --git"\neval "$(starship init bash)"\n' >"$H/.bashrc"
+check 'the installer names a prompt tool that would hide the Juansync prompt' bash -c \
+  "env -i PATH='$PATH' HOME='$H' TERM=xterm-256color '$HERE/install.sh' --shell-only 2>&1 | grep -q 'starts Starship on line 2'"
+check 'an ls alias you set (eza) stays yours' bash -c \
+  "env -i TERM=xterm-256color PATH='$PATH' HOME='$H' JS_BANNER=0 bash -ic 'alias ls' 2>/dev/null | grep -q eza"
+check 'eza gets the palette for permissions, sizes and git' bash -c \
+  "env -i TERM=xterm-256color COLORTERM=truecolor PATH='$PATH' HOME='$H' JS_BANNER=0 bash -ic 'echo \$EZA_COLORS' 2>/dev/null | grep -q 'ux=1;38;2;.*gm='"
+sed -i 's/^eval/# eval/' "$H/.bashrc"
+check 'a commented-out prompt tool is not reported' bash -c \
+  "! env -i PATH='$PATH' HOME='$H' TERM=xterm-256color '$HERE/install.sh' --shell-only 2>&1 | grep -q 'draws over'"
+
+echo 'prompt'
+branch_of() { # branch_of HEAD-CONTENT: what the prompt shows
+  local d; d=$(mktemp -d "$ROOT/repo.XXXXXX"); mkdir "$d/.git"; echo "$1" >"$d/.git/HEAD"
+  (cd "$d" && bash -c ". '$HERE/shell/prompt.sh'; _js_git_branch")
+}
+check 'a branch with a slash shows in full' test "$(branch_of 'ref: refs/heads/claude/linux-theme')" = claude/linux-theme
+check 'a plain branch shows as is' test "$(branch_of 'ref: refs/heads/main')" = main
+check 'a detached HEAD shows the short hash' test "$(branch_of 3d3b3e9a1b2c3d4e5f60718293a4b5c6d7e8f901)" = 3d3b3e9
+
 H=$(newhome)
 before=$(find "$H" | sort)
 inst --dry-run --shell-only

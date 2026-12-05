@@ -152,6 +152,12 @@ if ! grep -qF "$MARK_BEGIN" "$rc" 2>/dev/null; then
 else
   skip '~/.bashrc already loads it'
 fi
+# shellcheck source=shell/prompt.sh
+. "$SRC/shell/prompt.sh"
+if [[ $JS_PROMPT == 1 ]] && rival=$(js_prompt_rival "$rc"); then
+  note "~/.bashrc starts ${rival#* } on line ${rival%% *}, which draws over the Juansync prompt."
+  note "  To use the Juansync prompt, comment that line out. To keep ${rival#* }, set JS_PROMPT=0 in ${CONF/#$HOME/\~}/config.sh."
+fi
 
 # ------------------------------------------------------------------------------------------ apt
 if ((do_apt)); then

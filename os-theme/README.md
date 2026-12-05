@@ -37,8 +37,8 @@ To use the kit without installing it, run `source os-theme/shell/juansync.sh` in
 | **Fonts.** JetBrains Mono for code. Manrope for the interface. | `--pp-mono` and `--pp-sans`. |
 | **Size.** 12 pt in the terminal and 16 px in VS Code. | `--nt-fs-body` is 16 px, which is 12 pt at 96 dpi. |
 | **Markdown headings.** The title (h1) is 42 px, h2 is 24 px, h3 is 19 px and the body is 16 px. | The reading scale of a post or field guide (`PostPage`, `night-prose.css`). |
-| **The startup window.** It has a macOS-style title bar with the three dots, the isometric J and a few facts about the machine. | "If there is code, it goes in a macOS-style terminal window." |
-| **The logo and wallpapers.** The block J has its face and top in the exact signal orange and its side in the signal's shadow. The wallpapers are a notepad with a punched strip, an orange margin line and rules. | `--pp-signal`, `--pp-signal-shadow`, `--pp-strip` and `--pp-rule` (R-COL-2: no tinted orange). |
+| **The startup window.** It has a macOS-style title bar with the three dots, the site's SJ monogram drawn in half blocks, and a few facts about the machine. | "If there is code, it goes in a macOS-style terminal window." |
+| **The logo and wallpapers.** The site's SJ monogram: the S net in strong ink, the J net in the exact signal orange, two ties and two pins. Its geometry is read from the site (`MONOGRAM` in `figures/kit/cards/back.ts`, stroke widths from `ui/Monogram.astro`), so it cannot drift. The wallpapers are a notepad with a punched strip, an orange margin line and rules, with the mark in the middle. | `--pp-ink-strong`, `--pp-signal`, `--pp-outline`, `--pp-ink-muted`, `--pp-ground`, as the paper pages colour the mark in each theme; `--pp-strip` and `--pp-rule` (R-COL-2: no tinted orange). |
 
 ## In the terminal
 
@@ -49,16 +49,20 @@ To use the kit without installing it, run `source os-theme/shell/juansync.sh` in
 | `hl FILE` | Highlights a file, or stdin, at any colour depth. `--lang` names the language. |
 | `js` | Lists the commands. `js banner`, `js report`, `js health`, `js theme night\|day\|auto`, `js colours`, `js doctor`. |
 
-`ls`, `grep`, `man` (through `less`), `gcc` and `diff` use the palette too. The prompt shows the
-path in strong ink, the git branch in the second accent, and an orange `❯`. The arrow turns red and
-shows the exit code when a command fails.
+`ls`, `grep`, `man` (through `less`), `gcc` and `diff` use the palette too. eza gets it as well
+(`EZA_COLORS`): in a long listing, read is amber, write red and execute green, sizes are in strong ink,
+other owners amber, and git changes green, amber and red. If you alias `ls` yourself (to eza, say), the
+kit keeps your alias. The prompt shows the path in strong ink, the full git branch in the second accent,
+and an orange `❯`. The arrow turns red and shows the exit code when a command fails. A prompt tool
+started in `~/.bashrc` (Starship, Oh My Posh and the like) draws over it: the installer and `js doctor`
+say so, and `JS_PROMPT=0` keeps yours.
 
 ## Fallbacks
 
 | When | What happens |
 | --- | --- |
 | No 24-bit colour | It uses the nearest xterm-256 colour. With only 16 colours it uses the ANSI slots, which match once a Juansync profile is installed. With `NO_COLOR` or `TERM=dumb` it prints no colour. |
-| Not UTF-8, or the Linux console | It draws ASCII frames (`+-|`, `o o o`). The J logo is ASCII anyway. |
+| Not UTF-8, or the Linux console | It draws ASCII frames (`+-|`, `o o o`) and the monogram in ASCII (`#` the S, `@` the J). |
 | Fonts missing | The installer tries to download them, then apt (`--apt`). The stack then falls back to Ubuntu Mono or DejaVu Sans Mono, and Ubuntu or Cantarell. |
 | No `bat` (Ubuntu names it `batcat`, and either name works) | It uses Pygments in the same palette. Without Pygments it uses a small awk highlighter, and failing that, plain text. |
 | Text sizing | Larger headings need kitty 0.40 or later, which is checked, not guessed. Anywhere else, size shows as weight and rules. |
@@ -110,7 +114,7 @@ If your `settings.json` has comments, copy the settings over by hand.
 - **Colours, fonts and sizes.** Change the token in `astro/src/styles/tokens/`, then run
   `node os-theme/generate.mjs`. `--check` fails when a generated file is out of date, or when a text
   colour drops under 4.5:1.
-- **Generated files.** These are `shell/palette.sh`, `share/palette.json`, `themes/`, `vscode/` and
+- **Generated files.** These are `shell/palette.sh`, `shell/logo.sh`, `share/palette.json`, `themes/`, `vscode/` and
   `desktop/`. Never edit them by hand.
 - **Hand-written files.** These are `shell/*.sh` (apart from the palette), `bin/`, `share/*.awk`,
   `share/hl.py`, `share/health/` and `install.sh`.

@@ -18,9 +18,32 @@ _js_ls_colors() {
   unset -f _s
 }
 
+# eza (and exa) read LS_COLORS for file kinds and EZA_COLORS for the long-listing columns: permissions
+# read amber, write red, execute green; sizes in strong ink with muted units; you in strong ink, other
+# owners amber; dates muted; git new green, modified amber, deleted red, renamed in the second accent.
+_js_eza_colors() {
+  _p() { local v=$1; v=${v//$'\e['/}; printf '%s' "${v//m/}"; }
+  local r w x m s a2 st am v c
+  r=$(_p "$JS_F_amber") w=$(_p "$JS_F_red") x=$(_p "$JS_F_green") m=$(_p "$JS_F_muted")
+  s=$(_p "$JS_F_signal") a2=$(_p "$JS_F_signal2") st=$(_p "$JS_F_strong") am=$(_p "$JS_F_amber")
+  v=$(_p "$JS_F_violet") c=$(_p "$JS_F_cyan")
+  local -a k=(
+    "ur=$r" "gr=$r" "tr=$r" "uw=$w" "gw=$w" "tw=$w" "ux=1;$x" "ue=1;$x" "gx=$x" "tx=$x"
+    "su=$v" "sf=$v" "xa=$m" "xx=$m"
+    "sn=$st" "sb=$m" "df=$st" "ds=$m"
+    "uu=$st" "uR=1;$s" "un=$am" "gu=$st" "gR=1;$s" "gn=$am"
+    "da=$m" "in=$m" "bl=$m" "hd=4;$st" "lp=$c" "cc=$w" "bO=$m"
+    "ga=$x" "gm=$am" "gd=$w" "gv=$a2" "gt=$v" "gi=$m" "gc=1;$w"
+    "Gm=$a2" "Go=$am" "Gc=$x" "Gd=$am"
+  )
+  local IFS=:
+  export EZA_COLORS="${k[*]}" EXA_COLORS="${k[*]}"
+  unset -f _p
+}
+
 js_env_init() {
   if ((JS_DEPTH == 0)); then
-    unset LS_COLORS GREP_COLORS
+    unset LS_COLORS GREP_COLORS EZA_COLORS EXA_COLORS
     return
   fi
   _js_ls_colors
@@ -39,5 +62,8 @@ js_env_init() {
   elif [[ -f "$theme_dir/Juansync Night.tmTheme" ]]; then
     [[ $JS_THEME_NOW == day ]] && export BAT_THEME='Juansync Day' || export BAT_THEME='Juansync Night'
   fi
-  alias ls='ls --color=auto' grep='grep --color=auto' diff='diff --color=auto' ip='ip -color=auto'
+  _js_eza_colors
+  # an ls you set yourself (eza, lsd) stays yours: only a missing alias gets --color
+  alias ls >/dev/null 2>&1 || alias ls='ls --color=auto'
+  alias grep='grep --color=auto' diff='diff --color=auto' ip='ip -color=auto'
 }

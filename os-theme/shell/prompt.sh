@@ -2,12 +2,17 @@
 # The prompt: path in strong ink, the git branch in the second accent, the arrow in the signal
 # orange (red with the exit code when the last command failed). user@host only over SSH.
 
+# the branch as git names it (feat/x keeps its folder), or the short hash when detached
+_js_head_name() {
+  if [[ $1 == ref:* ]]; then echo "${1#ref: refs/heads/}"; else echo "${1:0:7}"; fi
+}
+
 _js_git_branch() {
   local dir=$PWD head
   while [[ -n $dir ]]; do
     if [[ -f $dir/.git/HEAD ]]; then
       read -r head <"$dir/.git/HEAD"
-      [[ $head == ref:* ]] && echo "${head##*/}" || echo "${head:0:7}"
+      _js_head_name "$head"
       return
     elif [[ -f $dir/.git ]]; then
       # a worktree or submodule: .git is a file naming the real git dir
@@ -15,7 +20,7 @@ _js_git_branch() {
       read -r gd <"$dir/.git"
       gd=${gd#gitdir: }
       [[ $gd != /* ]] && gd=$dir/$gd
-      [[ -r $gd/HEAD ]] && { read -r head <"$gd/HEAD"; [[ $head == ref:* ]] && echo "${head##*/}" || echo "${head:0:7}"; }
+      [[ -r $gd/HEAD ]] && { read -r head <"$gd/HEAD"; _js_head_name "$head"; }
       return
     fi
     [[ $dir == / ]] && return
@@ -49,4 +54,25 @@ js_prompt_init() {
     *";_js_prompt;"*) ;;
     *) PROMPT_COMMAND="_js_prompt${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;;
   esac
+}
+
+# js_prompt_rival [rc]: "LINE TOOL" for the first prompt tool the rc file starts (Starship, Oh My Posh,
+# oh-my-bash, bash-it, liquidprompt, powerline). Each draws its PS1 after ours, so ours would never show.
+js_prompt_rival() {
+  local rc=${1:-$HOME/.bashrc} n line
+  [[ -r $rc ]] || return 1
+  n=0
+  while IFS= read -r line || [[ -n $line ]]; do
+    n=$((n + 1))
+    line=${line%%#*}
+    case $line in
+      *'starship init'*) echo "$n Starship"; return 0 ;;
+      *'oh-my-posh'*) echo "$n Oh My Posh"; return 0 ;;
+      *'oh-my-bash.sh'*) echo "$n oh-my-bash"; return 0 ;;
+      *'bash_it.sh'*) echo "$n bash-it"; return 0 ;;
+      *liquidprompt*) echo "$n liquidprompt"; return 0 ;;
+      *'powerline'*'.sh'*) echo "$n powerline"; return 0 ;;
+    esac
+  done <"$rc"
+  return 1
 }

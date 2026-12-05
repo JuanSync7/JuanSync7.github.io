@@ -1,49 +1,41 @@
 # shellcheck shell=bash
-# The startup window: a macOS-style title bar (three dots), the isometric J in ASCII, and a few
+# The startup window: a macOS-style title bar (three dots), the site's SJ monogram in half blocks, and a few
 # facts about the machine. Falls back to a one-line banner on narrow terminals, and to plain
 # ASCII frames when the locale is not UTF-8.
 
-JS_LOGO=(
-'    ___________________   '
-'   /                  /|  '
-'  /                  / |  '
-' /__________________/  |  '
-' |                  |  |  '
-' |________          |  |  '
-'          |         |  |  '
-'    ______|         |  |  '
-'   /     /|         |  |  '
-'  /     / |         |  |  '
-' /_____/  |         |  |  '
-' |     |  |         |  |  '
-' |     |__|         |  |  '
-' |                  |  /  '
-' |                  | /   '
-' |__________________|/    '
-)
+# shellcheck source=logo.sh
+. "${BASH_SOURCE[0]%/*}/logo.sh"
 
-# Which face each stroke belongs to: T the top faces (orange), R the right side, F the front.
+# One text row of the mark: two pixel rows in half blocks, the upper in the foreground and the lower in
+# the background. In ASCII or without colour, the ASCII mark.
+# _js_logo_px <var> <pixel>: the colour of a pixel into <var> (none for the ground); no subshell, as
+# the banner asks this some five hundred times.
+_js_logo_px() {
+  local c=''
+  case $2 in S) c=$JS_F_strong ;; J) c=$JS_F_signalFill ;; t) c=$JS_F_line ;; P) c=$JS_F_muted ;; esac
+  printf -v "$1" '%s' "$c"
+}
+
 _js_logo_line() {
-  local row=$1 line=${JS_LOGO[$1]} out='' i ch face last=''
-  for ((i = 0; i < ${#line}; i++)); do
-    ch=${line:i:1}
-    face=F
-    if [[ $ch == '/' ]]; then
-      ((row >= 13)) && face=R || face=T
-    elif [[ $ch == '_' ]] && ((row == 0 || row == 7)); then
-      face=T
-    elif [[ $ch == '|' ]] && ((i == 23)); then
-      face=R
+  local row=$1
+  if ((!JS_UNICODE || JS_DEPTH == 0)); then
+    local line=${JS_LOGO[$row]}
+    line=${line//#/"$JS_F_strong#"}
+    line=${line//@/"$JS_F_signalFill@"}
+    line=${line//-/"$JS_F_line-"}
+    printf '%s%s' "${line//o/"$JS_F_muted"o}" "$JS_RST"
+    return
+  fi
+  local up=${JS_LOGO_PX[row * 2]} down=${JS_LOGO_PX[row * 2 + 1]} out='' i fa fb
+  for ((i = 0; i < ${#up}; i++)); do
+    _js_logo_px fa "${up:i:1}"
+    _js_logo_px fb "${down:i:1}"
+    if [[ -z $fa && -z $fb ]]; then out+="$JS_RST "
+    elif [[ -z $fa ]]; then out+="$JS_RST$fb▄"
+    elif [[ -z $fb ]]; then out+="$JS_RST$fa▀"
+    elif [[ $fa == "$fb" ]]; then out+="$JS_RST$fa█"
+    else out+="$JS_RST$fa${fb/\[38/\[48}▀"
     fi
-    if [[ $ch != ' ' && $face != "$last" ]]; then
-      case $face in
-        T) out+=$JS_F_signal ;;
-        R) out+=$_js_side ;;
-        F) out+=$JS_F_strong ;;
-      esac
-      last=$face
-    fi
-    out+=$ch
   done
   printf '%s%s' "$out" "$JS_RST"
 }
@@ -109,7 +101,6 @@ js_banner() {
   local cols=${COLUMNS:-$(tput cols 2>/dev/null || echo 80)}
   local G0=${JS_G[0]} G1=${JS_G[1]} G2=${JS_G[2]} G3=${JS_G[3]} H=${JS_G[4]} V=${JS_G[5]} DOT=${JS_G[6]}
   local frame=$JS_F_line
-  [[ $JS_THEME_NOW == night ]] && _js_side=$JS_F_signalShade || _js_side=$JS_F_muted
   _js_facts
   if ((cols < JS_BANNER_MIN_COLS)); then
     printf '%s%s%s %s%sjuansync%s %s%s%s\n' "$JS_F_signal" "${JS_G[10]}" "$JS_RST" "$JS_BOLD" "$JS_F_strong" "$JS_RST" \
