@@ -13,7 +13,7 @@ html[data-astro-transition] *:not(.pp-curl, .pp-shade, .pp-under) {
 /* The page underneath is captured on its own, and a backdrop blur inside it cannot see what it
    blurs, so the nav's scrim would let the text scrolled under it show through. For that page,
    during the turn, the bar is solid paper: what the blur showed, near enough. */
-html[data-astro-transition] .pp-under .pp-nav {
+html[data-astro-transition] .pp-under .pp-nav::before {
   background: var(--pp-ground);
   backdrop-filter: none;
 }
