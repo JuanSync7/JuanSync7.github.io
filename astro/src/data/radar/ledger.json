@@ -1555,6 +1555,203 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-06",
+      "focus": "follow-up",
+      "main": "2026-12-06-ratchet",
+      "search": "2026-12-06-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 24,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 17,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "itsthecsguy/ratchet",
+          "url": "https://github.com/itsthecsguy/ratchet",
+          "what": "A single Rust binary that lints CLAUDE.md, AGENTS.md and SKILL.md files and enforces the rules written in them through the tool-call hooks of nine coding-agent harnesses, with no model in the path.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 448,
+          "lastActivity": "2026-12-02",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "Prose guardrails become typed rules with their source quote, fixtures and a level, checked by the harness before a call runs. That is the agent skills line of the profile and its preference for deterministic checks over prompts.",
+          "verdict": "study",
+          "caution": "One week old with one main author. It fails open unless a rule opts in, its syntax-tree rules are parsed but not yet run, and its shell reader does not follow a wildcard, an earlier cd or an interpreter.",
+          "featured": true
+        },
+        {
+          "repo": "popovicu/onespec",
+          "url": "https://github.com/popovicu/onespec",
+          "what": "An instruction set written once as data in Bazel, from which the reference document, assembler, disassembler, simulators, a SystemVerilog system and conformance tests are all generated.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 21,
+          "lastActivity": "2026-11-30",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "One source for every level of an ISA, a generator for the rest and a test that the copies agree, down to RTL checked in Verilator. It sits on the chip design and RISC-V lines of the profile.",
+          "verdict": "study",
+          "caution": "An early research project, AI-written by its own account, meant for small simple ISAs. 21 stars.",
+          "featured": false
+        },
+        {
+          "repo": "mdwitr0/kb",
+          "url": "https://github.com/mdwitr0/kb",
+          "what": "A Go binary and agent skill that keeps documentation as plain Markdown in Git and teaches coding agents to find, verify and update it, catching drift between docs and code.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 14,
+          "lastActivity": "2026-12-04",
+          "area": "RAG and document ingestion",
+          "fit": 4,
+          "fitWhy": "Documentation drift detection for docs that agents read, with no retrieval layer in between, in the RAG and documentation drift line of the profile.",
+          "verdict": "watch",
+          "caution": "Created two days before this run, one author. How much of its checking runs without an agent is unconfirmed.",
+          "featured": false
+        },
+        {
+          "repo": "JZzzzStudio/CosmicPhantom",
+          "url": "https://github.com/JZzzzStudio/CosmicPhantom",
+          "what": "A local memory engine for agents over MCP that keeps raw events, unconfirmed candidates and confirmed memory apart, and traces every answer back to its source.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 72,
+          "lastActivity": "2026-12-03",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "Memory that takes effect only once confirmed, with versioned corrections and a source on every answer, in the agent memory line of the profile.",
+          "verdict": "watch",
+          "caution": "Three weeks old. The main README is in Chinese with an English one beside it.",
+          "featured": false
+        },
+        {
+          "repo": "svetlovtech/capsa",
+          "url": "https://github.com/svetlovtech/capsa",
+          "what": "A self-hosted memory and knowledge base for agents that stores typed Markdown bundles in a HelixDB graph and serves search by meaning and by words over MCP, with no generation model in the path.",
+          "language": "Go",
+          "license": "Apache-2.0",
+          "stars": 46,
+          "lastActivity": "2026-12-06",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "Knowledge kept as plain typed Markdown that goes in and comes out unchanged, with retrieval measured on a benchmark, in the agent memory line of the profile.",
+          "verdict": "watch",
+          "caution": "No release: its only release was withdrawn when it moved stores. It needs a separate HelixDB server, which has no authentication of its own.",
+          "featured": false
+        },
+        {
+          "repo": "mestrecs/skills",
+          "url": "https://github.com/mestrecs/skills",
+          "what": "Five agent skills for running several coding chats on one repo: a worktree per chat, a test queue, a pull request, review by a different model, a one-at-a-time merge and a cleanup sweep.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 25,
+          "lastActivity": "2026-12-06",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "Multi-agent delivery with isolated worktrees and a reviewer from another model, in the coding-agent line of the profile.",
+          "verdict": "watch",
+          "caution": "Two of the five skills route work to other vendors' coding tools. Small and two weeks old.",
+          "featured": false
+        },
+        {
+          "repo": "abhaymettu/hookc",
+          "url": "https://github.com/abhaymettu/hookc",
+          "what": "A C99 binary that sits in front of a coding agent's tool-call hooks and runs them only when a call could concern them, and shortens build and test output while keeping every failure line.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-06",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "Measured plumbing for hooks in five harnesses, in the coding-agent hooks line of the profile.",
+          "verdict": "watch",
+          "caution": "Two days old, 11 stars. Its timings are the author's own benchmark.",
+          "featured": false
+        },
+        {
+          "repo": "tinjakr/mometal",
+          "url": "https://github.com/tinjakr/mometal",
+          "what": "A local LLM inference engine for Apple Silicon in C++20 and Metal that shares one copy of the weights between the Neural Engine and the GPU, behind OpenAI- and Anthropic-compatible servers.",
+          "language": "Objective-C++",
+          "license": "MIT",
+          "stars": 34,
+          "lastActivity": "2026-12-02",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "A new engine with a written benchmark method against named rivals, in the inference engines line of the profile.",
+          "verdict": "watch",
+          "caution": "Its fastest single-copy mode needs System Integrity Protection turned off. Benchmarks are the author's own, on one machine.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "RunanywhereAI/trnrt",
+          "note": "2026-12-06 follow-up: releases 0.3.0 and 0.4.0 ran three new model families on Trainium2 for the first time, with Qwen3.8-27B in preview, and moved every CI and image install to hash-locked files. Its changelog says the device check of the 0.4.0 commit has not been run."
+        },
+        {
+          "repo": "alexeyw/lot-map",
+          "note": "2026-12-06 follow-up: 0.15.1 closes an outside audit of 0.15.0 with fifteen findings, the first a vulnerability under its security policy, a label that could show part of a web address path or query as its host. 0.15.3 stops keeping folder paths, which usually hold the account name, in its store."
+        },
+        {
+          "repo": "erkamyaman/rust-anything",
+          "note": "2026-12-06 follow-up: releases 5.1.0 and 5.1.1, and GitHub stars rose from about 7,900 to about 14,500 in two weeks. An unreleased fix stops shadow mode writing JSON keys such as email addresses in plain text to its mismatch log."
+        },
+        {
+          "repo": "NVIDIA/SkillEvaluator",
+          "note": "2026-12-06 follow-up: releases 1.3.0, 1.3.1 and 1.4.0 pin the CI bundle scanner, workflow and CLI versions, add an optional digest-pinned runtime for live runs, and evaluate packages that hold only hooks, LSP servers or settings."
+        },
+        {
+          "repo": "NVIDIA/SkillSpector",
+          "note": "2026-12-06 follow-up: patch releases 2.13.8 and 2.13.9. Its changelog lists locked dependencies bumped past published CVEs in pyasn1, cryptography and pyjwt, and past a langgraph advisory."
+        },
+        {
+          "repo": "ddkbs/sketchy",
+          "note": "2026-12-06 follow-up: 0.3.0 adds stages, where objects are placed by how they relate rather than by coordinates, and packs including one for inference hardware with a step-through of tokens, layers and the KV cache."
+        },
+        {
+          "repo": "axelered/papyrus",
+          "note": "2026-12-06 follow-up: 0.6.0 adds a fetch link to its SDKs and rejects private share links in inspect."
+        }
+      ]
     }
   ],
   "catalogue": [
@@ -1805,6 +2002,22 @@
       "area": "Static-site and design tooling for an Astro site",
       "verdict": "study",
       "firstSeen": "2026-12-05"
+    },
+    {
+      "repo": "itsthecsguy/ratchet",
+      "url": "https://github.com/itsthecsguy/ratchet",
+      "what": "A single Rust binary that lints CLAUDE.md, AGENTS.md and SKILL.md files and enforces the rules written in them through the tool-call hooks of nine coding-agent harnesses, with no model in the path.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-06"
+    },
+    {
+      "repo": "popovicu/onespec",
+      "url": "https://github.com/popovicu/onespec",
+      "what": "An instruction set written once as data in Bazel, from which the reference document, assembler, disassembler, simulators, a SystemVerilog system and conformance tests are all generated.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-06"
     }
   ],
   "seen": [
@@ -2079,6 +2292,38 @@
     {
       "repo": "ManuelFontRodriguez/molde",
       "day": "2026-12-05"
+    },
+    {
+      "repo": "itsthecsguy/ratchet",
+      "day": "2026-12-06"
+    },
+    {
+      "repo": "popovicu/onespec",
+      "day": "2026-12-06"
+    },
+    {
+      "repo": "mdwitr0/kb",
+      "day": "2026-12-06"
+    },
+    {
+      "repo": "JZzzzStudio/CosmicPhantom",
+      "day": "2026-12-06"
+    },
+    {
+      "repo": "svetlovtech/capsa",
+      "day": "2026-12-06"
+    },
+    {
+      "repo": "mestrecs/skills",
+      "day": "2026-12-06"
+    },
+    {
+      "repo": "abhaymettu/hookc",
+      "day": "2026-12-06"
+    },
+    {
+      "repo": "tinjakr/mometal",
+      "day": "2026-12-06"
     }
   ],
   "featured": [
@@ -2136,6 +2381,11 @@
       "repo": "jwkim04/tesseract-npu",
       "day": "2026-12-05",
       "id": "2026-12-05-tesseract-npu"
+    },
+    {
+      "repo": "itsthecsguy/ratchet",
+      "day": "2026-12-06",
+      "id": "2026-12-06-ratchet"
     }
   ]
 }
