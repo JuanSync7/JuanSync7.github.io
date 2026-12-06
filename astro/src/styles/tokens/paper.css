@@ -114,8 +114,10 @@
   --pp-tracking-mark: 0.02em;
   --pp-tracking-label: 0.03em;
 
-  /* Page frame */
-  --pp-measure: 1440px;
+  /* Page frame. The page column fills the window up to --pp-measure, so a wide screen (a 27-inch at
+     2560) is used edge to edge and the extra width goes between the parts of a page, not to its
+     sides (Juan, 5 December 2026). Reading text keeps its own measure inside it. */
+  --pp-measure: 2560px;
   --pp-measure-min: 1040px;
   --pp-gutter-max: 120px;
   --pp-pad: var(--hf-space-6);
@@ -164,6 +166,9 @@
   --pp-doc-gap: 56px;
   /* The article's reading measure: 70 to 81 characters a line at the body size (Juan, 18 Nov). */
   --pp-doc-measure: 608px;
+  /* Running text anywhere else on a page: the same 70 to 81 characters, at the text's own size, so a
+     paragraph in a card or a section stays readable when a wide screen widens the column around it. */
+  --pp-text-measure: 60ch;
   /* The home hero's lead. */
   --pp-lead-w: 600px;
   /* Tracker pages: the version rail, the gap beside it, the widest the main panel goes. */
@@ -173,6 +178,9 @@
   /* Notepad furniture: the double margin line, where it and the punched strip sit from the page
      column's edge, and the strip's holes. */
   --pp-margin-line-w: 3px;
+  /* A solid mask layer: placed and sized by a component to keep part of itself (the nav keeps all
+     but the punched strip, so the page's strip shows through it). */
+  --pp-mask-fill: linear-gradient(currentColor, currentColor);
   /* A paper dialog (a sheet of the notepad over the page): its width, the most of the window's
      height it takes, and how dark the page behind it goes. */
   --pp-dialog-w: 680px;
