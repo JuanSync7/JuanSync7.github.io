@@ -1752,6 +1752,174 @@
           "note": "2026-12-06 follow-up: 0.6.0 adds a fetch link to its SDKs and rejects private share links in inspect."
         }
       ]
+    },
+    {
+      "day": "2026-12-07",
+      "focus": "agent skills and playbooks",
+      "main": "2026-12-07-skill-transplant",
+      "search": "2026-12-07-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 11,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 16,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "tonydzi/skill-transplant",
+          "url": "https://github.com/tonydzi/skill-transplant",
+          "what": "One agent skill that takes in a third-party skill without installing it: quarantine, a stdlib scanner, a reading pass with no tools that writes a method card, a native rewrite from that card, and an optional with and without eval.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-01",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "Skill security scanning and skill evaluation in one short, readable skill, with a deterministic scanner whose test suite deletes each rule and checks its fixture then fails. That is the agent skills line of the profile and its preference for deterministic checks.",
+          "verdict": "study",
+          "caution": "Five commits on one day, one star, one author, one week old. The scanner is regex rules and its own author says a clean verdict is not proof of safety. The raw files behind its A/B table are named but not in the repo. Like any installable skill, read every file before it goes into a skills folder.",
+          "featured": true
+        },
+        {
+          "repo": "boscofoulsham/skill-ab-eval",
+          "url": "https://github.com/boscofoulsham/skill-ab-eval",
+          "what": "A command that runs the same tasks in Claude Code or Codex with and without a skill or instruction file, in fresh copies and alternating batches, and reports pass rates with confidence intervals and a significance test.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-03",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "It asks the one question a skill pack rarely answers, whether the skill changes the result, and refuses to call a small or noisy result a win. Skill evaluation is a named line of the profile.",
+          "verdict": "study",
+          "caution": "Four days old with one star. Every number in its README comes from a built-in fake agent, a real logged-in run was not done, and Codex support is written from the docs. Runs use the operator's own agent login and spend real tokens.",
+          "featured": false
+        },
+        {
+          "repo": "skillland-io/skills",
+          "url": "https://github.com/skillland-io/skills",
+          "what": "Three agent skills that validate, fix and build SKILL.md folders with a pinned validator whose every rule quotes the published skill guidance it rests on.",
+          "language": "unconfirmed",
+          "license": "MIT",
+          "stars": 160,
+          "lastActivity": "2026-11-30",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "A deterministic check for skill folders with each rule traced to its source, on the skill evaluation line of the profile.",
+          "verdict": "watch",
+          "caution": "The rules live in a separate npm validator and scores are shown on the vendor's own site. The fix skill edits files. Review it as any installable skill before use.",
+          "featured": false
+        },
+        {
+          "repo": "Adjureee/mcp-bench",
+          "url": "https://github.com/Adjureee/mcp-bench",
+          "what": "A command that starts any stdio MCP server and scores it 0 to 100 with no model, for tool-poisoning text, hidden characters, the tokens its tool descriptions cost each turn, schema gaps and error handling.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 61,
+          "lastActivity": "2026-11-28",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "Deterministic security and cost checks for an MCP server before it is connected, which sits on the MCP and skill security lines of the profile.",
+          "verdict": "watch",
+          "caution": "Made and last pushed on one day, with no release or tag. Its injection checks are patterns, and it runs the server under test as the operator.",
+          "featured": false
+        },
+        {
+          "repo": "sourcesense/souk",
+          "url": "https://github.com/sourcesense/souk",
+          "what": "A project-scoped package manager for Claude Code skills, plugins and rules: a descriptor, a lockfile of digests, and one sync command that rewrites managed copies from git registries.",
+          "language": "Go",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-04",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "An agent registry built on a lockfile and content digests rather than a marketplace, and it never writes outside the project, which suits the profile's agent registries line and low upkeep.",
+          "verdict": "watch",
+          "caution": "One star. A sync overwrites any hand edit to a managed copy by design. A plugin it installs brings its hooks and MCP servers, so each source registry needs the same review as an installed skill.",
+          "featured": false
+        },
+        {
+          "repo": "musbabaff/rulebench",
+          "url": "https://github.com/musbabaff/rulebench",
+          "what": "A linter for CLAUDE.md, AGENTS.md and SKILL.md files plus an A/B bench that runs an agent with and without a rule in separate git worktrees and gives a keep, prune or drop verdict.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-12-02",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Measuring whether an instruction helps is on the skill evaluation line, but its one combined score says less about noise than a plain interval would.",
+          "verdict": "watch",
+          "caution": "Five days old, two stars, a single combined score whose weighting needs reading before its verdict is trusted.",
+          "featured": false
+        },
+        {
+          "repo": "lifetime42/pi-retro",
+          "url": "https://github.com/lifetime42/pi-retro",
+          "what": "An offline improvement loop for the pi coding agent: a proposer reads scrubbed session friction, a separate judge model and an A/B benchmark gate each change, and every adopted or rejected change is a git commit.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 33,
+          "lastActivity": "2026-12-06",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "A feedback loop that keeps rejected ideas in history so they are not proposed again is close to the profile's playbook upkeep, but it is built for one harness.",
+          "verdict": "watch",
+          "caution": "Tied to the pi agent. It edits and commits its own harness files automatically once a change is adopted.",
+          "featured": false
+        },
+        {
+          "repo": "emilmsh/show-your-work",
+          "url": "https://github.com/emilmsh/show-your-work",
+          "what": "A Claude Code plugin that turns every source Claude cites into a link that opens the file in its own program at the cited words.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 14,
+          "lastActivity": "2026-12-07",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "Traceable answers matter to the profile's agent work, but this is a reader-side convenience on Windows and macOS rather than a check.",
+          "verdict": "watch",
+          "caution": "Linux gets PDFs only. Its install notes suggest turning on auto-update from a third-party marketplace, which skips review of each new version.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -2018,6 +2186,22 @@
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2026-12-06"
+    },
+    {
+      "repo": "tonydzi/skill-transplant",
+      "url": "https://github.com/tonydzi/skill-transplant",
+      "what": "One agent skill that takes in a third-party skill without installing it: quarantine, a stdlib scanner, a reading pass with no tools that writes a method card, a native rewrite from that card, and an optional with and without eval.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-07"
+    },
+    {
+      "repo": "boscofoulsham/skill-ab-eval",
+      "url": "https://github.com/boscofoulsham/skill-ab-eval",
+      "what": "A command that runs the same tasks in Claude Code or Codex with and without a skill or instruction file, in fresh copies and alternating batches, and reports pass rates with confidence intervals and a significance test.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-07"
     }
   ],
   "seen": [
@@ -2324,6 +2508,38 @@
     {
       "repo": "tinjakr/mometal",
       "day": "2026-12-06"
+    },
+    {
+      "repo": "tonydzi/skill-transplant",
+      "day": "2026-12-07"
+    },
+    {
+      "repo": "boscofoulsham/skill-ab-eval",
+      "day": "2026-12-07"
+    },
+    {
+      "repo": "skillland-io/skills",
+      "day": "2026-12-07"
+    },
+    {
+      "repo": "Adjureee/mcp-bench",
+      "day": "2026-12-07"
+    },
+    {
+      "repo": "sourcesense/souk",
+      "day": "2026-12-07"
+    },
+    {
+      "repo": "musbabaff/rulebench",
+      "day": "2026-12-07"
+    },
+    {
+      "repo": "lifetime42/pi-retro",
+      "day": "2026-12-07"
+    },
+    {
+      "repo": "emilmsh/show-your-work",
+      "day": "2026-12-07"
     }
   ],
   "featured": [
@@ -2386,6 +2602,11 @@
       "repo": "itsthecsguy/ratchet",
       "day": "2026-12-06",
       "id": "2026-12-06-ratchet"
+    },
+    {
+      "repo": "tonydzi/skill-transplant",
+      "day": "2026-12-07",
+      "id": "2026-12-07-skill-transplant"
     }
   ]
 }
