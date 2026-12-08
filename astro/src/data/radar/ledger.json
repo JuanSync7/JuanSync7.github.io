@@ -1920,6 +1920,174 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-08",
+      "focus": "memory, knowledge graphs and RAG",
+      "main": "2026-12-08-relock",
+      "search": "2026-12-08-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 16,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 17,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "inboxpraveen/relock",
+          "url": "https://github.com/inboxpraveen/relock",
+          "what": "Agent memory of procedures that rewrites the clause that fired, in place, only on trusted evidence such as a typed tool error or a verifier, and only while that memory is recalled. The old version is kept for audit but never retrieved again.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-01",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 5,
+          "fitWhy": "A correction replaces the old rule instead of sitting beside it, and only evidence the harness trusts can make the change. That is the agent memory line of the profile and its preference for deterministic checks over prompts.",
+          "verdict": "study",
+          "caution": "One star, one author, 48 commits in three days. The eight-model study is pre-registered but run by the author against baselines the author wrote, on ten synthetic tool contracts. It needs two trusted failures to learn a correction by default.",
+          "featured": true
+        },
+        {
+          "repo": "gesposito/agent-librarian",
+          "url": "https://github.com/gesposito/agent-librarian",
+          "what": "Memory hygiene for Claude Code: code digests transcripts, grades each note's provenance, checks staleness against git and nominates notes that may disagree, and a reader decides. Every change is logged and can be undone.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 5,
+          "lastActivity": "2026-12-07",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 5,
+          "fitWhy": "Code does the bookkeeping and a reader does the judging, over provenance, contradictions and pruning. That matches the profile's personal knowledge base line and its preference for deterministic kernels.",
+          "verdict": "study",
+          "caution": "Two days old, five stars, one author. Built around the folder layout of one coding agent, and it reads private transcripts and prompt history.",
+          "featured": false
+        },
+        {
+          "repo": "vitorsilverio/pdfsift",
+          "url": "https://github.com/vitorsilverio/pdfsift",
+          "what": "PDF to structured Markdown or JSON for agents, with plain heuristics over the PDF engine of Chrome: no model, no OCR, no network, and an output format frozen at version 1.0.",
+          "language": "Rust",
+          "license": "MIT or Apache-2.0",
+          "stars": 4,
+          "lastActivity": "2026-12-03",
+          "area": "RAG and document ingestion",
+          "fit": 4,
+          "fitWhy": "Document to Markdown conversion with a deterministic pipeline and a published comparison against pdftotext, on the RAG ingestion line of the profile.",
+          "verdict": "study",
+          "caution": "No OCR. Tables with merged cells come out as a code block when the PDF carries no tags. The method notes are in Portuguese.",
+          "featured": false
+        },
+        {
+          "repo": "o-anand/retrieval-bound-abstention",
+          "url": "https://github.com/o-anand/retrieval-bound-abstention",
+          "what": "A pre-registered study, with code, finding that a memory assistant should let its reader decline a question rather than abstain on a score of what the retriever found, plus a small library for that kind of evaluation.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-01",
+          "area": "RAG and document ingestion",
+          "fit": 4,
+          "fitWhy": "Retrieval evaluation with a decision rule fixed in advance and a script that checks every result reproduces exactly, on the retrieval evaluation and memory lines of the profile.",
+          "verdict": "study",
+          "caution": "One commit and one author. The readers are small 3B and 7B models, and the author says stronger ones may change the result.",
+          "featured": false
+        },
+        {
+          "repo": "dwisiswant0/cluede",
+          "url": "https://github.com/dwisiswant0/cluede",
+          "what": "A lossless archive of Claude Code session transcripts, checked by hash before each append, with a redacted full-text index that the agent searches through four MCP tools.",
+          "language": "Go",
+          "license": "Apache-2.0",
+          "stars": 31,
+          "lastActivity": "2026-12-05",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "It keeps raw session history instead of summarising it early, which sits on the agent memory line and next to any pipeline that extracts coding-agent chats.",
+          "verdict": "watch",
+          "caution": "Six commits. It depends on an internal transcript format that changes between releases of the agent.",
+          "featured": false
+        },
+        {
+          "repo": "0xTaoZ/brain-recall",
+          "url": "https://github.com/0xTaoZ/brain-recall",
+          "what": "Shared memory for several coding agents in two layers: a short, reviewed, git-versioned set of rules every agent loads, and a verbatim index of past sessions any agent can search.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 39,
+          "lastActivity": "2026-12-06",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "Reviewed rules kept apart from searchable evidence is close to the profile's personal knowledge base line, but the evidence layer overlaps with cluede and the rules layer with a plain instruction file.",
+          "verdict": "watch",
+          "caution": "Its headline result, 28 of 29 questions answered, comes from one history the author owns. It reads the session files of every agent installed.",
+          "featured": false
+        },
+        {
+          "repo": "TobiasLogic/stratavell",
+          "url": "https://github.com/TobiasLogic/stratavell",
+          "what": "A Go engine that keeps a long agent session in an immutable local journal and builds each model request as a view of it: recent work verbatim, older work summarised in the background, standing instructions pinned.",
+          "language": "Go",
+          "license": "Apache-2.0",
+          "stars": 89,
+          "lastActivity": "2026-11-30",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "Context assembled from a journal rather than rewritten by compaction suits the profile's preference for deterministic plumbing, but it sits under a harness rather than in a knowledge base.",
+          "verdict": "watch",
+          "caution": "A research preview at 0.2.1. By its own account the results come from generated sessions and a simulated prompt cache, and real coding tasks have not been measured.",
+          "featured": false
+        },
+        {
+          "repo": "mcrimi/agent-memory-ledger",
+          "url": "https://github.com/mcrimi/agent-memory-ledger",
+          "what": "A template for one memory shared by several agents: a private git repository of small Markdown files, one fact per file with who said it and when, where a new version replaces the old in history.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-07",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "Plain Markdown in git with provenance and superseded versions is close to the profile's personal knowledge base line, with little code to keep up.",
+          "verdict": "watch",
+          "caution": "Made in one day with three commits. It installs through a script piped to the shell, and a nightly agent sweep writes facts from the day's chats on its own.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -2202,6 +2370,38 @@
       "area": "Agent skills, playbooks and their evaluation",
       "verdict": "study",
       "firstSeen": "2026-12-07"
+    },
+    {
+      "repo": "inboxpraveen/relock",
+      "url": "https://github.com/inboxpraveen/relock",
+      "what": "Agent memory of procedures that rewrites the clause that fired, in place, only on trusted evidence such as a typed tool error or a verifier, and only while that memory is recalled. The old version is kept for audit but never retrieved again.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-08"
+    },
+    {
+      "repo": "gesposito/agent-librarian",
+      "url": "https://github.com/gesposito/agent-librarian",
+      "what": "Memory hygiene for Claude Code: code digests transcripts, grades each note's provenance, checks staleness against git and nominates notes that may disagree, and a reader decides. Every change is logged and can be undone.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-08"
+    },
+    {
+      "repo": "vitorsilverio/pdfsift",
+      "url": "https://github.com/vitorsilverio/pdfsift",
+      "what": "PDF to structured Markdown or JSON for agents, with plain heuristics over the PDF engine of Chrome: no model, no OCR, no network, and an output format frozen at version 1.0.",
+      "area": "RAG and document ingestion",
+      "verdict": "study",
+      "firstSeen": "2026-12-08"
+    },
+    {
+      "repo": "o-anand/retrieval-bound-abstention",
+      "url": "https://github.com/o-anand/retrieval-bound-abstention",
+      "what": "A pre-registered study, with code, finding that a memory assistant should let its reader decline a question rather than abstain on a score of what the retriever found, plus a small library for that kind of evaluation.",
+      "area": "RAG and document ingestion",
+      "verdict": "study",
+      "firstSeen": "2026-12-08"
     }
   ],
   "seen": [
@@ -2540,6 +2740,38 @@
     {
       "repo": "emilmsh/show-your-work",
       "day": "2026-12-07"
+    },
+    {
+      "repo": "inboxpraveen/relock",
+      "day": "2026-12-08"
+    },
+    {
+      "repo": "gesposito/agent-librarian",
+      "day": "2026-12-08"
+    },
+    {
+      "repo": "vitorsilverio/pdfsift",
+      "day": "2026-12-08"
+    },
+    {
+      "repo": "o-anand/retrieval-bound-abstention",
+      "day": "2026-12-08"
+    },
+    {
+      "repo": "dwisiswant0/cluede",
+      "day": "2026-12-08"
+    },
+    {
+      "repo": "0xTaoZ/brain-recall",
+      "day": "2026-12-08"
+    },
+    {
+      "repo": "TobiasLogic/stratavell",
+      "day": "2026-12-08"
+    },
+    {
+      "repo": "mcrimi/agent-memory-ledger",
+      "day": "2026-12-08"
     }
   ],
   "featured": [
@@ -2607,6 +2839,11 @@
       "repo": "tonydzi/skill-transplant",
       "day": "2026-12-07",
       "id": "2026-12-07-skill-transplant"
+    },
+    {
+      "repo": "inboxpraveen/relock",
+      "day": "2026-12-08",
+      "id": "2026-12-08-relock"
     }
   ]
 }
