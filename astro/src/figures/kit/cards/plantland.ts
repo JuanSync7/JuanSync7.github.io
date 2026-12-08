@@ -7,11 +7,12 @@ import type { Sketch, V3 } from '../drawing/monoline';
 /** Where the road meets the fence: the fence leaves a gap for it here. */
 export const GATE = { z: 15, half: 1.1 } as const;
 
-function tree(k: Sketch, name: string, [x, , z]: V3, s: number): void {
-  k.object(name, () => {
-    k.cyl(x, 0, z, 0.16 * s, 1.1 * s, { n: 6, tier: 'soft' });
-    k.cyl(x, 1.1 * s, z, 1.05 * s, 1.5 * s, { r2: 0.6 * s, n: 10 });
-    k.cyl(x, 2.6 * s, z, 0.75 * s, 1.5 * s, { r2: 0.05, n: 10 });
+/** A tree, drawn about its foot as a moving part: the game sways it in the breeze. */
+function tree(k: Sketch, name: string, at: V3, s: number): void {
+  k.moving(name, at, () => {
+    k.cyl(0, 0, 0, 0.16 * s, 1.1 * s, { n: 6, tier: 'soft' });
+    k.cyl(0, 1.1 * s, 0, 1.05 * s, 1.5 * s, { r2: 0.6 * s, n: 10 });
+    k.cyl(0, 2.6 * s, 0, 0.75 * s, 1.5 * s, { r2: 0.05, n: 10 });
   });
 }
 
@@ -45,6 +46,36 @@ function pylon(k: Sketch, name: string, [x, , z]: V3): void {
       'soft',
     );
   });
+}
+
+/** The two lanes of the road, each from the gate's barrier out to the edge of the picture, as the
+ *  way a car drives them: the near lane in, the far lane out. */
+export function lanes(fence: number): [V3, V3][] {
+  const from = Math.sqrt(fence * fence - GATE.z * GATE.z) - 1.5 + 5;
+  return [
+    [
+      [50, 0.3, GATE.z - GATE.half / 2],
+      [from, 0.3, GATE.z - GATE.half / 2],
+    ],
+    [
+      [from, 0.3, GATE.z + GATE.half / 2],
+      [50, 0.3, GATE.z + GATE.half / 2],
+    ],
+  ];
+}
+
+/** Where people walk outside the fence: from the car park, along the road's edge, to the gatehouse. */
+export function landWalks(fence: number): V3[][] {
+  const from = Math.sqrt(fence * fence - GATE.z * GATE.z) - 1.5;
+  const [near, far] = [GATE.z - GATE.half, GATE.z + GATE.half];
+  return [
+    [
+      [from + 15, 0, far + 0.7],
+      [from + 6, 0, far + 0.7],
+      [from + 5.6, 0, near - 0.2],
+      [from + 5.6, 0, near - 1.6],
+    ],
+  ];
 }
 
 /** The road runs out along +x from the gate, so it draws down and to the right as isometric roads do. */

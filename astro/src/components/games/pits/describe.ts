@@ -5,12 +5,18 @@ const SUIT_SIGN = { S: '♠', H: '♥', D: '♦', C: '♣' } as const;
 
 export const cardText = (c: { rank: string; suit: keyof typeof SUIT_SIGN }): string => `${c.rank}${SUIT_SIGN[c.suit]}`;
 
+/** The letter a shared core goes by (`mid-0` is A), or null for a player's core. */
+export function sharedLetter(id?: string): string | null {
+  const n = /^mid-(\d)$/.exec(id ?? '')?.[1];
+  return n === undefined ? null : ('ABCD'[Number(n)] ?? n);
+}
+
 /** Names for the people and pits in a log line, from one seat's point of view. */
 export function namer(seats: readonly SeatView[], you: string) {
   const who = (id?: string): string => (id === you ? 'You' : (seats.find((s) => s.id === id)?.name ?? 'Someone'));
   const pit = (id?: string): string => {
-    if (id === 'mid-0') return 'the left shared core';
-    if (id === 'mid-1') return 'the right shared core';
+    const letter = sharedLetter(id);
+    if (letter) return `shared core ${letter}`;
     return id === you ? 'your core' : `${who(id)}'s core`;
   };
   return { who, pit };
@@ -33,7 +39,7 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
     case 'out':
       return `${target} ${e.target === you ? 'are' : 'is'} out of lives. ${e.target === you ? 'Your' : 'Their'} reactor is wasted.`;
     case 'shuffle':
-      return `The cleared cards were shuffled back in: ${e.total} to draw.`;
+      return `Reshuffle: every cleared card went back in with the rest of the pile, ${e.total} to draw.`;
     case 'reset':
       return 'Every card was on the table, so the cores were swept back into the deck.';
     case 'chain':

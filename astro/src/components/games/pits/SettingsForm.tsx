@@ -22,13 +22,23 @@ function Stepper({ label, value, range: [lo, hi], onChange }: StepProps) {
       <span>{label}</span>
       <div className="pits-stepper">
         {onChange && (
-          <button type="button" onClick={() => onChange(value - 1)} disabled={value <= lo} aria-label={`Fewer ${label.toLowerCase()}`}>
+          <button
+            type="button"
+            onClick={() => onChange(value - 1)}
+            disabled={value <= lo}
+            aria-label={`Fewer ${label.toLowerCase()}`}
+          >
             −
           </button>
         )}
         <output>{value}</output>
         {onChange && (
-          <button type="button" onClick={() => onChange(value + 1)} disabled={value >= hi} aria-label={`More ${label.toLowerCase()}`}>
+          <button
+            type="button"
+            onClick={() => onChange(value + 1)}
+            disabled={value >= hi}
+            aria-label={`More ${label.toLowerCase()}`}
+          >
             +
           </button>
         )}
@@ -50,7 +60,13 @@ function Pick<T extends string>({ label, value, options, onChange }: PickProps<T
       <span>{label}</span>
       <div className="pits-pick" role="group" aria-label={label}>
         {options.map((o) => (
-          <button key={o.value} type="button" aria-pressed={o.value === value} disabled={!onChange} onClick={() => onChange?.(o.value)}>
+          <button
+            key={o.value}
+            type="button"
+            aria-pressed={o.value === value}
+            disabled={!onChange}
+            onClick={() => onChange?.(o.value)}
+          >
             {o.label}
           </button>
         ))}
@@ -59,15 +75,34 @@ function Pick<T extends string>({ label, value, options, onChange }: PickProps<T
   );
 }
 
-/** The host's rules for the room: seats, lives, decks, how the shoe reshuffles, aces, the ending and the two clocks. */
+const CARDS = { short: ' left', long: 'cards left to draw', zero: 'Random' } as const;
+
+/** The host's rules for the room: seats, lives, decks, shared reactors, how the shoe reshuffles and
+ *  where its cut card sits, aces, the ending and the two clocks. */
 export default function SettingsForm({ settings, seated, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
   return (
     <div className="pits-settings">
-      <Stepper label="Players" value={settings.maxPlayers} range={[Math.max(LIMITS.players[0], seated), LIMITS.players[1]]} onChange={set && ((v) => set({ maxPlayers: v }))} />
+      <Stepper
+        label="Players"
+        value={settings.maxPlayers}
+        range={[Math.max(LIMITS.players[0], seated), LIMITS.players[1]]}
+        onChange={set && ((v) => set({ maxPlayers: v }))}
+      />
       <Stepper label="Lives" value={settings.lives} range={LIMITS.lives} onChange={set && ((v) => set({ lives: v }))} />
-      <Stepper label="Decks" value={settings.decks} range={[floor, LIMITS.decks[1]]} onChange={set && ((v) => set({ decks: v }))} />
+      <Stepper
+        label="Decks"
+        value={settings.decks}
+        range={[floor, LIMITS.decks[1]]}
+        onChange={set && ((v) => set({ decks: v }))}
+      />
+      <Stepper
+        label="Shared reactors"
+        value={settings.shared}
+        range={LIMITS.shared}
+        onChange={set && ((v) => set({ shared: v }))}
+      />
       <Pick<ShoeMode>
         label="Reshuffle"
         value={settings.shoe}
@@ -77,6 +112,16 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         ]}
         onChange={set && ((v) => set({ shoe: v }))}
       />
+      {settings.shoe === 'cut' && (
+        <TimerSetting
+          label="Cut card"
+          value={settings.cutAt}
+          presets={LIMITS.cuts}
+          range={LIMITS.cutRange}
+          unit={CARDS}
+          onChange={set && ((v) => set({ cutAt: v }))}
+        />
+      )}
       <Pick
         label="Aces"
         value={settings.aceHigh ? 'high' : 'low'}
@@ -95,12 +140,31 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         ]}
         onChange={set && ((v) => set({ end: v }))}
       />
-      <TimerSetting label="Turn timer" value={settings.turnSeconds} presets={LIMITS.timers} range={LIMITS.timerRange} onChange={set && ((v) => set({ turnSeconds: v }))} />
-      <TimerSetting label="Time to react" value={settings.reactSeconds} presets={LIMITS.reactions} range={LIMITS.reactRange} onChange={set && ((v) => set({ reactSeconds: v }))} />
+      <TimerSetting
+        label="Turn timer"
+        value={settings.turnSeconds}
+        presets={LIMITS.timers}
+        range={LIMITS.timerRange}
+        onChange={set && ((v) => set({ turnSeconds: v }))}
+      />
+      <TimerSetting
+        label="Time to react"
+        value={settings.reactSeconds}
+        presets={LIMITS.reactions}
+        range={LIMITS.reactRange}
+        onChange={set && ((v) => set({ reactSeconds: v }))}
+      />
       <p className="pits-note">
         {settings.decks * 52} cards in the shoe. {floor > 1 ? 'Seven or more players need two decks. ' : ''}
-        {settings.shoe === 'cut' ? 'The cut card sits somewhere in the last third, so nobody can count to the end.' : 'Cleared cards only come back when the draw pile is empty.'}
-        {settings.turnSeconds ? ` When a player's ${settings.turnSeconds} seconds run out, the table plays a random card for them.` : ''}
+        {settings.shoe !== 'cut'
+          ? 'Cleared cards only come back when the draw pile is empty.'
+          : settings.cutAt
+            ? `The shoe reshuffles when ${settings.cutAt} cards are left to draw (or half the pile, if that is fewer).`
+            : 'The cut card sits somewhere in the last 15 to 30% of the pile, so nobody can count to the end.'}
+        {' Every reshuffle takes all the cleared cards and the rest of the pile and shuffles them together.'}
+        {settings.turnSeconds
+          ? ` When a player's ${settings.turnSeconds} seconds run out, the table plays a random card for them.`
+          : ''}
       </p>
     </div>
   );
