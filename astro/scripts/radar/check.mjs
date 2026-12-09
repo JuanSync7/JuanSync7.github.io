@@ -22,7 +22,7 @@ import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readRegistry } from '../lessons/taxonomy.mjs';
 import { SCHEMA, publicLedger } from './ledger.mjs';
-import { crossCheck, isRecord, parseSiteFile } from './rules.mjs';
+import { crossCheck, isRecord, parseSiteFile, readScenes } from './rules.mjs';
 
 /** The last day a write-up was published at its old address. */
 export const LAST_OLD_DAY = '2026-12-02';
@@ -59,12 +59,13 @@ function checkLegacy(legacy, pieces) {
 /** -> the pieces by id and the ledger of a sound radar; throws on the first thing that is not. */
 async function readSite(site) {
   const registry = await readRegistry(join(site, 'src', 'config', 'lesson-taxonomy.json'));
+  const scenes = await readScenes(site);
   const folder = join(site, 'src', 'content', 'radar');
   const pieces = new Map();
   for (const name of (await readdir(folder)).sort()) {
     if (!name.endsWith('.md')) throw new Error('src/content/radar holds a file that is not a piece');
     const id = basename(name, '.md');
-    pieces.set(id, parseSiteFile(await text(join(folder, name)), id, registry).data);
+    pieces.set(id, parseSiteFile(await text(join(folder, name)), id, registry, scenes).data);
   }
   if (!pieces.size) throw new Error('No radar piece checked');
   const held = await text(join(site, 'src', 'data', 'radar', 'ledger.json'));

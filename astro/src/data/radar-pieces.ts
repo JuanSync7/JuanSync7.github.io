@@ -21,7 +21,7 @@ export async function radarEntry(id: string): Promise<RadarEntry | undefined> {
 
 export function radarMeta(entry: RadarEntry): RadarPieceMeta {
   const { kind, day, title, summary, category, tags, repo, verdict, figure } = entry.data;
-  return { id: entry.slug, kind, day, title, summary, category, tags, ...(repo && { repo }), ...(verdict && { verdict }), figure };
+  return { id: entry.slug, kind, day, title, summary, category, tags, ...(repo && { repo }), ...(verdict && { verdict }), ...(figure && { figure }) };
 }
 
 /** The compact index of every piece, in the order of radarEntries: what the radar page ships to its island. */

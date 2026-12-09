@@ -4,19 +4,28 @@
  * (check.mjs) judges the written files with the same rules, with no vault. A refusal names a piece and a
  * field, never the text it stopped.
  */
+import { readdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import { validateClassification } from '../lessons/taxonomy.mjs';
 
 export const KINDS = ['main', 'search', 'sub'];
 export const VERDICTS = ['use', 'study', 'watch', 'skip'];
-/** The six card scenes of the experience-icon figure; a search report always takes SEARCH_FIGURE. */
-export const FIGURES = ['adoption', 'knowledge', 'measurement', 'agents', 'platform', 'visibility'];
-export const SEARCH_FIGURE = 'visibility';
+/** A main piece's figure is its own hidden-line scene, named by the piece's id: the file
+ *  src/figures/kit/radar/<id>.ts (the owner's ruling of 9 December 2026, a fresh scene each day). A main
+ *  piece of a day before OWN_SCENE_FROM may still name one of the six shared scenes of the experience-icon
+ *  figure that pieces used before, until it is given its own. A search report and a further article have no
+ *  figure: the site shows none for them. */
+export const LEGACY_FIGURES = ['adoption', 'knowledge', 'measurement', 'agents', 'platform', 'visibility'];
+export const OWN_SCENE_FROM = '2026-12-09';
+export const SCENES = ['src', 'figures', 'kit', 'radar'];
 export const STATUSES = ['draft', 'published', 'withdrawn'];
 /** The first frontmatter line of a file the sync wrote: it replaces no file without it. */
 export const SYNCED = '# Written by scripts/radar/sync.mjs from its source note: change the note, not this file.';
 /** What reaches the site file, in order. id is the file name, status the selection. */
 export const EMITTED = ['title', 'summary', 'date', 'day', 'kind', 'category', 'tags', 'repo', 'verdict', 'figure'];
 const REPO_FIELDS = ['repo', 'verdict'];
+/** The fields a piece of each kind may leave out. */
+export const OPTIONAL = { main: [], search: [...REPO_FIELDS, 'figure'], sub: ['figure'] };
 
 export const FENCE = '```';
 export const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
@@ -64,8 +73,32 @@ export function strictJson(text) {
   return data;
 }
 
+/** The ids of the radar scenes the site holds: each file of src/figures/kit/radar named by a piece id.
+ *  hidden-line:check holds every one to be listed in that folder's list.ts, so the build bakes it. */
+export async function readScenes(site) {
+  let names = [];
+  try { names = await readdir(join(site, ...SCENES)); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+  return new Set(names.filter((name) => name.endsWith('.ts')).map((name) => name.slice(0, -3)).filter((id) => PIECE_ID.test(id)));
+}
+
+/** What a piece's figure must be: see LEGACY_FIGURES. scenes: readScenes. */
+function checkFigure(data, id, scenes) {
+  if (data.kind !== 'main') {
+    if ('figure' in data) throw new Error(id + ': only a main piece has a figure');
+    return;
+  }
+  if (!('figure' in data)) throw new Error(id + ': missing figure');
+  if (data.figure === id) {
+    if (!scenes.has(id)) throw new Error(id + ': its figure names no scene in src/figures/kit/radar');
+    return;
+  }
+  if (!LEGACY_FIGURES.includes(data.figure)) throw new Error(id + ': unknown figure');
+  if (data.day >= OWN_SCENE_FROM) throw new Error(id + ': a main piece from ' + OWN_SCENE_FROM + ' on has its own scene as its figure');
+}
+
 /** The fields of one piece, as the note's record gives them or as the site file holds them. */
-export function checkFields(data, id, registry) {
+export function checkFields(data, id, registry, scenes) {
   const search = data.kind === 'search';
   for (const key of ['title', 'summary']) {
     const wrong = plain(data[key]);
@@ -79,8 +112,7 @@ export function checkFields(data, id, registry) {
   if (search && REPO_FIELDS.some((key) => key in data)) throw new Error(id + ': a search report names no repo and no verdict');
   if (!search && (typeof data.repo !== 'string' || !REPO.test(data.repo))) throw new Error(id + ': repo is not owner/name');
   if (!search && !VERDICTS.includes(data.verdict)) throw new Error(id + ': unknown verdict');
-  if (!FIGURES.includes(data.figure)) throw new Error(id + ': unknown figure');
-  if (search && data.figure !== SEARCH_FIGURE) throw new Error(id + ': a search report takes the figure ' + SEARCH_FIGURE);
+  checkFigure(data, id, scenes);
 }
 
 // A code fence as CommonMark reads one: up to three spaces, then three or more backticks or tildes.
@@ -170,7 +202,7 @@ export function render({ data, body }) {
 }
 
 /** A file of src/content/radar back into its fields and body; it must be exactly what render writes. */
-export function parseSiteFile(text, id, registry) {
+export function parseSiteFile(text, id, registry, scenes) {
   const lines = text.split('\n');
   if (lines[0] !== '---' || lines[1] !== SYNCED) throw new Error(id + ': the site file was not written by the sync');
   const end = lines.indexOf('---', 2);
@@ -183,9 +215,9 @@ export function parseSiteFile(text, id, registry) {
     try { data[key] = JSON.parse(line.slice(cut + 2)); }
     catch { throw new Error(id + ': a front-matter value that is not JSON'); }
   }
-  for (const key of EMITTED) if (!(key in data) && !REPO_FIELDS.includes(key)) throw new Error(id + ': missing ' + key);
+  for (const key of EMITTED) if (!(key in data) && !Object.values(OPTIONAL).flat().includes(key)) throw new Error(id + ': missing ' + key);
   if (data.date !== data.day) throw new Error(id + ': the date is not the day');
-  checkFields(data, id, registry);
+  checkFields(data, id, registry, scenes);
   const body = lines.slice(end + 2, -1).join('\n');
   checkBody(body, id);
   // The sync drops the blank lines at either end of a body, so a file that keeps one was changed by hand.

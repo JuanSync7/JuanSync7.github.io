@@ -1,5 +1,4 @@
 import {
-  RADAR_FIGURES,
   RADAR_KINDS,
   isRadarVerdict,
   radarSearchSummary,
@@ -31,7 +30,7 @@ function isPiece(v: unknown): v is RadarPieceMeta {
     Array.isArray(v.tags) &&
     v.tags.every(isText) &&
     oneOf(RADAR_KINDS, v.kind) &&
-    oneOf(RADAR_FIGURES, v.figure) &&
+    (v.figure === undefined || isText(v.figure)) &&
     (v.repo === undefined || isText(v.repo)) &&
     (v.verdict === undefined || isRadarVerdict(v.verdict))
   );

@@ -41,7 +41,7 @@ export default function RadarCard({ piece, labels, figure = 'live', level = 2, c
         </span>
       </a>
       {children}
-      {figure === 'none' ? null : <RadarFigure kind={piece.figure} still={figure === 'still'} />}
+      {figure === 'none' || piece.figure === undefined ? null : <RadarFigure scene={piece.figure} still={figure === 'still'} />}
     </article>
   );
 }

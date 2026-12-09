@@ -1,9 +1,11 @@
 import type { Drawing } from './drawing/monodraw';
 import type { Sketch } from './drawing/monoline';
 import { SMALL } from './hiddenscenes';
+import type { Small } from './hiddenshared';
 import type { Frame } from './hiddenview';
 import { labRoom } from './labroom';
 import { LAB_FRAME } from './labshell';
+import { RADAR_SCENES } from './radar';
 
 /** Every hidden-line scene on the site, in one place: what builds it, the box its camera frames,
  *  the figure that shows it and the sizes it is shown at. The build bakes each one
@@ -29,24 +31,23 @@ export interface HiddenScene {
 }
 
 /** A small scene is drawn in a card: about 260 device pixels across on a narrow desktop window, up
- *  to about 1400 on a phone at three times the pixels. */
+ *  to about 1400 on a phone at three times the pixels. A radar card's figure slot is held to the same
+ *  260 (`--pp-radar-figure-w`). */
 const CARD = [260, 1400] as const;
 
-export const HIDDEN: Record<string, HiddenScene> = {
-  ...Object.fromEntries(
-    Object.entries(SMALL).map(([id, s]) => [
+/** Small scenes as the figure `figure` shows them, one card each. */
+const cards = (scenes: Readonly<Record<string, Small>>, figure: string): Record<string, HiddenScene> =>
+  Object.fromEntries(
+    Object.entries(scenes).map(([id, s]) => [
       id,
-      {
-        build: (k: Sketch) => s.build(k),
-        frame: s.frame,
-        figure: 'experience-icon',
-        plates: true,
-        px: CARD,
-        move: s.move,
-        cycle: 24,
-      },
+      { build: (k: Sketch) => s.build(k), frame: s.frame, figure, plates: true, px: CARD, move: s.move, cycle: 24 },
     ]),
-  ),
+  );
+
+export const HIDDEN: Record<string, HiddenScene> = {
+  ...cards(SMALL, 'experience-icon'),
+  // Each repo radar article's own scene (kit/radar/), keyed by its piece id.
+  ...cards(RADAR_SCENES, 'radar-scene'),
   // The lab hero (figures/lab-room.ts): 28,000 line segments. It moves in its figure, not here.
   'lab-room': { build: labRoom, frame: LAB_FRAME, figure: 'lab-room', plates: false, px: [700, 3000] },
 };

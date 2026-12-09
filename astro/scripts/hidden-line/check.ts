@@ -5,9 +5,11 @@
 //   npm run hidden-line:check
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { HIDDEN } from '../../src/figures/kit/hiddenline';
 import { shipScene } from '../../src/figures/kit/hiddenship';
+import { RADAR_LISTED } from '../../src/figures/kit/radar';
+import { radarIssues } from './radar';
 import { sourceIssues, type Files } from './source';
 
 const SRC = fileURLToPath(new URL('../../src/', import.meta.url));
@@ -38,4 +40,15 @@ console.log(
   `hidden-line: ${source.length ? 'FAILED' : 'ok'} - build mechanics (registry, baked numbers, camera, no lights or second pen)`,
 );
 for (const f of source) console.log(`    ${f}`);
+// Every scene file in kit/radar/, by its own default export, against what list.ts lists.
+const RADAR = join(SRC, 'figures', 'kit', 'radar');
+const radarFiles = new Map<string, unknown>();
+for (const name of readdirSync(RADAR).sort())
+  radarFiles.set(name, ((await import(pathToFileURL(join(RADAR, name)).href)) as { default?: unknown }).default);
+const radar = radarIssues(radarFiles, RADAR_LISTED);
+bad += radar.length;
+console.log(
+  `hidden-line: ${radar.length ? 'FAILED' : 'ok'} - radar scenes (${RADAR_LISTED.length} listed, each its file's own)`,
+);
+for (const f of radar) console.log(`    ${f}`);
 process.exit(bad ? 1 : 0);

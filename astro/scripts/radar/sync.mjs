@@ -22,19 +22,18 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { readRegistry } from '../lessons/taxonomy.mjs';
 import { SCHEMA, publicLedger } from './ledger.mjs';
-import { EMITTED, FENCE, STATUSES, SYNCED, checkBody, checkFields, crossCheck, isRecord, render, strictJson } from './rules.mjs';
+import { EMITTED, FENCE, OPTIONAL, STATUSES, SYNCED, checkBody, checkFields, crossCheck, isRecord, readScenes, render, strictJson } from './rules.mjs';
 
 export const MARKER = FENCE + 'json radar-public';
 export const BODY = '%% piece-body %%';
 export const PRIVATE = '%% piece-private %%';
 export const FIELDS = ['id', 'kind', 'day', 'title', 'summary', 'category', 'tags', 'repo', 'verdict', 'figure', 'status'];
-const OPTIONAL = ['repo', 'verdict'];
 export const PIECES = ['src', 'content', 'radar'];
 export const LEDGER = ['src', 'data', 'radar', 'ledger.json'];
 const NOTES = ['Site', 'Radar'];
 const FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-function parsePiece(source, id, registry) {
+function parsePiece(source, id, registry, scenes) {
   if (!FILE.test(id)) throw new Error('Invalid piece file name: ' + id);
   const lines = source.split('\n');
   const at = (marker) => lines.flatMap((line, i) => (line === marker ? [i] : []));
@@ -51,10 +50,10 @@ function parsePiece(source, id, registry) {
   catch (error) { throw new Error(id + (error.message.includes('twice') ? ': the public record gives a field twice' : ': the public record is not JSON')); }
   if (!isRecord(record)) throw new Error(id + ': expected an object');
   if (Object.keys(record).some((key) => !FIELDS.includes(key))) throw new Error(id + ': unknown public field');
-  for (const key of FIELDS) if (!(key in record) && !(OPTIONAL.includes(key) && record.kind === 'search')) throw new Error(id + ': missing ' + key);
+  for (const key of FIELDS) if (!(key in record) && !(Object.hasOwn(OPTIONAL, record.kind) ? OPTIONAL[record.kind] : []).includes(key)) throw new Error(id + ': missing ' + key);
   if (record.id !== id) throw new Error(id + ': the id is not the file name');
   if (!STATUSES.includes(record.status)) throw new Error(id + ': unknown status');
-  checkFields(record, id, registry);
+  checkFields(record, id, registry, scenes);
   const body = lines.slice(bodies[0] + 1, privates[0]);
   while (body.length && !body[0].trim()) body.shift();
   while (body.length && !body[body.length - 1].trim()) body.pop();
@@ -107,6 +106,7 @@ export async function synchronize(read, vault, site, write) {
   if (await existing(join(site, 'src', 'config', 'lesson-taxonomy.json')) !== await regularText(registryPath)) {
     throw new Error('The site copy of the taxonomy differs from the vault: run lessons:sync first');
   }
+  const scenes = await readScenes(site);
   const source = join(vault, ...NOTES);
   const target = join(site, ...PIECES);
   if (!(await lstat(source)).isDirectory()) throw new Error('Expected a piece directory: ' + source);
@@ -114,7 +114,7 @@ export async function synchronize(read, vault, site, write) {
   const skipped = [];
   for (const name of (await readdir(source)).filter((file) => file.endsWith('.md') && file !== 'README.md').sort()) {
     const id = basename(name, '.md');
-    const piece = parsePiece(await regularText(join(source, name)), id, registry);
+    const piece = parsePiece(await regularText(join(source, name)), id, registry, scenes);
     if (piece.status === 'published') selected.set(id, piece);
     else skipped.push(id);
   }

@@ -12,15 +12,16 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { LEGACY, OLD_PLACES, checkSite, distProblems, main as check } from './check.mjs';
 import { SCHEMA, publicLedger } from './ledger.mjs';
-import { FENCE, SYNCED, checkBody } from './rules.mjs';
+import { FENCE, OWN_SCENE_FROM, SCENES, SYNCED, checkBody } from './rules.mjs';
 import { BODY, LEDGER, MARKER, PIECES, PRIVATE, fromVault, synchronize } from './sync.mjs';
 
-const [D1, D2] = ['2026-11-21', '2026-12-03'];
+// D1 is before the ruling that gives every main piece its own scene, D2 after it.
+const [D1, D2] = ['2026-11-21', '2026-12-10'];
 const SECRET = 'Made from a private experiment note';
 const shared = { category: 'software-engineering', tags: ['testing'], status: 'published' };
 const main = { id: D1 + '-weld', kind: 'main', day: D1, title: 'Weld: joins two plates', summary: 'Weld joins two plates with one bead.', ...shared, repo: 'acme/weld', verdict: 'study', figure: 'platform' };
-const later = { ...main, id: D2 + '-rivet', day: D2, title: 'Rivet', summary: 'Rivet fixes a plate.', repo: 'acme/rivet', verdict: 'watch' };
-const search = { id: D2 + '-search', kind: 'search', day: D2, title: 'What the search found', summary: 'Two sources gave three candidates.', ...shared, figure: 'visibility' };
+const later = { ...main, id: D2 + '-rivet', day: D2, title: 'Rivet', summary: 'Rivet fixes a plate.', repo: 'acme/rivet', verdict: 'watch', figure: D2 + '-rivet' };
+const search = { id: D2 + '-search', kind: 'search', day: D2, title: 'What the search found', summary: 'Two sources gave three candidates.', ...shared };
 const body = ['Read the [project](https://example.org/acme/weld) first.', '', '## How it works', '', FENCE, 'import x from "y"; const a = { b: 1 };', FENCE, '', 'Use `{braces}` and `<tags>` in code only.'].join('\n');
 const note = (record = main, text = body, tail = SECRET) => ['---', 'status: draft', '---', SECRET, MARKER, JSON.stringify(record), FENCE, '', BODY, '', text, '', PRIVATE, tail, ''].join('\n');
 
@@ -57,6 +58,7 @@ export async function selftest() {
   const source = join(vault, 'Site', 'Radar');
   const target = join(site, ...PIECES);
   const ledgerPath = join(site, ...LEDGER);
+  const sceneFile = join(site, ...SCENES, later.id + '.ts');
   const put = (text, id = main.id) => writeFile(join(source, id + '.md'), text);
   const out = (id = main.id) => readFile(join(target, id + '.md'), 'utf8');
   let given = ledgerOf();
@@ -68,7 +70,9 @@ export async function selftest() {
     return true;
   };
   try {
-    for (const dir of [source, join(site, 'src', 'config'), join(site, 'src', 'data')]) await mkdir(dir, { recursive: true });
+    for (const dir of [source, join(site, 'src', 'config'), join(site, 'src', 'data'), join(site, ...SCENES)]) await mkdir(dir, { recursive: true });
+    assert.ok(D1 < OWN_SCENE_FROM && OWN_SCENE_FROM <= D2, 'the two days fall either side of the ruling');
+    await writeFile(sceneFile, 'export default {};\n');
     const registryText = await readFile(new URL('../../src/config/lesson-taxonomy.json', import.meta.url), 'utf8');
     await writeFile(join(vault, 'Site', 'lesson-taxonomy.json'), registryText);
     await writeFile(join(site, 'src', 'config', 'lesson-taxonomy.json'), registryText);
@@ -112,12 +116,12 @@ export async function selftest() {
     // The sync deletes nothing: a piece the vault withdrew, or never had, is removed in a reviewed change.
     await writeFile(join(target, D1 + '-stray.md'), first);
     await assert.rejects(run(false), /not a piece of the vault/);
-    await put(note({ ...main, id: D1 + '-stray', kind: 'sub', status: 'withdrawn' }), D1 + '-stray');
+    await put(note({ ...main, id: D1 + '-stray', kind: 'sub', figure: undefined, status: 'withdrawn' }), D1 + '-stray');
     assert.deepEqual(await run(false).catch((error) => error.message), D1 + '-stray: not published in the vault but present on the site; remove it there in a reviewed change');
     await rm(join(target, D1 + '-stray.md'));
     assert.deepEqual((await run(false)).skipped, [D1 + '-stray']);
     // One bad note refuses the whole batch, a draft included, and nothing is written.
-    await put(note({ ...main, id: D1 + '-stray', kind: 'sub', status: 'draft', title: 7 }), D1 + '-stray');
+    await put(note({ ...main, id: D1 + '-stray', kind: 'sub', figure: undefined, status: 'draft', title: 7 }), D1 + '-stray');
     await put(note(main, body.replace('first', 'second')));
     await assert.rejects(run(true), /stray: title is not text/);
     assert.equal(await out(), first, 'a refused batch writes nothing');
@@ -142,6 +146,8 @@ export async function selftest() {
       'repo that is a link': [note({ ...main, repo: 'https://github.com/acme/weld' }), 'repo is not owner/name'],
       'unknown verdict': [note({ ...main, verdict: 'adopt' }), 'unknown verdict'],
       'unknown figure': [note({ ...main, figure: 'no-such-figure' }), 'unknown figure'],
+      'its own scene, which the site lacks': [note({ ...main, figure: main.id }), 'names no scene'],
+      'another piece\'s scene': [note({ ...main, figure: later.id }), 'unknown figure'],
       'title that is not text': [note({ ...main, title: ['Weld'] }), 'title is not text'],
       'summary with a space at the end': [note({ ...main, summary: 'Weld joins. ' }), 'summary is not text'],
       'vault link in the title': [note({ ...main, title: 'From [[Notes/Research/x]]' }), 'title holds a link or a comment mark'],
@@ -214,7 +220,7 @@ export async function selftest() {
     const searches = {
       'search report with a repo': [{ ...search, repo: 'acme/rivet' }, 'no repo and no verdict'],
       'search report with a verdict': [{ ...search, verdict: 'watch' }, 'no repo and no verdict'],
-      'search report with another figure': [{ ...search, figure: 'platform' }, 'takes the figure'],
+      'search report with a figure': [{ ...search, figure: 'visibility' }, 'only a main piece has a figure'],
       'search report of another kind': [{ ...search, kind: 'sub', repo: 'acme/rivet', verdict: 'watch' }, 'named <day>-search'],
     };
     for (const [name, [record, message]] of Object.entries(searches)) {
@@ -222,6 +228,18 @@ export async function selftest() {
       await assert.rejects(run(true), byRule(name, message), name);
     }
     await put(note(search, 'Two sources were read.'), search.id);
+    // From the ruling on, a main piece names its own scene; a further article names none.
+    const figures = {
+      'a main piece from the ruling on with a shared scene': [{ ...later, figure: 'platform' }, 'has its own scene as its figure'],
+      'a main piece with no figure': [{ ...later, figure: undefined }, 'missing figure'],
+      'a further article with a figure': [{ ...later, id: D2 + '-extra', kind: 'sub' }, 'only a main piece has a figure'],
+    };
+    for (const [name, [record, message]] of Object.entries(figures)) {
+      await put(note(record, 'Rivets hold.'), record.id);
+      await assert.rejects(run(true), byRule(name, message), name);
+      await rm(join(source, D2 + '-extra.md'), { force: true });
+    }
+    await put(note(later, 'Rivets hold.'), later.id);
 
     // The ledger is read a second time: only the public fields, plain text, and lists its days bear out.
     const [before, after] = ledgerOf().split('Close to');
@@ -308,9 +326,9 @@ export async function selftest() {
       'a published search report its day does not name': [() => {}, daysWith((d) => { d[1].search = null; }), 'the ledger\'s day does not name it'],
       'a published day the ledger lacks': [() => {}, ledgerOf([days()[0]]), 'the ledger has no day for it'],
       'a search report whose main piece is in draft': [() => put(note({ ...later, status: 'draft' }, 'Rivets hold.'), later.id), ledgerOf([days()[0]]), 'its day has no main piece', async () => { await rm(join(target, later.id + '.md')); }],
-      'a further article its day does not name': [() => put(note({ ...main, id: D1 + '-extra', kind: 'sub' }), D1 + '-extra'), ledgerOf(), 'the ledger\'s day does not name it'],
+      'a further article its day does not name': [() => put(note({ ...main, id: D1 + '-extra', kind: 'sub', figure: undefined }), D1 + '-extra'), ledgerOf(), 'the ledger\'s day does not name it'],
       'two main pieces on one day': [() => put(note({ ...main, id: D1 + '-extra' }), D1 + '-extra'), ledgerOf(), 'more than one main piece'],
-      'a further article filed as the main piece': [() => put(note({ ...main, kind: 'sub' })), ledgerOf(), 'of another kind or another day'],
+      'a further article filed as the main piece': [() => put(note({ ...main, kind: 'sub', figure: undefined })), ledgerOf(), 'of another kind or another day'],
       'a main piece about another repo': [() => put(note({ ...main, repo: 'acme/glue' })), ledgerOf(), 'not the featured pick\'s'],
       'a main piece with another verdict': [() => put(note({ ...main, verdict: 'use' })), ledgerOf(), 'not the featured pick\'s'],
     };
@@ -321,6 +339,7 @@ export async function selftest() {
       for (const [name, text] of Object.entries(whole)) await writeFile(join(target, name), text);
       await writeFile(ledgerPath, kept);
       await writeFile(join(site, ...LEGACY), JSON.stringify(legacy));
+      await writeFile(sceneFile, 'export default {};\n');
     };
     for (const [name, [change, text, message, removeFromSite = async () => {}]] of Object.entries(stories)) {
       await change();
@@ -407,6 +426,8 @@ export async function selftest() {
       'date that is not the day': [edit(main.id, (t) => t.replace('date: "' + D1, 'date: "' + D2)), 'date is not the day'],
       'tag the taxonomy lacks': [edit(main.id, (t) => t.replace('["testing"]', '["welding"]')), 'unknown tag'],
       'figure the site lacks': [edit(main.id, (t) => t.replace('"platform"', '"no-such-figure"')), 'unknown figure'],
+      'a piece\'s own scene file removed': [() => rm(sceneFile), 'names no scene'],
+      'search report given a figure': [edit(search.id, (t) => t.replace('\n---\n\n', '\nfigure: "visibility"\n---\n\n')), 'only a main piece has a figure'],
       'markup added to the body': [edit(main.id, (t) => t + '<b>now</b>\n'), 'markup in the public body'],
       'one more blank line': [edit(main.id, (t) => t + '\n'), 'not as the sync writes it'],
       'fields in another order': [edit(main.id, (t) => t.replace('kind: "main"\ncategory: "software-engineering"\n', 'category: "software-engineering"\nkind: "main"\n')), 'not as the sync writes it'],
@@ -415,7 +436,7 @@ export async function selftest() {
       'ledger written another way': [() => writeFile(ledgerPath, JSON.stringify(JSON.parse(kept))), 'ledger.json is not as the sync writes it'],
       'ledger with a private field': [() => writeFile(ledgerPath, kept.replace('"focus": "joining",', '"focus": "joining",\n      "queries": [],')), 'day 1 does not hold exactly'],
       'ledger day without its search report': [() => rm(join(target, search.id + '.md')), 'names a search piece that is not published'],
-      'piece its day does not name': [() => writeFile(join(target, D1 + '-extra.md'), whole[main.id + '.md'].replace('"main"', '"sub"')), 'the ledger\'s day does not name it'],
+      'piece its day does not name': [() => writeFile(join(target, D1 + '-extra.md'), whole[main.id + '.md'].replace('"main"', '"sub"').replace('figure: "platform"\n', '')), 'the ledger\'s day does not name it'],
       'search report with no main piece that day': [() => writeFile(join(target, '2026-12-04-search.md'), whole[search.id + '.md'].replaceAll(D2, '2026-12-04')), 'its day has no main piece'],
       'second main piece on a day': [() => writeFile(join(target, D1 + '-extra.md'), whole[main.id + '.md']), 'more than one main piece'],
       'old write-ups back': [() => mkdir(join(site, ...OLD_PLACES[0]), { recursive: true }), 'is back'],
@@ -474,7 +495,7 @@ export async function selftest() {
     await rm(source, { recursive: true });
     await writeFile(source, 'not a folder');
     await assert.rejects(run(true), /piece directory/);
-    const count = [notes, searches, ledgers, stories, around, checks, builds].reduce((sum, cases) => sum + Object.keys(cases).length, 0) + 16;
+    const count = [notes, searches, figures, ledgers, stories, around, checks, builds].reduce((sum, cases) => sum + Object.keys(cases).length, 0) + 16;
     console.log('Radar selftest: empty, drift, read-only, repeat write, private trail, hand-written file, whole-batch refusal, a later search report, a planted link, a vault that refuses and ' + count + ' refusals passed.');
   } finally { await rm(root, { recursive: true, force: true }); }
 }

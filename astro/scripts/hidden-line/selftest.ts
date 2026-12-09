@@ -8,6 +8,7 @@ import { cullBaked } from '../../src/figures/kit/hiddencull';
 import type { HiddenScene } from '../../src/figures/kit/hiddenline';
 import { shipScene, spanOf } from '../../src/figures/kit/hiddenship';
 import { LOOK, type Frame } from '../../src/figures/kit/hiddenview';
+import { radarIssues } from './radar';
 import { sourceIssues, type Files } from './source';
 
 const FRAME: Frame = [0, -0.05, 0, 2, 1.5, 2];
@@ -107,5 +108,23 @@ for (const [name, plant, registered, want] of planted) {
   plant(files);
   const got = sourceIssues(files, registered).join(' | ');
   report(want === null ? got === '' : got.includes(want), name, got);
+}
+// The radar scenes' registry, on planted folders: each scene file listed once, under its own name.
+{
+  const a = { id: '2026-12-09-garmr' };
+  const b = { id: '2026-12-10-rivet' };
+  const sound = new Map<string, unknown>([['index.ts', undefined], ['list.ts', undefined], ['2026-12-09-garmr.ts', a], ['2026-12-10-rivet.ts', b]]); // prettier-ignore
+  const radar: [string, Map<string, unknown>, unknown[], string | null][] = [
+    ['sound radar scenes', sound, [a, b], null],
+    ['a radar scene file not in list.ts', sound, [a], 'neither baked nor checked'],
+    ['a radar scene whose id is not its file name', new Map([...sound, ['2026-12-10-rivet.ts', { id: '2026-12-10-weld' }]]), [a, b], "id is not its file's name"], // prettier-ignore
+    ['a radar scene file not named by a piece id', new Map([...sound, ['garmr.ts', a]]), [a, b], 'not named by a radar piece'], // prettier-ignore
+    ['list.ts listing a scene twice', sound, [a, b, a], 'two scenes with one id'],
+    ['list.ts listing a scene from no scene file', sound, [a, b, { id: '2026-12-11-gone' }], 'no scene file'],
+  ];
+  for (const [name, files, listed, want] of radar) {
+    const got = radarIssues(files, listed).join(' | ');
+    report(want === null ? got === '' : got.includes(want), name, got);
+  }
 }
 process.exit(bad ? 1 : 0);

@@ -39,6 +39,28 @@ export function useNear(ref: RefObject<Element>): boolean {
   return near;
 }
 
+/** True once piece `id`'s own scene is loaded (figures/radar-scene.ts), so its figure can mount and draw
+ *  the baked numbers on its first frame; null asks for nothing. The figure's module is fetched with the
+ *  first scene, never with the page. A scene that fails to load leaves the slot empty and says why. */
+export function useRadarScene(id: string | null): boolean {
+  const [ready, setReady] = useState<string | null>(null);
+  useEffect(() => {
+    if (id === null) return undefined;
+    let live = true;
+    import('../../figures/radar-scene')
+      .then((figure) => figure.loadRadarScene(id))
+      .then((ok) => {
+        if (!ok) throw new Error('no scene file has this id');
+        if (live) setReady(id);
+      })
+      .catch((error: unknown) => console.error(`radar scene ${id}:`, error));
+    return () => {
+      live = false;
+    };
+  }, [id]);
+  return id !== null && ready === id;
+}
+
 /** How many days to draw: the first page, then a batch more each time the element at the list's end
  *  comes within a window of the screen, until `total`. `reset` (the filters, as one value) starts over. */
 export function useMore(end: RefObject<Element>, total: number, reset: string): number {
