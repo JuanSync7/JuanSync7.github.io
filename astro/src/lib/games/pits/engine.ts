@@ -3,9 +3,11 @@ import { clearPit, endTurn, hurt, note, retire, settle } from './flow';
 import { deflect, strike } from './react';
 import { LIMITS, type GameState, type Outcome, type Pit, type Player, type Rng, type Settings } from './types';
 
-const MIDDLE = ['mid-0', 'mid-1'] as const;
+/** The id of each shared pit, in the order the plant stands them. */
+export const sharedIds = (n: number): string[] => Array.from({ length: n }, (_, i) => `mid-${i}`);
 
-/** Deal a fresh round: one shuffled shoe, four cards each, a pit per player and two in the middle. */
+/** Deal a fresh round: one shuffled shoe, four cards each, a pit per player and the host's number of
+ *  shared ones in the middle. */
 export function newGame(settings: Settings, seats: readonly { id: string; name: string }[], rng: Rng): GameState {
   const decks = Math.max(settings.decks, minDecks(seats.length));
   const deck = shuffle(buildShoe(decks), rng);
@@ -24,7 +26,7 @@ export function newGame(settings: Settings, seats: readonly { id: string; name: 
     }
   const pits: Pit[] = [
     ...players.map((p) => ({ id: p.id, owner: p.id, total: 0, cards: [] })),
-    ...MIDDLE.map((id) => ({ id, owner: null, total: 0, cards: [] })),
+    ...sharedIds(settings.shared).map((id) => ({ id, owner: null, total: 0, cards: [] })),
   ];
   return {
     settings: { ...settings, decks },
@@ -32,7 +34,7 @@ export function newGame(settings: Settings, seats: readonly { id: string; name: 
     pits,
     deck,
     discard: [],
-    cut: settings.shoe === 'cut' ? placeCut(deck.length, rng) : null,
+    cut: settings.shoe === 'cut' ? placeCut(deck.length, rng, settings.cutAt) : null,
     turn: rng(players.length),
     phase: 'play',
     chooser: null,

@@ -13,12 +13,14 @@ export function note(s: GameState, entry: Omit<LogEntry, 'n'>): void {
 
 export const alive = (s: GameState): Player[] => s.players.filter((p) => !p.out);
 
-/** Cleared pit cards go back under the draw pile, shuffled with whatever is left of it. */
-function reshuffle(s: GameState, rng: Rng): void {
+/** Every cleared card goes back into the draw pile, and the whole pile (what was left of it and
+ *  what came back) is shuffled together. Cards still in a hand or a reactor stay where they are:
+ *  a reactor's cards are its total. */
+export function reshuffle(s: GameState, rng: Rng): void {
   s.deck = shuffle([...s.deck, ...s.discard], rng);
   s.discard = [];
   s.shuffles += 1;
-  s.cut = s.settings.shoe === 'cut' ? placeCut(s.deck.length, rng) : null;
+  s.cut = s.settings.shoe === 'cut' ? placeCut(s.deck.length, rng, s.settings.cutAt) : null;
   note(s, { kind: 'shuffle', total: s.deck.length });
 }
 

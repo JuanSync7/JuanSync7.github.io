@@ -20,7 +20,7 @@ export interface PlayedCard extends Card {
 }
 
 export interface Pit {
-  /** A player's id for a personal pit, `mid-0` or `mid-1` for the shared ones. */
+  /** A player's id for a personal pit, `mid-0` to `mid-3` for the shared ones. */
   id: string;
   owner: string | null;
   total: number;
@@ -53,6 +53,11 @@ export interface Settings {
   decks: number;
   /** `empty`: reshuffle only when the draw pile runs out. `cut`: reshuffle at a hidden cut card. */
   shoe: ShoeMode;
+  /** Cut mode: how many cards are left to draw when the cut card comes up; 0 places it at random
+   *  in the last 15 to 30% of the pile. */
+  cutAt: number;
+  /** How many shared reactors stand in the middle of the plant. */
+  shared: number;
   end: EndMode;
   /** An ace may be played as 11 as well as 1. */
   aceHigh: boolean;
@@ -66,6 +71,8 @@ export const LIMITS = {
   players: [2, 8],
   lives: [1, 10],
   decks: [1, 4],
+  /** Shared reactors in the middle of the plant. */
+  shared: [1, 4],
   /** One deck seats six; seven or more need two. */
   seatsPerDeck: 6,
   hand: 4,
@@ -74,9 +81,12 @@ export const LIMITS = {
   timers: [0, 15, 30, 60],
   /** The times to react a host may pick from; 0 waits for the player to pass it on or take it. */
   reactions: [0, 5, 8, 12],
+  /** Where a host may put the cut card, in cards left to draw; 0 is at random. */
+  cuts: [0, 10, 20, 30],
   /** The fewest and most seconds a custom turn timer, and a custom time to react, may run. */
   timerRange: [5, 300],
   reactRange: [3, 60],
+  cutRange: [4, 100],
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -84,6 +94,8 @@ export const DEFAULT_SETTINGS: Settings = {
   lives: 5,
   decks: 1,
   shoe: 'empty',
+  cutAt: 0,
+  shared: 2,
   end: 'first-out',
   aceHigh: true,
   turnSeconds: 0,

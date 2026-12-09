@@ -70,6 +70,10 @@
   opacity: var(--pp-game-fluid-near);
 }
 
+.pits-fluid[data-full] i {
+  opacity: var(--pp-game-fluid-full);
+}
+
 .pits-fluid[data-empty] {
   opacity: 0;
 }
@@ -107,6 +111,23 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* A reshuffle: the top card lifts and turns on the stack twice, as a riffle does. */
+.pits-deck[data-riffle] svg {
+  animation: pits-riffle var(--pp-game-riffle) ease-in-out 2;
+}
+
+@keyframes pits-riffle {
+  50% {
+    transform: translate(var(--pp-game-riffle-lift), calc(-1 * var(--pp-game-riffle-lift))) rotate(var(--pp-game-riffle-turn));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-deck[data-riffle] svg {
+    animation: none;
+  }
 }
 
 .pits-plate {
@@ -195,6 +216,12 @@
   cursor: pointer;
 }
 
+.pits-pit[data-shared] .pits-readout {
+  bottom: auto;
+  top: 0;
+  transform: translate(-50%, -85%);
+}
+
 .pits-pit:disabled {
   cursor: default;
 }
@@ -212,7 +239,8 @@
   border-color: var(--pp-outline);
 }
 
-/* On a reactor's foot: the last card played into it, and its gauge. */
+/* On a reactor's foot: the last card played into it, and its gauge. A shared reactor has no name tag
+   over it, so its gauge hangs there instead, on its head, clear of the players' tags in front. */
 .pits-readout {
   position: absolute;
   left: 50%;
