@@ -2,17 +2,21 @@ import { useState } from 'react';
 
 interface Props {
   label: string;
-  /** Seconds, or 0 for no clock. */
+  /** Seconds, or 0 for no clock (or the setting's own meaning of 0, named by `zero`). */
   value: number;
   presets: readonly number[];
   /** The fewest and most seconds a custom clock may run. */
   range: readonly [number, number];
   /** Absent for a guest, who reads the setting but cannot change it. */
   onChange?: (seconds: number) => void;
+  /** What a value is counted in, short and long, and what 0 is called. A clock by default. */
+  unit?: { short: string; long: string; zero: string };
 }
 
-/** A clock the host sets: a few usual lengths, or any whole number of seconds in the range. */
-export default function TimerSetting({ label, value, presets, range: [lo, hi], onChange }: Props) {
+const CLOCK = { short: 's', long: 'seconds', zero: 'Off' } as const;
+
+/** A number the host sets, a clock by default: a few usual values, or any whole number in the range. */
+export default function TimerSetting({ label, value, presets, range: [lo, hi], onChange, unit = CLOCK }: Props) {
   const [custom, setCustom] = useState(!presets.includes(value));
   const open = custom || !presets.includes(value);
   const clamp = (n: number): number => Math.min(hi, Math.max(lo, Math.round(n)));
@@ -31,7 +35,7 @@ export default function TimerSetting({ label, value, presets, range: [lo, hi], o
               onChange?.(t);
             }}
           >
-            {t ? `${t}s` : 'Off'}
+            {t ? `${t}${unit.short}` : unit.zero}
           </button>
         ))}
         <button
@@ -56,9 +60,9 @@ export default function TimerSetting({ label, value, presets, range: [lo, hi], o
               value={value || lo}
               disabled={!onChange}
               onChange={(e) => Number.isFinite(e.target.valueAsNumber) && onChange?.(clamp(e.target.valueAsNumber))}
-              aria-label={`${label}, in seconds (${lo} to ${hi})`}
+              aria-label={`${label}, in ${unit.long} (${lo} to ${hi})`}
             />
-            <span>s</span>
+            <span>{unit.short}</span>
           </label>
         )}
       </div>

@@ -2,7 +2,29 @@ import type { Sketch, V3 } from '../drawing/monoline';
 
 /** The plant's site plan: the radii everything stands on, and the pipe every feed is made of. */
 
-export const SITE = { fence: 31.5, ring: 21.4, main: 16.4, shared: 10.2, scenery: 27.2 } as const;
+/** The radii of the fence, the players' ring of reactors, the ring main, the shared reactors and the
+ *  scenery. */
+export interface Site {
+  fence: number;
+  ring: number;
+  main: number;
+  shared: number;
+  scenery: number;
+}
+
+/** One or two shared reactors stand either side of the fuel store. Three or four need a wider
+ *  middle, so they stand clear of each other, of the store and of the control room; everything
+ *  outside them moves out by as much, and the whole drawing grows to fit. */
+export function siteFor(shared: number): Site {
+  const grow = shared > 2 ? 2.6 : 0;
+  return {
+    fence: 31.5 + grow,
+    ring: 21.4 + grow,
+    main: 16 + grow,
+    shared: shared > 2 ? 13 : 10.2,
+    scenery: 27.2 + grow,
+  };
+}
 
 export const rad = (deg: number): number => (deg * Math.PI) / 180;
 export const polar = (r: number, deg: number, y = 0): V3 => [r * Math.cos(rad(deg)), y, r * Math.sin(rad(deg))];

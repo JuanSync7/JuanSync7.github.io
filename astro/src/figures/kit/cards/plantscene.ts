@@ -1,29 +1,23 @@
 import type { Sketch, V3 } from '../drawing/monoline';
-import { GATE, plantLand } from './plantland';
-import { FRONT, pipe, polar, rad, SITE } from './plantsite';
+import { GATE, landWalks, lanes, plantLand } from './plantland';
+import { FRONT, pipe, PIPE, polar, rad, siteFor } from './plantsite';
 import { drainRoute, WASTE_ROOM, wasteYard, type WastePoints } from './plantwaste';
-import {
-  controlRoom,
-  coolingPond,
-  coolingTower,
-  CORE,
-  fuelStore,
-  office,
-  reactor,
-  silos,
-  switchyard,
-} from './plantparts';
+import { feedValve, MAST_TOP } from './plantcore';
+import { see } from './plantsee';
+import { controlRoom, CORE, DECK, fuelStore, reactor } from './plantparts';
+import { flange, scenery } from './plantscenery';
 
-/** The plant for a number of players: where everything stands, and the pipes that join it.
- *  The site is a round slab inside a fence. The control room, the fuel store and the two shared
- *  reactors stand in the middle; the players' reactors stand in a ring round them; scenery fills the gaps between players; a ring main with a feed to every reactor
- *  and every building makes one system of it. */
+/** The plant for a number of players and of shared reactors: where everything stands, and the
+ *  pipes that join it. The site is a round slab inside a fence. The control room, the fuel store and
+ *  the shared reactors stand in the middle; the players' reactors stand in a ring round them;
+ *  scenery fills the gaps between players; a ring main with a feed to every reactor and every
+ *  building on the water makes one system of it. */
 
 /** Points of the plant the game hangs things on, in the scene's metres. */
 export interface PlantPoints {
-  /** The middle of each reactor's floor: the players', then the two shared ones. */
+  /** The middle of each reactor's floor: the players', then the shared ones. */
   seats: V3[];
-  shared: [V3, V3];
+  shared: V3[];
   /** The way a drained core's waste takes to the waste yard, for each seat then each shared core. */
   drains: V3[][];
   waste: WastePoints;
@@ -32,67 +26,76 @@ export interface PlantPoints {
   store: V3;
   control: V3;
   beacon: V3;
+  /** The road's lanes, each the way a car drives it. */
+  lanes: [V3, V3][];
+  /** Ways people may walk on the ground. The bake keeps only the stretches a viewer sees. */
+  walks: V3[][];
+}
+
+/** An arc of ground at radius `r` from `a` to `b` degrees round the site, as a walk. */
+function arc(r: number, a: number, b: number): V3[] {
+  const n = Math.ceil(Math.abs(b - a) / 4);
+  return Array.from({ length: n + 1 }, (_, i) => polar(r, a + ((b - a) * i) / n));
 }
 
 /** The site has a side per player; with four or fewer every other side is left empty. */
 export const seatStep = (players: number): number => (players >= 5 ? 1 : 2);
 
-/** A reactor and its feed pipe, which leaves square toward the ring main. The vessel is drawn in
- *  a frame turned to its feed, so the box the clash check gives it is square to the pipe. */
+/** How far a reactor's own stretch of feed runs out from its foot: the valve stands on it. */
+const STUB = 0.6;
+
+/** A reactor and its feed pipe, which leaves square toward the ring main through a flange in the
+ *  foot and past its valve. The vessel is drawn in a frame turned to its feed, so the box the clash
+ *  check gives it is square to the pipe. */
 function plot(k: Sketch, name: string, at: V3, deg: number, shared: boolean): V3 {
   const out = shared ? 1 : -1;
   k.at(at, -rad(deg), () => {
     reactor(k, name, [0, 0, 0], shared);
-    k.object(name, () =>
-      pipe(k, [out * (CORE.footR - 0.05), 0, 0], [out * (CORE.footR + (shared ? 0.6 : 0.15)), 0, 0]),
-    );
+    k.object(name, () => {
+      pipe(k, [out * (CORE.footR - 0.05), 0, 0], [out * (CORE.footR + STUB), 0, 0]);
+      feedValve(k, out, CORE.footR + STUB / 2, PIPE);
+    });
   });
   return at;
 }
 
-/** A piece of scenery: how to build it, and the ground it takes (x0, z0, x1, z1 about its point). */
-interface Piece {
-  make: (k: Sketch, name: string, at: V3) => void;
-  ground: readonly [number, number, number, number];
-  /** Whether it is on the plant's water: towers, the pond, the waste plant and the silos are;
-   *  the office, the switchyard and the chimney are not, and get no feed. */
-  piped: boolean;
-  /** A cooling tower's mouth, as a height above its point: smoke leaves it when a core goes. */
-  mouth?: number;
-}
-const SCENERY: readonly Piece[] = [
-  { make: (k, n, at) => coolingTower(k, n, at), ground: [-2.6, -2.6, 2.6, 2.6], piped: true, mouth: 6.2 },
-  { make: (k, n, at) => coolingPond(k, n, at), ground: [-4.2, -2, 2.6, 2], piped: true },
-  { make: (k, n, at) => silos(k, n, at, 3), ground: [-1.1, -3.6, 1.1, 3.6], piped: true },
-  { make: (k, n, at) => switchyard(k, n, at), ground: [-0.5, -2, 3.1, 2], piped: false },
-  { make: (k, n, at) => office(k, n, at), ground: [-1.5, -1.8, 1.5, 1.8], piped: false },
-  { make: (k, n, at) => coolingTower(k, n, at, 0.8), ground: [-2.1, -2.1, 2.1, 2.1], piped: true, mouth: 6.2 * 0.8 },
-  { make: (k, n, at) => silos(k, n, at, 2), ground: [-1.1, -2.4, 1.1, 2.4], piped: true },
-];
-
-type Ground = readonly [number, number, number, number];
-const groundAt = (at: V3, g: Ground, room = 0.35): Ground => [
-  at[0] + g[0] - room,
-  at[2] + g[1] - room,
-  at[0] + g[2] + room,
-  at[2] + g[3] + room,
-];
-const overlap = (a: Ground, b: Ground): boolean => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-
-/** How far it is from a piece's own point to the edge of its ground, going toward the middle of
- *  the site from where it stands (at `deg` round the site). */
-function exitOf(g: Ground, deg: number): number {
-  const [ux, uz] = [-Math.cos(rad(deg)), -Math.sin(rad(deg))];
-  const along = (u: number, lo: number, hi: number): number => (Math.abs(u) < 1e-6 ? Infinity : (u > 0 ? hi : lo) / u);
-  return Math.min(along(ux, g[0], g[2]), along(uz, g[1], g[3]));
+/** Where the shared reactors stand round the fuel store: never in front of the store (the deck lies
+ *  on its roof), never on the control room behind it, and far enough apart that their feet stand
+ *  clear. One or two stand either side. Three or four could stand right behind a player's reactor,
+ *  where that player's name tag covers the shared reactor's gauge on its head, so the build tries the places
+ *  they may stand and keeps the one whose gauges sit furthest from every tag, as drawn. `seats` are
+ *  the players' reactors and `r` the radius the shared ones stand at. */
+export function sharedDegs(n: number, seats: readonly V3[], r: number): number[] {
+  if (n <= 2) return (n === 1 ? [90] : [90, -90]).map((d) => FRONT + d);
+  const tags = seats.map((p) => see(p[0], CORE.foot + CORE.h + MAST_TOP + 0.3, p[2]));
+  // A tag is wider than it is tall: distance is measured in its shape.
+  const clearance = (degs: readonly number[]): number =>
+    Math.min(
+      ...degs.flatMap((d) => {
+        const [x, , z] = polar(r, FRONT + d);
+        // A shared reactor's gauge hangs on its head (pits-table.css).
+        const [gx, gy] = see(x, CORE.foot + CORE.h + 1, z);
+        return tags.map(([tx = 0, ty = 0]) => Math.hypot((gx - tx) / 3, (gy - ty) / 1.6));
+      }),
+    );
+  // One side's places, front to back: the front one clear of the deck, the back one clear of the
+  // control room, and the two far enough apart.
+  const pairs: number[][] = [];
+  for (let a = 42; a <= 74; a += 4) for (let b = a + 56; b <= 130; b += 4) pairs.push([a, b]);
+  const singles = [70, 80, 90, 100, 110].map((a) => [a]);
+  let best: number[] = [90, -90];
+  let score = -Infinity;
+  for (const left of n >= 4 ? pairs : singles)
+    for (const right of pairs) {
+      const degs = [...[...left].reverse(), ...right.map((d) => -d)];
+      const c = clearance(degs);
+      if (c > score) [best, score] = [degs, c];
+    }
+  return best.map((d) => FRONT + d);
 }
 
-/** How far a box of half-side `half` reaches along a direction: where a pipe must stop to stay
- *  clear of it. */
-const reach = (half: number, deg: number): number =>
-  half / Math.max(Math.abs(Math.cos((deg * Math.PI) / 180)), Math.abs(Math.sin((deg * Math.PI) / 180))) + 0.1;
-
-export function plantScene(k: Sketch, players: number): PlantPoints {
+export function plantScene(k: Sketch, players: number, sharedCount = 2): PlantPoints {
+  const SITE = siteFor(sharedCount);
   const step = seatStep(players);
   const turn = 360 / (players * step);
   // The first seat stands half a gap round from the front, so the middle of the site (the fuel
@@ -100,8 +103,8 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   const degs = Array.from({ length: players }, (_, i) => FRONT + turn * step * (i + 0.5));
 
   k.object('ground', () => k.cyl(0, -0.2, 0, SITE.fence + 1.5, 0.2, { n: 72, tier: 'soft' }));
-  k.circle([0, 0.02, 0], 18.2, 'y', 'faint', 72);
-  k.circle([0, 0.02, 0], 26.2, 'y', 'faint', 72);
+  k.circle([0, 0.02, 0], SITE.main + 2.2, 'y', 'faint', 72);
+  k.circle([0, 0.02, 0], SITE.scenery - 1, 'y', 'faint', 72);
   k.object('fence', () => {
     const gate = (Math.asin(GATE.z / SITE.fence) * 180) / Math.PI;
     for (let d = 0; d < 360; d += 9)
@@ -114,8 +117,12 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
   const store: V3 = [0, 0, 0];
   const beacon = controlRoom(k, control);
   fuelStore(k, store);
-  const sharedDegs = [FRONT + 90, FRONT - 90] as const;
-  const shared = sharedDegs.map((deg, i) => {
+  const middle = sharedDegs(
+    sharedCount,
+    degs.map((deg) => polar(SITE.ring, deg)),
+    SITE.shared,
+  );
+  const shared = middle.map((deg, i) => {
     const core = polar(SITE.shared, deg);
     return plot(k, `shared-${i}`, core, deg, true);
   });
@@ -124,73 +131,63 @@ export function plantScene(k: Sketch, players: number): PlantPoints {
     return plot(k, `core-${i}`, core, deg, false);
   });
 
-  // Scenery goes wherever it fits between the players: each gap is tried at a few places, with
-  // every piece in turn, and a piece is only built on ground nothing else stands on.
-  const taken: Ground[] = seats.map((core) => groundAt(core, [-CORE.footR, -CORE.footR, CORE.footR, CORE.footR]));
+  const taken: [number, number, number, number][] = seats.map((core) => [
+    core[0] - CORE.footR - 0.35,
+    core[2] - CORE.footR - 0.35,
+    core[0] + CORE.footR + 0.35,
+    core[2] + CORE.footR + 0.35,
+  ]);
   const plots = taken.length;
   // The waste yard always stands at the front of the site, where no player sits.
   const wasteAt = polar(SITE.scenery - 1.8, FRONT);
   const waste = wasteYard(k, wasteAt);
-  taken.push(groundAt(wasteAt, [-WASTE_ROOM, -WASTE_ROOM, WASTE_ROOM, WASTE_ROOM]));
-  /** A building's feed runs straight in to the ring main: it must cross no reactor. */
-  const clear = (deg: number): boolean => {
-    for (let r = SITE.main; r < SITE.scenery; r += 0.4) {
-      const [x, , z] = polar(r, deg);
-      if (taken.slice(0, plots).some((t) => x > t[0] && x < t[2] && z > t[1] && z < t[3])) return false;
-    }
-    return true;
-  };
-  const built: { deg: number; exit: number; piped: boolean }[] = [];
-  const towers: V3[] = [];
-  let next = 0;
-  degs.forEach((deg) => {
-    const gap = turn * step;
-    for (const share of [0.5, 0.28, 0.72, 0.39, 0.61]) {
-      const at = polar(SITE.scenery, deg + gap * share);
-      for (let tries = 0; tries < SCENERY.length; tries++) {
-        const piece = SCENERY[(next + tries) % SCENERY.length];
-        if (!piece) continue;
-        const ground = groundAt(at, piece.ground);
-        if (taken.some((t) => overlap(t, ground))) continue;
-        if (piece.piped && !clear(deg + gap * share)) continue;
-        piece.make(k, `scenery-${built.length}`, at);
-        taken.push(ground);
-        if (piece.mouth !== undefined) towers.push([at[0], piece.mouth, at[2]]);
-        built.push({ deg: deg + gap * share, exit: exitOf(piece.ground, deg + gap * share), piped: piece.piped });
-        next += tries + 1;
-        break;
-      }
-    }
-  });
+  taken.push([wasteAt[0] - WASTE_ROOM, wasteAt[2] - WASTE_ROOM, wasteAt[0] + WASTE_ROOM, wasteAt[2] + WASTE_ROOM]);
+  const built = scenery(k, SITE, degs, turn * step, taken, plots);
 
-  // One system: a ring main, a feed from every reactor and every building, and lines inward to
-  // the shared reactors, the control room and the fuel store. Each feed's last stretch belongs to
-  // what it enters, so the pipe runs into the wall and the clash check still tells the two apart.
-  const runs: [V3, V3][] = [];
-  degs.forEach((deg) => runs.push([polar(SITE.ring - CORE.footR - 0.15, deg), polar(SITE.main + 0.3, deg)]));
-  sharedDegs.forEach((deg) => runs.push([polar(SITE.shared + CORE.footR + 0.6, deg), polar(SITE.main - 0.3, deg)]));
-  // A building's feed leaves through its wall: a short stretch that is the building's own, from
-  // just inside the ground it stands on, so no pipe is seen running across a yard or a pond.
-  built.forEach((b, i) => {
-    if (!b.piped) return;
-    const wall = SITE.scenery - b.exit;
-    k.object(`scenery-${i}`, () => pipe(k, polar(wall + 0.3, b.deg), polar(wall - 0.9, b.deg)));
-    runs.push([polar(wall - 0.9, b.deg), polar(SITE.main + 0.3, b.deg)]);
+  // One system: a ring main, a feed from every reactor and every building on the water, and lines
+  // inward to the shared reactors and the fuel store. Each feed's last stretch belongs to what it
+  // enters, so the pipe runs into the wall and the clash check still tells the two apart.
+  const runs: [V3, V3][] = [...built.runs];
+  degs.forEach((deg) => runs.push([polar(SITE.ring - CORE.footR - STUB, deg), polar(SITE.main + 0.3, deg)]));
+  middle.forEach((deg) => runs.push([polar(SITE.shared + CORE.footR + STUB, deg), polar(SITE.main - 0.3, deg)]));
+  // The store's feed leaves through its front corner's right-hand wall, square to that wall's face.
+  const storeWall = (DECK.w / 2 + 1.3) / Math.cos(rad(FRONT));
+  const storeEdge = storeWall + 0.55;
+  k.object('store', () => {
+    pipe(k, polar(storeWall - 0.3, FRONT), polar(storeEdge, FRONT));
+    flange(k, storeWall + 0.04, FRONT);
   });
-  const storeEdge = Math.hypot(store[0], store[2]) + reach(4.4, FRONT) + 0.45;
-  k.object('store', () => pipe(k, polar(Math.hypot(store[0], store[2]), FRONT), polar(storeEdge, FRONT)));
   runs.push([polar(SITE.main - 0.3, FRONT), polar(storeEdge, FRONT)]);
   runs.push([polar(SITE.main + 0.3, FRONT), polar(waste.inlet, FRONT)]);
   k.object('pipes', () => {
     for (let d = 0; d < 360; d += 6) pipe(k, polar(SITE.main, d), polar(SITE.main, d + 6), 0.34);
     for (const [from, to] of runs) pipe(k, from, to);
-    for (const deg of [...degs, ...built.filter((b) => b.piped).map((b) => b.deg)])
-      k.circle(polar(SITE.main, deg, 1.15), 0.5, 'y', 'soft', 12);
+    // A tee where each feed meets the main, on its top.
+    for (const deg of [...degs, ...middle, ...built.degs, FRONT])
+      k.circle(polar(SITE.main, deg, 0.85), 0.42, 'y', 'soft', 12);
   });
 
   const drains = [
-    ...degs.map((deg) => drainRoute(deg, SITE.ring - CORE.footR, waste)),
-    ...sharedDegs.map((deg) => drainRoute(deg, SITE.shared + CORE.footR, waste)),
+    ...degs.map((deg) => drainRoute(deg, SITE.ring - CORE.footR, SITE.main, waste)),
+    ...middle.map((deg) => drainRoute(deg, SITE.shared + CORE.footR, SITE.main, waste)),
   ];
-  return { seats, shared: [shared[0] ?? control, shared[1] ?? control], drains, waste, towers, store, control, beacon };
+  const walks = [
+    ...landWalks(SITE.fence),
+    waste.walk,
+    arc(SITE.main - 1.05, FRONT - 70, FRONT + 70),
+    arc(SITE.fence - 1.7, FRONT - 80, FRONT - 22),
+    arc(SITE.fence - 1.7, FRONT + 22, FRONT + 80),
+  ];
+  return {
+    seats,
+    shared,
+    drains,
+    waste,
+    towers: built.towers,
+    store,
+    control,
+    beacon,
+    lanes: lanes(SITE.fence),
+    walks,
+  };
 }

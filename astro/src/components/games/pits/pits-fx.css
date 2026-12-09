@@ -38,6 +38,34 @@
   animation-iteration-count: infinite;
 }
 
+.pits-smoke[data-kind='steam'] {
+  --pits-puff: var(--pp-game-steam);
+}
+
+/* Steam is the pen's: a ring, not a blot, so it reads as part of the drawing. */
+.pits-smoke[data-kind='steam'] i {
+  background: none;
+  border: var(--pp-game-plant-faint) solid var(--pp-ink-muted);
+  animation-name: pits-steam;
+  animation-duration: var(--pp-game-fx-steam);
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes pits-steam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  25% {
+    opacity: var(--pp-game-steam-peak);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--pits-drift, 0%) + 60%), -300%) scale(1.6);
+  }
+}
+
 .pits-smoke i:nth-child(2n) {
   --pits-drift: 45%;
 }
@@ -272,8 +300,13 @@
   .pits-stage[data-fire]::after,
   .pits-turn-badge i,
   .pits-drain-slug,
-  .pits-waste-splash {
+  .pits-waste-splash,
+  .pits-life-tree {
     animation: none;
+  }
+
+  .pits-smoke[data-kind='steam'] {
+    display: none;
   }
 
   .pits-drain {
@@ -284,4 +317,46 @@
   .pits-waste {
     transition: none;
   }
+}
+
+/* The plant at work (PlantLife): trees sway about their foot, cars and people move along their
+   ways. Only transform and opacity move. */
+.pits-life {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pits-plant.pits-life-tree {
+  inset: auto;
+  overflow: visible;
+  animation: pits-sway ease-in-out infinite alternate;
+}
+
+@keyframes pits-sway {
+  from {
+    transform: rotate(calc(-1 * var(--pp-game-sway)));
+  }
+  to {
+    transform: rotate(var(--pp-game-sway));
+  }
+}
+
+.pits-life-walker,
+.pits-life-car {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.pits-life-walker {
+  width: var(--pp-game-walker);
+  height: var(--pp-game-walker);
+  border-radius: var(--hf-radius-pill);
+  background: var(--pp-ink-strong);
+}
+
+.pits-life-car {
+  border: var(--pp-game-plant-soft) solid var(--pp-ink-strong);
+  border-radius: var(--pp-game-car-round);
+  background: var(--pp-ground);
 }

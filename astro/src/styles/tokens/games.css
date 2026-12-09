@@ -17,13 +17,14 @@
   --pp-game-core: 13.5cqw;
   --pp-game-yard-card: 4.2cqw;
   --pp-game-drain: 1.6s;
-  /* The plant's drawing: its three line weights, how strongly the fluid shows in a vessel (and
-     in one that is three or fewer from going), the beacon, and the paper behind a name tag. */
+  /* The plant's drawing: its three line weights, how strongly the fluid shows in a vessel (in one
+     that is three or fewer from going, and in one at 21), the beacon, and the paper behind a name tag. */
   --pp-game-plant-edge: clamp(0.9px, 0.2cqw, 1.5px);
   --pp-game-plant-soft: clamp(0.7px, 0.15cqw, 1.1px);
   --pp-game-plant-faint: clamp(0.5px, 0.11cqw, 0.8px);
   --pp-game-fluid: 0.55;
   --pp-game-fluid-near: 0.85;
+  --pp-game-fluid-full: 1;
   --pp-game-beacon: 1.4cqw;
   --pp-game-tag-veil: 78%;
   /* A core goes: the cloud over it, the cooling towers' plumes and a wreck's wisp (a puff's size and
@@ -33,6 +34,18 @@
   --pp-game-wisp: 1.8cqw;
   --pp-game-fx-puff: 1.5s;
   --pp-game-fx-wisp: 5s;
+  /* The plant at work: the steam a stack and the towers breathe (a puff's size, how long it rises,
+     how strongly it shows), how far a tree sways, a walker's dot and a car's corners. */
+  --pp-game-steam: 1.6cqw;
+  --pp-game-fx-steam: 7s;
+  --pp-game-steam-peak: 0.7;
+  --pp-game-sway: 1.6deg;
+  --pp-game-walker: max(3px, 0.55cqw);
+  --pp-game-car-round: 30%;
+  /* A reshuffle: how long each lift of the top card takes, how far it lifts and turns. */
+  --pp-game-riffle: 0.45s;
+  --pp-game-riffle-lift: 12%;
+  --pp-game-riffle-turn: 8deg;
   --pp-game-fx-drain: 2.6s;
   --pp-game-wreck-veil: 70%;
   /* Whose move it is: the banner's headline, how fast an alarm flashes, the frame it flashes

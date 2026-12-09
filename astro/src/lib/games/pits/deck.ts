@@ -51,8 +51,11 @@ export function cardValue(rank: Rank, aceAs: 1 | 11 = 1): number {
   return Number(rank);
 }
 
-/** Where the cut card sits: between 15% and 30% of the pile from the bottom, never under 4. */
-export function placeCut(pile: number, rng: Rng): number {
+/** Where the cut card sits, as the number of cards left to draw when it comes up. A host may name
+ *  it (`at`), held to half the pile so a small pile is not reshuffled at every draw; otherwise it
+ *  falls at random between 15% and 30% of the pile from the bottom, never under 4. */
+export function placeCut(pile: number, rng: Rng, at = 0): number {
+  if (at > 0) return Math.max(1, Math.min(at, Math.floor(pile / 2)));
   const low = Math.max(4, Math.floor(pile * 0.15));
   const high = Math.max(low, Math.floor(pile * 0.3));
   return Math.min(Math.max(0, pile - 1), low + rng(high - low + 1));

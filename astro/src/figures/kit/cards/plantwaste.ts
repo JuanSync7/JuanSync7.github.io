@@ -1,5 +1,5 @@
 import type { Sketch, V3 } from '../drawing/monoline';
-import { FRONT, PIPE, polar, rad, SITE } from './plantsite';
+import { FRONT, PIPE, polar, rad } from './plantsite';
 
 /** The waste yard, at the front of the site. A drained core's waste comes down the waste line
  *  from the ring main, up a riser and out of a spout into an open settling tank. Beside the tank
@@ -21,6 +21,12 @@ export interface WastePoints {
   spout: V3;
   /** The riser and spout, from the end of the waste line to the spout's mouth. */
   riser: V3[];
+  /** Where what leaves the spout meets the waste in the tank, straight under the spout. */
+  pour: V3;
+  /** The mouth of the vent stack: it breathes all the time. */
+  stack: V3;
+  /** Where people walk in the yard: along the front of the tank, between the shed and the stack. */
+  walk: V3[];
 }
 
 export function wasteYard(k: Sketch, at: V3): WastePoints {
@@ -91,6 +97,9 @@ export function wasteYard(k: Sketch, at: V3): WastePoints {
     tank: [x, TANK.h, z],
     tankR: TANK.r - 0.3,
     spout: polar(here - 1.1, FRONT, 2.2),
+    pour: polar(here - 1.1, FRONT, TANK.h),
+    stack: [stackAt[0], STACK.h, stackAt[2]],
+    walk: [side(-3.2, TANK.r + 1.2), side(0, TANK.r + 1.2), side(3.2, TANK.r + 1.2)],
     riser: [
       polar(inlet, FRONT, PIPE.y),
       polar(inlet + 0.5, FRONT, PIPE.y),
@@ -104,9 +113,9 @@ export function wasteYard(k: Sketch, at: V3): WastePoints {
 /** The way waste takes from a reactor to the tank: out of the reactor's foot, along its feed to
  *  the ring main, round the main by the shorter way, out along the waste line, then up the riser
  *  and down the spout. `from` is where the feed leaves the reactor's foot. */
-export function drainRoute(deg: number, from: number, waste: WastePoints): V3[] {
+export function drainRoute(deg: number, from: number, main: number, waste: WastePoints): V3[] {
   const turn = ((FRONT - deg + 540) % 360) - 180;
   const steps = Math.max(1, Math.ceil(Math.abs(turn) / 6));
-  const round = Array.from({ length: steps + 1 }, (_, i) => polar(SITE.main, deg + (turn * i) / steps, PIPE.y));
+  const round = Array.from({ length: steps + 1 }, (_, i) => polar(main, deg + (turn * i) / steps, PIPE.y));
   return [polar(from, deg, PIPE.y), ...round, ...waste.riser];
 }
