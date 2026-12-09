@@ -66,10 +66,12 @@
      card that is in play, the size of the words set over it, and how long the drawing's loop runs
      (and how far apart the meltdowns of a chain go off in it). */
   --pp-game-step-loop: 5.2s;
-  /* A setting's "i": the button, and how wide the drawing it opens stands. */
+  /* A setting's "i": the button, how wide the drawing it opens stands, and the "i" itself, drawn as
+     a dot over a stem so it sits in the middle of its ring whatever the font does with a letter. */
   --pp-game-info-i: 18px;
   --pp-game-info-w: min(300px, 78vw);
-  --pp-game-info-fs: 12px;
+  --pp-game-info-dot: 2px;
+  --pp-game-info-stem: 6px;
   --pp-game-info-label: clamp(10px, 4.2cqw, 13px);
   --pp-game-step-beat: 0.55s;
   --pp-game-step-line: 0.5;

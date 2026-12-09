@@ -31,11 +31,15 @@ export function roomsBase(): string | null {
 /** Claim a room code. Rejects with 'taken' when another host holds it. */
 export async function hostRoom(code: string): Promise<HostLink> {
   const base = roomsBase();
-  return base ? (await import('./rooms-transport')).hostRoom(base, code) : (await import('./peer-transport')).hostRoom(code);
+  return base
+    ? (await import('./rooms-transport')).hostRoom(base, code)
+    : (await import('./peer-transport')).hostRoom(code);
 }
 
 /** Connect to a room's host. Rejects with a LinkFailure. */
 export async function joinRoom(code: string): Promise<Link> {
   const base = roomsBase();
-  return base ? (await import('./rooms-transport')).joinRoom(base, code) : (await import('./peer-transport')).joinRoom(code);
+  return base
+    ? (await import('./rooms-transport')).joinRoom(base, code)
+    : (await import('./peer-transport')).joinRoom(code);
 }

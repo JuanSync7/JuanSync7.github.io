@@ -93,6 +93,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
           { value: 'easy', label: 'Easy' },
           { value: 'medium', label: 'Medium' },
           { value: 'hard', label: 'Hard' },
+          { value: 'impossible', label: 'Impossible' },
         ]}
         onChange={set && ((v) => set({ botLevel: v }))}
       />

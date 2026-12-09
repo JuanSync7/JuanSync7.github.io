@@ -22,7 +22,14 @@ export function lastRoom(now = Date.now()): LastRoom | null {
   if (!raw) return null;
   try {
     const u: unknown = JSON.parse(raw);
-    if (!isRecord(u) || typeof u.code !== 'string' || typeof u.pid !== 'string' || typeof u.name !== 'string' || typeof u.at !== 'number') return null;
+    if (
+      !isRecord(u) ||
+      typeof u.code !== 'string' ||
+      typeof u.pid !== 'string' ||
+      typeof u.name !== 'string' ||
+      typeof u.at !== 'number'
+    )
+      return null;
     const code = cleanCode(u.code);
     if (code.length !== CODE_LENGTH || u.pid.length === 0 || u.pid.length > 40 || now - u.at > KEEP_MS) return null;
     return { code, pid: u.pid, name: cleanName(u.name), host: u.host === true, at: u.at };

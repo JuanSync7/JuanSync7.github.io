@@ -194,8 +194,11 @@
 }
 
 .pits-info-i {
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pp-game-info-dot);
   width: var(--pp-game-info-i);
   height: var(--pp-game-info-i);
   padding: 0;
@@ -203,11 +206,29 @@
   border-radius: var(--hf-radius-pill);
   background: none;
   color: var(--pp-ink-muted);
-  font-family: var(--pp-sans);
-  font-size: var(--pp-game-info-fs);
-  font-weight: var(--pp-w-heading);
-  line-height: 1;
   cursor: help;
+}
+
+/* The "i" is drawn, not set: a letter sits on its font's baseline, low in the ring. */
+.pits-info-i::before,
+.pits-info-i::after {
+  content: '';
+  width: var(--pp-game-info-dot);
+  background: currentColor;
+}
+
+.pits-info-i::before {
+  height: var(--pp-game-info-dot);
+  border-radius: var(--hf-radius-pill);
+}
+
+.pits-info-i::after {
+  height: var(--pp-game-info-stem);
+}
+
+/* The music switch stands clear of the panel under it, its raised shadow included. */
+.pits-music {
+  margin-block-end: var(--hf-space-6);
 }
 
 .pits-info-i:hover,

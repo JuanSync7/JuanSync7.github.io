@@ -76,7 +76,8 @@ export function pickHint(m: HintMoment, mem: HintMemory, roll: number): { text: 
   if (!kind) return { text: null, mem };
   const urgent = kind === 'fire' || kind === 'slow';
   // The first turn always gets one; after that, only some turns, and never two close together.
-  if (!urgent && mem.shown > 0 && (mem.quiet < GAP || roll >= CHANCE)) return { text: null, mem: { ...mem, quiet: mem.quiet + 1 } };
+  if (!urgent && mem.shown > 0 && (mem.quiet < GAP || roll >= CHANCE))
+    return { text: null, mem: { ...mem, quiet: mem.quiet + 1 } };
   const lines = HINTS[kind].filter((t) => t !== mem.last);
   const text = lines[Math.floor(roll * lines.length) % lines.length] ?? HINTS[kind][0] ?? '';
   return { text, mem: { quiet: 0, last: text, shown: mem.shown + 1 } };
