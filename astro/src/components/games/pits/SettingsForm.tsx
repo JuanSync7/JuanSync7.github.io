@@ -1,6 +1,6 @@
 import { minDecks } from '../../../lib/games/pits/deck';
 import TimerSetting from './TimerSetting';
-import { LIMITS, type EndMode, type Settings, type ShoeMode } from '../../../lib/games/pits/types';
+import { LIMITS, type BotLevel, type EndMode, type Settings, type ShoeMode } from '../../../lib/games/pits/types';
 
 interface Props {
   settings: Settings;
@@ -78,7 +78,7 @@ function Pick<T extends string>({ label, value, options, onChange }: PickProps<T
 const CARDS = { short: ' left', long: 'cards left to draw', zero: 'Random' } as const;
 
 /** The host's rules for the room: seats, lives, decks, shared reactors, how the shoe reshuffles and
- *  where its cut card sits, aces, the ending and the two clocks. */
+ *  where its cut card sits, aces, the ending, how well the bots play and the two clocks. */
 export default function SettingsForm({ settings, seated, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
@@ -139,6 +139,16 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
           { value: 'last-standing', label: 'Last one standing' },
         ]}
         onChange={set && ((v) => set({ end: v }))}
+      />
+      <Pick<BotLevel>
+        label="Bots"
+        value={settings.botLevel}
+        options={[
+          { value: 'easy', label: 'Easy' },
+          { value: 'medium', label: 'Medium' },
+          { value: 'hard', label: 'Hard' },
+        ]}
+        onChange={set && ((v) => set({ botLevel: v }))}
       />
       <TimerSetting
         label="Turn timer"

@@ -46,6 +46,9 @@ export interface Player {
 
 export type EndMode = 'first-out' | 'last-standing';
 export type ShoeMode = 'empty' | 'cut';
+/** How well the bots at a table play (bot.ts). */
+export type BotLevel = 'easy' | 'medium' | 'hard';
+export const BOT_LEVELS: readonly BotLevel[] = ['easy', 'medium', 'hard'];
 
 export interface Settings {
   maxPlayers: number;
@@ -65,6 +68,8 @@ export interface Settings {
   turnSeconds: number;
   /** Seconds a player has to pass a meltdown on before it lands on them; 0 is no limit. */
   reactSeconds: number;
+  /** How well the bots play. */
+  botLevel: BotLevel;
 }
 
 export const LIMITS = {
@@ -100,6 +105,7 @@ export const DEFAULT_SETTINGS: Settings = {
   aceHigh: true,
   turnSeconds: 0,
   reactSeconds: 8,
+  botLevel: 'medium',
 };
 
 export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left' | 'timeout';
