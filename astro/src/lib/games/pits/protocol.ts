@@ -1,15 +1,4 @@
-import {
-  BOT_LEVELS,
-  DEFAULT_SETTINGS,
-  LIMITS,
-  type Card,
-  type LogEntry,
-  type Phase,
-  type Pit,
-  type PlayerStats,
-  type Reaction,
-  type Settings,
-} from './types';
+import { BOT_LEVELS, DEFAULT_SETTINGS, LIMITS, type Card, type LogEntry, type Phase, type Pit, type PlayerStats, type Reaction, type Settings } from './types';
 import { minDecks } from './deck';
 
 /** What one seat is allowed to know: its own hand, and only the size of everyone else's. */
@@ -68,10 +57,7 @@ export type Intent =
   | { t: 'yield' }
   | { t: 'leave' };
 
-export type HostMessage =
-  | { t: 'view'; view: RoomView }
-  | { t: 'reject'; reason: string }
-  | { t: 'error'; message: string };
+export type HostMessage = { t: 'view'; view: RoomView } | { t: 'reject'; reason: string } | { t: 'error'; message: string };
 
 const isRecord = (u: unknown): u is Record<string, unknown> => typeof u === 'object' && u !== null;
 const shortText = (u: unknown, max: number): u is string => typeof u === 'string' && u.length > 0 && u.length <= max;
@@ -101,11 +87,8 @@ function isRoomView(u: unknown): u is RoomView {
   if (!isRecord(u)) return false;
   const table = u.table;
   const tableOk =
-    table === null ||
-    (isRecord(table) && Array.isArray(table.pits) && Array.isArray(table.hand) && Array.isArray(table.log));
-  return (
-    typeof u.code === 'string' && typeof u.you === 'string' && isRecord(u.settings) && Array.isArray(u.seats) && tableOk
-  );
+    table === null || (isRecord(table) && Array.isArray(table.pits) && Array.isArray(table.hand) && Array.isArray(table.log));
+  return typeof u.code === 'string' && typeof u.you === 'string' && isRecord(u.settings) && Array.isArray(u.seats) && tableOk;
 }
 
 export function cleanName(raw: string): string {
@@ -156,8 +139,5 @@ export function makeCode(rng: (n: number) => number): string {
 }
 
 export function cleanCode(raw: string): string {
-  return [...raw.toUpperCase()]
-    .filter((ch) => CODE_LETTERS.includes(ch))
-    .join('')
-    .slice(0, CODE_LENGTH);
+  return [...raw.toUpperCase()].filter((ch) => CODE_LETTERS.includes(ch)).join('').slice(0, CODE_LENGTH);
 }

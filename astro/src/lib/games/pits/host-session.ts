@@ -54,21 +54,17 @@ export class HostSession implements Session {
     clearTimeout(this.botTimer);
     this.thinking = moment;
     if (moment === null) return;
-    this.botTimer = setTimeout(
-      () => {
-        this.thinking = null;
-        moveBot(this.room, secureRng);
-        this.publish();
-      },
-      BOT_PAUSE + secureRng(BOT_PAUSE),
-    );
+    this.botTimer = setTimeout(() => {
+      this.thinking = null;
+      moveBot(this.room, secureRng);
+      this.publish();
+    }, BOT_PAUSE + secureRng(BOT_PAUSE));
   }
 
   private publish(notice: string | null = null): void {
     this.clock();
     this.think();
-    for (const [pid, guest] of this.links)
-      guest.send({ t: 'view', view: viewFor(this.room, pid) } satisfies HostMessage);
+    for (const [pid, guest] of this.links) guest.send({ t: 'view', view: viewFor(this.room, pid) } satisfies HostMessage);
     saveRoom(this.room);
     this.store.set({ view: viewFor(this.room, this.room.hostId), notice });
   }
@@ -81,10 +77,7 @@ export class HostSession implements Session {
       if (!intent) return;
       if (pid === null) {
         if (intent.t !== 'hello') return;
-        const seated =
-          intent.pid === this.room.hostId
-            ? { ok: false as const, error: 'That seat is the host.' }
-            : join(this.room, intent.pid, intent.name);
+        const seated = intent.pid === this.room.hostId ? { ok: false as const, error: 'That seat is the host.' } : join(this.room, intent.pid, intent.name);
         if (!seated.ok) {
           guest.send({ t: 'reject', reason: seated.error } satisfies HostMessage);
           return;
@@ -167,8 +160,7 @@ export class HostSession implements Session {
   }
 
   leave(): void {
-    for (const guest of this.links.values())
-      guest.send({ t: 'reject', reason: 'The host closed the room.' } satisfies HostMessage);
+    for (const guest of this.links.values()) guest.send({ t: 'reject', reason: 'The host closed the room.' } satisfies HostMessage);
     clearTimeout(this.timer);
     clearTimeout(this.botTimer);
     saveRoom(null);

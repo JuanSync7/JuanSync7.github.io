@@ -57,8 +57,7 @@ export function deflect(s: GameState, pid: string, cardId: string, pitId: string
   const pit = s.pits.find((x) => x.id === pitId);
   if (!p || !card || !pit) return { ok: false, error: 'That card or core is not on the table.' };
   const value = cardValue(card.rank, aceAs === 11 && s.settings.aceHigh ? 11 : 1);
-  if (pit.id === r.pit || pit.owner === pid || pit.total + value !== LIMITS.target)
-    return { ok: false, error: REFUSED };
+  if (pit.id === r.pit || pit.owner === pid || pit.total + value !== LIMITS.target) return { ok: false, error: REFUSED };
   p.hand.splice(at, 1);
   pit.cards.push({ ...card, value, by: pid });
   pit.total += value;

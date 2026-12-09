@@ -50,26 +50,13 @@ export const savedSeat = (): string => read('session', KEYS.seat) ?? '';
 export const saveSeat = (code: string | null): void => write('session', KEYS.seat, code);
 
 function isSeat(u: unknown): u is Seat {
-  return (
-    isRecord(u) &&
-    typeof u.id === 'string' &&
-    typeof u.name === 'string' &&
-    typeof u.lost === 'number' &&
-    typeof u.won === 'number'
-  );
+  return isRecord(u) && typeof u.id === 'string' && typeof u.name === 'string' && typeof u.lost === 'number' && typeof u.won === 'number';
 }
 
 function isGame(u: unknown): u is GameState {
   if (!isRecord(u)) return false;
   const lists = [u.players, u.pits, u.deck, u.discard, u.log].every(Array.isArray);
-  return (
-    lists &&
-    isRecord(u.settings) &&
-    typeof u.turn === 'number' &&
-    typeof u.phase === 'string' &&
-    typeof u.seq === 'number' &&
-    typeof u.chain === 'number'
-  );
+  return lists && isRecord(u.settings) && typeof u.turn === 'number' && typeof u.phase === 'string' && typeof u.seq === 'number' && typeof u.chain === 'number';
 }
 
 /** A saved room is only taken back if it is whole: right shape, and a shoe that passes its audit. */
@@ -88,17 +75,7 @@ export function parseRoom(u: unknown): Room | null {
     game = u.game;
   }
   const seats = u.seats.map((s) => ({ ...s, connected: s.id === u.hostId || s.bot === true }));
-  return {
-    v: 1,
-    code: u.code,
-    hostId: u.hostId,
-    settings: cleanSettings(u.settings),
-    seats,
-    round: u.round,
-    scored: u.scored,
-    deadline: null,
-    game,
-  };
+  return { v: 1, code: u.code, hostId: u.hostId, settings: cleanSettings(u.settings), seats, round: u.round, scored: u.scored, deadline: null, game };
 }
 
 export function savedRoom(code: string, hostId: string): Room | null {

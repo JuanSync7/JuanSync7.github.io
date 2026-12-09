@@ -117,17 +117,7 @@ export const DEFAULT_SETTINGS: Settings = {
   playByPlay: true,
 };
 
-export type LogKind =
-  | 'play'
-  | 'twentyone'
-  | 'chain'
-  | 'bust'
-  | 'hit'
-  | 'out'
-  | 'shuffle'
-  | 'reset'
-  | 'left'
-  | 'timeout';
+export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left' | 'timeout';
 
 export interface LogEntry {
   n: number;

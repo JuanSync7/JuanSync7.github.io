@@ -106,11 +106,7 @@ export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome 
   const g = room.game;
   if (!g || intent.t === 'hello' || intent.t === 'leave') return { ok: false, error: 'No round is being played.' };
   const result =
-    intent.t === 'play'
-      ? play(g, pid, intent.card, intent.pit, intent.ace, rng)
-      : intent.t === 'yield'
-        ? yieldTo(g, pid)
-        : choose(g, pid, intent.victim, rng);
+    intent.t === 'play' ? play(g, pid, intent.card, intent.pit, intent.ace, rng) : intent.t === 'yield' ? yieldTo(g, pid) : choose(g, pid, intent.victim, rng);
   // With no clock to react to, there is nothing to wait for: taking it lands it.
   if (result.ok && intent.t === 'yield' && g.settings.reactSeconds === 0) land(g, rng);
   if (result.ok) {
@@ -153,20 +149,7 @@ export function viewFor(room: Room, pid: string): RoomView {
   });
   for (const seat of room.seats) {
     if (seats.some((s) => s.id === seat.id)) continue;
-    seats.push({
-      id: seat.id,
-      name: seat.name,
-      connected: seat.connected,
-      host: seat.id === room.hostId,
-      bot: seat.bot === true,
-      lost: seat.lost,
-      won: seat.won,
-      playing: false,
-      lives: 0,
-      out: false,
-      handCount: 0,
-      stats: { hits: 0, busts: 0, taken: 0 },
-    });
+    seats.push({ id: seat.id, name: seat.name, connected: seat.connected, host: seat.id === room.hostId, bot: seat.bot === true, lost: seat.lost, won: seat.won, playing: false, lives: 0, out: false, handCount: 0, stats: { hits: 0, busts: 0, taken: 0 } });
   }
   return {
     code: room.code,
@@ -192,9 +175,7 @@ export function viewFor(room: Room, pid: string): RoomView {
       winner: g.winner,
       // With the play-by-play off, a play is sent as who played on which core, not the card or the
       // total it left, so nobody (or their browser) can read the cards back out of the log.
-      log: g.settings.playByPlay
-        ? g.log
-        : g.log.map((e) => (e.kind === 'play' ? { n: e.n, kind: e.kind, by: e.by, pit: e.pit } : e)),
+      log: g.settings.playByPlay ? g.log : g.log.map((e) => (e.kind === 'play' ? { n: e.n, kind: e.kind, by: e.by, pit: e.pit } : e)),
     },
   };
 }
