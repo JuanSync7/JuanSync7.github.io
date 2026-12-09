@@ -1,4 +1,5 @@
 import type { Sketch, V3 } from '../drawing/monoline';
+import { door, HAIR, parapet, ribbon, roofUnit, shutter, windows } from './plantdetail';
 
 /** The parts of the plant, as solids in metres on the ground plane (y up). Every building is set
  *  square to the site's two axes, so in the isometric view its walls run along the same two
@@ -6,16 +7,33 @@ import type { Sketch, V3 } from '../drawing/monoline';
 
 export { CORE, reactor } from './plantcore';
 
-/** The control room: two storeys, a window strip on each lit wall, a mast and dish on the roof. */
+/** The operations building, where the plant is run: a ground floor of offices with a door under a
+ *  canopy, an upper floor glazed all along the two faces the viewer sees (the control room's view
+ *  of the site), a parapet round the roof with its units and a dish, and the beacon's mast. */
 export function controlRoom(k: Sketch, [x, , z]: V3): V3 {
   k.object('control', () => {
-    k.box(x - 3.2, 0, z - 2.6, x + 3.2, 3.4, z + 2.6);
-    k.box(x - 2.2, 3.4, z - 1.8, x + 1.4, 5.4, z + 1.8);
-    k.rect('x', x + 3.21, 1.5, z - 2.1, 2.6, z + 2.1, 'soft');
-    k.rect('z', z + 2.61, x - 2.6, 1.5, x + 2.6, 2.6, 'soft');
-    k.rect('x', x + 1.41, 3.9, z - 1.4, 4.9, z + 1.4, 'faint');
-    k.rect('z', z + 2.61, x - 0.6, 0, x + 0.6, 1.3, 'soft');
-    k.cyl(x - 1.4, 5.4, z, 0.1, 3.2, { tier: 'soft', n: 8 });
+    const [gx, gz, gh] = [3.2, 2.6, 3.1];
+    const [ux, uz, uh] = [2.7, 2.2, 5.7];
+    k.box(x - gx, 0, z - gz, x + gx, gh, z + gz);
+    k.box(x - gx - 0.1, gh, z - gz - 0.1, x + gx + 0.1, gh + 0.18, z + gz + 0.1);
+    k.box(x - ux, gh + 0.18, z - uz, x + ux, uh, z + uz);
+    windows(k, { x: x + gx }, z - gz + 0.4, z + gz - 0.4, 1.1);
+    windows(k, { z: z + gz }, x - gx + 0.4, x + 0.4, 1.1);
+    door(k, { z: z + gz }, x + 1.8, 1.2, 2.2);
+    k.box(x + 0.9, 2.45, z + gz, x + 2.7, 2.6, z + gz + 0.9);
+    ribbon(k, { x: x + ux }, z - uz + 0.3, z + uz - 0.3, gh + 0.8, uh - 0.6);
+    ribbon(k, { z: z + uz }, x - ux + 0.3, x + ux - 0.3, gh + 0.8, uh - 0.6);
+    parapet(k, x - ux, z - uz, x + ux, z + uz, uh);
+    roofUnit(k, x + 1.3, uh, z - 0.9);
+    roofUnit(k, x + 1.3, uh, z + 0.5, 0.8, 0.8, 0.5);
+    // The dish, a shallow bowl on a short post, looking up.
+    k.cyl(x - 0.2, uh, z + 1.1, 0.08, 0.6, { tier: 'soft', n: 8 });
+    k.lathe(x - 0.2, uh + 0.6, z + 1.1, [
+      [0.08, 0],
+      [0.45, 0.12],
+      [0.72, 0.32],
+    ]);
+    k.cyl(x - 1.4, uh, z, 0.1, 8.7 - uh - 0.3, { tier: 'soft', n: 8 });
     k.line(
       [
         [x - 2.2, 7.8, z],
@@ -23,7 +41,6 @@ export function controlRoom(k: Sketch, [x, , z]: V3): V3 {
       ],
       'soft',
     );
-    k.ball(x + 0.4, 5.9, z + 0.6, 0.5);
   });
   return [x - 1.4, 8.7, z];
 }
@@ -71,109 +88,20 @@ export function fuelStore(k: Sketch, [x, , z]: V3): void {
         'faint',
       );
     }
-    k.rect('z', z + hl + 0.01, x - 1.2, 0, x + 1.2, 1.7, 'soft');
-    k.rect('x', x + hw + 0.01, 0.5, z - 1.8, 1.6, z + 1.8, 'faint');
-  });
-}
-
-/** A cooling tower: wide at the foot, pinched at the waist, open at the top. It is drawn turned by
- *  `yaw` (its feed's way in), which a round tower does not show, so the box the clash check gives
- *  its shell is square to its feed. */
-export function coolingTower(k: Sketch, name: string, at: V3, s = 1, yaw = 0): void {
-  k.object(name, () =>
-    k.at(at, yaw, () => {
-      k.lathe(0, 0, 0, [
-        [2.6 * s, 0],
-        [2.15 * s, 1.8 * s],
-        [1.8 * s, 3.8 * s],
-        [1.85 * s, 5 * s],
-        [2.15 * s, 6.2 * s],
-      ]);
-      k.circle([0, 0.9 * s, 0], 2.38 * s, 'y', 'faint');
-    }),
-  );
-}
-
-/** A row of silos, each a drum under a cone, with a walkway across their tops. Each silo is drawn
- *  turned by `yaw` (the feed's way in), which a round silo does not show. */
-export function silos(k: Sketch, name: string, [x, , z]: V3, count: number, yaw = 0): void {
-  k.object(name, () => {
-    for (let i = 0; i < count; i++) {
-      const sz = z + (i - (count - 1) / 2) * 2.5;
-      k.at([x, 0, sz], yaw, () => {
-        k.cyl(0, 0, 0, 1.05, 4.2, { n: 20 });
-        k.cyl(0, 4.2, 0, 1.05, 0.9, { r2: 0.15, n: 20 });
-        k.circle([0, 2.1, 0], 1.05, 'y', 'faint', 20);
-      });
-    }
-    k.line(
-      [
-        [x, 5.2, z - (count - 1) * 1.25],
-        [x, 5.2, z + (count - 1) * 1.25],
-      ],
-      'soft',
-    );
-  });
-}
-
-/** The cooling pond: a walled basin of water with its ripples, and the pump house beside it. */
-export function coolingPond(k: Sketch, name: string, [x, , z]: V3): void {
-  k.object(name, () => {
-    const [w, d, t] = [2.6, 2, 0.25];
-    // The walls stand higher than a feed, so a feed enters a wall.
-    const wall = 0.95;
-    k.box(x - w, 0, z - d, x + w, wall, z - d + t);
-    k.box(x - w, 0, z + d - t, x + w, wall, z + d);
-    k.box(x - w, 0, z - d + t, x - w + t, wall, z + d - t);
-    k.box(x + w - t, 0, z - d + t, x + w, wall, z + d - t);
-    for (const dz of [-1, 0, 1])
+    // A loading bay on the front with its shutter, and a vent grille on the side.
+    shutter(k, { z: z + hl }, x - 0.6, 2.2, 2);
+    door(k, { z: z + hl }, x + hw - 1, 0.8, 1.9);
+    for (let y = 0.6; y < 1.7; y += 0.22)
       k.line(
-        [-1.8, -0.9, 0, 0.9, 1.8].map((dx, i): V3 => [x + dx, 0.6, z + dz + (i % 2 ? 0.25 : -0.25)]),
+        [
+          [x + hw + HAIR, y, z - 1.6],
+          [x + hw + HAIR, y, z + 1.6],
+        ],
         'faint',
       );
-    k.box(x - w - 1.6, 0, z - 0.8, x - w - 0.2, 1.3, z + 0.8);
+    k.rect('x', x + hw + HAIR, 0.5, z - 1.7, 1.75, z + 1.7, 'soft');
   });
 }
 
-/** An office block, its floors ruled on the two lit walls. */
-export function office(k: Sketch, name: string, [x, , z]: V3): void {
-  k.object(name, () => {
-    k.box(x - 1.5, 0, z - 1.8, x + 1.5, 5, z + 1.8);
-    for (const y of [1.2, 2.5, 3.8]) {
-      k.rect('x', x + 1.51, y, z - 1.4, y + 0.7, z + 1.4, 'faint');
-      k.rect('z', z + 1.81, x - 1.1, y, x + 1.1, y + 0.7, 'faint');
-    }
-  });
-}
-
-/** The switchyard: three transformers and a pylon carrying the line off the site. */
-export function switchyard(k: Sketch, name: string, [x, , z]: V3): void {
-  k.object(name, () => {
-    for (const dz of [-1.5, 0, 1.5]) {
-      k.box(x - 0.5, 0, z + dz - 0.5, x + 0.5, 1.1, z + dz + 0.5);
-      k.cyl(x, 1.1, z + dz, 0.12, 0.7, { tier: 'soft', n: 8 });
-    }
-    const top = 6;
-    for (const [dx, dz] of [
-      [-0.7, -0.7],
-      [0.7, -0.7],
-      [0.7, 0.7],
-      [-0.7, 0.7],
-    ] as const)
-      k.line(
-        [
-          [x + 2.4 + dx, 0, z + dz],
-          [x + 2.4, top, z],
-        ],
-        'soft',
-      );
-    for (const y of [4.2, 5.2])
-      k.line(
-        [
-          [x + 2.4, y, z - 1.5],
-          [x + 2.4, y, z + 1.5],
-        ],
-        'soft',
-      );
-  });
-}
+export { coolingPond, coolingTower, office, silos } from './plantyard';
+export { switchyard } from './plantswitch';

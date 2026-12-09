@@ -84,6 +84,18 @@ const planted: [string, (f: Files) => void, Set<string>, string | null][] = [
     'through shipScene',
   ],
   [
+    'a drawing baked with the pen outside shipScene',
+    (f) => f.set('figures/kit/cards/game.ts', "import { bake, type Baked } from '../drawing/monodraw';"),
+    new Set(['room']),
+    'outside shipScene',
+  ],
+  [
+    'a page that bakes through the re-export',
+    (f) => f.set('pages/games/plant.json.ts', "import { bake } from '../../figures/kit/draft';"),
+    new Set(['room']),
+    'outside shipScene',
+  ],
+  [
     'a scene file with EdgesGeometry',
     (f) => f.set('figures/kit/scene.ts', 'new EdgesGeometry(g)'),
     new Set(['room']),
