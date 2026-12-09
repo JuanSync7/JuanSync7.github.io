@@ -1,8 +1,10 @@
 import type { Mark } from './geometry';
-import { arrow, blast, card, clock, ground, reactor, type Label } from './tutorialparts';
+import { arrow, blast, card, clock, ground, moving, reactor, type Label } from './tutorialparts';
 
 /** The rulebook's drawings, one a step: what is drawn, and the words set over it. Each is a sheet
- *  100 wide and 56 tall, drawn with the same reactor, card, arrow, clock and blast. */
+ *  100 wide and 56 tall, drawn with the same reactor, card, arrow, clock and blast. A drawing plays
+ *  its step on a loop (rule-step.css): the card slides into its reactor, the fluid rises, and what
+ *  follows pops in. Still, each is the whole step at once. */
 
 export interface Drawing {
   art: Mark[];
@@ -36,12 +38,12 @@ export const TUTORIAL = {
   play: {
     art: [
       ground(BASE + 5, 40, 96),
-      ...card(18, 24, true),
       ...arrow([24, 22], [58, 22], true, -0.2),
-      ...reactor(68, BASE, 0.67, true),
+      ...reactor(68, BASE, 0.67, true, 0.43),
+      ...moving(card(18, 24, true), { kind: 'slide', by: [50, 3] }),
     ],
     labels: [
-      { at: [18, 24], text: '5', hot: true },
+      { at: [18, 24], text: '5', hot: true, move: { kind: 'slide', by: [50, 3] } },
       { at: [18, 36], text: 'your card' },
       { at: [68, NAME], text: 'any reactor' },
       { at: [68, GAUGE], text: '9 → 14', boxed: true },
@@ -50,17 +52,17 @@ export const TUTORIAL = {
   meltdown: {
     art: [
       ground(BASE + 5),
-      ...card(12, 24, true),
       ...arrow([17, 22], [36, 22], true, -0.2),
-      ...reactor(46, BASE, 1, true),
-      ...arrow([55, 30], [74, 20], true, -0.2),
-      ...blast(84, 18, 7),
+      ...reactor(46, BASE, 1, true, 0.62),
+      ...moving(arrow([55, 30], [74, 20], true, -0.2), { kind: 'late' }),
+      ...moving(blast(84, 18, 7), { kind: 'pop' }),
+      ...moving(card(12, 24, true), { kind: 'slide', by: [34, 3] }),
     ],
     labels: [
-      { at: [12, 24], text: '8', hot: true },
+      { at: [12, 24], text: '8', hot: true, move: { kind: 'slide', by: [34, 3] } },
       { at: [46, GAUGE], text: '13 → 21', boxed: true, hot: true },
       { at: [46, NAME], text: 'their reactor' },
-      { at: [84, 34], text: 'they are blamed', hot: true },
+      { at: [84, 34], text: 'they are blamed', hot: true, move: { kind: 'late' } },
     ],
   },
   pass: {
@@ -68,15 +70,15 @@ export const TUTORIAL = {
       ground(BASE + 5),
       ...reactor(16, BASE, 1, true),
       ...clock(40, 14, 6, 0.6, true),
-      ...card(40, 34, true),
       ...arrow([46, 34], [60, 34], true, 0),
-      ...reactor(70, BASE, 1, true),
-      ...arrow([79, 30], [90, 20], true, -0.2),
-      ...blast(93, 14, 5),
+      ...reactor(70, BASE, 1, true, 0.71),
+      ...moving(arrow([79, 30], [90, 20], true, -0.2), { kind: 'late' }),
+      ...moving(blast(93, 14, 5), { kind: 'pop' }),
+      ...moving(card(40, 34, true), { kind: 'slide', by: [30, -7] }),
     ],
     labels: [
       { at: [16, NAME], text: 'yours: 21', hot: true },
-      { at: [40, 34], text: '6', hot: true },
+      { at: [40, 34], text: '6', hot: true, move: { kind: 'slide', by: [30, -7] } },
       { at: [70, GAUGE], text: '15 → 21', boxed: true, hot: true },
       { at: [70, NAME], text: 'another reactor' },
       { at: [16, GAUGE], text: 'aimed at you', hot: true },
@@ -85,17 +87,39 @@ export const TUTORIAL = {
   overload: {
     art: [
       ground(BASE + 5),
-      ...card(14, 24, true),
       ...arrow([20, 22], [42, 22], true, -0.2),
-      ...reactor(52, BASE, 1, true),
-      ...blast(52, 14, 6),
-      ...arrow([44, 12], [22, 8], true, -0.15),
+      ...reactor(52, BASE, 1, true, 0.71),
+      ...moving(blast(52, 14, 6), { kind: 'pop' }),
+      ...moving(arrow([44, 12], [22, 8], true, -0.15), { kind: 'late' }),
+      ...moving(card(14, 24, true), { kind: 'slide', by: [38, 3] }),
     ],
     labels: [
-      { at: [14, 24], text: 'K', hot: true },
+      { at: [14, 24], text: 'K', hot: true, move: { kind: 'slide', by: [38, 3] } },
       { at: [52, GAUGE], text: '15 → 25', boxed: true, hot: true },
-      { at: [14, 6], text: 'you are blamed', hot: true },
-      { at: [80, GAUGE], text: 'past 21' },
+      { at: [52, NAME + 31], text: 'anyone’s reactor' },
+      { at: [14, 6], text: 'you are blamed', hot: true, move: { kind: 'late' } },
+      { at: [82, GAUGE], text: 'past 21 = overload' },
+    ],
+  },
+  chain: {
+    art: [
+      ground(BASE + 5),
+      ...reactor(14, BASE, 1, true),
+      ...arrow([22, 24], [36, 24], true, -0.2),
+      ...reactor(46, BASE, 1, true),
+      ...arrow([54, 24], [68, 24], true, -0.2),
+      ...reactor(78, BASE, 1, true),
+      ...moving(blast(14, 14, 4), { kind: 'pop' }),
+      ...moving(blast(46, 14, 4), { kind: 'pop', beat: 1 }),
+      ...moving(blast(78, 14, 5), { kind: 'pop', beat: 2 }),
+    ],
+    labels: [
+      { at: [14, GAUGE], text: '×1', boxed: true, hot: true },
+      { at: [46, GAUGE], text: '×2', boxed: true, hot: true },
+      { at: [78, GAUGE], text: '×3', boxed: true, hot: true },
+      { at: [29, 31], text: 'passed' },
+      { at: [61, 31], text: 'passed' },
+      { at: [90, 30], text: 'lands', hot: true, move: { kind: 'late', beat: 2 } },
     ],
   },
   clocks: {
@@ -114,10 +138,10 @@ export const TUTORIAL = {
       ...reactor(20, BASE, 0.4),
       ...reactor(50, BASE, 0),
       ...reactor(80, BASE, 0.7),
-      ...blast(50, 20, 4),
+      ...moving(blast(50, 20, 4), { kind: 'pop' }),
     ],
     labels: [
-      { at: [50, BASE - 6], text: 'wasted', hot: true, boxed: true },
+      { at: [50, BASE - 6], text: 'wasted', hot: true, boxed: true, move: { kind: 'late' } },
       { at: [50, GAUGE], text: 'no lives left' },
       { at: [20, GAUGE], text: '●●○' },
       { at: [80, GAUGE], text: '●○○' },

@@ -4,6 +4,7 @@ import { SOLO_CODE, type RoomView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
 import { LIMITS } from '../../../lib/games/pits/types';
 import GameButton from '../GameButton';
+import PlantPreview from './PlantPreview';
 import SettingsForm from './SettingsForm';
 
 interface Props {
@@ -32,10 +33,11 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
 
   return (
     <div className="pits-panel pits-lobby">
+      <PlantPreview view={view} />
       {solo ? (
         <div className="pits-code-block">
           <span className="pits-kicker">// practice table</span>
-          <p className="pits-note">You against the bots. They see only their own cards, as a person would. Nobody else can join this table.</p>
+          <p className="pits-note">You against the bots. Add or remove bots, set the rules, then deal.</p>
         </div>
       ) : (
         <div className="pits-code-block">

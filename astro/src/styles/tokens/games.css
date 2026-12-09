@@ -19,9 +19,15 @@
   --pp-game-drain: 1.6s;
   /* The plant's drawing: its three line weights, how strongly the fluid shows in a vessel (in one
      that is three or fewer from going, and in one at 21), the beacon, and the paper behind a name tag. */
-  --pp-game-plant-edge: clamp(0.9px, 0.2cqw, 1.5px);
-  --pp-game-plant-soft: clamp(0.7px, 0.15cqw, 1.1px);
-  --pp-game-plant-faint: clamp(0.5px, 0.11cqw, 0.8px);
+  /* One line width for every line of the plant, as every hidden-line scene on the site draws
+     (R-HL-2): depth and importance are said by tone (edge, soft, faint), not by weight. The three
+     names stay, so a part of the game that borrows a plant line borrows the same one. */
+  --pp-game-plant-line: 1px;
+  --pp-game-plant-edge: var(--pp-game-plant-line);
+  --pp-game-plant-soft: var(--pp-game-plant-line);
+  --pp-game-plant-faint: var(--pp-game-plant-line);
+  /* The plant's arrival: each tone fades in after the one behind it, the faint first. */
+  --pp-game-plant-arrive: 0.45s;
   --pp-game-fluid: 0.55;
   --pp-game-fluid-near: 0.85;
   --pp-game-fluid-full: 1;
@@ -57,7 +63,15 @@
   --pp-game-idle: 0.5;
   --pp-game-custom-w: 72px;
   /* A step of the rulebook: its drawing's three line weights (on a sheet 100 wide), the tint of a
-     card that is in play, and the size of the words set over it. */
+     card that is in play, the size of the words set over it, and how long the drawing's loop runs
+     (and how far apart the meltdowns of a chain go off in it). */
+  --pp-game-step-loop: 5.2s;
+  /* A setting's "i": the button, and how wide the drawing it opens stands. */
+  --pp-game-info-i: 18px;
+  --pp-game-info-w: min(300px, 78vw);
+  --pp-game-info-fs: 12px;
+  --pp-game-info-label: clamp(10px, 4.2cqw, 13px);
+  --pp-game-step-beat: 0.55s;
   --pp-game-step-line: 0.5;
   --pp-game-step-hair: 0.28;
   --pp-game-step-bold: 0.8;

@@ -1,6 +1,6 @@
 import type { Sketch, V3 } from '../drawing/monoline';
 import { GATE, landWalks, lanes, plantLand } from './plantland';
-import { FRONT, pipe, PIPE, polar, rad, siteFor } from './plantsite';
+import { FRONT, pipe, PIPE, polar, rad, siteFor, sleepers } from './plantsite';
 import { drainRoute, WASTE_ROOM, wasteYard, type WastePoints } from './plantwaste';
 import { feedValve, MAST_TOP } from './plantcore';
 import { see } from './plantsee';
@@ -161,7 +161,12 @@ export function plantScene(k: Sketch, players: number, sharedCount = 2): PlantPo
   runs.push([polar(SITE.main + 0.3, FRONT), polar(waste.inlet, FRONT)]);
   k.object('pipes', () => {
     for (let d = 0; d < 360; d += 6) pipe(k, polar(SITE.main, d), polar(SITE.main, d + 6), 0.34);
-    for (const [from, to] of runs) pipe(k, from, to);
+    // Every pipe rests on sleepers: the main on one every 18 degrees, each feed along its run.
+    for (let d = 3; d < 360; d += 18) sleepers(k, polar(SITE.main, d - 0.5), polar(SITE.main, d + 0.5), 0.34, 1, 0);
+    for (const [from, to] of runs) {
+      pipe(k, from, to);
+      sleepers(k, from, to);
+    }
     // A tee where each feed meets the main, on its top.
     for (const deg of [...degs, ...middle, ...built.degs, FRONT])
       k.circle(polar(SITE.main, deg, 0.85), 0.42, 'y', 'soft', 12);

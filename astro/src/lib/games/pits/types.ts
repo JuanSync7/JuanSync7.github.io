@@ -49,6 +49,8 @@ export type ShoeMode = 'empty' | 'cut';
 /** How well the bots at a table play (bot.ts). */
 export type BotLevel = 'easy' | 'medium' | 'hard';
 export const BOT_LEVELS: readonly BotLevel[] = ['easy', 'medium', 'hard'];
+/** `one`: a chain reaction costs one life. `each`: it costs a life for every meltdown in it. */
+export type ChainCost = 'one' | 'each';
 
 export interface Settings {
   maxPlayers: number;
@@ -70,6 +72,11 @@ export interface Settings {
   reactSeconds: number;
   /** How well the bots play. */
   botLevel: BotLevel;
+  /** What a chain reaction costs whoever it lands on: one life, or one for every meltdown in it. */
+  chainCost: ChainCost;
+  /** Whether the table shows what each player played. Off, the log keeps only meltdowns, blame and
+   *  reshuffles, and a player must remember the cards to count them. */
+  playByPlay: boolean;
 }
 
 export const LIMITS = {
@@ -106,6 +113,8 @@ export const DEFAULT_SETTINGS: Settings = {
   turnSeconds: 0,
   reactSeconds: 8,
   botLevel: 'medium',
+  chainCost: 'one',
+  playByPlay: true,
 };
 
 export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left' | 'timeout';
@@ -118,6 +127,8 @@ export interface LogEntry {
   pit?: string;
   card?: Card;
   total?: number;
+  /** A blame: how many lives it cost (more than one only for a chain reaction that costs each). */
+  lost?: number;
 }
 
 export type Phase = 'play' | 'choose' | 'react' | 'over';

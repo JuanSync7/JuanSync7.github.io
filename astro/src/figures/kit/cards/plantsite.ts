@@ -51,3 +51,20 @@ export function pipe(k: Sketch, from: V3, to: V3, r: number = PIPE.r): void {
     ),
   );
 }
+
+/** The concrete sleepers a pipe rests on, square across it, every `every` metres and none within
+ *  `clear` of either end: a pipe at the plant never floats (the hidden-line look, question 6). */
+export function sleepers(k: Sketch, from: V3, to: V3, r: number = PIPE.r, every = 2.8, clear = 1): void {
+  const [dx, dz] = [to[0] - from[0], to[2] - from[2]];
+  const len = Math.hypot(dx, dz);
+  const n = Math.floor((len - 2 * clear) / every);
+  if (n < 0) return;
+  const turn = -Math.atan2(dz, dx);
+  const first = (len - n * every) / 2;
+  for (let i = 0; i <= n; i++) {
+    const t = (first + i * every) / len;
+    k.at([from[0] + dx * t, 0, from[2] + dz * t], turn, () =>
+      k.box(-0.16, 0, -(r + 0.22), 0.16, PIPE.y - r, r + 0.22, { tier: 'faint' }),
+    );
+  }
+}

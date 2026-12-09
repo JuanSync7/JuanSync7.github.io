@@ -12,7 +12,7 @@
     "astro": "astro",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "budget:selftest": "node scripts/site/budget-selftest.mjs",
-    "games:selftest": "npx tsx scripts/games/pits-selftest.ts && npx tsx scripts/games/shoe-selftest.ts && npx tsx scripts/games/bots-selftest.ts",
+    "games:selftest": "npx tsx scripts/games/pits-selftest.ts && npx tsx scripts/games/shoe-selftest.ts && npx tsx scripts/games/learn-selftest.ts && npx tsx scripts/games/bots-selftest.ts",
     "games:bots:tune": "npx tsx scripts/games/bots-tune.ts",
     "games:browser": "node scripts/games/pits-browser.mjs",
     "palette:selftest": "npx tsx scripts/palette/selftest.ts",

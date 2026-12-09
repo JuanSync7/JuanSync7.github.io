@@ -12,6 +12,20 @@ export interface Mark {
   role: Role;
   /** Drawn in the signal colour (hearts and diamonds, and the J of the monogram). */
   accent?: boolean;
+  /** How it moves when a rulebook drawing plays (rule-step.css); still, it stands where it is drawn. */
+  move?: Move;
+}
+
+/** A rulebook drawing's motion, on one loop every moving part shares: a card slides by `by` into a
+ *  reactor, a reactor's fluid grows from `from` of its height (and its surface rises by `by`), a
+ *  blast pops, and a word comes in late, once the thing it names has happened. Transform and opacity
+ *  only. Distances are sheet units (a sheet is 100 wide). */
+export interface Move {
+  kind: 'slide' | 'grow' | 'rise' | 'pop' | 'late';
+  by?: Pt;
+  from?: number;
+  /** Later in the loop by this many beats: the second and third meltdown of a chain. */
+  beat?: number;
 }
 
 const COS30 = Math.cos(Math.PI / 6);

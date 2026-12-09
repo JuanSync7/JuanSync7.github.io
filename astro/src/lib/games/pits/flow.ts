@@ -66,10 +66,11 @@ export function settle(s: GameState): void {
 }
 
 /** A player loses a life to what happened at a pit. */
-export function hurt(s: GameState, victim: Player, by: Player, pit: string): void {
-  victim.lives -= 1;
+export function hurt(s: GameState, victim: Player, by: Player, pit: string, cost = 1): void {
+  const lost = Math.min(victim.lives, Math.max(1, cost));
+  victim.lives -= lost;
   victim.stats.taken += 1;
-  note(s, { kind: 'hit', by: by.id, target: victim.id, pit, total: victim.lives });
+  note(s, { kind: 'hit', by: by.id, target: victim.id, pit, total: victim.lives, lost });
   if (victim.lives > 0) return;
   note(s, { kind: 'out', target: victim.id });
   if (s.settings.end === 'first-out') {

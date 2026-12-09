@@ -301,7 +301,7 @@
   .pits-turn-badge i,
   .pits-drain-slug,
   .pits-waste-splash,
-  .pits-life-tree {
+  .pits-ambient-tree {
     animation: none;
   }
 
@@ -321,13 +321,13 @@
 
 /* The plant at work (PlantLife): trees sway about their foot, cars and people move along their
    ways. Only transform and opacity move. */
-.pits-life {
+.pits-ambient {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.pits-plant.pits-life-tree {
+.pits-plant.pits-ambient-tree {
   inset: auto;
   overflow: visible;
   animation: pits-sway ease-in-out infinite alternate;
@@ -342,20 +342,20 @@
   }
 }
 
-.pits-life-walker,
-.pits-life-car {
+.pits-ambient-walker,
+.pits-ambient-car {
   position: absolute;
   transform: translate(-50%, -50%);
 }
 
-.pits-life-walker {
+.pits-ambient-walker {
   width: var(--pp-game-walker);
   height: var(--pp-game-walker);
   border-radius: var(--hf-radius-pill);
   background: var(--pp-ink-strong);
 }
 
-.pits-life-car {
+.pits-ambient-car {
   border: var(--pp-game-plant-soft) solid var(--pp-ink-strong);
   border-radius: var(--pp-game-car-round);
   background: var(--pp-ground);

@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import type { SettingArt } from '../../../figures/kit/cards/settingart';
+import SettingInfo from './SettingInfo';
 
 interface Props {
   label: string;
@@ -11,18 +13,23 @@ interface Props {
   onChange?: (seconds: number) => void;
   /** What a value is counted in, short and long, and what 0 is called. A clock by default. */
   unit?: { short: string; long: string; zero: string };
+  /** The drawing behind the setting's "i". */
+  info: SettingArt;
 }
 
 const CLOCK = { short: 's', long: 'seconds', zero: 'Off' } as const;
 
 /** A number the host sets, a clock by default: a few usual values, or any whole number in the range. */
-export default function TimerSetting({ label, value, presets, range: [lo, hi], onChange, unit = CLOCK }: Props) {
+export default function TimerSetting({ label, value, presets, range: [lo, hi], onChange, unit = CLOCK, info }: Props) {
   const [custom, setCustom] = useState(!presets.includes(value));
   const open = custom || !presets.includes(value);
   const clamp = (n: number): number => Math.min(hi, Math.max(lo, Math.round(n)));
   return (
     <div className="pits-setting">
-      <span>{label}</span>
+      <span className="pits-setting-name">
+        {label}
+        <SettingInfo of={info} label={label.toLowerCase()} />
+      </span>
       <div className="pits-pick" role="group" aria-label={label}>
         {presets.map((t) => (
           <button
