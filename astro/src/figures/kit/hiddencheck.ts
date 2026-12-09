@@ -2,7 +2,7 @@ import type { Layer } from './drawing/monodraw';
 import type { Lines, V3 } from './drawing/monoline';
 import { ON } from './hiddencull';
 import { toView, type DepthField } from './hiddendepth';
-import { CAMERA, DIR, cornersOf, type Frame } from './hiddenview';
+import { cameraAt, DIR, cornersOf, type Frame } from './hiddenview';
 
 /** The checks of a hidden-line scene (the hidden-line playbook's rules), each on the numbers the
  *  build ships. Each returns what it found, as lines a person can act on; none means it passed. */
@@ -47,7 +47,7 @@ const inside = (p: V3, f: Frame, tol: number): boolean =>
 
 /** Nothing is cut by the camera: every point stands inside the frame the camera fills, and the
  *  frame sits between the camera's near and far planes. */
-export function frameIssues(frame: Frame, layers: { name: string; points: Iterable<V3> }[]): string[] {
+export function frameIssues(frame: Frame, layers: { name: string; points: Iterable<V3> }[], dist?: number): string[] {
   const hits: string[] = [];
   for (const { name, points } of layers)
     for (const p of points)
@@ -61,7 +61,8 @@ export function frameIssues(frame: Frame, layers: { name: string; points: Iterab
       Math.abs(DIR.dot(p) - (DIR.x * (c[0] ?? 0) + DIR.y * (c[1] ?? 0) + DIR.z * (c[2] ?? 0))),
     ),
   );
-  const room = Math.min(CAMERA.dist - CAMERA.near, CAMERA.far - CAMERA.dist) - LIMITS.depthRoom;
+  const view = cameraAt(dist);
+  const room = Math.min(view.dist - view.near, view.far - view.dist) - LIMITS.depthRoom;
   return [
     ...list('parts outside the frame the camera fills (cut at the edge of the picture)', hits),
     ...(deep > room

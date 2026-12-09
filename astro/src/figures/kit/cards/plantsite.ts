@@ -1,4 +1,5 @@
 import type { Sketch, V3 } from '../drawing/monoline';
+import type { Frame } from '../hiddenview';
 
 /** The plant's site plan: the radii everything stands on, and the pipe every feed is made of. */
 
@@ -25,6 +26,12 @@ export function siteFor(shared: number): Site {
     scenery: 27.2 + grow,
   };
 }
+
+/** The box every layout of the plant stands in, the power line and the woods included, and how far
+ *  back the camera stands to hold it: the site is twice as deep as the lab the hidden-line camera is
+ *  set for (hiddenview.ts CAMERA). */
+export const PLANT_FRAME: Frame = [-38, -1, -54, 54, 13, 46];
+export const PLANT_DIST = 80;
 
 export const rad = (deg: number): number => (deg * Math.PI) / 180;
 export const polar = (r: number, deg: number, y = 0): V3 => [r * Math.cos(rad(deg)), y, r * Math.sin(rad(deg))];

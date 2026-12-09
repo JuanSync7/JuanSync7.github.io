@@ -70,7 +70,7 @@ function motionIssues(s: HiddenScene, baked: Baked): string[] {
         out.push({ name: `signal spot at ${t.toFixed(2)} s`, points: [v.setFromMatrixPosition(m).toArray()] });
       }
   }
-  return frameIssues(s.frame, out).map((f) => `in motion, ${f}`);
+  return frameIssues(s.frame, out, s.dist).map((f) => `in motion, ${f}`);
 }
 
 export function shipScene(s: HiddenScene): Shipped {
@@ -94,10 +94,14 @@ export function shipScene(s: HiddenScene): Shipped {
   const fields = livesField ? [field, livesField] : [field];
   const ink = inked([...still, ...lives], fields, coarse);
   findings.push(
-    ...frameIssues(s.frame, [
-      { name: 'still parts', points: pointsOf(baked.root) },
-      ...baked.lives.map((l) => ({ name: `${l.name} at rest`, points: pointsOf(l.layer, l.pivot) })),
-    ]),
+    ...frameIssues(
+      s.frame,
+      [
+        { name: 'still parts', points: pointsOf(baked.root) },
+        ...baked.lives.map((l) => ({ name: `${l.name} at rest`, points: pointsOf(l.layer, l.pivot) })),
+      ],
+      s.dist,
+    ),
     ...motionIssues(s, baked),
     ...leakIssues('still', still, field, coarse, step, ink),
     ...sunkIssues(k.lines, field, step),
