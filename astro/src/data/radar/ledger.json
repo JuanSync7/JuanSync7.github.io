@@ -2088,6 +2088,159 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-09",
+      "focus": "platform plumbing",
+      "main": "2026-12-09-garmr",
+      "search": "2026-12-09-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 18,
+          "picks": 7
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 19,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "garmrhound/garmr",
+          "url": "https://github.com/garmrhound/garmr",
+          "what": "An LLM gateway in one Rust container that gives each member and team dollar and token budgets, checks every request against them before sending it, and settles what it really cost once in a Postgres ledger.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 2,
+          "lastActivity": "2026-12-09",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 5,
+          "fitWhy": "Budgets enforced at the gateway before a request is sent, an exact ledger and an audit anyone can rerun sit on the gateway and budgets line of the profile and its preference for deterministic checks over prompts.",
+          "verdict": "study",
+          "caution": "Before 1.0, one maintainer, two stars. The audit runs against a stub provider and the project's own price table, so matching a real invoice is not shown yet. No rate limits, Bedrock support or guardrails yet.",
+          "featured": true
+        },
+        {
+          "repo": "TimothyJAndrus/tollgate-litellm",
+          "url": "https://github.com/TimothyJAndrus/tollgate-litellm",
+          "what": "A LiteLLM guardrail that marks a request untrusted when tool output or a tool definition carries hidden instructions, and denies a tool call that echoes a path or command from that text.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 3,
+          "lastActivity": "2026-12-06",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "Rule-based taint tracking and tool-call policy at the gateway, outside the model, on the guardrails line of the profile.",
+          "verdict": "study",
+          "caution": "One author, a week old. The live test is three runs on one model with a synthetic password, which the author calls a demonstration, not a benchmark.",
+          "featured": false
+        },
+        {
+          "repo": "einfachllm/opengatewaybench",
+          "url": "https://github.com/einfachllm/opengatewaybench",
+          "what": "A load-test harness for eight AI gateways, each a published image pinned by digest, measured against a fake model with a baseline subtracted, and a publisher that refuses runs it cannot trace.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-09",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "Reproducible numbers for LiteLLM-style gateways, with the rules that keep a comparison honest written down, on the gateway line of the profile.",
+          "verdict": "study",
+          "caution": "Made by the team behind one of the eight gateways it measures, and three scenarios run only on that one. Performance only, not features.",
+          "featured": false
+        },
+        {
+          "repo": "travisjeffery/mcp-mux",
+          "url": "https://github.com/travisjeffery/mcp-mux",
+          "what": "A localhost proxy in Rust that holds one OAuth grant per remote MCP server and shares it with every local client, refreshing tokens one at a time so clients stop racing each other.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-12-03",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "Small MCP plumbing that fixes one concrete failure, on the MCP servers line of the profile.",
+          "verdict": "watch",
+          "caution": "Pushed in one day and not since. It stores the grants for every remote server on the local machine.",
+          "featured": false
+        },
+        {
+          "repo": "Unax2710/ringbearer",
+          "url": "https://github.com/Unax2710/ringbearer",
+          "what": "A relay that runs one shared copy of each local stdio MCP server and serves it to every coding-agent session over Streamable HTTP, restarting servers that crash or freeze.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-07",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "Fewer copies of each MCP server across parallel agent sessions, on the MCP servers line of the profile.",
+          "verdict": "watch",
+          "caution": "One author. It installs by a script and has a self-update path, so it needs a security review before use. mcp-siesta does much the same under AGPL-3.0.",
+          "featured": false
+        },
+        {
+          "repo": "BOPOHA/bedrock-ergo-gateway",
+          "url": "https://github.com/BOPOHA/bedrock-ergo-gateway",
+          "what": "A local OpenAI-compatible gateway for Amazon Bedrock that signs each request with the standard AWS credential chain instead of a Bedrock API key, with a LiteLLM proxy in front for Claude Code.",
+          "language": "Python",
+          "license": "BSD-3-Clause",
+          "stars": 1,
+          "lastActivity": "2026-12-03",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "No long-lived Bedrock key to store, on the AWS Bedrock line of the profile, but it serves one model family.",
+          "verdict": "watch",
+          "caution": "No client authentication, so anyone who reaches the port spends the AWS credentials behind it. Built for one model.",
+          "featured": false
+        },
+        {
+          "repo": "vxxqv/model-cost-replay",
+          "url": "https://github.com/vxxqv/model-cost-replay",
+          "what": "A command-line tool that replays two matched usage logs at two rate sheets and splits a cost change into usage and price, with a budget that can fail a CI run.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 4,
+          "lastActivity": "2026-12-08",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "A deterministic cost check in CI next to the budgets line of the profile.",
+          "verdict": "watch",
+          "caution": "Token counts must be normalised by hand, and the sample rates are fictional.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -2402,6 +2555,30 @@
       "area": "RAG and document ingestion",
       "verdict": "study",
       "firstSeen": "2026-12-08"
+    },
+    {
+      "repo": "garmrhound/garmr",
+      "url": "https://github.com/garmrhound/garmr",
+      "what": "An LLM gateway in one Rust container that gives each member and team dollar and token budgets, checks every request against them before sending it, and settles what it really cost once in a Postgres ledger.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "repo": "TimothyJAndrus/tollgate-litellm",
+      "url": "https://github.com/TimothyJAndrus/tollgate-litellm",
+      "what": "A LiteLLM guardrail that marks a request untrusted when tool output or a tool definition carries hidden instructions, and denies a tool call that echoes a path or command from that text.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-09"
+    },
+    {
+      "repo": "einfachllm/opengatewaybench",
+      "url": "https://github.com/einfachllm/opengatewaybench",
+      "what": "A load-test harness for eight AI gateways, each a published image pinned by digest, measured against a fake model with a baseline subtracted, and a publisher that refuses runs it cannot trace.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-09"
     }
   ],
   "seen": [
@@ -2772,6 +2949,34 @@
     {
       "repo": "mcrimi/agent-memory-ledger",
       "day": "2026-12-08"
+    },
+    {
+      "repo": "garmrhound/garmr",
+      "day": "2026-12-09"
+    },
+    {
+      "repo": "TimothyJAndrus/tollgate-litellm",
+      "day": "2026-12-09"
+    },
+    {
+      "repo": "einfachllm/opengatewaybench",
+      "day": "2026-12-09"
+    },
+    {
+      "repo": "travisjeffery/mcp-mux",
+      "day": "2026-12-09"
+    },
+    {
+      "repo": "Unax2710/ringbearer",
+      "day": "2026-12-09"
+    },
+    {
+      "repo": "BOPOHA/bedrock-ergo-gateway",
+      "day": "2026-12-09"
+    },
+    {
+      "repo": "vxxqv/model-cost-replay",
+      "day": "2026-12-09"
     }
   ],
   "featured": [
@@ -2844,6 +3049,11 @@
       "repo": "inboxpraveen/relock",
       "day": "2026-12-08",
       "id": "2026-12-08-relock"
+    },
+    {
+      "repo": "garmrhound/garmr",
+      "day": "2026-12-09",
+      "id": "2026-12-09-garmr"
     }
   ]
 }
