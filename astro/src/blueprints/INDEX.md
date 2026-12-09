@@ -51,7 +51,7 @@ A die-cut sticker: hand-inked art at the sticker size, its caption under it.
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
 | 2 Art | drawing, picture, icon | width | `--pp-sticker-size` | src/styles/tokens/paper.css:52 | clamp(76px, 9vw, 116px) | - |
-| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 56 files |
+| 1 Sticker | badge, decal | gap | `--hf-space-2` | src/styles/tokens/spacing.css:9 | 8px | read in 57 files |
 
 ## PaperDialog (`paper-dialog`, JS-UI-0005 rev A)
 

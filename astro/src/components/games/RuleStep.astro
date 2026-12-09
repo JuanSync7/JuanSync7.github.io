@@ -1,5 +1,6 @@
 ---
 import type { Drawing } from '../../figures/kit/cards/tutorial';
+import { moveStyle } from './rule-art';
 import './rule-step.css';
 
 interface Props {
@@ -17,11 +18,11 @@ const alt = drawing.labels.map((l) => l.text).join(', ');
 <li class="rule-step">
   <figure class="rule-step-art" role="img" aria-label={`Drawing: ${alt}`}>
     <svg viewBox="0 0 100 56" aria-hidden="true">
-      {drawing.art.map((m) => <path d={m.d} class={`rs-${m.role}`} data-hot={m.accent || undefined} />)}
+      {drawing.art.map((m) => <path d={m.d} class={`rs-${m.role}`} data-hot={m.accent || undefined} data-move={m.move?.kind} style={moveStyle(m.move)} />)}
     </svg>
     {
       drawing.labels.map((l) => (
-        <span class="rs-label" style={`left:${l.at[0]}%;top:${(l.at[1] / 56) * 100}%`} data-hot={l.hot || undefined} data-boxed={l.boxed || undefined} aria-hidden="true">
+        <span class="rs-label" style={`left:${l.at[0]}%;top:${(l.at[1] / 56) * 100}%;${moveStyle(l.move)}`} data-hot={l.hot || undefined} data-boxed={l.boxed || undefined} data-move={l.move?.kind} aria-hidden="true">
           {l.text}
         </span>
       ))

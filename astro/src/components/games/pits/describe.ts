@@ -29,23 +29,23 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
   const target = who(e.target);
   switch (e.kind) {
     case 'play':
-      return `${by} played ${e.card ? cardText(e.card) : 'a card'} on ${pit(e.pit)}: ${e.total}.`;
+      return e.card ? `${by} played ${cardText(e.card)} on ${pit(e.pit)}: ${e.total}.` : `${by} played on ${pit(e.pit)}.`;
     case 'twentyone':
       return `Meltdown on ${pit(e.pit)}, aimed at ${e.target === you ? 'you' : target}.`;
     case 'bust':
-      return `${by} overloaded ${pit(e.pit)} with ${e.total}.`;
+      return `${by} overloaded ${pit(e.pit)} with ${e.total} and takes the blame.`;
     case 'hit':
-      return `${target} took the blame and lost a life: ${e.total} left.`;
+      return `${target} took the blame and lost ${(e.lost ?? 1) > 1 ? `${e.lost} lives` : 'a life'}: ${e.total} left.`;
     case 'out':
       return `${target} ${e.target === you ? 'are' : 'is'} out of lives. ${e.target === you ? 'Your' : 'Their'} reactor is wasted.`;
     case 'shuffle':
       return `Reshuffle: every cleared card went back in with the rest of the pile, ${e.total} to draw.`;
     case 'reset':
-      return 'Every card was on the table, so the cores were swept back into the deck.';
+      return 'Nobody held a card: every core was emptied into the deck and the hands were dealt again.';
     case 'chain':
       return `Chain reaction: ${e.total} meltdowns in a row.`;
     case 'timeout':
-      return `${target} ran out of time, so the table played for ${e.target === you ? 'you' : 'them'}.`;
+      return `${target} ran out of time. The table played for ${e.target === you ? 'you' : 'them'}.`;
     case 'left':
       return `${target} left the table.`;
   }

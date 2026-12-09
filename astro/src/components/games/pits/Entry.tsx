@@ -72,7 +72,7 @@ export default function Entry({ room }: { room: PitsRoom }) {
         </div>
         <div className="pits-entry-way">
           <span className="pits-kicker">// play alone</span>
-          <p className="pits-note">A practice table against three bots. Nothing to share and nobody to wait for.</p>
+          <p className="pits-note">Play straight away against three bots.</p>
           <GameButton variant="outline" onClick={() => room.solo(name || 'You')} disabled={room.busy}>
             Play the bots
           </GameButton>

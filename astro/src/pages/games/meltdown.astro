@@ -6,7 +6,7 @@ import PitsGame from '../../components/games/pits/PitsGame.tsx';
 import PaperDialog from '../../components/ui/PaperDialog.astro';
 import RuleStep from '../../components/games/RuleStep.astro';
 import { TUTORIAL } from '../../figures/kit/cards/tutorial';
-import { RULES, STEPS } from '../../data/games';
+import { RULES, STEPS, STRATEGY } from '../../data/games';
 import '../../components/ui/pixel-button.css';
 ---
 
@@ -30,6 +30,18 @@ import '../../components/ui/pixel-button.css';
       <ol class="game-steps">
         {STEPS.map((step, i) => <RuleStep n={i + 1} title={step.title} text={step.text} drawing={TUTORIAL[step.art]} />)}
       </ol>
+      <section class="game-strategy" aria-labelledby="game-strategy-head">
+        <h3 id="game-strategy-head">Playing it well</h3>
+        <ul>
+          {
+            STRATEGY.map((t) => (
+              <li>
+                <strong>{t.title}.</strong> {t.text}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
       <details class="game-fine-print">
         <summary>Every rule, in words</summary>
         <dl>
@@ -90,6 +102,29 @@ import '../../components/ui/pixel-button.css';
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  .game-strategy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-2);
+    padding: var(--hf-space-4) 0;
+    border-top: 1px solid var(--pp-rule);
+  }
+  .game-strategy h3 {
+    font-size: var(--pp-fs-lead);
+    color: var(--pp-ink-strong);
+  }
+  .game-strategy ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-2);
+    margin: 0;
+    padding-left: var(--hf-space-4);
+    color: var(--pp-ink);
+    line-height: var(--nt-lh-body);
+  }
+  .game-strategy strong {
+    color: var(--pp-ink-strong);
   }
   .game-fine-print {
     padding-top: var(--hf-space-4);

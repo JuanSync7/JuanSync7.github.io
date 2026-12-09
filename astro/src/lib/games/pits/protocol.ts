@@ -116,6 +116,8 @@ export function cleanSettings(u: unknown): Settings {
     cutAt: s.cutAt === 0 ? 0 : inRange(s.cutAt, LIMITS.cutRange, DEFAULT_SETTINGS.cutAt),
     shared: clamp(s.shared, LIMITS.shared, DEFAULT_SETTINGS.shared),
     botLevel: BOT_LEVELS.find((l) => l === s.botLevel) ?? DEFAULT_SETTINGS.botLevel,
+    chainCost: s.chainCost === 'each' ? 'each' : 'one',
+    playByPlay: typeof s.playByPlay === 'boolean' ? s.playByPlay : DEFAULT_SETTINGS.playByPlay,
     end: s.end === 'last-standing' ? 'last-standing' : 'first-out',
     aceHigh: s.aceHigh !== false,
     // A clock is one of the usual lengths or any whole number of seconds in its range; 0 turns the turn timer off.

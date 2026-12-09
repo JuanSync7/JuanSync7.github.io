@@ -55,7 +55,7 @@ function Walker({ way, metre, i }: { way: readonly Pt[]; metre: number; i: numbe
   }, [way, metre, i]);
   const [start] = way;
   return start ? (
-    <span ref={dot} className="pits-life-walker" style={{ left: `${start[0]}cqw`, top: `${start[1]}cqw` }} />
+    <span ref={dot} className="pits-ambient-walker" style={{ left: `${start[0]}cqw`, top: `${start[1]}cqw` }} />
   ) : null;
 }
 
@@ -86,7 +86,7 @@ function Car({ lane, metre, i }: { lane: readonly [Pt, Pt]; metre: number; i: nu
   return (
     <span
       ref={car}
-      className="pits-life-car"
+      className="pits-ambient-car"
       style={{
         left: `${a[0]}cqw`,
         top: `${a[1]}cqw`,
@@ -100,14 +100,14 @@ function Car({ lane, metre, i }: { lane: readonly [Pt, Pt]; metre: number; i: nu
 
 export default function PlantLife({ sheet }: { sheet: PlantSheet }) {
   return (
-    <div className="pits-life" aria-hidden="true">
+    <div className="pits-ambient" aria-hidden="true">
       {sheet.trees.map((t, i) => {
         const [x, y, w, h] = t.box;
         const origin = `${((t.foot[0] - x) / (w || 1)) * 100}% ${((t.foot[1] - y) / (h || 1)) * 100}%`;
         return (
           <svg
             key={i}
-            className="pits-plant pits-life-tree"
+            className="pits-plant pits-ambient-tree"
             viewBox={`${x} ${y} ${w} ${h}`}
             style={{
               left: `${x}cqw`,
