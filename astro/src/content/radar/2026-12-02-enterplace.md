@@ -9,7 +9,7 @@ category: "systems-and-operations"
 tags: ["llm","ops"]
 repo: "eliransu/enterplace"
 verdict: "study"
-figure: "platform"
+figure: "2026-12-02-enterplace"
 ---
 
 When a whole team's coding agents share one provider key, nobody can say afterwards who sent what, and Enterplace is built to make that question answerable.

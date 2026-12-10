@@ -1,5 +1,6 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { definePart, num, type Params } from '../part.ts';
+import type { Pen } from '../pen.ts';
 import { legs } from './pieces.ts';
 
 /** Furniture that other parts stand on or beside: tables, a bench, a trolley, a chair. */
@@ -95,20 +96,24 @@ export const officeChair = definePart({
   stands: 'floor',
   front: 'any',
   from: 'adoption',
-  box: () => [-0.255, 0, -0.265, 0.255, 0.98, 0.225],
-  foot: () => [-0.255, -0.265, 0.255, 0.225],
+  box: () => [-0.255, 0, -0.245, 0.255, 0.98, 0.245],
+  foot: () => [-0.255, -0.245, 0.255, 0.245],
   build(k) {
-    k.object('body', () => {
-      k.box(-0.21, 0.44, -0.22, 0.2, 0.5, 0.22);
-      k.box(0.17, 0.56, -0.2, 0.23, 0.98, 0.2);
-      k.box(0.18, 0.5, -0.03, 0.21, 0.56, 0.03);
-      k.cyl(0, 0.12, 0, 0.025, 0.32);
-      k.cyl(0, 0.06, 0, 0.05, 0.06);
-      for (let a = 0; a < 5; a++) {
-        const t = (a * Math.PI * 2) / 5 + 0.3;
-        k.at([0, 0.06, 0], t, () => k.box(0.05, 0, -0.018, 0.25, 0.035, 0.018));
-        k.ball(Math.cos(t) * 0.24, 0.026, -Math.sin(t) * 0.24, 0.025);
-      }
-    });
+    // Shifted 2 cm toward +z, so the foot's centre is the part's origin (a scene places it by that).
+    k.object('body', () => k.at([0, 0, 0.02], 0, () => chair(k)));
   },
 });
+
+/** The office chair about its column: the five-spoke base reaches 2 cm further toward -z than +z. */
+function chair(k: Pen): void {
+  k.box(-0.21, 0.44, -0.22, 0.2, 0.5, 0.22);
+  k.box(0.17, 0.56, -0.2, 0.23, 0.98, 0.2);
+  k.box(0.18, 0.5, -0.03, 0.21, 0.56, 0.03);
+  k.cyl(0, 0.12, 0, 0.025, 0.32);
+  k.cyl(0, 0.06, 0, 0.05, 0.06);
+  for (let a = 0; a < 5; a++) {
+    const t = (a * Math.PI * 2) / 5 + 0.3;
+    k.at([0, 0.06, 0], t, () => k.box(0.05, 0, -0.018, 0.25, 0.035, 0.018));
+    k.ball(Math.cos(t) * 0.24, 0.026, -Math.sin(t) * 0.24, 0.025);
+  }
+}

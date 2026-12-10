@@ -74,9 +74,25 @@ export function compositionOf(spec: Spec, placedMap: ReadonlyMap<string, Placed>
   };
 }
 
+/** Every number of the composition against its limit, in one line: the floor, each quarter, the card, the
+ *  signature, the hot piece and its whole pixels on the phone card. */
+export function compositionLine(c: Composition): string {
+  const q = Object.entries(c.quarters).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', '); // prettier-ignore
+  const sig = c.signature === null ? 'no signature' : `signature ${c.signature.toFixed(4)} (≥ ${LIMITS.signatureMin})`;
+  return `floor ${c.floor.toFixed(3)} (${LIMITS.floorFill.join(' to ')}), quarters ${q} (each ≥ ${LIMITS.quarterMin}), card ${c.card.toFixed(3)} (≥ ${LIMITS.cardFill}), ${sig}, hot ${c.hot.toFixed(4)} (≥ ${LIMITS.hotMin}), ${c.hotPhone} whole px on the ${LIMITS.phoneCard} px phone card (≥ ${LIMITS.hotPhoneMin})`; // prettier-ignore
+}
+
 /** Every way the scene leaves its floor or card empty, or makes its signature or hot piece too small to read
- *  (codes `compose` and `prominence`); none when it fills and reads. */
-export function compositionIssues(c: Composition, spec: Spec, say: (code: string, m: string) => void): void {
+ *  (codes `compose` and `prominence`); none when it fills and reads. With any, one more line under the first
+ *  code gives every number at once (`compositionLine`), so a fix is made against all of them, not one a run. */
+export function compositionIssues(c: Composition, spec: Spec, sayTo: (code: string, m: string) => void): void {
+  const codes: string[] = [];
+  const say = (code: string, m: string): void => void (codes.push(code), sayTo(code, m));
+  report(c, spec, say);
+  if (codes[0]) sayTo(codes[0], `every number at rest: ${compositionLine(c)}`);
+}
+
+function report(c: Composition, spec: Spec, say: (code: string, m: string) => void): void {
   const pct = (x: number): string => `${(x * 100).toFixed(x < 0.01 ? 2 : 1)}%`;
   if (c.floor < LIMITS.floorFill[0]) say('compose', `parts stand over ${pct(c.floor)} of the floor (at least ${pct(LIMITS.floorFill[0])}): the floor is mostly empty; bring the parts together on a smaller floor (floor 2 to 3 m) or spread them over it`); // prettier-ignore
   if (c.floor > LIMITS.floorFill[1]) say('compose', `parts stand over ${pct(c.floor)} of the floor (at most ${pct(LIMITS.floorFill[1])}): leave floor between them, or a larger floor`); // prettier-ignore

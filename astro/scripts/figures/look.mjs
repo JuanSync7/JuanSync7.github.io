@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * The figure look: `node scripts/figures/look.mjs [id ...] [--fixtures] [--selftest] [--url URL] [--no-sheet]`.
+ * The figure look: `node scripts/figures/look.mjs [id ...] [--fixtures] [--selftest] [--url URL] [--no-sheet]
+ * [--scene=<radar piece id> | --data=<JSON>]`: the last two hand the figure a page's data on the bench.
  * It opens each figure on the bench (/figures?only=<id>) in headless Chromium, takes the
  * pictures below, measures them, writes one sheet per figure to figures-out/<id>.png, and
  * exits 1 if any figure fails. Without --url it starts `astro dev` itself and stops it after.
@@ -45,6 +46,12 @@ const fixtures = selftest || args.includes('--fixtures');
 const urlArg = args.find((a) => a.startsWith('--url='))?.slice(6);
 const sheets = !args.includes('--no-sheet');
 const only = args.filter((a) => !a.startsWith('--'));
+// The data a page hands the figure, on the bench's `data` query: `--data=<JSON>`, or `--scene=<piece id>` for a
+// radar day's scene (`{"scene": "<piece id>"}`). Its sheet is figures-out/<id>@<scene or "data">.png.
+const sceneArg = args.find((a) => a.startsWith('--scene='))?.slice(8);
+const dataArg = sceneArg ? JSON.stringify({ scene: sceneArg }) : args.find((a) => a.startsWith('--data='))?.slice(7);
+const dataQuery = dataArg ? `&data=${encodeURIComponent(dataArg)}` : '';
+const sheetName = (id) => (dataArg ? `${id}@${sceneArg ?? 'data'}` : id);
 
 async function serve() {
   if (urlArg) return { url: urlArg.replace(/\/$/, ''), stop: () => undefined };
@@ -97,7 +104,7 @@ async function shoot(browser, url, id, { query = '', width = TH.width, viewport 
   const logs = [];
   page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && !NOISE.test(m.text()) && logs.push(`${m.type()}: ${m.text()}`));
   page.on('pageerror', (e) => logs.push(`pageerror: ${e.message}`));
-  const q = `only=${id}&w=${width}${fixtures ? '&fixtures=1' : ''}${query}`;
+  const q = `only=${id}&w=${width}${fixtures ? '&fixtures=1' : ''}${dataQuery}${query}`;
   await page.goto(`${url}/figures?${q}`, { waitUntil: 'load' });
   const sel = `[data-bench-figure="${id}"]`;
   const state = { ready: false, error: null, msAvg: 0, msMax: 0, readout: '', renderer: '' };
@@ -244,7 +251,7 @@ try {
     const r = fig.template ? await lookTemplate(browser, server.url, fig) : await lookOne(browser, server.url, fig);
     results.push(r);
     report(r);
-    if (sheets && r.shots.length) await writeSheet(browser, join(OUT, `${fig.id}.png`), r.fig, r.shots, lineList(r));
+    if (sheets && r.shots.length) await writeSheet(browser, join(OUT, `${sheetName(fig.id)}.png`), r.fig, r.shots, lineList(r)); // prettier-ignore
   }
 } finally {
   await browser.close();

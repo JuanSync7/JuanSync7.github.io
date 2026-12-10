@@ -9,7 +9,7 @@ category: "ai-and-agents"
 tags: ["agents","security","evals","provenance","isolation"]
 repo: "tonydzi/skill-transplant"
 verdict: "study"
-figure: "agents"
+figure: "2026-12-07-skill-transplant"
 ---
 
 In one run of a hundred bug-fixing tasks, a coding agent with no skill installed solved 93. With a popular test-first skill installed, it solved 79. The run is by the author of Skill Transplant, and it is why the project asks two questions of a stranger's skill. Is it safe to load, and does it help?

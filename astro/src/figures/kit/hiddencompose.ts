@@ -13,7 +13,14 @@ import type { RadarScene } from './radarscene';
 
 export interface Composed extends RadarScene {
   spec: Spec;
+  /** What `checkSpec` found: always none, but for a scene the probe loaded (`PROBE`). */
+  findings: readonly string[];
 }
+
+/** Set on globalThis by the probe (`npm run scene:probe`) before it imports a scene, so a scene that does not
+ *  hold together still loads with its findings and every number can be printed. Never set by a build. */
+export const PROBE = Symbol.for('hidden-line.probe');
+const probing = (): boolean => (globalThis as { [PROBE]?: unknown })[PROBE] === true;
 
 const made = new WeakSet<object>();
 
@@ -22,11 +29,12 @@ export const isComposed = (x: unknown): x is Composed => typeof x === 'object' &
 
 export function composed(spec: Spec): Composed {
   const findings = checkSpec(spec);
-  if (findings.length)
+  if (findings.length && !probing())
     throw new Error(`hidden-line scene ${spec.id} does not hold together:\n  ${findings.join('\n  ')}`);
   const scene: Composed = {
     id: spec.id,
     spec,
+    findings,
     frame: frameOf(spec),
     build(k: Sketch) {
       buildSpec(k, spec, { cable: (run) => void cable(k, { ...run, px: PX }) });

@@ -9,7 +9,7 @@ category: "software-engineering"
 tags: ["agents","code","tooling"]
 repo: "erkamyaman/rust-anything"
 verdict: "study"
-figure: "adoption"
+figure: "2026-11-22-rust-anything"
 ---
 
 The most useful idea in rust-anything is not Rust at all, it is who gets to say a rewrite is finished.

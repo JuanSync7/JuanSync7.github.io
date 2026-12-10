@@ -9,7 +9,7 @@ category: "hardware-and-eda"
 tags: ["eda","rtl","verification"]
 repo: "PundarikakshNTripathi/silicon-forge"
 verdict: "study"
-figure: "measurement"
+figure: "2026-11-27-silicon-forge"
 ---
 
 The rarest thing in an AI chip design repo is a table that says the clever part did not help, and SiliconForge has several.

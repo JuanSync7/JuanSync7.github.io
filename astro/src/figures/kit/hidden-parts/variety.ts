@@ -11,7 +11,7 @@ const DAY = /^(\d{4}-\d{2}-\d{2})-/;
 
 /** The day of the scene a part was first drawn for, or null when its `from` is no dated scene (a home card's
  *  name, or `library` for a part added ahead of any scene). */
-const dayOf = (from: string): string | null => DAY.exec(from)?.[1] ?? null;
+export const dayOf = (from: string): string | null => DAY.exec(from)?.[1] ?? null;
 
 /** Was `from` an earlier scene than `spec`: a dated scene of an earlier day, or no dated scene at all? */
 export const earlier = (from: string, spec: Spec): boolean => {
@@ -65,8 +65,24 @@ export function overlap(a: Spec, b: Spec): number {
   return union ? [...x].filter((id) => y.has(id)).length / union : 0;
 }
 
+/** What the recent days placed, one line each: the scene, its signature part and noun, and every catalogue id
+ *  it placed. The probe prints it, and `checkVariety` adds it to a finding, so the next pick is made against it. */
+export function recentListing(spec: Spec, scenes: readonly Spec[]): string[] {
+  return recentOf(spec, scenes).map((r) => {
+    const sig = r.parts.find((p) => p.id === r.signature?.part)?.part;
+    const ids = [...new Set(r.parts.map((p) => p.part))].sort().join(', ');
+    return `${r.id}: signature ${sig ? `${sig} ('${r.signature?.noun ?? ''}')` : 'none'}; placed ${ids}`;
+  });
+}
+
+/** At most one scene of a run is its origin (`Spec.origin`): every scene after it had parts to reuse. */
+export function originIssues(scenes: readonly Spec[]): string[] {
+  const origins = scenes.filter((s) => s.origin).map((s) => s.id);
+  return origins.length > 1 ? [`[reuse] ${origins.join(', ')} each say they are the run's origin: only the one scene drawn before every other may (keep origin on the first drawn, reuse in the rest)`] : []; // prettier-ignore
+}
+
 /** Every way `spec` looks like the recent days among `scenes` (code `variety`); none when it does not. A scene
- *  with no recent days (the first) has nothing to look like. */
+ *  with no recent days (the first) has nothing to look like. On a finding it lists what each recent day placed. */
 export function checkVariety(spec: Spec, scenes: readonly Spec[]): string[] {
   if (spec.day < LIMITS.varietyFrom) return [];
   const out: string[] = [];
@@ -78,5 +94,6 @@ export function checkVariety(spec: Spec, scenes: readonly Spec[]): string[] {
   const sig = spec.parts.find((p) => p.id === spec.signature?.part)?.part;
   const used = sig ? recent.filter((r) => r.parts.some((p) => p.part === sig)).map((r) => r.id) : [];
   if (used.length) out.push(`[variety] the signature ${sig} was placed by ${used.join(', ')}: a signature is a part none of the last ${LIMITS.varietyWindow} days placed (add one if none fits)`); // prettier-ignore
+  if (out.length) out.push(`[variety] what the last ${recent.length} scene(s) placed, to pick against:`, ...recentListing(spec, scenes).map((l) => `[variety]   ${l}`)); // prettier-ignore
   return out;
 }

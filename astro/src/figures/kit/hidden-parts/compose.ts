@@ -73,6 +73,11 @@ export interface Spec {
    *  a placed instance, and the noun of `source` it depicts (the part's labels hold it). Asked of scenes from
    *  `varietyFrom` on; no scene of the last `varietyWindow` may have placed its part. */
   signature?: { part: string; noun: string };
+  /** The origin of a run: the one scene drawn before any other scene had drawn a part, so there was nothing to
+   *  reuse (R-SC-6). It is exempt from `reuseMin`, and only while it places no part first drawn for another
+   *  dated scene (one it took would show it was not drawn first); at most one scene of a run carries it
+   *  (`originIssues`, variety.ts). The radar's origin is garmr, drawn before the back days it is dated after. */
+  origin?: true;
   motion: Motion;
 }
 

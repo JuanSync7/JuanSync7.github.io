@@ -140,6 +140,7 @@ for (const [name, plant, registered, want] of planted) {
   const as = (spec: Spec): Composed => ({
     id: spec.id,
     spec,
+    findings: [],
     frame: frameOf(spec),
     build: (k) => buildSpec(k, spec, { cable: (run) => void cable(k, { ...run, px: PX }) }),
     move: (d, t) => moveSpec(d.moving, spec, t, reveal),

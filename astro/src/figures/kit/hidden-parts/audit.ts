@@ -86,6 +86,8 @@ function drawingIssues(part: Part, p: Params, say: (c: string, m: string) => voi
   }
   const foot = part.foot(p);
   if (!(foot[0] < foot[2] && foot[1] < foot[3]) || !contains(box, [foot[0], 0, foot[1]], LIMITS.boxTol) || !contains(box, [foot[2], 0, foot[3]], LIMITS.boxTol)) say('foot', `its foot ${fmt(foot)} is empty or outside its box`); // prettier-ignore
+  const centre = [(foot[0] + foot[2]) / 2, (foot[1] + foot[3]) / 2];
+  if (centre.some((v) => Math.abs(v) > LIMITS.boxTol)) say('foot', `its foot ${fmt(foot)} is centred at x ${centre[0]?.toFixed(3)}, z ${centre[1]?.toFixed(3)}, not at its origin: a scene places a part by its footprint's centre, so draw the part about (0, 0) (shift every call, anchor, top and pivot by the opposite)`); // prettier-ignore
   for (const [name, a] of Object.entries(part.anchors(p)))
     if (!contains(box, a.at, LIMITS.boxTol) || !a.means.trim()) say('anchor', `${name}: ${fmt(a.at)} is outside its box, or says nothing`); // prettier-ignore
   for (const [name, t] of Object.entries(part.tops(p)))

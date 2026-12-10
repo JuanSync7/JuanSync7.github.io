@@ -9,9 +9,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   buildSpec,
   checkVariety,
+  compositionLine,
   compositionOf,
   layout,
   MeasurePen,
+  originIssues,
   recentOf,
   reuseOf,
   type Spec,
@@ -78,14 +80,23 @@ for (const { spec } of composed) {
 function composition(spec: Spec): string {
   const pen = new MeasurePen();
   buildSpec(pen, spec, { cable: () => undefined });
-  const c = compositionOf(spec, layout(spec).placed, pen.marks);
-  const least = Object.entries(c.quarters).sort((a, b) => a[1] - b[1])[0];
-  const sig = c.signature === null ? 'no signature' : `the signature ${c.signature.toFixed(4)}`;
-  return `floor ${c.floor.toFixed(3)}, least quarter ${least ? `${least[0]} ${least[1].toFixed(2)}` : 'none'}, card ${c.card.toFixed(3)}, ${sig}, the hot piece ${c.hot.toFixed(4)} (${c.hotPhone} whole px on the phone)`;
+  return compositionLine(compositionOf(spec, layout(spec).placed, pen.marks));
 }
 // What each composed scene shows at the audit's first frame (its hot piece, every part), and whether it looks
 // like the radar days before it (the scene_compose playbook's checks `seen` and `variety`).
 const specs = composed.map((c) => c.spec);
+// The run has at most one origin, the scene drawn before any other (Spec.origin; reuse exempts it alone).
+const origins = originIssues(specs);
+bad += origins.length;
+console.log(
+  `hidden-line: ${origins.length ? 'FAILED' : 'ok'} - the radar's origin: ${
+    specs
+      .filter((s) => s.origin)
+      .map((s) => s.id)
+      .join(', ') || 'none'
+  }`,
+);
+for (const f of origins) console.log(`    ${f}`);
 for (const c of composed) {
   const seen = seenAtRest(c);
   const found = [...seenIssues(c, seen), ...checkVariety(c.spec, specs)];

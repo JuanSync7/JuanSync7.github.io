@@ -8,16 +8,12 @@ export const RADAR = { label: 'Repo radar', href: '/radar/' } as const;
 
 export const RADAR_KINDS = ['main', 'search', 'sub'] as const;
 export const RADAR_VERDICTS = ['use', 'study', 'watch', 'skip'] as const;
-/** A main piece's figure is its own hidden-line scene, named by the piece's id (the radar-scene figure,
- *  figures/kit/radar/<id>.ts). Before the owner's ruling of 9 December 2026 a main piece named one of the six
- *  shared scenes of the experience-icon figure instead; those are kept until every older piece has its own. */
-export const RADAR_LEGACY_FIGURES = ['adoption', 'knowledge', 'measurement', 'agents', 'platform', 'visibility'] as const;
-/** A piece id, which is also the id of its scene: its day, a hyphen and lower-case words. */
+/** A piece id, which is also the id of its scene: its day, a hyphen and lower-case words. A main piece's
+ *  figure is its own hidden-line scene, named by its id (the radar-scene figure, figures/kit/radar/<id>.ts). */
 export const RADAR_PIECE_ID = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export type RadarKind = (typeof RADAR_KINDS)[number];
 export type RadarVerdict = (typeof RADAR_VERDICTS)[number];
-export type RadarLegacyFigure = (typeof RADAR_LEGACY_FIGURES)[number];
 
 /** One place the day's search looked. A source that was not reached has no candidates. */
 export interface RadarSource {
@@ -102,8 +98,8 @@ export interface RadarPieceMeta {
   tags: string[];
   repo?: string;
   verdict?: RadarVerdict;
-  /** A main piece's figure: its own scene's id (its own id), or a legacy shared scene. A search report and
-   *  a further article have none. */
+  /** A main piece's figure: its own scene's id, which is its own id. A search report and a further article
+   *  have none. */
   figure?: string;
 }
 
@@ -125,7 +121,6 @@ export interface RadarSearchSummary {
 }
 
 export const isRadarVerdict = (v: unknown): v is RadarVerdict => RADAR_VERDICTS.some((verdict) => verdict === v);
-export const isRadarLegacyFigure = (v: unknown): v is RadarLegacyFigure => RADAR_LEGACY_FIGURES.some((figure) => figure === v);
 
 /** The address of one piece. A page links to a piece only through this. */
 export function radarHref(id: string): string {

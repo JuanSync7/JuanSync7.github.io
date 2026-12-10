@@ -31,13 +31,22 @@ export function loadRadarScene(id: string): Promise<boolean> {
 
 /** The newest scene, the one the figure shows with no data (the bench, the audit). */
 const NEWEST = newestRadarScene();
-export const ready = loadRadarScene(NEWEST);
 
 function sceneOf(data: unknown): string {
   const s =
     typeof data === 'object' && data !== null && 'scene' in data ? (data as { scene: unknown }).scene : undefined;
   return typeof s === 'string' ? s : NEWEST;
 }
+
+const need = async (id: string): Promise<void> => {
+  if (!(await loadRadarScene(id))) throw new Error(`radar-scene: no scene file kit/radar/${id}.ts`);
+};
+export const ready = need(NEWEST);
+
+/** The scene the data names, loaded before the figure mounts: the bench's `data` query
+ *  (`npm run figure -- radar-scene --scene=<id>`), so any day's scene can be sheeted, not only the newest. A
+ *  name with no scene file fails the load, so the audit says so instead of drawing a blank card. */
+export const readyFor = (data: unknown): Promise<void> => need(sceneOf(data));
 
 export default defineCanvasFigure<Paper>({
   id: 'radar-scene',

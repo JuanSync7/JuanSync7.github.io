@@ -9,7 +9,7 @@ category: "frontend-and-design"
 tags: ["frontend","design","tooling"]
 repo: "lukendeasy/open-diagram"
 verdict: "study"
-figure: "visibility"
+figure: "2026-11-28-open-diagram"
 ---
 
 Most diagram tools let you draw a mess and leave you to notice it, but open-diagram refuses to finish until the mess is gone.

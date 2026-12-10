@@ -11,12 +11,11 @@ import { validateClassification } from '../lessons/taxonomy.mjs';
 export const KINDS = ['main', 'search', 'sub'];
 export const VERDICTS = ['use', 'study', 'watch', 'skip'];
 /** A main piece's figure is its own hidden-line scene, named by the piece's id: the file
- *  src/figures/kit/radar/<id>.ts (the owner's ruling of 9 December 2026, a fresh scene each day). A main
- *  piece of a day before OWN_SCENE_FROM may still name one of the six shared scenes of the experience-icon
- *  figure that pieces used before, until it is given its own. A search report and a further article have no
- *  figure: the site shows none for them. */
-export const LEGACY_FIGURES = ['adoption', 'knowledge', 'measurement', 'agents', 'platform', 'visibility'];
-export const OWN_SCENE_FROM = '2026-12-09';
+ *  src/figures/kit/radar/<id>.ts (the owner's ruling of 9 December 2026, a fresh scene each day; every day back
+ *  to the first has had its own since 10 December 2026). The six shared scenes of the home page's cards (the
+ *  experience-icon figure), which main pieces named before, are refused by name, on any day. A search report
+ *  and a further article have no figure: the site shows none for them. */
+export const SHARED_FIGURES = ['adoption', 'knowledge', 'measurement', 'agents', 'platform', 'visibility'];
 export const SCENES = ['src', 'figures', 'kit', 'radar'];
 export const STATUSES = ['draft', 'published', 'withdrawn'];
 /** The first frontmatter line of a file the sync wrote: it replaces no file without it. */
@@ -82,7 +81,7 @@ export async function readScenes(site) {
   return new Set(names.filter((name) => name.endsWith('.ts')).map((name) => name.slice(0, -3)).filter((id) => PIECE_ID.test(id)));
 }
 
-/** What a piece's figure must be: see LEGACY_FIGURES. scenes: readScenes. */
+/** What a piece's figure must be: see SHARED_FIGURES. scenes: readScenes. */
 function checkFigure(data, id, scenes) {
   if (data.kind !== 'main') {
     if ('figure' in data) throw new Error(id + ': only a main piece has a figure');
@@ -93,8 +92,8 @@ function checkFigure(data, id, scenes) {
     if (!scenes.has(id)) throw new Error(id + ': its figure names no scene in src/figures/kit/radar');
     return;
   }
-  if (!LEGACY_FIGURES.includes(data.figure)) throw new Error(id + ': unknown figure');
-  if (data.day >= OWN_SCENE_FROM) throw new Error(id + ': a main piece from ' + OWN_SCENE_FROM + ' on has its own scene as its figure');
+  if (SHARED_FIGURES.includes(data.figure)) throw new Error(id + ': its figure is a shared scene of the home page; a main piece names its own scene, its id');
+  throw new Error(id + ': its figure is not its own scene, its id');
 }
 
 /** The fields of one piece, as the note's record gives them or as the site file holds them. */

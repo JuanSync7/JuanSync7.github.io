@@ -31,6 +31,7 @@
     "figures:cable:selftest": "npx tsx scripts/figures/cable-selftest.ts",
     "hidden-line:check": "npx tsx scripts/hidden-line/check.ts",
     "hidden-line:selftest": "npx tsx scripts/hidden-line/selftest.ts",
+    "scene:probe": "npx tsx scripts/hidden-line/probe.ts",
     "figures:ink:selftest": "npx tsx scripts/figures/ink-selftest.ts",
     "figures:district": "npx tsx scripts/figures/district-check.ts",
     "figures:district:selftest": "npx tsx scripts/figures/district-check.ts --selftest",

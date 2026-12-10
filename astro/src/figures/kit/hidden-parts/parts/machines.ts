@@ -126,19 +126,22 @@ export const heatsinkModule = definePart({
   stands: 'top',
   front: 'any',
   from: 'measurement',
-  box: () => [-0.23, 0, -0.135, 0.19, 0.13, 0.135],
-  foot: () => [-0.23, -0.135, 0.19, 0.135],
+  box: () => [-0.21, 0, -0.135, 0.21, 0.13, 0.135],
+  foot: () => [-0.21, -0.135, 0.21, 0.135],
   anchors: () => ({
-    'lead-a': { at: [-0.23, 0.012, 0.025], kind: 'port', means: 'the edge connector, upper pin' },
-    'lead-b': { at: [-0.23, 0.012, -0.015], kind: 'port', means: 'the edge connector, lower pin' },
+    'lead-a': { at: [-0.21, 0.012, 0.025], kind: 'port', means: 'the edge connector, upper pin' },
+    'lead-b': { at: [-0.21, 0.012, -0.015], kind: 'port', means: 'the edge connector, lower pin' },
   }),
   build(k) {
-    k.object('body', () => {
-      k.box(-0.19, 0, -0.135, 0.19, 0.03, 0.135);
-      k.box(-0.13, 0.03, -0.085, 0.11, 0.05, 0.085);
-      for (let i = 0; i < 8; i++) k.box(-0.12 + i * 0.03, 0.05, -0.075, -0.113 + i * 0.03, 0.13, 0.075);
-      k.box(-0.23, 0, -0.055, -0.19, 0.03, 0.055);
-    });
+    // Drawn 2 cm toward +x of the board's own centre, so the foot (board and connector) is centred on the origin.
+    k.object('body', () =>
+      k.at([0.02, 0, 0], 0, () => {
+        k.box(-0.19, 0, -0.135, 0.19, 0.03, 0.135);
+        k.box(-0.13, 0.03, -0.085, 0.11, 0.05, 0.085);
+        for (let i = 0; i < 8; i++) k.box(-0.12 + i * 0.03, 0.05, -0.075, -0.113 + i * 0.03, 0.13, 0.075);
+        k.box(-0.23, 0, -0.055, -0.19, 0.03, 0.055);
+      }),
+    );
   },
 });
 

@@ -73,6 +73,7 @@ export function shapeIssues(x: unknown): string[] {
     field(l, 'via', at, (v) => Array.isArray(v) && v.every((c) => isNums(c, 3)), 'a list of [x, y, z] corners', say);
     field(l, 'r', at, isNum, 'a number', say, true);
   }, say, true); // prettier-ignore
+  field(x, 'origin', '', (v) => v === true, 'true (the one scene a run was founded on)', say, true);
   if (field(x, 'signature', '', isObj, '{ part, noun }', say, true) && isObj(x.signature))
     for (const k of ['part', 'noun']) field(x.signature, k, 'signature.', isStr, 'a string', say);
   if (field(x, 'motion', '', isObj, '{ cycle, says, tracks }', say) && isObj(x.motion)) {

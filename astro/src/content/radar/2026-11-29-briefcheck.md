@@ -9,7 +9,7 @@ category: "software-engineering"
 tags: ["agents","code","tooling"]
 repo: "yulongwu-x/BriefCheck"
 verdict: "study"
-figure: "adoption"
+figure: "2026-11-29-briefcheck"
 ---
 
 An AI code review that points at the wrong line is worse than one that points at none, because you trust the pointer and go looking in the wrong place.

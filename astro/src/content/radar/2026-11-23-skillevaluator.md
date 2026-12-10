@@ -9,7 +9,7 @@ category: "ai-and-agents"
 tags: ["agents","evals"]
 repo: "NVIDIA/SkillEvaluator"
 verdict: "use"
-figure: "agents"
+figure: "2026-11-23-skillevaluator"
 ---
 
 A skill that an agent never loads is worse than no skill at all, because you think the agent knows something it does not.

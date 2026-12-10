@@ -9,7 +9,7 @@ category: "ai-and-agents"
 tags: ["agents","evals"]
 repo: "erkamyaman/safe-anything"
 verdict: "study"
-figure: "agents"
+figure: "2026-11-30-safe-anything"
 ---
 
 The riskiest file in a modern repo may not be any of its code, but the small settings file that tells a coding agent it may run any shell command without asking.

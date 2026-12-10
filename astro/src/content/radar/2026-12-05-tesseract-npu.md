@@ -9,7 +9,7 @@ category: "ai-and-agents"
 tags: ["inference","rtl","verification","riscv","performance"]
 repo: "jwkim04/tesseract-npu"
 verdict: "study"
-figure: "platform"
+figure: "2026-12-05-tesseract-npu"
 ---
 
 Who gets the final word on whether a chip computed the right answer? In Tesseract it is a piece of C code, and everything else in the project, the hardware included, has to agree with it bit for bit.

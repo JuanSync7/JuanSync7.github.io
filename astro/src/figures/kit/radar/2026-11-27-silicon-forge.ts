@@ -32,7 +32,7 @@ const spec: Spec = {
     { id: 'results-desk', part: 'table', at: [1.78, 0.5], params: { w: 0.75, d: 0.7, h: 0.95 }, role: 'host', means: 'the desk the results table lies on' }, // prettier-ignore
     { id: 'results', part: 'ledger-book', at: [1.78, 0.5], on: 'results-desk.top', means: 'the results table, every number with its source' }, // prettier-ignore
     { id: 'bench', part: 'table', at: [1.1, 1.45], params: { w: 2.1, d: 0.65 }, role: 'host', means: 'the bench the flow’s gates stand on' }, // prettier-ignore
-    { id: 'model', part: 'heatsink-module', at: [0.3, 1.45], on: 'bench.top', means: 'the model that proposes the RTL' }, // prettier-ignore
+    { id: 'model', part: 'heatsink-module', at: [0.28, 1.45], on: 'bench.top', means: 'the model that proposes the RTL' }, // prettier-ignore
     { id: 'formal', part: 'check-terminal', at: [0.74, 1.45], on: 'bench.top', means: 'the formal proof’s verdict' },
     { id: 'equivalence', part: 'reference-standard', at: [1.18, 1.45], on: 'bench.top', means: 'the equivalence check of gates against RTL' }, // prettier-ignore
     { id: 'silicon', part: 'test-socket', at: [1.55, 1.45], on: 'bench.top', means: 'the chip the layout becomes' },

@@ -7,6 +7,8 @@ import { definePart, toneOf } from '../part.ts';
 const [CW, CD, CH] = [0.22, 0.275, 0.3];
 const [SW, SY0, SY1, SD] = [0.04, 0.08, 0.26, 0.16];
 const SX = [-0.15, -0.05, 0.05, 0.15];
+/** The first sled's x: the one that draws out. */
+const S0 = -0.15;
 
 export const npuChassis = definePart({
   id: 'npu-chassis',
@@ -23,9 +25,9 @@ export const npuChassis = definePart({
   movers: () => [
     {
       name: 'unit',
-      pivot: [SX[0]!, SY0, CD],
+      pivot: [S0, SY0, CD],
       motions: ['moveZ'],
-      reach: [SX[0]! - SW, SY0, CD - SD, SX[0]! + SW, SY1, CD + 0.2],
+      reach: [S0 - SW, SY0, CD - SD, S0 + SW, SY1, CD + 0.2],
       means: 'the first matrix-unit sled: moveZ 0 seated, 0.18 drawn out of its slot',
     },
   ],
@@ -36,8 +38,8 @@ export const npuChassis = definePart({
       k.box(-CW, 0, -CD, CW, CH, CD - SD);
       k.box(-CW, 0, CD - SD, CW, SY0, CD);
       k.box(-CW, SY1, CD - SD, CW, CH, CD);
-      k.box(-CW, SY0, CD - SD, SX[0]! - SW, SY1, CD);
-      k.box(SX[0]! + SW, SY0, CD - SD, CW, SY1, CD);
+      k.box(-CW, SY0, CD - SD, S0 - SW, SY1, CD);
+      k.box(S0 + SW, SY0, CD - SD, CW, SY1, CD);
       for (const x of SX.slice(1)) {
         k.rect('z', CD + 0.001, x - SW, SY0, x + SW, SY1, 'soft');
         k.rect('z', CD + 0.001, x - 0.015, SY0 + 0.07, x + 0.015, SY0 + 0.085, 'faint');
@@ -46,7 +48,7 @@ export const npuChassis = definePart({
       for (let i = 0; i < 8; i++) k.line([[-0.2 + i * 0.05, CH + 0.001, -0.2], [-0.2 + i * 0.05, CH + 0.001, 0.2]], 'faint'); // prettier-ignore
     });
     const tier = toneOf(o, 'unit');
-    k.moving('unit', [SX[0]!, SY0, CD], () => {
+    k.moving('unit', [S0, SY0, CD], () => {
       k.box(-SW, 0, -SD, SW, SY1 - SY0, 0.01, tier === 'hot' ? { fill: 'signal', tier } : { tier });
       k.rect('z', 0.011, -0.015, 0.07, 0.015, 0.085, 'faint');
     });

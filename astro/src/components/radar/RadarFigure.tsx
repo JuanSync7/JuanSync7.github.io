@@ -1,24 +1,22 @@
 import { useRef } from 'react';
-import { isRadarLegacyFigure } from '../../data/radar';
 import { REST_T } from '../../hooks/useFigureLoop';
 import FigureCanvas from '../ui/FigureCanvas';
 import { useNear, useRadarScene } from './hooks';
 import { RADAR_NEAR } from './types';
 
 interface Props {
-  /** The piece's figure: its own scene's id (the radar-scene figure), or one of the six shared scenes of the
-   *  experience-icon figure that an older piece names until it has its own. */
+  /** The piece's figure: its own scene's id (the radar-scene figure). */
   scene: string;
   /** Hold the figure at its rest frame: motion is off. */
   still: boolean;
 }
 
 /** One data object for each scene, so a card's re-render hands the figure the data it already has. */
-const DATA = new Map<string, { kind: string } | { scene: string }>();
-const dataOf = (scene: string): { kind: string } | { scene: string } => {
+const DATA = new Map<string, { scene: string }>();
+const dataOf = (scene: string): { scene: string } => {
   const hit = DATA.get(scene);
   if (hit) return hit;
-  const data = isRadarLegacyFigure(scene) ? { kind: scene } : { scene };
+  const data = { scene };
   DATA.set(scene, data);
   return data;
 };
@@ -31,12 +29,10 @@ const dataOf = (scene: string): { kind: string } | { scene: string } => {
 export default function RadarFigure({ scene, still }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const near = useNear(ref);
-  const legacy = isRadarLegacyFigure(scene);
-  const loaded = useRadarScene(near && !legacy ? scene : null);
-  const id = legacy ? 'experience-icon' : 'radar-scene';
+  const loaded = useRadarScene(near ? scene : null);
   return (
     <div ref={ref} className="radar-figure" data-radar-figure={near ? 'live' : 'far'} aria-hidden="true">
-      {near && (legacy || loaded) ? <FigureCanvas id={id} data={dataOf(scene)} freezeAt={still ? REST_T : undefined} ahead={RADAR_NEAR} /> : null}
+      {near && loaded ? <FigureCanvas id="radar-scene" data={dataOf(scene)} freezeAt={still ? REST_T : undefined} ahead={RADAR_NEAR} /> : null}
     </div>
   );
 }

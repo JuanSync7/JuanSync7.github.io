@@ -20,8 +20,10 @@ export const LIMITS = {
   /** Parts a scene places, at least and at most. */
   parts: [3, 16],
   /** A scene from this day on reuses at least `reuseMin` parts first drawn for an earlier scene (a part whose
-   *  `from` is a scene of an earlier day, a home card's name or `library`). */
-  reuseFrom: '2026-12-10',
+   *  `from` is a scene of an earlier day, a home card's name or `library`), but for its run's origin
+   *  (`Spec.origin`). From the first radar day since round 3 of the eval (10 December 2026): the fourteen back
+   *  days reuse 2 to 7 parts each, and garmr, drawn before them, is the run's origin. */
+  reuseFrom: '2026-11-21',
   reuseMin: 2,
   /** Variety across days, a trial set from the round-1 eval of 10 December 2026 (R-SC-11, R-SC-12): a scene
    *  from `varietyFrom` on names a signature part (one no scene of the last `varietyWindow` placed), and

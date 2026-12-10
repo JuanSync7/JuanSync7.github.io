@@ -9,7 +9,7 @@ import { motionIssues } from './motioncheck.ts';
 import { fmt, inside, within } from './spans.ts';
 import type { V3 } from './pen.ts';
 import { shapeIssues } from './shape.ts';
-import { reuseOf, signatureIssues } from './variety.ts';
+import { dayOf, reuseOf, signatureIssues } from './variety.ts';
 
 /** Whether a scene holds together, decided from its data before it is drawn: every finding starts with a
  *  code in brackets (the playbook's table says what to do for each) and names the instance, cable or track. */
@@ -109,6 +109,18 @@ function hostIssues(spec: Spec, named: ReadonlySet<string>, say: (c: string, m: 
   }
 }
 
+/** Reuse (R-SC-6): from `reuseFrom`, at least `reuseMin` parts first drawn for earlier scenes, unless the scene
+ *  is its run's origin (`Spec.origin`), which may not place a part first drawn for another dated scene. */
+function reuseIssues(spec: Spec, placedMap: ReadonlyMap<string, Placed>, say: (c: string, m: string) => void): void {
+  const reuse = reuseOf(spec);
+  if (spec.origin) {
+    const taken = [...placedMap.values()].filter((p) => p.part.from !== spec.id && dayOf(p.part.from) !== null).map((p) => `${p.inst.id} (${p.part.id}, from ${p.part.from})`); // prettier-ignore
+    if (taken.length) say('reuse', `an origin scene was drawn before any other, so it places no part first drawn for another scene, but it places ${[...new Set(taken)].join(', ')}: drop origin and reuse at least ${LIMITS.reuseMin}`); // prettier-ignore
+    return;
+  }
+  if (spec.day >= LIMITS.reuseFrom && reuse.reused.length < LIMITS.reuseMin) say('reuse', `${reuse.reused.length} parts first drawn for earlier scenes (${reuse.reused.join(', ') || 'none'}); reuse at least ${LIMITS.reuseMin} from the catalogue before adding new ones`); // prettier-ignore
+}
+
 function checks(spec: Spec): string[] {
   const out: string[] = [];
   const say = (code: string, msg: string): void => void out.push(`[${code}] ${msg}`);
@@ -141,7 +153,6 @@ function checks(spec: Spec): string[] {
   const [hotId] = splitRef(spec.hot);
   const strays = new Set(pen.marks.filter((m) => (m.tier === 'hot' || m.fill === 'signal') && m.obj !== hotId && !m.obj.startsWith(`${hotId}.`)).map((m) => m.obj)); // prettier-ignore
   if (strays.size) say('hot', `only ${spec.hot} is in the signal, but ${[...strays].join(', ')} ${strays.size > 1 ? 'are' : 'is'} too`); // prettier-ignore
-  const reuse = reuseOf(spec);
-  if (spec.day >= LIMITS.reuseFrom && reuse.reused.length < LIMITS.reuseMin) say('reuse', `${reuse.reused.length} parts first drawn for earlier scenes; reuse at least ${LIMITS.reuseMin} from the catalogue before adding new ones`); // prettier-ignore
+  reuseIssues(spec, placedMap, say);
   return out;
 }
