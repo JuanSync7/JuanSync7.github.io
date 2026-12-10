@@ -124,10 +124,10 @@
       "astro/src/lib/lettering/outline.ts": "1f3196468da08ffd110cff4206ac6aa1b523b5531ca2cd9aadf41a0f1cd71d21"
     },
     "pen-and-ink": {
-      ".claude/skills/pen-and-ink/SKILL.md": "6c18efded1f1a18ad82f0b611cde66d3f0a9c54fe75c9e4fe278987306697afa",
+      ".claude/skills/pen-and-ink/SKILL.md": "5a088610ff923127737bbb9bc2cdc78059dd77e1aa62cb26ab7679091e620236",
       ".claude/skills/pen-and-ink/references/kernel.md": "e1847ad7a46fb1ad787a09cec6c034fefb17c77165e3bcd469e7a96c7608b60d",
       ".claude/skills/pen-and-ink/references/look.md": "cbc36f8456ea5da4e780d1dd50917d45b5612a3e65948e22ad6feb2b84fa177a",
-      ".claude/skills/pen-and-ink/references/rules.md": "f9f402237897c960831835783c9ffcf48bbdffd54b2bedc20151e9011e809085"
+      ".claude/skills/pen-and-ink/references/rules.md": "d3bc8c07abd8fa35f54e0f1bd3416e15ff1b2547bcd8118caf94a4ba8a18cd35"
     },
     "pen-and-ink code": {
       "astro/scripts/pen-and-ink/checks/check_ink.py": "db3a763ab7996a0afa7abc25d99e092e81d77edbab572e2483c12a23a26934bd",
@@ -218,7 +218,7 @@
       ".claude/skills/web-design-agent/playbooks/figures.md": "6491082f43833f0d3321e73b6955e64eab6e83237d1fb183f75482047172d90d",
       ".claude/skills/web-design-agent/playbooks/lighting.md": "dfb3c837b988622253b92bbe9bf62091f6f361c09ea49cff8ef04a7576bfd92e",
       ".claude/skills/web-design-agent/playbooks/motion.md": "3390e919801cca595ecac3473caebb9e1b9119c8ac6b4152c0092770b45c6914",
-      ".claude/skills/web-design-agent/playbooks/page-design.md": "36f9e5cd24a09eaa36c3331c81bd67b9b17fffb8845b71b88466442f2919a83e",
+      ".claude/skills/web-design-agent/playbooks/page-design.md": "1cca8df25e267e1bb362875c2bdeec6a0a33d4ea546905c0a8fbf144c95e7236",
       ".claude/skills/web-design-agent/playbooks/page-transitions/RULES.md": "1dd6ad9905cfc960dbfb92eddd14148167fec93b468226e542082594de9ebe1d",
       ".claude/skills/web-design-agent/playbooks/page-transitions/SKILL.md": "44db54173dcde03e3561fa4b15a62befec48c5bfbf2247635b91df0ea74f8232",
       ".claude/skills/web-design-agent/playbooks/page-transitions/checks/flap-colour.mjs": "47810e203f4efe2738c97b08d995ad9629cdd8d0ea0a5c31080058cd99a18a28",

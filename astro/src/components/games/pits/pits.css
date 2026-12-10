@@ -159,6 +159,7 @@
   align-items: center;
   gap: var(--hf-space-3);
   min-height: var(--nt-hit);
+  padding-block: var(--hf-space-2);
   border-bottom: 1px solid var(--pp-rule);
   color: var(--pp-ink-strong);
 }
@@ -167,7 +168,8 @@
   flex: 1;
 }
 
-.pits-roster [data-away] > :first-child {
+.pits-roster [data-away] > :first-child,
+.pits-roster [data-open] > :first-child {
   color: var(--pp-ink-muted);
 }
 
@@ -183,7 +185,65 @@
 
 /* The waiting room drops the card round it: the house rules stand on the page as a raised panel. */
 .pits-lobby {
+  container: pits-lobby / inline-size;
+  max-width: none;
   border: 0;
+}
+
+/* The plant and the seats: stacked on a phone, side by side when the room is wide, the seats on
+   the right. */
+.pits-lobby-top,
+.pits-lobby-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-6);
+}
+
+.pits-preview-frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: var(--pp-game-preview-ratio);
+}
+
+.pits-preview-frame > * {
+  width: 100%;
+}
+
+.pits-preview-frame .pits-stage-wait {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* A control under a ruled list keeps clear of the list's last line. */
+.pits-add {
+  padding-top: var(--pp-game-rule-clear);
+}
+
+@container pits-lobby (min-width: 860px) {
+  .pits-lobby-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pp-game-roster-w);
+    align-items: start;
+    gap: var(--pp-game-lobby-gap);
+  }
+
+  .pits-lobby-side .pits-code-block {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Two columns of rules, so a rule's name stays near its keys. */
+  .pits-lobby .pits-settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    column-gap: var(--pp-game-rules-gap);
+  }
+
+  .pits-lobby .pits-settings > .pits-note {
+    grid-column: 1 / -1;
+  }
 }
 
 .pits-settings {
@@ -193,7 +253,7 @@
   display: flex;
   flex-direction: column;
   margin-block-end: var(--pp-game-ink-drop);
-  padding: calc(var(--pp-game-ink-bevel) + var(--hf-space-2)) calc(var(--pp-game-ink-bevel) + var(--hf-space-4));
+  padding: calc(var(--pp-game-ink-bevel) + var(--hf-space-4)) calc(var(--pp-game-ink-bevel) + var(--hf-space-6));
   background: var(--pp-art-paper);
 }
 
@@ -243,77 +303,9 @@
   gap: var(--hf-space-2);
 }
 
-/* The "i" beside a setting, and the drawing it opens: anchored under the name, above the rows below. */
-.pits-info {
-  position: relative;
-  display: inline-flex;
-}
-
-.pits-info-i {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--pp-game-info-dot);
-  width: var(--pp-game-info-i);
-  height: var(--pp-game-info-i);
-  padding: 0;
-  border: 1px solid var(--pp-ink-muted);
-  border-radius: var(--hf-radius-pill);
-  background: none;
-  color: var(--pp-ink-muted);
-  cursor: help;
-}
-
-/* The "i" is drawn, not set: a letter sits on its font's baseline, low in the ring. */
-.pits-info-i::before,
-.pits-info-i::after {
-  content: '';
-  width: var(--pp-game-info-dot);
-  background: currentColor;
-}
-
-.pits-info-i::before {
-  height: var(--pp-game-info-dot);
-  border-radius: var(--hf-radius-pill);
-}
-
-.pits-info-i::after {
-  height: var(--pp-game-info-stem);
-}
-
-.pits-info-i:hover,
-.pits-info-i:focus-visible,
-.pits-info-i[aria-expanded='true'] {
-  border-color: var(--pp-signal);
-  color: var(--pp-signal-text);
-}
-
-.pits-info-pop {
-  position: absolute;
-  top: calc(100% + var(--hf-space-2));
-  left: calc(-1 * var(--hf-space-2));
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: var(--hf-space-2);
-  width: var(--pp-game-info-w);
-  padding: var(--hf-space-3);
-  border: 1px solid var(--pp-rule);
-  border-radius: var(--pp-radius-md);
-  background: var(--pp-ground);
-  box-shadow: var(--pp-shadow-step) var(--pp-shadow-step) 0 var(--pp-rule);
-  font-weight: normal;
-}
-
-.pits-info-pop .rs-label {
+/* A setting's "i" opens its drawing (InfoPop): the drawing's words a step smaller in the bubble. */
+.info-pop-bubble .rs-label {
   font-size: var(--pp-game-info-label);
-}
-
-.pits-info-text {
-  color: var(--pp-ink);
-  font-size: var(--pp-fs-small);
-  line-height: var(--nt-lh-body);
 }
 
 .pits-setting {
@@ -321,8 +313,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--hf-space-2) var(--hf-space-4);
+  gap: var(--pp-game-row-pad) var(--hf-space-4);
   min-height: var(--hf-space-14);
+  padding-block: var(--pp-game-row-pad);
   border-bottom: 1px solid var(--pp-rule);
   color: var(--pp-ink-strong);
 }
@@ -334,8 +327,9 @@
 .pits-stepper,
 .pits-pick {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--hf-space-2);
+  gap: var(--pp-game-key-gap);
 }
 
 .pits-stepper output {
@@ -346,14 +340,14 @@
 }
 
 /* A key on the panel (InkKey.tsx): raised, its bevel hatched; a chosen key is pressed in, on the
-   signal colour with the text colour that reads on it. */
+   signal colour with the text colour that reads on it. A control keeps its ink inside its own box
+   (no cast shadow): its depth is its bevel, lit by the panel's key light. */
 .pits-key {
   --ink-bevel: var(--pp-game-ink-key);
-  --ink-drop: var(--pp-game-ink-key-drop);
+  --ink-drop: 0;
   position: relative;
   min-width: var(--nt-hit);
   min-height: var(--nt-hit);
-  margin: 0 var(--pp-game-ink-key-drop) var(--pp-game-ink-key-drop) 0;
   padding: var(--pp-game-ink-key) calc(var(--pp-game-ink-key) + var(--hf-space-3));
   border: 0;
   background: var(--pp-art-paper);
@@ -361,6 +355,11 @@
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
   cursor: pointer;
+}
+
+/* A control's ink is cut at its own edge: no stroke of its bevel crosses out of it. */
+.pits-key > .ink-bevel {
+  overflow: hidden;
 }
 
 .pits-key-face {

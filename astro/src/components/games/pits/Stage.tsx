@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { CoreSpot, Weight } from '../../../figures/kit/cards/plantsheet';
 import type { RoomView, TableView } from '../../../lib/games/pits/protocol';
 import { LIMITS, type Pit } from '../../../lib/games/pits/types';
+import { seatTags, type SeatTag } from '../../../lib/games/seat-tag';
 import PlayingCard from '../cards/PlayingCard';
 import { namer } from './describe';
 import PitSlot, { Fluid } from './PitSlot';
@@ -32,9 +33,11 @@ interface Props {
 const WEIGHTS: readonly Weight[] = ['faint', 'soft', 'edge'];
 /** How long a core that goes stands full to the brim before it drains: its power-up. */
 const BRIM_MS = 650;
-/** How far under a reactor's floor the tag of a player who is out stands (it has no gauge to
- *  stand under), in the foot's half-widths: where the tag would be under a gauge. */
+/** Name tags face out of the table (lib/games/seat-tag.ts): a front seat's under its gauge, or this
+ *  far under its floor with no gauge (in the foot's half-widths); a seat at either end's beside its
+ *  vessel, this far out. */
 const FOOT_TAG = 1.6;
+const SIDE_TAG = 1.35;
 /** A place on the sheet, which is a hundred units wide whatever its height. */
 export const at = (p: readonly [number, number]) => ({ left: `${p[0]}cqw`, top: `${p[1]}cqw` });
 
@@ -77,28 +80,31 @@ export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
   });
   // A player who is out has no core any more, but their reactor still stands, wrecked.
   const gone = blast ? (cores.find((c) => c.pit.id === blast.pit)?.spot ?? seatOf(blast.pit)) : undefined;
-  // A name tag stands on its reactor's foot, under the gauge: the blast's bolt goes there.
-  const foot = (spot: CoreSpot): [number, number] => [spot.floor[0], spot.floor[1] + sheet.foot * FOOT_TAG];
-  const victimSpot = blast?.victim ? seatOf(blast.victim) : undefined;
-  const to = victimSpot ? foot(victimSpot) : undefined;
+  // Each seat's tag faces out of the table; the blast's bolt goes to it.
+  const tags = seatTags(sheet.seats, sheet.foot * SIDE_TAG, sheet.foot * FOOT_TAG);
+  const tagOf = (id: string) => tags[around.findIndex((s) => s.id === id)];
+  const to = blast?.victim ? tagOf(blast.victim)?.at : undefined;
   // The waste tank fills as lives are lost round the table.
   const lost = around.reduce((n, seat) => n + (view.settings.lives - seat.lives), 0);
   const spilt = Math.min(1, lost / Math.max(1, around.length * view.settings.lives));
   const turnAt = acting ? seatOf(acting) : undefined;
-  const plateOf = (seat: (typeof around)[number], where?: readonly [number, number]) => (
+  const plateOf = (seat: (typeof around)[number], tag?: SeatTag) => (
     <SeatPlate
       key={seat.id}
       seat={seat}
-      at={where}
+      at={tag?.at}
+      side={tag?.side}
+      room={tag?.room}
       you={seat.id === view.you}
       badge={acting === seat.id ? (seat.id === view.you && !fire ? 'your turn' : badge) : undefined}
       lives={view.settings.lives}
       hit={blast?.victim === seat.id ? (blast.word ? 'late' : 'now') : undefined}
     />
   );
-  const plateFor = (owner: string) => {
+  // A front seat's tag stands under its gauge, as one label; any other stands on its own.
+  const under = (owner: string | null) => {
     const seat = around.find((s) => s.id === owner);
-    return seat ? plateOf(seat) : undefined;
+    return seat && tagOf(seat.id)?.side === 'bottom' ? plateOf(seat) : undefined;
   };
 
   return (
@@ -134,7 +140,7 @@ export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
           sheet={sheet}
           after={plan(pit)?.after ?? null}
           onPlay={() => onPlay(pit.id)}
-          plate={pit.owner === null ? undefined : plateFor(pit.owner)}
+          plate={under(pit.owner)}
         />
       ))}
       <span
@@ -182,8 +188,9 @@ export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
         </span>
       </span>
       {around.map((seat, i) => {
-        const spot = sheet.seats[i];
-        return spot && !table.pits.some((p) => p.owner === seat.id) ? plateOf(seat, foot(spot)) : null;
+        const tag = tags[i];
+        const gauged = tag?.side === 'bottom' && table.pits.some((p) => p.owner === seat.id);
+        return tag && !gauged ? plateOf(seat, tag) : null;
       })}
       {blast && gone && (
         <StageFx

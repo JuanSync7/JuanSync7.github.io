@@ -6,7 +6,8 @@ import type { Drawing } from './tutorial';
  *  the setting changes at the table, and plays it where something happens. */
 
 const BASE = 42;
-const GAUGE = BASE + 7.5;
+/** Words under a reactor sit below the ground line, clear of it. */
+const GAUGE = BASE + 9.5;
 const NAME = BASE - 19;
 
 /** A small stack of cards, the top one at (x, y). */
@@ -85,7 +86,7 @@ export const SETTING_ART = {
   aces: {
     art: [...card(30, 26, true), ...arrow([38, 22], [58, 16], true, -0.2), ...arrow([38, 30], [58, 38], true, 0.2)],
     labels: [
-      { at: [30, 26], text: 'A', hot: true },
+      { at: [30, 26], text: 'A', hot: true, on: true },
       { at: [70, 14], text: 'counts 1' },
       { at: [70, 40], text: 'or 11', hot: true },
     ],
@@ -123,7 +124,7 @@ export const SETTING_ART = {
   turn: {
     art: [...clock(30, 24, 11, 0.3, true), ...arrow([44, 24], [62, 24], true, -0.2), ...card(72, 24)],
     labels: [
-      { at: [72, 24], text: '?' },
+      { at: [72, 24], text: '?', on: true },
       { at: [30, 48], text: 'your turn', hot: true },
       { at: [72, 42], text: 'a random card' },
     ],
@@ -155,8 +156,8 @@ export const SETTING_ART = {
   playByPlay: {
     art: [...card(16, 22), ...card(16, 40, true)],
     labels: [
-      { at: [16, 22], text: '7' },
-      { at: [16, 40], text: '3', hot: true },
+      { at: [16, 22], text: '7', on: true },
+      { at: [16, 40], text: '3', hot: true, on: true },
       { at: [58, 22], text: 'Ana played 7 on A' },
       { at: [58, 40], text: 'Bot 1 played 3 on you', hot: true },
     ],

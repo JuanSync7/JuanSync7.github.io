@@ -22,7 +22,7 @@ const alt = drawing.labels.map((l) => l.text).join(', ');
     </svg>
     {
       drawing.labels.map((l) => (
-        <span class="rs-label" style={`left:${l.at[0]}%;top:${(l.at[1] / 56) * 100}%;${moveStyle(l.move)}`} data-hot={l.hot || undefined} data-boxed={l.boxed || undefined} data-move={l.move?.kind} aria-hidden="true">
+        <span class="rs-label" style={`left:${l.at[0]}%;top:${(l.at[1] / 56) * 100}%;${moveStyle(l.move)}`} data-hot={l.hot || undefined} data-boxed={l.boxed || undefined} data-on={l.on || undefined} data-move={l.move?.kind} aria-hidden="true">
           {l.text}
         </span>
       ))

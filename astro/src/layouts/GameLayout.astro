@@ -1,0 +1,43 @@
+---
+import NightPage from './NightPage.astro';
+import NightNav from '../components/layout/NightNav.astro';
+import NightFooter from '../components/layout/NightFooter.astro';
+import PaperDialog from '../components/ui/PaperDialog.astro';
+import '../components/ui/pixel-button.css';
+import '../components/games/game-page.css';
+
+/** A game's page (the template behind /games/<game>/): a head that names the game, says it in one
+ *  line and opens its rulebook, then the board the game draws itself on. The board is the default
+ *  slot; the rulebook (slot "rules") is a PaperDialog. Its blueprint is game-page. */
+interface Props {
+  title: string;
+  description: string;
+  name: string;
+  lead: string;
+}
+
+const { title, description, name, lead } = Astro.props;
+---
+
+<NightPage title={title} description={description}>
+  <NightNav current="games" />
+  <main class="nt-wrap nt-section game-page">
+    <header class="game-head">
+      <a class="game-label" href="/games/">// games</a>
+      <h1>{name}</h1>
+      <p>{lead}</p>
+      <button type="button" class="pixel-button game-manual-open" data-variant="outline" data-dialog-open="game-manual">
+        <span class="pb-edge"></span><span class="pb-face"></span><span class="pb-label">How to play</span>
+      </button>
+    </header>
+
+    <section class="game-board" aria-label="The game">
+      <slot />
+    </section>
+
+    <PaperDialog id="game-manual" title="How to play" closeLabel="Close the rules">
+      <slot name="rules" />
+    </PaperDialog>
+  </main>
+  <NightFooter />
+</NightPage>

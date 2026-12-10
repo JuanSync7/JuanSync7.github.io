@@ -12,8 +12,11 @@ export interface Drawing {
 }
 
 const BASE = 40;
+/** A gauge's boxed reading sits on the ground line (its box hides it); a plain word under a
+ *  reactor sits below the line, clear of it; a name sits above the reactor, clear of a card coming in. */
 const GAUGE = BASE + 7.5;
-const NAME = BASE - 19;
+const UNDER = BASE + 10;
+const NAME = BASE - 23;
 
 export const TUTORIAL = {
   plant: {
@@ -43,7 +46,7 @@ export const TUTORIAL = {
       ...moving(card(18, 24, true), { kind: 'slide', by: [50, 3] }),
     ],
     labels: [
-      { at: [18, 24], text: '5', hot: true, move: { kind: 'slide', by: [50, 3] } },
+      { at: [18, 24], text: '5', hot: true, on: true, move: { kind: 'slide', by: [50, 3] } },
       { at: [18, 36], text: 'your card' },
       { at: [68, NAME], text: 'any reactor' },
       { at: [68, GAUGE], text: '9 → 14', boxed: true },
@@ -59,7 +62,7 @@ export const TUTORIAL = {
       ...moving(card(12, 24, true), { kind: 'slide', by: [34, 3] }),
     ],
     labels: [
-      { at: [12, 24], text: '8', hot: true, move: { kind: 'slide', by: [34, 3] } },
+      { at: [12, 24], text: '8', hot: true, on: true, move: { kind: 'slide', by: [34, 3] } },
       { at: [46, GAUGE], text: '13 → 21', boxed: true, hot: true },
       { at: [46, NAME], text: 'their reactor' },
       { at: [84, 34], text: 'they are blamed', hot: true, move: { kind: 'late' } },
@@ -72,16 +75,16 @@ export const TUTORIAL = {
       ...clock(40, 14, 6, 0.6, true),
       ...arrow([46, 34], [60, 34], true, 0),
       ...reactor(70, BASE, 1, true, 0.71),
-      ...moving(arrow([79, 30], [90, 20], true, -0.2), { kind: 'late' }),
-      ...moving(blast(93, 14, 5), { kind: 'pop' }),
+      ...moving(arrow([79, 30], [86, 20], true, -0.2), { kind: 'late' }),
+      ...moving(blast(89, 13, 5), { kind: 'pop' }),
       ...moving(card(40, 34, true), { kind: 'slide', by: [30, -7] }),
     ],
     labels: [
       { at: [16, NAME], text: 'yours: 21', hot: true },
-      { at: [40, 34], text: '6', hot: true, move: { kind: 'slide', by: [30, -7] } },
+      { at: [40, 34], text: '6', hot: true, on: true, move: { kind: 'slide', by: [30, -7] } },
       { at: [70, GAUGE], text: '15 → 21', boxed: true, hot: true },
       { at: [70, NAME], text: 'another reactor' },
-      { at: [16, GAUGE], text: 'aimed at you', hot: true },
+      { at: [16, UNDER], text: 'aimed at you', hot: true },
     ],
   },
   overload: {
@@ -94,11 +97,11 @@ export const TUTORIAL = {
       ...moving(card(14, 24, true), { kind: 'slide', by: [38, 3] }),
     ],
     labels: [
-      { at: [14, 24], text: 'K', hot: true, move: { kind: 'slide', by: [38, 3] } },
+      { at: [14, 24], text: 'K', hot: true, on: true, move: { kind: 'slide', by: [38, 3] } },
       { at: [52, GAUGE], text: '15 → 25', boxed: true, hot: true },
-      { at: [52, NAME + 31], text: 'anyone’s reactor' },
+      { at: [52, UNDER + 2.5], text: 'anyone’s reactor' },
       { at: [14, 6], text: 'you are blamed', hot: true, move: { kind: 'late' } },
-      { at: [82, GAUGE], text: 'past 21 = overload' },
+      { at: [82, UNDER], text: 'past 21 = overload' },
     ],
   },
   chain: {
@@ -127,7 +130,7 @@ export const TUTORIAL = {
     labels: [
       { at: [24, 5], text: 'your turn' },
       { at: [76, 5], text: 'time to react', hot: true },
-      { at: [24, 42], text: '?' },
+      { at: [24, 42], text: '?', on: true },
       { at: [24, 52], text: 'a random card is played' },
       { at: [76, 52], text: 'the blame lands', hot: true },
     ],
@@ -142,9 +145,9 @@ export const TUTORIAL = {
     ],
     labels: [
       { at: [50, BASE - 6], text: 'wasted', hot: true, boxed: true, move: { kind: 'late' } },
-      { at: [50, GAUGE], text: 'no lives left' },
-      { at: [20, GAUGE], text: '●●○' },
-      { at: [80, GAUGE], text: '●○○' },
+      { at: [50, UNDER], text: 'no lives left' },
+      { at: [20, UNDER], text: '●●○' },
+      { at: [80, UNDER], text: '●○○' },
     ],
   },
 } satisfies Record<string, Drawing>;
