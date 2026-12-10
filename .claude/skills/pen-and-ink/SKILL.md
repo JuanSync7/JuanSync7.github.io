@@ -36,8 +36,8 @@ The worked example is `examples/gpu_card.py` with `examples/gpu_card.brief.json`
    `s.contour`. Darken toward contact edges with `grad`, keep the bare gap on the lit edge, and never use a
    pattern fill or a hand-typed spacing (R-INK-1 to 4). A face darkens along its length away from the key, and its
    shadow falls away from it (R-INK-16). Step the strokes evenly (R-INK-18), at a density that reads as shade at
-   the size the drawing is shown: set the world scale for the use size (R-INK-17). Each stroke fades into what it
-   lies on toward its tip (R-INK-19).
+   the size the drawing is shown: set the world scale for the use size (R-INK-17). Keep the spacing a little tight and let a
+   run of strokes lighten by ink toward the light, crossing the darker half of a deep face (R-INK-19).
 6. **Give depth by shading.** Every hole, socket, vent and well goes through `s.opening`, `s.socket` or `s.recess`,
    so it has inner walls and a dark back. Fan wells, hubs and rims take contour hatching (R-INK-6). Tubes go through
    `s.tube` (R-INK-10). Screws go through `s.fastener` on a declared host (R-INK-5).
