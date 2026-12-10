@@ -176,6 +176,11 @@
   cursor: pointer;
 }
 
+/* The waiting room drops the card round it: the house rules stand on the page as a raised panel. */
+.pits-lobby {
+  border: 0;
+}
+
 .pits-settings {
   --ink-bevel: var(--pp-game-ink-bevel);
   --ink-drop: var(--pp-game-ink-drop);
@@ -325,8 +330,8 @@
   text-align: center;
 }
 
-/* A key on the panel (InkKey.tsx): raised, its bevel hatched; a chosen key is pressed in and says so
-   in the signal colour. */
+/* A key on the panel (InkKey.tsx): raised, its bevel hatched; a chosen key is pressed in, on the
+   signal colour with the text colour that reads on it. */
 .pits-key {
   --ink-bevel: var(--pp-game-ink-key);
   --ink-drop: var(--pp-game-ink-key-drop);
@@ -348,8 +353,8 @@
 }
 
 .pits-key[aria-pressed='true'] {
-  color: var(--pp-signal-text);
-  font-weight: var(--pp-w-heading);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
 }
 
 .pits-stepper .pits-key:disabled {
