@@ -164,9 +164,35 @@ column, and code wraps with a hanging indent instead of scrolling sideways.
   no `// contact.sh` label and no lines around the contact scenes.
 - Stickers: accurate objects (a grand piano, a shuttlecock, a swimmer in waves, a frisbee with wind, a travel
   bag), pasted on the notepad.
+- Lab: each drawing style gets a page of its own, linked to its playbook with the styling and design described
+  properly: "add this to the lab, just the main pen and ink and hatch styling, then make sure to add the playbook
+  link to it and describe properly the styling and design" (30 Nov 2026, `/lab/pen-and-ink/` and
+  `/lab/pen-and-wash/`).
+- Links to a part of a page land on it, on every page: "any such kind of links should auto-scroll to the
+  correct part of the page. this should apply generically" (1 Dec 2026, R-SHIP-15, WEB-NAV-1 and 2).
 The rules and checks for all of this are the vault decks `Colour and contrast`, `Page layout`, `Designing and
 judging pages`, `Voxel and LEGO scenes`, `Stickers and icons` and `Shipping the site`; the checks are
 `npm run site:tokens` and `npm run site:pages`.
+
+**Ink drawings** (27 Nov to 1 Dec 2026, about the Lab's ink landscape)
+- One highlight only: "remove the orange highlight, the only highlight is the sun/moon." Nothing
+  lights up on hover.
+- Suggest, do not depict. "remove the fish shape, instead use like subtle shadow to show fish under
+  the water." Clouds: "i prefer the lines of the cloud rather than weird ovals", "because it look more
+  like ink strokes", and "use it sparingly". The sun and moon: "just the full moon and sun, a simple
+  round suits the aesthetic" (the crescents were tried and dropped).
+- Things belong where they stand. Temples are "built in the mountains" and "blend into the mountain",
+  with nothing growing in front. A bonsai sits "on flat ground", not floating on rocks. Water grass
+  grows "only on the banks", lily pads in the pond. A river stays on its own mountain.
+- Shading follows the form: "the hatching only is very close to the actual ridge line and follow the
+  direction of the ridge." No hatching down the faces.
+- A person is a few strokes: straight posture, rounded shoulders, an angular cone hat that sits on
+  the head. "i like the straight posture just that the shoulder is too angular."
+- Every stroke matches the rest: "the lily pads need to match the ink strokes"; the bonsai pot
+  "look out of place because of the stroke."
+- Let it change as it goes: the kind of place should vary "as the scene goes" by waves or noise, "as
+  long as they dont clip and look natural", with day turning to night as it scrolls.
+- "make sure all of these become rules, checks or kernel."
 
 ## Built
 
