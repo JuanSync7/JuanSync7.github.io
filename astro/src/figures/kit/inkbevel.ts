@@ -19,7 +19,8 @@ export interface Stroke {
   d: string;
   /** 0 is lit, 1 the darkest: the ink blends from the soft ink to the strong one. */
   tone: number;
-  /** How much of the ink is left on this part of a stroke, from 1 at its root to little at its tip. */
+  /** How much ink the stroke carries: the strokes of a face lighten one after the next toward the key,
+   *  down to nothing where the face is lit, while their spacing stays even. */
   fade: number;
 }
 
@@ -90,40 +91,43 @@ const width = (t: number): number => 0.3 + 0.55 * t;
 
 const fmt = (p: V2): string => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
 
-/** Where a stroke's ink thins as the pen lifts: the share of its length each part ends at, and how much
- *  ink that part carries. The stroke fades into whatever it lies on instead of stopping at a hard end. */
-const FADE: readonly (readonly [number, number])[] = [
-  [0.5, 1],
-  [0.75, 0.6],
-  [1, 0.25],
-];
-
-/** One stroke from a to b, `w` wide at its root and narrowing to a third of that where the pen lifts,
- *  in parts that carry less ink toward the tip. */
-function taper(a: V2, b: V2, w: number): [number, string][] {
+/** One stroke from a to b, `w` wide at its root and narrowing to a third of that where the pen lifts. */
+function taper(a: V2, b: V2, w: number): string {
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
   const len = Math.hypot(dx, dy) || 1;
   const [nx, ny] = [-dy / len, dx / len];
-  const at = (k: number): [V2, number] => [[a[0] + dx * k, a[1] + dy * k], w * (1 - (2 / 3) * k)];
-  let from = 0;
-  return FADE.map(([to, ink]) => {
-    const [[p0, w0], [p1, w1]] = [at(from), at(to)];
-    from = to;
-    const pts: V2[] = [
-      [p0[0] + nx * w0, p0[1] + ny * w0],
-      [p1[0] + nx * w1, p1[1] + ny * w1],
-      [p1[0] - nx * w1, p1[1] - ny * w1],
-      [p0[0] - nx * w0, p0[1] - ny * w0],
-    ];
-    return [ink, `M${pts.map(fmt).join(' L')} Z`];
-  });
+  const tip = w / 3;
+  const pts: V2[] = [
+    [a[0] + nx * w, a[1] + ny * w],
+    [b[0] + nx * tip, b[1] + ny * tip],
+    [b[0] - nx * tip, b[1] - ny * tip],
+    [a[0] - nx * w, a[1] - ny * w],
+  ];
+  return `M${pts.map(fmt).join(' L')} Z`;
 }
 
-/** The strokes of one face, stepping along it from one end to the other, each at the tone `toneAt(k)`
- *  gives where it stands (k from 0 to 1 along the face) and the next one a tone's spacing further on.
- *  `across(k)` gives the point on the edge the face stands on (where the stroke starts, at its
- *  heaviest) and the point on its opposite edge. A quarter of each stroke's way stays bare at the far
- *  end, the lit side. Returns each stroke with its tone. */
+/** How much ink a stroke at tone t carries: none on a lit face, rising smoothly to full by mid tone, so
+ *  a run of strokes lightens into the paper toward the key instead of stopping. */
+function inkAt(t: number): number {
+  const k = Math.max(0, Math.min(1, (t - T_MIN * 0.5) / 0.35));
+  return k * k * (3 - 2 * k);
+}
+
+/** Past this tone a face takes a second layer of strokes crossing the first, over its darker half (the
+ *  half nearest the edge it stands on), as the card's deepest pockets do. The kernel crosses at 0.86 of
+ *  its range; the fill light here caps the tone at FILL, so the crossing tone sits inside that range. */
+const CROSS = 0.6;
+
+/** The widest the strokes of a face may open, as the spacing at this tone: lighter than that, strokes
+ *  set further apart stop reading as shade, so the lit end fades by ink instead (inkAt). */
+const OPEN = 0.45;
+
+/** The strokes of one face, stepping along it from one end to the other. Each stroke takes the tone
+ *  `toneAt(k)` gives where it stands (k from 0 to 1 along the face): in shade the tone tightens the
+ *  spacing and darkens the ink, and toward the key the spacing stops opening at OPEN while the ink keeps
+ *  lightening, so the run fades into the paper instead of spreading out. `across(k)` gives the point on
+ *  the edge the face stands on (where the stroke starts, at its heaviest) and the point on its opposite
+ *  edge. A quarter of each stroke's way stays bare at the far end, the lit side. */
 function face(
   length: number,
   toneAt: (k: number) => number,
@@ -131,18 +135,38 @@ function face(
 ): [number, number, string][] {
   const out: [number, number, string][] = [];
   if (length <= 0) return out;
-  for (let u = spacing(toneAt(0)) / 2; u < length; ) {
+  const step = (t: number): number => spacing(Math.max(t, OPEN));
+  for (let u = step(toneAt(0)) / 2; u < length; ) {
     const k = u / length;
     const t = toneAt(k);
-    if (t >= T_MIN) {
+    const ink = inkAt(t);
+    if (ink >= 0.04) {
       const [a, b] = across(k);
-      for (const [ink, d] of taper(a, [a[0] + (b[0] - a[0]) * 0.75, a[1] + (b[1] - a[1]) * 0.75], width(t)))
-        out.push([t, ink, d]);
+      out.push([t, ink, taper(a, [a[0] + (b[0] - a[0]) * 0.75, a[1] + (b[1] - a[1]) * 0.75], width(t))]);
     }
-    u += spacing(t);
+    u += step(t);
+  }
+  // The cross layer: strokes along the face, over the half nearest its edge, wherever it is past CROSS.
+  // Each runs from the darkest end of that stretch toward the lighter end, tapering as it goes.
+  const ks = Array.from({ length: 41 }, (_, i) => i / 40);
+  const dark = ks.filter((k) => toneAt(k) > CROSS);
+  if (dark.length > 1) {
+    const [k0, k1] = [dark[0] ?? 0, dark[dark.length - 1] ?? 1];
+    const deepAt1 = toneAt(k1) >= toneAt(k0);
+    const t = Math.max(toneAt(k0), toneAt(k1));
+    for (let f = 0.12; f < 0.5; f += step(t) / Math.max(1, Math.hypot(...diff(across(0.5))))) {
+      const at = (k: number): V2 => {
+        const [a, b] = across(k);
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      };
+      const [from, to] = deepAt1 ? [at(k1), at(k0)] : [at(k0), at(k1)];
+      out.push([t, inkAt(t) * (1 - f), taper(from, to, width(t) * 0.8)]);
+    }
   }
   return out;
 }
+
+const diff = ([a, b]: [V2, V2]): [number, number] => [b[0] - a[0], b[1] - a[1]];
 
 const mix = (a: V2, b: V2, k: number): V2 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
@@ -155,7 +179,7 @@ export function inkBevel(w: number, h: number, b: number, sunk = false, drop = 0
   const groups = new Map<string, string[]>();
   const add = (list: [number, number, string][]): void => {
     for (const [t, ink, d] of list) {
-      const key = `${Math.round(t * 20) / 20}|${ink}`;
+      const key = `${Math.round(t * 50) / 50}|${Math.round(ink * 25) / 25}`;
       groups.set(key, [...(groups.get(key) ?? []), d]);
     }
   };

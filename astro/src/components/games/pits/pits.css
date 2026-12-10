@@ -207,8 +207,8 @@
   pointer-events: none;
 }
 
-/* Each part of a stroke carries less ink toward its tip, so it fades into whatever it lies on (paper,
-   or a chosen key's orange) instead of stopping at a hard end. */
+/* A run of strokes lightens one after the next toward the key, by how much ink each carries
+   (transparency), so the shading fades into whatever it lies on (paper, or a chosen key's orange). */
 .ink-bevel-stroke {
   fill: color-mix(
     in srgb,
