@@ -1,4 +1,5 @@
 // Every radar article's scene, one line each, in day order: `export { default as r<id with _> } from './<id>';`.
 // The name only has to be unique; a scene is known by its own `id` (index.ts), which hidden-line:check holds
 // to its file's name. A scene added here is baked and checked by the build (kit/hiddenline.ts).
+export { default as r2026_11_21_trnrt } from './2026-11-21-trnrt';
 export { default as r2026_12_09_garmr } from './2026-12-09-garmr';

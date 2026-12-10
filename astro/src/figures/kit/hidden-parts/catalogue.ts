@@ -4,7 +4,7 @@ import { analogueMeter, chartRecorder, referenceStandard } from './parts/gauges.
 import { crate, pallet } from './parts/freight.ts';
 import { barrierGate, conveyor, cube, floorDuct, lane, parcel, puck, taskStation } from './parts/flow.ts';
 import { checkTerminal, keyboard, laptop, monitor, mouse } from './parts/devices.ts';
-import { circuitBoard, fpgaCard, testSocket } from './parts/hardware.ts';
+import { circuitBoard, fpgaCard, testSocket, trainiumTray } from './parts/hardware.ts';
 import { bladeRack, gatewayAppliance, heatsinkModule, ratchetWheel, serverRack, serviceBox } from './parts/machines.ts';
 import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
@@ -53,6 +53,7 @@ export const PARTS: readonly Part[] = [
   fpgaCard,
   testSocket,
   circuitBoard,
+  trainiumTray,
   pallet,
   crate,
 ];

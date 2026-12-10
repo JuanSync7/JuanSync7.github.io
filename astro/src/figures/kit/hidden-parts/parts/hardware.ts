@@ -159,3 +159,58 @@ export const circuitBoard = definePart({
     });
   },
 });
+
+/** The tray's half-sides, its plate, its chips' rows and columns, and the kernel band's thickness and lane. */
+const [TX, TZ, TP] = [0.4, 0.39, 0.025];
+const CHIP_X = [-0.27, -0.09, 0.09, 0.27];
+const CHIP_Z = [-0.13, 0.02, 0.17, 0.32];
+const [KT, KZ] = [0.012, -0.3];
+
+export const trainiumTray = definePart({
+  id: 'trainium-tray',
+  name: 'Trainium2 server tray',
+  depicts:
+    'An 80 by 78 cm server tray of sixteen Trainium2 chips in four rows of four under heat spreaders, four fans in its +x front panel, and a flat kernel band that waits in the lane behind the chips, lifts and sweeps over them row by row',
+  labels: ['Trainium', 'Trainium2', 'trn2', 'AWS Trainium', 'NeuronCore', 'fused kernel', 'megakernel', 'tensor parallel', 'serving box', 'inference accelerator'], // prettier-ignore
+  category: 'machine',
+  stands: 'top',
+  front: 'x',
+  from: '2026-11-21-trnrt',
+  box: () => [-TX, 0, -TZ, TX, 0.1, TZ],
+  foot: () => [-TX, -TZ, TX, TZ],
+  anchors: () => ({
+    uplink: { at: [TX, 0.03, -0.3], kind: 'port', means: 'the network lead, low on the front panel' },
+  }),
+  movers: () => [
+    {
+      name: 'kernel',
+      pivot: [0, TP, KZ],
+      motions: ['moveY', 'moveZ'],
+      reach: [-0.35, TP, -0.36, 0.35, 0.09, 0.34],
+      means:
+        'the fused kernel, a band: moveY 0.04 lifts it clear of the chips, moveZ 0..0.62 sweeps it from the lane to the last row',
+    },
+  ],
+  hot: ['kernel'],
+  build(k, _p, o) {
+    k.object('body', () => {
+      k.box(-TX, 0, -TZ, TX, TP, TZ);
+      k.box(-TX + 0.012, TP, TZ - 0.012, TX - 0.03, 0.045, TZ);
+      k.box(TX - 0.03, 0, -TZ, TX, 0.1, TZ);
+      for (const fz of [-0.21, -0.07, 0.07, 0.21]) {
+        k.circle([TX + 0.001, 0.055, fz], 0.036, 'x', 'soft');
+        k.circle([TX + 0.001, 0.055, fz], 0.012, 'x', 'faint');
+      }
+      for (const cx of CHIP_X)
+        for (const cz of CHIP_Z) {
+          k.box(cx - 0.06, TP, cz - 0.05, cx + 0.06, 0.035, cz + 0.05);
+          k.box(cx - 0.045, 0.035, cz - 0.036, cx + 0.045, 0.062, cz + 0.036);
+          k.rect('x', cx + 0.0455, 0.04, cz - 0.03, 0.058, cz + 0.03, 'soft');
+        }
+    });
+    const tier = toneOf(o, 'kernel');
+    k.moving('kernel', [0, TP, KZ], () => {
+      k.box(-0.34, 0, -0.05, 0.34, KT, 0.05, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+    });
+  },
+});
