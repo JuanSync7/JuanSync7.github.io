@@ -1,7 +1,7 @@
+import type { ReactNode } from 'react';
 import type { CoreSpot, PlantSheet } from '../../../figures/kit/cards/plantsheet';
 import type { Pit } from '../../../lib/games/pits/types';
 import { LIMITS } from '../../../lib/games/pits/types';
-import PlayingCard from '../cards/PlayingCard';
 import { sharedLetter } from './describe';
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
   /** The total the picked card would make here, or null if no card may be played here now. */
   after: number | null;
   onPlay: () => void;
+  /** The owner's name tag, which stands under the gauge so a reactor's total and whose it is read together. */
+  plate?: ReactNode;
 }
 
 const cqw = (n: number): string => `${n}cqw`;
@@ -52,12 +54,12 @@ export function Fluid({ total, spot, r }: { total: number; spot: CoreSpot; r: nu
 }
 
 /** One core: a reactor. Cards go into the reactor itself, by a tap or a drop. On its foot the
- *  last card played stands beside the gauge, which reads the core's total (21 breaks it). With a
- *  card picked the gauge says what that card would make of the core. */
-export default function PitSlot({ pit, name, spot, sheet, after, onPlay }: Props) {
+ *  gauge reads the core's total (21 breaks it), and only the total: the cards played into it are
+ *  in the log. Its owner's name tag stands under the gauge. With a card picked the gauge says what
+ *  that card would make of the core. */
+export default function PitSlot({ pit, name, spot, sheet, after, onPlay, plate }: Props) {
   const fate = after === null ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
   const label = `${name}: ${pit.total}${after === null ? '' : `. Your card would make ${after}${fate === 'hit' ? ', a meltdown' : fate === 'bust' ? ', an overload' : ''}`}`;
-  const last = pit.cards[pit.cards.length - 1];
   const [x, top, floor] = [spot.floor[0], spot.top[1], spot.floor[1]];
   return (
     <button
@@ -79,15 +81,11 @@ export default function PitSlot({ pit, name, spot, sheet, after, onPlay }: Props
     >
       <span className="pits-pit-ring" style={{ height: cqw(sheet.foot) }} />
       <span className="pits-readout">
-        {last && (
-          <span className="pits-last-card">
-            <PlayingCard compact card={last} />
-          </span>
-        )}
         <span className="pits-gauge">
           {after === null ? pit.total : <em>→ {after}</em>}
           <small>{pit.owner === null ? ` shared ${sharedLetter(pit.id) ?? ''}` : `/${LIMITS.target}`}</small>
         </span>
+        {plate}
       </span>
     </button>
   );
