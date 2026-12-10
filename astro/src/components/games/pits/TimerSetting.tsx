@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { SettingArt } from '../../../figures/kit/cards/settingart';
+import InkKey from './InkKey';
 import SettingInfo from './SettingInfo';
 
 interface Props {
@@ -32,9 +33,8 @@ export default function TimerSetting({ label, value, presets, range: [lo, hi], o
       </span>
       <div className="pits-pick" role="group" aria-label={label}>
         {presets.map((t) => (
-          <button
+          <InkKey
             key={t}
-            type="button"
             aria-pressed={!open && t === value}
             disabled={!onChange}
             onClick={() => {
@@ -43,10 +43,9 @@ export default function TimerSetting({ label, value, presets, range: [lo, hi], o
             }}
           >
             {t ? `${t}${unit.short}` : unit.zero}
-          </button>
+          </InkKey>
         ))}
-        <button
-          type="button"
+        <InkKey
           aria-pressed={open}
           disabled={!onChange}
           onClick={() => {
@@ -55,7 +54,7 @@ export default function TimerSetting({ label, value, presets, range: [lo, hi], o
           }}
         >
           Custom
-        </button>
+        </InkKey>
         {open && (
           <label className="pits-custom">
             <input

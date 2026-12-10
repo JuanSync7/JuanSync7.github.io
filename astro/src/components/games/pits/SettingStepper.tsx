@@ -1,4 +1,5 @@
 import type { SettingArt } from '../../../figures/kit/cards/settingart';
+import InkKey from './InkKey';
 import SettingInfo from './SettingInfo';
 
 interface Props {
@@ -20,15 +21,19 @@ export default function SettingStepper({ label, value, range: [lo, hi], info, on
       </span>
       <div className="pits-stepper">
         {onChange && (
-          <button type="button" onClick={() => onChange(value - 1)} disabled={value <= lo} aria-label={`Fewer ${label.toLowerCase()}`}>
+          <InkKey
+            onClick={() => onChange(value - 1)}
+            disabled={value <= lo}
+            aria-label={`Fewer ${label.toLowerCase()}`}
+          >
             −
-          </button>
+          </InkKey>
         )}
         <output>{value}</output>
         {onChange && (
-          <button type="button" onClick={() => onChange(value + 1)} disabled={value >= hi} aria-label={`More ${label.toLowerCase()}`}>
+          <InkKey onClick={() => onChange(value + 1)} disabled={value >= hi} aria-label={`More ${label.toLowerCase()}`}>
             +
-          </button>
+          </InkKey>
         )}
       </div>
     </div>

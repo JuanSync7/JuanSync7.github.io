@@ -1,4 +1,5 @@
 import type { SettingArt } from '../../../figures/kit/cards/settingart';
+import InkKey from './InkKey';
 import SettingInfo from './SettingInfo';
 
 interface Props<T extends string> {
@@ -20,9 +21,14 @@ export default function SettingPick<T extends string>({ label, value, options, i
       </span>
       <div className="pits-pick" role="group" aria-label={label}>
         {options.map((o) => (
-          <button key={o.value} type="button" aria-pressed={o.value === value} disabled={!onChange} onClick={() => onChange?.(o.value)}>
+          <InkKey
+            key={o.value}
+            aria-pressed={o.value === value}
+            disabled={!onChange}
+            onClick={() => onChange?.(o.value)}
+          >
             {o.label}
-          </button>
+          </InkKey>
         ))}
       </div>
     </div>
