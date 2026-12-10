@@ -176,7 +176,7 @@ export const ratchetWheel = definePart({
   category: 'machine',
   stands: 'floor',
   front: 'x',
-  from: '2026-12-30-ratchet',
+  from: 'library',
   box: () => [-0.12, 0, -0.28, 0.12, 0.64, 0.28],
   foot: () => [-0.12, -0.28, 0.12, 0.28],
   movers: () => [

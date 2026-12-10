@@ -153,7 +153,7 @@ export const pigeonholeSorter = definePart({
   category: 'record',
   stands: 'floor',
   front: 'x',
-  from: '2026-12-29-diderot',
+  from: 'library',
   box: () => [SX0, 0, SZ0, SX1 + 0.01, SH, SZ1],
   foot: () => [SX0, SZ0, SX1, SZ1],
   movers: () => [{ name: 'slip', pivot: POST, motions: ['moveX'], means: 'the slip being posted: moveX 0 in its cubby, up to 0.3 out in front of it' }], // prettier-ignore
