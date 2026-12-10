@@ -11,6 +11,7 @@ import { tapeRecorder } from './parts/recording.ts';
 import { nailFixture } from './parts/fixtures.ts';
 import { cardCatalogue, chainedLog } from './parts/library.ts';
 import { xrayScanner } from './parts/security.ts';
+import { laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
 import { pageForme } from './parts/printing.ts';
@@ -27,6 +28,7 @@ export const PARTS: readonly Part[] = [
   lane,
   parcel,
   barrierGate,
+  laneStop,
   conveyor,
   taskStation,
   cube,

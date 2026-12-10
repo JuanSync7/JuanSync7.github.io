@@ -103,7 +103,7 @@
     "hidden-parts": {
       "astro/src/figures/kit/hidden-parts/audit.ts": "3833513a1be4bd1840f5725c8d2ddf28a3d20a0aabcd1364a7ef8604536608e9",
       "astro/src/figures/kit/hidden-parts/cables.ts": "688bbbd60b89d716e2090d70c3a3717cba2d95927f43a2cca3539eccd9ae8ac0",
-      "astro/src/figures/kit/hidden-parts/catalogue.ts": "36fff6eb7410f213330e00a109d2d3dffed430c53e78fa28f3d78bb4125605e9",
+      "astro/src/figures/kit/hidden-parts/catalogue.ts": "d9a2ffc0705e4118cbc5f20e3183886edb29c25ed96539723b8b1edb6d2c197e",
       "astro/src/figures/kit/hidden-parts/coherence.ts": "3215137a58e7c1269ab6419f2fc2f42b2614e2090a86e113f480a8da5f752439",
       "astro/src/figures/kit/hidden-parts/compose.ts": "31a4f900e41c0ce4e23225f24bf68dc6318be289257f865c2f3f513aa3e73a02",
       "astro/src/figures/kit/hidden-parts/composition.ts": "c9e20107ac4a82ebbced7d820ce1e57a360805fa099debbe77c9e5fd200dc2ab",
@@ -131,6 +131,7 @@
       "astro/src/figures/kit/hidden-parts/parts/records.ts": "296e893304a58857f6fb6f20f49c4288117858620123ea2c509e1b50a8c782dc",
       "astro/src/figures/kit/hidden-parts/parts/security.ts": "ba0f66e3e9692541fbe9cbfe48d3d1be7df2a64dd0615ed00b32446ee4c612d5",
       "astro/src/figures/kit/hidden-parts/parts/stamping.ts": "2f95b9a09f8871598c9602dec1daee52600daae8d7990694f83caa1c3778283b",
+      "astro/src/figures/kit/hidden-parts/parts/stops.ts": "1586fa4aaf8c0e6152f96711610252ffd5d5d70e479fa196394220132b6d0b0d",
       "astro/src/figures/kit/hidden-parts/parts/storage.ts": "f83902abd01156035a68642de57e86c900c2691bd024c3a939cb1483caecb49a",
       "astro/src/figures/kit/hidden-parts/parts/tower.ts": "d2bc2b12d3a333fd354e9458c40ccd905d3c28ba804dd5bc7320e55b63e20d03",
       "astro/src/figures/kit/hidden-parts/pen.ts": "e066623de4095ebd909403268412462ea274dbf5bbd45469a74e78b89be6179b",

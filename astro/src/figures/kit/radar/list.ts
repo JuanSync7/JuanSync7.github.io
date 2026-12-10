@@ -16,3 +16,4 @@ export { default as r2026_12_06_ratchet } from './2026-12-06-ratchet';
 export { default as r2026_12_07_skill_transplant } from './2026-12-07-skill-transplant';
 export { default as r2026_12_08_relock } from './2026-12-08-relock';
 export { default as r2026_12_09_garmr } from './2026-12-09-garmr';
+export { default as r2026_12_10_agentbrakes } from './2026-12-10-agentbrakes';
