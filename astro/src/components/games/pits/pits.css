@@ -226,11 +226,6 @@
   height: var(--pp-game-info-stem);
 }
 
-/* The music switch stands clear of the panel under it, its raised shadow included. */
-.pits-music {
-  margin-block-end: var(--hf-space-6);
-}
-
 .pits-info-i:hover,
 .pits-info-i:focus-visible,
 .pits-info-i[aria-expanded='true'] {

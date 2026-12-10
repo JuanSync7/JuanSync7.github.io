@@ -12,7 +12,6 @@ import Stage, { type Plan } from './Stage';
 import TurnBanner, { type TurnState } from './TurnBanner';
 import TurnTimer from './TurnTimer';
 import Verdict from './Verdict';
-import type { Music } from './music';
 import { useHints, useHintsOn } from './useHints';
 
 interface Props {
@@ -22,8 +21,6 @@ interface Props {
   host: boolean;
   /** The last move the host refused, if any. */
   notice: string | null;
-  /** The music, while it plays: the table sets its tension and rumbles it on a meltdown. */
-  music: Music | null;
 }
 
 const LOG_SHOWN = 6;
@@ -31,7 +28,7 @@ const LOG_SHOWN = 6;
 /** The table and everything a player does at it: the plant, their hand, the clock, and what the
  *  table is waiting on. A card is played on your turn; while a meltdown is aimed at you, the only
  *  card you may play is one that passes it on. */
-export default function PitsTable({ view, table, session, host, notice, music }: Props) {
+export default function PitsTable({ view, table, session, host, notice }: Props) {
   const [picked, setPicked] = useState<string | null>(null);
   const [ace, setAce] = useState<{ card: string; pit: string } | null>(null);
   const { who, pit: pitName } = namer(view.seats, view.you);
@@ -56,16 +53,6 @@ export default function PitsTable({ view, table, session, host, notice, music }:
     if (flexible && need === 11) return { after: LIMITS.target, ace: 11, ask: false };
     return cardValue(c.rank) === need ? { after: LIMITS.target, ace: 1, ask: false } : null;
   };
-
-  // The music leans in as the reactors near 21, more while a meltdown is aimed at you, and a
-  // meltdown or an overload rumbles through it.
-  const hottest = Math.max(0, ...table.pits.map((p) => (p.total <= LIMITS.target ? p.total : 0)));
-  const newest = table.log[table.log.length - 1];
-  const loud = newest && (newest.kind === 'twentyone' || newest.kind === 'bust') ? newest.n : null;
-  useEffect(() => music?.tension(Math.min(1, (hottest / LIMITS.target) ** 2 + (underFire ? 0.3 : 0))), [music, hottest, underFire]);
-  useEffect(() => {
-    if (loud !== null) music?.rumble();
-  }, [music, loud]);
 
   // A pick does not outlive the moment it was made in.
   useEffect(() => {
