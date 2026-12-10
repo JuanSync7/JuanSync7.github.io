@@ -1,5 +1,5 @@
 import { buildShoe, cardValue, minDecks, placeCut, shuffle } from './deck';
-import { clearPit, endTurn, hurt, note, retire, settle } from './flow';
+import { clearPit, endTurn, hurt, note, refill, retire, settle } from './flow';
 import { deflect, strike } from './react';
 import { LIMITS, type GameState, type Outcome, type Pit, type Player, type Rng, type Settings } from './types';
 
@@ -68,6 +68,8 @@ export function play(s: GameState, pid: string, cardId: string, pitId: string, a
   // A card played on a turn starts any chain afresh: only a card that passes a meltdown on adds to one.
   s.chain = 0;
   if (pit.total === LIMITS.target) {
+    // Draw now, not when the turn ends: if the blast comes back round, the hand is whole to pass it on.
+    refill(s, p, rng);
     if (pit.owner === null) {
       s.phase = 'choose';
       s.chooser = pid;
