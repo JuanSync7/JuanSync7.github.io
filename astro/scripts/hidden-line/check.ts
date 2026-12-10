@@ -6,6 +6,8 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { reuseOf } from '../../src/figures/kit/hidden-parts/index.ts';
+import { isComposed } from '../../src/figures/kit/hiddencompose';
 import { HIDDEN } from '../../src/figures/kit/hiddenline';
 import { shipScene } from '../../src/figures/kit/hiddenship';
 import { RADAR_LISTED } from '../../src/figures/kit/radar';
@@ -51,4 +53,13 @@ console.log(
   `hidden-line: ${radar.length ? 'FAILED' : 'ok'} - radar scenes (${RADAR_LISTED.length} listed, each its file's own)`,
 );
 for (const f of radar) console.log(`    ${f}`);
+// A scene composed from the parts library held together when it was built (else its import threw above);
+// this says how much of it the catalogue already held, the number the scene_compose playbook records.
+const composed = [...radarFiles.values()].filter(isComposed);
+for (const { spec } of composed) {
+  const r = reuseOf(spec);
+  console.log(
+    `hidden-line: ok - ${spec.id} composed from the parts library: ${r.instances} placed, reused ${r.reused.length} parts first drawn elsewhere (${r.reused.join(', ') || 'none'}), its own ${r.own.length}, reuse ratio ${r.ratio.toFixed(2)}`,
+  );
+}
 process.exit(bad ? 1 : 0);

@@ -154,6 +154,7 @@
     "lego:selftest": "node scripts/lego/check.mjs --selftest",
     "lego:sheet": "node scripts/lego/sheet.mjs",
     "lego:sync": "node scripts/lego/sync.mjs",
+    "hidden-parts:sync": "node scripts/hidden-parts/sync.mjs",
     "blueprint:index": "npx tsx scripts/blueprints/index.mjs",
     "blueprint:index:check": "npx tsx scripts/blueprints/index.mjs --check",
     "blueprint:sync": "node scripts/blueprints/sync.mjs"
