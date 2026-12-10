@@ -124,10 +124,10 @@
       "astro/src/lib/lettering/outline.ts": "1f3196468da08ffd110cff4206ac6aa1b523b5531ca2cd9aadf41a0f1cd71d21"
     },
     "pen-and-ink": {
-      ".claude/skills/pen-and-ink/SKILL.md": "14e49741adc975b93353b7fa2cdab8bd82e5cc0383956a7275e6ed392c507cff",
+      ".claude/skills/pen-and-ink/SKILL.md": "52b07bb2ff8f78e729e5a390fc6ad53c30f4550e9caba55d5b42331422c47c19",
       ".claude/skills/pen-and-ink/references/kernel.md": "e1847ad7a46fb1ad787a09cec6c034fefb17c77165e3bcd469e7a96c7608b60d",
       ".claude/skills/pen-and-ink/references/look.md": "cbc36f8456ea5da4e780d1dd50917d45b5612a3e65948e22ad6feb2b84fa177a",
-      ".claude/skills/pen-and-ink/references/rules.md": "7be177495f68fb14804781ef80fd2c67c1b5bfe14efcd2bb50364ce264b438ba"
+      ".claude/skills/pen-and-ink/references/rules.md": "707efec84c1b423c7a67f34f07ac6c716b7bc9193d6ddf5ee2cbd4b4cc501115"
     },
     "pen-and-ink code": {
       "astro/scripts/pen-and-ink/checks/check_ink.py": "db3a763ab7996a0afa7abc25d99e092e81d77edbab572e2483c12a23a26934bd",
