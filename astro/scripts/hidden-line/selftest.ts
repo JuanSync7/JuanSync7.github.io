@@ -8,6 +8,13 @@ import { cullBaked } from '../../src/figures/kit/hiddencull';
 import type { HiddenScene } from '../../src/figures/kit/hiddenline';
 import { shipScene, spanOf } from '../../src/figures/kit/hiddenship';
 import { LOOK, type Frame } from '../../src/figures/kit/hiddenview';
+import { buildSpec, frameOf, moveSpec, type Spec } from '../../src/figures/kit/hidden-parts/index.ts';
+import { cable } from '../../src/figures/kit/drawing/cable';
+import { reveal } from '../../src/figures/kit/drawing/monodraw';
+import { PX } from '../../src/figures/kit/expbase';
+import type { Composed } from '../../src/figures/kit/hiddencompose';
+import { seenIssues } from '../../src/figures/kit/hiddenseen';
+import garmr from '../../src/figures/kit/radar/2026-12-09-garmr';
 import { radarIssues } from './radar';
 import { sourceIssues, type Files } from './source';
 
@@ -124,6 +131,31 @@ for (const [name, plant, registered, want] of planted) {
   ];
   for (const [name, files, listed, want] of radar) {
     const got = radarIssues(files, listed).join(' | ');
+    report(want === null ? got === '' : got.includes(want), name, got);
+  }
+}
+// What a composed scene shows at rest, on garmr and two plants: the hold not yet risen at 0.8 s, and the
+// provider stood behind the budget column, which is taller.
+{
+  const as = (spec: Spec): Composed => ({
+    id: spec.id,
+    spec,
+    frame: frameOf(spec),
+    build: (k) => buildSpec(k, spec, { cable: (run) => void cable(k, { ...run, px: PX }) }),
+    move: (d, t) => moveSpec(d.moving, spec, t, reveal),
+  });
+  const edit = (change: (s: Spec) => void): Composed => {
+    const s = structuredClone(garmr.spec);
+    change(s);
+    return as(s);
+  };
+  const seen: [string, Composed, string | null][] = [
+    ['garmr at rest', garmr, null],
+    ['a hot piece not yet shown at 0.8 s', edit((s) => { const t = s.motion.tracks[0]; if (t) t.keys = [[0, 0], [1.0, 0], [1.4, 1], [2.1, 1], [2.5, 0.3]]; }), 'of the hot budget.hold'], // prettier-ignore
+    ['a low part behind a tall one', edit((s) => { const p = s.parts.find((x) => x.id === 'provider'); if (p) p.at = [0.7, 0.2]; }), 'of provider'], // prettier-ignore
+  ];
+  for (const [name, scene, want] of seen) {
+    const got = seenIssues(scene).join(' | ');
     report(want === null ? got === '' : got.includes(want), name, got);
   }
 }

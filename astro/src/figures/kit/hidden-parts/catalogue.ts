@@ -1,14 +1,16 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { paramsOf, type Part } from './part.ts';
-import { analogueMeter, chartRecorder } from './parts/gauges.ts';
+import { analogueMeter, chartRecorder, referenceStandard } from './parts/gauges.ts';
 import { crate, pallet } from './parts/freight.ts';
 import { barrierGate, conveyor, cube, floorDuct, lane, parcel, puck, taskStation } from './parts/flow.ts';
-import { keyboard, laptop, monitor, mouse } from './parts/devices.ts';
+import { checkTerminal, keyboard, laptop, monitor, mouse } from './parts/devices.ts';
+import { circuitBoard, fpgaCard, testSocket } from './parts/hardware.ts';
 import { bladeRack, gatewayAppliance, heatsinkModule, serverRack, serviceBox } from './parts/machines.ts';
 import { budgetColumn, ledgerBook, lectern } from './parts/records.ts';
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
 import { workstationTower } from './parts/tower.ts';
+import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
  *  `npm run catalogue` writes catalogue.json and the README's table from this list. */
@@ -26,6 +28,7 @@ export const PARTS: readonly Part[] = [
   lectern,
   analogueMeter,
   chartRecorder,
+  referenceStandard,
   table,
   workbench,
   trolley,
@@ -44,6 +47,10 @@ export const PARTS: readonly Part[] = [
   keyboard,
   mouse,
   laptop,
+  checkTerminal,
+  fpgaCard,
+  testSocket,
+  circuitBoard,
   pallet,
   crate,
 ];
@@ -78,19 +85,24 @@ export function entryOf(part: Part) {
   };
 }
 
-/** The parts whose id, name, labels or what they depict hold any of `words`, best first: a part scores a
- *  point for each word found in a label and half a point for one found only in its name or description. */
+/** How well part `part` answers one search word: 1 when a label holds it or it holds a label (word by word,
+ *  by stem: 'tests' finds 'test bench', 'log' does not find 'logistics'), 0.75 when a label holds one of its
+ *  synonyms (synonyms.ts), 0.5 when only the part's id, name or what it depicts holds it, else 0. */
+function scoreOf(part: Part, word: string): number {
+  if (part.labels.some((l) => holds(l, word) || holds(word, l))) return 1;
+  if (synonymsOf(word).some((s) => part.labels.some((l) => holds(l, s)))) return 0.75;
+  return holds(`${part.id} ${part.name} ${part.depicts}`, word) ? 0.5 : 0;
+}
+
+/** The parts whose labels, synonyms of them, id, name or description hold any of `words`, best first, each
+ *  scored by the sum of `scoreOf` over the words. */
 export function search(words: readonly string[]): { id: string; score: number; labels: readonly string[] }[] {
   const ws = words.map((w) => w.toLowerCase().trim()).filter(Boolean);
-  return PARTS.map((part) => {
-    const labels = part.labels.map((l) => l.toLowerCase());
-    const text = `${part.id} ${part.name} ${part.depicts}`.toLowerCase();
-    const score = ws.reduce(
-      (s, w) => s + (labels.some((l) => l.includes(w) || w.includes(l)) ? 1 : text.includes(w) ? 0.5 : 0),
-      0,
-    );
-    return { id: part.id, score, labels: part.labels };
-  })
+  return PARTS.map((part) => ({
+    id: part.id,
+    score: ws.reduce((s, w) => s + scoreOf(part, w), 0),
+    labels: part.labels,
+  })) // prettier-ignore
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1));
 }

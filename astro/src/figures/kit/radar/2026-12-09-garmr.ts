@@ -46,6 +46,7 @@ const spec: Spec = {
     { name: 'to-ledger', from: 'gate.east', to: 'ledger-store.port', via: [[1.385, 0.1, 1.42], [1.385, 0.012, 1.42], [1.385, 0.012, 0.68], [1.835, 0.012, 0.68], [1.835, 0.1, 0.68]] }, // prettier-ignore
   ],
   hot: 'budget.hold',
+  signature: { part: 'budget', noun: 'budget' },
   motion: {
     cycle: 5,
     says: 'the hold rises to the most the request could cost, the barrier lifts, the request passes, the hold shrinks to the real cost and a line is written in the ledger', // prettier-ignore

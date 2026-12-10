@@ -65,6 +65,10 @@ export interface Spec {
   links: Link[];
   /** `<instance>.<piece>` (or `<instance>` for a carried part): the one thing in the signal. */
   hot: string;
+  /** The part that shows the source's own distinctive object, not the furniture every scene shares (R-SC-11):
+   *  a placed instance, and the noun of `source` it depicts (the part's labels hold it). Asked of scenes from
+   *  `varietyFrom` on; no scene of the last `varietyWindow` may have placed its part. */
+  signature?: { part: string; noun: string };
   motion: Motion;
 }
 

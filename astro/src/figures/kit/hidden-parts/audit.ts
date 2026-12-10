@@ -86,6 +86,9 @@ export function auditPart(part: Part): string[] {
   if (part.carried.length && part.movers(paramsOf(part)).length)
     say('mover', 'a carried part has no movers of its own');
   for (const p of settings(part)) drawingIssues(part, p, say);
+  if (part.stands !== 'floor')
+    for (const [name, a] of Object.entries(part.anchors(paramsOf(part))))
+      if (a.kind === 'port' && a.at[1] > LIMITS.portTopMax + LIMITS.boxTol) say('anchor', `${name}: a port ${a.at[1].toFixed(3)} m up a part that stands on a top; keep it at most ${LIMITS.portTopMax} m up so its lead lies on the top`); // prettier-ignore
   return [...new Set(out)];
 }
 

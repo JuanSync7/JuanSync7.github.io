@@ -31,7 +31,7 @@ export const parcel = definePart({
   id: 'parcel',
   name: 'Parcel',
   depicts: 'A taped box with a label on its side, 26 by 24 by 30 cm',
-  labels: ['request', 'message', 'job', 'packet', 'task', 'payload', 'item', 'event', 'order', 'call'],
+  labels: ['request', 'message', 'job', 'packet', 'task', 'payload', 'item', 'event', 'order', 'call', 'ticket', 'command'], // prettier-ignore
   category: 'item',
   stands: 'any',
   front: 'z',
@@ -53,7 +53,7 @@ export const barrierGate = definePart({
   id: 'barrier-gate',
   name: 'Barrier gate',
   depicts: 'A cabinet beside a lane with a boom that lifts to let one thing through, vents on its face',
-  labels: ['gate', 'barrier', 'admission', 'auth', 'access control', 'rate limit', 'budget check', 'firewall', 'policy check', 'approval', 'checkpoint'], // prettier-ignore
+  labels: ['gate', 'barrier', 'admission', 'auth', 'access control', 'rate limit', 'budget check', 'firewall', 'policy check', 'approval', 'checkpoint', 'deny', 'block', 'interceptor', 'hook'], // prettier-ignore
   category: 'flow',
   stands: 'floor',
   front: 'x',

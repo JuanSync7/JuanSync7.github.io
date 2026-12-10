@@ -1,11 +1,13 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
-import { anchorOf, buildSpec, layout, splitRef, type Placed, type Spec } from './compose.ts';
+import { linkIssues } from './cables.ts';
+import { buildSpec, layout, splitRef, type Placed, type Spec } from './compose.ts';
 import { LIMITS } from './limits.ts';
-import { boundsOf, MeasurePen, type Aabb, type Mark } from './measure.ts';
+import { boundsOf, MeasurePen, type Aabb } from './measure.ts';
 import { axisOf } from './motion.ts';
 import { motionIssues } from './motioncheck.ts';
 import { fmt, inside, within } from './spans.ts';
 import type { V3 } from './pen.ts';
+import { reuseOf, signatureIssues } from './variety.ts';
 
 /** Whether a scene holds together, decided from its data before it is drawn: every finding starts with a
  *  code in brackets (the playbook's table says what to do for each) and names the instance, cable or track. */
@@ -15,23 +17,6 @@ const SCENE_ID = /^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)+$/;
 
 /** How far boxes a and b stand in each other along each axis (negative: apart). */
 const depth = (a: Aabb, b: Aabb): number[] => [0, 1, 2].map((i) => Math.min(a[i + 3] ?? 0, b[i + 3] ?? 0) - Math.max(a[i] ?? 0, b[i] ?? 0)); // prettier-ignore
-
-/** Does the straight run a→b pass through the inside of box b0 (its faces excluded)? */
-function through(a: V3, b: V3, box: Aabb): boolean {
-  const t = LIMITS.overlapTol;
-  let [lo, hi] = [0, 1];
-  for (let i = 0; i < 3; i++) {
-    const [p, d, mn, mx] = [a[i] ?? 0, (b[i] ?? 0) - (a[i] ?? 0), (box[i] ?? 0) + t, (box[i + 3] ?? 0) - t];
-    if (Math.abs(d) < 1e-12) {
-      if (p <= mn || p >= mx) return false;
-    } else {
-      const [t0, t1] = [(mn - p) / d, (mx - p) / d].sort((x, y) => x - y) as [number, number];
-      [lo, hi] = [Math.max(lo, t0), Math.min(hi, t1)];
-      if (lo >= hi) return false;
-    }
-  }
-  return true;
-}
 
 function placementIssues(spec: Spec, placedMap: Map<string, Placed>, say: (c: string, m: string) => void): void {
   const ids = new Set<string>();
@@ -101,36 +86,6 @@ const boxOfRoom = (p: Placed, room: readonly number[]): Aabb => {
   return [Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2]), Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2])];
 };
 
-/** Cables: anchors that exist, each run along one axis, none through a still solid (a run may pass under a
- *  desk between its legs, so it is tested against what is drawn, not against the parts' boxes). */
-function linkIssues(
-  spec: Spec,
-  placedMap: Map<string, Placed>,
-  solids: readonly Mark[],
-  say: (c: string, m: string) => void,
-): void {
-  // prettier-ignore
-  const names = new Set<string>(['floor', ...spec.parts.map((p) => p.id)]);
-  for (const l of spec.links) {
-    if (!KEBAB.test(l.name) || names.has(l.name)) say('name', `cable '${l.name}' is not a unique kebab-case name`);
-    names.add(l.name);
-    const [a, b] = [anchorOf(placedMap, l.from), anchorOf(placedMap, l.to)];
-    if (!a || !b) {
-      say('link', `${l.name}: ${!a ? l.from : l.to} is no anchor of a placed part (see the part's anchors)`);
-      continue;
-    }
-    const pts = [a.at, ...l.via, b.at];
-    pts.slice(1).forEach((q, i) => {
-      const p = pts[i] ?? q;
-      const moved = [0, 1, 2].filter((j) => Math.abs((q[j] ?? 0) - (p[j] ?? 0)) > LIMITS.axisTol).length;
-      if (moved > 1) say('link', `${l.name}: the run ${fmt(p)} → ${fmt(q)} is diagonal; add a corner so each run follows one axis`); // prettier-ignore
-      const hit = solids.find((m) => through(p, q, m.box));
-      if (hit) say('link', `${l.name}: the run ${fmt(p)} → ${fmt(q)} passes through ${hit.obj}; route round it`); // prettier-ignore
-      if ((q[1] ?? 0) < 0) say('link', `${l.name}: a corner is under the floor`);
-    });
-  }
-}
-
 /** Every way the scene does not hold together; none means it does. */
 export function checkSpec(spec: Spec): string[] {
   const out: string[] = [];
@@ -151,30 +106,18 @@ export function checkSpec(spec: Spec): string[] {
   placementIssues(spec, placedMap, say);
   const pen = new MeasurePen();
   buildSpec(pen, spec, { cable: () => undefined });
-  linkIssues(
-    spec,
-    placedMap,
-    pen.marks.filter((m) => m.solid && m.mover === null && m.obj !== 'floor'),
-    say,
-  );
+  const solids = pen.marks.filter((m) => m.solid);
+  const still = solids.filter((m) => m.mover === null && m.obj !== 'floor');
+  linkIssues(spec, placedMap, still, solids, say);
   const measured = new Map<string, Aabb>();
   for (const m of new Set(pen.marks.map((x) => x.mover).filter((x): x is string => x !== null)))
     measured.set(m, boundsOf(pen.marks.filter((x) => x.mover === m)));
-  motionIssues(spec, placedMap, measured, say);
+  motionIssues(spec, placedMap, measured, pen.marks, say);
+  signatureIssues(spec, placedMap, say);
   const [hotId] = splitRef(spec.hot);
   const strays = new Set(pen.marks.filter((m) => (m.tier === 'hot' || m.fill === 'signal') && m.obj !== hotId && !m.obj.startsWith(`${hotId}.`)).map((m) => m.obj)); // prettier-ignore
   if (strays.size) say('hot', `only ${spec.hot} is in the signal, but ${[...strays].join(', ')} ${strays.size > 1 ? 'are' : 'is'} too`); // prettier-ignore
   const reuse = reuseOf(spec);
-  if (spec.day >= LIMITS.reuseFrom && reuse.reused.length < LIMITS.reuseMin) say('reuse', `${reuse.reused.length} parts drawn for other scenes; reuse at least ${LIMITS.reuseMin} from the catalogue before adding new ones`); // prettier-ignore
+  if (spec.day >= LIMITS.reuseFrom && reuse.reused.length < LIMITS.reuseMin) say('reuse', `${reuse.reused.length} parts first drawn for earlier scenes; reuse at least ${LIMITS.reuseMin} from the catalogue before adding new ones`); // prettier-ignore
   return out;
-}
-
-/** Which parts the scene reuses from the catalogue (first drawn for another scene) and which are its own. */
-export function reuseOf(spec: Spec): { instances: number; reused: string[]; own: string[]; ratio: number } {
-  const { placed: placedMap } = layout(spec);
-  const ps = [...placedMap.values()];
-  const reused = [...new Set(ps.filter((p) => p.part.from !== spec.id).map((p) => p.part.id))].sort();
-  const own = [...new Set(ps.filter((p) => p.part.from === spec.id).map((p) => p.part.id))].sort();
-  const n = ps.filter((p) => p.part.from !== spec.id).length;
-  return { instances: ps.length, reused, own, ratio: ps.length ? n / ps.length : 0 };
 }

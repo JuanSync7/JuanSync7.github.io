@@ -1,18 +1,20 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { restOf, splitRef, type Placed, type Spec } from './compose.ts';
 import { LIMITS } from './limits.ts';
-import type { Aabb } from './measure.ts';
+import type { Aabb, Mark } from './measure.ts';
 import { axisOf, isShown, valueAt } from './motion.ts';
 import { nameIn } from './place.ts';
+import { screenChange } from './screen.ts';
 import { inside, within } from './spans.ts';
 
 /** The scene's one motion: movers that exist and may move so, keys that rise within the cycle, a change the
  *  audit's two frames can see, movers kept in the frame, and the hot thing the one the motion works.
- *  `measured` is each mover's drawn box at rest. */
+ *  `measured` is each mover's drawn box at rest, `marks` everything the measuring pen drew. */
 export function motionIssues(
   spec: Spec,
   placedMap: Map<string, Placed>,
   measured: Map<string, Aabb>,
+  marks: readonly Mark[],
   say: (c: string, m: string) => void,
 ): void {
   const { motion } = spec;
@@ -46,6 +48,9 @@ export function motionIssues(
     }
   }
   if (motion.tracks.length && !changes) say('motion', `nothing changes between ${LIMITS.frozen.join(' s and ')} s, the frames the figure audit compares`); // prettier-ignore
+  const need = LIMITS.auditMotion * LIMITS.motionMargin;
+  const seen = changes ? screenChange(spec, marks, rest) : 0;
+  if (changes && seen < need) say('motion', `between ${LIMITS.frozen.join(' s and ')} s the card changes by about ${seen.toFixed(5)}, under ${need.toFixed(4)} (the figure audit's ${LIMITS.auditMotion} with a margin): a lone needle or a small reveal is too little; move a larger piece too, or carry a part`); // prettier-ignore
   const [hotId, hotPiece] = splitRef(spec.hot);
   const hot = placedMap.get(hotId);
   if (!hot || !hot.part.hot.includes(hotPiece)) say('hot', `'${spec.hot}' is not a piece ${hot ? hot.part.id : 'a placed part'} may make hot (${hot?.part.hot.join(', ') || 'none'})`); // prettier-ignore

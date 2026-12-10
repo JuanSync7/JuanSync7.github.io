@@ -100,7 +100,7 @@ export const lectern = definePart({
   id: 'lectern',
   name: 'Lectern with clipboard',
   depicts: 'A post on a foot with a board leaning toward +x, a clipboard of written lines on it',
-  labels: ['requirement', 'spec', 'brief', 'customer ask', 'instructions', 'prompt', 'plan', 'source of truth', 'contract'], // prettier-ignore
+  labels: ['requirement', 'spec', 'brief', 'customer ask', 'instructions', 'prompt', 'plan', 'source of truth', 'contract', 'instruction file', 'readme', 'documentation'], // prettier-ignore
   category: 'record',
   stands: 'floor',
   front: 'x',

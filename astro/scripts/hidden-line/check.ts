@@ -6,9 +6,10 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { reuseOf } from '../../src/figures/kit/hidden-parts/index.ts';
+import { checkVariety, recentOf, reuseOf } from '../../src/figures/kit/hidden-parts/index.ts';
 import { isComposed } from '../../src/figures/kit/hiddencompose';
 import { HIDDEN } from '../../src/figures/kit/hiddenline';
+import { seenAtRest, seenIssues } from '../../src/figures/kit/hiddenseen';
 import { shipScene } from '../../src/figures/kit/hiddenship';
 import { RADAR_LISTED } from '../../src/figures/kit/radar';
 import { radarIssues } from './radar';
@@ -59,7 +60,20 @@ const composed = [...radarFiles.values()].filter(isComposed);
 for (const { spec } of composed) {
   const r = reuseOf(spec);
   console.log(
-    `hidden-line: ok - ${spec.id} composed from the parts library: ${r.instances} placed, reused ${r.reused.length} parts first drawn elsewhere (${r.reused.join(', ') || 'none'}), its own ${r.own.length}, reuse ratio ${r.ratio.toFixed(2)}`,
+    `hidden-line: ok - ${spec.id} composed from the parts library: ${r.instances} placed, reused ${r.reused.length} parts first drawn for earlier scenes (${r.reused.join(', ') || 'none'}), its own ${r.own.length}, reuse ratio ${r.ratio.toFixed(2)}`,
   );
+}
+// What each composed scene shows at the audit's first frame (its hot piece, every part), and whether it looks
+// like the radar days before it (the scene_compose playbook's checks `seen` and `variety`).
+const specs = composed.map((c) => c.spec);
+for (const c of composed) {
+  const seen = seenAtRest(c);
+  const found = [...seenIssues(c, seen), ...checkVariety(c.spec, specs)];
+  bad += found.length;
+  const least = [...seen.parts].sort((a, b) => a.share - b.share)[0];
+  console.log(
+    `hidden-line: ${found.length ? 'FAILED' : 'ok'} - ${c.spec.id} at rest: the hot piece ${seen.hot.toFixed(2)} seen, the least-seen part ${least ? `${least.id} ${least.share.toFixed(2)}` : 'none'}; held against ${recentOf(c.spec, specs).length} earlier radar scene(s) for variety`,
+  );
+  for (const f of found) console.log(`    ${f}`);
 }
 process.exit(bad ? 1 : 0);
