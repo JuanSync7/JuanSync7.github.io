@@ -73,6 +73,14 @@
   --pp-game-info-dot: 2px;
   --pp-game-info-stem: 6px;
   --pp-game-info-label: clamp(10px, 4.2cqw, 13px);
+  /* The house-rules panel in pen and ink: how wide its bevel is and how far down and right it casts its
+     shadow, and the same for each option key on it. A chosen key is pressed in. */
+  --pp-game-ink-bevel: 12px;
+  --pp-game-ink-drop: 9px;
+  --pp-game-ink-key: 5px;
+  --pp-game-ink-key-drop: 3px;
+  --pp-game-ink-edge: 1.6px;
+  --pp-game-ink-crease: 0.6px;
   --pp-game-step-beat: 0.55s;
   --pp-game-step-line: 0.5;
   --pp-game-step-hair: 0.28;

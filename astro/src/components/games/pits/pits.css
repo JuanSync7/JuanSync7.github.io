@@ -177,8 +177,44 @@
 }
 
 .pits-settings {
+  --ink-bevel: var(--pp-game-ink-bevel);
+  --ink-drop: var(--pp-game-ink-drop);
+  position: relative;
   display: flex;
   flex-direction: column;
+  margin-block-end: var(--pp-game-ink-drop);
+  padding: calc(var(--pp-game-ink-bevel) + var(--hf-space-2)) calc(var(--pp-game-ink-bevel) + var(--hf-space-4));
+  background: var(--pp-art-paper);
+}
+
+/* The panel's rows sit on its face, above the bevel drawn round it. */
+.pits-settings > :not(.ink-bevel) {
+  position: relative;
+}
+
+/* A pen-and-ink bevel (InkBevel.tsx): drawn over the box it sits in, never in the way of a click. */
+.ink-bevel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ink-bevel-stroke {
+  fill: color-mix(in srgb, var(--pp-art-ink) var(--ink-tone), var(--pp-art-hatch-deep));
+}
+
+.ink-bevel-edge,
+.ink-bevel-crease {
+  fill: none;
+  stroke: var(--pp-art-ink);
+  stroke-width: var(--pp-game-ink-edge);
+}
+
+.ink-bevel-crease {
+  stroke-width: var(--pp-game-ink-crease);
 }
 
 .pits-setting-name {
@@ -289,32 +325,39 @@
   text-align: center;
 }
 
-.pits-stepper button,
-.pits-pick button {
+/* A key on the panel (InkKey.tsx): raised, its bevel hatched; a chosen key is pressed in and says so
+   in the signal colour. */
+.pits-key {
+  --ink-bevel: var(--pp-game-ink-key);
+  --ink-drop: var(--pp-game-ink-key-drop);
+  position: relative;
   min-width: var(--nt-hit);
   min-height: var(--nt-hit);
-  padding: 0 var(--hf-space-3);
-  border: 1px solid var(--pp-outline);
-  border-radius: var(--pp-radius-md);
-  background: transparent;
+  margin: 0 var(--pp-game-ink-key-drop) var(--pp-game-ink-key-drop) 0;
+  padding: var(--pp-game-ink-key) calc(var(--pp-game-ink-key) + var(--hf-space-3));
+  border: 0;
+  background: var(--pp-art-paper);
   color: var(--pp-ink-strong);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
   cursor: pointer;
 }
 
-.pits-stepper button:disabled {
+.pits-key-face {
+  position: relative;
+}
+
+.pits-key[aria-pressed='true'] {
+  color: var(--pp-signal-text);
+  font-weight: var(--pp-w-heading);
+}
+
+.pits-stepper .pits-key:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-.pits-pick button[aria-pressed='true'] {
-  border-color: var(--pp-signal);
-  background: var(--pp-signal);
-  color: var(--pp-on-signal);
-}
-
-.pits-pick button:disabled {
+.pits-pick .pits-key:disabled {
   cursor: default;
 }
 
