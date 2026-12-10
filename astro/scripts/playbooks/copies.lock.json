@@ -103,7 +103,7 @@
     "hidden-parts": {
       "astro/src/figures/kit/hidden-parts/audit.ts": "05c99197ff5b66e6fa312c6eb39aa452ae2c194ea8e4dc3b19b9050c07c87f88",
       "astro/src/figures/kit/hidden-parts/cables.ts": "688bbbd60b89d716e2090d70c3a3717cba2d95927f43a2cca3539eccd9ae8ac0",
-      "astro/src/figures/kit/hidden-parts/catalogue.ts": "06ab5d399bb3c0b2c6f7f92ccfe490213d36e360eaebf11bd9aeb5eb181aa851",
+      "astro/src/figures/kit/hidden-parts/catalogue.ts": "f550f1d55bf40c0d7c2ea34d120a76fd0baedfaf7b9d4cb1f30642568af8b6ee",
       "astro/src/figures/kit/hidden-parts/coherence.ts": "8e9a977b1d5af836b51fc4288cccb8f87431110613154d37f2915c2205f47e1b",
       "astro/src/figures/kit/hidden-parts/compose.ts": "6d8663aaaf2f9e49dd58df5c89e40bdec16afb366a5d5205b0e4ef1ae999875d",
       "astro/src/figures/kit/hidden-parts/composition.ts": "fd42914680a9ec33a218a1f9bca61aaf37f4d41ed25c0d85644b0dfa866ae741",
@@ -114,6 +114,7 @@
       "astro/src/figures/kit/hidden-parts/motioncheck.ts": "a8d4f126a3ce03aa89b7d84567f83c8ade72cc845e9a7594f72a3168705d8c35",
       "astro/src/figures/kit/hidden-parts/part.ts": "53ce36936856d46d33be2d91bf1c448da3c2560e970e485d52dd5eaf737a91d2",
       "astro/src/figures/kit/hidden-parts/parts/devices.ts": "24a7290d4cbf82f57b4254f287a98947f199425f127290a06a589b33981f27c0",
+      "astro/src/figures/kit/hidden-parts/parts/diagramming.ts": "32f1c035d75720825edba0908b4373e54f84414c3c1c74b1a2ea145b4e7287db",
       "astro/src/figures/kit/hidden-parts/parts/flow.ts": "8b0745d0bedb06f80de28532b41d1494d46714ad3cca43c42c663cddbd6c847a",
       "astro/src/figures/kit/hidden-parts/parts/freight.ts": "5dc45c47c944c1f1e18bdb5406fdd3ec7a08a058da91dc5a42cd5eb61ea0790c",
       "astro/src/figures/kit/hidden-parts/parts/furniture.ts": "e4ffcb160c406976a8235d55f1fc308b145101c1170e83d5e0b938ca63440e43",

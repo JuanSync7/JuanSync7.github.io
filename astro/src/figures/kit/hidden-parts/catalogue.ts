@@ -3,6 +3,7 @@ import { paramsOf, type Part } from './part.ts';
 import { analogueMeter, chartRecorder, referenceStandard, skillGauge } from './parts/gauges.ts';
 import { crate, pallet } from './parts/freight.ts';
 import { barrierGate, conveyor, cube, floorDuct, lane, parcel, puck, taskStation } from './parts/flow.ts';
+import { diagramBoard } from './parts/diagramming.ts';
 import { checkTerminal, keyboard, laptop, monitor, mouse } from './parts/devices.ts';
 import { circuitBoard, fpgaCard, testSocket, trainiumTray } from './parts/hardware.ts';
 import { bladeRack, gatewayAppliance, heatsinkModule, ratchetWheel, serverRack, serviceBox } from './parts/machines.ts';
@@ -59,6 +60,7 @@ export const PARTS: readonly Part[] = [
   tapeRecorder,
   skillGauge,
   stampPress,
+  diagramBoard,
   pallet,
   crate,
 ];
