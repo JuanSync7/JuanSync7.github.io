@@ -76,3 +76,44 @@ export const diagramBoard = definePart({
     });
   },
 });
+
+/** The diff board's face (x), its lowest and highest y, and the cursor's pivot height. */
+const [DX, D0, D1] = [0.03, 0.4, 1.12];
+const CY = 1.06;
+/** The two hunks: the bands of the board that are visible in the diff (y from, y to). */
+const HUNKS: [number, number][] = [[0.8, 0.95], [0.5, 0.62]]; // prettier-ignore
+
+export const citationBoard = definePart({
+  id: 'citation-board',
+  name: 'Diff board with a citation cursor',
+  depicts:
+    'A standing board, 76 by 72 cm on two posts, ruled with numbered lines, two raised bands for the changed hunks, and a 72 cm cursor bar that slides down the lines to the cited one',
+  labels: ['citation', 'diff', 'hunk', 'line number', 'file and line', 'cited line', 'line range', 'review comment', 'pull request', 'changed lines'], // prettier-ignore
+  category: 'record',
+  stands: 'floor',
+  front: 'x',
+  from: '2026-11-29-briefcheck',
+  box: () => [-0.2, 0, -0.4, 0.2, D1 + 0.01, 0.4],
+  foot: () => [-0.2, -0.4, 0.2, 0.4],
+  movers: () => [
+    { name: 'cursor', pivot: [DX, CY, 0], motions: ['moveY'], means: 'the cursor bar: moveY 0 at the top line, −0.2 on a cited line inside a hunk' }, // prettier-ignore
+  ],
+  hot: ['cursor'],
+  build(k, _p, o) {
+    k.object('body', () => {
+      for (const z of [-0.4, 0.3]) k.box(-0.2, 0, z, 0.2, 0.04, z + 0.1);
+      for (const z of [-0.36, 0.3]) k.box(-DX, 0.04, z, DX, D0, z + 0.06);
+      k.box(-DX, D0, -0.38, DX, D1, 0.38);
+      for (const [y0, y1] of HUNKS) k.box(DX, y0, -0.32, DX + 0.03, y1, 0.32);
+      for (let i = 0; i < 13; i++) {
+        const y = 0.44 + i * 0.05;
+        k.line([[DX + 0.001, y, -0.34], [DX + 0.001, y, -0.3]], 'soft'); // prettier-ignore
+        if (HUNKS.every(([y0, y1]) => y < y0 || y > y1)) k.line([[DX + 0.001, y, -0.28], [DX + 0.001, y, 0.3]], 'faint'); // prettier-ignore
+      }
+    });
+    const tier = toneOf(o, 'cursor');
+    k.moving('cursor', [DX, CY, 0], () => {
+      k.box(0, -0.03, -0.36, 0.07, 0.03, 0.36, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+    });
+  },
+});

@@ -6,4 +6,5 @@ export { default as r2026_11_22_rust_anything } from './2026-11-22-rust-anything
 export { default as r2026_11_23_skillevaluator } from './2026-11-23-skillevaluator';
 export { default as r2026_11_27_silicon_forge } from './2026-11-27-silicon-forge';
 export { default as r2026_11_28_open_diagram } from './2026-11-28-open-diagram';
+export { default as r2026_11_29_briefcheck } from './2026-11-29-briefcheck';
 export { default as r2026_12_09_garmr } from './2026-12-09-garmr';
