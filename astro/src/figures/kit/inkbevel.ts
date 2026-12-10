@@ -6,9 +6,13 @@
  *  along it, each the same length with a bare strip left on the lit side; and each stroke tapers where
  *  the pen lifts (R-INK-1 to 4). No jitter: the strokes of a face are evenly laid, as on the card.
  *
- *  Screen axes: x right, y down, z out of the page. The light is above, left and in front, so the top
- *  and left bevels of a raised box are bare and its bottom and right ones shaded; a sunken box turns
- *  the other way. Sizes are CSS pixels. */
+ *  The light is a key light: one point in the scene, above the page and up to the left of what it
+ *  lights. Each stroke takes its tone from how its face turns to the key from where the stroke is, and
+ *  from how far it is from the key, so a face darkens along its length away from the key, the far side
+ *  of a scene is darker than the near, and a shadow falls away from the key. Every box in one scene
+ *  (the panel and the keys on it) is lit by the same key.
+ *
+ *  Screen axes: x right, y down, z out of the page. Sizes are CSS pixels. */
 
 export interface Stroke {
   /** Path data of tapered strokes, all at one tone. */
@@ -26,8 +30,26 @@ export interface Bevel {
 
 type V2 = readonly [number, number];
 
-/** Toward the light: above (−y), left (−x) and in front (+z). */
-const LIGHT = norm([-0.45, -0.5, 0.74]);
+/** The scene a box is lit in: where the key light stands, in the scene's pixels (z out of the page), and
+ *  where the box's top-left corner is in the scene. */
+export interface Scene {
+  key: readonly [number, number, number];
+  at: V2;
+  /** The scene's own size, which sets how far its far corner is from the key. */
+  size: V2;
+}
+
+/** The key for a scene `w` by `h`: up and to the left of it, low enough that the bevels facing it
+ *  catch it fully (bare) and the ones facing away fall into shade. */
+export function keyFor(w: number, h: number): Scene['key'] {
+  const m = Math.max(w, h);
+  return [-0.3 * w, -0.5 * h, 0.8 * m];
+}
+
+/** How much darker a stroke grows from the key's side of a scene to its far corner. */
+const FALLOFF = 0.12;
+/** The fill light: it lifts the deepest shade so no face goes solid and its strokes still read. */
+const FILL = 0.78;
 const T_MIN = 0.15;
 /** The bevel slopes at 60 degrees from the face, so its shaded sides turn well away from the light. */
 const SLOPE = Math.PI / 3;
@@ -37,15 +59,31 @@ function norm(v: readonly number[]): readonly [number, number, number] {
   return [(v[0] ?? 0) / m, (v[1] ?? 0) / m, (v[2] ?? 0) / m];
 }
 
-/** A face's tone from its normal: a wrapped Lambert term, as the kernel's shade.tone. */
-export function tone(n: readonly number[]): number {
+/** A face's tone at point p (scene pixels, on the page) from its normal and the key: a wrapped Lambert
+ *  term, as the kernel's shade.tone, plus the falloff with distance from the key. */
+export function tone(n: readonly number[], p: V2, scene: Scene): number {
+  const [kx, ky, kz] = scene.key;
+  const l = norm([kx - p[0], ky - p[1], kz]);
   const u = norm(n);
-  const d = u[0] * LIGHT[0] + u[1] * LIGHT[1] + u[2] * LIGHT[2];
-  return Math.max(0, Math.min(1, 1 - (d + 0.5) / 1.5));
+  const d = u[0] * l[0] + u[1] * l[1] + u[2] * l[2];
+  const lambert = 1 - (d + 0.5) / 1.5;
+  return Math.max(0, Math.min(FILL, lambert + FALLOFF * reach(p, scene)));
 }
 
+/** How far a point is from the key, from 0 under it to 1 at the far corner of the scene. */
+function reach(p: V2, scene: Scene): number {
+  const [kx, ky] = scene.key;
+  const far = Math.hypot(Math.abs(kx) + scene.size[0], Math.abs(ky) + scene.size[1]);
+  return Math.min(1, Math.hypot(p[0] - kx, p[1] - ky) / far);
+}
+
+/** Screen pixels per kernel unit. The kernel's spacing is in world units, and the card on the lab is
+ *  shown at a little over half a pixel per unit, which is what makes its hatching read as shading; the
+ *  bevels are laid at the same density. */
+const PX_PER_UNIT = 0.5;
+
 /** Pixels between strokes at a tone, and a stroke's half-width at its root, as the kernel's. */
-const spacing = (t: number): number => 8.5 - 6.6 * t;
+const spacing = (t: number): number => (8.5 - 6.6 * t) * PX_PER_UNIT;
 const width = (t: number): number => 0.3 + 0.55 * t;
 
 const fmt = (p: V2): string => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
@@ -65,18 +103,22 @@ function taper(a: V2, b: V2, w: number): string {
   return `M${pts.map(fmt).join(' L')} Z`;
 }
 
-/** The strokes of one face at tone t, stepping evenly along it from one end to the other: `across(k)`
- *  gives, for k from 0 to 1 along the face, the point on the edge the face stands on (where each stroke
- *  starts, at its heaviest) and the point on its opposite edge. A quarter of each stroke's way stays
- *  bare at the far end, the lit side. */
-function face(t: number, length: number, across: (k: number) => [V2, V2]): string[] {
-  if (t < T_MIN || length <= 0) return [];
-  const step = spacing(t);
-  const n = Math.max(1, Math.round(length / step));
-  const out: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const [a, b] = across((i + 0.5) / n);
-    out.push(taper(a, [a[0] + (b[0] - a[0]) * 0.75, a[1] + (b[1] - a[1]) * 0.75], width(t)));
+/** The strokes of one face, stepping along it from one end to the other, each at the tone `toneAt(k)`
+ *  gives where it stands (k from 0 to 1 along the face) and the next one a tone's spacing further on.
+ *  `across(k)` gives the point on the edge the face stands on (where the stroke starts, at its
+ *  heaviest) and the point on its opposite edge. A quarter of each stroke's way stays bare at the far
+ *  end, the lit side. Returns each stroke with its tone. */
+function face(length: number, toneAt: (k: number) => number, across: (k: number) => [V2, V2]): [number, string][] {
+  const out: [number, string][] = [];
+  if (length <= 0) return out;
+  for (let u = spacing(toneAt(0)) / 2; u < length; ) {
+    const k = u / length;
+    const t = toneAt(k);
+    if (t >= T_MIN) {
+      const [a, b] = across(k);
+      out.push([t, taper(a, [a[0] + (b[0] - a[0]) * 0.75, a[1] + (b[1] - a[1]) * 0.75], width(t))]);
+    }
+    u += spacing(t);
   }
   return out;
 }
@@ -84,16 +126,19 @@ function face(t: number, length: number, across: (k: number) => [V2, V2]): strin
 const mix = (a: V2, b: V2, k: number): V2 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 
 /** The strokes of a box `w` by `h` with a bevel `b` wide, raised out of the page (or sunk into it),
- *  and for a raised box the shadow it casts `drop` pixels down and to the right. */
-export function inkBevel(w: number, h: number, b: number, sunk = false, drop = 0): Bevel {
+ *  lit by its scene's key, and for a raised box the shadow it casts `drop` pixels away from the key. */
+export function inkBevel(w: number, h: number, b: number, sunk = false, drop = 0, lit?: Scene): Bevel {
+  const scene: Scene = lit ?? { key: keyFor(w, h), at: [0, 0], size: [w, h] };
   const s = Math.sin(SLOPE) * (sunk ? -1 : 1);
   const c = Math.cos(SLOPE);
   const groups = new Map<number, string[]>();
-  const add = (t: number, ds: string[]): void => {
-    if (!ds.length) return;
-    const key = Math.round(t * 100) / 100;
-    groups.set(key, [...(groups.get(key) ?? []), ...ds]);
+  const add = (list: [number, string][]): void => {
+    for (const [t, d] of list) {
+      const key = Math.round(t * 20) / 20;
+      groups.set(key, [...(groups.get(key) ?? []), d]);
+    }
   };
+  const world = (p: V2): V2 => [p[0] + scene.at[0], p[1] + scene.at[1]];
   // Each face runs from its outer edge in to the bevel's crease; the mitres at the corners keep the
   // four faces apart. A raised face stands on the page at its outer edge, a sunken one on the floor at
   // its inner edge, so that is where its strokes start.
@@ -117,30 +162,41 @@ export function inkBevel(w: number, h: number, b: number, sunk = false, drop = 0
   ];
   normals.forEach((n, k) => {
     const [o0, o1, i0, i1] = [o[k]!, o[(k + 1) % 4]!, i[k]!, i[(k + 1) % 4]!];
-    const t = tone(n);
     const length = Math.hypot(o1[0] - o0[0], o1[1] - o0[1]);
     add(
-      t,
-      face(t, length, (f) => (sunk ? [mix(i0, i1, f), mix(o0, o1, f)] : [mix(o0, o1, f), mix(i0, i1, f)])),
+      face(
+        length,
+        (f) => tone(n, world(mix(o0, o1, f)), scene),
+        (f) => (sunk ? [mix(i0, i1, f), mix(o0, o1, f)] : [mix(o0, o1, f), mix(i0, i1, f)]),
+      ),
     );
   });
   if (!sunk && drop > 0) {
-    // The cast shadow: the box's outline moved down and right by `drop`, where the box does not cover it,
-    // hatched from the box's edge out along the light's way, darkest where it leaves the box.
-    const t = 0.62;
+    // The cast shadow: the box's outline moved `drop` pixels away from the key, where the box does not
+    // cover it, hatched from the box's edge out along the light's way, darkest where it leaves the box.
+    const mid = world([w / 2, h / 2]);
+    const away = norm([mid[0] - scene.key[0], mid[1] - scene.key[1], 0]);
+    const [dx, dy] = [away[0] * drop, away[1] * drop];
+    const ground = (p: V2): number => Math.min(FILL, 0.45 + FALLOFF * reach(world(p), scene));
     add(
-      t,
-      face(t, w, (f) => [
-        [w * f, h],
-        [w * f + drop, h + drop],
-      ]),
+      face(
+        w,
+        (f) => ground([w * f, h]),
+        (f) => [
+          [w * f, h],
+          [w * f + dx, h + dy],
+        ],
+      ),
     );
     add(
-      t,
-      face(t, h - drop, (f) => [
-        [w, drop + (h - drop) * f],
-        [w + drop, 2 * drop + (h - drop) * f],
-      ]),
+      face(
+        h,
+        (f) => ground([w, h * f]),
+        (f) => [
+          [w, h * f],
+          [w + dx, h * f + dy],
+        ],
+      ),
     );
   }
   const strokes = [...groups.entries()].sort(([a], [z]) => a - z).map(([t, ds]) => ({ tone: t, d: ds.join(' ') }));

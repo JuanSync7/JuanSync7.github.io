@@ -21,7 +21,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
   return (
-    <div className="pits-settings">
+    <div className="pits-settings" data-ink-scene>
       <InkBevel />
       <Stepper
         label="Players"

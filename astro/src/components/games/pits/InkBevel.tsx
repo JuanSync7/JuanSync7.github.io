@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { inkBevel, type Bevel } from '../../../figures/kit/inkbevel';
+import { inkBevel, keyFor, type Bevel } from '../../../figures/kit/inkbevel';
 
 /** The pen-and-ink bevel round the box it sits in: drawn to the box's size whenever it changes, raised
- *  (with the shadow it casts) or pressed in. Its sizes come from the box's CSS (`--ink-bevel`, `--ink-drop`),
- *  which takes them from the game tokens; its inks are the site's art inks. It hides from screen readers
- *  and never takes a click. */
+ *  (with the shadow it casts) or pressed in. It is lit by the key light of the scene it stands in, the
+ *  nearest element marked `data-ink-scene` (or the box itself), so every bevel in one scene shades from
+ *  the same light. Its sizes come from the box's CSS (`--ink-bevel`, `--ink-drop`), which takes them
+ *  from the game tokens; its inks are the site's art inks. It hides from screen readers and never takes
+ *  a click. */
 export default function InkBevel({ sunk = false }: { sunk?: boolean }) {
   const ref = useRef<SVGSVGElement | null>(null);
   const [art, setArt] = useState<{ w: number; h: number; bevel: Bevel } | null>(null);
@@ -15,8 +17,16 @@ export default function InkBevel({ sunk = false }: { sunk?: boolean }) {
     const draw = () => {
       const css = getComputedStyle(el);
       const px = (name: string) => Number.parseFloat(css.getPropertyValue(name)) || 0;
-      const { width: w, height: h } = el.getBoundingClientRect();
-      if (w > 0 && h > 0) setArt({ w, h, bevel: inkBevel(w, h, px('--ink-bevel'), sunk, sunk ? 0 : px('--ink-drop')) });
+      const box = el.getBoundingClientRect();
+      const room = (el.parentElement?.closest('[data-ink-scene]') ?? el).getBoundingClientRect();
+      const lit = {
+        key: keyFor(room.width, room.height),
+        at: [box.left - room.left, box.top - room.top] as const,
+        size: [room.width, room.height] as const,
+      };
+      const { width: w, height: h } = box;
+      if (w > 0 && h > 0)
+        setArt({ w, h, bevel: inkBevel(w, h, px('--ink-bevel'), sunk, sunk ? 0 : px('--ink-drop'), lit) });
     };
     draw();
     const watch = new ResizeObserver(draw);
