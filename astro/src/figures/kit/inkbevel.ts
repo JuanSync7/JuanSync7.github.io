@@ -1,3 +1,5 @@
+import { castShadow, poolOf } from './inkcast';
+
 /** A raised or sunken bevel drawn in pen and ink, for a box of any size: the four sloped faces round
  *  its edge, each hatched by the tone one light gives it, and, for a raised box, the shadow it casts
  *  on the page. The shading follows the pen-and-ink playbook's kernel (shade.py), as the graphics card
@@ -29,9 +31,11 @@ export interface Bevel {
   /** The box's outline, drawn heavier, and the crease where the bevel meets the face. */
   outline: string;
   crease: string;
+  /** Where the shade pools: the darkest corner, filled in deep ink, thinning out along its two edges. */
+  pool: string;
 }
 
-type V2 = readonly [number, number];
+export type V2 = readonly [number, number];
 
 /** The scene a box is lit in: where the key light stands, in the scene's pixels (z out of the page), and
  *  where the box's top-left corner is in the scene. */
@@ -50,14 +54,14 @@ export function keyFor(w: number, h: number): Scene['key'] {
 }
 
 /** How much darker a stroke grows from the key's side of a scene to its far corner. */
-const FALLOFF = 0.12;
+export const FALLOFF = 0.12;
 /** The fill light: it lifts the deepest shade so no face goes solid and its strokes still read. */
-const FILL = 0.78;
+export const FILL = 0.78;
 const T_MIN = 0.15;
 /** The bevel slopes at 60 degrees from the face, so its shaded sides turn well away from the light. */
 const SLOPE = Math.PI / 3;
 
-function norm(v: readonly number[]): readonly [number, number, number] {
+export function norm(v: readonly number[]): readonly [number, number, number] {
   const m = Math.hypot(...v) || 1;
   return [(v[0] ?? 0) / m, (v[1] ?? 0) / m, (v[2] ?? 0) / m];
 }
@@ -74,7 +78,7 @@ export function tone(n: readonly number[], p: V2, scene: Scene): number {
 }
 
 /** How far a point is from the key, from 0 under it to 1 at the far corner of the scene. */
-function reach(p: V2, scene: Scene): number {
+export function reach(p: V2, scene: Scene): number {
   const [kx, ky] = scene.key;
   const far = Math.hypot(Math.abs(kx) + scene.size[0], Math.abs(ky) + scene.size[1]);
   return Math.min(1, Math.hypot(p[0] - kx, p[1] - ky) / far);
@@ -86,13 +90,13 @@ function reach(p: V2, scene: Scene): number {
 const PX_PER_UNIT = 0.5;
 
 /** Pixels between strokes at a tone, and a stroke's half-width at its root, as the kernel's. */
-const spacing = (t: number): number => (8.5 - 6.6 * t) * PX_PER_UNIT;
-const width = (t: number): number => 0.3 + 0.55 * t;
+export const spacing = (t: number): number => (8.5 - 6.6 * t) * PX_PER_UNIT;
+export const width = (t: number): number => 0.3 + 0.55 * t;
 
-const fmt = (p: V2): string => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
+export const fmt = (p: V2): string => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
 
 /** One stroke from a to b, `w` wide at its root and narrowing to a third of that where the pen lifts. */
-function taper(a: V2, b: V2, w: number): string {
+export function taper(a: V2, b: V2, w: number): string {
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
   const len = Math.hypot(dx, dy) || 1;
   const [nx, ny] = [-dy / len, dx / len];
@@ -108,7 +112,7 @@ function taper(a: V2, b: V2, w: number): string {
 
 /** How much ink a stroke at tone t carries: none on a lit face, rising smoothly to full by mid tone, so
  *  a run of strokes lightens into the paper toward the key instead of stopping. */
-function inkAt(t: number): number {
+export function inkAt(t: number): number {
   const k = Math.max(0, Math.min(1, (t - T_MIN * 0.5) / 0.35));
   return k * k * (3 - 2 * k);
 }
@@ -120,7 +124,7 @@ const CROSS = 0.6;
 
 /** The widest the strokes of a face may open, as the spacing at this tone: lighter than that, strokes
  *  set further apart stop reading as shade, so the lit end fades by ink instead (inkAt). */
-const OPEN = 0.45;
+export const OPEN = 0.45;
 
 /** The strokes of one face, stepping along it from one end to the other. Each stroke takes the tone
  *  `toneAt(k)` gives where it stands (k from 0 to 1 along the face): in shade the tone tightens the
@@ -216,40 +220,14 @@ export function inkBevel(w: number, h: number, b: number, sunk = false, drop = 0
       ),
     );
   });
-  if (!sunk && drop > 0) {
-    // The cast shadow: the box's outline moved `drop` pixels away from the key, where the box does not
-    // cover it, hatched from the box's edge out along the light's way, darkest where it leaves the box.
-    const mid = world([w / 2, h / 2]);
-    const away = norm([mid[0] - scene.key[0], mid[1] - scene.key[1], 0]);
-    const [dx, dy] = [away[0] * drop, away[1] * drop];
-    const ground = (p: V2): number => Math.min(FILL, 0.45 + FALLOFF * reach(world(p), scene));
-    add(
-      face(
-        w,
-        (f) => ground([w * f, h]),
-        (f) => [
-          [w * f, h],
-          [w * f + dx, h + dy],
-        ],
-      ),
-    );
-    add(
-      face(
-        h,
-        (f) => ground([w, h * f]),
-        (f) => [
-          [w, h * f],
-          [w + dx, h * f + dy],
-        ],
-      ),
-    );
-  }
+  if (!sunk && drop > 0) add(castShadow(w, h, drop, scene));
   const strokes = [...groups.entries()].map(([key, ds]) => {
     const [t, ink] = key.split('|').map(Number);
     return { tone: t ?? 0, fade: ink ?? 1, d: ds.join(' ') };
   });
   const loop = (pts: readonly V2[]): string => `M${pts.map(fmt).join(' L')} Z`;
   return {
+    pool: poolOf(w, h, b, sunk),
     strokes,
     outline: loop([
       [0, 0],

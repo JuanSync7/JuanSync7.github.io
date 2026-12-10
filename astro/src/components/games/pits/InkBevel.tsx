@@ -47,6 +47,7 @@ export default function InkBevel({ sunk = false }: { sunk?: boolean }) {
           }}
         />
       ))}
+      {art && <path d={art.bevel.pool} className="ink-bevel-pool" />}
       {art && <path d={art.bevel.crease} className="ink-bevel-crease" />}
       {art && <path d={art.bevel.outline} className="ink-bevel-edge" />}
     </svg>

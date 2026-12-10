@@ -217,6 +217,10 @@
   );
 }
 
+.ink-bevel-pool {
+  fill: var(--pp-art-ink);
+}
+
 .ink-bevel-edge,
 .ink-bevel-crease {
   fill: none;
