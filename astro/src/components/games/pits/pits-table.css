@@ -49,6 +49,30 @@
   stroke-width: var(--pp-game-plant-faint);
 }
 
+/* The plant arrives in tone order, the faint ground lines first and the edges last, so it seems to
+   be drawn in. Opacity only, once, when the drawing mounts. */
+@media (prefers-reduced-motion: no-preference) {
+  .pits-plant-faint,
+  .pits-plant-soft,
+  .pits-plant-edge {
+    animation: pits-arrive var(--pp-game-plant-arrive) ease-out both;
+  }
+
+  .pits-plant-soft {
+    animation-delay: var(--pp-game-plant-arrive);
+  }
+
+  .pits-plant-edge {
+    animation-delay: calc(2 * var(--pp-game-plant-arrive));
+  }
+}
+
+@keyframes pits-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
 /* The fluid in a vessel, under the drawing's lines: the outline of the vessel clips a block that
    slides down inside it, so the level moves by transform alone. */
 .pits-fluid {
@@ -770,4 +794,38 @@
   .pits-gauge small {
     display: none;
   }
+}
+
+/* The waiting room's plant (PlantPreview): a tag over each reactor, a seat's name or "open", and
+   the shared reactors' letters. */
+.pits-preview {
+  margin: 0;
+}
+
+.pits-preview-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0 var(--hf-space-1);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  white-space: nowrap;
+}
+
+.pits-preview-tag[data-open] {
+  border-style: dashed;
+  color: var(--pp-ink-muted);
+}
+
+.pits-preview-tag[data-you] {
+  border-color: var(--pp-signal);
+  color: var(--pp-signal-text);
+}
+
+.pits-preview-tag[data-shared] {
+  border-color: var(--pp-ink-muted);
+  color: var(--pp-ink-muted);
 }

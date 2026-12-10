@@ -1,4 +1,4 @@
-import { hatch, pathOf, type Mark, type Poly, type Pt } from './geometry';
+import { hatch, pathOf, type Mark, type Move, type Poly, type Pt } from './geometry';
 
 /** The pieces the rulebook's drawings are made of, on a sheet 100 wide and 56 tall: a reactor
  *  with fluid in it, a card, an arrow, a clock and a blast. Words and numbers are not drawn:
@@ -12,6 +12,13 @@ export interface Label {
   hot?: boolean;
   /** A boxed reading, as a gauge shows it. */
   boxed?: boolean;
+  /** How it moves when the drawing plays: a card's rank slides with its card, a word comes in late. */
+  move?: Move;
+}
+
+/** The same marks or labels, moving as one when the drawing plays. */
+export function moving<T extends { move?: Move }>(items: readonly T[], move: Move): T[] {
+  return items.map((m) => ({ ...m, move }));
 }
 
 const r1 = (n: number): number => Math.round(n * 10) / 10;
@@ -29,8 +36,9 @@ const front = (cx: number, cy: number, rx: number, n = 14): Poly =>
   );
 
 /** A reactor standing on (cx, base): a glass vessel on a foot, with fluid up to `level` (0 to 1).
- *  `hot` draws its outline in the signal colour: the reactor a step is about. */
-export function reactor(cx: number, base: number, level: number, hot = false): Mark[] {
+ *  `hot` draws its outline in the signal colour: the reactor a step is about. Given `from`, the
+ *  fluid stood there before the step's card, and rises to `level` when the drawing plays. */
+export function reactor(cx: number, base: number, level: number, hot = false, from?: number): Mark[] {
   const [rx, tall] = [7, 13];
   const top = base - tall;
   const marks: Mark[] = [
@@ -41,9 +49,21 @@ export function reactor(cx: number, base: number, level: number, hot = false): M
   if (level > 0) {
     const y = base - tall * Math.min(1, level);
     const body: Poly = [...front(cx, base, rx - 0.6), ...[...front(cx, y, rx - 0.6)].reverse()];
+    const fill = Math.min(1, level);
+    const was = from === undefined ? undefined : Math.min(fill, Math.max(0, from));
     marks.push(
-      { d: pathOf(body), role: 'solid', accent: true },
-      { d: pathOf(oval(cx, y, rx - 0.6)), role: 'panel', accent: true },
+      {
+        d: pathOf(body),
+        role: 'solid',
+        accent: true,
+        ...(was !== undefined && { move: { kind: 'grow', from: was / fill } }),
+      },
+      {
+        d: pathOf(oval(cx, y, rx - 0.6)),
+        role: 'panel',
+        accent: true,
+        ...(was !== undefined && { move: { kind: 'rise', by: [0, r1(tall * (fill - was))] } }),
+      },
     );
   }
   return marks;

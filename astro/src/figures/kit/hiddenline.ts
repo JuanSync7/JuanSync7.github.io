@@ -3,6 +3,7 @@ import type { Sketch } from './drawing/monoline';
 import { SMALL } from './hiddenscenes';
 import type { Small } from './hiddenshared';
 import type { Frame } from './hiddenview';
+import { plantHidden } from './cards/plantscene';
 import { labRoom } from './labroom';
 import { LAB_FRAME } from './labshell';
 import { RADAR_SCENES } from './radar';
@@ -24,6 +25,8 @@ export interface HiddenScene {
    *  and the most (a wide screen at twice the pixels). The fewest set the depth-buffer margin the
    *  moving parts are checked by; the most set how finely the build hides lines. */
   px: readonly [number, number];
+  /** How far back its camera stands, for a scene too deep for the room's (hiddenview.ts CAMERA). */
+  dist?: number;
   /** How the scene moves at time t, when the scene says so itself (the small scenes). */
   move?: (d: Drawing, t: number) => void;
   /** Seconds of that motion to sweep: long enough to hold every cycle of it. */
@@ -50,4 +53,7 @@ export const HIDDEN: Record<string, HiddenScene> = {
   ...cards(RADAR_SCENES, 'radar-scene'),
   // The lab hero (figures/lab-room.ts): 28,000 line segments. It moves in its figure, not here.
   'lab-room': { build: labRoom, frame: LAB_FRAME, figure: 'lab-room', plates: false, px: [700, 3000] },
+  // Meltdown's plant (figures/meltdown-plant.ts) at a four-player table with two shared reactors.
+  // The game bakes every other table through the same checks (kit/cards/plantbake.ts).
+  'meltdown-plant': plantHidden(4, 2),
 };

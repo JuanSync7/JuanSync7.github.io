@@ -1,4 +1,5 @@
 import type { Sketch, V3 } from '../drawing/monoline';
+import type { Frame } from '../hiddenview';
 
 /** The plant's site plan: the radii everything stands on, and the pipe every feed is made of. */
 
@@ -26,6 +27,12 @@ export function siteFor(shared: number): Site {
   };
 }
 
+/** The box every layout of the plant stands in, the power line and the woods included, and how far
+ *  back the camera stands to hold it: the site is twice as deep as the lab the hidden-line camera is
+ *  set for (hiddenview.ts CAMERA). */
+export const PLANT_FRAME: Frame = [-38, -1, -54, 54, 13, 46];
+export const PLANT_DIST = 80;
+
 export const rad = (deg: number): number => (deg * Math.PI) / 180;
 export const polar = (r: number, deg: number, y = 0): V3 => [r * Math.cos(rad(deg)), y, r * Math.sin(rad(deg))];
 /** The view looks from the +x +z corner, so that corner is the bottom of the picture. */
@@ -50,4 +57,21 @@ export function pipe(k: Sketch, from: V3, to: V3, r: number = PIPE.r): void {
       { tier: 'soft', sharp: true },
     ),
   );
+}
+
+/** The concrete sleepers a pipe rests on, square across it, every `every` metres and none within
+ *  `clear` of either end: a pipe at the plant never floats (the hidden-line look, question 6). */
+export function sleepers(k: Sketch, from: V3, to: V3, r: number = PIPE.r, every = 2.8, clear = 1): void {
+  const [dx, dz] = [to[0] - from[0], to[2] - from[2]];
+  const len = Math.hypot(dx, dz);
+  const n = Math.floor((len - 2 * clear) / every);
+  if (n < 0) return;
+  const turn = -Math.atan2(dz, dx);
+  const first = (len - n * every) / 2;
+  for (let i = 0; i <= n; i++) {
+    const t = (first + i * every) / len;
+    k.at([from[0] + dx * t, 0, from[2] + dz * t], turn, () =>
+      k.box(-0.16, 0, -(r + 0.22), 0.16, PIPE.y - r, r + 0.22, { tier: 'faint' }),
+    );
+  }
 }

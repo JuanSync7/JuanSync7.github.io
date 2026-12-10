@@ -1,6 +1,8 @@
 import { minDecks } from '../../../lib/games/pits/deck';
 import TimerSetting from './TimerSetting';
-import { LIMITS, type EndMode, type Settings, type ShoeMode } from '../../../lib/games/pits/types';
+import { LIMITS, type BotLevel, type ChainCost, type EndMode, type Settings, type ShoeMode } from '../../../lib/games/pits/types';
+import Stepper from './SettingStepper';
+import Pick from './SettingPick';
 
 interface Props {
   settings: Settings;
@@ -9,76 +11,11 @@ interface Props {
   onChange?: (next: Settings) => void;
 }
 
-interface StepProps {
-  label: string;
-  value: number;
-  range: readonly [number, number];
-  onChange?: (v: number) => void;
-}
-
-function Stepper({ label, value, range: [lo, hi], onChange }: StepProps) {
-  return (
-    <div className="pits-setting">
-      <span>{label}</span>
-      <div className="pits-stepper">
-        {onChange && (
-          <button
-            type="button"
-            onClick={() => onChange(value - 1)}
-            disabled={value <= lo}
-            aria-label={`Fewer ${label.toLowerCase()}`}
-          >
-            −
-          </button>
-        )}
-        <output>{value}</output>
-        {onChange && (
-          <button
-            type="button"
-            onClick={() => onChange(value + 1)}
-            disabled={value >= hi}
-            aria-label={`More ${label.toLowerCase()}`}
-          >
-            +
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
-
-interface PickProps<T extends string> {
-  label: string;
-  value: T;
-  options: readonly { value: T; label: string }[];
-  onChange?: (v: T) => void;
-}
-
-function Pick<T extends string>({ label, value, options, onChange }: PickProps<T>) {
-  return (
-    <div className="pits-setting">
-      <span>{label}</span>
-      <div className="pits-pick" role="group" aria-label={label}>
-        {options.map((o) => (
-          <button
-            key={o.value}
-            type="button"
-            aria-pressed={o.value === value}
-            disabled={!onChange}
-            onClick={() => onChange?.(o.value)}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const CARDS = { short: ' left', long: 'cards left to draw', zero: 'Random' } as const;
 
 /** The host's rules for the room: seats, lives, decks, shared reactors, how the shoe reshuffles and
- *  where its cut card sits, aces, the ending and the two clocks. */
+ *  where its cut card sits, aces, the ending, how well the bots play, what a chain reaction costs,
+ *  whether the table shows each card played, and the two clocks. Every setting has an "i". */
 export default function SettingsForm({ settings, seated, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
@@ -86,25 +23,30 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
     <div className="pits-settings">
       <Stepper
         label="Players"
+        info="players"
         value={settings.maxPlayers}
         range={[Math.max(LIMITS.players[0], seated), LIMITS.players[1]]}
         onChange={set && ((v) => set({ maxPlayers: v }))}
       />
-      <Stepper label="Lives" value={settings.lives} range={LIMITS.lives} onChange={set && ((v) => set({ lives: v }))} />
+      <Stepper label="Lives"
+        info="lives" value={settings.lives} range={LIMITS.lives} onChange={set && ((v) => set({ lives: v }))} />
       <Stepper
         label="Decks"
+        info="decks"
         value={settings.decks}
         range={[floor, LIMITS.decks[1]]}
         onChange={set && ((v) => set({ decks: v }))}
       />
       <Stepper
         label="Shared reactors"
+        info="shared"
         value={settings.shared}
         range={LIMITS.shared}
         onChange={set && ((v) => set({ shared: v }))}
       />
       <Pick<ShoeMode>
         label="Reshuffle"
+        info="shoe"
         value={settings.shoe}
         options={[
           { value: 'empty', label: 'When the deck runs out' },
@@ -115,6 +57,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
       {settings.shoe === 'cut' && (
         <TimerSetting
           label="Cut card"
+        info="cut"
           value={settings.cutAt}
           presets={LIMITS.cuts}
           range={LIMITS.cutRange}
@@ -124,6 +67,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
       )}
       <Pick
         label="Aces"
+        info="aces"
         value={settings.aceHigh ? 'high' : 'low'}
         options={[
           { value: 'high', label: '1 or 11' },
@@ -133,6 +77,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
       />
       <Pick<EndMode>
         label="Round ends"
+        info="end"
         value={settings.end}
         options={[
           { value: 'first-out', label: 'First player out' },
@@ -140,8 +85,41 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         ]}
         onChange={set && ((v) => set({ end: v }))}
       />
+      <Pick<BotLevel>
+        label="Bots"
+        info="bots"
+        value={settings.botLevel}
+        options={[
+          { value: 'easy', label: 'Easy' },
+          { value: 'medium', label: 'Medium' },
+          { value: 'hard', label: 'Hard' },
+          { value: 'impossible', label: 'Impossible' },
+        ]}
+        onChange={set && ((v) => set({ botLevel: v }))}
+      />
+      <Pick<ChainCost>
+        label="Chain reaction"
+        info="chain"
+        value={settings.chainCost}
+        options={[
+          { value: 'one', label: 'Costs one life' },
+          { value: 'each', label: 'A life per meltdown' },
+        ]}
+        onChange={set && ((v) => set({ chainCost: v }))}
+      />
+      <Pick
+        label="Play-by-play"
+        info="playByPlay"
+        value={settings.playByPlay ? 'on' : 'off'}
+        options={[
+          { value: 'on', label: 'Shown' },
+          { value: 'off', label: 'Hidden' },
+        ]}
+        onChange={set && ((v) => set({ playByPlay: v === 'on' }))}
+      />
       <TimerSetting
         label="Turn timer"
+        info="turn"
         value={settings.turnSeconds}
         presets={LIMITS.timers}
         range={LIMITS.timerRange}
@@ -149,6 +127,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
       />
       <TimerSetting
         label="Time to react"
+        info="react"
         value={settings.reactSeconds}
         presets={LIMITS.reactions}
         range={LIMITS.reactRange}
@@ -160,7 +139,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
           ? 'Cleared cards only come back when the draw pile is empty.'
           : settings.cutAt
             ? `The shoe reshuffles when ${settings.cutAt} cards are left to draw (or half the pile, if that is fewer).`
-            : 'The cut card sits somewhere in the last 15 to 30% of the pile, so nobody can count to the end.'}
+            : 'The shoe reshuffles at a hidden cut card in the last 15 to 30% of the pile.'}
         {' Every reshuffle takes all the cleared cards and the rest of the pile and shuffles them together.'}
         {settings.turnSeconds
           ? ` When a player's ${settings.turnSeconds} seconds run out, the table plays a random card for them.`

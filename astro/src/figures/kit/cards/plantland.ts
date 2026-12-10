@@ -1,11 +1,11 @@
 import type { Sketch, V3 } from '../drawing/monoline';
+import { carPark, GATE, road } from './plantgate';
+
+export { GATE } from './plantgate';
 
 /** The land round the plant, outside its fence: the road in with its gatehouse and barrier, the
  *  car park, the trees that screen the site, and the pylons that carry its power away. All of it
  *  stands toward or away from the viewer, so the picture grows taller and never wider. */
-
-/** Where the road meets the fence: the fence leaves a gap for it here. */
-export const GATE = { z: 15, half: 1.1 } as const;
 
 /** A tree, drawn about its foot as a moving part: the game sways it in the breeze. */
 function tree(k: Sketch, name: string, at: V3, s: number): void {
@@ -78,61 +78,9 @@ export function landWalks(fence: number): V3[][] {
   ];
 }
 
-/** The road runs out along +x from the gate, so it draws down and to the right as isometric roads do. */
-function road(k: Sketch, from: number): void {
-  const [near, far] = [GATE.z - GATE.half, GATE.z + GATE.half];
-  for (const z of [near, far])
-    k.line(
-      [
-        [from, 0.02, z],
-        [52, 0.02, z],
-      ],
-      'soft',
-    );
-  for (let x = from + 1; x < 51; x += 2.4)
-    k.line(
-      [
-        [x, 0.02, GATE.z],
-        [x + 1.1, 0.02, GATE.z],
-      ],
-      'faint',
-    );
-  k.object('gatehouse', () => {
-    k.box(from + 3, 0, near - 2.6, from + 5.4, 2.1, near - 0.5);
-    k.box(from + 2.7, 2.1, near - 2.9, from + 5.7, 2.35, near - 0.2);
-    k.rect('z', near - 0.49, from + 3.4, 0.9, from + 5, 1.7, 'faint');
-    k.cyl(from + 4.2, 0, near - 0.25, 0.1, 1.1, { n: 6, tier: 'soft' });
-  });
-  k.line(
-    [
-      [from + 4.2, 1.1, near - 0.25],
-      [from + 4.2, 1.1, far],
-    ],
-    'edge',
-  );
-}
-
-function carPark(k: Sketch, x: number, z: number): void {
-  k.object('carpark', () => {
-    k.box(x, 0, z, x + 9.6, 0.1, z + 5.4, { tier: 'soft' });
-    for (let i = 0; i <= 6; i++)
-      k.line(
-        [
-          [x + i * 1.6, 0.11, z + 0.3],
-          [x + i * 1.6, 0.11, z + 2.3],
-        ],
-        'faint',
-      );
-    for (const i of [0, 1, 3, 4]) {
-      const cx = x + 0.8 + i * 1.6;
-      k.box(cx - 0.5, 0.1, z + 0.5, cx + 0.5, 0.55, z + 2.1);
-      k.box(cx - 0.42, 0.55, z + 0.85, cx + 0.42, 0.9, z + 1.75, { tier: 'soft' });
-    }
-  });
-}
-
-/** Everything outside the fence. `fence` is the fence's radius. */
-export function plantLand(k: Sketch, fence: number): void {
+/** Everything outside the fence. `fence` is the fence's radius; `gantry`, the tops of the
+ *  switchyard gantry's posts the line's wires land on (left, middle, right), when it stands. */
+export function plantLand(k: Sketch, fence: number, gantry: V3[] | null = null): void {
   const from = Math.sqrt(fence * fence - GATE.z * GATE.z) - 1.5;
   road(k, from);
   carPark(k, from + 8, GATE.z + GATE.half + 1.2);
@@ -162,7 +110,21 @@ export function plantLand(k: Sketch, fence: number): void {
     [ARM.half, ARM.y],
     [0, ARM.top],
   ] as const) {
+    // From the gantry, the wire sags a little to the first pylon.
+    const land = gantry?.[dx < 0 ? 0 : dx > 0 ? 2 : 1];
+    const first = line[0];
     const wire: V3[] = [];
+    if (land && first) {
+      wire.push(land);
+      for (const t of [0.33, 0.66]) {
+        const p: V3 = [
+          land[0] + (first[0] + dx - land[0]) * t,
+          land[1] + (y - land[1]) * t - 0.6 * t * (1 - t),
+          land[2] + (first[2] - land[2]) * t,
+        ];
+        wire.push(p);
+      }
+    }
     line.forEach(([x, , z], i) => {
       const next = line[i + 1];
       wire.push([x + dx, y, z]);

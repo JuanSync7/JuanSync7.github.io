@@ -1,10 +1,11 @@
 import type { Sketch, V3 } from '../drawing/monoline';
 import { GATE, landWalks, lanes, plantLand } from './plantland';
-import { FRONT, pipe, PIPE, polar, rad, siteFor } from './plantsite';
+import type { HiddenScene } from '../hiddenline';
+import { FRONT, pipe, PIPE, PLANT_DIST, PLANT_FRAME, polar, rad, siteFor, sleepers } from './plantsite';
 import { drainRoute, WASTE_ROOM, wasteYard, type WastePoints } from './plantwaste';
 import { feedValve, MAST_TOP } from './plantcore';
 import { see } from './plantsee';
-import { controlRoom, CORE, DECK, fuelStore, reactor } from './plantparts';
+import { controlRoom, CORE, DECK, fuelStore, reactor, switchyard } from './plantparts';
 import { flange, scenery } from './plantscenery';
 
 /** The plant for a number of players and of shared reactors: where everything stands, and the
@@ -50,7 +51,7 @@ const STUB = 0.6;
 function plot(k: Sketch, name: string, at: V3, deg: number, shared: boolean): V3 {
   const out = shared ? 1 : -1;
   k.at(at, -rad(deg), () => {
-    reactor(k, name, [0, 0, 0], shared);
+    reactor(k, name, [0, 0, 0], shared, FRONT - deg);
     k.object(name, () => {
       pipe(k, [out * (CORE.footR - 0.05), 0, 0], [out * (CORE.footR + STUB), 0, 0]);
       feedValve(k, out, CORE.footR + STUB / 2, PIPE);
@@ -110,7 +111,6 @@ export function plantScene(k: Sketch, players: number, sharedCount = 2): PlantPo
     for (let d = 0; d < 360; d += 9)
       if (Math.abs(d - gate) > 3) k.cyl(...polar(SITE.fence, d), 0.09, 1.3, { tier: 'soft', n: 6 });
   });
-  plantLand(k, SITE.fence);
   for (const y of [0.7, 1.3]) k.circle([0, y, 0], SITE.fence, 'y', 'faint', 72);
 
   const control: V3 = [-7.4, 0, -7.4];
@@ -142,6 +142,24 @@ export function plantScene(k: Sketch, players: number, sharedCount = 2): PlantPo
   const wasteAt = polar(SITE.scenery - 1.8, FRONT);
   const waste = wasteYard(k, wasteAt);
   taken.push([wasteAt[0] - WASTE_ROOM, wasteAt[2] - WASTE_ROOM, wasteAt[0] + WASTE_ROOM, wasteAt[2] + WASTE_ROOM]);
+  // The switchyard stands at the back, where the line comes in, on the first ground free of the
+  // reactors near the pylons; the line's wires land on its gantry.
+  const yardGround = [-1.4, -2.8, 3.6, 2.8] as const;
+  let gantry: V3[] | null = null;
+  for (const deg of [244, 236, 252, 228, 260, 220, 268]) {
+    const at = polar(SITE.scenery, deg);
+    const g: [number, number, number, number] = [
+      at[0] + yardGround[0],
+      at[2] + yardGround[1],
+      at[0] + yardGround[2],
+      at[2] + yardGround[3],
+    ];
+    if (taken.some((t) => t[0] < g[2] && g[0] < t[2] && t[1] < g[3] && g[1] < t[3])) continue;
+    gantry = switchyard(k, 'switchyard', at);
+    taken.push(g);
+    break;
+  }
+  plantLand(k, SITE.fence, gantry);
   const built = scenery(k, SITE, degs, turn * step, taken, plots);
 
   // One system: a ring main, a feed from every reactor and every building on the water, and lines
@@ -155,13 +173,23 @@ export function plantScene(k: Sketch, players: number, sharedCount = 2): PlantPo
   const storeEdge = storeWall + 0.55;
   k.object('store', () => {
     pipe(k, polar(storeWall - 0.3, FRONT), polar(storeEdge, FRONT));
-    flange(k, storeWall + 0.04, FRONT);
+    // The wall meets the pipe aslant, so the flange stands off it by its own lean.
+    flange(k, storeWall + (PIPE.r + 0.08) * Math.abs(Math.tan(rad(FRONT))) + 0.04, FRONT);
   });
   runs.push([polar(SITE.main - 0.3, FRONT), polar(storeEdge, FRONT)]);
   runs.push([polar(SITE.main + 0.3, FRONT), polar(waste.inlet, FRONT)]);
   k.object('pipes', () => {
-    for (let d = 0; d < 360; d += 6) pipe(k, polar(SITE.main, d), polar(SITE.main, d + 6), 0.34);
-    for (const [from, to] of runs) pipe(k, from, to);
+    // The main is straight runs joined by flanges, as plant pipework is built: one run every 15
+    // degrees, a flange at each joint, square to the pipe. Each run rests on a sleeper at its middle.
+    for (let d = 0; d < 360; d += 15) {
+      pipe(k, polar(SITE.main, d), polar(SITE.main, d + 15), 0.34);
+      k.at(polar(SITE.main, d, PIPE.y), -rad(d + 90), () => k.circle([0, 0, 0], 0.46, 'x', 'soft', 16));
+      sleepers(k, polar(SITE.main, d + 7), polar(SITE.main, d + 8), 0.34, 1, 0);
+    }
+    for (const [from, to] of runs) {
+      pipe(k, from, to);
+      sleepers(k, from, to);
+    }
     // A tee where each feed meets the main, on its top.
     for (const deg of [...degs, ...middle, ...built.degs, FRONT])
       k.circle(polar(SITE.main, deg, 0.85), 0.42, 'y', 'soft', 12);
@@ -189,5 +217,22 @@ export function plantScene(k: Sketch, players: number, sharedCount = 2): PlantPo
     beacon,
     lanes: lanes(SITE.fence),
     walks,
+  };
+}
+
+/** The plant for a table of `players` and `shared` shared reactors, as a hidden-line scene: the build
+ *  ships every layout through the hidden-line checks (kit/hiddenship.ts), and the bench shows the
+ *  four-player one (kit/hiddenline.ts). `got` receives the places the game hangs its parts on. */
+export function plantHidden(players: number, shared: number, got?: (p: PlantPoints) => void): HiddenScene {
+  return {
+    build: (k) => {
+      const points = plantScene(k, players, shared);
+      got?.(points);
+    },
+    frame: PLANT_FRAME,
+    dist: PLANT_DIST,
+    figure: 'meltdown-plant',
+    plates: false,
+    px: [380, 2600],
   };
 }

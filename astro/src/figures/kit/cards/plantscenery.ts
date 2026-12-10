@@ -1,5 +1,5 @@
 import type { Sketch, V3 } from '../drawing/monoline';
-import { coolingPond, coolingTower, office, silos, switchyard } from './plantparts';
+import { basinOf, coolingPond, coolingTower, mouthOf, office, silos } from './plantyard';
 import { pipe, polar, PIPE, rad, type Site } from './plantsite';
 
 /** The buildings between the players' reactors, and the feed that joins each one on the plant's
@@ -21,38 +21,38 @@ interface Piece {
   inlets: readonly Solid[];
   mouth?: number;
 }
-/** A tower's shell at the height of a feed, for a tower of scale `s`. */
-const shell = (s: number): Solid => ({ round: [0, 0, (2.6 - (0.45 * PIPE.y) / 1.8) * s] });
+/** A tower's basin wall, which its feed enters, for a tower of scale `s`. */
+const shell = (s: number): Solid => ({ round: [0, 0, basinOf(s)] });
 const SCENERY: readonly Piece[] = [
   {
     make: (k, n, at, yaw) => coolingTower(k, n, at, 1, yaw),
-    ground: [-2.6, -2.6, 2.6, 2.6],
+    ground: [-3, -3, 3, 3],
     inlets: [shell(1)],
-    mouth: 6.2,
+    mouth: mouthOf(1),
   },
   {
     make: (k, n, at) => coolingPond(k, n, at),
-    ground: [-4.2, -2, 2.6, 2],
-    inlets: [{ box: [-4.2, -0.8, -2.8, 0.8] }, { box: [-2.6, -2, 2.6, 2] }],
+    ground: [-4.4, -2.1, 2.6, 2.1],
+    inlets: [{ box: [-4.3, -0.9, -2.8, 0.9] }, { box: [-2.6, -2, 2.6, 2] }],
   },
   {
-    make: (k, n, at, yaw) => silos(k, n, at, 3, yaw),
-    ground: [-1.1, -3.6, 1.1, 3.6],
+    make: (k, n, at, yaw) => silos(k, n, at, 3, yaw, 4.6),
+    ground: [-1.3, -3.7, 1.3, 3.7],
     inlets: [-2.5, 0, 2.5].map((z) => ({ round: [0, z, 1.05] })),
   },
-  { make: (k, n, at) => switchyard(k, n, at), ground: [-0.5, -2, 3.1, 2], inlets: [] },
-  { make: (k, n, at) => office(k, n, at), ground: [-1.5, -1.8, 1.5, 1.8], inlets: [] },
+  { make: (k, n, at) => office(k, n, at, 3), ground: [-1.5, -1.8, 1.5, 2.7], inlets: [] },
   {
-    make: (k, n, at, yaw) => coolingTower(k, n, at, 0.8, yaw),
-    ground: [-2.1, -2.1, 2.1, 2.1],
-    inlets: [shell(0.8)],
-    mouth: 6.2 * 0.8,
+    make: (k, n, at, yaw) => coolingTower(k, n, at, 0.78, yaw),
+    ground: [-2.4, -2.4, 2.4, 2.4],
+    inlets: [shell(0.78)],
+    mouth: mouthOf(0.78),
   },
   {
-    make: (k, n, at, yaw) => silos(k, n, at, 2, yaw),
-    ground: [-1.1, -2.4, 1.1, 2.4],
+    make: (k, n, at, yaw) => silos(k, n, at, 2, yaw, 3.6),
+    ground: [-1.3, -2.5, 1.3, 2.5],
     inlets: [-1.25, 1.25].map((z) => ({ round: [0, z, 1.05] })),
   },
+  { make: (k, n, at) => office(k, n, at, 2), ground: [-1.5, -1.8, 1.5, 2.7], inlets: [] },
 ];
 
 const groundAt = (at: V3, g: Ground, room = 0.35): Ground => [
@@ -78,6 +78,21 @@ function wallOf(s: Solid): number {
   const enter = (u: number, lo: number, hi: number): number =>
     Math.abs(u) < 1e-9 ? -Infinity : Math.min(lo / u, hi / u);
   return Math.max(enter(ux, s.box[0], s.box[2]), enter(uz, s.box[1], s.box[3]));
+}
+/** How far a feed's flange leans off the wall it enters, per metre of the flange's radius: the
+ *  tangent of the angle between the pipe and the wall's face. A feed aims at a round solid's middle,
+ *  so it meets it square. */
+function leanOf(s: Solid): number {
+  if ('round' in s) return 0;
+  const [cx, cz] = middleOf(s);
+  const d = Math.hypot(cx, cz);
+  const [ux, uz] = [cx / d, cz / d];
+  const enter = (u: number, lo: number, hi: number): number =>
+    Math.abs(u) < 1e-9 ? -Infinity : Math.min(lo / u, hi / u);
+  // The face the feed enters is the one wallOf finds: the later of the two slabs it crosses.
+  const xFace = enter(ux, s.box[0], s.box[2]) >= enter(uz, s.box[1], s.box[3]);
+  const [along, across] = xFace ? [Math.abs(ux), Math.abs(uz)] : [Math.abs(uz), Math.abs(ux)];
+  return across / Math.max(along, 1e-9);
 }
 /** Whether a point on the ground stands in (or within a pipe's width of) a solid. A round solid is
  *  given the corners of the box the clash check draws round it. */
@@ -122,12 +137,22 @@ export function scenery(
   let built = 0;
   for (const deg of seatDegs) {
     for (const share of [0.5, 0.28, 0.72, 0.39, 0.61]) {
-      const at = polar(SITE.scenery, deg + gap * share);
       for (let tries = 0; tries < SCENERY.length; tries++) {
         const piece = SCENERY[(next + tries) % SCENERY.length];
         if (!piece) continue;
+        // A big piece steps in from the scenery ring until it clears the fence with room to walk:
+        // a cooling tower is what makes the site read as a power station, so it is never the piece
+        // the fence leaves out.
+        const fit = [0, 1, 2, 3]
+          .map((pull) => polar(SITE.scenery - pull, deg + gap * share))
+          .find((p) => {
+            const g = groundAt(p, piece.ground);
+            const corners = [g[0], g[2]].flatMap((gx) => [g[1], g[3]].map((gz) => Math.hypot(gx, gz)));
+            return Math.max(...corners) <= SITE.fence - 0.8 && !taken.some((t) => overlap(t, g));
+          });
+        if (!fit) continue;
+        const at = fit;
         const ground = groundAt(at, piece.ground);
-        if (taken.some((t) => overlap(t, ground))) continue;
         const feed = feedOf(piece, at, SITE.main, clear);
         if (piece.inlets.length && !feed) continue;
         const name = `scenery-${built++}`;
@@ -138,7 +163,8 @@ export function scenery(
           // The last stretch, just inside the wall, is the building's own, with its flange.
           k.object(name, () => {
             pipe(k, polar(feed.wall + 0.3, feed.deg), polar(feed.wall - 0.9, feed.deg));
-            flange(k, feed.wall - 0.04, feed.deg);
+            // A wall the pipe meets aslant: the flange stands off it by its own lean, within the stub.
+            flange(k, feed.wall - 0.04 - Math.min(0.8, (PIPE.r + 0.08) * feed.lean), feed.deg);
           });
           out.runs.push([polar(feed.wall - 0.9, feed.deg), polar(SITE.main + 0.3, feed.deg)]);
           out.degs.push(feed.deg);
@@ -158,7 +184,7 @@ function feedOf(
   at: V3,
   main: number,
   clear: (deg: number, wall: number) => boolean,
-): { deg: number; wall: number } | null {
+): { deg: number; wall: number; lean: number } | null {
   const solids = piece.inlets.map((s) => placed(s, at));
   const options = solids
     .map((s) => {
@@ -173,7 +199,7 @@ function feedOf(
       const [x, , z] = polar(r, o.deg);
       if (others.some((s) => near(s, x, z))) free = false;
     }
-    if (free) return { deg: o.deg, wall: o.wall };
+    if (free) return { deg: o.deg, wall: o.wall, lean: leanOf(o.s) };
   }
   return null;
 }

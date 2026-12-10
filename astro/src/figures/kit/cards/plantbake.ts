@@ -1,10 +1,11 @@
-import { bake, type Baked } from '../drawing/monodraw';
-import { Sketch, type V3 } from '../drawing/monoline';
+import type { Baked } from '../drawing/monodraw';
+import type { V3 } from '../drawing/monoline';
+import { shipScene } from '../hiddenship';
 import { CORE, DECK } from './plantparts';
 import { MAST_TOP } from './plantcore';
-import { plantScene } from './plantscene';
+import { plantHidden, type PlantPoints } from './plantscene';
 import { PIPE } from './plantsite';
-import { binPlates, DIR, hidden, see, seen } from './plantsee';
+import { binPlates, hidden, see, seen } from './plantsee';
 import type { CoreSpot, PlantSheet, Pt, TreeSheet, Weight } from './plantsheet';
 
 /** The plant, worked out once at the site's build: the 3D model seen from the one isometric
@@ -36,28 +37,41 @@ function plates(b: Baked): Float32Array {
 }
 
 export function bakePlant(players: number, shared = 2): PlantSheet {
-  const k = new Sketch();
-  const points = plantScene(k, players, shared);
-  const clashes = k.clashes();
-  if (clashes.length)
-    throw new Error(`plant for ${players} and ${shared} shared: parts stand inside each other: ${clashes.join(', ')}`);
-  const baked = bake(k, DIR.clone().negate());
+  // Built and checked as every hidden-line scene is (kit/hiddenship.ts): clashes, cables, the frame,
+  // lines a plate would show through, sunk details. Its still lines come back with every stretch a
+  // still plate hides already removed, cut finely enough for the widest screen.
+  const got: { points?: PlantPoints } = {};
+  const { baked, findings } = shipScene(
+    plantHidden(players, shared, (p) => {
+      got.points = p;
+    }),
+  );
+  if (findings.length) throw new Error(`plant for ${players} and ${shared} shared:\n  ${findings.join('\n  ')}`);
+  const { points } = got;
+  if (!points) throw new Error(`plant for ${players} and ${shared} shared: the scene gave no points`);
   const bins = binPlates(plates(baked));
+  // The trees move, so the still drawing's cull does not judge them: they, and any still line a
+  // tree stands in front of, are cut against the plates as they stand.
+  const treeBins = binPlates(plates({ ...baked, root: { ...baked.root, fill: {} } }));
 
   // Cut every line to the stretches nothing stands in front of: the still drawing, then each tree.
-  const cut = (lines: Partial<Record<Weight, Float32Array>>, by: V3 = [0, 0, 0]): Record<Weight, Seg[]> => {
+  const cut = (
+    lines: Partial<Record<Weight, Float32Array>>,
+    by: V3 = [0, 0, 0],
+    against: Map<string, number[][]> = bins,
+  ): Record<Weight, Seg[]> => {
     const out: Record<Weight, Seg[]> = { edge: [], soft: [], faint: [] };
     for (const tier of WEIGHTS) {
       const segs = lines[tier];
       for (let i = 0; segs && i + 5 < segs.length; i += 6) {
         const a = see((segs[i] ?? 0) + by[0], (segs[i + 1] ?? 0) + by[1], (segs[i + 2] ?? 0) + by[2]);
         const b = see((segs[i + 3] ?? 0) + by[0], (segs[i + 4] ?? 0) + by[1], (segs[i + 5] ?? 0) + by[2]);
-        out[tier].push(...(seen(bins, a, b) as Seg[]));
+        out[tier].push(...(seen(against, a, b) as Seg[]));
       }
     }
     return out;
   };
-  const still = cut(baked.root.line);
+  const still = cut(baked.root.line, [0, 0, 0], treeBins);
   const trees = baked.lives.map((l) => ({ pivot: l.pivot, segs: cut(l.layer.line, l.pivot) }));
   let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
   for (const set of [still, ...trees.map((t) => t.segs)])

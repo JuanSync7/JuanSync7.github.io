@@ -46,6 +46,11 @@ export interface Player {
 
 export type EndMode = 'first-out' | 'last-standing';
 export type ShoeMode = 'empty' | 'cut';
+/** How well the bots at a table play (bot.ts). */
+export type BotLevel = 'easy' | 'medium' | 'hard' | 'impossible';
+export const BOT_LEVELS: readonly BotLevel[] = ['easy', 'medium', 'hard', 'impossible'];
+/** `one`: a chain reaction costs one life. `each`: it costs a life for every meltdown in it. */
+export type ChainCost = 'one' | 'each';
 
 export interface Settings {
   maxPlayers: number;
@@ -65,6 +70,13 @@ export interface Settings {
   turnSeconds: number;
   /** Seconds a player has to pass a meltdown on before it lands on them; 0 is no limit. */
   reactSeconds: number;
+  /** How well the bots play. */
+  botLevel: BotLevel;
+  /** What a chain reaction costs whoever it lands on: one life, or one for every meltdown in it. */
+  chainCost: ChainCost;
+  /** Whether the table shows what each player played. Off, the log keeps only meltdowns, blame and
+   *  reshuffles, and a player must remember the cards to count them. */
+  playByPlay: boolean;
 }
 
 export const LIMITS = {
@@ -100,6 +112,9 @@ export const DEFAULT_SETTINGS: Settings = {
   aceHigh: true,
   turnSeconds: 0,
   reactSeconds: 8,
+  botLevel: 'medium',
+  chainCost: 'one',
+  playByPlay: true,
 };
 
 export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left' | 'timeout';
@@ -112,6 +127,8 @@ export interface LogEntry {
   pit?: string;
   card?: Card;
   total?: number;
+  /** A blame: how many lives it cost (more than one only for a chain reaction that costs each). */
+  lost?: number;
 }
 
 export type Phase = 'play' | 'choose' | 'react' | 'over';
@@ -144,6 +161,10 @@ export interface GameState {
   shuffles: number;
   /** Exact 21s on back-to-back turns: one meltdown tends to set off the next. */
   chain: number;
+  /** Discards nobody saw: the hand of a player who left the table, put face down on the pile.
+   *  Cleared at a reshuffle. A player counting cards (the impossible bot) knows how many there
+   *  are, never which. Absent in a round saved before it was kept. */
+  blind?: string[];
   log: LogEntry[];
   seq: number;
 }

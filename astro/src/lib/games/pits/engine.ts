@@ -65,6 +65,8 @@ export function play(s: GameState, pid: string, cardId: string, pitId: string, a
   pit.cards.push({ ...card, value, by: pid });
   pit.total += value;
   note(s, { kind: 'play', by: pid, pit: pit.id, card, total: pit.total });
+  // A card played on a turn starts any chain afresh: only a card that passes a meltdown on adds to one.
+  s.chain = 0;
   if (pit.total === LIMITS.target) {
     if (pit.owner === null) {
       s.phase = 'choose';
@@ -74,7 +76,6 @@ export function play(s: GameState, pid: string, cardId: string, pitId: string, a
     strike(s, p, pit, s.players.find((x) => x.id === pit.owner) ?? p, rng);
     return { ok: true };
   }
-  s.chain = 0;
   if (pit.total > LIMITS.target) {
     note(s, { kind: 'bust', by: pid, pit: pit.id, total: pit.total });
     p.stats.busts += 1;

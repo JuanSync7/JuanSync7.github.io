@@ -181,6 +181,90 @@
   flex-direction: column;
 }
 
+.pits-setting-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-space-2);
+}
+
+/* The "i" beside a setting, and the drawing it opens: anchored under the name, above the rows below. */
+.pits-info {
+  position: relative;
+  display: inline-flex;
+}
+
+.pits-info-i {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pp-game-info-dot);
+  width: var(--pp-game-info-i);
+  height: var(--pp-game-info-i);
+  padding: 0;
+  border: 1px solid var(--pp-ink-muted);
+  border-radius: var(--hf-radius-pill);
+  background: none;
+  color: var(--pp-ink-muted);
+  cursor: help;
+}
+
+/* The "i" is drawn, not set: a letter sits on its font's baseline, low in the ring. */
+.pits-info-i::before,
+.pits-info-i::after {
+  content: '';
+  width: var(--pp-game-info-dot);
+  background: currentColor;
+}
+
+.pits-info-i::before {
+  height: var(--pp-game-info-dot);
+  border-radius: var(--hf-radius-pill);
+}
+
+.pits-info-i::after {
+  height: var(--pp-game-info-stem);
+}
+
+/* The music switch stands clear of the panel under it, its raised shadow included. */
+.pits-music {
+  margin-block-end: var(--hf-space-6);
+}
+
+.pits-info-i:hover,
+.pits-info-i:focus-visible,
+.pits-info-i[aria-expanded='true'] {
+  border-color: var(--pp-signal);
+  color: var(--pp-signal-text);
+}
+
+.pits-info-pop {
+  position: absolute;
+  top: calc(100% + var(--hf-space-2));
+  left: calc(-1 * var(--hf-space-2));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  width: var(--pp-game-info-w);
+  padding: var(--hf-space-3);
+  border: 1px solid var(--pp-rule);
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-ground);
+  box-shadow: var(--pp-shadow-step) var(--pp-shadow-step) 0 var(--pp-rule);
+  font-weight: normal;
+}
+
+.pits-info-pop .rs-label {
+  font-size: var(--pp-game-info-label);
+}
+
+.pits-info-text {
+  color: var(--pp-ink);
+  font-size: var(--pp-fs-small);
+  line-height: var(--nt-lh-body);
+}
+
 .pits-setting {
   display: flex;
   flex-wrap: wrap;
@@ -253,4 +337,26 @@
 /* The label carries its face's colour itself, so its contrast is measured against what it sits on. */
 .game-button .pb-label {
   background: var(--pb-face);
+}
+
+/* A beginner hint: a line on how to play, under the plant, until it is dismissed or its moment passes. */
+.pits-coach {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hf-space-2);
+  max-width: var(--pp-game-panel-w);
+  margin: 0 auto;
+  padding: var(--hf-space-3) var(--hf-space-4);
+  border: 1px dashed var(--pp-signal);
+  border-radius: var(--pp-radius-md);
+  color: var(--pp-ink);
+  line-height: var(--nt-lh-body);
+}
+
+.pits-coach .pits-kicker {
+  white-space: nowrap;
+}
+
+.pits-coach .pits-remove {
+  margin-left: auto;
 }

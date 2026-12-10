@@ -22,8 +22,13 @@ a figure or a heavy graphic to a page. The rules are WEB-PERF-1 to 7 in `../RULE
    - The work gives the same answer every time → do it at the build and ship the result
      (WEB-PERF-4).
    - Several figures build at once → queue them (WEB-PERF-5).
-   - One figure still blocks for long → plot it in as part of its look (WEB-PERF-6), or move its
-     build to a worker with `OffscreenCanvas` when the scene allows.
+   - A big baked scene is heavy to download → ship its lines only and merge its plates on the page
+     (WEB-PERF-4).
+   - A figure arrives late, blank or in a flash → build it ahead of the reader (`ahead` with
+     `client:idle`) and let it draw itself in as part of its look: 1.0 s for a hero, 0.6 s for a
+     card, every draw-in done by 1.2 s (WEB-PERF-6).
+   - One figure still blocks for long → move its build to a worker with `OffscreenCanvas` when the
+     scene allows.
 5. **Measure again on the same machine,** old build against new (WEB-PERF-7). Screenshot the
    animation at 25, 50 and 75 % beside the old one, forward and back, scrolled, in the night theme
    and on a phone. Run the figure audit for every figure the change touches.
@@ -40,6 +45,8 @@ a figure or a heavy graphic to a page. The rules are WEB-PERF-1 to 7 in `../RULE
 | "60 fps on this headless box, so it is smooth" | compare old and new on the same box and quote no absolute rate (WEB-PERF-7) |
 | "it is fast on my laptop" | run `lag.mjs` and read the long tasks (WEB-PERF-3) |
 | "the browser can work it out each visit" | if the answer never changes, bake it at the build (WEB-PERF-4) |
+| "a longer draw-in hides more of the load" | the draw-in hides the arrival, not the work: bake, queue and build ahead first, and keep it within 1.2 s (WEB-PERF-6) |
+| "hiding lines is what costs, so paint back to front" | the depth test already hides for free: the cost is choosing which lines to draw (outlines and corners of curved parts), so bake that (WEB-PERF-4) |
 
 ## Gotchas met on the page turn
 
@@ -50,3 +57,14 @@ a figure or a heavy graphic to a page. The rules are WEB-PERF-1 to 7 in `../RULE
   the blur cannot see what it blurs. Give it a solid background while it is captured.
 - `Page.captureScreenshot` waits for the main thread, so it cannot show whether an animation ran
   during a block. The screencast can, and the probes use it.
+
+## Gotchas met measuring the draw-in
+
+- The probes launch Playwright's own Chromium. Where that build is missing, set `CHROME` to an
+  installed Chrome. The figure audit has no such switch and needs the build its Playwright expects.
+- The figure audit fails on any console line. A `node_modules` reached through a link outside the
+  project makes the dev server answer 403 for its files, and the audit fails on those lines, not on the
+  figure.
+- To see a draw-in, freeze the bench at moments inside it (`/figures?only=<id>&t=0.1`, `0.25`,
+  `0.4`, `0.6`) and read the frames side by side. The audit's own frames are at 0.8 s and later, when it
+  is already whole.

@@ -22,6 +22,13 @@ export type Frame = readonly [number, number, number, number, number, number];
  *  sit between them (the clipping check holds it). */
 export const CAMERA = { dist: 30, near: 1, far: 60 } as const;
 
+/** The camera a scene is drawn with: the room's own, or one stood `dist` back for a scene that
+ *  declares it (Meltdown's plant is a whole site, 90 m across). The far plane stands as far behind
+ *  the frame's middle as the camera stands in front. The clipping check holds every scene to it. */
+export function cameraAt(dist: number = CAMERA.dist): { dist: number; near: number; far: number } {
+  return { dist, near: CAMERA.near, far: Math.max(CAMERA.far, 2 * dist) };
+}
+
 export const cornersOf = (f: Frame): Vector3[] => {
   const out: Vector3[] = [];
   for (const x of [f[0], f[3]])
@@ -31,14 +38,23 @@ export const cornersOf = (f: Frame): Vector3[] => {
 
 const corner = new Vector3();
 
-/** Aims `cam` at `frame` and sizes it to fill w × h with `margin` to spare (1.02 is 2 %). Returns
- *  the world size of one CSS pixel. */
-export function frameCamera(cam: OrthographicCamera, frame: Frame, w: number, h: number, margin: number): number {
+/** Aims `cam` at `frame` and sizes it to fill w × h with `margin` to spare (1.02 is 2 %), from
+ *  `dist` back (the room's camera unless a scene declares its own). Returns the world size of one
+ *  CSS pixel. */
+export function frameCamera(
+  cam: OrthographicCamera,
+  frame: Frame,
+  w: number,
+  h: number,
+  margin: number,
+  dist?: number,
+): number {
   const target = new Vector3((frame[0] + frame[3]) / 2, (frame[1] + frame[4]) / 2, (frame[2] + frame[5]) / 2);
-  cam.position.copy(target).addScaledVector(DIR, CAMERA.dist);
+  const view = cameraAt(dist);
+  cam.position.copy(target).addScaledVector(DIR, view.dist);
   cam.lookAt(target);
-  cam.near = CAMERA.near;
-  cam.far = CAMERA.far;
+  cam.near = view.near;
+  cam.far = view.far;
   cam.updateMatrixWorld();
   let [l, r, d, u] = [Infinity, -Infinity, Infinity, -Infinity];
   for (const p of cornersOf(frame)) {

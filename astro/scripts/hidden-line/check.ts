@@ -45,9 +45,9 @@ for (const [id, scene] of Object.entries(HIDDEN)) {
   console.log(`hidden-line: ${findings.length ? 'FAILED' : 'ok'} - ${head}`);
   for (const f of findings) console.log(`    ${f}`);
 }
+// The figures, and the pages: a page's build step that bakes a drawing is held to the same rule.
 const files = filesUnder(join(SRC, 'figures'));
-const bake = 'pages/baked/[scene].json.ts';
-files.set(bake, readFileSync(join(SRC, bake), 'utf8'));
+filesUnder(join(SRC, 'pages'), files);
 const source = sourceIssues(files, new Set(Object.values(HIDDEN).map((s) => s.figure)));
 bad += source.length;
 console.log(
