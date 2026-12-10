@@ -5,7 +5,15 @@ import { crate, pallet } from './parts/freight.ts';
 import { barrierGate, conveyor, cube, floorDuct, lane, parcel, puck, taskStation } from './parts/flow.ts';
 import { checkTerminal, keyboard, laptop, monitor, mouse } from './parts/devices.ts';
 import { circuitBoard, fpgaCard, testSocket, trainiumTray } from './parts/hardware.ts';
-import { bladeRack, gatewayAppliance, heatsinkModule, ratchetWheel, serverRack, serviceBox } from './parts/machines.ts';
+import {
+  bladeRack,
+  gatewayAppliance,
+  heatsinkModule,
+  ratchetWheel,
+  serverRack,
+  serviceBox,
+  tapeRecorder,
+} from './parts/machines.ts';
 import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
@@ -54,6 +62,7 @@ export const PARTS: readonly Part[] = [
   testSocket,
   circuitBoard,
   trainiumTray,
+  tapeRecorder,
   pallet,
   crate,
 ];
