@@ -70,10 +70,7 @@ export const diagramBoard = definePart({
         'soft',
       );
     });
-    const tier = toneOf(o, 'gauge');
-    k.moving('gauge', [BX, GY, 0], () => {
-      k.box(0, -0.3, -GW, 0.045, 0, GW, tier === 'hot' ? { fill: 'signal', tier } : { tier });
-    });
+    k.moving('gauge', [BX, GY, 0], () => k.box(0, -0.3, -GW, 0.045, 0, GW, { tier: toneOf(o, 'gauge') }));
   },
 });
 
@@ -87,7 +84,7 @@ export const citationBoard = definePart({
   id: 'citation-board',
   name: 'Diff board with a citation cursor',
   depicts:
-    'A standing board, 76 by 72 cm on two posts, ruled with numbered lines, two raised bands for the changed hunks, and a 72 cm cursor bar that slides down the lines to the cited one',
+    'A standing board, 76 by 72 cm on two posts, ruled with numbered lines, two raised bands for the changed hunks, and a 24 cm cursor that slides down the line numbers to the cited one',
   labels: ['citation', 'diff', 'hunk', 'line number', 'file and line', 'cited line', 'line range', 'review comment', 'pull request', 'changed lines'], // prettier-ignore
   category: 'record',
   stands: 'floor',
@@ -111,9 +108,7 @@ export const citationBoard = definePart({
         if (HUNKS.every(([y0, y1]) => y < y0 || y > y1)) k.line([[DX + 0.001, y, -0.28], [DX + 0.001, y, 0.3]], 'faint'); // prettier-ignore
       }
     });
-    const tier = toneOf(o, 'cursor');
-    k.moving('cursor', [DX, CY, 0], () => {
-      k.box(0, -0.03, -0.36, 0.07, 0.03, 0.36, tier === 'hot' ? { fill: 'signal', tier } : { tier });
-    });
+    // The cursor: a marker over the line numbers that slides down to the cited line, not a bar over the board.
+    k.moving('cursor', [DX, CY, 0], () => k.box(0, -0.03, -0.37, 0.07, 0.03, -0.13, { tier: toneOf(o, 'cursor') }));
   },
 });

@@ -164,7 +164,7 @@ for (const [name, plant, registered, want] of planted) {
   };
   const seen: [string, Composed, string | null][] = [
     ['garmr at rest', garmr, null],
-    ['a hot piece not yet shown at 0.8 s', edit((s) => { const t = s.motion.tracks[0]; if (t) t.keys = [[0, 0], [1.0, 0], [1.4, 1], [2.1, 1], [2.5, 0.3]]; }), 'of the hot budget.hold'], // prettier-ignore
+    ['a hot piece not yet shown at 0.8 s', edit((s) => { const t = s.motion.tracks.find((r) => r.mover === s.hot); if (t) t.shown = [1.0, 4.6]; }), 'of the hot budget.tag'], // prettier-ignore
     ['a low part behind a tall one', edit((s) => { const p = s.parts.find((x) => x.id === 'provider'); if (p) p.at = [0.7, 0.2]; }), 'of provider'], // prettier-ignore
   ];
   for (const [name, scene, want] of seen) {

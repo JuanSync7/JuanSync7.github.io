@@ -31,13 +31,14 @@ const spec: Spec = {
     { id: 'verdict', part: 'analogue-meter', at: [1.25, 1.65], on: 'bench.top', means: 'the verdict of the proof' },
     { id: 'run', part: 'cube', at: [1.95, 1.1], carried: true, means: 'the proof run on its way back, with its script' }, // prettier-ignore
   ],
-  hot: 'gate.lid',
+  hot: 'gate.fault',
   signature: { part: 'gate', noun: 'mutation' },
   motion: {
     cycle: 5,
     says: 'the lid of the mutation gate swings down on the board with its planted fault, the assertions catch it, and the proof run comes back with its verdict', // prettier-ignore
     tracks: [
       { mover: 'gate.lid', channel: 'turnZ', keys: [[0, 1.3], [0.8, 0.9], [2.4, 0], [4, 0], [4.6, 1.3]] }, // prettier-ignore
+      { mover: 'gate.fault', channel: 'moveY', keys: [[0, 0.02], [1.6, 0], [4.6, 0], [5, 0.02]] }, // prettier-ignore
       { mover: 'verdict.needle', channel: 'turnZ', keys: [[1.4, 0], [2.6, -0.8], [4, -0.8], [4.6, 0]] }, // prettier-ignore
       { mover: 'run', channel: 'moveZ', keys: [[0.4, 0], [2.4, 0.6]], shown: [0, 4.6] }, // prettier-ignore
     ],

@@ -2,7 +2,7 @@
 import { restOf, splitRef, type Placed, type Spec } from './compose.ts';
 import { LIMITS } from './limits.ts';
 import type { Mark } from './measure.ts';
-import { coverOf, shotsAt } from './screen.ts';
+import { coverOf, inkOf, shotsAt } from './screen.ts';
 
 /** How a scene fills its floor and its card at rest, and how much of the card its signature and its hot
  *  piece take, measured from the spec before anything is drawn (R-SC-16, R-SC-17). The floor is read from
@@ -19,10 +19,9 @@ export interface Composition {
   card: number;
   /** The share of the card the signature part covers at rest; null with no signature. */
   signature: number | null;
-  /** The share of the card the hot piece covers at rest, and how many pixels of it are whole on the phone's
-   *  card (`LIMITS.phoneCard` wide: a pixel all of whose neighbours are the piece too). */
-  hot: number;
-  hotPhone: number;
+  /** How long the hot piece's lines run at rest on the phone's card (`LIMITS.phoneCard` px wide), in its pixels:
+   *  the hot thing is a small accent drawn in the hot tier, so what the eye lands on is its lines. */
+  hotInk: number;
 }
 
 /** The marks of an instance (`only` absent) or of one of its pieces. */
@@ -69,17 +68,16 @@ export function compositionOf(spec: Spec, placedMap: ReadonlyMap<string, Placed>
     ...floorCover(spec, marks),
     card: share(marks.filter((m) => m.solid && m.obj !== 'floor')),
     signature: spec.signature ? share(ofInstance(marks, spec.signature.part)) : null,
-    hot: share(hot),
-    hotPhone: coverOf(spec, outlines(hot), LIMITS.phoneCard / LIMITS.card[0]).core,
+    hotInk: Math.round(inkOf(shots.filter((s) => hot.includes(s.m)).map((s) => ({ outline: s.outline, solid: s.m.solid })), LIMITS.phoneCard / LIMITS.card[0])), // prettier-ignore
   };
 }
 
 /** Every number of the composition against its limit, in one line: the floor, each quarter, the card, the
- *  signature, the hot piece and its whole pixels on the phone card. */
+ *  signature, and how far the hot piece's lines run on the phone card. */
 export function compositionLine(c: Composition): string {
   const q = Object.entries(c.quarters).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', '); // prettier-ignore
   const sig = c.signature === null ? 'no signature' : `signature ${c.signature.toFixed(4)} (≥ ${LIMITS.signatureMin})`;
-  return `floor ${c.floor.toFixed(3)} (${LIMITS.floorFill.join(' to ')}), quarters ${q} (each ≥ ${LIMITS.quarterMin}), card ${c.card.toFixed(3)} (≥ ${LIMITS.cardFill}), ${sig}, hot ${c.hot.toFixed(4)} (≥ ${LIMITS.hotMin}), ${c.hotPhone} whole px on the ${LIMITS.phoneCard} px phone card (≥ ${LIMITS.hotPhoneMin})`; // prettier-ignore
+  return `floor ${c.floor.toFixed(3)} (${LIMITS.floorFill.join(' to ')}), quarters ${q} (each ≥ ${LIMITS.quarterMin}), card ${c.card.toFixed(3)} (≥ ${LIMITS.cardFill}), ${sig}, hot ink ${c.hotInk} px on the ${LIMITS.phoneCard} px phone card (≥ ${LIMITS.hotInkMin})`; // prettier-ignore
 }
 
 /** Every way the scene leaves its floor or card empty, or makes its signature or hot piece too small to read
@@ -100,6 +98,5 @@ function report(c: Composition, spec: Spec, say: (code: string, m: string) => vo
     if (v < LIMITS.quarterMin) say('compose', `the ${q} quarter of the floor is ${pct(1 - v)} empty (a part over at least ${pct(LIMITS.quarterMin)} of each): stand a part there, or shrink the floor to the parts`); // prettier-ignore
   if (c.card < LIMITS.cardFill) say('compose', `the parts cover ${pct(c.card)} of the card at rest (at least ${pct(LIMITS.cardFill)}): the scene is small in its frame; larger parts, more of the floor, or a smaller floor`); // prettier-ignore
   if (c.signature !== null && c.signature < LIMITS.signatureMin) say('prominence', `the signature ${spec.signature?.part} covers ${pct(c.signature)} of the card at rest (at least ${pct(LIMITS.signatureMin)}): the day's own object must read in one look; a larger part or param, nearer the front, or on a top at eye height`); // prettier-ignore
-  if (c.hot < LIMITS.hotMin) say('prominence', `the hot ${spec.hot} covers ${pct(c.hot)} of the card at rest (at least ${pct(LIMITS.hotMin)}): the eye must land on it; make the working piece larger (a param, a larger part) or make a larger piece hot`); // prettier-ignore
-  if (c.hotPhone < LIMITS.hotPhoneMin) say('prominence', `the hot ${spec.hot} keeps ${c.hotPhone} whole pixels on the ${LIMITS.phoneCard} px phone card (at least ${LIMITS.hotPhoneMin}): too thin or small to see there; thicken it or make a larger piece hot`); // prettier-ignore
+  if (c.hotInk < LIMITS.hotInkMin) say('prominence', `the hot ${spec.hot}'s lines run ${c.hotInk} px on the ${LIMITS.phoneCard} px phone card at rest (at least ${LIMITS.hotInkMin}): too small to see there; a larger accent (a file, a tag, a padlock), lines written on it, or nearer the front`); // prettier-ignore
 }

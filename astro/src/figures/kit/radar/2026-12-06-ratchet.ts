@@ -43,11 +43,11 @@ const spec: Spec = {
     { id: 'hook', part: 'task-station', at: [1.75, 1.85], in: 'belt.over', means: 'the hook that reads each call before it runs' }, // prettier-ignore
     { id: 'command', part: 'parcel', at: [0.45, 1.85], on: 'belt.belt', carried: true, means: 'the agent’s command, stopped at the hook and sent back with the fix' }, // prettier-ignore
   ],
-  hot: 'command',
+  hot: 'log.tape-a',
   signature: { part: 'jig', noun: 'ratchet' },
   motion: {
     cycle: 5,
-    says: 'a command rides the belt to the hook, the rule’s wheel clicks one tooth forward and the pawl drops behind it, and the command is sent back with the fix', // prettier-ignore
+    says: 'a command rides the belt to the hook, the rule’s wheel clicks one tooth forward and the pawl drops behind it, and the command is sent back with the fix, while the log’s tape turns, taking down every call', // prettier-ignore
     tracks: [
       {
         mover: 'command',
@@ -76,6 +76,7 @@ const spec: Spec = {
           [4.6, 0.52],
         ],
       },
+      ...(['reel-a', 'tape-a', 'reel-b', 'tape-b'] as const).map((m) => ({ mover: `log.${m}`, channel: 'turnX' as const, keys: [[0, 0], [5, 2 * Math.PI]] as [number, number][] })), // prettier-ignore
       {
         mover: 'jig.pawl',
         channel: 'turnX',

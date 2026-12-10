@@ -36,13 +36,14 @@ const spec: Spec = {
     { id: 'chain', part: 'chained-log', at: [1.25, 1.9], means: 'the audit log: each entry chained to the one before' }, // prettier-ignore
     { id: 'request', part: 'parcel', at: [1.35, 1.2], carried: true, means: 'the request on its way to the provider' },
   ],
-  hot: 'chain.entry',
+  hot: 'chain.seal',
   signature: { part: 'chain', noun: 'chain' },
   motion: {
     cycle: 5,
     says: 'the new entry is set down on the log and chained to the one before, and only then does the request go on to the provider', // prettier-ignore
     tracks: [
       { mover: 'chain.entry', channel: 'moveY', keys: [[0, 0], [0.4, -0.08], [2.0, -0.25], [4, -0.25], [4.6, 0]] }, // prettier-ignore
+      { mover: 'chain.seal', channel: 'moveY', keys: [[0, 0], [0.4, -0.08], [2.0, -0.25], [4, -0.25], [4.6, 0]] }, // prettier-ignore
       { mover: 'chain.links', channel: 'reveal', keys: [[1.4, 0], [2.4, 1], [4, 1], [4.6, 0]] }, // prettier-ignore
       { mover: 'request', channel: 'moveX', keys: [[1.6, 0], [3.0, 0.5]], shown: [0, 4.6] }, // prettier-ignore
     ],

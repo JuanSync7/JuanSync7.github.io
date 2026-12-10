@@ -40,15 +40,15 @@ const spec: Spec = {
     { id: 'lane', part: 'lane', at: [1.1, 2.0], params: { length: 1.8, width: 0.3 }, means: 'the flow from stage to stage' }, // prettier-ignore
     { id: 'design', part: 'parcel', at: [0.45, 2.0], on: 'lane.top', carried: true, means: 'the design moving through the gates' }, // prettier-ignore
   ],
-  hot: 'press.ram',
+  hot: 'press.seal',
   signature: { part: 'press', noun: 'stamp' },
   motion: {
     cycle: 5,
-    says: 'the stamp comes down on the result card of the tool that ran, while the design moves on to the next gate and the verdict is written', // prettier-ignore
+    says: 'the stamp comes down on the result card and lifts, leaving its seal, while the design moves on to the next gate', // prettier-ignore
     tracks: [
-      { mover: 'press.ram', channel: 'moveY', keys: [[0, 0], [0.4, -0.08], [2.2, -0.18], [3.8, -0.18], [4.6, 0]] }, // prettier-ignore
+      { mover: 'press.ram', channel: 'moveY', keys: [[0, 0], [0.3, -0.18], [0.5, -0.18], [0.8, 0]] }, // prettier-ignore
       { mover: 'design', channel: 'moveX', keys: [[0.4, 0], [2.4, 0.8]], shown: [0, 4.6] }, // prettier-ignore
-      { mover: 'formal.verdict', channel: 'reveal', keys: [[1.2, 0], [2.2, 1], [4, 1], [4.6, 0]] }, // prettier-ignore
+      { mover: 'press.seal', channel: 'reveal', keys: [[0.35, 0], [0.5, 1], [4.4, 1], [4.8, 0]] }, // prettier-ignore
     ],
   },
 };

@@ -71,24 +71,41 @@ export const LIMITS = {
   partSeenMin: 0.4,
   /** Composition (R-SC-16; composition.ts): at rest, parts stand over `floorFill` of the floor (seen from
    *  above, cells `floorCell` a side), over at least `quarterMin` of each quarter of it, and cover at least
-   *  `cardFill` of the card. Prominence (R-SC-17): the signature part covers at least `signatureMin` of the
-   *  card, and the hot piece at least `hotMin`, with at least `hotPhoneMin` whole pixels on the `phoneCard`
-   *  px phone card. A trial set on round 2 of the eval (10 December 2026) from the eight radar specs: the good
-   *  ones (garmr, the six round-1 finals, sonnet's diderot of round 2) read floor 0.280 to 0.429, their least
-   *  quarter 0.06 and up, card 0.160 and up, a signature 0.0435 and up, a hot piece 0.0020 and up with 149
-   *  whole phone pixels and up, but for round 1's two tesseract scenes, whose hot needle (the fault round 1
-   *  named) reads 0.0001 and 1 px. Sonnet's tesseract of round 2, mostly empty floor with its FPGA card a
-   *  few pixels, reads floor 0.243, a quarter 0.00, card 0.130, signature 0.0022, hot 0.0001; its ratchet,
-   *  the pawl a few pixels at phone size, hot 0.0006 and 33 px, floor 0.166, card 0.085. The home cards are
-   *  drawn by hand, not specs, and are not held to it. */
+   *  `cardFill` of the card. Prominence (R-SC-17): the signature covers at least `signatureMin` of the card. A
+   *  trial set on round 2 of the eval (10 December 2026) from the eight radar specs: the good ones (garmr, the six
+   *  round-1 finals, sonnet's diderot of round 2) read floor 0.280 to 0.429, their least quarter 0.06 and up,
+   *  card 0.160 and up, a signature 0.0435 and up. Sonnet's tesseract of round 2, mostly empty floor with its
+   *  FPGA card a few pixels, reads floor 0.243, a quarter 0.00, card 0.130, signature 0.0022; its ratchet floor
+   *  0.166, card 0.085. The home cards are drawn by hand, not specs, and are not held to it.
+   *
+   *  The hot piece is a small accent drawn in the hot tier (hotshape.ts; the owner, 10 December 2026), so what
+   *  the eye lands on is its lines, not an area: its lines run at least `hotInkMin` px at rest on the
+   *  `phoneCard` px phone card (screen.ts inkOf: a solid's outline all round, a line half its outline). Until
+   *  then the measure was the piece's area, 0.0012 of the card and 60 whole phone pixels, set when a hot piece
+   *  was a whole filled slab; the six home cards the owner pointed to read 0.0004 to 0.0122 and 6 to 1076 px
+   *  by it, the needle failing both. By lines they read: the plotted trace 52 px, the cube and the puck 56
+   *  each, the needle and its hub 67, the padlock 91, the file 112, the gate's band 171 (the pen head, 19, is
+   *  drawn with the trace). The least whole accent, the trace, sets the limit. */
   floorCell: 0.02,
   floorFill: [0.26, 0.6],
   quarterMin: 0.04,
   cardFill: 0.145,
   phoneCard: 358,
   signatureMin: 0.008,
-  hotMin: 0.0012,
-  hotPhoneMin: 60,
+  hotInkMin: 50,
+  /** The hot thing is a small accent on or in an object (hotshape.ts, code `hot-shape`; the owner, 10 December
+   *  2026). Set from the six home cards drawn by hand, each accent's outline seen along the view as a share of
+   *  what holds it: the file 0.025 of its archive, the padlock 0.019 of its cabinet, the needle 0.016 of its
+   *  meter, the pen head 0.006 of its plotter; the plotted trace, lines only, 0.156. In square metres seen,
+   *  the file reads 0.035, the padlock 0.035, the cube and the puck (tokens that are a whole part, filled with
+   *  the signal) 0.039 and 0.038: an accent is small when it is at most `tokenArea`, or at most `accentShare`
+   *  of its part. The gate's top band (0.35 of its gateway, laid over its
+   *  top) is the one card the rule does not admit: a slab on a face. A slab covers a face it lies on wholly;
+   *  the padlock covers 2% of its door. */
+  accentShare: 0.05,
+  accentLineShare: 0.2,
+  tokenArea: 0.05,
+  faceCover: 0.5,
   /** Labels a part carries, at least. */
   labelsMin: 4,
 } as const;

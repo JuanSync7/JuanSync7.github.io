@@ -8,7 +8,7 @@ export const budgetColumn = definePart({
   id: 'budget-column',
   name: 'Budget column',
   depicts:
-    'A board with a scale up both sides, a column of what is spent, a hold that stands on it, and a cap stop above',
+    'A board with a scale up both sides, a column of what is spent, a hold that stands on it with its tag on the scale level with its top, and a cap stop above',
   labels: ['budget', 'quota', 'cap', 'limit', 'spend', 'reservation', 'hold', 'allowance', 'capacity', 'credit', 'threshold'], // prettier-ignore
   category: 'record',
   stands: 'floor',
@@ -29,8 +29,9 @@ export const budgetColumn = definePart({
   anchors: () => ({ port: { at: [0.28, 0.04, 0.25], kind: 'port', means: 'a lead into the front of its base' } }),
   movers: (p) => [
     { name: 'hold', pivot: [0, num(p, 'spent'), 0.03], motions: ['scaleY'], means: 'the hold standing on what is spent: scaleY 0..1 of its full height' }, // prettier-ignore
+    { name: 'tag', pivot: [0, num(p, 'spent'), 0.03], motions: ['moveY'], means: 'the hold’s tag at its top, beside it: moveY is the hold’s height (its full height times its scaleY)' }, // prettier-ignore
   ],
-  hot: ['hold'],
+  hot: ['tag'],
   build(k, p, o) {
     const [spent, cap] = [num(p, 'spent'), num(p, 'cap')];
     k.object('body', () => {
@@ -47,7 +48,12 @@ export const budgetColumn = definePart({
       k.box(-0.24, cap, -0.17, 0.24, cap + 0.06, 0.19);
       k.rect('z', 0.191, -0.18, cap + 0.015, 0.18, cap + 0.045, 'soft');
     });
-    k.moving('hold', [0, spent, 0.03], () => k.box(-0.13, 0, -0.11, 0.13, num(p, 'hold'), 0.11, { tier: toneOf(o, 'hold') })); // prettier-ignore
+    k.moving('hold', [0, spent, 0.03], () => k.box(-0.13, 0, -0.11, 0.13, num(p, 'hold'), 0.11, { tier: 'soft' }));
+    // The hold's tag on the scale beside the column, level with its top (clear of the cap): what is reserved.
+    k.moving('tag', [0, spent, 0.03], () => {
+      k.box(0.24, -0.08, 0.07, 0.395, 0.08, 0.08, { tier: toneOf(o, 'tag') });
+      for (let i = 0; i < 3; i++) k.line([[0.26, 0.05 - i * 0.04, 0.081], [i === 2 ? 0.32 : 0.375, 0.05 - i * 0.04, 0.081]], toneOf(o, 'tag', 'soft')); // prettier-ignore
+    });
   },
 });
 

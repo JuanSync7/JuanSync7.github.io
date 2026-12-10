@@ -81,6 +81,9 @@ export interface Part {
   carried: readonly Channel[];
   /** Its pieces that may be the scene's hot thing (a mover's name, or a named piece). */
   hot: readonly string[];
+  /** How a hot piece is drawn hot: by default in the hot tier on the ground (`outline`); `solid`, filled with
+   *  the signal, only for a plain small whole solid with nothing drawn on its faces (a token, a needle, a lamp). */
+  hotFill?: Readonly<Record<string, 'solid' | 'outline'>>;
   /** The scene it was first drawn for: a home card's name or a radar piece's id. */
   from: string;
   /** Draws it in its own frame. Every call is inside `k.object('body' | <piece>, …)` or a mover. */

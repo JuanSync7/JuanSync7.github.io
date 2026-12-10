@@ -14,7 +14,7 @@ export const cardCatalogue = definePart({
   id: 'card-catalogue',
   name: 'Card catalogue',
   depicts:
-    'A library card catalogue, 50 by 72 by 100 cm: ten small drawers in two columns of five, each with its label holder and pull, one drawer drawn out 30 cm on its rails with its index cards standing in it',
+    'A library card catalogue, 50 by 72 by 100 cm: ten small drawers in two columns of five, each with its label holder and pull, one drawer drawn out 30 cm on its rails with its index cards standing in it, the cited one raised out of it',
   labels: ['memory', 'team memory', 'catalogue', 'card index', 'citation', 'retrieval', 'index', 'library', 'lookup', 'knowledge', 'Diderot'], // prettier-ignore
   category: 'storage',
   stands: 'floor',
@@ -29,8 +29,14 @@ export const cardCatalogue = definePart({
       motions: ['moveX'],
       means: 'the drawer drawn out: moveX 0 shut, 0.3 out on its rails',
     },
+    {
+      name: 'card',
+      pivot: [0, 0, 0],
+      motions: ['moveX', 'moveY'],
+      means: 'the cited card, last in the drawer: moveX as the drawer (0..0.3), moveY 0..0.1 raised out of it once the drawer is out', // prettier-ignore
+    },
   ],
-  hot: ['drawer'],
+  hot: ['card'],
   build(k, _p, o) {
     const [a, b] = rowY(OROW);
     const [c0, c1] = COLS[OCOL] ?? [0, 0];
@@ -51,14 +57,19 @@ export const cardCatalogue = definePart({
         });
       }
     });
-    const tier = toneOf(o, 'drawer');
     k.moving('drawer', [0, 0, 0], () => {
-      k.box(X1 - 0.03, a + 0.005, c0, X1, b - 0.005, c1, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+      k.box(X1 - 0.03, a + 0.005, c0, X1, b - 0.005, c1);
       k.box(X0 + 0.05, a + 0.005, c0 + 0.01, X1 - 0.03, a + 0.02, c1 - 0.01);
       k.box(X0 + 0.05, a + 0.02, c0 + 0.01, X1 - 0.03, a + 0.08, c0 + 0.02);
       k.box(X0 + 0.05, a + 0.02, c1 - 0.02, X1 - 0.03, a + 0.08, c1 - 0.01);
       k.box(X0 + 0.05, a + 0.02, c0 + 0.02, X0 + 0.06, a + 0.08, c1 - 0.02);
-      for (let i = 0; i < 9; i++) k.box(-0.08, a + 0.02, c0 + 0.04 + i * 0.03, 0.06, a + 0.095, c0 + 0.042 + i * 0.03, { tier: 'soft' }); // prettier-ignore
+      for (let i = 0; i < 8; i++) k.box(-0.08, a + 0.02, c0 + 0.04 + i * 0.03, 0.06, a + 0.095, c0 + 0.042 + i * 0.03, { tier: 'soft' }); // prettier-ignore
+    });
+    // The cited card: the last in the drawer, taller than the rest, with its lines of text.
+    const z = c0 + 0.28;
+    k.moving('card', [0, 0, 0], () => {
+      k.box(-0.08, a + 0.02, z, 0.06, a + 0.14, z + 0.002, { tier: toneOf(o, 'card', 'soft') });
+      for (let i = 0; i < 3; i++) k.line([[-0.065, a + 0.125 - i * 0.022, z + 0.003], [i === 2 ? -0.01 : 0.045, a + 0.125 - i * 0.022, z + 0.003]], toneOf(o, 'card', 'faint')); // prettier-ignore
     });
   },
 });
@@ -74,7 +85,7 @@ export const chainedLog = definePart({
   id: 'chained-log',
   name: 'Chained log',
   depicts:
-    'A tamper-evident log on a 160 by 36 cm plinth: four ledger volumes in a row, each chained to the next by a pair of links, and a fifth volume hanging above the end of the row ready to be set down and chained on',
+    'A tamper-evident log on a 160 by 36 cm plinth: four ledger volumes in a row, each chained to the next by a pair of links, and a fifth volume, its seal on its face, hanging above the end of the row ready to be set down and chained on',
   labels: ['chain', 'hash chain', 'audit log', 'tamper-evident', 'audit trail', 'chained log', 'immutable log', 'blockchain', 'record', 'verify', 'fingerprint'], // prettier-ignore
   category: 'record',
   stands: 'any',
@@ -85,8 +96,9 @@ export const chainedLog = definePart({
   movers: () => [
     { name: 'entry', pivot: [EXS, 0.04 + EHOVER, 0], motions: ['moveY'], means: 'the new volume: moveY 0 hangs above the end of the row, −0.25 set down on the plinth' }, // prettier-ignore
     { name: 'links', pivot: [EXS - 0.15, 0.2, PD], motions: ['reveal'], means: 'the pair of links that chain the new volume to the last' }, // prettier-ignore
+    { name: 'seal', pivot: [EXS, 0.04 + EHOVER, 0], motions: ['moveY'], means: 'the new volume’s seal, its fingerprint, on its face: moves with it (the same moveY)' }, // prettier-ignore
   ],
-  hot: ['entry'],
+  hot: ['seal'],
   build(k, _p, o) {
     k.object('body', () => {
       k.box(-PL, 0, -PD, PL, 0.04, PD);
@@ -101,9 +113,11 @@ export const chainedLog = definePart({
         k.torus(x + 0.02, 0.2, VZ + 0.012, 0.03, 0.006);
       }
     });
-    const tier = toneOf(o, 'entry');
-    k.moving('entry', [EXS, 0.04 + EHOVER, 0], () => {
-      k.box(-VX, 0, -VZ, VX, VH, VZ, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+    k.moving('entry', [EXS, 0.04 + EHOVER, 0], () => k.box(-VX, 0, -VZ, VX, VH, VZ));
+    // The seal on the new volume's face: its fingerprint, the hash it is chained by.
+    k.moving('seal', [EXS, 0.04 + EHOVER, 0], () => {
+      k.box(-0.08, 0.1, VZ, 0.08, 0.24, VZ + 0.004, { tier: toneOf(o, 'seal') });
+      for (let i = 0; i < 3; i++) k.line([[-0.06, 0.21 - i * 0.04, VZ + 0.005], [0.06 - (i % 2) * 0.04, 0.21 - i * 0.04, VZ + 0.005]], toneOf(o, 'seal', 'soft')); // prettier-ignore
     });
     k.moving('links', [EXS - 0.15, 0.2, PD], () => {
       k.torus(-0.02, 0, -PD + VZ + 0.012, 0.03, 0.006);

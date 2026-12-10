@@ -36,13 +36,14 @@ const spec: Spec = {
     { id: 'bench', part: 'table', at: [0.6, 1.15], role: 'host', means: 'the bench' },
     { id: 'meter', part: 'analogue-meter', at: [0.6, 1.15], on: 'bench.top', means: 'the bench’s score of a hook' },
   ],
-  hot: 'stop.plate',
+  hot: 'stop.band',
   signature: { part: 'stop', noun: 'brakes' },
   motion: {
     cycle: 5,
     says: 'the stop’s plate tilts up before the next command arrives, and the command halts at it and goes back unrun', // prettier-ignore
     tracks: [
       { mover: 'stop.plate', channel: 'turnZ', keys: [[0, 0], [0.3, 0], [1.3, -0.95], [3.8, -0.95], [4.6, 0]] }, // prettier-ignore
+      { mover: 'stop.band', channel: 'turnZ', keys: [[0, 0], [0.3, 0], [1.3, -0.95], [3.8, -0.95], [4.6, 0]] }, // prettier-ignore
       { mover: 'command', channel: 'moveX', keys: [[0.5, 0], [1.6, 0.15], [2.4, 0.15], [3.6, 0]], shown: SHOWN }, // prettier-ignore
     ],
   },

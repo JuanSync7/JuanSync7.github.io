@@ -31,13 +31,15 @@ const spec: Spec = {
     { id: 'laptop', part: 'laptop', at: [1.15, 1.65], on: 'desk.top', means: 'the person asking' },
     { id: 'answer', part: 'monitor', at: [1.55, 1.65], on: 'desk.top', means: 'the answer, with its citations' },
   ],
-  hot: 'memory.drawer',
+  hot: 'memory.card',
   signature: { part: 'memory', noun: 'memory' },
   motion: {
     cycle: 5,
-    says: 'an event arrives from a source and is written to the store, and the memory’s drawer is drawn out to the card the answer cites', // prettier-ignore
+    says: 'an event arrives from a source and is written to the store, and the memory’s drawer is drawn out and the card the answer cites rises from it', // prettier-ignore
     tracks: [
-      { mover: 'memory.drawer', channel: 'moveX', keys: [[0, 0], [0.4, 0.1], [2.2, 0.3], [3.8, 0.3], [4.6, 0]] }, // prettier-ignore
+      { mover: 'memory.drawer', channel: 'moveX', keys: [[0, 0], [0.5, 0.22], [2.2, 0.3], [3.8, 0.3], [4.6, 0]] }, // prettier-ignore
+      { mover: 'memory.card', channel: 'moveX', keys: [[0, 0], [0.5, 0.22], [2.2, 0.3], [3.8, 0.3], [4.6, 0]] }, // prettier-ignore
+      { mover: 'memory.card', channel: 'moveY', keys: [[0.5, 0], [0.8, 0.06], [2.4, 0.14], [3.4, 0.14], [3.7, 0]] }, // prettier-ignore
       {
         mover: 'event',
         channel: 'moveZ',

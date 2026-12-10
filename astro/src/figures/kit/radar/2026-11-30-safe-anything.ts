@@ -27,13 +27,14 @@ const spec: Spec = {
     { id: 'files', part: 'filing-cabinet', at: [1.65, 0.5], means: 'the settings, hooks, MCP lists and skills of the folder' }, // prettier-ignore
     { id: 'scanner', part: 'xray-scanner', at: [1.3, 1.75], means: 'the scanner that reads each file once' },
   ],
-  hot: 'scanner.tray',
+  hot: 'scanner.bag',
   signature: { part: 'scanner', noun: 'scanner' },
   motion: {
     cycle: 5,
     says: 'a file is pulled from the folder’s cabinet and rides the scanner’s tray into the tunnel, where it is read against the rules and nothing is run', // prettier-ignore
     tracks: [
       { mover: 'scanner.tray', channel: 'moveX', keys: [[0, 0], [0.4, -0.1], [2.6, -0.8], [3.8, -0.8], [4.6, 0]] }, // prettier-ignore
+      { mover: 'scanner.bag', channel: 'moveX', keys: [[0, 0], [0.4, -0.1], [2.6, -0.8], [3.8, -0.8], [4.6, 0]] }, // prettier-ignore
       { mover: 'files.drawer', channel: 'moveX', keys: [[0, 0], [0.4, 0.12], [1.6, 0.17], [4, 0.17], [4.6, 0]] }, // prettier-ignore
       { mover: 'files.sheet', channel: 'moveY', keys: [[0.2, 0], [0.8, 0.1], [2.4, 0.3], [4, 0.3], [4.6, 0]] }, // prettier-ignore
     ],

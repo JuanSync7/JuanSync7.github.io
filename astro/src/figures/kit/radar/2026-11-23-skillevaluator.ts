@@ -29,13 +29,14 @@ const spec: Spec = {
     { id: 'package', part: 'parcel', at: [0.95, 1.95], carried: true, means: 'the skill under test, carried into the sandbox' }, // prettier-ignore
     { id: 'sandbox', part: 'locked-cabinet', at: [1.75, 1.6], means: 'the sandbox the real agent runs in' },
   ],
-  hot: 'gauge.card',
+  hot: 'gauge.label',
   signature: { part: 'gauge', noun: 'skill' },
   motion: {
     cycle: 5,
     says: 'the skill’s card is pushed into the slot cut to the agent’s limit and loads, the catalogue is searched for a repeat, and the with-skill score climbs above the without', // prettier-ignore
     tracks: [
       { mover: 'gauge.card', channel: 'moveX', keys: [[0, 0], [0.4, -0.04], [2.5, -0.435], [4, -0.435], [4.8, 0]] }, // prettier-ignore
+      { mover: 'gauge.label', channel: 'moveX', keys: [[0, 0], [0.4, -0.04], [2.5, -0.435], [4, -0.435], [4.8, 0]] }, // prettier-ignore
       { mover: 'package', channel: 'moveX', keys: [[0.4, 0], [2.4, 0.36]], shown: [0, 4.6] }, // prettier-ignore
       { mover: 'catalogue.slip', channel: 'moveX', keys: [[0.6, 0], [2.2, 0.3], [4, 0.3], [4.8, 0]] }, // prettier-ignore
       { mover: 'with-skill.needle', channel: 'turnZ', keys: [[0, 0], [0.8, -0.3], [2.6, -0.9], [4, -0.9], [4.8, 0]] }, // prettier-ignore

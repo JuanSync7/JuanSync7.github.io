@@ -1,5 +1,6 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { LIMITS } from './limits.ts';
+import { hotShapeIssues } from './hotshape.ts';
 import { boundsOf, boxOf, cornersOf, MeasurePen, type Aabb } from './measure.ts';
 import { paramsOf, type Params, type Part } from './part.ts';
 import type { V3 } from './pen.ts';
@@ -97,6 +98,7 @@ function drawingIssues(part: Part, p: Params, say: (c: string, m: string) => voi
     say('hot', 'it draws in the signal when nothing of it is hot');
   for (const piece of part.hot)
     if (!measure(part, p, piece).marks.some((m) => m.tier === 'hot' || m.fill === 'signal')) say('hot', `${piece}: made hot, nothing of it is drawn in the signal`); // prettier-ignore
+  hotShapeIssues(part, p, say);
 }
 
 /** Every way part `part` falls short of the library's rules; none means it passes. */

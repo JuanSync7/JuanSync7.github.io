@@ -43,9 +43,6 @@ export const pageForme = definePart({
         k.box(rowX(i) - 0.015, SY, -LEN / 2, rowX(i) + 0.015, SY + 0.03, LEN / 2);
       }
     });
-    const tier = toneOf(o, 'clause');
-    k.moving('clause', [rowX(ROW), LY, 0], () => {
-      k.box(-0.015, 0, -LEN / 2, 0.015, 0.09, LEN / 2, tier === 'hot' ? { fill: 'signal', tier } : { tier });
-    });
+    k.moving('clause', [rowX(ROW), LY, 0], () => k.box(-0.015, 0, -LEN / 2, 0.015, 0.09, LEN / 2, { tier: toneOf(o, 'clause') })); // prettier-ignore
   },
 });

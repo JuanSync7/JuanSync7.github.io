@@ -36,14 +36,16 @@ const spec: Spec = {
     { id: 'cart', part: 'trolley', at: [2.0, 1.5], role: 'host', means: 'the cart the gate stands on' },
     { id: 'gate', part: 'check-terminal', at: [2.0, 1.5], on: 'cart.top', means: 'the gate: build, lint and replay, then a tick' }, // prettier-ignore
   ],
-  hot: 'recorder.reel-a',
+  hot: 'recorder.tape-a',
   signature: { part: 'recorder', noun: 'recording' },
   motion: {
     cycle: 5,
     says: 'the original runs and is recorded, the recording replays on the reels against the Rust port, and the gate draws its tick only when every case matches', // prettier-ignore
     tracks: [
       { mover: 'recorder.reel-a', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
+      { mover: 'recorder.tape-a', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
       { mover: 'recorder.reel-b', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
+      { mover: 'recorder.tape-b', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
       { mover: 'case-2', channel: 'moveX', keys: [[0.4, 0], [2.4, 0.4]], shown: [0, 4.6] }, // prettier-ignore
       { mover: 'original.screen', channel: 'reveal', keys: [[0, 0.3], [1.4, 1]], shown: SHOWN }, // prettier-ignore
       { mover: 'gate.output', channel: 'reveal', keys: [[0.6, 0], [2, 1]], shown: SHOWN }, // prettier-ignore

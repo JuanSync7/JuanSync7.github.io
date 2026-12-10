@@ -15,6 +15,8 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  settled (to REAL of itself) and the entry written by 2.6 s, so the two frames the look compares show both
  *  (R-HL-10). After a pause at 4.6 s the next request starts with no hold. */
 const REAL = 0.3;
+/** The hold's full height (the budget column's `hold` param): its tag rides its top. */
+const HOLD = 0.66;
 const SHOWN: [number, number] = [0, 4.6];
 
 const spec: Spec = {
@@ -47,7 +49,7 @@ const spec: Spec = {
     { name: 'to-budget', from: 'gate.west', to: 'budget.port', via: [[1.095, 0.1, 1.5], [1.095, 0.012, 1.5], [1.095, 0.012, 0.945], [0.98, 0.012, 0.945], [0.98, 0.04, 0.945]] }, // prettier-ignore
     { name: 'to-ledger', from: 'gate.east', to: 'ledger-store.port', via: [[1.385, 0.1, 1.42], [1.385, 0.012, 1.42], [1.385, 0.012, 0.68], [1.835, 0.012, 0.68], [1.835, 0.1, 0.68]] }, // prettier-ignore
   ],
-  hot: 'budget.hold',
+  hot: 'budget.tag',
   signature: { part: 'budget', noun: 'budget' },
   motion: {
     cycle: 5,
@@ -73,6 +75,7 @@ const spec: Spec = {
         ],
         shown: SHOWN,
       },
+      { mover: 'budget.tag', channel: 'moveY', keys: [[0, 0], [0.4, HOLD], [2.1, HOLD], [2.5, HOLD * REAL]], shown: SHOWN }, // prettier-ignore
     ],
   },
 };

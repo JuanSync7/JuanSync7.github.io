@@ -28,23 +28,26 @@ export const fpgaCard = definePart({
   }),
   movers: () => [
     { name: 'card', pivot: [0, RH, 0], motions: ['moveY'], means: 'the card: moveY 0 seated in the riser, up to 0.12 lifted out' }, // prettier-ignore
+    { name: 'lights', pivot: [0, RH, 0], motions: ['moveY'], means: 'the card’s status lights: move with it (the same moveY)' }, // prettier-ignore
   ],
-  hot: ['card'],
+  hot: ['lights'],
   build(k, _p, o) {
     k.object('body', () => {
       k.box(-RW, 0, -RD, RW, RH, RD);
       k.rect('y', RH + 0.001, -BL - 0.005, -0.004, BL + 0.005, 0.004, 'soft');
       k.rect('z', RD + 0.001, -RW + 0.02, 0.008, RW - 0.04, RH - 0.008, 'faint');
     });
-    // The card, from its slot up: the board, its heatsink and fins (the hot piece), the bracket and its cages.
+    // The card, from its slot up: the board, its heatsink and fins, the bracket and its cages.
     k.moving('card', [0, RH, 0], () => {
-      const fins = toneOf(o, 'card');
       k.box(-BL, 0, -0.001, BL, BH, 0.001);
-      k.box(-0.12, 0.012, 0.001, 0.07, 0.1, 0.024, { tier: fins });
-      for (let i = 1; i < 16; i++) k.line([[-0.12 + i * 0.012, 0.014, 0.0245], [-0.12 + i * 0.012, 0.098, 0.0245]], fins === 'hot' ? 'hot' : 'faint'); // prettier-ignore
-      for (let i = 0; i < 4; i++) k.rect('z', 0.0015, 0.085 + i * 0.01, 0.016, 0.092 + i * 0.01, 0.022, 'soft');
+      k.box(-0.12, 0.012, 0.001, 0.07, 0.1, 0.024);
+      for (let i = 1; i < 16; i++) k.line([[-0.12 + i * 0.012, 0.014, 0.0245], [-0.12 + i * 0.012, 0.098, 0.0245]], 'faint'); // prettier-ignore
       k.box(BL, 0, -0.01, BL + 0.003, BH + 0.014, 0.02);
       for (const y of [0.03, 0.07]) k.rect('x', BL + 0.0035, y, -0.006, y + 0.025, 0.016, 'soft');
+    });
+    // Its four status lights beside the heatsink, lit when the gateware runs.
+    k.moving('lights', [0, RH, 0], () => {
+      for (let i = 0; i < 4; i++) k.rect('z', 0.0015, 0.085 + i * 0.01, 0.016, 0.092 + i * 0.01, 0.022, toneOf(o, 'lights', 'soft')); // prettier-ignore
     });
   },
 });
@@ -72,7 +75,8 @@ export const testSocket = definePart({
     { name: 'lid', pivot: [0, ET + SH, -SW], motions: ['turnX'], means: 'the lid: turnX 0 shut, −1.9 open' },
     { name: 'chip', pivot: [0, ET + 0.01, 0], motions: ['moveY'], means: 'the chip: moveY 0 seated, up to 0.08 lifted out' }, // prettier-ignore
   ],
-  hot: ['chip', 'lid'],
+  hot: ['chip'],
+  hotFill: { chip: 'solid' },
   build(k, _p, o) {
     k.object('body', () => {
       for (const x of [-EW + 0.01, EW - 0.01]) for (const z of [-ED + 0.01, ED - 0.01]) k.cyl(x, 0, z, 0.004, ET - 0.002); // prettier-ignore
@@ -87,11 +91,10 @@ export const testSocket = definePart({
       for (let i = 0; i < 8; i++) for (const z of [-0.07, 0.07]) k.box(-0.09 + i * 0.012, ET, z - 0.003, -0.084 + i * 0.012, ET + 0.009, z + 0.003); // prettier-ignore
       k.box(0.06, ET, 0.02, 0.085, ET + 0.006, 0.035);
     });
-    const lid = toneOf(o, 'lid');
     // The lid turns about its hinge on the socket's back edge; its pressure plate is drawn on its top.
     k.moving('lid', [0, ET + SH, -SW], () => {
-      k.box(-SW, 0, 0, SW, LT, 2 * SW, { tier: lid });
-      k.rect('y', LT + 0.001, -0.025, 0.015, 0.025, 2 * SW - 0.015, lid === 'hot' ? 'hot' : 'faint');
+      k.box(-SW, 0, 0, SW, LT, 2 * SW);
+      k.rect('y', LT + 0.001, -0.025, 0.015, 0.025, 2 * SW - 0.015, 'faint');
     });
     k.moving('chip', [0, ET + 0.01, 0], () =>
       k.box(-0.018, 0, -0.018, 0.018, 0.005, 0.018, o.hot === 'chip' ? { fill: 'signal', tier: 'hot' } : {}),
@@ -120,6 +123,11 @@ const TRACES: V3[][] = [
     [-0.04, 0, 0.08],
     [0.125, 0, 0.08],
     [0.125, 0, -0.06],
+  ],
+  [
+    [-0.09, 0, -0.04],
+    [-0.09, 0, -0.08],
+    [0.11, 0, -0.08],
   ],
 ];
 
@@ -208,9 +216,6 @@ export const trainiumTray = definePart({
           k.rect('x', cx + 0.0455, 0.04, cz - 0.03, 0.058, cz + 0.03, 'soft');
         }
     });
-    const tier = toneOf(o, 'kernel');
-    k.moving('kernel', [0, TP, KZ], () => {
-      k.box(-0.34, 0, -0.05, 0.34, KT, 0.05, tier === 'hot' ? { fill: 'signal', tier } : { tier });
-    });
+    k.moving('kernel', [0, TP, KZ], () => k.box(-0.34, 0, -0.05, 0.34, KT, 0.05, { tier: toneOf(o, 'kernel') }));
   },
 });

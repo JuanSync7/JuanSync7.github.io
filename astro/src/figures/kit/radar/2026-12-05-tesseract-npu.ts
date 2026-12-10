@@ -38,16 +38,18 @@ const spec: Spec = {
     { id: 'npu', part: 'npu-chassis', at: [1.0, 1.5], on: 'bench.top', means: 'the NPU: four matrix units in a chassis, one drawn out' }, // prettier-ignore
     { id: 'core', part: 'circuit-board', at: [1.8, 1.5], on: 'bench.top', means: 'the RISC-V control core and its firmware' }, // prettier-ignore
   ],
-  hot: 'npu.unit',
+  hot: 'core.traces',
   signature: { part: 'npu', noun: 'NPU' },
   motion: {
     cycle: 5,
-    says: 'a matrix unit is drawn out of the NPU, a layer’s result is carried across to compare, and the meters of the calibration chain settle on the simulator’s reading', // prettier-ignore
+    says: 'the control core lights its traces, a matrix unit is drawn out of the NPU, a layer’s result is carried across to compare, and the meters of the calibration chain settle on the simulator’s reading', // prettier-ignore
     tracks: [
       { mover: 'npu.unit', channel: 'moveZ', keys: [[0, 0], [0.4, 0.04], [2.2, 0.18], [4, 0.18], [4.6, 0]] }, // prettier-ignore
+      { mover: 'npu.die', channel: 'moveZ', keys: [[0, 0], [0.4, 0.04], [2.2, 0.18], [4, 0.18], [4.6, 0]] }, // prettier-ignore
       { mover: 'tensor', channel: 'moveX', keys: [[0.4, 0], [2.4, 0.9]], shown: [0, 4.6] }, // prettier-ignore
       { mover: 'workshop.needle', channel: 'turnZ', keys: [[0, 0], [0.8, -0.3], [2.6, -0.8], [4, -0.8], [4.6, 0]] }, // prettier-ignore
       { mover: 'better.needle', channel: 'turnZ', keys: [[0, 0], [0.8, -0.2], [2.6, -0.8], [4, -0.8], [4.6, 0]] }, // prettier-ignore
+      { mover: 'core.traces', channel: 'reveal', keys: [[0.1, 0], [0.7, 1], [4, 1], [4.6, 0]] }, // prettier-ignore
       { mover: 'simulator.readout', channel: 'reveal', keys: [[1.4, 0], [2.6, 1], [4, 1], [4.6, 0]] }, // prettier-ignore
     ],
   },

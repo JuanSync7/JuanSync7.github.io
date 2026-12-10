@@ -12,7 +12,7 @@ export const xrayScanner = definePart({
   id: 'xray-scanner',
   name: 'Baggage X-ray scanner',
   depicts:
-    'A checkpoint baggage scanner, 140 by 60 by 98 cm: a cabinet with a belt, a roller table at each end, a lead-curtained tunnel hood open at both ends with a beacon on top, and a 40 cm tray that rides the belt into the tunnel',
+    'A checkpoint baggage scanner, 140 by 60 by 98 cm: a cabinet with a belt, a roller table at each end, a lead-curtained tunnel hood open at both ends with a beacon on top, and a 40 cm tray with a bag in it that rides the belt into the tunnel',
   labels: ['scanner', 'scan', 'security scan', 'x-ray', 'checkpoint', 'baggage', 'inspect', 'static analysis', 'security check', 'vulnerability scan'], // prettier-ignore
   category: 'machine',
   stands: 'floor',
@@ -22,8 +22,9 @@ export const xrayScanner = definePart({
   foot: () => [-0.7, -0.3, 0.7, 0.3],
   movers: () => [
     { name: 'tray', pivot: [WAIT, BY, 0], motions: ['moveX'], means: 'the tray: moveX 0 waits on the infeed table, −0.5 in the tunnel, −1.0 out at the far end' }, // prettier-ignore
+    { name: 'bag', pivot: [WAIT, BY, 0], motions: ['moveX'], means: 'the bag in the tray, what is scanned: moves with it (the same moveX)' }, // prettier-ignore
   ],
-  hot: ['tray'],
+  hot: ['bag'],
   build(k, _p, o) {
     k.object('body', () => {
       k.box(-0.35, 0, -0.3, 0.35, BY - 0.04, 0.3);
@@ -40,9 +41,12 @@ export const xrayScanner = definePart({
       k.rect('x', 0.241, HY - 0.08, -0.26, HY - 0.02, 0.26, 'soft');
       k.cyl(0, HY, 0, 0.04, 0.09);
     });
-    const tier = toneOf(o, 'tray');
-    k.moving('tray', [WAIT, BY, 0], () => {
-      k.box(-TX, 0, -TZ, TX, TH, TZ, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+    k.moving('tray', [WAIT, BY, 0], () => k.box(-TX, 0, -TZ, TX, TH, TZ));
+    // The bag in the tray, what the scan looks into: its zip and its handle.
+    k.moving('bag', [WAIT, BY, 0], () => {
+      k.box(-0.1, TH, -0.07, 0.1, TH + 0.09, 0.07, { tier: toneOf(o, 'bag') });
+      k.line([[-0.09, TH + 0.091, 0], [0.09, TH + 0.091, 0]], toneOf(o, 'bag', 'soft')); // prettier-ignore
+      k.rect('z', 0.071, -0.04, TH + 0.06, 0.04, TH + 0.075, toneOf(o, 'bag', 'soft'));
     });
   },
 });

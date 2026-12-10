@@ -58,7 +58,7 @@ const spec: Spec = {
     { id: 'wall', part: 'glove-box', at: [1.2, 1.6], on: 'bench.top', means: 'the clean room: only the method card passes from one reader to the other' }, // prettier-ignore
     { id: 'native', part: 'laptop', at: [2.05, 1.6], on: 'bench.top', means: 'the native copy, written for this machine and this agent' }, // prettier-ignore
   ],
-  hot: 'wall.tray',
+  hot: 'wall.card',
   signature: { part: 'wall', noun: 'quarantine' },
   motion: {
     cycle: 5,
@@ -66,6 +66,17 @@ const spec: Spec = {
     tracks: [
       {
         mover: 'wall.tray',
+        channel: 'moveX',
+        keys: [
+          [0, 0],
+          [0.6, 0],
+          [2.6, 0.8],
+          [4, 0.8],
+          [4.6, 0],
+        ],
+      },
+      {
+        mover: 'wall.card',
         channel: 'moveX',
         keys: [
           [0, 0],
@@ -86,7 +97,27 @@ const spec: Spec = {
         ],
       },
       {
+        mover: 'original.label',
+        channel: 'moveX',
+        keys: [
+          [0, 0],
+          [2.4, -0.2],
+          [4, -0.2],
+          [4.6, 0],
+        ],
+      },
+      {
         mover: 'copy.card',
+        channel: 'moveX',
+        keys: [
+          [0, 0],
+          [2.4, -0.43],
+          [4, -0.43],
+          [4.6, 0],
+        ],
+      },
+      {
+        mover: 'copy.label',
         channel: 'moveX',
         keys: [
           [0, 0],

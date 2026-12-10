@@ -1,8 +1,10 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { paramsOf, type Part } from './part.ts';
-import { analogueMeter, chartRecorder, referenceStandard, skillGauge } from './parts/gauges.ts';
+import { analogueMeter, chartRecorder, referenceStandard } from './parts/gauges.ts';
+import { skillGauge } from './parts/jigs.ts';
 import { crate, pallet } from './parts/freight.ts';
-import { barrierGate, conveyor, cube, floorDuct, lane, parcel, puck, taskStation } from './parts/flow.ts';
+import { barrierGate, conveyor, floorDuct, lane, parcel, taskStation } from './parts/flow.ts';
+import { cube, puck } from './parts/workpieces.ts';
 import { citationBoard, diagramBoard } from './parts/diagramming.ts';
 import { checkTerminal, keyboard, laptop, monitor, mouse } from './parts/devices.ts';
 import { circuitBoard, fpgaCard, testSocket, trainiumTray } from './parts/hardware.ts';

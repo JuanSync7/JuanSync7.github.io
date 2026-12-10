@@ -8,6 +8,8 @@ import type { V3 } from '../pen.ts';
 const [RX, RZ, RH] = [0.25, 0.4, 1.0];
 const [FR, FY, FZ] = [0.15, 0.78, 0.2];
 const FLANGE: [number, number][] = Array.from({ length: 24 }, (_, i) => [FR * Math.cos((i * Math.PI) / 12), FR * Math.sin((i * Math.PI) / 12)]); // prettier-ignore
+/** The tape wound on a reel, a pack 17 cm across on its face, and the tape's end across it. */
+const PACK: [number, number][] = Array.from({ length: 24 }, (_, i) => [0.085 * Math.cos((i * Math.PI) / 12), 0.085 * Math.sin((i * Math.PI) / 12)]); // prettier-ignore
 const SPOKES: V3[][] = [0, 1, 2].map((i) => {
   const a = (i * 2 * Math.PI) / 3;
   return [[0.03 * Math.cos(a), 0.03 * Math.sin(a), 0.0255], [0.11 * Math.cos(a), 0.11 * Math.sin(a), 0.0255]]; // prettier-ignore
@@ -23,7 +25,7 @@ export const tapeRecorder = definePart({
   stands: 'floor',
   front: 'x',
   from: '2026-11-22-rust-anything',
-  box: () => [-RX, 0, -RZ, RX + 0.05, RH, RZ],
+  box: () => [-RX, 0, -RZ, RX + 0.055, RH, RZ],
   foot: () => [-RX, -RZ, RX, RZ],
   anchors: () => ({
     jack: { at: [RX, 0.1, -0.3], kind: 'port', means: 'a lead into the front, low on the left' },
@@ -31,8 +33,10 @@ export const tapeRecorder = definePart({
   movers: () => [
     { name: 'reel-a', pivot: [RX + 0.02, FY, -FZ], motions: ['turnX'], means: 'the left reel, paying tape out: turnX' },
     { name: 'reel-b', pivot: [RX + 0.02, FY, FZ], motions: ['turnX'], means: 'the right reel, taking tape up: turnX' },
+    { name: 'tape-a', pivot: [RX + 0.02, FY, -FZ], motions: ['turnX'], means: 'the tape wound on the left reel: turns with it (the same turnX)' }, // prettier-ignore
+    { name: 'tape-b', pivot: [RX + 0.02, FY, FZ], motions: ['turnX'], means: 'the tape wound on the right reel: turns with it (the same turnX)' }, // prettier-ignore
   ],
-  hot: ['reel-a', 'reel-b'],
+  hot: ['tape-a', 'tape-b'],
   build(k, _p, o) {
     k.object('body', () => {
       k.box(-RX, 0, -RZ, RX, RH, RZ);
@@ -46,13 +50,20 @@ export const tapeRecorder = definePart({
       ['reel-a', -FZ],
       ['reel-b', FZ],
     ] as [string, number][]) {
-      // prettier-ignore
-      const tier = toneOf(o, name);
       k.moving(name, [RX + 0.02, FY, z], () => {
-        k.at([0, 0, 0], Math.PI / 2, () => k.slab(FLANGE, 0, 0.025, tier === 'hot' ? { fill: 'signal', tier } : { tier })); // prettier-ignore
-        k.at([0, 0, 0], Math.PI / 2, () => SPOKES.forEach((s) => k.line(s, tier === 'hot' ? 'hot' : 'soft')));
+        k.at([0, 0, 0], Math.PI / 2, () => k.slab(FLANGE, 0, 0.025));
+        k.at([0, 0, 0], Math.PI / 2, () => SPOKES.forEach((s) => k.line(s, 'soft')));
         k.at([0, 0, 0], 0, () => k.cyl(0, -0.03, 0, 0.022, 0.05), 0, Math.PI / 2);
       });
+      // The tape on the reel: its pack, clear of the hub's end, and its loose end, the recording itself.
+      const tape = `tape-${name.slice(-1)}`;
+      k.moving(tape, [RX + 0.02, FY, z], () =>
+        k.at([0, 0, 0], Math.PI / 2, () => {
+          k.slab(PACK, 0.0305, 0.0335, { tier: toneOf(o, tape) });
+          k.circle([0, 0, 0.0345], 0.05, 'z', toneOf(o, tape, 'faint'), 20);
+          k.line([[0.02, 0.08, 0.0345], [0.075, 0.035, 0.0345]], toneOf(o, tape, 'soft')); // prettier-ignore
+        }),
+      );
     }
   },
 });

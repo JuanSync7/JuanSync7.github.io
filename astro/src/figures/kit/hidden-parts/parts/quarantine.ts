@@ -21,9 +21,10 @@ export const gloveBox = definePart({
   box: () => [-GX - 0.002, 0, -GZ - 0.002, GX + 0.002, GH + 0.002, GZ + 0.03],
   foot: () => [-GX, -GZ, GX, GZ],
   movers: () => [
-    { name: 'tray', pivot: [-0.4, BASE, 0], motions: ['moveX'], means: 'the tray with its card: moveX 0 at the left hatch, 0.8 at the right hatch' }, // prettier-ignore
+    { name: 'tray', pivot: [-0.4, BASE, 0], motions: ['moveX'], means: 'the tray: moveX 0 at the left hatch, 0.8 at the right hatch' }, // prettier-ignore
+    { name: 'card', pivot: [-0.4, BASE, 0], motions: ['moveX'], means: 'the card on the tray: moves with it (the same moveX)' }, // prettier-ignore
   ],
-  hot: ['tray'],
+  hot: ['card'],
   build(k, _p, o) {
     k.object('body', () => {
       k.box(-GX, 0, -GZ, GX, BASE, GZ);
@@ -60,10 +61,11 @@ export const gloveBox = definePart({
       );
       k.line([[0, BASE + 0.06, -0.17], [0, BASE + 0.06, 0.17], [0, BASE + 0.1, 0.17], [0, BASE + 0.1, -0.17], [0, BASE + 0.06, -0.17]], 'soft'); // prettier-ignore
     });
-    const tier = toneOf(o, 'tray');
-    k.moving('tray', [-0.4, BASE, 0], () => {
-      k.box(-TX, 0, -TZ, TX, TT, TZ, tier === 'hot' ? { fill: 'signal', tier } : { tier });
-      k.box(-0.08, TT, -0.1, 0.08, TT + 0.015, 0.1, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+    k.moving('tray', [-0.4, BASE, 0], () => k.box(-TX, 0, -TZ, TX, TT, TZ));
+    // The card the tray carries through: what is handed across, its lines of text on its top.
+    k.moving('card', [-0.4, BASE, 0], () => {
+      k.box(-0.08, TT, -0.1, 0.08, TT + 0.015, 0.1, { tier: toneOf(o, 'card') });
+      for (let i = 0; i < 3; i++) k.line([[-0.06, TT + 0.016, 0.07 - i * 0.05], [i === 2 ? 0 : 0.06, TT + 0.016, 0.07 - i * 0.05]], toneOf(o, 'card', 'soft')); // prettier-ignore
     });
   },
 });

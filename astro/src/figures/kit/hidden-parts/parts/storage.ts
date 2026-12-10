@@ -114,9 +114,9 @@ export const lockedCabinet = definePart({
       drawerFront(k, 0.26, 0.41, 0.73, -0.23, 0.23);
       k.box(0.285, 0.04, -0.21, 0.305, 0.76, -0.17);
       k.box(0.26, 0.69, -0.22, 0.305, 0.73, -0.16);
-      padlock(k, [0.305, 0.68, -0.19], 0, 0.9, o.hot === 'lock' ? 'hot' : 'edge');
       k.rect('y', 0.741, -0.2, -0.15, 0.16, 0.15, 'faint');
     });
+    k.object('lock', () => padlock(k, [0.305, 0.68, -0.19], 0, 0.9, o.hot === 'lock' ? 'hot' : 'edge'));
   },
 });
 
@@ -143,10 +143,10 @@ export const policyCabinet = definePart({
       slatsX(k, 0.332, 0.62, 0.07, 5, -0.2, 0.1, 'faint');
       for (const y of [0.3, 1.6]) k.box(0.33, y, -0.27, 0.345, y + 0.1, -0.24);
       k.box(0.33, 1.46, 0.18, 0.36, 1.7, 0.22);
-      padlock(k, [0.36, 1.46, 0.2], 0, 1.35, o.hot === 'lock' ? 'hot' : 'edge');
       // The side's vent panel and the cable gland on top.
       k.rect('z', 0.321, -0.23, 0.3, 0.25, 1.7, 'faint');
       k.rect('y', 1.841, -0.17, -0.12, 0.17, 0.08, 'soft');
     });
+    k.object('lock', () => padlock(k, [0.36, 1.46, 0.2], 0, 1.35, o.hot === 'lock' ? 'hot' : 'edge'));
   },
 });

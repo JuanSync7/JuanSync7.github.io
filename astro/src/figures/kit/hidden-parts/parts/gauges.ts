@@ -35,6 +35,7 @@ export const analogueMeter = definePart({
     { name: 'needle', pivot: DIAL, motions: ['turnZ'], means: 'turnZ 0 is mid-scale; a reading v is (60 − 120 v)° in radians' }, // prettier-ignore
   ],
   hot: ['needle'],
+  hotFill: { needle: 'solid' },
   build(k, p, o) {
     const at = (r: number, v: number, z = m(0.26) + 0.001): V3 => [DIAL[0] + r * Math.cos(angle(v)), DIAL[1] + r * Math.sin(angle(v)), z]; // prettier-ignore
     const mark = num(p, 'mark');
@@ -91,7 +92,7 @@ export const chartRecorder = definePart({
     { name: 'gantry', pivot: [-0.31, 0.2, 0], motions: ['moveX'], means: 'the bar across the chart: moveX 0..0.66' },
     { name: 'pen', pivot: [-0.31, 0.174, 0.36], motions: ['moveX', 'moveZ'], means: 'the pen: moveX 0..0.66 along time, moveZ −0.6..0 up the use' }, // prettier-ignore
   ],
-  hot: ['pen'],
+  hot: ['trace', 'pen'],
   build(k, p, o) {
     const cap = num(p, 'cap');
     k.object('body', () => {
@@ -107,7 +108,7 @@ export const chartRecorder = definePart({
       k.rect('x', 0.471, DECK - 0.14, -0.36, DECK - 0.03, 0.36, 'soft');
       for (const z of [-0.28, -0.2]) k.circle([0.472, DECK - 0.085, z], 0.022, 'x', 'soft', 12);
     });
-    const tier = o.hot === 'pen' ? 'hot' : 'soft';
+    const tier = toneOf(o, 'trace', 'soft');
     // The pen's trace, solid while it records and dashed once it forecasts.
     k.moving('trace', [0, 0, 0], () => {
       const n = USE.length - 1;
@@ -176,53 +177,6 @@ export const referenceStandard = definePart({
         const x = -0.17 + i * 0.021;
         k.line([[x + 0.012, 0.145, FACE + 0.001], [x, 0.145, FACE + 0.001], [x, 0.11, FACE + 0.001], [x + 0.012, 0.11, FACE + 0.001], [x + 0.012, 0.145, FACE + 0.001]], tier); // prettier-ignore
       }
-    });
-  },
-});
-
-/** The jig's base (x from GXA to GXB, half-width in z), its wall (x from GWA to GWB, slot half-width and height),
- *  and the card (half-width, height, thickness) that rests in front of the wall and is pushed into the slot. */
-const [GXA, GXB, GJZ, GJH] = [-0.335, 0.335, 0.27, 0.45];
-const [GWA, GWB, GSZ, GSY0, GSY1] = [-0.295, -0.205, 0.158, 0.045, 0.42];
-const [GCZ, GCH, GCT, GCX] = [0.15, 0.36, 0.018, 0.185];
-
-export const skillGauge = definePart({
-  id: 'skill-gauge',
-  name: 'Skill go/no-go gauge',
-  depicts:
-    'A bench go/no-go gauge for a skill’s card, 67 by 54 by 45 cm: a base, a wall with a slot cut to the limit, and a 30 by 36 cm card that rests in front of it and is pushed into the slot, or jams',
-  labels: ['skill', 'skill check', 'harness check', 'description limit', 'loads', 'go/no-go', 'limit gauge', 'static check', 'well formed', 'agent harness'], // prettier-ignore
-  category: 'machine',
-  stands: 'top',
-  front: 'x',
-  from: '2026-11-23-skillevaluator',
-  box: () => [GXA, 0, -GJZ, GXB, GJH, GJZ],
-  foot: () => [GXA, -GJZ, GXB, GJZ],
-  anchors: () => ({
-    lead: { at: [GXB, 0.02, 0.15], kind: 'port', means: 'a lead into the base’s +x end' },
-  }),
-  movers: () => [
-    {
-      name: 'card',
-      pivot: [GCX, GSY0, 0],
-      motions: ['moveX'],
-      reach: [GWA, GSY0, -GCZ, GCX + GCT, GSY0 + GCH, GCZ],
-      means: 'the skill’s card: moveX 0 rests in front of the wall, −0.435 is through the slot',
-    },
-  ],
-  hot: ['card'],
-  build(k, _p, o) {
-    k.object('body', () => {
-      k.box(GXA, 0, -GJZ, GXB, 0.03, GJZ);
-      k.box(GWA, 0.03, -GJZ, GWB, GJH, -GSZ);
-      k.box(GWA, 0.03, GSZ, GWB, GJH, GJZ);
-      k.box(GWA, GSY1, -GSZ, GWB, GJH, GSZ);
-      k.box(GWA, 0.03, -GSZ, GWB, GSY0, GSZ);
-      k.rect('x', GWB + 0.001, GSY0 + 0.01, -GSZ + 0.01, GSY1 - 0.01, GSZ - 0.01, 'soft');
-    });
-    const tier = toneOf(o, 'card');
-    k.moving('card', [GCX, GSY0, 0], () => {
-      k.box(0, 0, -GCZ, GCT, GCH, GCZ, tier === 'hot' ? { fill: 'signal', tier } : { tier });
     });
   },
 });

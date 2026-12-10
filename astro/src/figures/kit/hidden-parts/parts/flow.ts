@@ -30,7 +30,7 @@ export const lane = definePart({
 export const parcel = definePart({
   id: 'parcel',
   name: 'Parcel',
-  depicts: 'A taped box with a label on its side, 26 by 24 by 30 cm',
+  depicts: 'A taped box with a label on its side, 26 by 24 by 30 cm; the label is what may be hot',
   labels: ['request', 'message', 'job', 'packet', 'task', 'payload', 'item', 'event', 'order', 'call', 'ticket', 'command'], // prettier-ignore
   category: 'item',
   stands: 'any',
@@ -39,12 +39,18 @@ export const parcel = definePart({
   box: () => [-0.13, 0, -0.12, 0.13, 0.302, 0.122],
   foot: () => [-0.13, -0.12, 0.13, 0.12],
   carried: ['moveX', 'moveY', 'moveZ'],
-  hot: ['body'],
+  hot: ['label'],
   build(k, _p, o) {
     k.object('body', () => {
-      k.box(-0.13, 0, -0.12, 0.13, 0.3, 0.12, { tier: toneOf(o, 'body') });
+      k.box(-0.13, 0, -0.12, 0.13, 0.3, 0.12);
       k.line([[-0.13, 0.301, 0], [0.13, 0.301, 0]], 'faint'); // prettier-ignore
-      k.rect('z', 0.121, -0.07, 0.08, 0.07, 0.18, 'soft');
+    });
+    // The label on its face: the address, and a bar code under it.
+    const tier = toneOf(o, 'label', 'soft');
+    k.object('label', () => {
+      k.box(-0.1, 0.06, 0.12, 0.1, 0.22, 0.122, { tier: toneOf(o, 'label') });
+      for (let i = 0; i < 3; i++) k.line([[-0.08, 0.195 - i * 0.03, 0.123], [i === 2 ? 0.01 : 0.08, 0.195 - i * 0.03, 0.123]], tier); // prettier-ignore
+      k.rect('z', 0.123, -0.08, 0.08, 0.08, 0.1, tier);
     });
   },
 });
@@ -148,44 +154,6 @@ export const taskStation = definePart({
         }
       });
     });
-  },
-});
-
-export const cube = definePart({
-  id: 'cube',
-  name: 'Workpiece, square',
-  depicts: 'A 15 cm cube riding a belt: work in one typed form',
-  labels: ['work item', 'artifact', 'output', 'unit of work', 'typed data', 'square input', 'product'],
-  category: 'item',
-  stands: 'any',
-  front: 'any',
-  from: 'agents',
-  box: () => [-0.075, 0, -0.075, 0.075, 0.15, 0.075],
-  foot: () => [-0.075, -0.075, 0.075, 0.075],
-  carried: ['moveX', 'moveY', 'moveZ'],
-  hot: ['body'],
-  build(k, _p, o) {
-    const hot = o.hot === 'body';
-    k.object('body', () => k.box(-0.075, 0, -0.075, 0.075, 0.15, 0.075, hot ? { fill: 'signal', tier: 'hot' } : {}));
-  },
-});
-
-export const puck = definePart({
-  id: 'puck',
-  name: 'Workpiece, round',
-  depicts: 'A 16 cm puck riding a belt: work in the other typed form',
-  labels: ['work item', 'artifact', 'output', 'unit of work', 'typed data', 'round output', 'token'],
-  category: 'item',
-  stands: 'any',
-  front: 'any',
-  from: 'agents',
-  box: () => [-0.08, 0, -0.08, 0.08, 0.13, 0.08],
-  foot: () => [-0.08, -0.08, 0.08, 0.08],
-  carried: ['moveX', 'moveY', 'moveZ'],
-  hot: ['body'],
-  build(k, _p, o) {
-    const hot = o.hot === 'body';
-    k.object('body', () => k.cyl(0, 0, 0, 0.08, 0.13, hot ? { fill: 'signal', tier: 'hot' } : {}));
   },
 });
 

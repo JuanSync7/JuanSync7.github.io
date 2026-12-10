@@ -47,18 +47,20 @@ export const gatewayAppliance = definePart({
     'out-1': { at: PORT(3), kind: 'port', means: 'first port out' },
     'out-2': { at: PORT(4), kind: 'port', means: 'second port out' },
   }),
-  hot: ['top'],
+  hot: ['lights'],
   build(k, _p, o) {
-    const top = toneOf(o, 'top', 'soft');
     k.object('body', () => {
       k.box(-0.2, 0, -0.23, 0.2, 0.66, 0.23);
       k.rect('z', 0.231, -0.16, 0.06, 0.16, 0.6, 'soft');
       k.rect('x', 0.201, 0.06, -0.19, 0.6, 0.19, 'soft');
       slatsX(k, 0.202, 0.4, 0.05, 6, -0.13, 0.13, 'faint');
-      k.box(-0.22, 0.66, -0.25, 0.22, 0.82, 0.25, { tier: toneOf(o, 'top') });
-      // The front: a row of ports and the status lights.
-      for (let i = 0; i < 6; i++) k.rect('z', 0.251, -0.17 + i * 0.05, 0.71, -0.135 + i * 0.05, 0.75, top);
-      for (let i = 0; i < 3; i++) k.circle([0.12 + i * 0.03, 0.78, 0.251], 0.009, 'z', top, 10);
+      k.box(-0.22, 0.66, -0.25, 0.22, 0.82, 0.25);
+      // The front: a row of ports.
+      for (let i = 0; i < 6; i++) k.rect('z', 0.251, -0.17 + i * 0.05, 0.71, -0.135 + i * 0.05, 0.75, 'soft');
+    });
+    // The three status lights on the appliance's front, lit when it routes.
+    k.object('lights', () => {
+      for (let i = 0; i < 3; i++) k.circle([0.12 + i * 0.03, 0.78, 0.251], 0.009, 'z', toneOf(o, 'lights', 'soft'), 10);
     });
   },
 });

@@ -193,6 +193,23 @@ export function coverOf(
   return { cells, core };
 }
 
+/** How long the outlines' lines run on the card drawn `scale` times its size, in its pixels: a solid's outline
+ *  all round, a line about half its outline's (the hull of a straight line runs along it and back). What an
+ *  accent drawn in the hot tier shows of itself is its lines, so this, not its area, is how much of it the eye
+ *  can land on. */
+export function inkOf(shots: readonly { outline: [number, number][]; solid: boolean }[], scale = 1): number {
+  let ink = 0;
+  for (const { outline, solid } of shots) {
+    let round = 0;
+    outline.forEach((p, i) => {
+      const q = outline[(i + 1) % outline.length] ?? p;
+      round += Math.hypot(q[0] - p[0], q[1] - p[1]);
+    });
+    ink += (solid ? round : round / 2) * scale;
+  }
+  return ink;
+}
+
 /** The audit's change between its two frames, estimated: 0 when nothing moves. `marks` are the scene's as
  *  the measuring pen drew it; `rest` says where each mover turns about and how its part is turned. A mark's
  *  outline is drawn, a mover's reveal drawing a share of its marks' outlines. As calibrated in round 1 of the
