@@ -11,4 +11,5 @@ export { default as r2026_11_30_safe_anything } from './2026-11-30-safe-anything
 export { default as r2026_12_01_diderot } from './2026-12-01-diderot';
 export { default as r2026_12_02_enterplace } from './2026-12-02-enterplace';
 export { default as r2026_12_04_ai4fpv } from './2026-12-04-ai4fpv';
+export { default as r2026_12_05_tesseract_npu } from './2026-12-05-tesseract-npu';
 export { default as r2026_12_09_garmr } from './2026-12-09-garmr';

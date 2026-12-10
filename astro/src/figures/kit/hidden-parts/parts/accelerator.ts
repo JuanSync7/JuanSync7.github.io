@@ -1,0 +1,54 @@
+// One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { definePart, toneOf } from '../part.ts';
+
+/** An inference accelerator chassis at its real size: four matrix-unit sleds in a row, one drawn out. */
+
+/** The chassis half-width, half-depth and height; the sled's half-width, its height range and depth. */
+const [CW, CD, CH] = [0.22, 0.275, 0.3];
+const [SW, SY0, SY1, SD] = [0.04, 0.08, 0.26, 0.16];
+const SX = [-0.15, -0.05, 0.05, 0.15];
+
+export const npuChassis = definePart({
+  id: 'npu-chassis',
+  name: 'Accelerator chassis',
+  depicts:
+    'A bench inference-accelerator chassis, 44 by 30 by 55 cm: four matrix-unit sleds in a row on its face (+z) with a handle each, a fan strip and a status panel under them, vents on top; the first sled draws out 18 cm',
+  labels: ['NPU', 'accelerator', 'matrix unit', 'inference engine', 'compute unit', 'hardware design', 'chassis', 'systolic array', 'tensor engine', 'LLM hardware'], // prettier-ignore
+  category: 'machine',
+  stands: 'any',
+  front: 'z',
+  from: '2026-12-05-tesseract-npu',
+  box: () => [-CW, 0, -CD, CW, CH, CD],
+  foot: () => [-CW, -CD, CW, CD],
+  movers: () => [
+    {
+      name: 'unit',
+      pivot: [SX[0]!, SY0, CD],
+      motions: ['moveZ'],
+      reach: [SX[0]! - SW, SY0, CD - SD, SX[0]! + SW, SY1, CD + 0.2],
+      means: 'the first matrix-unit sled: moveZ 0 seated, 0.18 drawn out of its slot',
+    },
+  ],
+  hot: ['unit'],
+  build(k, _p, o) {
+    k.object('body', () => {
+      // The body round the first sled's slot, so the sled stands in a cavity and not inside the solid.
+      k.box(-CW, 0, -CD, CW, CH, CD - SD);
+      k.box(-CW, 0, CD - SD, CW, SY0, CD);
+      k.box(-CW, SY1, CD - SD, CW, CH, CD);
+      k.box(-CW, SY0, CD - SD, SX[0]! - SW, SY1, CD);
+      k.box(SX[0]! + SW, SY0, CD - SD, CW, SY1, CD);
+      for (const x of SX.slice(1)) {
+        k.rect('z', CD + 0.001, x - SW, SY0, x + SW, SY1, 'soft');
+        k.rect('z', CD + 0.001, x - 0.015, SY0 + 0.07, x + 0.015, SY0 + 0.085, 'faint');
+      }
+      for (let i = 0; i < 4; i++) k.line([[-CW + 0.02, 0.02 + i * 0.005, CD + 0.001], [CW - 0.02, 0.02 + i * 0.005, CD + 0.001]], 'faint'); // prettier-ignore
+      for (let i = 0; i < 8; i++) k.line([[-0.2 + i * 0.05, CH + 0.001, -0.2], [-0.2 + i * 0.05, CH + 0.001, 0.2]], 'faint'); // prettier-ignore
+    });
+    const tier = toneOf(o, 'unit');
+    k.moving('unit', [SX[0]!, SY0, CD], () => {
+      k.box(-SW, 0, -SD, SW, SY1 - SY0, 0.01, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+      k.rect('z', 0.011, -0.015, 0.07, 0.015, 0.085, 'faint');
+    });
+  },
+});
