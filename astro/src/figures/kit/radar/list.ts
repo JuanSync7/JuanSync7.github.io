@@ -9,4 +9,5 @@ export { default as r2026_11_28_open_diagram } from './2026-11-28-open-diagram';
 export { default as r2026_11_29_briefcheck } from './2026-11-29-briefcheck';
 export { default as r2026_11_30_safe_anything } from './2026-11-30-safe-anything';
 export { default as r2026_12_01_diderot } from './2026-12-01-diderot';
+export { default as r2026_12_02_enterplace } from './2026-12-02-enterplace';
 export { default as r2026_12_09_garmr } from './2026-12-09-garmr';

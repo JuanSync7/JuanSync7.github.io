@@ -62,3 +62,52 @@ export const cardCatalogue = definePart({
     });
   },
 });
+
+/** The chained log: its plinth's half-length and half-depth, the volumes’ half-length, half-depth and height. */
+const [PL, PD] = [0.8, 0.18];
+const [VX, VZ, VH] = [0.11, 0.15, 0.3];
+/** The entry's slot, and how high above its slot it hangs at rest. */
+const [EXS, EHOVER] = [0.6, 0.25];
+const FIXED = [-0.6, -0.3, 0, 0.3];
+
+export const chainedLog = definePart({
+  id: 'chained-log',
+  name: 'Chained log',
+  depicts:
+    'A tamper-evident log on a 160 by 36 cm plinth: four ledger volumes in a row, each chained to the next by a pair of links, and a fifth volume hanging above the end of the row ready to be set down and chained on',
+  labels: ['chain', 'hash chain', 'audit log', 'tamper-evident', 'audit trail', 'chained log', 'immutable log', 'blockchain', 'record', 'verify', 'fingerprint'], // prettier-ignore
+  category: 'record',
+  stands: 'any',
+  front: 'z',
+  from: '2026-12-02-enterplace',
+  box: () => [-PL, 0, -PD, PL, 0.04 + EHOVER + VH, PD],
+  foot: () => [-PL, -PD, PL, PD],
+  movers: () => [
+    { name: 'entry', pivot: [EXS, 0.04 + EHOVER, 0], motions: ['moveY'], means: 'the new volume: moveY 0 hangs above the end of the row, −0.25 set down on the plinth' }, // prettier-ignore
+    { name: 'links', pivot: [EXS - 0.15, 0.2, PD], motions: ['reveal'], means: 'the pair of links that chain the new volume to the last' }, // prettier-ignore
+  ],
+  hot: ['entry'],
+  build(k, _p, o) {
+    k.object('body', () => {
+      k.box(-PL, 0, -PD, PL, 0.04, PD);
+      for (const x of FIXED) {
+        k.box(x - VX, 0.04, -VZ, x + VX, 0.04 + VH, VZ);
+        k.rect('z', VZ + 0.001, x - VX + 0.03, 0.04 + VH - 0.08, x + VX - 0.03, 0.04 + VH - 0.03, 'soft');
+        k.line([[x - VX + 0.03, 0.04 + 0.05, VZ + 0.001], [x + VX - 0.03, 0.04 + 0.05, VZ + 0.001]], 'faint'); // prettier-ignore
+      }
+      for (let i = 0; i < FIXED.length - 1; i++) {
+        const x = ((FIXED[i] ?? 0) + (FIXED[i + 1] ?? 0)) / 2;
+        k.torus(x - 0.02, 0.2, VZ + 0.012, 0.03, 0.006);
+        k.torus(x + 0.02, 0.2, VZ + 0.012, 0.03, 0.006);
+      }
+    });
+    const tier = toneOf(o, 'entry');
+    k.moving('entry', [EXS, 0.04 + EHOVER, 0], () => {
+      k.box(-VX, 0, -VZ, VX, VH, VZ, tier === 'hot' ? { fill: 'signal', tier } : { tier });
+    });
+    k.moving('links', [EXS - 0.15, 0.2, PD], () => {
+      k.torus(-0.02, 0, -PD + VZ + 0.012, 0.03, 0.006);
+      k.torus(0.02, 0, -PD + VZ + 0.012, 0.03, 0.006);
+    });
+  },
+});
