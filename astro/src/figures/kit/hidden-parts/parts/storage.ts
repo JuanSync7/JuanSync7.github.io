@@ -41,7 +41,7 @@ export const filingCabinet = definePart({
   name: 'Filing cabinet',
   depicts:
     'A tall four-drawer cabinet; one drawer slides out on its runners and a document lifts from its hanging folders',
-  labels: ['archive', 'knowledge base', 'documents', 'files', 'retrieval', 'search', 'corpus', 'records', 'RAG', 'memory'], // prettier-ignore
+  labels: ['archive', 'knowledge base', 'documents', 'files', 'retrieval', 'search', 'corpus', 'records', 'RAG', 'memory', 'citations'], // prettier-ignore
   category: 'storage',
   stands: 'floor',
   front: 'x',

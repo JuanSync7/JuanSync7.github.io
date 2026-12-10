@@ -38,7 +38,7 @@ export const workstationTower = definePart({
   id: 'workstation-tower',
   name: 'Workstation tower',
   depicts: 'A 52 cm PC tower: glass side on +z showing two GPUs, a cooler, memory and a fan; mesh front on +x',
-  labels: ['self-hosted', 'workstation', 'local model', 'GPU', 'on-prem', 'private compute', 'desktop', 'PC'],
+  labels: ['self-hosted', 'workstation', 'local model', 'GPU', 'on-prem', 'private compute', 'desktop', 'PC', 'CPU'],
   category: 'machine',
   stands: 'floor',
   front: 'x',

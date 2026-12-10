@@ -5,8 +5,8 @@ import { crate, pallet } from './parts/freight.ts';
 import { barrierGate, conveyor, cube, floorDuct, lane, parcel, puck, taskStation } from './parts/flow.ts';
 import { checkTerminal, keyboard, laptop, monitor, mouse } from './parts/devices.ts';
 import { circuitBoard, fpgaCard, testSocket } from './parts/hardware.ts';
-import { bladeRack, gatewayAppliance, heatsinkModule, serverRack, serviceBox } from './parts/machines.ts';
-import { budgetColumn, ledgerBook, lectern } from './parts/records.ts';
+import { bladeRack, gatewayAppliance, heatsinkModule, ratchetWheel, serverRack, serviceBox } from './parts/machines.ts';
+import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
 import { workstationTower } from './parts/tower.ts';
@@ -26,6 +26,8 @@ export const PARTS: readonly Part[] = [
   budgetColumn,
   ledgerBook,
   lectern,
+  ratchetWheel,
+  pigeonholeSorter,
   analogueMeter,
   chartRecorder,
   referenceStandard,

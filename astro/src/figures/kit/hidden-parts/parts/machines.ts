@@ -141,3 +141,60 @@ export const heatsinkModule = definePart({
     });
   },
 });
+
+/** The ratchet and pawl: a toothed wheel on a hub between two bearing posts, and a pawl pivoted on a post
+ *  behind it whose tip rides the teeth, so the wheel turns one way only. The wheel and the pawl stand in the
+ *  y-z plane, seen face on from +x: each is a flat outline (u, y) drawn by `slab` inside `k.at(…, π/2)`, which
+ *  turns the outline's u onto world -z and its thickness onto x. */
+const RT: [number, number] = [0.14, 0.17];
+const RN = 12;
+const RC = 0.4;
+
+/** The wheel's outline: RN teeth, each a root and a tip a little further round (a sawtooth). */
+function sawtooth(): [number, number][] {
+  const out: [number, number][] = [];
+  const step = (Math.PI * 2) / RN;
+  for (let i = 0; i < RN; i++) {
+    const a = i * step;
+    out.push([RT[0] * Math.cos(a), RT[0] * Math.sin(a)]);
+    out.push([RT[1] * Math.cos(a + 0.8 * step), RT[1] * Math.sin(a + 0.8 * step)]);
+  }
+  return out;
+}
+
+/** The pawl's outline about its pivot: a lever 6 cm deep at the pin, 20 cm to the tip over the wheel's top. */
+const PAWL: [number, number][] = [[0, 0.04], [0.13, 0.03], [0.2, 0.0], [0.2, -0.02], [0, -0.02]]; // prettier-ignore
+
+export const ratchetWheel = definePart({
+  id: 'ratchet-wheel',
+  name: 'Ratchet and pawl',
+  depicts: 'A 34 cm toothed ratchet wheel on a hub between two bearing posts, and a pawl on a post behind it that stops it turning back, 24 by 56 by 64 cm', // prettier-ignore
+  labels: ['ratchet', 'pawl', 'one-way lock', 'typed rule', 'enforce', 'guardrail', 'ratchet level', 'no going back', 'escapement'], // prettier-ignore
+  category: 'machine',
+  stands: 'floor',
+  front: 'x',
+  from: '2026-12-30-ratchet',
+  box: () => [-0.12, 0, -0.28, 0.12, 0.64, 0.28],
+  foot: () => [-0.12, -0.28, 0.12, 0.28],
+  movers: () => [
+    { name: 'wheel', pivot: [0, RC, 0], motions: ['turnX'], means: 'the wheel on its hub: turnX, one tooth is 0.52 rad, forward only' }, // prettier-ignore
+    { name: 'pawl', pivot: [0, 0.6, 0.2], motions: ['turnX'], means: 'the pawl: turnX 0 down on the teeth, about 0.15 to lift over a tooth' }, // prettier-ignore
+  ],
+  hot: ['pawl'],
+  build(k, _p, o) {
+    k.object('body', () => {
+      k.box(-0.12, 0, -0.28, 0.12, 0.03, 0.28);
+      k.box(-0.095, 0.03, -0.05, -0.055, 0.45, 0.05);
+      k.box(0.055, 0.03, -0.05, 0.095, 0.45, 0.05);
+      k.box(-0.04, 0.03, 0.2, 0.04, 0.64, 0.26);
+    });
+    // A mover draws about its pivot: (0, 0, 0) here is (0, RC, 0) of the part. No k.object inside k.moving.
+    k.moving('wheel', [0, RC, 0], () => {
+      k.at([0, 0, 0], Math.PI / 2, () => k.slab(sawtooth(), -0.02, 0.02));
+      k.at([0, 0, 0], 0, () => k.cyl(0, -0.055, 0, 0.03, 0.11), 0, Math.PI / 2);
+    });
+    k.moving('pawl', [0, 0.6, 0.2], () => {
+      k.at([0, 0, 0], Math.PI / 2, () => k.slab(PAWL, -0.025, 0.025, { tier: toneOf(o, 'pawl') }));
+    });
+  },
+});

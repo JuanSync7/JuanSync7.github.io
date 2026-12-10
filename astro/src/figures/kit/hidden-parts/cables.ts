@@ -62,7 +62,7 @@ export function linkIssues(
   say: (c: string, m: string) => void,
 ): void {
   const names = new Set<string>(['floor', ...spec.parts.map((p) => p.id)]);
-  for (const l of spec.links) {
+  for (const l of spec.links ?? []) {
     if (!KEBAB.test(l.name) || names.has(l.name)) say('name', `cable '${l.name}' is not a unique kebab-case name`);
     names.add(l.name);
     const [a, b] = [anchorOf(placedMap, l.from), anchorOf(placedMap, l.to)];

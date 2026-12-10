@@ -29,6 +29,9 @@ export interface Placement {
   carried?: boolean;
   /** What of the source it stands for, in a few words. */
   means: string;
+  /** `host`: it only carries other parts (a bench, a table) and stands for no concept itself; it must carry
+   *  at least one part that does, and may be neither hot nor the signature. */
+  role?: 'host';
 }
 
 export interface Link {
@@ -62,7 +65,8 @@ export interface Spec {
   /** The floor's side, metres. */
   floor: number;
   parts: Placement[];
-  links: Link[];
+  /** Cables, only where the source has a connection; none when left out. */
+  links?: Link[];
   /** `<instance>.<piece>` (or `<instance>` for a carried part): the one thing in the signal. */
   hot: string;
   /** The part that shows the source's own distinctive object, not the furniture every scene shares (R-SC-11):
@@ -175,7 +179,7 @@ export function buildSpec(k: Pen, spec: Spec, host: { cable(run: Run): void }): 
     if (p.inst.carried) carried(k, id, p.at, p.yaw, (pen) => p.part.build(pen, p.params, o));
     else p.part.build(placed(k, id, p.at, p.yaw), p.params, o);
   }
-  for (const l of spec.links) {
+  for (const l of spec.links ?? []) {
     const [a, b] = [anchorOf(placedMap, l.from), anchorOf(placedMap, l.to)];
     if (!a || !b) continue;
     host.cable({ name: l.name, pts: [a.at, ...l.via, b.at], r: l.r ?? LIMITS.cableR, tier: l.tier ?? 'faint', plugs: [a.kind === 'port', b.kind === 'port'] }); // prettier-ignore

@@ -58,7 +58,7 @@ export const testSocket = definePart({
   name: 'Chip in a test socket',
   depicts:
     'A chip in a clamshell test socket on a 24 by 18 cm evaluation board on standoffs: the socket, its lid hinged at the back, the chip lifted in and out, pin headers and a lead',
-  labels: ['chip', 'silicon', 'tape-out', 'test socket', 'device under test', 'ASIC', 'bring-up', 'processor', 'die', 'evaluation board'], // prettier-ignore
+  labels: ['chip', 'silicon', 'tape-out', 'test socket', 'device under test', 'ASIC', 'bring-up', 'processor', 'die', 'evaluation board', 'CPU core'], // prettier-ignore
   category: 'machine',
   stands: 'top',
   front: 'any',

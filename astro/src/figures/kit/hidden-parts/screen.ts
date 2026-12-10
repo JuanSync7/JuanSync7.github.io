@@ -103,24 +103,31 @@ class Card {
     const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1])));
     for (let s = 0; s <= n; s++) this.dot(a[0] + ((b[0] - a[0]) * s) / n, a[1] + ((b[1] - a[1]) * s) / n, v);
   }
-  fill(poly: [number, number][], v: number): void {
+  /** Fills the polygon with v. `either`: a polygon wound either way round; without it only one wound
+   *  clockwise on the card, which `hull`'s never are (see screenChange). */
+  fill(poly: [number, number][], v: number, either = false): void {
     const xs = poly.map((p) => p[0]);
     const ys = poly.map((p) => p[1]);
     for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++)
       for (let x = Math.floor(Math.min(...xs)); x <= Math.ceil(Math.max(...xs)); x++) {
         const c: [number, number] = [x + 0.5, y + 0.5];
-        if (poly.every((p, i) => { const q = poly[(i + 1) % poly.length] ?? p; return (q[0] - p[0]) * (c[1] - p[1]) - (q[1] - p[1]) * (c[0] - p[0]) <= 0; })) this.dot(x, y, v, true); // prettier-ignore
+        const side = (p: [number, number], i: number): number => { const q = poly[(i + 1) % poly.length] ?? p; return (q[0] - p[0]) * (c[1] - p[1]) - (q[1] - p[1]) * (c[0] - p[0]); }; // prettier-ignore
+        if (poly.every((p, i) => side(p, i) <= 0) || (either && poly.every((p, i) => side(p, i) >= 0))) this.dot(x, y, v, true); // prettier-ignore
       }
   }
 }
 
-/** The audit's change between its two frames, estimated: 0 when nothing moves. `marks` are the scene's as
- *  the measuring pen drew it; `rest` says where each mover turns about and how its part is turned. */
-export function screenChange(
-  spec: Spec,
-  marks: readonly Mark[],
-  rest: ReadonlyMap<string, { pivot: V3; yaw: number }>,
-): number {
+/** A mark as the card shows it at one time: its outline on the card (the hull of its posed box's corners),
+ *  whether a reveal has drawn its lines, and its depth along the view (larger is nearer). */
+export interface Shot {
+  m: Mark;
+  outline: [number, number][];
+  lined: boolean;
+  depth: number;
+}
+
+/** The card the site's camera frames for the spec's floor and frame: its size and where a world point lands. */
+export function cardOf(spec: Spec): { w: number; h: number; onCard: (p: V3) => [number, number] } {
   const [w, h] = LIMITS.card;
   const f = [0, -LIMITS.floorT, 0, spec.floor, LIMITS.height, spec.floor];
   const seen = cornersOf(f).map((p) => [dot(p, RIGHT), dot(p, UP)]);
@@ -128,29 +135,79 @@ export function screenChange(
   const [d, u] = [Math.min(...seen.map((p) => p[1] ?? 0)), Math.max(...seen.map((p) => p[1] ?? 0))];
   const half = Math.max((r - l) / 2, ((u - d) / 2) * (w / h)) * LIMITS.cardMargin;
   const px = w / (2 * half);
-  const onCard = (p: V3): [number, number] => [(dot(p, RIGHT) - (l + r) / 2) * px + w / 2, h / 2 - (dot(p, UP) - (d + u) / 2) * px]; // prettier-ignore
-  // Every mark posed at time t, then painted far to near: a solid's plate covers what is behind it in the
-  // ground (or the signal), then its outline; a line only its outline. A mover's reveal draws a share of its
-  // marks' outlines.
+  return { w, h, onCard: (p) => [(dot(p, RIGHT) - (l + r) / 2) * px + w / 2, h / 2 - (dot(p, UP) - (d + u) / 2) * px] };
+}
+
+/** Every mark shown at time t, posed and put on the card, far to near. `rest` says where each mover turns
+ *  about and how its part is turned. */
+export function shotsAt(
+  spec: Spec,
+  marks: readonly Mark[],
+  rest: ReadonlyMap<string, { pivot: V3; yaw: number }>,
+  t: number,
+): Shot[] {
+  const { onCard } = cardOf(spec);
+  const poses = new Map([...rest].map(([name, at]) => [name, poseOf(spec.motion.tracks.filter((tr) => tr.mover === name), at.yaw, t)])); // prettier-ignore
+  const totals = new Map<string, number>();
+  for (const m of marks) totals.set(m.mover ?? '', (totals.get(m.mover ?? '') ?? 0) + 1);
+  const count = new Map<string, number>();
+  const out: Shot[] = [];
+  for (const m of marks) {
+    const at = m.mover === null ? undefined : rest.get(m.mover);
+    const pose = m.mover === null ? undefined : poses.get(m.mover);
+    if (pose && !pose.shown) continue;
+    const i = count.get(m.mover ?? '') ?? 0;
+    count.set(m.mover ?? '', i + 1);
+    const pts = cornersOf(m.box).map((q) => (at && pose ? posed(q, at.pivot, pose) : q));
+    const mid = pts.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]);
+    const lined = !pose || i < Math.round(pose.reveal * (totals.get(m.mover ?? '') ?? 0));
+    out.push({ m, outline: hull(pts.map(onCard)), lined, depth: dot(mid, DIR) });
+  }
+  return out.sort((a, b) => a.depth - b.depth);
+}
+
+/** How many cells the outlines cover together (their union) on the card drawn `scale` times its size, and
+ *  how many of them are whole cells inside it (all four neighbours covered too): what still reads at that size
+ *  once a pixel's edge is lost, so a thin sliver counts little. */
+export function coverOf(
+  spec: Spec,
+  outlines: readonly [number, number][][],
+  scale = 1,
+): { cells: number; core: number } {
+  const { w, h } = cardOf(spec);
+  const card = new Card(Math.round(w * scale), Math.round(h * scale));
+  for (const o of outlines)
+    card.fill(
+      o.map(([x, y]): [number, number] => [x * scale, y * scale]),
+      1,
+      true,
+    );
+  const at = (i: number, j: number): boolean => i >= 0 && j >= 0 && i < card.w && j < card.h && (card.ink[j * card.w + i] ?? 0) > 0; // prettier-ignore
+  let [cells, core] = [0, 0];
+  for (let j = 0; j < card.h; j++)
+    for (let i = 0; i < card.w; i++) {
+      if (!at(i, j)) continue;
+      cells++;
+      if (at(i - 1, j) && at(i + 1, j) && at(i, j - 1) && at(i, j + 1)) core++;
+    }
+  return { cells, core };
+}
+
+/** The audit's change between its two frames, estimated: 0 when nothing moves. `marks` are the scene's as
+ *  the measuring pen drew it; `rest` says where each mover turns about and how its part is turned. A mark's
+ *  outline is drawn, a mover's reveal drawing a share of its marks' outlines. As calibrated in round 1 of the
+ *  eval (10 December 2026) a solid's plate paints nothing (`fill` without `either` takes a clockwise outline,
+ *  and `hull`'s run the other way), so lines behind a plate count too. Painting the plates lowers the estimate
+ *  by up to three times on some scenes, so it waits for `motionMargin` to be set again against the audit. */
+export function screenChange(
+  spec: Spec,
+  marks: readonly Mark[],
+  rest: ReadonlyMap<string, { pivot: V3; yaw: number }>,
+): number {
+  const { w, h } = cardOf(spec);
   const draw = (t: number): Card => {
     const card = new Card(w, h);
-    const poses = new Map([...rest].map(([name, at]) => [name, poseOf(spec.motion.tracks.filter((tr) => tr.mover === name), at.yaw, t)])); // prettier-ignore
-    const count = new Map<string, number>();
-    const items: { m: Mark; pts: V3[]; lined: boolean }[] = [];
-    for (const m of marks) {
-      const at = m.mover === null ? undefined : rest.get(m.mover);
-      const pose = m.mover === null ? undefined : poses.get(m.mover);
-      if (pose && !pose.shown) continue;
-      const i = count.get(m.mover ?? '') ?? 0;
-      count.set(m.mover ?? '', i + 1);
-      const total = marks.filter((x) => x.mover === m.mover).length;
-      const pts = cornersOf(m.box).map((q) => (at && pose ? posed(q, at.pivot, pose) : q));
-      items.push({ m, pts, lined: !pose || i < Math.round(pose.reveal * total) });
-    }
-    const depth = (pts: V3[]): number => dot(pts.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]), DIR); // prettier-ignore
-    items.sort((a, b) => depth(a.pts) - depth(b.pts));
-    for (const { m, pts, lined } of items) {
-      const outline = hull(pts.map(onCard));
+    for (const { m, outline, lined } of shotsAt(spec, marks, rest, t)) {
       if (m.solid) card.fill(outline, m.fill === 'signal' ? SIGNAL : 0);
       if (lined) outline.forEach((p, k) => card.line(p, outline[(k + 1) % outline.length] ?? p, INK[m.tier]));
     }

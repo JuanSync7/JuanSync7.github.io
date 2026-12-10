@@ -10,7 +10,11 @@ export { anchorOf, buildSpec, frameOf, layout, moveSpec, restOf, splitRef, world
 export type { Concept, Link, Placed, Placement, Run, Spec } from './compose.ts';
 export { checkSpec } from './coherence.ts';
 export { checkVariety, earlier, overlap, recentOf, reuseOf } from './variety.ts';
-export { screenChange } from './screen.ts';
+export { cardOf, coverOf, screenChange, shotsAt } from './screen.ts';
+export type { Shot } from './screen.ts';
+export { compositionIssues, compositionOf } from './composition.ts';
+export type { Composition } from './composition.ts';
+export { shapeIssues } from './shape.ts';
 export { holds, stem, synonymsOf } from './words.ts';
 export { SYNONYMS } from './synonyms.ts';
 export { axisOf, ease, isShown, play, valueAt } from './motion.ts';

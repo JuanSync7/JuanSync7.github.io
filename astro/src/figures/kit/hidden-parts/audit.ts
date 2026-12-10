@@ -1,7 +1,9 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { LIMITS } from './limits.ts';
-import { boundsOf, MeasurePen, type Aabb } from './measure.ts';
+import { boundsOf, boxOf, cornersOf, MeasurePen, type Aabb } from './measure.ts';
 import { paramsOf, type Params, type Part } from './part.ts';
+import type { V3 } from './pen.ts';
+import { placed, toWorld } from './place.ts';
 
 /** The checks every part of the library passes: named, labelled, sized truly, with a footprint, anchors and
  *  supports inside it, movers as declared, hot pieces that are drawn hot, and a drawing that stays in its box
@@ -27,6 +29,30 @@ function settings(part: Part): Params[] {
   return keys.length ? [paramsOf(part), at('min'), at('max')] : [paramsOf(part)];
 }
 
+/** The part placed as a scene places it, at the centre of a floor of `PLACE_FLOOR` metres, turned 0 and 90
+ *  degrees: every mark must land where its drawing alone, moved and turned there, lands (code `place`: a mover
+ *  drawn about the part's origin rather than its pivot, or a `k.object` inside a `k.moving`, places it twice),
+ *  and inside the site's frame over that floor (code `frame`). */
+const PLACE_FLOOR = 2.6;
+function placedIssues(part: Part, p: Params, alone: MeasurePen, say: (c: string, m: string) => void): void {
+  const frame: Aabb = [0, -LIMITS.floorT, 0, PLACE_FLOOR, LIMITS.height, PLACE_FLOOR];
+  for (const deg of [0, 90]) {
+    const at: V3 = [PLACE_FLOOR / 2, 0, PLACE_FLOOR / 2];
+    const pen = new MeasurePen();
+    part.build(placed(pen, 'part', at, (deg * Math.PI) / 180), p, { hot: null });
+    const off = pen.marks.findIndex((m, i) => {
+      const a = alone.marks[i];
+      const want = a && boxOf(cornersOf(a.box).map((q) => toWorld(at, (deg * Math.PI) / 180, q)));
+      return !want || want.some((v, j) => Math.abs(v - (m.box[j] ?? 0)) > 1e-6);
+    });
+    const [m, a] = [pen.marks[off], alone.marks[off]];
+    if (pen.marks.length !== alone.marks.length) say('place', `placed in a scene it draws ${pen.marks.length} marks, alone ${alone.marks.length}`); // prettier-ignore
+    else if (m && a) say('place', `placed at ${fmt(at)} turned ${deg}°, its ${a.obj} lands at ${fmt(m.box)}, not where its drawing alone lands moved there: inside k.moving draw about the mover's pivot, and never call k.object inside k.moving (it places the part a second time)`); // prettier-ignore
+    const out = pen.marks.find((x) => !(contains(frame, x.box.slice(0, 3), LIMITS.boxTol) && contains(frame, x.box.slice(3), LIMITS.boxTol))); // prettier-ignore
+    if (out) say('frame', `placed at the centre of a ${PLACE_FLOOR} m floor turned ${deg}°, it draws ${fmt(out.box)} outside the frame ${fmt(frame)}, as the site's build would find`); // prettier-ignore
+  }
+}
+
 function drawingIssues(part: Part, p: Params, say: (c: string, m: string) => void): void {
   let pen: MeasurePen;
   try {
@@ -35,6 +61,7 @@ function drawingIssues(part: Part, p: Params, say: (c: string, m: string) => voi
     say('build', `it throws when drawn alone: ${e instanceof Error ? e.message : 'unknown error'}`);
     return;
   }
+  placedIssues(part, p, pen, say);
   const box = part.box(p);
   if (!(box[0] < box[3] && box[1] < box[4] && box[2] < box[5]) || box[1] !== 0) say('box', `its box ${fmt(box)} is empty or does not start at its ground (y 0)`); // prettier-ignore
   const movers = part.movers(p);

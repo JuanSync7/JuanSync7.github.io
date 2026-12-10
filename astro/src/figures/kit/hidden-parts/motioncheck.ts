@@ -47,6 +47,7 @@ export function motionIssues(
       }
     }
   }
+  if (motion.tracks.length && motion.tracks.every((t) => t.channel === 'reveal')) say('motion', 'every track is a reveal: lines drawn in on a still drawing barely change the card; add a mover that moves, turns or grows, or carry a part (R-SC-14)'); // prettier-ignore
   if (motion.tracks.length && !changes) say('motion', `nothing changes between ${LIMITS.frozen.join(' s and ')} s, the frames the figure audit compares`); // prettier-ignore
   const need = LIMITS.auditMotion * LIMITS.motionMargin;
   const seen = changes ? screenChange(spec, marks, rest) : 0;

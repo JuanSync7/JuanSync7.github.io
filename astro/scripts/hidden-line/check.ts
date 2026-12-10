@@ -6,7 +6,16 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { checkVariety, recentOf, reuseOf } from '../../src/figures/kit/hidden-parts/index.ts';
+import {
+  buildSpec,
+  checkVariety,
+  compositionOf,
+  layout,
+  MeasurePen,
+  recentOf,
+  reuseOf,
+  type Spec,
+} from '../../src/figures/kit/hidden-parts/index.ts';
 import { isComposed } from '../../src/figures/kit/hiddencompose';
 import { HIDDEN } from '../../src/figures/kit/hiddenline';
 import { seenAtRest, seenIssues } from '../../src/figures/kit/hiddenseen';
@@ -62,6 +71,17 @@ for (const { spec } of composed) {
   console.log(
     `hidden-line: ok - ${spec.id} composed from the parts library: ${r.instances} placed, reused ${r.reused.length} parts first drawn for earlier scenes (${r.reused.join(', ') || 'none'}), its own ${r.own.length}, reuse ratio ${r.ratio.toFixed(2)}`,
   );
+  console.log(`hidden-line: ok - ${spec.id} composition at rest: ${composition(spec)}`);
+}
+// How each composed scene fills its floor and card at rest, and how much of the card its signature and hot
+// piece take: the numbers behind checkSpec's codes `compose` and `prominence` (its import threw if one failed).
+function composition(spec: Spec): string {
+  const pen = new MeasurePen();
+  buildSpec(pen, spec, { cable: () => undefined });
+  const c = compositionOf(spec, layout(spec).placed, pen.marks);
+  const least = Object.entries(c.quarters).sort((a, b) => a[1] - b[1])[0];
+  const sig = c.signature === null ? 'no signature' : `the signature ${c.signature.toFixed(4)}`;
+  return `floor ${c.floor.toFixed(3)}, least quarter ${least ? `${least[0]} ${least[1].toFixed(2)}` : 'none'}, card ${c.card.toFixed(3)}, ${sig}, the hot piece ${c.hot.toFixed(4)} (${c.hotPhone} whole px on the phone)`;
 }
 // What each composed scene shows at the audit's first frame (its hot piece, every part), and whether it looks
 // like the radar days before it (the scene_compose playbook's checks `seen` and `variety`).

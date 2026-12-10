@@ -1,12 +1,14 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { linkIssues } from './cables.ts';
 import { buildSpec, layout, splitRef, type Placed, type Spec } from './compose.ts';
+import { compositionIssues, compositionOf } from './composition.ts';
 import { LIMITS } from './limits.ts';
 import { boundsOf, MeasurePen, type Aabb } from './measure.ts';
 import { axisOf } from './motion.ts';
 import { motionIssues } from './motioncheck.ts';
 import { fmt, inside, within } from './spans.ts';
 import type { V3 } from './pen.ts';
+import { shapeIssues } from './shape.ts';
 import { reuseOf, signatureIssues } from './variety.ts';
 
 /** Whether a scene holds together, decided from its data before it is drawn: every finding starts with a
@@ -86,8 +88,28 @@ const boxOfRoom = (p: Placed, room: readonly number[]): Aabb => {
   return [Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2]), Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2])];
 };
 
-/** Every way the scene does not hold together; none means it does. */
+/** Every way the scene does not hold together; none means it does. It never throws: a spec of the wrong shape
+ *  is a list of `spec` findings, and anything the checks could not read is one more. */
 export function checkSpec(spec: Spec): string[] {
+  const shape = shapeIssues(spec);
+  if (shape.length) return shape;
+  try {
+    return checks(spec);
+  } catch (e) {
+    return [`[spec] the checks could not read it (${e instanceof Error ? e.message : String(e)}): compare it field by field with Spec in compose.ts`]; // prettier-ignore
+  }
+}
+
+/** A host (role 'host') carries a part that stands for a concept, and is neither hot nor the signature. */
+function hostIssues(spec: Spec, named: ReadonlySet<string>, say: (c: string, m: string) => void): void {
+  for (const h of spec.parts.filter((p) => p.role === 'host')) {
+    const carries = spec.parts.some((q) => named.has(q.id) && [q.on, q.in].some((r) => r !== undefined && splitRef(r)[0] === h.id)); // prettier-ignore
+    if (!carries) say('concept', `${h.id}: a host carries a part that stands for a concept (on or in it); name it in a concept, or leave it out`); // prettier-ignore
+    if (splitRef(spec.hot)[0] === h.id || spec.signature?.part === h.id) say('concept', `${h.id}: a host is neither hot nor the signature; name it in a concept`); // prettier-ignore
+  }
+}
+
+function checks(spec: Spec): string[] {
   const out: string[] = [];
   const say = (code: string, msg: string): void => void out.push(`[${code}] ${msg}`);
   if (!SCENE_ID.test(spec.id) || !spec.id.startsWith(`${spec.day}-`)) say('spec', `id '${spec.id}' is not <day>-<slug> for day ${spec.day}`); // prettier-ignore
@@ -100,7 +122,8 @@ export function checkSpec(spec: Spec): string[] {
     if (!c.concept.trim() || !c.why.trim() || !c.parts.length) say('concept', `'${c.concept}': give it a why and the parts that stand for it`); // prettier-ignore
     for (const id of c.parts) if (!spec.parts.some((p) => p.id === id)) say('concept', `'${c.concept}' names ${id}, which is not placed`); // prettier-ignore
   }
-  for (const p of spec.parts) if (!named.has(p.id)) say('concept', `${p.id} stands for no concept; name it in one or leave it out`); // prettier-ignore
+  for (const p of spec.parts) if (!named.has(p.id) && p.role !== 'host') say('concept', `${p.id} stands for no concept; name it in one, mark a bench or table that only carries others role: 'host', or leave it out`); // prettier-ignore
+  hostIssues(spec, named, say);
   const { placed: placedMap, problems } = layout(spec);
   for (const m of problems) say('place', m);
   placementIssues(spec, placedMap, say);
@@ -114,6 +137,7 @@ export function checkSpec(spec: Spec): string[] {
     measured.set(m, boundsOf(pen.marks.filter((x) => x.mover === m)));
   motionIssues(spec, placedMap, measured, pen.marks, say);
   signatureIssues(spec, placedMap, say);
+  compositionIssues(compositionOf(spec, placedMap, pen.marks), spec, say);
   const [hotId] = splitRef(spec.hot);
   const strays = new Set(pen.marks.filter((m) => (m.tier === 'hot' || m.fill === 'signal') && m.obj !== hotId && !m.obj.startsWith(`${hotId}.`)).map((m) => m.obj)); // prettier-ignore
   if (strays.size) say('hot', `only ${spec.hot} is in the signal, but ${[...strays].join(', ')} ${strays.size > 1 ? 'are' : 'is'} too`); // prettier-ignore

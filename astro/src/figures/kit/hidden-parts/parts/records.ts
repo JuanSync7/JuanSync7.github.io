@@ -55,7 +55,7 @@ export const ledgerBook = definePart({
   id: 'ledger-book',
   name: 'Ledger',
   depicts: 'An open ledger, two ruled pages, with the next line written in by hand',
-  labels: ['ledger', 'log', 'journal', 'audit trail', 'record', 'accounting', 'history', 'append-only', 'usage records', 'receipt'], // prettier-ignore
+  labels: ['ledger', 'log', 'journal', 'audit trail', 'record', 'accounting', 'history', 'append-only', 'usage records', 'receipt', 'transcript'], // prettier-ignore
   category: 'record',
   stands: 'top',
   front: 'any',
@@ -129,5 +129,55 @@ export const lectern = definePart({
         TILT,
       );
     });
+  },
+});
+
+/** The pigeonhole sorter: a mail-room rack of twelve cubbies in three rows, a slip standing in several, a tab
+ *  on each row, and one slip that slides into its cubby from the front (the working piece). */
+const [SX0, SX1, SZ0, SZ1, SH] = [-0.16, 0.16, -0.4, 0.4, 0.9];
+const ROWS: [number, number][] = [
+  [0.1, 0.34],
+  [0.36, 0.6],
+  [0.62, 0.88],
+];
+const CUT = [-0.19, 0, 0.19];
+/** The cubby the moving slip is posted into: the middle row, the third column. */
+const POST: [number, number, number] = [0.12, 0.36, 0.06];
+
+export const pigeonholeSorter = definePart({
+  id: 'pigeonhole-sorter',
+  name: 'Pigeonhole sorter',
+  depicts:
+    'A mail-room rack of twelve cubbies in three rows, a slip in several and a tab on each row, one slip sliding into its cubby, 32 by 80 by 90 cm', // prettier-ignore
+  labels: ['pigeonholes', 'mail sorter', 'sorting', 'routing', 'inbox', 'event log', 'scoped events', 'partition', 'buckets', 'triage'], // prettier-ignore
+  category: 'record',
+  stands: 'floor',
+  front: 'x',
+  from: '2026-12-29-diderot',
+  box: () => [SX0, 0, SZ0, SX1 + 0.01, SH, SZ1],
+  foot: () => [SX0, SZ0, SX1, SZ1],
+  movers: () => [{ name: 'slip', pivot: POST, motions: ['moveX'], means: 'the slip being posted: moveX 0 in its cubby, up to 0.3 out in front of it' }], // prettier-ignore
+  hot: ['slip'],
+  build(k, _p, o) {
+    k.object('body', () => {
+      k.box(-0.14, 0, -0.38, 0.14, 0.08, 0.38);
+      k.box(SX0, 0.08, SZ0, SX1, SH, SZ0 + 0.02);
+      k.box(SX0, 0.08, SZ1 - 0.02, SX1, SH, SZ1);
+      k.box(SX0, 0.08, SZ0 + 0.02, SX0 + 0.02, SH, SZ1 - 0.02);
+      const shelves: [number, number][] = [[0.08, 0.1], [0.34, 0.36], [0.6, 0.62], [0.88, SH]]; // prettier-ignore
+      for (const [y0, y1] of shelves) k.box(SX0 + 0.02, y0, SZ0 + 0.02, SX1, y1, SZ1 - 0.02);
+      for (const [y0, y1] of ROWS) for (const z of CUT) k.box(SX0 + 0.02, y0, z - 0.01, SX1, y1, z + 0.01);
+      for (const [y0] of ROWS) k.box(SX1, y0 + 0.17, SZ0 + 0.03, SX1 + 0.01, y0 + 0.22, SZ0 + 0.11);
+    });
+    k.object('slips', () => {
+      const cells: [number, number][] = [[0, 0], [0, 2], [1, 1], [1, 3], [2, 0], [2, 2]]; // prettier-ignore
+      for (const [r, c] of cells) {
+        const y0 = ROWS[r]?.[0] ?? 0;
+        const z = -0.38 + c * 0.19 + 0.06;
+        k.box(-0.1, y0, z, 0.12, y0 + 0.12, z + 0.004);
+      }
+    });
+    // A mover draws about its pivot: the slip's front edge at POST, its body back into the cubby.
+    k.moving('slip', POST, () => k.box(-0.22, 0, 0, 0, 0.12, 0.004, { tier: toneOf(o, 'slip') }));
   },
 });
