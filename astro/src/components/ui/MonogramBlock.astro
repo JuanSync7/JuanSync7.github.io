@@ -1,0 +1,94 @@
+---
+/* The SJ monogram as a solid block: each net a bar pushed back up and to the right, the S face in
+   the hero's gloss, the J in the signal with its shadow on the side. The geometry and the order the
+   faces are painted in come from lib/mark/sj.ts, which the desktop theme (os-theme) draws from too,
+   so the mark on the site, the wallpaper and the terminal is one drawing. Static: no motion. */
+import { blockMark, EDGE_WIDTH, type MarkColours } from '../../lib/mark/sj';
+
+interface Props {
+  /** Accessible name; the mark is decorative when the wordmark sits beside it. */
+  label?: string;
+  class?: string;
+}
+
+const { label, class: cls } = Astro.props;
+
+const colours: MarkColours = {
+  gloss0: 'var(--pp-gloss-0)',
+  gloss1: 'var(--pp-gloss-1)',
+  signal: 'var(--pp-signal)',
+  signalShadow: 'var(--pp-signal-shadow)',
+  tie: 'var(--pp-outline)',
+  pin: 'var(--pp-ink-muted)',
+  ground: 'var(--pp-ground)',
+};
+const { view, layers } = blockMark(colours);
+// Two marks on one page each need their own gradient id.
+const uid = `sjb-${Math.random().toString(36).slice(2, 8)}`;
+const points = (p: readonly (readonly [number, number])[]) => p.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
+const shapes = layers.map((l, i) => {
+  if (l.kind === 'pin') return { pin: l, points: '', grad: null, style: '' };
+  const grad = typeof l.fill === 'string' ? null : { id: `${uid}-${i}`, ...l.fill };
+  const fill = typeof l.fill === 'string' ? l.fill : `url(#${uid}-${i})`;
+  return {
+    points: points(l.points),
+    pin: null,
+    grad,
+    style: l.edge
+      ? `fill: ${fill}; stroke: ${l.edge}; stroke-width: ${EDGE_WIDTH}`
+      : `fill: ${fill}; stroke: ${fill}; stroke-width: 0.4`,
+  };
+});
+---
+
+<svg
+  class:list={['sjb', cls]}
+  viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <defs>
+    {
+      shapes.map(({ grad }) =>
+        grad ? (
+          <linearGradient
+            id={grad.id}
+            gradientUnits="userSpaceOnUse"
+            x1={grad.from[0]}
+            y1={grad.from[1]}
+            x2={grad.to[0]}
+            y2={grad.to[1]}
+          >
+            {grad.stops.map((c, k) => (
+              <stop offset={k / (grad.stops.length - 1)} style={`stop-color: ${c}`} />
+            ))}
+          </linearGradient>
+        ) : null,
+      )
+    }
+  </defs>
+  {
+    shapes.map((s) =>
+      s.pin ? (
+        <circle
+          cx={s.pin.at[0]}
+          cy={s.pin.at[1]}
+          r={s.pin.r}
+          style={`fill: ${s.pin.fill}; stroke: ${s.pin.ring}; stroke-width: ${s.pin.width}`}
+        />
+      ) : (
+        <polygon points={s.points} style={s.style} stroke-linejoin="round" />
+      ),
+    )
+  }
+</svg>
+
+<style>
+  .sjb {
+    display: block;
+    height: 100%;
+    width: auto;
+    overflow: visible;
+  }
+</style>
