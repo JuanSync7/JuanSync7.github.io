@@ -12,6 +12,7 @@ import { nailFixture } from './parts/fixtures.ts';
 import { cardCatalogue, chainedLog } from './parts/library.ts';
 import { xrayScanner } from './parts/security.ts';
 import { npuChassis } from './parts/accelerator.ts';
+import { gloveBox } from './parts/quarantine.ts';
 import { stampPress } from './parts/stamping.ts';
 import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
@@ -64,6 +65,7 @@ export const PARTS: readonly Part[] = [
   tapeRecorder,
   skillGauge,
   npuChassis,
+  gloveBox,
   stampPress,
   diagramBoard,
   citationBoard,
