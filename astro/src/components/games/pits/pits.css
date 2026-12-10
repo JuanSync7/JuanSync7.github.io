@@ -207,8 +207,14 @@
   pointer-events: none;
 }
 
+/* Each part of a stroke carries less ink toward its tip, so it fades into whatever it lies on (paper,
+   or a chosen key's orange) instead of stopping at a hard end. */
 .ink-bevel-stroke {
-  fill: color-mix(in srgb, var(--pp-art-ink) var(--ink-tone), var(--pp-art-hatch-deep));
+  fill: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--pp-art-ink) var(--ink-tone), var(--pp-art-hatch-deep)) var(--ink-fade),
+    transparent
+  );
 }
 
 .ink-bevel-edge,

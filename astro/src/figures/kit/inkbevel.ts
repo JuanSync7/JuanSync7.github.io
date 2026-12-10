@@ -19,6 +19,8 @@ export interface Stroke {
   d: string;
   /** 0 is lit, 1 the darkest: the ink blends from the soft ink to the strong one. */
   tone: number;
+  /** How much of the ink is left on this part of a stroke, from 1 at its root to little at its tip. */
+  fade: number;
 }
 
 export interface Bevel {
@@ -88,19 +90,33 @@ const width = (t: number): number => 0.3 + 0.55 * t;
 
 const fmt = (p: V2): string => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
 
-/** One stroke from a to b, `w` wide at its root and narrowing to a third of that where the pen lifts. */
-function taper(a: V2, b: V2, w: number): string {
+/** Where a stroke's ink thins as the pen lifts: the share of its length each part ends at, and how much
+ *  ink that part carries. The stroke fades into whatever it lies on instead of stopping at a hard end. */
+const FADE: readonly (readonly [number, number])[] = [
+  [0.5, 1],
+  [0.75, 0.6],
+  [1, 0.25],
+];
+
+/** One stroke from a to b, `w` wide at its root and narrowing to a third of that where the pen lifts,
+ *  in parts that carry less ink toward the tip. */
+function taper(a: V2, b: V2, w: number): [number, string][] {
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
   const len = Math.hypot(dx, dy) || 1;
   const [nx, ny] = [-dy / len, dx / len];
-  const tip = w / 3;
-  const pts: V2[] = [
-    [a[0] + nx * w, a[1] + ny * w],
-    [b[0] + nx * tip, b[1] + ny * tip],
-    [b[0] - nx * tip, b[1] - ny * tip],
-    [a[0] - nx * w, a[1] - ny * w],
-  ];
-  return `M${pts.map(fmt).join(' L')} Z`;
+  const at = (k: number): [V2, number] => [[a[0] + dx * k, a[1] + dy * k], w * (1 - (2 / 3) * k)];
+  let from = 0;
+  return FADE.map(([to, ink]) => {
+    const [[p0, w0], [p1, w1]] = [at(from), at(to)];
+    from = to;
+    const pts: V2[] = [
+      [p0[0] + nx * w0, p0[1] + ny * w0],
+      [p1[0] + nx * w1, p1[1] + ny * w1],
+      [p1[0] - nx * w1, p1[1] - ny * w1],
+      [p0[0] - nx * w0, p0[1] - ny * w0],
+    ];
+    return [ink, `M${pts.map(fmt).join(' L')} Z`];
+  });
 }
 
 /** The strokes of one face, stepping along it from one end to the other, each at the tone `toneAt(k)`
@@ -108,15 +124,20 @@ function taper(a: V2, b: V2, w: number): string {
  *  `across(k)` gives the point on the edge the face stands on (where the stroke starts, at its
  *  heaviest) and the point on its opposite edge. A quarter of each stroke's way stays bare at the far
  *  end, the lit side. Returns each stroke with its tone. */
-function face(length: number, toneAt: (k: number) => number, across: (k: number) => [V2, V2]): [number, string][] {
-  const out: [number, string][] = [];
+function face(
+  length: number,
+  toneAt: (k: number) => number,
+  across: (k: number) => [V2, V2],
+): [number, number, string][] {
+  const out: [number, number, string][] = [];
   if (length <= 0) return out;
   for (let u = spacing(toneAt(0)) / 2; u < length; ) {
     const k = u / length;
     const t = toneAt(k);
     if (t >= T_MIN) {
       const [a, b] = across(k);
-      out.push([t, taper(a, [a[0] + (b[0] - a[0]) * 0.75, a[1] + (b[1] - a[1]) * 0.75], width(t))]);
+      for (const [ink, d] of taper(a, [a[0] + (b[0] - a[0]) * 0.75, a[1] + (b[1] - a[1]) * 0.75], width(t)))
+        out.push([t, ink, d]);
     }
     u += spacing(t);
   }
@@ -131,10 +152,10 @@ export function inkBevel(w: number, h: number, b: number, sunk = false, drop = 0
   const scene: Scene = lit ?? { key: keyFor(w, h), at: [0, 0], size: [w, h] };
   const s = Math.sin(SLOPE) * (sunk ? -1 : 1);
   const c = Math.cos(SLOPE);
-  const groups = new Map<number, string[]>();
-  const add = (list: [number, string][]): void => {
-    for (const [t, d] of list) {
-      const key = Math.round(t * 20) / 20;
+  const groups = new Map<string, string[]>();
+  const add = (list: [number, number, string][]): void => {
+    for (const [t, ink, d] of list) {
+      const key = `${Math.round(t * 20) / 20}|${ink}`;
       groups.set(key, [...(groups.get(key) ?? []), d]);
     }
   };
@@ -199,7 +220,10 @@ export function inkBevel(w: number, h: number, b: number, sunk = false, drop = 0
       ),
     );
   }
-  const strokes = [...groups.entries()].sort(([a], [z]) => a - z).map(([t, ds]) => ({ tone: t, d: ds.join(' ') }));
+  const strokes = [...groups.entries()].map(([key, ds]) => {
+    const [t, ink] = key.split('|').map(Number);
+    return { tone: t ?? 0, fade: ink ?? 1, d: ds.join(' ') };
+  });
   const loop = (pts: readonly V2[]): string => `M${pts.map(fmt).join(' L')} Z`;
   return {
     strokes,

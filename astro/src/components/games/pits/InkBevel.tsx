@@ -38,10 +38,13 @@ export default function InkBevel({ sunk = false }: { sunk?: boolean }) {
     <svg ref={ref} className="ink-bevel" aria-hidden="true" viewBox={art ? `0 0 ${art.w} ${art.h}` : undefined}>
       {art?.bevel.strokes.map((s) => (
         <path
-          key={s.tone}
+          key={`${s.tone}|${s.fade}`}
           d={s.d}
           className="ink-bevel-stroke"
-          style={{ ['--ink-tone' as string]: `${Math.round(s.tone * 100)}%` }}
+          style={{
+            ['--ink-tone' as string]: `${Math.round(s.tone * 100)}%`,
+            ['--ink-fade' as string]: `${Math.round(s.fade * 100)}%`,
+          }}
         />
       ))}
       {art && <path d={art.bevel.crease} className="ink-bevel-crease" />}
