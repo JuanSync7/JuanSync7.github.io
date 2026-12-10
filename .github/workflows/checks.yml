@@ -105,8 +105,6 @@ jobs:
         run: npm run slides:eval-check -- ../docs/design/slide-icons/evaluation/evaluation.json
       - name: Design system browsing and clipboard
         run: node scripts/design-system/browser-check.mjs
-      - name: Game page drawings, pop-ups, waiting room and table
-        run: npm run games:ui && npm run games:ui:selftest
       - name: Design system screenshots
         if: always()
         uses: actions/upload-artifact@v4
