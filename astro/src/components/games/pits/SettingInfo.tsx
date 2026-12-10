@@ -45,9 +45,7 @@ export default function SettingInfo({ of, label }: { of: SettingArt; label: stri
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => pinned || setOpen(false)}
-      >
-        i
-      </button>
+      />
       {open && (
         <span className="pits-info-pop" id={id} role="tooltip">
           <RuleArt drawing={SETTING_ART[of]} label={`Drawing: ${help}`} />

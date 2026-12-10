@@ -105,11 +105,18 @@ export const SETTING_ART = {
     ],
   },
   bots: {
-    art: [ground(BASE + 5), ...reactor(20, BASE, 0.3), ...reactor(50, BASE, 0.5), ...reactor(80, BASE, 0.7, true)],
+    art: [
+      ground(BASE + 5),
+      ...reactor(12, BASE, 0.25),
+      ...reactor(35, BASE, 0.45),
+      ...reactor(58, BASE, 0.65),
+      ...reactor(81, BASE, 0.85, true),
+    ],
     labels: [
-      { at: [20, GAUGE], text: 'easy' },
-      { at: [50, GAUGE], text: 'medium' },
-      { at: [80, GAUGE], text: 'hard', hot: true },
+      { at: [12, GAUGE], text: 'easy' },
+      { at: [35, GAUGE], text: 'medium' },
+      { at: [58, GAUGE], text: 'hard' },
+      { at: [81, GAUGE], text: 'impossible', hot: true },
       { at: [50, 8], text: 'how well the bots play' },
     ],
   },

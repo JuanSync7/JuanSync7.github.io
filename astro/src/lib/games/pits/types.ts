@@ -47,8 +47,8 @@ export interface Player {
 export type EndMode = 'first-out' | 'last-standing';
 export type ShoeMode = 'empty' | 'cut';
 /** How well the bots at a table play (bot.ts). */
-export type BotLevel = 'easy' | 'medium' | 'hard';
-export const BOT_LEVELS: readonly BotLevel[] = ['easy', 'medium', 'hard'];
+export type BotLevel = 'easy' | 'medium' | 'hard' | 'impossible';
+export const BOT_LEVELS: readonly BotLevel[] = ['easy', 'medium', 'hard', 'impossible'];
 /** `one`: a chain reaction costs one life. `each`: it costs a life for every meltdown in it. */
 export type ChainCost = 'one' | 'each';
 
@@ -161,6 +161,10 @@ export interface GameState {
   shuffles: number;
   /** Exact 21s on back-to-back turns: one meltdown tends to set off the next. */
   chain: number;
+  /** Discards nobody saw: the hand of a player who left the table, put face down on the pile.
+   *  Cleared at a reshuffle. A player counting cards (the impossible bot) knows how many there
+   *  are, never which. Absent in a round saved before it was kept. */
+  blind?: string[];
   log: LogEntry[];
   seq: number;
 }

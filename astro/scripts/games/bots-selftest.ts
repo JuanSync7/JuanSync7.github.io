@@ -89,11 +89,18 @@ expect(
 
 // The levels, from the tournament (bots-tune.ts): one seat at each level against three medium bots,
 // every level dealt the same rounds. A fair seat at a table of four loses about a quarter of them.
-const rates = lossRates(3000);
-const pct = (n: number): string => `${(n * 100).toFixed(1)}%`;
+const rates = lossRates(3000, 2, 3, ['random', 'easy', 'medium', 'hard']);
+const pct = (n: number | undefined): string => `${((n ?? 1) * 100).toFixed(1)}%`;
+const at = (seat: keyof typeof rates): number => rates[seat] ?? 1;
 expect(
   `the levels are ordered: random ${pct(rates.random)}, easy ${pct(rates.easy)}, medium ${pct(rates.medium)}, hard ${pct(rates.hard)} of rounds lost`,
-  rates.random > rates.easy + 0.15 && rates.easy > rates.medium + 0.08 && rates.medium > rates.hard + 0.02,
+  at('random') > at('easy') + 0.15 && at('easy') > at('medium') + 0.08 && at('medium') > at('hard') + 0.02,
+);
+// The impossible bot against three hard bots, on fewer rounds (it searches every move).
+const top = lossRates(150, 2, 3, ['hard', 'impossible'], 'hard');
+expect(
+  `the impossible bot beats hard bots: it loses ${pct(top.impossible)} of rounds at a table of hard bots, a hard bot ${pct(top.hard)}`,
+  (top.impossible ?? 1) < 0.15 && (top.impossible ?? 1) + 0.08 < (top.hard ?? 0),
 );
 expect(
   'a bot is held to its level: an easy one sometimes passes up a meltdown it holds',
@@ -107,8 +114,9 @@ expect(
 );
 
 expect(
-  'the bot level is one of the three, medium by default',
-  cleanSettings({ botLevel: 'hard' }).botLevel === 'hard' &&
+  'the bot level is one of the four, medium by default',
+  cleanSettings({ botLevel: 'impossible' }).botLevel === 'impossible' &&
+    cleanSettings({ botLevel: 'hard' }).botLevel === 'hard' &&
     cleanSettings({ botLevel: 'expert' }).botLevel === 'medium' &&
     cleanSettings({}).botLevel === 'medium',
 );

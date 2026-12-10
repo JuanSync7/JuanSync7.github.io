@@ -59,7 +59,7 @@ export const SETTING_HELP = {
   cut: 'How many cards are left to draw when the cut card comes up and the shoe is reshuffled. Random puts it in the last 15 to 30%.',
   aces: 'Whether an ace can count 11 as well as 1. You choose as you play it.',
   end: 'Whether the round ends when the first player runs out of lives, or goes on until one is left.',
-  bots: 'How well the bots play. Easy makes mistakes. Hard plays to keep its reactor safe and goes after players low on lives.',
+  bots: 'How well the bots play. Easy makes mistakes. Hard plays to keep its reactor safe and goes after players low on lives. Impossible counts every card played (never your hand or the deck), works out what everyone could be holding, and plays each move forward a few turns before it picks one: who to hit, when to pass a meltdown on, and which core is safe to leave.',
   turn: 'How long you have to play a card. When it runs out, the table plays a random card from your hand.',
   react: 'How long you have to pass a meltdown aimed at you. When it runs out, the meltdown lands on you.',
   chain: 'What a chain reaction costs whoever takes it: one life, or one for every meltdown in the chain.',
