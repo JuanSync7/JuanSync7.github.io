@@ -27,7 +27,7 @@ export const LIMITS = {
    *  from `varietyFrom` on names a signature part (one no scene of the last `varietyWindow` placed), and
    *  shares at most `varietyMax` of its parts with each of them (Jaccard: shared catalogue ids over all ids
    *  of the two). At 0.34 a scene of six parts may share two with any one day before it. */
-  varietyFrom: '2026-12-10',
+  varietyFrom: '2026-11-21',
   varietyWindow: 7,
   varietyMax: 0.34,
   /** A scale track at or under this is drawn at it and hidden. */
