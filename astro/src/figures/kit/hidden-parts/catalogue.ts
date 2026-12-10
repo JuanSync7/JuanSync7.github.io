@@ -8,6 +8,7 @@ import { checkTerminal, keyboard, laptop, monitor, mouse } from './parts/devices
 import { circuitBoard, fpgaCard, testSocket, trainiumTray } from './parts/hardware.ts';
 import { bladeRack, gatewayAppliance, heatsinkModule, ratchetWheel, serverRack, serviceBox } from './parts/machines.ts';
 import { tapeRecorder } from './parts/recording.ts';
+import { nailFixture } from './parts/fixtures.ts';
 import { cardCatalogue, chainedLog } from './parts/library.ts';
 import { xrayScanner } from './parts/security.ts';
 import { stampPress } from './parts/stamping.ts';
@@ -67,6 +68,7 @@ export const PARTS: readonly Part[] = [
   xrayScanner,
   cardCatalogue,
   chainedLog,
+  nailFixture,
   pallet,
   crate,
 ];
