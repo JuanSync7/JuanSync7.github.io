@@ -98,8 +98,8 @@ The foot of every page as a drawing title block: who, three link indexes, then l
 | 4 Who | brand column, name and pitch | width | `--pp-foot-brand-w` | src/styles/tokens/paper.css:224 | 340px | - |
 | 4 Who | brand column, name and pitch | gap | `--hf-space-4` | src/styles/tokens/spacing.css:11 | 16px | section-head, presentation, read in 57 files |
 | 5 Monogram | logo, SJ | height | `--pp-foot-mark-h` | src/styles/tokens/paper.css:223 | 40px | - |
-| 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 52 files |
-| 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 52 files |
+| 6 Link index | pages, link group | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 53 files |
+| 6 Link index | pages, link group | padding down | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | home, lab, read in 53 files |
 | 8 Cell | drawn by, part no., rev | padding down | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, home, lab, read in 63 files |
 
 ## Home page (`home`, JS-TP-0002 rev A)
@@ -108,8 +108,8 @@ The landing page: a hero of copy and a drawing side by side, then the notepad se
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Hero | opening, top section | padding down | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | writing-index, learn-index, lab, read in 43 files |
-| 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 52 files |
+| 2 Hero | opening, top section | padding down | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | writing-index, learn-index, lab, read in 44 files |
+| 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 53 files |
 | 5 Stage | drawing, logo, picture | widest width | `--pp-stage-w` | src/styles/tokens/paper.css:151 | 540px | - |
 | 6 Lead | intro, paragraph | widest width | `--pp-lead-w` | src/styles/tokens/paper.css:173 | 600px | - |
 | 7 Actions | buttons | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, lab, read in 63 files |
@@ -158,7 +158,7 @@ The blog: a hero, then featured, lessons and posts sections on the page column.
 |---|---|---|---|---|---|---|
 | 3 Posts section | posts, all posts | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, learn-index, lab, read in 5 files |
 | 3 Posts section | posts, all posts | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, learn-index, presentation, read in 17 files |
-| 3 Posts section | posts, all posts | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, learn-index, lab, read in 43 files |
+| 3 Posts section | posts, all posts | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, learn-index, lab, read in 44 files |
 
 ## Articles index page (`learn-index`, JS-TP-0005 rev A)
 
@@ -168,7 +168,7 @@ The list of guides: a heading, then a grid of guide cards.
 |---|---|---|---|---|---|---|
 | 2 Guides section | section | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, lab, read in 5 files |
 | 2 Guides section | section | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, writing-index, presentation, read in 17 files |
-| 2 Guides section | section | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, lab, read in 43 files |
+| 2 Guides section | section | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, lab, read in 44 files |
 
 ## Presentation page (`presentation`, JS-TP-0006 rev A)
 
@@ -215,9 +215,9 @@ The lab: a short head, the lab room drawing, then tools and templates as one car
 | 1 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, learn-index, read in 5 files |
 | 2 Head | heading, intro | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, presentation, read in 32 files |
 | 2 Head | heading, intro | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, home, read in 63 files |
-| 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 43 files |
-| 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 43 files |
+| 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 44 files |
+| 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 44 files |
 | 6 Card | row, entry, panel | padding across | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, learn-article, read in 25 files |
-| 6 Card | row, entry, panel | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, home, read in 52 files |
-| 6 Card | row, entry, panel | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 43 files |
+| 6 Card | row, entry, panel | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, home, read in 53 files |
+| 6 Card | row, entry, panel | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 44 files |
 | 6 Card | row, entry, panel | corner radius | `--hf-radius-2xl` | src/styles/tokens/spacing.css:46 | 20px | blog-post, learn-article, read in 8 files |

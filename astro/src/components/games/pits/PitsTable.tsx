@@ -26,7 +26,8 @@ interface Props {
 const LOG_SHOWN = 6;
 
 /** The table and everything a player does at it: the plant, their hand, the clock, and what the
- *  table is waiting on. A card is played on your turn; while a meltdown is aimed at you, the only
+ *  table is waiting on. On a wide screen the hand and the buttons stand in a panel beside the plant,
+ *  so everything a move needs is in one place; on a phone they follow the plant. A card is played on your turn; while a meltdown is aimed at you, the only
  *  card you may play is one that passes it on. */
 export default function PitsTable({ view, table, session, host, notice }: Props) {
   const [picked, setPicked] = useState<string | null>(null);
@@ -72,6 +73,8 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
   };
 
   const naming = (id: string | null): string => who(id ?? undefined);
+  // Cards in a reactor stay there until it goes, so a reshuffle brings back only the cleared ones.
+  const inCores = table.pits.reduce((n, p) => n + p.cards.length, 0);
   const banner: { state: TurnState; head: string; line: string } =
     table.phase === 'over'
       ? { state: 'over', head: 'Round over', line: 'The round is over.' }
@@ -79,69 +82,97 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
         ? underFire
           ? fire.yielded
             ? { state: 'braced', head: 'Taking the blame', line: 'It lands when the clock runs out.' }
-            : { state: 'alarm', head: 'Meltdown aimed at you', line: 'Pass the blame with a card that makes 21 on another core, or take it.' }
+            : {
+                state: 'alarm',
+                head: 'Meltdown aimed at you',
+                line: 'Pass the blame with a card that makes 21 on another core, or take it.',
+              }
           : { state: 'theirs', head: `${naming(fire.victim)} is under fire`, line: 'They can pass the blame on.' }
         : table.phase === 'choose'
           ? table.chooser === view.you
             ? { state: 'mine', head: 'Your call', line: 'You melted down a shared core. Choose who is blamed.' }
-            : { state: 'theirs', head: `${naming(table.chooser)} is choosing`, line: 'They melted down a shared core and choose who is blamed.' }
+            : {
+                state: 'theirs',
+                head: `${naming(table.chooser)} is choosing`,
+                line: 'They melted down a shared core and choose who is blamed.',
+              }
           : myTurn
-            ? { state: 'mine', head: 'Your turn', line: card ? 'Drop it on a reactor, or tap the reactor.' : 'Play a card into any reactor.' }
+            ? {
+                state: 'mine',
+                head: 'Your turn',
+                line: card ? 'Drop it on a reactor, or tap the reactor.' : 'Play a card into any reactor.',
+              }
             : { state: 'theirs', head: `${naming(table.turn)}'s turn`, line: 'Wait for their card.' };
 
   return (
     <div className="pits-game">
       <TurnBanner {...banner} />
       {table.timeLeft !== null && table.phase !== 'over' && (
-        <TurnTimer ms={table.timeLeft} moment={`${view.round}:${table.log[table.log.length - 1]?.n ?? 0}:${table.phase}`} />
+        <TurnTimer
+          ms={table.timeLeft}
+          moment={`${view.round}:${table.log[table.log.length - 1]?.n ?? 0}:${table.phase}`}
+        />
       )}
       {table.chain > 1 && (
         <p className="pits-chain" role="status">
           Chain reaction ×{table.chain}
         </p>
       )}
-      <Stage view={view} table={table} alarm={banner.state === 'alarm'} plan={(pit) => plan(pit)} onPlay={(pitId) => playOn(pitId)} />
-      <p className="pits-note pits-shoe">
-        {table.deckCount} to draw · {table.discardCount} cleared · {table.shoeSize} cards in the shoe
-        {view.settings.shoe === 'cut' ? ' · reshuffles at the cut card' : ' · reshuffles when the pile runs out'}
-      </p>
-
-      <Verdict view={view} table={table} session={session} host={host} />
-      {ace && acePit && (
-        <AcePrompt
-          pit={pitName(acePit.id)}
-          total={acePit.total}
-          onCancel={() => setAce(null)}
-          onPlay={(as) => {
-            session.play(ace.card, ace.pit, as);
-            setAce(null);
-          }}
+      <div className="pits-board">
+        <Stage
+          view={view}
+          table={table}
+          alarm={banner.state === 'alarm'}
+          plan={(pit) => plan(pit)}
+          onPlay={(pitId) => playOn(pitId)}
         />
-      )}
-      {hint && (
-        <p className="pits-coach" role="status">
-          <span className="pits-kicker">// hint</span> {hint}
-          <button type="button" className="pits-remove" onClick={dismissHint} aria-label="Dismiss the hint">
-            ×
-          </button>
-        </p>
-      )}
-      {table.phase !== 'over' && (
-        <Hand cards={table.hand} picked={card?.id ?? null} onPick={setPicked} onDrop={(c, p) => playOn(p, c)} active={Boolean(canPlay) && !acePit} />
-      )}
-      {underFire && !fire?.yielded && (
-        <div className="pits-actions">
-          <GameButton variant="outline" onClick={() => session.yield()}>
-            Take the hit
-          </GameButton>
+        <div className="pits-side">
+          <Verdict view={view} table={table} session={session} host={host} />
+          {table.phase !== 'over' && (
+            <Hand
+              cards={table.hand}
+              picked={card?.id ?? null}
+              onPick={setPicked}
+              onDrop={(c, p) => playOn(p, c)}
+              active={Boolean(canPlay) && !acePit}
+            />
+          )}
+          {ace && acePit && (
+            <AcePrompt
+              pit={pitName(acePit.id)}
+              total={acePit.total}
+              onCancel={() => setAce(null)}
+              onPlay={(as) => {
+                session.play(ace.card, ace.pit, as);
+                setAce(null);
+              }}
+            />
+          )}
+          {notice && <p className="pits-status">{notice}</p>}
+          <div className="pits-actions">
+            {underFire && !fire?.yielded && (
+              <GameButton variant="outline" onClick={() => session.yield()}>
+                Take the hit
+              </GameButton>
+            )}
+            <GameButton variant="outline" onClick={() => setHintsOn(!hintsOn)} pressed={hintsOn}>
+              {hintsOn ? 'Beginner hints: on' : 'Beginner hints: off'}
+            </GameButton>
+          </div>
+          {hint && (
+            <p className="pits-coach" role="status">
+              <span className="pits-kicker">// hint</span> {hint}
+              <button type="button" className="pits-remove" onClick={dismissHint} aria-label="Dismiss the hint">
+                ×
+              </button>
+            </p>
+          )}
+          <p className="pits-note pits-shoe">
+            {table.deckCount} to draw · {table.discardCount} cleared · {inCores} in the reactors · {table.shoeSize}{' '}
+            cards in the shoe
+            {view.settings.shoe === 'cut' ? ' · reshuffles at the cut card' : ' · reshuffles when the pile runs out'}
+          </p>
         </div>
-      )}
-      {notice && <p className="pits-status">{notice}</p>}
-
-      <div className="pits-actions">
-        <GameButton variant="outline" onClick={() => setHintsOn(!hintsOn)} pressed={hintsOn}>
-          {hintsOn ? 'Beginner hints: on' : 'Beginner hints: off'}
-        </GameButton>
       </div>
       <Scoreboard view={view} onKick={host ? (pid) => session.kick(pid) : undefined} />
       <ol className="pits-log" aria-label="What just happened">

@@ -7,6 +7,11 @@
   gap: var(--hf-space-6);
 }
 
+/* The game lays itself out by the room it has, not the screen: see .pits-board. */
+.pits-game {
+  container: pits-game / inline-size;
+}
+
 .pits-panel {
   display: flex;
   flex-direction: column;
@@ -392,7 +397,7 @@
   background: var(--pb-face);
 }
 
-/* A beginner hint: a line on how to play, under the plant, until it is dismissed or its moment passes. */
+/* A beginner hint: a line on how to play, by the hand, until it is dismissed or its moment passes. */
 .pits-coach {
   display: flex;
   align-items: baseline;

@@ -144,7 +144,8 @@
 
 @keyframes pits-riffle {
   50% {
-    transform: translate(var(--pp-game-riffle-lift), calc(-1 * var(--pp-game-riffle-lift))) rotate(var(--pp-game-riffle-turn));
+    transform: translate(var(--pp-game-riffle-lift), calc(-1 * var(--pp-game-riffle-lift)))
+      rotate(var(--pp-game-riffle-turn));
   }
 }
 
@@ -168,8 +169,21 @@
   line-height: var(--nt-lh-heading);
 }
 
-.pits-plate-name {
+.pits-plate-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--hf-space-1);
   max-width: 100%;
+}
+
+.pits-plate .pits-lives {
+  flex: none;
+  font-size: var(--pp-game-plate-fs);
+}
+
+.pits-plate-name {
+  min-width: 0;
   overflow: hidden;
   font-size: var(--pp-game-plate-fs);
   font-weight: var(--pp-w-heading);
@@ -204,30 +218,17 @@
 
 .pits-lives {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--hf-space-1);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
   color: var(--pp-ink-strong);
 }
 
-.pits-life-row {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1px;
-}
-
-.pits-life {
-  width: var(--pp-game-life);
-  height: var(--pp-game-life);
-  border: 1px solid var(--pp-ink-strong);
-  border-radius: var(--hf-radius-pill);
-}
-
-.pits-life[data-on] {
-  background: var(--pp-signal);
-  border-color: var(--pp-signal);
+/* One heart beside the count: the number says how many, the heart says what they are. */
+.pits-heart {
+  display: inline-block;
+  color: var(--pp-signal);
 }
 
 /* A reactor takes a card anywhere on it. Its foot is ringed when a card may be played there. */
@@ -238,12 +239,6 @@
   background: none;
   color: var(--pp-ink-strong);
   cursor: pointer;
-}
-
-.pits-pit[data-shared] .pits-readout {
-  bottom: auto;
-  top: 0;
-  transform: translate(-50%, -85%);
 }
 
 .pits-pit:disabled {
@@ -263,8 +258,8 @@
   border-color: var(--pp-outline);
 }
 
-/* On a reactor's foot: the last card played into it, and its gauge. A shared reactor has no name tag
-   over it, so its gauge hangs there instead, on its head, clear of the players' tags in front. */
+/* On a reactor's foot: its gauge, and under it the owner's name tag, so a core's total and whose
+   it is read as one label. The label hangs from the foot by the gauge's middle. */
 .pits-readout {
   position: absolute;
   left: 50%;
@@ -275,13 +270,55 @@
   transform: translate(-50%, 35%);
 }
 
+.pits-pit .pits-readout {
+  top: 100%;
+  bottom: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: calc(-0.7 * var(--pp-game-total));
+  transform: translateX(-50%);
+}
+
+/* A tag under a gauge sits in the label's flow; its turn badge goes under the name, pointing up at
+   nothing, so it loses its arrow. */
+.pits-readout .pits-plate {
+  position: static;
+  width: auto;
+  max-width: var(--pp-game-plate-w);
+  transform: none;
+}
+
+.pits-readout .pits-turn-badge {
+  order: 1;
+}
+
+.pits-readout .pits-turn-badge i {
+  display: none;
+}
+
+.pits-readout .pits-plate[data-hit] {
+  animation-name: pits-wobble;
+}
+
+@keyframes pits-wobble {
+  20% {
+    transform: translateX(-8%) rotate(-3deg);
+  }
+  40% {
+    transform: translateX(8%) rotate(3deg);
+  }
+  60% {
+    transform: translateX(-5%) rotate(-2deg);
+  }
+  80% {
+    transform: translateX(4%) rotate(1deg);
+  }
+}
+
 .pits-deck-count {
   bottom: auto;
   transform: translate(-50%, 120%);
-}
-
-.pits-last-card {
-  width: var(--pp-game-yard-card);
 }
 
 /* The gauge on a reactor's foot: the core's total out of 21. */
@@ -351,6 +388,53 @@
   font-size: var(--pp-fs-caption);
 }
 
+/* The plant and, beside it on a wide screen, the side panel: the hand, the buttons and what the
+   table needs of you. On a narrow one the panel follows the plant. */
+.pits-board,
+.pits-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-6);
+}
+
+.pits-side .pits-panel {
+  padding: var(--hf-space-4);
+}
+
+@container pits-game (min-width: 900px) {
+  .pits-game > * {
+    --pp-game-table-max: 100%;
+  }
+
+  .pits-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pp-game-side-w);
+    align-items: center;
+    gap: var(--hf-space-8);
+  }
+
+  .pits-side .pits-hand {
+    grid-template-columns: repeat(2, minmax(0, var(--pp-game-hand-card)));
+  }
+
+  .pits-side .pits-hint {
+    text-align: center;
+  }
+
+  /* The panel is narrow: the hint's label takes its own line and the text has the width. */
+  .pits-side .pits-coach {
+    display: block;
+    position: relative;
+    padding-right: var(--hf-space-8);
+  }
+
+  .pits-side .pits-coach .pits-remove {
+    position: absolute;
+    top: var(--hf-space-2);
+    right: var(--hf-space-2);
+  }
+}
+
 .pits-hand-area {
   display: flex;
   flex-direction: column;
@@ -406,10 +490,6 @@
   border-collapse: collapse;
   font-size: var(--pp-fs-small);
   color: var(--pp-ink-strong);
-}
-
-.pits-score .pits-life-row {
-  flex-wrap: nowrap;
 }
 
 .pits-score caption {
@@ -651,13 +731,13 @@
   }
 }
 
-/* The player who takes the blast: their plate shakes and the lost life pops as it goes out. */
+/* The player who takes the blast: their plate shakes and the heart pops as the count drops. */
 .pits-plate[data-hit] {
   animation: pits-shake var(--pp-game-fx-blast) ease-in-out var(--pp-game-fx-blast-at) both;
 }
 
 .pits-plate[data-hit='now'],
-.pits-plate[data-hit='now'] .pits-life[data-lost] {
+.pits-plate[data-hit='now'] .pits-heart[data-lost] {
   animation-delay: var(--pp-game-fx-bolt);
 }
 
@@ -680,7 +760,7 @@
   }
 }
 
-.pits-life[data-lost] {
+.pits-heart[data-lost] {
   animation-delay: var(--pp-game-fx-bolt);
 }
 
@@ -703,18 +783,16 @@
   }
 }
 
-.pits-life[data-lost] {
-  animation: pits-life-out var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
+.pits-heart[data-lost] {
+  animation: pits-heart-out var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
 }
 
-@keyframes pits-life-out {
+@keyframes pits-heart-out {
   0% {
-    background: var(--pp-signal);
     transform: scale(1);
   }
   40% {
-    background: var(--pp-signal);
-    transform: scale(2.4);
+    transform: scale(1.8);
   }
   100% {
     transform: scale(1);
@@ -772,7 +850,7 @@
   .pits-stage[data-alarm] .pits-beacon,
   .pits-pit[data-full] .pits-gauge,
   .pits-plate[data-hit],
-  .pits-life[data-lost] {
+  .pits-heart[data-lost] {
     animation: none;
   }
 
