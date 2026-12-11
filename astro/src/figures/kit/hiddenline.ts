@@ -36,7 +36,7 @@ export interface HiddenScene {
 /** A small scene is drawn in a card: about 260 device pixels across on a narrow desktop window, up
  *  to about 1400 on a phone at three times the pixels. A radar card's figure slot is held to the same
  *  260 (`--pp-radar-figure-w`). */
-const CARD = [260, 1400] as const;
+export const CARD = [260, 1400] as const;
 
 /** Small scenes as the figure `figure` shows them, one card each. */
 const cards = (scenes: Readonly<Record<string, Small>>, figure: string): Record<string, HiddenScene> =>

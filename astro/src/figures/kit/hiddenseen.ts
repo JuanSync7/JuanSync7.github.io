@@ -1,19 +1,21 @@
 import { BufferGeometry, Group, InstancedMesh, MeshBasicMaterial, Vector3, type Matrix4 } from 'three';
-import { bake, type Drawing, type Layer } from './drawing/monodraw';
+import type { Drawing, Layer } from './drawing/monodraw';
 import { Sketch, type Tier, type V3 } from './drawing/monoline';
 import type { Composed } from './hiddencompose';
 import { cullLayer } from './hiddencull';
 import { depthField, type DepthField } from './hiddendepth';
 import { isShown, LIMITS, splitRef, valueAt } from './hidden-parts/index.ts';
-import { spanOf } from './hiddenship';
-import { LOOK } from './hiddenview';
+import { CARD } from './hiddenline';
+import { shipScene, spanOf } from './hiddenship';
+import type { Frame } from './hiddenview';
 
 /** What a composed scene shows at rest, the figure audit's first frame (0.8 s): how much of its hot piece
  *  and of each placed part a reader sees, measured on the drawing the build ships. Every mover is posed as the
  *  motion has it then; a line is seen where no plate of the scene stands in front of it (kit/hiddencull.ts).
  *  A part's share is what it shows in the scene over what it shows standing alone, so its own back edges are
  *  not counted against it; the hot piece's is over what it shows alone, so a piece shut in its own drawer is
- *  not seen. The scene_compose playbook's checks `seen` (LIMITS.hotSeenMin, partSeenMin). */
+ *  not seen. Every drawing it measures, the whole scene and each part alone, is made by shipScene, as the
+ *  build makes the scene. The scene_compose playbook's checks `seen` (LIMITS.hotSeenMin, partSeenMin). */
 
 export interface Seen {
   /** The share of the hot piece's lines seen (0 when it is gone, unrevealed or hidden). */
@@ -79,9 +81,20 @@ function lengthOf(layer: Layer): number {
   return n;
 }
 
+/** The drawing of what sketch k holds, made by shipScene at a card's sizes. Its findings are not read here:
+ *  a part drawn alone is not a scene, and the whole scene is shipped and checked by the build. */
+function shipped(k: Sketch, frame: Frame): ReturnType<typeof shipScene>['baked'] {
+  const build = (into: Sketch): void => {
+    into.parts.push(...k.parts);
+    into.lines.push(...k.lines);
+    into.lives.push(...k.lives);
+  };
+  return shipScene({ build, frame, figure: 'radar-scene', plates: true, px: CARD }).baked;
+}
+
 /** The scene's layers as drawn at t: the still layer, then each shown mover posed, by name. */
-function layersOf(k: Sketch, pose: ReturnType<typeof poseAt>): { name: string | null; layer: Layer }[] {
-  const b = bake(k, LOOK);
+function layersOf(k: Sketch, frame: Frame, pose: ReturnType<typeof poseAt>): { name: string | null; layer: Layer }[] {
+  const b = shipped(k, frame);
   const out: { name: string | null; layer: Layer }[] = [{ name: null, layer: b.root }];
   for (const l of b.lives) {
     const p = pose.get(l.name);
@@ -105,7 +118,7 @@ export function seenAtRest(scene: Composed): Seen {
   const whole = new Sketch();
   scene.build(whole);
   const pose = poseAt(scene, whole, t);
-  const all = field(layersOf(whole, pose));
+  const all = field(layersOf(whole, scene.frame, pose));
   const step = spanOf(scene.frame) / 700;
   const ofInstance = (id: string, only?: string): Layer[] | null => {
     const k = new Sketch();
@@ -115,7 +128,7 @@ export function seenAtRest(scene: Composed): Seen {
     sub.parts.push(...k.parts.filter((p) => mine(p.obj)));
     sub.lines.push(...k.lines.filter((l) => l.obj !== undefined && mine(l.obj)));
     sub.lives.push(...k.lives.filter((l) => mine(l.name)));
-    const layers = layersOf(sub, pose);
+    const layers = layersOf(sub, scene.frame, pose);
     return layers.some((l) => lengthOf(l.layer) > 0) ? layers.map((l) => l.layer) : null;
   };
   const parts: Seen['parts'] = [];
