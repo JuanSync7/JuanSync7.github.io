@@ -17,3 +17,4 @@ export { default as r2026_12_07_skill_transplant } from './2026-12-07-skill-tran
 export { default as r2026_12_08_relock } from './2026-12-08-relock';
 export { default as r2026_12_09_garmr } from './2026-12-09-garmr';
 export { default as r2026_12_10_agentbrakes } from './2026-12-10-agentbrakes';
+export { default as r2026_12_11_leanhardware } from './2026-12-11-leanhardware';

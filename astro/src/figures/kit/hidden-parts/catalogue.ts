@@ -18,6 +18,7 @@ import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
 import { pageForme } from './parts/printing.ts';
 import { stampPress } from './parts/stamping.ts';
+import { witnessBoard } from './parts/witness.ts';
 import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
@@ -31,6 +32,7 @@ export const PARTS: readonly Part[] = [
   parcel,
   barrierGate,
   laneStop,
+  witnessBoard,
   conveyor,
   taskStation,
   cube,

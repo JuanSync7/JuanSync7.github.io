@@ -2394,6 +2394,159 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-11",
+      "focus": "chip design",
+      "main": "2026-12-11-leanhardware",
+      "search": "2026-12-11-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 16,
+          "picks": 7
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 14,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "hkust-zhiyao/LeanHardware",
+          "url": "https://github.com/hkust-zhiyao/LeanHardware",
+          "what": "A research method that turns an ambiguous hardware spec into concrete questions for the designer, then has an agent write RTL and Lean 4 proofs that the RTL refines the clarified spec.",
+          "language": "Lean, Python",
+          "license": "none",
+          "stars": 25,
+          "lastActivity": "2026-12-07",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "A model proposes the spec reading, the RTL and the proofs, while witnesses, the designer's answers and the Lean kernel decide, on the RTL and verification line of the profile and its preference for checks over prompts.",
+          "verdict": "study",
+          "caution": "Research code with no licence file, so reuse rights are unclear. By default the designer who answers is an agent, which the README says. The trust base includes Yosys lowering and a Python importer.",
+          "featured": true
+        },
+        {
+          "repo": "Keio-CSG/tsumiki",
+          "url": "https://github.com/Keio-CSG/tsumiki",
+          "what": "A research platform where local open-weight models place analog IC layout through a small API over SKY130 cells, and a separate verifier runs DRC, LVS and post-layout simulation on the GDS.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 23,
+          "lastActivity": "2026-12-06",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The model writes intent and an independent verifier signs off, near the EDA flow automation line of the profile.",
+          "verdict": "study",
+          "caution": "The benchmark scores are the authors'. GitHub does not detect the licence, which the LICENSE file gives as Apache-2.0.",
+          "featured": false
+        },
+        {
+          "repo": "lihhf666-rgb/open-verilog-ip-skills",
+          "url": "https://github.com/lihhf666-rgb/open-verilog-ip-skills",
+          "what": "Eight agent skills for FPGA RTL work behind a router skill, with a Verilog-2001 coding standard, 60 reusable modules and scripts that run Verilator and simulators as gates.",
+          "language": "Verilog",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-07",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "A skill pack whose gates are tool runs that write a result file, on the agent-skills and RTL lint lines of the profile.",
+          "verdict": "study",
+          "caution": "One author, nine days old. Like every skill pack, it needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "krisselberg/DualSize",
+          "url": "https://github.com/krisselberg/DualSize",
+          "what": "Gate sizing, threshold-voltage choice and buffering after placement, solved on one consumer GPU and scored on the public ISPD 2026 contest designs.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-12-08",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "A physical-design optimiser with equivalence checks on its output, near the EDA flow line of the profile.",
+          "verdict": "watch",
+          "caution": "The scores and the speed-up are the author's own, against a contest winner's published numbers.",
+          "featured": false
+        },
+        {
+          "repo": "lukad/weft",
+          "url": "https://github.com/lukad/weft",
+          "what": "A waveform viewer for VCD, FST and GHW files that opens GTKWave save files, remembers each file's view and decodes buses with small programs.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-10",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "Everyday verification tooling with a command line and a socket protocol other tools can drive.",
+          "verdict": "watch",
+          "caution": "One star and one author. Dual licensed MIT or Apache-2.0.",
+          "featured": false
+        },
+        {
+          "repo": "wsunskyr/analog-copilot",
+          "url": "https://github.com/wsunskyr/analog-copilot",
+          "what": "A local MCP server for Cadence Virtuoso that reads the PDK without changing it, runs long jobs apart from the chat and copies a library to a sandbox when a designer is editing it.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 8,
+          "lastActivity": "2026-12-02",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "Deterministic workflows around a commercial analog tool with the model kept to design choices, near the EDA flow and MCP lines of the profile.",
+          "verdict": "watch",
+          "caution": "Pushed in one day and not since. An MCP server that drives a design tool needs a security review before use. GitHub does not detect the licence.",
+          "featured": false
+        },
+        {
+          "repo": "embeddedci-com/pcb-router",
+          "url": "https://github.com/embeddedci-com/pcb-router",
+          "what": "A KiCad router driven by an agent loop, where KiCad's own DRC decides whether each round of routing is kept and pin swaps are proposed, never made silently.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 64,
+          "lastActivity": "2026-12-11",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "An agent loop where a deterministic check is the judge, close to the profile's EDA line though it is about boards, not chips.",
+          "verdict": "watch",
+          "caution": "Four days old. Stars measure attention. Its plugin needs a security review before use.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -2764,6 +2917,30 @@
       "area": "Agent skills, playbooks and their evaluation",
       "verdict": "study",
       "firstSeen": "2026-12-10"
+    },
+    {
+      "repo": "hkust-zhiyao/LeanHardware",
+      "url": "https://github.com/hkust-zhiyao/LeanHardware",
+      "what": "A research method that turns an ambiguous hardware spec into concrete questions for the designer, then has an agent write RTL and Lean 4 proofs that the RTL refines the clarified spec.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-11"
+    },
+    {
+      "repo": "Keio-CSG/tsumiki",
+      "url": "https://github.com/Keio-CSG/tsumiki",
+      "what": "A research platform where local open-weight models place analog IC layout through a small API over SKY130 cells, and a separate verifier runs DRC, LVS and post-layout simulation on the GDS.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-11"
+    },
+    {
+      "repo": "lihhf666-rgb/open-verilog-ip-skills",
+      "url": "https://github.com/lihhf666-rgb/open-verilog-ip-skills",
+      "what": "Eight agent skills for FPGA RTL work behind a router skill, with a Verilog-2001 coding standard, 60 reusable modules and scripts that run Verilator and simulators as gates.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-11"
     }
   ],
   "seen": [
@@ -3190,6 +3367,34 @@
     {
       "repo": "agents-market/loop",
       "day": "2026-12-10"
+    },
+    {
+      "repo": "hkust-zhiyao/LeanHardware",
+      "day": "2026-12-11"
+    },
+    {
+      "repo": "Keio-CSG/tsumiki",
+      "day": "2026-12-11"
+    },
+    {
+      "repo": "lihhf666-rgb/open-verilog-ip-skills",
+      "day": "2026-12-11"
+    },
+    {
+      "repo": "krisselberg/DualSize",
+      "day": "2026-12-11"
+    },
+    {
+      "repo": "lukad/weft",
+      "day": "2026-12-11"
+    },
+    {
+      "repo": "wsunskyr/analog-copilot",
+      "day": "2026-12-11"
+    },
+    {
+      "repo": "embeddedci-com/pcb-router",
+      "day": "2026-12-11"
     }
   ],
   "featured": [
@@ -3272,6 +3477,11 @@
       "repo": "YouthRealistic/AgentBrakes",
       "day": "2026-12-10",
       "id": "2026-12-10-agentbrakes"
+    },
+    {
+      "repo": "hkust-zhiyao/LeanHardware",
+      "day": "2026-12-11",
+      "id": "2026-12-11-leanhardware"
     }
   ]
 }
