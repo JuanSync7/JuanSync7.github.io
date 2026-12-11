@@ -12,6 +12,8 @@ export interface Label {
   hot?: boolean;
   /** A boxed reading, as a gauge shows it. */
   boxed?: boolean;
+  /** Printed on a mark (a card's rank on its card): it sits on that mark's paper, not on open sheet. */
+  on?: boolean;
   /** How it moves when the drawing plays: a card's rank slides with its card, a word comes in late. */
   move?: Move;
 }

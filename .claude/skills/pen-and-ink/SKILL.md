@@ -37,7 +37,9 @@ The worked example is `examples/gpu_card.py` with `examples/gpu_card.brief.json`
    pattern fill or a hand-typed spacing (R-INK-1 to 4). A face darkens along its length away from the key, and its
    shadow falls away from it (R-INK-16). Step the strokes evenly (R-INK-18), at a density that reads as shade at
    the size the drawing is shown: set the world scale for the use size (R-INK-17). Keep the spacing a little tight and let a
-   run of strokes lighten by ink toward the light, crossing the darker half of a deep face (R-INK-19).
+   run of strokes lighten by ink toward the light, crossing the darker half of a deep face (R-INK-19). On a
+   control (a key, a button) every stroke stays inside its edge and it casts no shadow: its depth is its bevel,
+   and its drawing is clipped to its box whatever side the light is on (R-INK-20).
 6. **Give depth by shading.** Every hole, socket, vent and well goes through `s.opening`, `s.socket` or `s.recess`,
    so it has inner walls and a dark back. Fan wells, hubs and rims take contour hatching (R-INK-6). Tubes go through
    `s.tube` (R-INK-10). Screws go through `s.fastener` on a declared host (R-INK-5).
@@ -71,6 +73,7 @@ and its render).
 | "One direction for the light is enough" | place the key in the scene, so each face grades along its length away from it | R-INK-16 |
 | "The strokes look fine at full size" | look at it at the size it is shown: if the strokes read as lines, scale the world for the use size | R-INK-17 |
 | "A little randomness makes it look hand drawn" | step the strokes evenly; only the tone changes the spacing | R-INK-18 |
+| "A raised key under the light casts a shadow, so I'll hatch one under it" | keep a control's ink inside its edge; the panel casts, its keys do not | R-INK-20 |
 | "A diagonal pattern fill is quicker" | hatch along the face with `s.hatch` | R-INK-4 |
 | "I'll put the screw at the corner point" | seat it with `s.fastener` on a declared host, clear of the edge | R-INK-5 |
 | "The port is a dark rectangle, that reads fine" | draw it with `s.socket`: walls, back and tongue | R-INK-6 |

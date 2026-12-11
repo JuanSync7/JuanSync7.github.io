@@ -11,6 +11,8 @@ import { PRESENTATION } from './presentation';
 import { RADAR } from './radar';
 import { SECTION_HEAD } from './section-head';
 import { PAPER_DIALOG } from './paper-dialog';
+import { INFO_POP } from './info-pop';
+import { GAME_PAGE } from './game-page';
 import { STICKER } from './sticker';
 import { TRACKER } from './tracker';
 import { VAULT_GUIDE } from './vault-guide';
@@ -25,6 +27,7 @@ export const ALL: Blueprint[] = [
   SECTION_HEAD,
   STICKER,
   PAPER_DIALOG,
+  INFO_POP,
   PAPER_NAV,
   PAPER_FOOTER,
   HOME,
@@ -35,6 +38,7 @@ export const ALL: Blueprint[] = [
   PRESENTATION,
   VAULT_GUIDE,
   TRACKER,
+  GAME_PAGE,
   LAB,
   RADAR,
 ];

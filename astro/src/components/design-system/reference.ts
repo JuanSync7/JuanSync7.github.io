@@ -8,6 +8,7 @@ const files = import.meta.glob<string>(
     '/src/components/layout/{Night,Paper}*.astro',
     '/src/components/layout/{SiteSearch.astro,site-search.ts,search-results.ts,site-search.css}',
     '/src/lib/site-index/search.ts',
+    '/src/lib/ui/place-pop.ts',
     '/src/data/home.ts',
     '/src/data/footer.ts',
     '/src/components/writing/post-grid.css',

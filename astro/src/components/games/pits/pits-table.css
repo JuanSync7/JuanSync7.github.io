@@ -122,6 +122,38 @@
   transform: translate(-50%, -100%);
 }
 
+/* A tag standing on its own faces out of the table: over a back seat, under a front one, and
+   beside a seat at either end, its inner edge toward the seat. It is as wide as its words, so the
+   edge set against the seat is the words' own edge. */
+.pits-plate[data-side] {
+  width: auto;
+  max-width: var(--pp-game-plate-w);
+}
+
+.pits-plate[data-side='bottom'] {
+  transform: translate(-50%, 0);
+}
+
+.pits-plate[data-side='left'] {
+  transform: translate(-100%, -50%);
+}
+
+/* Beside a seat near the drawing's edge a tag may be narrow: its name and lives wrap, held to the
+   seat's side. */
+.pits-plate[data-side='left'] .pits-plate-line,
+.pits-plate[data-side='right'] .pits-plate-line {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pits-plate[data-side='right'] .pits-plate-line {
+  justify-content: flex-start;
+}
+
+.pits-plate[data-side='right'] {
+  transform: translate(0, -50%);
+}
+
 /* The top card of the deck lies flat on the stack in the fuel store's cradle: the card is laid
    on the ground plane of the drawing (a 2:1 isometric), its width along one ground axis and its
    length along the other. */
@@ -297,22 +329,22 @@
   display: none;
 }
 
-.pits-readout .pits-plate[data-hit] {
-  animation-name: pits-wobble;
-}
-
 @keyframes pits-wobble {
   20% {
-    transform: translateX(-8%) rotate(-3deg);
+    translate: -8% 0;
+    rotate: -3deg;
   }
   40% {
-    transform: translateX(8%) rotate(3deg);
+    translate: 8% 0;
+    rotate: 3deg;
   }
   60% {
-    transform: translateX(-5%) rotate(-2deg);
+    translate: -5% 0;
+    rotate: -2deg;
   }
   80% {
-    transform: translateX(4%) rotate(1deg);
+    translate: 4% 0;
+    rotate: 1deg;
   }
 }
 
@@ -731,56 +763,16 @@
   }
 }
 
-/* The player who takes the blast: their plate shakes and the heart pops as the count drops. */
+/* The player who takes the blast: their plate shakes and the heart pops as the count drops. The
+   shake moves the tag by the translate and rotate properties, which add to the transform that
+   sets it on its side, so it shakes where it stands, whichever side that is. */
 .pits-plate[data-hit] {
-  animation: pits-shake var(--pp-game-fx-blast) ease-in-out var(--pp-game-fx-blast-at) both;
+  animation: pits-wobble var(--pp-game-fx-blast) ease-in-out var(--pp-game-fx-blast-at) both;
 }
 
 .pits-plate[data-hit='now'],
 .pits-plate[data-hit='now'] .pits-heart[data-lost] {
   animation-delay: var(--pp-game-fx-bolt);
-}
-
-@keyframes pits-shake {
-  0%,
-  100% {
-    transform: translate(-50%, -100%);
-  }
-  20% {
-    transform: translate(-58%, -100%) rotate(-3deg);
-  }
-  40% {
-    transform: translate(-42%, -100%) rotate(3deg);
-  }
-  60% {
-    transform: translate(-55%, -100%) rotate(-2deg);
-  }
-  80% {
-    transform: translate(-46%, -100%) rotate(1deg);
-  }
-}
-
-.pits-heart[data-lost] {
-  animation-delay: var(--pp-game-fx-bolt);
-}
-
-@keyframes pits-shake {
-  0%,
-  100% {
-    transform: translate(-50%, -50%);
-  }
-  20% {
-    transform: translate(-58%, -50%) rotate(-3deg);
-  }
-  40% {
-    transform: translate(-42%, -50%) rotate(3deg);
-  }
-  60% {
-    transform: translate(-55%, -50%) rotate(-2deg);
-  }
-  80% {
-    transform: translate(-46%, -50%) rotate(1deg);
-  }
 }
 
 .pits-heart[data-lost] {
@@ -891,6 +883,18 @@
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-label);
   white-space: nowrap;
+}
+
+.pits-preview-tag[data-side='bottom'] {
+  transform: translate(-50%, 0);
+}
+
+.pits-preview-tag[data-side='left'] {
+  transform: translate(-100%, -50%);
+}
+
+.pits-preview-tag[data-side='right'] {
+  transform: translate(0, -50%);
 }
 
 .pits-preview-tag[data-open] {
