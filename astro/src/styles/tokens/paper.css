@@ -186,6 +186,14 @@
   --pp-dialog-w: 680px;
   --pp-dialog-h: 88vh;
   --pp-dialog-veil: 55%;
+  /* The info pop-up (InfoPop.tsx): a drawn "i" and the bubble it opens, always whole in the window. */
+  --pp-pop-i: 18px;
+  --pp-pop-dot: 2px;
+  --pp-pop-stem: 6px;
+  --pp-pop-w: min(300px, 78vw);
+  --pp-pop-gap: var(--hf-space-2);
+  --pp-pop-edge: var(--hf-space-3);
+  --pp-pop-pad: var(--hf-space-3);
   --pp-margin-min: 10px;
   --pp-margin-inset: 28px;
   --pp-strip-inset: 78px;

@@ -67,17 +67,22 @@
   --pp-game-step-loop: 5.2s;
   /* A setting's "i": the button, how wide the drawing it opens stands, and the "i" itself, drawn as
      a dot over a stem so it sits in the middle of its ring whatever the font does with a letter. */
-  --pp-game-info-i: 18px;
-  --pp-game-info-w: min(300px, 78vw);
-  --pp-game-info-dot: 2px;
-  --pp-game-info-stem: 6px;
   --pp-game-info-label: clamp(10px, 4.2cqw, 13px);
   /* The house-rules panel in pen and ink: how wide its bevel is and how far down and right it casts its
      shadow, and the same for each option key on it. A chosen key is pressed in. */
   --pp-game-ink-bevel: 12px;
   --pp-game-ink-drop: 18px;
   --pp-game-ink-key: 7px;
-  --pp-game-ink-key-drop: 5px;
+  /* The house rules breathe: keys apart, rows padded, a rule line never touching a control. */
+  --pp-game-key-gap: var(--hf-space-4);
+  --pp-game-row-pad: var(--hf-space-3);
+  --pp-game-rule-clear: var(--hf-space-4);
+  --pp-game-rules-gap: var(--hf-space-10);
+  /* The waiting room on a wide screen: the plant, and the seats beside it. Its frame keeps the
+     tallest plant's shape so nothing moves while a plant is drawn. */
+  --pp-game-roster-w: 320px;
+  --pp-game-lobby-gap: var(--hf-space-8);
+  --pp-game-preview-ratio: 100 / 86;
   --pp-game-ink-edge: 1.6px;
   --pp-game-ink-crease: 0.6px;
   --pp-game-step-beat: 0.55s;
@@ -114,4 +119,7 @@
   --pp-game-code: clamp(40px, 12vw, 72px);
   --pp-game-panel-w: 520px;
   --pp-game-board-min: 60vh;
+  /* A game's page (GameLayout): the head and the board apart, and the head's own lines. */
+  --pp-game-page-gap: var(--hf-space-12);
+  --pp-game-head-gap: var(--hf-space-3);
 }

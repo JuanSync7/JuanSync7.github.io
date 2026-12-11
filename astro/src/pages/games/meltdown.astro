@@ -1,103 +1,51 @@
 ---
-import NightPage from '../../layouts/NightPage.astro';
-import NightNav from '../../components/layout/NightNav.astro';
-import NightFooter from '../../components/layout/NightFooter.astro';
+import GameLayout from '../../layouts/GameLayout.astro';
 import PitsGame from '../../components/games/pits/PitsGame.tsx';
-import PaperDialog from '../../components/ui/PaperDialog.astro';
 import RuleStep from '../../components/games/RuleStep.astro';
 import { TUTORIAL } from '../../figures/kit/cards/tutorial';
 import { RULES, STEPS, STRATEGY } from '../../data/games';
-import '../../components/ui/pixel-button.css';
 ---
 
-<NightPage title="Meltdown · Games · Juan Kok" description="Meltdown: a fast card game for 2 to 8 players. Open a room, share the code, and play from any phone or laptop.">
-  <NightNav current="games" />
-  <main class="nt-wrap nt-section game-page">
-    <header class="game-head">
-      <a class="game-label" href="/games/">// games</a>
-      <h1>Meltdown</h1>
-      <p>Play one card onto any core. Take one to exactly 21 and it melts down on its owner. Push it past 21 and it is you who pays.</p>
-      <button type="button" class="pixel-button game-manual-open" data-variant="outline" data-dialog-open="game-manual">
-        <span class="pb-edge"></span><span class="pb-face"></span><span class="pb-label">How to play</span>
-      </button>
-    </header>
-
-    <section class="game-board" aria-label="The game">
-      <PitsGame client:only="react" />
+<GameLayout
+  title="Meltdown · Games · Juan Kok"
+  description="Meltdown: a fast card game for 2 to 8 players. Open a room, share the code, and play from any phone or laptop."
+  name="Meltdown"
+  lead="Play one card onto any core. Take one to exactly 21 and it melts down on its owner. Push it past 21 and it is you who pays."
+>
+  <PitsGame client:only="react" />
+  <Fragment slot="rules">
+    <ol class="game-steps">
+      {STEPS.map((step, i) => <RuleStep n={i + 1} title={step.title} text={step.text} drawing={TUTORIAL[step.art]} />)}
+    </ol>
+    <section class="game-strategy" aria-labelledby="game-strategy-head">
+      <h3 id="game-strategy-head">Playing it well</h3>
+      <ul>
+        {
+          STRATEGY.map((t) => (
+            <li>
+              <strong>{t.title}.</strong> {t.text}
+            </li>
+          ))
+        }
+      </ul>
     </section>
-
-    <PaperDialog id="game-manual" title="How to play" closeLabel="Close the rules">
-      <ol class="game-steps">
-        {STEPS.map((step, i) => <RuleStep n={i + 1} title={step.title} text={step.text} drawing={TUTORIAL[step.art]} />)}
-      </ol>
-      <section class="game-strategy" aria-labelledby="game-strategy-head">
-        <h3 id="game-strategy-head">Playing it well</h3>
-        <ul>
-          {
-            STRATEGY.map((t) => (
-              <li>
-                <strong>{t.title}.</strong> {t.text}
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-      <details class="game-fine-print">
-        <summary>Every rule, in words</summary>
-        <dl>
-          {
-            RULES.map((r) => (
-              <div>
-                <dt>{r.title}</dt>
-                <dd>{r.text}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </details>
-    </PaperDialog>
-  </main>
-  <NightFooter />
-</NightPage>
+    <details class="game-fine-print">
+      <summary>Every rule, in words</summary>
+      <dl>
+        {
+          RULES.map((r) => (
+            <div>
+              <dt>{r.title}</dt>
+              <dd>{r.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </details>
+  </Fragment>
+</GameLayout>
 
 <style>
-  .game-page {
-    display: flex;
-    flex-direction: column;
-    gap: var(--hf-space-12);
-  }
-  .game-head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--hf-space-3);
-    max-width: var(--nt-measure);
-  }
-  .game-label {
-    font-family: var(--nt-mono);
-    font-size: var(--nt-fs-meta);
-    color: var(--nt-signal-text);
-    text-decoration: none;
-  }
-  .game-head h1 {
-    font-size: var(--nt-fs-h1);
-    letter-spacing: var(--nt-tracking-display);
-    line-height: var(--nt-lh-heading);
-  }
-  .game-head p {
-    color: var(--nt-ink-soft);
-  }
-  .game-board {
-    min-height: var(--pp-game-board-min);
-  }
-  .game-manual-open {
-    align-self: flex-start;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
-  .game-manual-open .pb-label {
-    background: var(--pb-face);
-  }
   .game-steps {
     margin: 0;
     padding: 0;

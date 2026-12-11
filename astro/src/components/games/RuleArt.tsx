@@ -10,7 +10,14 @@ export default function RuleArt({ drawing, label }: { drawing: Drawing; label: s
     <figure className="rule-step-art" role="img" aria-label={label}>
       <svg viewBox="0 0 100 56" aria-hidden="true">
         {drawing.art.map((m, i) => (
-          <path key={i} d={m.d} className={`rs-${m.role}`} data-hot={m.accent || undefined} data-move={m.move?.kind} style={moveVars(m.move) as CSSProperties} />
+          <path
+            key={i}
+            d={m.d}
+            className={`rs-${m.role}`}
+            data-hot={m.accent || undefined}
+            data-move={m.move?.kind}
+            style={moveVars(m.move) as CSSProperties}
+          />
         ))}
       </svg>
       {drawing.labels.map((l, i) => (
@@ -20,6 +27,7 @@ export default function RuleArt({ drawing, label }: { drawing: Drawing; label: s
           style={{ left: `${l.at[0]}%`, top: `${(l.at[1] / 56) * 100}%`, ...moveVars(l.move) } as CSSProperties}
           data-hot={l.hot || undefined}
           data-boxed={l.boxed || undefined}
+          data-on={l.on || undefined}
           data-move={l.move?.kind}
           aria-hidden="true"
         >
