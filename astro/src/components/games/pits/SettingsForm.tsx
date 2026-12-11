@@ -3,6 +3,7 @@ import TimerSetting from './TimerSetting';
 import { LIMITS, type BotLevel, type ChainCost, type EndMode, type Settings, type ShoeMode } from '../../../lib/games/pits/types';
 import Stepper from './SettingStepper';
 import Pick from './SettingPick';
+import InkBevel from './InkBevel';
 
 interface Props {
   settings: Settings;
@@ -20,7 +21,8 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
   return (
-    <div className="pits-settings">
+    <div className="pits-settings" data-ink-scene>
+      <InkBevel />
       <Stepper
         label="Players"
         info="players"

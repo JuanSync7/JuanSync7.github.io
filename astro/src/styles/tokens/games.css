@@ -15,7 +15,6 @@
   --pp-game-table-max: 880px;
   /* A reactor core on the table, and the blast when one goes. */
   --pp-game-core: 13.5cqw;
-  --pp-game-yard-card: 4.2cqw;
   --pp-game-drain: 1.6s;
   /* The plant's drawing: its three line weights, how strongly the fluid shows in a vessel (in one
      that is three or fewer from going, and in one at 21), the beacon, and the paper behind a name tag. */
@@ -73,6 +72,14 @@
   --pp-game-info-dot: 2px;
   --pp-game-info-stem: 6px;
   --pp-game-info-label: clamp(10px, 4.2cqw, 13px);
+  /* The house-rules panel in pen and ink: how wide its bevel is and how far down and right it casts its
+     shadow, and the same for each option key on it. A chosen key is pressed in. */
+  --pp-game-ink-bevel: 12px;
+  --pp-game-ink-drop: 18px;
+  --pp-game-ink-key: 7px;
+  --pp-game-ink-key-drop: 5px;
+  --pp-game-ink-edge: 1.6px;
+  --pp-game-ink-crease: 0.6px;
   --pp-game-step-beat: 0.55s;
   --pp-game-step-line: 0.5;
   --pp-game-step-hair: 0.28;
@@ -91,7 +98,7 @@
   --pp-game-timer-w: 220px;
   --pp-game-timer-h: 6px;
   --pp-game-pit-fan: 1.5cqw;
-  --pp-game-plate-w: 13cqw;
+  --pp-game-plate-w: 20cqw;
   --pp-game-plate-fs: clamp(9px, 2.3cqw, 14px);
   --pp-game-plate-tag: clamp(9px, 2.6cqw, 11px);
   --pp-game-total: clamp(10px, 2.5cqw, 18px);
@@ -99,7 +106,8 @@
   /* The hand: four cards across the column, capped so they stay card-sized on a desktop. */
   --pp-game-hand-card: 112px;
   --pp-game-hand-lift: -14px;
-  --pp-game-life: clamp(5px, 1.1cqw, 9px);
+  /* On a wide screen the hand and the buttons stand in a panel beside the plant, two cards across. */
+  --pp-game-side-w: 248px;
   --pp-game-ring: 2px;
   /* Whose turn it is: a marker on that player's edge of the table, beating slowly. */
   --pp-game-turn-beat: 1.4s;

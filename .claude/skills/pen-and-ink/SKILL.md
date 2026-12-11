@@ -1,7 +1,7 @@
 ---
 name: pen_and_ink
 description: Use when a real object (a graphics card, a device, a machine part) is to be drawn or changed as a hatched pen-and-ink technical illustration in isometric view, or when such a drawing reads flat, its corners or edges look wrong, its parts float, or its holes have no depth.
-status: "[stated] R-INK-1, 2, 5, 6 and 7 quote the owner; the rest are trial rules from the RTX card session of 2026-11-27 to 28."
+status: "[stated] R-INK-1, 2, 5, 6 and 7 quote the owner, and the rest are trial rules from the RTX card session of 2026-11-27 to 28."
 # Reached through web-design-agent > Figures and drawings, not listed on its own.
 disable-model-invocation: true
 ---
@@ -21,7 +21,8 @@ The worked example is `examples/gpu_card.py` with `examples/gpu_card.brief.json`
 1. **Brief.** Write `<name>.brief.json` like the example: the object, its purpose, the request in the owner's words,
    and the level from `detail.level_for(request)` (sketch, illustration or showcase). The level fixes the passes the
    drawing must carry and the rounds to plan for (R-INK-7). Ask only when the request could mean two levels and a
-   wrong guess costs a redraw.
+   wrong guess costs a redraw. Decide the key light here and write where it stands (up and to the left of the
+   subject, how high): every tone, gradient and shadow comes from it, and one scene has one key (R-INK-16).
 2. **Reference card.** Look at two or three real references of the object and write its identity in the brief: the
    proportions, where each part sits, and the features that make it this object (R-INK-8). A reference drawing of
    someone else's sets the level of realism only: never trace it (R-INK-14).
@@ -33,7 +34,10 @@ The worked example is `examples/gpu_card.py` with `examples/gpu_card.brief.json`
    parts, and clip each face's hatching to the face (R-INK-12).
 5. **Shade by tone only.** Hatch each face with `s.hatch(..., s.tone(normal))` and each curved surface with
    `s.contour`. Darken toward contact edges with `grad`, keep the bare gap on the lit edge, and never use a
-   pattern fill or a hand-typed spacing (R-INK-1 to 4).
+   pattern fill or a hand-typed spacing (R-INK-1 to 4). A face darkens along its length away from the key, and its
+   shadow falls away from it (R-INK-16). Step the strokes evenly (R-INK-18), at a density that reads as shade at
+   the size the drawing is shown: set the world scale for the use size (R-INK-17). Keep the spacing a little tight and let a
+   run of strokes lighten by ink toward the light, crossing the darker half of a deep face (R-INK-19).
 6. **Give depth by shading.** Every hole, socket, vent and well goes through `s.opening`, `s.socket` or `s.recess`,
    so it has inner walls and a dark back. Fan wells, hubs and rims take contour hatching (R-INK-6). Tubes go through
    `s.tube` (R-INK-10). Screws go through `s.fastener` on a declared host (R-INK-5).
@@ -63,7 +67,10 @@ and its render).
 
 | You think | Do instead | Rule |
 |---|---|---|
-| "This face looks too light, I'll tighten its spacing" | change the light once, or the face's normal; never a spacing by hand | R-INK-1 |
+| "This face looks too light, I'll tighten its spacing" | change the light once, or the face's normal, never a spacing by hand | R-INK-1 |
+| "One direction for the light is enough" | place the key in the scene, so each face grades along its length away from it | R-INK-16 |
+| "The strokes look fine at full size" | look at it at the size it is shown: if the strokes read as lines, scale the world for the use size | R-INK-17 |
+| "A little randomness makes it look hand drawn" | step the strokes evenly; only the tone changes the spacing | R-INK-18 |
 | "A diagonal pattern fill is quicker" | hatch along the face with `s.hatch` | R-INK-4 |
 | "I'll put the screw at the corner point" | seat it with `s.fastener` on a declared host, clear of the edge | R-INK-5 |
 | "The port is a dark rectangle, that reads fine" | draw it with `s.socket`: walls, back and tongue | R-INK-6 |

@@ -32,6 +32,9 @@ interface Props {
 const WEIGHTS: readonly Weight[] = ['faint', 'soft', 'edge'];
 /** How long a core that goes stands full to the brim before it drains: its power-up. */
 const BRIM_MS = 650;
+/** How far under a reactor's floor the tag of a player who is out stands (it has no gauge to
+ *  stand under), in the foot's half-widths: where the tag would be under a gauge. */
+const FOOT_TAG = 1.6;
 /** A place on the sheet, which is a hundred units wide whatever its height. */
 export const at = (p: readonly [number, number]) => ({ left: `${p[0]}cqw`, top: `${p[1]}cqw` });
 
@@ -74,11 +77,29 @@ export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
   });
   // A player who is out has no core any more, but their reactor still stands, wrecked.
   const gone = blast ? (cores.find((c) => c.pit.id === blast.pit)?.spot ?? seatOf(blast.pit)) : undefined;
-  const to = blast?.victim ? seatOf(blast.victim)?.tag : undefined;
+  // A name tag stands on its reactor's foot, under the gauge: the blast's bolt goes there.
+  const foot = (spot: CoreSpot): [number, number] => [spot.floor[0], spot.floor[1] + sheet.foot * FOOT_TAG];
+  const victimSpot = blast?.victim ? seatOf(blast.victim) : undefined;
+  const to = victimSpot ? foot(victimSpot) : undefined;
   // The waste tank fills as lives are lost round the table.
   const lost = around.reduce((n, seat) => n + (view.settings.lives - seat.lives), 0);
   const spilt = Math.min(1, lost / Math.max(1, around.length * view.settings.lives));
   const turnAt = acting ? seatOf(acting) : undefined;
+  const plateOf = (seat: (typeof around)[number], where?: readonly [number, number]) => (
+    <SeatPlate
+      key={seat.id}
+      seat={seat}
+      at={where}
+      you={seat.id === view.you}
+      badge={acting === seat.id ? (seat.id === view.you && !fire ? 'your turn' : badge) : undefined}
+      lives={view.settings.lives}
+      hit={blast?.victim === seat.id ? (blast.word ? 'late' : 'now') : undefined}
+    />
+  );
+  const plateFor = (owner: string) => {
+    const seat = around.find((s) => s.id === owner);
+    return seat ? plateOf(seat) : undefined;
+  };
 
   return (
     <div
@@ -113,6 +134,7 @@ export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
           sheet={sheet}
           after={plan(pit)?.after ?? null}
           onPlay={() => onPlay(pit.id)}
+          plate={pit.owner === null ? undefined : plateFor(pit.owner)}
         />
       ))}
       <span
@@ -161,19 +183,7 @@ export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
       </span>
       {around.map((seat, i) => {
         const spot = sheet.seats[i];
-        if (!spot) return null;
-        const waiting = acting === seat.id;
-        return (
-          <SeatPlate
-            key={seat.id}
-            seat={seat}
-            at={spot.tag}
-            you={seat.id === view.you}
-            badge={waiting ? (seat.id === view.you && !fire ? 'your turn' : badge) : undefined}
-            lives={view.settings.lives}
-            hit={blast?.victim === seat.id ? (blast.word ? 'late' : 'now') : undefined}
-          />
-        );
+        return spot && !table.pits.some((p) => p.owner === seat.id) ? plateOf(seat, foot(spot)) : null;
       })}
       {blast && gone && (
         <StageFx

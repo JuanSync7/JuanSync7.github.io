@@ -3,7 +3,8 @@ import Lives from './Lives';
 
 interface Props {
   seat: SeatView;
-  at: readonly [number, number];
+  /** Where the tag stands on the stage, for a player with no reactor left; under a gauge it has none. */
+  at?: readonly [number, number];
   you: boolean;
   /** Set on the player the table is waiting on: what it is waiting on them for. */
   badge?: string;
@@ -12,12 +13,13 @@ interface Props {
   hit?: 'late' | 'now';
 }
 
-/** A player's name tag over their reactor: name, lives, and cards in hand. */
+/** A player's name tag over their reactor: their name and their lives, and "away" while they are gone. */
 export default function SeatPlate({ seat, at, you, badge, lives, hit }: Props) {
   return (
     <div
       className="pits-plate"
-      style={{ left: `${at[0]}cqw`, top: `${at[1]}cqw` }}
+      style={at && { left: `${at[0]}cqw`, top: `${at[1]}cqw` }}
+      data-alone={at !== undefined || undefined}
       data-turn={badge !== undefined || undefined}
       data-you={you || undefined}
       data-hit={hit}
@@ -30,16 +32,15 @@ export default function SeatPlate({ seat, at, you, badge, lives, hit }: Props) {
           <i aria-hidden="true">▼</i>
         </span>
       )}
-      <span className="pits-plate-name">
-        {seat.name}
+      <span className="pits-plate-line">
+        <span className="pits-plate-name">{seat.name}</span>
+        {seat.out ? (
+          <span className="pits-tag">out</span>
+        ) : (
+          <Lives left={seat.lives} of={lives} lost={hit !== undefined} />
+        )}
       </span>
-      {seat.out ? <span className="pits-tag">out</span> : <Lives left={seat.lives} of={lives} lost={hit !== undefined} />}
-      {!seat.out && (
-        <span className="pits-tag">
-          {you ? 'you · ' : seat.bot ? 'bot · ' : ''}
-          {seat.connected ? `${seat.handCount} in hand` : 'away'}
-        </span>
-      )}
+      {!seat.out && !seat.connected && <span className="pits-tag">away</span>}
     </div>
   );
 }

@@ -7,6 +7,11 @@
   gap: var(--hf-space-6);
 }
 
+/* The game lays itself out by the room it has, not the screen: see .pits-board. */
+.pits-game {
+  container: pits-game / inline-size;
+}
+
 .pits-panel {
   display: flex;
   flex-direction: column;
@@ -176,9 +181,60 @@
   cursor: pointer;
 }
 
+/* The waiting room drops the card round it: the house rules stand on the page as a raised panel. */
+.pits-lobby {
+  border: 0;
+}
+
 .pits-settings {
+  --ink-bevel: var(--pp-game-ink-bevel);
+  --ink-drop: var(--pp-game-ink-drop);
+  position: relative;
   display: flex;
   flex-direction: column;
+  margin-block-end: var(--pp-game-ink-drop);
+  padding: calc(var(--pp-game-ink-bevel) + var(--hf-space-2)) calc(var(--pp-game-ink-bevel) + var(--hf-space-4));
+  background: var(--pp-art-paper);
+}
+
+/* The panel's rows sit on its face, above the bevel drawn round it. */
+.pits-settings > :not(.ink-bevel) {
+  position: relative;
+}
+
+/* A pen-and-ink bevel (InkBevel.tsx): drawn over the box it sits in, never in the way of a click. */
+.ink-bevel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* A run of strokes lightens one after the next toward the key, by how much ink each carries
+   (transparency), so the shading fades into whatever it lies on (paper, or a chosen key's orange). */
+.ink-bevel-stroke {
+  fill: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--pp-art-ink) var(--ink-tone), var(--pp-art-hatch-deep)) var(--ink-fade),
+    transparent
+  );
+}
+
+.ink-bevel-pool {
+  fill: var(--pp-art-ink);
+}
+
+.ink-bevel-edge,
+.ink-bevel-crease {
+  fill: none;
+  stroke: var(--pp-art-ink);
+  stroke-width: var(--pp-game-ink-edge);
+}
+
+.ink-bevel-crease {
+  stroke-width: var(--pp-game-ink-crease);
 }
 
 .pits-setting-name {
@@ -224,11 +280,6 @@
 
 .pits-info-i::after {
   height: var(--pp-game-info-stem);
-}
-
-/* The music switch stands clear of the panel under it, its raised shadow included. */
-.pits-music {
-  margin-block-end: var(--hf-space-6);
 }
 
 .pits-info-i:hover,
@@ -294,32 +345,39 @@
   text-align: center;
 }
 
-.pits-stepper button,
-.pits-pick button {
+/* A key on the panel (InkKey.tsx): raised, its bevel hatched; a chosen key is pressed in, on the
+   signal colour with the text colour that reads on it. */
+.pits-key {
+  --ink-bevel: var(--pp-game-ink-key);
+  --ink-drop: var(--pp-game-ink-key-drop);
+  position: relative;
   min-width: var(--nt-hit);
   min-height: var(--nt-hit);
-  padding: 0 var(--hf-space-3);
-  border: 1px solid var(--pp-outline);
-  border-radius: var(--pp-radius-md);
-  background: transparent;
+  margin: 0 var(--pp-game-ink-key-drop) var(--pp-game-ink-key-drop) 0;
+  padding: var(--pp-game-ink-key) calc(var(--pp-game-ink-key) + var(--hf-space-3));
+  border: 0;
+  background: var(--pp-art-paper);
   color: var(--pp-ink-strong);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
   cursor: pointer;
 }
 
-.pits-stepper button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+.pits-key-face {
+  position: relative;
 }
 
-.pits-pick button[aria-pressed='true'] {
-  border-color: var(--pp-signal);
+.pits-key[aria-pressed='true'] {
   background: var(--pp-signal);
   color: var(--pp-on-signal);
 }
 
-.pits-pick button:disabled {
+.pits-stepper .pits-key:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pits-pick .pits-key:disabled {
   cursor: default;
 }
 
@@ -339,7 +397,7 @@
   background: var(--pb-face);
 }
 
-/* A beginner hint: a line on how to play, under the plant, until it is dismissed or its moment passes. */
+/* A beginner hint: a line on how to play, by the hand, until it is dismissed or its moment passes. */
 .pits-coach {
   display: flex;
   align-items: baseline;
