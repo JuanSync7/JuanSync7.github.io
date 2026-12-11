@@ -1,0 +1,198 @@
+/* The radar's filter rail: one <details>. On a wide window it stands at the right of the list and
+   follows the reader down the page; minimised, only its summary is left, turned on its side as a slim
+   tab. On a narrower window it is a bar above the list. No panel behind it: a hairline at its edge. */
+
+.radar-rail {
+  grid-area: rail;
+  position: sticky;
+  top: calc(var(--pp-nav-h) + var(--hf-space-4));
+  max-height: calc(100vh - var(--pp-nav-h) - var(--hf-space-8));
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-left: var(--hf-space-5);
+  border-left: 1px solid var(--nt-rule);
+  font-size: var(--nt-fs-small);
+  color: var(--nt-ink);
+}
+
+.radar-rail[hidden] {
+  display: none;
+}
+
+.radar-rail summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-caption);
+}
+
+.radar-rail summary::-webkit-details-marker {
+  display: none;
+}
+
+.radar-rail > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hf-space-1) var(--hf-space-3);
+  min-height: var(--nt-hit);
+  box-sizing: border-box;
+  padding: var(--hf-space-2) 0;
+}
+
+.radar-rail-name {
+  font-size: var(--nt-fs-meta);
+  color: var(--nt-signal-text);
+}
+
+.radar-rail-status {
+  order: 1;
+  flex-basis: 100%;
+  color: var(--nt-ink-muted);
+}
+
+.radar-rail-min {
+  margin-left: auto;
+  color: var(--nt-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: var(--hf-space-1);
+}
+
+.radar-rail:not([open]) .radar-rail-min {
+  display: none;
+}
+
+.radar-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-3);
+  padding-bottom: var(--hf-space-4);
+}
+
+.radar-field {
+  display: grid;
+  gap: var(--hf-space-1);
+}
+
+.radar-field :is(input, select),
+.radar-reset {
+  width: 100%;
+  min-height: var(--hf-space-10);
+  box-sizing: border-box;
+  padding: var(--hf-space-1) var(--hf-space-3);
+  border: 1px solid var(--nt-line-2);
+  border-radius: 0;
+  background: var(--pp-ground);
+  color: var(--nt-ink);
+  font: inherit;
+}
+
+.radar-reset {
+  cursor: pointer;
+  color: var(--nt-signal-text);
+}
+
+.radar-reset:disabled {
+  cursor: default;
+  color: var(--nt-ink-muted);
+}
+
+.radar-rail :is(input, select, button, summary):focus-visible {
+  outline: var(--hf-focus-w) solid var(--pp-signal);
+  outline-offset: var(--hf-space-1);
+}
+
+.radar-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hf-space-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radar-checks legend {
+  padding: 0;
+}
+
+.radar-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-space-2);
+  min-height: var(--hf-space-7);
+  cursor: pointer;
+}
+
+.radar-check input {
+  accent-color: var(--pp-signal);
+}
+
+.radar-check-count,
+.radar-help {
+  color: var(--nt-ink-muted);
+}
+
+.radar-help {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: var(--nt-fs-caption);
+}
+
+.radar-tags-pick > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--hf-space-8);
+  color: var(--nt-signal-text);
+}
+
+/* The summary already names the group. */
+.radar-tags-pick legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.radar-settings {
+  padding-top: var(--hf-space-3);
+  border-top: 1px solid var(--nt-rule);
+}
+
+@media (min-width: 1200px) {
+  /* Minimised: the summary alone, set on its side. */
+  .radar-rail:not([open]) {
+    padding-left: 0;
+  }
+
+  .radar-rail:not([open]) > summary {
+    flex-wrap: nowrap;
+    align-items: center;
+    width: var(--pp-radar-tab-w);
+    padding: var(--hf-space-4) 0;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+  }
+
+  .radar-rail:not([open]) .radar-rail-status {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 1199px) {
+  .radar-rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-left: 0;
+    border-left: 0;
+    border-block: 1px solid var(--nt-rule);
+  }
+
+  .radar-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--nt-thumb-min), 1fr));
+    align-items: start;
+  }
+}

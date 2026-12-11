@@ -1,0 +1,20 @@
+// Every radar article's scene, one line each, in day order: `export { default as r<id with _> } from './<id>';`.
+// The name only has to be unique; a scene is known by its own `id` (index.ts), which hidden-line:check holds
+// to its file's name. A scene added here is baked and checked by the build (kit/hiddenline.ts).
+export { default as r2026_11_21_trnrt } from './2026-11-21-trnrt';
+export { default as r2026_11_22_rust_anything } from './2026-11-22-rust-anything';
+export { default as r2026_11_23_skillevaluator } from './2026-11-23-skillevaluator';
+export { default as r2026_11_27_silicon_forge } from './2026-11-27-silicon-forge';
+export { default as r2026_11_28_open_diagram } from './2026-11-28-open-diagram';
+export { default as r2026_11_29_briefcheck } from './2026-11-29-briefcheck';
+export { default as r2026_11_30_safe_anything } from './2026-11-30-safe-anything';
+export { default as r2026_12_01_diderot } from './2026-12-01-diderot';
+export { default as r2026_12_02_enterplace } from './2026-12-02-enterplace';
+export { default as r2026_12_04_ai4fpv } from './2026-12-04-ai4fpv';
+export { default as r2026_12_05_tesseract_npu } from './2026-12-05-tesseract-npu';
+export { default as r2026_12_06_ratchet } from './2026-12-06-ratchet';
+export { default as r2026_12_07_skill_transplant } from './2026-12-07-skill-transplant';
+export { default as r2026_12_08_relock } from './2026-12-08-relock';
+export { default as r2026_12_09_garmr } from './2026-12-09-garmr';
+export { default as r2026_12_10_agentbrakes } from './2026-12-10-agentbrakes';
+export { default as r2026_12_11_leanhardware } from './2026-12-11-leanhardware';

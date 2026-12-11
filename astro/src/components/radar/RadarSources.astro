@@ -1,0 +1,28 @@
+---
+// Where a day's search looked, from the ledger: the table under a search report.
+import type { RadarSource } from '../../data/radar';
+
+export interface Props {
+  sources: readonly RadarSource[];
+}
+
+const { sources } = Astro.props;
+---
+
+<div class="prose radar-table" data-radar-sources>
+  <table>
+    <thead>
+      <tr><th>Source</th><th>Reached</th><th>Candidates</th><th>Kept</th></tr>
+    </thead>
+    <tbody>
+      {sources.map((source) => (
+        <tr>
+          <td data-label="Source">{source.name}</td>
+          <td data-label="Reached">{source.reached ? 'yes' : 'no'}</td>
+          <td data-label="Candidates">{source.reached ? source.candidates : 'none read'}</td>
+          <td data-label="Kept">{source.reached ? source.picks : 'none'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

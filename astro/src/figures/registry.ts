@@ -10,10 +10,16 @@ const SUPPORT = new Set(['types', 'define', 'defineThree', 'defineTemplate', 're
 
 /** A figure module may also export `ready`, a promise it needs settled before it mounts (data
  *  worked out at the site's build and fetched, say), so its first frame is already the finished
- *  picture. */
-type Loader<T> = () => Promise<{ default: T; ready?: Promise<unknown> }>;
+ *  picture, and `readyFor`, the same for the data it is handed (a radar card's own scene, which the
+ *  bench names in its `data` query). */
+interface FigureModule {
+  default: Figure;
+  ready?: Promise<unknown>;
+  readyFor?: (data: unknown) => Promise<unknown>;
+}
+type Loader<T> = () => Promise<Omit<FigureModule, 'default'> & { default: T }>;
 
-const modules = import.meta.glob<{ default: Figure; ready?: Promise<unknown> }>('./*.ts');
+const modules = import.meta.glob<FigureModule>('./*.ts');
 const fixtureModules = import.meta.glob<{ default: Figure }>('./fixtures/*.ts');
 const templateModules = import.meta.glob<{ default: Template }>('./templates/*.ts');
 const fixtureTemplateModules = import.meta.glob<{ default: Template }>('./fixtures/templates/*.ts');
@@ -52,13 +58,15 @@ export async function loadTemplate(id: string, withFixtures = false): Promise<Te
 }
 
 /** Loads one figure by id, or one template instance by `<template>~<seed>`. Fixtures
- *  (deliberately broken figures for the audit's self-test) are only found when asked for. */
-export async function loadFigure(id: string, withFixtures = false): Promise<Figure> {
+ *  (deliberately broken figures for the audit's self-test) are only found when asked for. With `data`,
+ *  a module's `readyFor` is awaited on it too. */
+export async function loadFigure(id: string, withFixtures = false, data?: unknown): Promise<Figure> {
   const inst = parseInstanceId(id);
   if (inst) return (await loadTemplate(inst.template, withFixtures)).instance(inst.seed);
   const load = FIGURES.get(id) ?? (withFixtures ? FIXTURES.get(id) : undefined);
   if (!load) throw new Error(`no figure called "${id}"`);
   const mod = await load();
   await mod.ready;
+  if (data !== undefined) await mod.readyFor?.(data);
   return mod.default;
 }

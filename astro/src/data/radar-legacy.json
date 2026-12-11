@@ -1,0 +1,41 @@
+{
+  "_about": "Addresses the repo radar's write-ups had under /trackers/releases/ before the radar had pages of its own. Frozen: a piece published after 2026-12-02 never gets an entry. Each becomes a forwarding page (astro.config.mjs). Checked by scripts/radar/check.mjs.",
+  "forwards": [
+    {
+      "from": "/trackers/releases/repo-radar/2026-11-21-trnrt/",
+      "to": "/radar/2026-11-21-trnrt/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-11-22-rust-anything/",
+      "to": "/radar/2026-11-22-rust-anything/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-11-23-skillevaluator/",
+      "to": "/radar/2026-11-23-skillevaluator/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-11-27-silicon-forge/",
+      "to": "/radar/2026-11-27-silicon-forge/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-11-28-open-diagram/",
+      "to": "/radar/2026-11-28-open-diagram/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-11-29-briefcheck/",
+      "to": "/radar/2026-11-29-briefcheck/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-11-30-safe-anything/",
+      "to": "/radar/2026-11-30-safe-anything/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-12-01-diderot/",
+      "to": "/radar/2026-12-01-diderot/"
+    },
+    {
+      "from": "/trackers/releases/repo-radar/2026-12-02-enterplace/",
+      "to": "/radar/2026-12-02-enterplace/"
+    }
+  ]
+}

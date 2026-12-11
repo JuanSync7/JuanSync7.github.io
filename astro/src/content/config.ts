@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import lessonTaxonomy from '../config/lesson-taxonomy.json';
 import trackers from '../config/trackers.json';
+import { RADAR_KINDS, RADAR_PIECE_ID, RADAR_VERDICTS } from '../data/radar';
 
 // Shared art tokens — one definition for the ArticleArt motif/background, used by
 // both `learn` (the canonical hero art) and `blog` (so a post can match its article).
@@ -82,5 +83,26 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { blog, releases, learn, lessons };
+// The repo radar: one file per published piece, named <day>-<slug>.md, written only by `npm run radar:sync`
+// from the experience vault (its first front-matter line says so). A day has one `main` article, at most one
+// `search` report and any number of `sub` articles; the day's sources and picks are src/data/radar/ledger.json.
+// A main piece's `figure` is its own scene, its id (the sync refuses anything else, a shared scene of the home
+// page included). Strict: a key the sync does not write fails the build.
+const radar = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    kind: z.enum(RADAR_KINDS),
+    category: z.string().refine((id) => lessonTaxonomy.categories.some((category) => category.id === id), 'Unknown category'),
+    tags: z.array(z.string().refine((id) => lessonTaxonomy.tags.some((tag) => tag.id === id), 'Unknown tag')).min(1).max(5).refine((tags) => new Set(tags).size === tags.length, 'Duplicate tags'),
+    repo: z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/).optional(),
+    verdict: z.enum(RADAR_VERDICTS).optional(),
+    figure: z.string().regex(RADAR_PIECE_ID).optional(),
+  }).strict(),
+});
+
+export const collections = { blog, releases, learn, lessons, radar };
 
