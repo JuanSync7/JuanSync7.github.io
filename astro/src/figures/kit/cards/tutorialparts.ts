@@ -40,11 +40,16 @@ const front = (cx: number, cy: number, rx: number, n = 14): Poly =>
 /** A reactor standing on (cx, base): a glass vessel on a foot, with fluid up to `level` (0 to 1).
  *  `hot` draws its outline in the signal colour: the reactor a step is about. Given `from`, the
  *  fluid stood there before the step's card, and rises to `level` when the drawing plays. */
+/** A reactor's foot ring stands this far under its base (its ring's centre and half its depth). */
+const FOOT_RING = { drop: 1.2, rx: 9.2 };
+/** The ground line under reactors standing at `base`: clear of their foot rings, never through them. */
+export const groundUnder = (base: number): number => base + FOOT_RING.drop + FOOT_RING.rx / 2 + 1.2;
+
 export function reactor(cx: number, base: number, level: number, hot = false, from?: number): Mark[] {
   const [rx, tall] = [7, 13];
   const top = base - tall;
   const marks: Mark[] = [
-    { d: pathOf(oval(cx, base + 1.2, rx + 2.2)), role: 'line', accent: hot },
+    { d: pathOf(oval(cx, base + FOOT_RING.drop, FOOT_RING.rx)), role: 'line', accent: hot },
     { d: pathOf([...front(cx, base, rx), ...[...front(cx, top, rx)].reverse()]), role: 'glass', accent: hot },
     { d: pathOf(oval(cx, top, rx)), role: 'line', accent: hot },
   ];

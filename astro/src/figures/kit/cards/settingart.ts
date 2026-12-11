@@ -1,4 +1,4 @@
-import { arrow, blast, card, clock, ground, moving, reactor } from './tutorialparts';
+import { arrow, blast, card, clock, ground, groundUnder, moving, reactor } from './tutorialparts';
 import type { Drawing } from './tutorial';
 
 /** A drawing for each of the host's settings, shown behind the setting's "i": the same reactor,
@@ -7,8 +7,8 @@ import type { Drawing } from './tutorial';
 
 const BASE = 42;
 /** Words under a reactor sit below the ground line, clear of it. */
-const GAUGE = BASE + 9.5;
-const NAME = BASE - 19;
+const GAUGE = BASE + 10.5;
+const NAME = BASE - 21;
 
 /** A small stack of cards, the top one at (x, y). */
 const stack = (x: number, y: number, n = 3, hot = false) =>
@@ -17,7 +17,7 @@ const stack = (x: number, y: number, n = 3, hot = false) =>
 export const SETTING_ART = {
   players: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(16, BASE, 0.3, true),
       ...reactor(39, BASE, 0.5),
       ...reactor(62, BASE, 0.2),
@@ -31,7 +31,7 @@ export const SETTING_ART = {
     ],
   },
   lives: {
-    art: [ground(BASE + 5), ...reactor(30, BASE, 0.4, true), ...moving(blast(70, 22, 6), { kind: 'pop' })],
+    art: [ground(groundUnder(BASE)), ...reactor(30, BASE, 0.4, true), ...moving(blast(70, 22, 6), { kind: 'pop' })],
     labels: [
       { at: [30, GAUGE], text: '●●●○', hot: true },
       { at: [30, NAME], text: 'your lives' },
@@ -48,7 +48,7 @@ export const SETTING_ART = {
   },
   shared: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(12, BASE, 0.3),
       ...reactor(38, BASE, 0.5, true),
       ...reactor(62, BASE, 0.2, true),
@@ -93,7 +93,7 @@ export const SETTING_ART = {
   },
   end: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(22, BASE, 0),
       ...moving(blast(22, 22, 4), { kind: 'pop' }),
       ...reactor(56, BASE, 0.3),
@@ -107,7 +107,7 @@ export const SETTING_ART = {
   },
   bots: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(12, BASE, 0.25),
       ...reactor(35, BASE, 0.45),
       ...reactor(58, BASE, 0.65),
