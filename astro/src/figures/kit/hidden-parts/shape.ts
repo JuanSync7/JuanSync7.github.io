@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { ACTION_NAMES } from './actions.ts';
 
 /** Whether a value has the shape of a `Spec` (compose.ts) at all, field by field, before any check reads it:
  *  a spec written by hand or by a model may leave a field out or give it the wrong type, and the checks must
@@ -80,11 +81,14 @@ export function shapeIssues(x: unknown): string[] {
     const m = x.motion;
     field(m, 'cycle', 'motion.', isNum, 'a number of seconds', say);
     field(m, 'says', 'motion.', isStr, 'a string', say);
+    field(m, 'lead', 'motion.', isStr, `the action the scene is about, one of ${ACTION_NAMES.join(', ')}`, say);
     list(m, 'tracks', 'motion.', (t, at) => {
       field(t, 'mover', at, isStr, "'<instance>.<mover>'", say);
-      field(t, 'channel', at, (v) => isStr(v) && CHANNELS.includes(v), `one of ${CHANNELS.join(', ')}`, say);
+      field(t, 'action', at, (v) => isStr(v) && ACTION_NAMES.some((a) => a === v), `one of ${ACTION_NAMES.join(', ')}`, say);
+      field(t, 'channel', at, (v) => isStr(v) && CHANNELS.includes(v), `one of ${CHANNELS.join(', ')}`, say, true);
       field(t, 'keys', at, (v) => Array.isArray(v) && v.every((k) => isNums(k, 2)), 'a list of [seconds, value]', say);
-      field(t, 'shown', at, (v) => isNums(v, 2), '[from, to] in seconds', say, true);
+      field(t, 'ease', at, (v) => v === 'smooth' || v === 'steady', "'smooth' or 'steady'", say, true);
+      if ('shown' in t) say('spec', `${at}shown is gone: a mover is never popped in or out; its track closes instead (code loop)`);
     }, say); // prettier-ignore
   }
   return out;

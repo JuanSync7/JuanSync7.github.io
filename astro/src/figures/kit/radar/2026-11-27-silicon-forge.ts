@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** SiliconForge (radar, 27 November 2026): an open chip design toolkit where a model proposes RTL and the
  *  tools decide. Every stage is a gate with a tool's verdict (formal proof, an equivalence check, place and
@@ -9,6 +9,10 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  bringing its stamp down on the result.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-11-27-silicon-forge',
@@ -43,12 +47,13 @@ const spec: Spec = {
   hot: 'press.seal',
   signature: { part: 'press', noun: 'stamp' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'the stamp comes down on the result card and lifts, leaving its seal, while the design moves on to the next gate', // prettier-ignore
+    lead: 'press',
     tracks: [
-      { mover: 'press.ram', channel: 'moveY', keys: [[0, 0], [0.3, -0.18], [0.5, -0.18], [0.8, 0]] }, // prettier-ignore
-      { mover: 'design', channel: 'moveX', keys: [[0.4, 0], [2.4, 0.8]], shown: [0, 4.6] }, // prettier-ignore
-      { mover: 'press.seal', channel: 'reveal', keys: [[0.35, 0], [0.5, 1], [4.4, 1], [4.8, 0]] }, // prettier-ignore
+      { mover: 'press.ram', action: 'press', keys: there([[0, 0], [0.3, -0.18], [0.5, -0.18], [0.8, 0]]) }, // prettier-ignore
+      { mover: 'design', action: 'travel', channel: 'moveX', keys: there([[0.4, 0], [2.4, 0.8]]) }, // prettier-ignore
+      { mover: 'press.seal', action: 'print', keys: there([[0.35, 0], [0.5, 1]]) }, // prettier-ignore
     ],
   },
 };

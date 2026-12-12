@@ -3,7 +3,8 @@
 //   npm run scene:probe -- <scene id>     e.g. npm run scene:probe -- 2026-12-01-diderot
 // It loads the scene file kit/radar/<id>.ts (listed in list.ts or not) with the build's check held back
 // (hiddencompose.ts PROBE), then prints: checkSpec's findings; the reuse line; the composition (floor, each
-// quarter, card, signature, hot, whole phone pixels); the motion estimate; what shows at rest (the hot piece
+// quarter, card, signature, hot, whole phone pixels); the motion estimate; each track's action and the lead; how
+// far the drawing moves across the loop's wrap; what shows at rest (the hot piece
 // and every part's seen share); the variety against each of the last earlier radar scenes (the shared ids
 // and the overlap) and what each of them placed, with its signature; the run's origin. A step that cannot be
 // measured says why and the probe goes on.
@@ -83,6 +84,27 @@ await step('composition', () => {
   say(`composition at rest: ${compositionLine(compositionOf(spec, placed, pen.marks))}`);
   const need = LIMITS.auditMotion * LIMITS.motionMargin;
   say(`motion estimate: ${screenChange(spec, pen.marks, restOf(placed)).toFixed(5)} (at least ${need.toFixed(5)})`);
+});
+await step('actions', () => {
+  say(`lead '${spec.motion.lead}'; tracks: ${spec.motion.tracks.map((t) => `${t.mover} ${t.action}`).join(', ')}`);
+});
+await step('wrap', async () => {
+  const { shipScene, spanOf } = await import('../../src/figures/kit/hiddenship');
+  const { wrapIssues, wrapOf } = await import('../../src/figures/kit/hiddenwrap');
+  const { CARD } = await import('../../src/figures/kit/hiddenline');
+  const { baked } = shipScene({
+    build: (k) => s.build(k),
+    frame: s.frame,
+    figure: 'radar-scene',
+    plates: true,
+    px: CARD,
+  });
+  const wrap = wrapOf(s.move, baked, spec.motion.cycle, spanOf(s.frame));
+  const issues = wrapIssues(wrap, spec.motion.cycle);
+  bad += issues.length;
+  const most = (k: 'move' | 'drawn'): string => Math.max(0, ...wrap.parts.map((p) => p[k])).toFixed(2);
+  say(`across the wrap of the ${spec.motion.cycle} s loop: lines move at most ${most('move')} px (at most ${LIMITS.wrapMove}), ${most('drawn')} px of line appears or goes (at most ${LIMITS.wrapDrawn})`); // prettier-ignore
+  for (const f of issues) say(`  ${f}`);
 });
 await step('seen', async () => {
   const { seenAtRest, seenIssues } = await import('../../src/figures/kit/hiddenseen');

@@ -31,6 +31,9 @@ export interface HiddenScene {
   move?: (d: Drawing, t: number) => void;
   /** Seconds of that motion to sweep: long enough to hold every cycle of it. */
   cycle?: number;
+  /** The motion's own cycle (seconds), when it is a loop that must close: the build compares the drawing just
+   *  before the wrap with the drawing just after it (kit/hiddenwrap.ts). */
+  loop?: number;
 }
 
 /** A small scene is drawn in a card: about 260 device pixels across on a narrow desktop window, up
@@ -43,7 +46,7 @@ const cards = (scenes: Readonly<Record<string, Small>>, figure: string): Record<
   Object.fromEntries(
     Object.entries(scenes).map(([id, s]) => [
       id,
-      { build: (k: Sketch) => s.build(k), frame: s.frame, figure, plates: true, px: CARD, move: s.move, cycle: 24 },
+      { build: (k: Sketch) => s.build(k), frame: s.frame, figure, plates: true, px: CARD, move: s.move, cycle: 24, ...(s.loop === undefined ? {} : { loop: s.loop }) }, // prettier-ignore
     ]),
   );
 

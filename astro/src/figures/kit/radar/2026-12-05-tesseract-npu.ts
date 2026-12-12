@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Tesseract (radar, 5 December 2026): an open NPU for language models, a SystemVerilog design of four
  *  matrix units and a small RISC-V core, run on an FPGA card. Its answers are judged by one C simulator,
@@ -10,6 +10,10 @@ import type { Spec } from '../hidden-parts/index.ts';
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+
 const spec: Spec = {
   id: '2026-12-05-tesseract-npu',
   day: '2026-12-05',
@@ -17,7 +21,7 @@ const spec: Spec = {
   concepts: [
     { concept: 'the NPU', why: 'an open NPU for language models, loaded on an FPGA card', parts: ['npu'] },
     { concept: 'control core', why: 'a small RISC-V core runs the firmware and hands each unit its work', parts: ['core'] }, // prettier-ignore
-    { concept: 'CPU baseline', why: 'the CPU path of llama.cpp checks the simulator', parts: ['cpu', 'tensor'] },
+    { concept: 'CPU baseline', why: 'the CPU path of llama.cpp checks the simulator', parts: ['way', 'cpu', 'tensor'] },
     { concept: 'calibration chain', why: 'each stage is checked against a better one, up to the simulator', parts: ['workshop', 'better', 'simulator'] }, // prettier-ignore
   ],
   floor: 2.4,
@@ -34,23 +38,25 @@ const spec: Spec = {
     { id: 'bench', part: 'table', at: [1.45, 1.5], params: { w: 1.5, d: 0.7 }, role: 'host', means: 'the bench the card is tried on' }, // prettier-ignore
     { id: 'simulator', part: 'reference-standard', at: [1.7, 0.45], on: 'shelf.top', means: 'the C simulator, the national standard every layer must agree with' }, // prettier-ignore
     { id: 'cpu', part: 'workstation-tower', at: [0.3, 1.25], means: 'the CPU that runs the same model through llama.cpp' }, // prettier-ignore
-    { id: 'tensor', part: 'parcel', at: [0.55, 2.2], carried: true, means: 'a layer’s output carried from the CPU to the card to compare' }, // prettier-ignore
+    { id: 'way', part: 'lane', at: [1.0, 2.2], params: { length: 1.2, width: 0.3 }, means: 'the way a layer’s output is carried across' }, // prettier-ignore
+    { id: 'tensor', part: 'parcel', at: [0.55, 2.2], on: 'way.top', carried: true, means: 'a layer’s output carried from the CPU to the card to compare' }, // prettier-ignore
     { id: 'npu', part: 'npu-chassis', at: [1.0, 1.5], on: 'bench.top', means: 'the NPU: four matrix units in a chassis, one drawn out' }, // prettier-ignore
     { id: 'core', part: 'circuit-board', at: [1.8, 1.5], on: 'bench.top', means: 'the RISC-V control core and its firmware' }, // prettier-ignore
   ],
   hot: 'core.traces',
   signature: { part: 'npu', noun: 'NPU' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'the control core lights its traces, a matrix unit is drawn out of the NPU, a layer’s result is carried across to compare, and the meters of the calibration chain settle on the simulator’s reading', // prettier-ignore
+    lead: 'trace',
     tracks: [
-      { mover: 'npu.unit', channel: 'moveZ', keys: [[0, 0], [0.4, 0.04], [2.2, 0.18], [4, 0.18], [4.6, 0]] }, // prettier-ignore
-      { mover: 'npu.die', channel: 'moveZ', keys: [[0, 0], [0.4, 0.04], [2.2, 0.18], [4, 0.18], [4.6, 0]] }, // prettier-ignore
-      { mover: 'tensor', channel: 'moveX', keys: [[0.4, 0], [2.4, 0.9]], shown: [0, 4.6] }, // prettier-ignore
-      { mover: 'workshop.needle', channel: 'turnZ', keys: [[0, 0], [0.8, -0.3], [2.6, -0.8], [4, -0.8], [4.6, 0]] }, // prettier-ignore
-      { mover: 'better.needle', channel: 'turnZ', keys: [[0, 0], [0.8, -0.2], [2.6, -0.8], [4, -0.8], [4.6, 0]] }, // prettier-ignore
-      { mover: 'core.traces', channel: 'reveal', keys: [[0.1, 0], [0.7, 1], [4, 1], [4.6, 0]] }, // prettier-ignore
-      { mover: 'simulator.readout', channel: 'reveal', keys: [[1.4, 0], [2.6, 1], [4, 1], [4.6, 0]] }, // prettier-ignore
+      { mover: 'npu.unit', action: 'slide', keys: there([[0, 0], [0.4, 0.04], [2.2, 0.18]]) }, // prettier-ignore
+      { mover: 'npu.die', action: 'slide', keys: there([[0, 0], [0.4, 0.04], [2.2, 0.18]]) }, // prettier-ignore
+      { mover: 'tensor', action: 'travel', channel: 'moveX', keys: there([[0.4, 0], [2.4, 0.9]]) }, // prettier-ignore
+      { mover: 'workshop.needle', action: 'swing', keys: there([[0, 0], [0.8, -0.3], [2.6, -0.8]]) }, // prettier-ignore
+      { mover: 'better.needle', action: 'swing', keys: there([[0, 0], [0.8, -0.2], [2.6, -0.8]]) }, // prettier-ignore
+      { mover: 'core.traces', action: 'trace', keys: there([[0.1, 0], [0.7, 1]]) }, // prettier-ignore
+      { mover: 'simulator.readout', action: 'type', keys: there([[1.4, 0], [2.6, 1]]) }, // prettier-ignore
     ],
   },
 };

@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, CARRIED } from '../actions.ts';
 import { definePart, num, toneOf } from '../part.ts';
 
 /** Parts that carry work from one place to the next: lanes, belts, gates and what travels on them. */
@@ -38,7 +39,7 @@ export const parcel = definePart({
   from: '2026-12-09-garmr',
   box: () => [-0.13, 0, -0.12, 0.13, 0.302, 0.122],
   foot: () => [-0.13, -0.12, 0.13, 0.12],
-  carried: ['moveX', 'moveY', 'moveZ'],
+  carried: CARRIED,
   hot: ['label'],
   build(k, _p, o) {
     k.object('body', () => {
@@ -74,7 +75,7 @@ export const barrierGate = definePart({
     {
       name: 'boom',
       pivot: [0, 0.24, 0.155],
-      motions: ['turnX'],
+      does: [act('open', 'turnX', [-1.35, 0], 'its pivot on the cabinet')],
       reach: [-0.025, 0.215, 0.155, 0.025, 0.265, 0.835],
       means: 'the boom across the lane (+z): turnX −1.35 lifts it',
     },
@@ -108,7 +109,14 @@ export const conveyor = definePart({
   foot: () => [-1.13, -0.245, 1.13, 0.245],
   tops: () => ({ belt: { y: BELT, area: [-1.11, -0.205, 1.11, 0.205] } }),
   bays: () => ({ over: [-1.13, 0.46, -0.315, 1.13, 0.94, 0.315] }),
-  movers: () => [{ name: 'slats', pivot: [0, 0, 0], motions: ['moveX'], means: 'the belt running along x' }],
+  movers: () => [
+    {
+      name: 'slats',
+      pivot: [0, 0, 0],
+      does: [act('run', 'moveX', [0, 0.24], 'its two end rollers')],
+      means: 'the belt running along x',
+    },
+  ],
   build(k) {
     k.object('body', () => {
       for (const z of [-0.245, 0.205]) k.box(-1.13, 0.5, z, 1.13, 0.6, z + 0.04);

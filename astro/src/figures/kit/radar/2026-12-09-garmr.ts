@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Garmr (radar, 9 December 2026): an LLM gateway that holds the most a request could cost before it sends
  *  it, then settles the real cost in a ledger, so a burst never runs past a member's cap. A queue of
@@ -11,13 +11,17 @@ import type { Spec } from '../hidden-parts/index.ts';
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The hold stands from the start; the barrier lifts after 0.8 s and the request has passed, the hold
- *  settled (to REAL of itself) and the entry written by 2.6 s, so the two frames the look compares show both
- *  (R-HL-10). After a pause at 4.6 s the next request starts with no hold. */
+/** The hold rises from nothing; the barrier lifts after 0.8 s and the request has passed, the hold settled
+ *  (to REAL of itself) and the entry been written by 2.6 s, so the two frames the look compares show both
+ *  (R-HL-10). The second half of the cycle rewinds it, so the loop has no seam. */
 const REAL = 0.3;
 /** The hold's full height (the budget column's `hold` param): its tag rides its top. */
 const HOLD = 0.66;
-const SHOWN: [number, number] = [0, 4.6];
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const RISE: [number, number][] = [[0, 0], [0.4, 1], [2.1, 1], [2.5, REAL]]; // prettier-ignore
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-12-09-garmr',
@@ -52,30 +56,15 @@ const spec: Spec = {
   hot: 'budget.tag',
   signature: { part: 'budget', noun: 'budget' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'the hold rises to the most the request could cost, the barrier lifts, the request passes, the hold shrinks to the real cost and a line is written in the ledger', // prettier-ignore
+    lead: 'fill',
     tracks: [
-      { mover: 'budget.hold', channel: 'scaleY', keys: [[0, 0], [0.4, 1], [2.1, 1], [2.5, REAL]], shown: SHOWN }, // prettier-ignore
-      { mover: 'gate.boom', channel: 'turnX', keys: [[0.8, 0], [1.15, -1.35], [2.0, -1.35], [2.4, 0]] }, // prettier-ignore
-      {
-        mover: 'request',
-        channel: 'moveX',
-        keys: [
-          [1.15, 0],
-          [1.95, 0.8],
-        ],
-        shown: SHOWN,
-      },
-      {
-        mover: 'ledger.entry',
-        channel: 'reveal',
-        keys: [
-          [2.15, 0],
-          [2.55, 1],
-        ],
-        shown: SHOWN,
-      },
-      { mover: 'budget.tag', channel: 'moveY', keys: [[0, 0], [0.4, HOLD], [2.1, HOLD], [2.5, HOLD * REAL]], shown: SHOWN }, // prettier-ignore
+      { mover: 'budget.hold', action: 'fill', keys: there(RISE) }, // prettier-ignore
+      { mover: 'budget.tag', action: 'fill', keys: there(RISE.map(([t, v]) => [t, v * HOLD])) }, // prettier-ignore
+      { mover: 'gate.boom', action: 'open', keys: there([[0.8, 0], [1.15, -1.35], [2.0, -1.35], [2.4, 0]]) }, // prettier-ignore
+      { mover: 'request', action: 'travel', channel: 'moveX', keys: there([[1.15, 0], [1.95, 0.8]]) }, // prettier-ignore
+      { mover: 'ledger.entry', action: 'scribble', keys: there([[2.15, 0], [2.55, 1]]) }, // prettier-ignore
     ],
   },
 };

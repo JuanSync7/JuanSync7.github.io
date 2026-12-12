@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** Test fixtures at their real size: a clamshell bed-of-nails fixture that checks a board with a planted fault. */
@@ -25,11 +26,11 @@ export const nailFixture = definePart({
     {
       name: 'lid',
       pivot: [-0.22, HY, 0],
-      motions: ['turnZ'],
+      does: [act('open', 'turnZ', [0, 1.3], 'its hinge along the back edge')],
       reach: [-0.27, HY - LT, -0.28, 0.25, 0.7, 0.28],
       means: 'the lid: turnZ 0 closed on the board, 1.3 swung open on its hinge',
     },
-    { name: 'fault', pivot: [0.01, 0.182, 0], motions: ['moveY'], means: 'the planted fault, a chip on the board: moveY 0 seated, up to 0.02 lifted as it is set in' }, // prettier-ignore
+    { name: 'fault', pivot: [0.01, 0.182, 0], does: [act('lift', 'moveY', [0, 0.02], 'its pads on the board')], means: 'the planted fault, a chip on the board: moveY 0 seated, up to 0.02 lifted as it is set in' }, // prettier-ignore
   ],
   hot: ['fault'],
   build(k, _p, o) {

@@ -4,7 +4,7 @@ import { Sketch, type Tier, type V3 } from './drawing/monoline';
 import type { Composed } from './hiddencompose';
 import { cullLayer } from './hiddencull';
 import { depthField, type DepthField } from './hiddendepth';
-import { isShown, LIMITS, splitRef, valueAt } from './hidden-parts/index.ts';
+import { layout, LIMITS, splitRef, tracksOf, valueAt } from './hidden-parts/index.ts';
 import { CARD } from './hiddenline';
 import { shipScene, spanOf } from './hiddenship';
 import type { Frame } from './hiddenview';
@@ -42,9 +42,10 @@ function poseAt(scene: Composed, k: Sketch, t: number): Map<string, { m: Matrix4
   scene.move(d, t);
   root.updateMatrixWorld(true);
   const out = new Map<string, { m: Matrix4; shown: boolean; share: number }>();
+  const tracks = tracksOf(scene.spec, layout(scene.spec).placed);
   for (const [name, g] of moving) {
-    const reveal = scene.spec.motion.tracks.find((tr) => tr.mover === name && tr.channel === 'reveal');
-    const share = reveal ? (isShown(reveal, t) ? Math.min(1, Math.max(0, valueAt(reveal.keys, t))) : 0) : 1;
+    const reveal = tracks.find((tr) => tr.mover === name && tr.channel === 'reveal');
+    const share = reveal ? Math.min(1, Math.max(0, valueAt(reveal.keys, t, reveal.ease))) : 1;
     out.set(name, { m: g.matrixWorld.clone(), shown: g.visible, share });
   }
   return out;

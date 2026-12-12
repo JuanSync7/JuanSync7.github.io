@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, num, toneOf } from '../part.ts';
 
 /** Things that stop what travels before it gets through: a lane's pop-up stop, the brakes of a lane. */
@@ -28,14 +29,14 @@ export const laneStop = definePart({
       {
         name: 'plate',
         pivot: [HX, HY, 0],
-        motions: ['turnZ'],
+        does: [act('open', 'turnZ', [-0.95, 0], 'its hinge across the lane')],
         reach: [-D / 2, 0.01, -wi, D / 2, 0.4, wi],
         means: 'the plate: turnZ 0 lying flat in the lane, −0.95 tilted up across it',
       },
       {
         name: 'band',
         pivot: [HX, HY, 0],
-        motions: ['turnZ'],
+        does: [rides(act('open', 'turnZ', [-0.95, 0], 'the plate it is on'), 'plate')],
         reach: [-D / 2, 0.01, -wi, D / 2, 0.4, wi],
         means: 'the chevron band across the plate: tilts with it (the same turnZ)',
       },

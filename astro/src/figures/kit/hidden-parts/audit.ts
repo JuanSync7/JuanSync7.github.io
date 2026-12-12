@@ -1,8 +1,9 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { doesIssues } from './actions.ts';
 import { LIMITS } from './limits.ts';
 import { hotShapeIssues } from './hotshape.ts';
 import { boundsOf, boxOf, cornersOf, MeasurePen, type Aabb } from './measure.ts';
-import { paramsOf, type Params, type Part } from './part.ts';
+import { paramsOf, type Mover, type Params, type Part } from './part.ts';
 import type { V3 } from './pen.ts';
 import { placed, toWorld } from './place.ts';
 
@@ -71,9 +72,7 @@ function drawingIssues(part: Part, p: Params, say: (c: string, m: string) => voi
   const drawn = pen.movers.map((m) => m.name).sort();
   const declared = movers.map((m) => m.name).sort();
   if (drawn.join() !== declared.join()) say('mover', `it draws movers [${drawn.join(', ')}] but declares [${declared.join(', ')}]`); // prettier-ignore
-  for (const m of movers)
-    if (!m.motions.length || !m.means.trim())
-      say('mover', `${m.name}: give it the motions it allows and what it means`);
+  for (const m of movers) moverIssues(m, movers, say);
   // Still pieces and movers without a reach stay in the box; a mover with a reach stays in its reach.
   const still = pen.marks.filter((m) => m.mover === null || !movers.find((v) => v.name === m.mover)?.reach);
   const seen = still.length ? boundsOf(still) : null;
@@ -101,6 +100,20 @@ function drawingIssues(part: Part, p: Params, say: (c: string, m: string) => voi
   hotShapeIssues(part, p, say);
 }
 
+/** A mover declares what it does in the vocabulary of motion (actions.ts), each action with its mechanism, and
+ *  a rider names a mover of the part that does the same action. */
+function moverIssues(m: Mover, movers: readonly Mover[], say: (code: string, msg: string) => void): void {
+  if (!m.does?.length || !m.means.trim()) return void say('mover', `${m.name}: give it what it does (does: its actions, each with its mechanism) and what it means`); // prettier-ignore
+  for (const d of m.does) {
+    for (const why of doesIssues(d)) say('action', `${m.name}: ${why}`);
+    if (d.with !== undefined && !movers.some((h) => h.name === d.with && h !== m && h.does.some((x) => x.action === d.action))) say('action', `${m.name}: it rides '${d.with}', which is no other mover of the part that can ${d.action}`); // prettier-ignore
+  }
+  const twice = m.does.filter(
+    (d, i) => m.does.findIndex((x) => x.action === d.action && x.channel === d.channel) !== i,
+  );
+  if (twice.length) say('action', `${m.name}: it declares ${twice[0]?.action} on ${twice[0]?.channel} twice`);
+}
+
 /** Every way part `part` falls short of the library's rules; none means it passes. */
 export function auditPart(part: Part): string[] {
   const out: string[] = [];
@@ -116,6 +129,10 @@ export function auditPart(part: Part): string[] {
     if (!(v.min <= v.default && v.default <= v.max) || !v.means.trim()) say('param', `${k}: its default is outside min..max, or it says nothing`); // prettier-ignore
   if (part.carried.length && part.movers(paramsOf(part)).length)
     say('mover', 'a carried part has no movers of its own');
+  for (const d of part.carried) {
+    if (d.action !== 'travel') say('action', `carried whole, a part travels: it cannot ${d.action}`);
+    for (const why of doesIssues(d)) say('action', `carried: ${why}`);
+  }
   for (const p of settings(part)) drawingIssues(part, p, say);
   if (part.stands !== 'floor')
     for (const [name, a] of Object.entries(part.anchors(paramsOf(part))))

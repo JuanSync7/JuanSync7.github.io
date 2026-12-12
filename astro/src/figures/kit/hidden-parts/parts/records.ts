@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, num, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 
@@ -28,8 +29,8 @@ export const budgetColumn = definePart({
   foot: () => [-0.4, -0.25, 0.4, 0.25],
   anchors: () => ({ port: { at: [0.28, 0.04, 0.25], kind: 'port', means: 'a lead into the front of its base' } }),
   movers: (p) => [
-    { name: 'hold', pivot: [0, num(p, 'spent'), 0.03], motions: ['scaleY'], means: 'the hold standing on what is spent: scaleY 0..1 of its full height' }, // prettier-ignore
-    { name: 'tag', pivot: [0, num(p, 'spent'), 0.03], motions: ['moveY'], means: 'the hold’s tag at its top, beside it: moveY is the hold’s height (its full height times its scaleY)' }, // prettier-ignore
+    { name: 'hold', pivot: [0, num(p, 'spent'), 0.03], does: [act('fill', 'scaleY', [0, 1], 'the column it stands in')], means: 'the hold standing on what is spent: scaleY 0..1 of its full height' }, // prettier-ignore
+    { name: 'tag', pivot: [0, num(p, 'spent'), 0.03], does: [rides(act('fill', 'scaleY', [0, 1], 'the hold it marks'), 'hold', num(p, 'hold'), 'moveY')], means: 'the hold’s tag at its top, beside it: moveY is the hold’s height (its full height times its scaleY)' }, // prettier-ignore
   ],
   hot: ['tag'],
   build(k, p, o) {
@@ -69,7 +70,12 @@ export const ledgerBook = definePart({
   box: () => [-0.26, 0, -0.25, 0.26, 0.04, 0.25],
   foot: () => [-0.26, -0.25, 0.26, 0.25],
   movers: () => [
-    { name: 'entry', pivot: [0, 0, 0], motions: ['reveal'], means: 'the next line, written as it is revealed' },
+    {
+      name: 'entry',
+      pivot: [0, 0, 0],
+      does: [act('scribble', 'reveal', [0, 1], 'the ledger’s open page')],
+      means: 'the next line, written as it is revealed',
+    },
   ],
   hot: ['entry'],
   build(k, _p, o) {
@@ -162,7 +168,7 @@ export const pigeonholeSorter = definePart({
   from: 'library',
   box: () => [SX0, 0, SZ0, SX1 + 0.01, SH, SZ1],
   foot: () => [SX0, SZ0, SX1, SZ1],
-  movers: () => [{ name: 'slip', pivot: POST, motions: ['moveX'], means: 'the slip being posted: moveX 0 in its cubby, up to 0.3 out in front of it' }], // prettier-ignore
+  movers: () => [{ name: 'slip', pivot: POST, does: [act('slide', 'moveX', [0, 0.3], 'its own cubby')], means: 'the slip being posted: moveX 0 in its cubby, up to 0.3 out in front of it' }], // prettier-ignore
   hot: ['slip'],
   build(k, _p, o) {
     k.object('body', () => {

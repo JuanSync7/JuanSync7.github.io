@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** A laboratory glove box at its real size: a sealed chamber a tray passes through, hands reaching in by gloves. */
@@ -21,8 +22,8 @@ export const gloveBox = definePart({
   box: () => [-GX - 0.002, 0, -GZ - 0.002, GX + 0.002, GH + 0.002, GZ + 0.03],
   foot: () => [-GX, -GZ, GX, GZ],
   movers: () => [
-    { name: 'tray', pivot: [-0.4, BASE, 0], motions: ['moveX'], means: 'the tray: moveX 0 at the left hatch, 0.8 at the right hatch' }, // prettier-ignore
-    { name: 'card', pivot: [-0.4, BASE, 0], motions: ['moveX'], means: 'the card on the tray: moves with it (the same moveX)' }, // prettier-ignore
+    { name: 'tray', pivot: [-0.4, BASE, 0], does: [act('slide', 'moveX', [0, 0.8], 'its rails through the wall')], means: 'the tray: moveX 0 at the left hatch, 0.8 at the right hatch' }, // prettier-ignore
+    { name: 'card', pivot: [-0.4, BASE, 0], does: [rides(act('slide', 'moveX', [0, 0.8], 'the tray it lies on'), 'tray')], means: 'the card on the tray: moves with it (the same moveX)' }, // prettier-ignore
   ],
   hot: ['card'],
   build(k, _p, o) {

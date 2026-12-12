@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, num, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 
@@ -32,7 +33,7 @@ export const analogueMeter = definePart({
     'term-b': { at: [m(-0.34), m(0.08), m(0.305)], kind: 'port', means: 'the left terminal on its face' },
   }),
   movers: () => [
-    { name: 'needle', pivot: DIAL, motions: ['turnZ'], means: 'turnZ 0 is mid-scale; a reading v is (60 − 120 v)° in radians' }, // prettier-ignore
+    { name: 'needle', pivot: DIAL, does: [act('swing', 'turnZ', [-1.05, 1.05], 'its pivot under the scale')], means: 'turnZ 0 is mid-scale; a reading v is (60 − 120 v)° in radians' }, // prettier-ignore
   ],
   hot: ['needle'],
   hotFill: { needle: 'solid' },
@@ -88,9 +89,19 @@ export const chartRecorder = definePart({
   box: () => [-0.47, 0, -0.44, 0.472, 0.26, 0.44],
   foot: () => [-0.47, -0.44, 0.47, 0.44],
   movers: () => [
-    { name: 'trace', pivot: [0, 0, 0], motions: ['reveal'], means: 'the plotted line, revealed as the pen goes' },
-    { name: 'gantry', pivot: [-0.31, 0.2, 0], motions: ['moveX'], means: 'the bar across the chart: moveX 0..0.66' },
-    { name: 'pen', pivot: [-0.31, 0.174, 0.36], motions: ['moveX', 'moveZ'], means: 'the pen: moveX 0..0.66 along time, moveZ −0.6..0 up the use' }, // prettier-ignore
+    {
+      name: 'trace',
+      pivot: [0, 0, 0],
+      does: [act('trace', 'reveal', [0, 1], 'the chart under the pen')],
+      means: 'the plotted line, revealed as the pen goes',
+    },
+    {
+      name: 'gantry',
+      pivot: [-0.31, 0.2, 0],
+      does: [act('slide', 'moveX', [0, 0.66], 'its rails along the chart')],
+      means: 'the bar across the chart: moveX 0..0.66',
+    },
+    { name: 'pen', pivot: [-0.31, 0.174, 0.36], does: [rides(act('slide', 'moveX', [0, 0.66], 'the bar it hangs from'), 'gantry'), act('slide', 'moveZ', [-0.6, 0], 'the bar it hangs from')], means: 'the pen: moveX 0..0.66 along time, moveZ −0.6..0 up the use' }, // prettier-ignore
   ],
   hot: ['trace', 'pen'],
   build(k, p, o) {
@@ -153,7 +164,12 @@ export const referenceStandard = definePart({
     lo: { at: [0.12, 0.04, CD + POST], kind: 'port', means: 'the output’s low binding post on its face' },
   }),
   movers: () => [
-    { name: 'readout', pivot: [0, 0, 0], motions: ['reveal'], means: 'the reference value, its digits lit in order' },
+    {
+      name: 'readout',
+      pivot: [0, 0, 0],
+      does: [act('type', 'reveal', [0, 1], 'its digit display')],
+      means: 'the reference value, its digits lit in order',
+    },
   ],
   hot: ['readout'],
   build(k, _p, o) {

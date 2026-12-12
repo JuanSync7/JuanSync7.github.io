@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** AgentBrakes (radar, 10 December 2026): brakes for a coding agent. A hook reads every command the agent is
  *  about to run and refuses the risky ones before they run, commit gates scan what is staged for keys, and
@@ -11,7 +11,9 @@ import type { Spec } from '../hidden-parts/index.ts';
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-const SHOWN: [number, number] = [0, 5];
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-12-10-agentbrakes',
@@ -39,12 +41,13 @@ const spec: Spec = {
   hot: 'stop.band',
   signature: { part: 'stop', noun: 'brakes' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'the stop’s plate tilts up before the next command arrives, and the command halts at it and goes back unrun', // prettier-ignore
+    lead: 'open',
     tracks: [
-      { mover: 'stop.plate', channel: 'turnZ', keys: [[0, 0], [0.3, 0], [1.3, -0.95], [3.8, -0.95], [4.6, 0]] }, // prettier-ignore
-      { mover: 'stop.band', channel: 'turnZ', keys: [[0, 0], [0.3, 0], [1.3, -0.95], [3.8, -0.95], [4.6, 0]] }, // prettier-ignore
-      { mover: 'command', channel: 'moveX', keys: [[0.5, 0], [1.6, 0.15], [2.4, 0.15], [3.6, 0]], shown: SHOWN }, // prettier-ignore
+      { mover: 'stop.plate', action: 'open', keys: there([[0.3, 0], [1.3, -0.95]]) }, // prettier-ignore
+      { mover: 'stop.band', action: 'open', keys: there([[0.3, 0], [1.3, -0.95]]) }, // prettier-ignore
+      { mover: 'command', action: 'travel', channel: 'moveX', keys: there([[0.5, 0], [1.6, 0.15]]) }, // prettier-ignore
     ],
   },
 };

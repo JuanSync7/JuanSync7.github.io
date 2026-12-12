@@ -2,8 +2,8 @@
 import { partOf } from './catalogue.ts';
 import { LIMITS } from './limits.ts';
 import { boxOf, cornersOf, type Aabb } from './measure.ts';
-import { play, type Motion, type MoverLike, type Rest } from './motion.ts';
-import { paramsOf, type Part, type Params } from './part.ts';
+import { play, type Motion, type MoverLike, type Played, type Rest, type Track } from './motion.ts';
+import { paramsOf, type Does, type Part, type Params } from './part.ts';
 import type { Pen, Tier, V3 } from './pen.ts';
 import { carried, nameIn, placed, toWorld } from './place.ts';
 
@@ -156,6 +156,26 @@ export function restOf(placedMap: ReadonlyMap<string, Placed>): Rest {
   return rest;
 }
 
+/** How track tr's mover does the action the track names, as its part declares it; or, in words, why it cannot. */
+export function doesOf(placedMap: ReadonlyMap<string, Placed>, tr: Track): Does | string {
+  const [id, piece] = splitRef(tr.mover);
+  const p = placedMap.get(id);
+  const all = p?.inst.carried && piece === 'body' ? p.part.carried : p?.part.movers(p.params).find((m) => nameIn(id, m.name) === tr.mover)?.does; // prettier-ignore
+  if (!all) return `no mover of that name (a part's mover is <instance>.<mover>; a carried part is <instance>)`;
+  const fit = all.filter((d) => d.action === tr.action && (tr.channel === undefined || d.channel === tr.channel));
+  if (fit.length > 1) return `it can ${tr.action} along ${fit.map((d) => d.channel).join(' and ')}: name the channel`;
+  return fit[0] ?? `it does not ${tr.action}${tr.channel ? ` on ${tr.channel}` : ''}; it can ${all.map((d) => `${d.action} (${d.channel})`).join(', ') || 'do nothing'}`; // prettier-ignore
+}
+
+/** The scene's tracks as they are played, each on the channel its mover declares; a track the checks refuse
+ *  (code `action`) is left out. */
+export function tracksOf(spec: Spec, placedMap: ReadonlyMap<string, Placed>): Played[] {
+  return spec.motion.tracks.flatMap((tr) => {
+    const d = doesOf(placedMap, tr);
+    return typeof d === 'string' ? [] : [{ mover: tr.mover, action: tr.action, channel: d.channel, keys: tr.keys, ease: tr.ease ?? 'smooth' }]; // prettier-ignore
+  });
+}
+
 /** The world point and kind of anchor `ref` (`<instance>.<anchor>`), or null. */
 export function anchorOf(placedMap: ReadonlyMap<string, Placed>, ref: string): { at: V3; kind: 'port' | 'tie' } | null {
   const [id, name] = splitRef(ref);
@@ -198,13 +218,15 @@ export function moveSpec<M extends MoverLike>(
   t: number,
   reveal: (g: M, share: number) => void,
 ): void {
-  let rest = rests.get(spec);
-  if (!rest) {
-    rest = restOf(layout(spec).placed);
-    rests.set(spec, rest);
+  let ready = readied.get(spec);
+  if (!ready) {
+    const { placed: placedMap } = layout(spec);
+    ready = { rest: restOf(placedMap), tracks: tracksOf(spec, placedMap) };
+    readied.set(spec, ready);
   }
-  play(moving, spec.motion, rest, t, reveal);
+  play(moving, { cycle: spec.motion.cycle, tracks: ready.tracks }, ready.rest, t, reveal);
 }
 
-/** Each scene's movers at rest, worked out on its first frame: a scene is data that never changes. */
-const rests = new WeakMap<Spec, Rest>();
+/** Each scene's movers at rest and its tracks resolved, worked out on its first frame: a scene is data that
+ *  never changes. */
+const readied = new WeakMap<Spec, { rest: Rest; tracks: Played[] }>();

@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 
@@ -40,7 +41,7 @@ export const witnessBoard = definePart({
   box: () => [-0.2, 0, -0.5, 0.2, W1, 0.5],
   foot: () => [-0.2, -0.5, 0.2, 0.5],
   movers: () => [
-    { name: 'pick', pivot: [WX, TY, 0], motions: ['moveZ'], means: 'the pick tab: moveZ 0 between the readings, −0.25 over reading A, 0.25 over reading B' }, // prettier-ignore
+    { name: 'pick', pivot: [WX, TY, 0], does: [act('slide', 'moveZ', [-0.25, 0.25], 'its rail along the board')], means: 'the pick tab: moveZ 0 between the readings, −0.25 over reading A, 0.25 over reading B' }, // prettier-ignore
   ],
   hot: ['pick'],
   build(k, _p, o) {

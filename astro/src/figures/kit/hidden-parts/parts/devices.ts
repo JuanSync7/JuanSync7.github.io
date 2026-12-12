@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, num, toneOf } from '../part.ts';
 
 /** Devices that stand on a desk: a monitor with its terminal, a keyboard, a mouse, a laptop. */
@@ -19,7 +20,12 @@ export const monitor = definePart({
   box: () => [-0.08, 0, -0.3, 0.08, 0.52, 0.3],
   foot: () => [-0.08, -0.1, 0.08, 0.1],
   movers: () => [
-    { name: 'screen', pivot: [0, 0, 0], motions: ['reveal'], means: 'the terminal lines, typed in order' },
+    {
+      name: 'screen',
+      pivot: [0, 0, 0],
+      does: [act('type', 'reveal', [0, 1], 'the monitor’s screen')],
+      means: 'the terminal lines, typed in order',
+    },
   ],
   build(k, p) {
     const variant = num(p, 'variant');
@@ -124,8 +130,13 @@ export const checkTerminal = definePart({
   box: () => [-TW, 0, -TD, TW, TH, TD + 0.002],
   foot: () => [-TW, -TD, TW, TD],
   movers: () => [
-    { name: 'output', pivot: [0, 0, TD], motions: ['reveal'], means: 'the test output, typed line by line' },
-    { name: 'verdict', pivot: [0, 0, TD], motions: ['reveal'], means: 'the tick or cross, drawn stroke by stroke over the output' }, // prettier-ignore
+    {
+      name: 'output',
+      pivot: [0, 0, TD],
+      does: [act('type', 'reveal', [0, 1], 'the terminal’s screen')],
+      means: 'the test output, typed line by line',
+    },
+    { name: 'verdict', pivot: [0, 0, TD], does: [act('tick', 'reveal', [0, 1], 'the output it marks')], means: 'the tick or cross, drawn stroke by stroke over the output' }, // prettier-ignore
   ],
   hot: ['verdict'],
   build(k, p, o) {

@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** Jigs that check a thing against a limit: a go/no-go gauge for a skill's card. */
@@ -28,14 +29,14 @@ export const skillGauge = definePart({
     {
       name: 'card',
       pivot: [GCX, GSY0, 0],
-      motions: ['moveX'],
+      does: [act('slide', 'moveX', [-0.435, 0], 'the slot through the wall')],
       reach: [GWA, GSY0, -GCZ, GCX + GCT, GSY0 + GCH, GCZ],
       means: 'the skill’s card: moveX 0 rests in front of the wall, −0.435 is through the slot',
     },
     {
       name: 'label',
       pivot: [GCX, GSY0, 0],
-      motions: ['moveX'],
+      does: [rides(act('slide', 'moveX', [-0.435, 0], 'the card it is stuck on'), 'card')],
       reach: [GWA, GSY0, -GCZ, GCX + GCT + 0.005, GSY0 + GCH, GCZ],
       means: 'the description label on the card’s face: moves with the card (the same moveX)',
     },

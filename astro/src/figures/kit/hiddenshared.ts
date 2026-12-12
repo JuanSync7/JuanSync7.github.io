@@ -25,6 +25,8 @@ export interface Small {
   move(d: Drawing, t: number): void;
   /** The box the camera frames: [x0, y0, z0, x1, y1, z1]. */
   frame: Frame;
+  /** Its motion's cycle (seconds), when the motion is a loop the build holds closed (kit/hiddenwrap.ts). */
+  loop?: number;
 }
 
 interface Built {

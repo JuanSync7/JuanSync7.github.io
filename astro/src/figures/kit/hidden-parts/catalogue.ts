@@ -108,7 +108,7 @@ export function entryOf(part: Part) {
     anchors: Object.fromEntries(Object.entries(part.anchors(p)).map(([k, a]) => [k, { ...a, at: a.at.map(round) }])),
     tops: part.tops(p),
     bays: part.bays(p),
-    movers: part.movers(p).map((m) => ({ name: m.name, motions: m.motions, means: m.means })),
+    movers: part.movers(p).map((m) => ({ name: m.name, does: m.does.map((d) => ({ ...d, range: d.range?.map(round), period: d.period === undefined ? undefined : round(d.period) })), means: m.means })), // prettier-ignore
     carried: part.carried,
     hot: part.hot,
     from: part.from,

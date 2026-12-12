@@ -36,6 +36,7 @@ export function composed(spec: Spec): Composed {
     spec,
     findings,
     frame: frameOf(spec),
+    loop: spec.motion.cycle,
     build(k: Sketch) {
       buildSpec(k, spec, { cable: (run) => void cable(k, { ...run, px: PX }) });
     },

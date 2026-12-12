@@ -75,6 +75,26 @@ export function recentListing(spec: Spec, scenes: readonly Spec[]): string[] {
   });
 }
 
+/** The lead action against the days before it (code `lead`): not the lead of any of the last `leadWindow`
+ *  scenes. */
+export function leadRepeats(spec: Spec, scenes: readonly Spec[]): string[] {
+  if (spec.day < LIMITS.leadFrom) return [];
+  const before = scenes.filter((s) => s.day < spec.day).sort((a, b) => (a.day + a.id < b.day + b.id ? -1 : 1));
+  const recent = before.slice(-LIMITS.leadWindow);
+  const same = recent.filter((r) => r.motion.lead === spec.motion.lead).map((r) => r.id);
+  return same.length ? [`[lead] ${spec.id} leads with '${spec.motion.lead}', as ${same.join(', ')} did: the last ${recent.length} scenes led with ${recent.map((r) => r.motion.lead).join(', ')}; lead with another action the real thing has`] : []; // prettier-ignore
+}
+
+/** The library's leads together (code `lead`): once it holds `leadShareFrom` scenes, no action leads more than
+ *  `leadShare` of them. Each finding gives the count of every lead. */
+export function leadShares(scenes: readonly Spec[]): string[] {
+  const counts = new Map<string, number>();
+  for (const s of scenes) counts.set(s.motion.lead, (counts.get(s.motion.lead) ?? 0) + 1);
+  if (scenes.length < LIMITS.leadShareFrom) return [];
+  const all = [...counts].sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join(', '); // prettier-ignore
+  return [...counts].filter(([, n]) => n / scenes.length > LIMITS.leadShare).map(([a, n]) => `[lead] ${n} of ${scenes.length} scenes lead with '${a}' (at most ${LIMITS.leadShare} of them): the library’s leads are ${all}`); // prettier-ignore
+}
+
 /** At most one scene of a run is its origin (`Spec.origin`): every scene after it had parts to reuse. */
 export function originIssues(scenes: readonly Spec[]): string[] {
   const origins = scenes.filter((s) => s.origin).map((s) => s.id);
@@ -95,5 +115,5 @@ export function checkVariety(spec: Spec, scenes: readonly Spec[]): string[] {
   const used = sig ? recent.filter((r) => r.parts.some((p) => p.part === sig)).map((r) => r.id) : [];
   if (used.length) out.push(`[variety] the signature ${sig} was placed by ${used.join(', ')}: a signature is a part none of the last ${LIMITS.varietyWindow} days placed (add one if none fits)`); // prettier-ignore
   if (out.length) out.push(`[variety] what the last ${recent.length} scene(s) placed, to pick against:`, ...recentListing(spec, scenes).map((l) => `[variety]   ${l}`)); // prettier-ignore
-  return out;
+  return [...out, ...leadRepeats(spec, scenes)];
 }

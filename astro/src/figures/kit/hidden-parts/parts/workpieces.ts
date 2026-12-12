@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { CARRIED } from '../actions.ts';
 import { definePart } from '../part.ts';
 
 /** Workpieces that ride a belt: plain small tokens, each filled with the signal when hot (hotFill solid). */
@@ -14,7 +15,7 @@ export const cube = definePart({
   from: 'agents',
   box: () => [-0.075, 0, -0.075, 0.075, 0.15, 0.075],
   foot: () => [-0.075, -0.075, 0.075, 0.075],
-  carried: ['moveX', 'moveY', 'moveZ'],
+  carried: CARRIED,
   hot: ['body'],
   hotFill: { body: 'solid' },
   build(k, _p, o) {
@@ -34,7 +35,7 @@ export const puck = definePart({
   from: 'agents',
   box: () => [-0.08, 0, -0.08, 0.08, 0.13, 0.08],
   foot: () => [-0.08, -0.08, 0.08, 0.08],
-  carried: ['moveX', 'moveY', 'moveZ'],
+  carried: CARRIED,
   hot: ['body'],
   hotFill: { body: 'solid' },
   build(k, _p, o) {
