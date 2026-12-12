@@ -2547,6 +2547,174 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-12",
+      "focus": "inference and site tooling",
+      "main": "2026-12-12-figure-police",
+      "search": "2026-12-12-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 17,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 12,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "himanshu5trpth/figure-police",
+          "url": "https://github.com/himanshu5trpth/figure-police",
+          "what": "A Python tool and agent skill that audits SVG figures, PNG charts and Matplotlib scripts at their real printed column width with 12 deterministic rules, a 0 to 100 score and a four-panel contact sheet.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-06",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 5,
+          "fitWhy": "A deterministic figure audit with a contact sheet a person reads, at the size the figure is really seen. That is the figures line of the profile and its preference for deterministic kernels and checks over prompts.",
+          "verdict": "study",
+          "caution": "One commit by one author and version 0.1.0. Text boxes are estimated without font metrics and the rules are tuned to paper columns. It installs as a skill, and every skill or plugin needs a security review before use.",
+          "featured": true
+        },
+        {
+          "repo": "Felix140/tritone",
+          "url": "https://github.com/Felix140/tritone",
+          "what": "A TypeScript library that turns a few lines of text into an animated isometric diagram of a system, written out as one self-playing SVG file with no script, and that reads Mermaid text too.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 7,
+          "lastActivity": "2026-12-12",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "Diagrams kept as text and rendered to a script-free animated SVG fit the diagrams and figures line of the profile for a static site.",
+          "verdict": "study",
+          "caution": "Early by its own README, and its language may change before 1.0.",
+          "featured": false
+        },
+        {
+          "repo": "Alezander9/3D-to-SVG",
+          "url": "https://github.com/Alezander9/3D-to-SVG",
+          "what": "A Python script that turns an animated 3D mesh into a looping animated SVG by sampling the motion, culling back faces, sorting faces in paint order and writing keyframed paths.",
+          "language": "Python",
+          "license": "NOASSERTION",
+          "stars": 29,
+          "lastActivity": "2026-12-09",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "It works out what is visible ahead of time and ships only paths, the bake-ahead idea behind a hidden-line figure, on the figures line of the profile.",
+          "verdict": "study",
+          "caution": "Its LICENSE file is MIT but GitHub reports no standard licence, and the bundled models keep their own terms. Paint-order sorting is not exact hidden-surface removal.",
+          "featured": false
+        },
+        {
+          "repo": "merveenoyan/specbench",
+          "url": "https://github.com/merveenoyan/specbench",
+          "what": "A Python command-line tool that benchmarks speculative decoding settings in llama.cpp across draft lengths and tasks, recording acceptance rate, speedup against no drafting, memory overhead and the quantisations really loaded.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 25,
+          "lastActivity": "2026-12-03",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "It measures a speed claim on the reader's own hardware and verifies what was loaded instead of trusting file names, on the inference line of the profile and its preference for checks.",
+          "verdict": "study",
+          "caution": "Pushing results to a public hub is optional and should stay off for private work.",
+          "featured": false
+        },
+        {
+          "repo": "its-brilliant/tla-diagram",
+          "url": "https://github.com/its-brilliant/tla-diagram",
+          "what": "A TypeScript tool that projects a model-checked TLA+ state graph onto one or two chosen variables and writes it as a Mermaid state diagram or an offline HTML and SVG viewer.",
+          "language": "TypeScript",
+          "license": "NOASSERTION",
+          "stars": 38,
+          "lastActivity": "2026-11-30",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "A diagram generated from a checked spec cannot drift from it, which fits the diagrams line of the profile, but it needs TLA+ specs to start from.",
+          "verdict": "watch",
+          "caution": "Its LICENSE file is Apache-2.0 but GitHub reports no standard licence. One push on its first day and none since.",
+          "featured": false
+        },
+        {
+          "repo": "redveil-industry/modelsieve",
+          "url": "https://github.com/redveil-industry/modelsieve",
+          "what": "A Python static scanner for GGUF files and Hugging Face or MLX model folders that looks for malicious chat templates, malformed containers, pickle and remote-code hooks and anomalous weights by parsing bytes without loading the model.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-01",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "A parse-never-load check before a model file is run is a deterministic gate on the inference line of the profile, and it says what it did not check.",
+          "verdict": "watch",
+          "caution": "A static scan cannot show that a model has no trained-in backdoor, as its README says, so a pass is not a clearance.",
+          "featured": false
+        },
+        {
+          "repo": "flufy3d/TritFabric",
+          "url": "https://github.com/flufy3d/TritFabric",
+          "what": "A C++ host and Arria 10 FPGA design that runs a ternary 35B mixture-of-experts model without a GPU, with its README reporting more than 20 tokens per second on a 2014 PC.",
+          "language": "C++",
+          "license": "MIT",
+          "stars": 68,
+          "lastActivity": "2026-12-11",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "Inference on an FPGA with the RTL in the repo sits on both the inference silicon and chip design lines of the profile.",
+          "verdict": "watch",
+          "caution": "The speed and power figures are the author's own, the power is an estimate from a tool and not a wall measurement, and none of it was reproduced here.",
+          "featured": false
+        },
+        {
+          "repo": "HumanHarness/MOGA",
+          "url": "https://github.com/HumanHarness/MOGA",
+          "what": "A desktop app and MCP server for motion graphics where a video is a JSON document, and each piece of feedback is kept as a test case and turned into a lint rule that later videos are checked against.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 10,
+          "lastActivity": "2026-12-12",
+          "area": "outside profile",
+          "fit": 3,
+          "fitWhy": "Outside the profile's areas as a video tool, but turning a stated taste into a lint rule that every later piece must pass is the profile's deterministic checks over prompts.",
+          "verdict": "watch",
+          "caution": "It ships as signed desktop downloads and an MCP server that drives a coding agent, so it needs a security review before use.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -2941,6 +3109,38 @@
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2026-12-11"
+    },
+    {
+      "repo": "himanshu5trpth/figure-police",
+      "url": "https://github.com/himanshu5trpth/figure-police",
+      "what": "A Python tool and agent skill that audits SVG figures, PNG charts and Matplotlib scripts at their real printed column width with 12 deterministic rules, a 0 to 100 score and a four-panel contact sheet.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-12"
+    },
+    {
+      "repo": "Felix140/tritone",
+      "url": "https://github.com/Felix140/tritone",
+      "what": "A TypeScript library that turns a few lines of text into an animated isometric diagram of a system, written out as one self-playing SVG file with no script, and that reads Mermaid text too.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-12"
+    },
+    {
+      "repo": "Alezander9/3D-to-SVG",
+      "url": "https://github.com/Alezander9/3D-to-SVG",
+      "what": "A Python script that turns an animated 3D mesh into a looping animated SVG by sampling the motion, culling back faces, sorting faces in paint order and writing keyframed paths.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-12"
+    },
+    {
+      "repo": "merveenoyan/specbench",
+      "url": "https://github.com/merveenoyan/specbench",
+      "what": "A Python command-line tool that benchmarks speculative decoding settings in llama.cpp across draft lengths and tasks, recording acceptance rate, speedup against no drafting, memory overhead and the quantisations really loaded.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-12"
     }
   ],
   "seen": [
@@ -3395,6 +3595,38 @@
     {
       "repo": "embeddedci-com/pcb-router",
       "day": "2026-12-11"
+    },
+    {
+      "repo": "himanshu5trpth/figure-police",
+      "day": "2026-12-12"
+    },
+    {
+      "repo": "Felix140/tritone",
+      "day": "2026-12-12"
+    },
+    {
+      "repo": "Alezander9/3D-to-SVG",
+      "day": "2026-12-12"
+    },
+    {
+      "repo": "merveenoyan/specbench",
+      "day": "2026-12-12"
+    },
+    {
+      "repo": "its-brilliant/tla-diagram",
+      "day": "2026-12-12"
+    },
+    {
+      "repo": "redveil-industry/modelsieve",
+      "day": "2026-12-12"
+    },
+    {
+      "repo": "flufy3d/TritFabric",
+      "day": "2026-12-12"
+    },
+    {
+      "repo": "HumanHarness/MOGA",
+      "day": "2026-12-12"
     }
   ],
   "featured": [
@@ -3482,6 +3714,11 @@
       "repo": "hkust-zhiyao/LeanHardware",
       "day": "2026-12-11",
       "id": "2026-12-11-leanhardware"
+    },
+    {
+      "repo": "himanshu5trpth/figure-police",
+      "day": "2026-12-12",
+      "id": "2026-12-12-figure-police"
     }
   ]
 }

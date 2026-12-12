@@ -17,6 +17,7 @@ import { laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
 import { pageForme } from './parts/printing.ts';
+import { figureProofDesk } from './parts/proofing.ts';
 import { stampPress } from './parts/stamping.ts';
 import { witnessBoard } from './parts/witness.ts';
 import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
@@ -33,6 +34,7 @@ export const PARTS: readonly Part[] = [
   barrierGate,
   laneStop,
   witnessBoard,
+  figureProofDesk,
   conveyor,
   taskStation,
   cube,
