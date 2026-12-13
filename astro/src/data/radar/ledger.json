@@ -2715,6 +2715,211 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-13",
+      "focus": "follow-up",
+      "main": "2026-12-13-ael",
+      "search": "2026-12-13-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 811,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 9,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "0xff-ai/ael",
+          "url": "https://github.com/0xff-ai/ael",
+          "what": "A Rust CLI and typed spec format, kept in a folder beside the code, that names each component, the boundaries it may not cross and the decision behind each rule, and checks the code against it from the syntax trees with no model call.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 231,
+          "lastActivity": "2026-12-13",
+          "area": "Coding-agent ecosystem",
+          "fit": 5,
+          "fitWhy": "A schema-first, deterministic check that ties each architecture rule to the decision behind it and prints that decision when an agent breaks the rule. The profile asks for exactly this kind of kernel over a prompt, and for work that can be traced to its spec.",
+          "verdict": "study",
+          "caution": "Twelve days old and nearly all by one author. The spec is drafted by an agent and anything not bound to code is unchecked. The project says local acceptance of a spec change is self-declared, so the real gate is CI and code owners. Stars measure attention. It installs a skill and hooks, and every skill or plugin needs a security review before use.",
+          "featured": true
+        },
+        {
+          "repo": "NVlabs/nanolize",
+          "url": "https://github.com/NVlabs/nanolize",
+          "what": "A research tool that has agents rewrite a repository as a much smaller one, with the behaviour frozen first as a set of checks the small version must still pass.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1022,
+          "lastActivity": "2026-12-11",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "It treats frozen behaviour checks as the contract an agent rewrite has to meet, which is the profile's line on measured agent work and on refactoring with a reference to compare against.",
+          "verdict": "study",
+          "caution": "The token cuts of 19.8 to 99.2 percent across 23 repositories are the authors' own numbers and nothing was run to confirm them. Its selected scope drops features on purpose. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ancker1/agentcop",
+          "url": "https://github.com/ancker1/agentcop",
+          "what": "A TypeScript linter that reads the instruction files, skills and hooks of a coding-agent setup offline and reports on 39 fixed rules, with fixes for some of them.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 7,
+          "lastActivity": "2026-12-09",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "A deterministic linter for agent instruction files and skills, tuned on a corpus of 48 public repositories. The profile asks for skill evaluation that does not depend on a model's opinion.",
+          "verdict": "study",
+          "caution": "Six days old with 7 stars and two author names. Its rules are one project's reading of what good instruction files look like, and its corpus results are its own.",
+          "featured": false
+        },
+        {
+          "repo": "oniondas/Onion-SOC",
+          "url": "https://github.com/oniondas/Onion-SOC",
+          "what": "A RISC-V system on chip written as a Python reference model first, then RTL checked against that model with cocotb, taken to an FPGA board and to open-PDK layouts.",
+          "language": "Verilog",
+          "license": "Apache-2.0",
+          "stars": 11,
+          "lastActivity": "2026-12-13",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "A golden reference model that the RTL is checked against at every step is the verification pattern the profile's chip-design line cares about, shown end to end in the open.",
+          "verdict": "study",
+          "caution": "One author, no tags, and no AI in it. The 71.4 MHz, CoreMark and layout results are the author's own and were not reproduced.",
+          "featured": false
+        },
+        {
+          "repo": "VadimKalaskin/lore",
+          "url": "https://github.com/VadimKalaskin/lore",
+          "what": "A Go program that keeps a team's decisions and notes as files in the repository and serves them to coding agents through an MCP server.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-11",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "File-based memory kept in the repository and served over MCP matches the profile's line on agent memory that stays readable and versioned.",
+          "verdict": "watch",
+          "caution": "Three days old with 6 stars. Whether agents retrieve the right note from it has not been measured by anyone outside the project.",
+          "featured": false
+        },
+        {
+          "repo": "Ilexpwh/istack",
+          "url": "https://github.com/Ilexpwh/istack",
+          "what": "A set of 13 playbooks and 34 skills for coding agents behind one router, with a ledger engine that records what each run did and two hooks.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 5,
+          "lastActivity": "2026-12-08",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "A router in front of playbooks and a ledger of runs is close to how the profile describes organising agent work, but it is one person's whole setup and not a part that can be lifted out.",
+          "verdict": "watch",
+          "caution": "A large bundle of skills and hooks from one author. Every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "kasimlohar/engram",
+          "url": "https://github.com/kasimlohar/engram",
+          "what": "A Python memory layer for coding agents that stores what a session learned and recalls it in later sessions.",
+          "language": "Python",
+          "license": "unconfirmed",
+          "stars": 22,
+          "lastActivity": "2026-12-11",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "Agent memory is on the profile, and this is one more small take on it with no measurement of recall quality yet.",
+          "verdict": "watch",
+          "caution": "GitHub does not report a licence for it, although a licence file with Apache-2.0 text is in the repository, so the licence is unconfirmed. One author and four days old.",
+          "featured": false
+        },
+        {
+          "repo": "glassray/good-mcp-server",
+          "url": "https://github.com/glassray/good-mcp-server",
+          "what": "An agent skill that audits an MCP server against a checklist of 22 items, from tool naming to error messages.",
+          "language": "unconfirmed",
+          "license": "MIT",
+          "stars": 44,
+          "lastActivity": "2026-12-04",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "A written checklist for MCP servers is useful reading for the profile's platform-plumbing line, but the audit is done by a model reading prose and not by a fixed check.",
+          "verdict": "watch",
+          "caution": "Four commits and no code, only instructions for an agent. It is a skill, and every skill or plugin needs a security review before use.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "erkamyaman/rust-anything",
+          "note": "2026-12-13 follow-up: releases 5.2.0, 5.3.0 and 5.3.1, and GitHub stars rose from about 14,500 to about 16,400 in a week. 5.3.0 keeps in Python any export that asks for the working directory, after a recording was found to hold the recording machine's path. An unreleased change stops the diff help calling its redacted output safe to paste, as the hashes in it are unsalted."
+        },
+        {
+          "repo": "itsthecsguy/ratchet",
+          "note": "2026-12-13 follow-up: releases 0.2.0 and 0.3.0. 0.2.0 measures its lint on 80 public repositories and adds a baseline file and SARIF output. 0.3.0 is a security release: write rules now follow a change of directory and more programs, and its update command verifies build provenance."
+        },
+        {
+          "repo": "YouthRealistic/AgentBrakes",
+          "note": "2026-12-13 follow-up: releases 1.6.0 to 1.8.0 add a PyPI package and a guard that reads MCP tool calls. Its changelog says 14 public incidents were added to its bench, that three of them got through 1.7.1, and that those three are fixed."
+        },
+        {
+          "repo": "alexeyw/lot-map",
+          "note": "2026-12-13 follow-up: release 0.16.0 adds a frame-rate option. No security fix is listed since 0.15.3."
+        },
+        {
+          "repo": "inboxpraveen/relock",
+          "note": "2026-12-13 follow-up: release 0.4.0 adds an optional review step for the edits it proposes."
+        },
+        {
+          "repo": "vitorsilverio/pdfsift",
+          "note": "2026-12-13 follow-up: releases 1.2.0 and 1.3.0 add a find command, printed page numbers and tables that continue across a page break."
+        },
+        {
+          "repo": "NVIDIA/SkillSpector",
+          "note": "2026-12-13 follow-up: no new release since 2.13.9. An open issue of 9 December reports that a static scan of a public security-scanner skill returned 1,054 findings, half of them in comments and docs, and a partial result."
+        },
+        {
+          "repo": "erkamyaman/safe-anything",
+          "note": "2026-12-13 follow-up: no new release since 1.2.1. Two reports of 9 December about its Terraform open-ingress rule, one a false alarm on an egress rule and one a missed newer rule type, are closed."
+        },
+        {
+          "repo": "janestreet/agent_skills",
+          "note": "2026-12-13 follow-up: no new commits since 30 November, while GitHub stars rose from about 10,700 to about 18,500 in three weeks. Stars measure attention, not quality."
+        }
+      ]
     }
   ],
   "catalogue": [
@@ -3141,6 +3346,38 @@
       "area": "Inference engines and inference silicon",
       "verdict": "study",
       "firstSeen": "2026-12-12"
+    },
+    {
+      "repo": "0xff-ai/ael",
+      "url": "https://github.com/0xff-ai/ael",
+      "what": "A Rust CLI and typed spec format, kept in a folder beside the code, that names each component, the boundaries it may not cross and the decision behind each rule, and checks the code against it from the syntax trees with no model call.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "NVlabs/nanolize",
+      "url": "https://github.com/NVlabs/nanolize",
+      "what": "A research tool that has agents rewrite a repository as a much smaller one, with the behaviour frozen first as a set of checks the small version must still pass.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "ancker1/agentcop",
+      "url": "https://github.com/ancker1/agentcop",
+      "what": "A TypeScript linter that reads the instruction files, skills and hooks of a coding-agent setup offline and reports on 39 fixed rules, with fixes for some of them.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "oniondas/Onion-SOC",
+      "url": "https://github.com/oniondas/Onion-SOC",
+      "what": "A RISC-V system on chip written as a Python reference model first, then RTL checked against that model with cocotb, taken to an FPGA board and to open-PDK layouts.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
     }
   ],
   "seen": [
@@ -3627,6 +3864,38 @@
     {
       "repo": "HumanHarness/MOGA",
       "day": "2026-12-12"
+    },
+    {
+      "repo": "0xff-ai/ael",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "NVlabs/nanolize",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "ancker1/agentcop",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "oniondas/Onion-SOC",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "VadimKalaskin/lore",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "Ilexpwh/istack",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "kasimlohar/engram",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "glassray/good-mcp-server",
+      "day": "2026-12-13"
     }
   ],
   "featured": [
@@ -3719,6 +3988,11 @@
       "repo": "himanshu5trpth/figure-police",
       "day": "2026-12-12",
       "id": "2026-12-12-figure-police"
+    },
+    {
+      "repo": "0xff-ai/ael",
+      "day": "2026-12-13",
+      "id": "2026-12-13-ael"
     }
   ]
 }
