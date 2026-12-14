@@ -2920,6 +2920,174 @@
           "note": "2026-12-13 follow-up: no new commits since 30 November, while GitHub stars rose from about 10,700 to about 18,500 in three weeks. Stars measure attention, not quality."
         }
       ]
+    },
+    {
+      "day": "2026-12-14",
+      "focus": "agent skills and playbooks",
+      "main": "2026-12-14-skill-doctor",
+      "search": "2026-12-14-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 839,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 15,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "skillnest-dev/skill-doctor",
+          "url": "https://github.com/skillnest-dev/skill-doctor",
+          "what": "A Claude Code skill with standard-library Python scripts that scan installed skills for the mistakes that make one silently fail to load or trigger, and a loop that measures in headless sessions how often a description loads its skill.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-07",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "The profile's first line asks how to build agents that reliably fire. This splits that into a static check with an exit code and no model, and a trigger rate measured on prompts that should and should not load the skill.",
+          "verdict": "study",
+          "caution": "Two weeks old, 18 commits and no tagged release. It is published by a skills directory that it links to and queries, so it also promotes that site. The trigger test writes into the project's skills folder while it runs and spends the account's usage, and its own test file holds eight prompts. Stars measure attention. It ships as a skill, and every skill or plugin needs a security review before use.",
+          "featured": true
+        },
+        {
+          "repo": "Sh0oya/agent-stack-lint",
+          "url": "https://github.com/Sh0oya/agent-stack-lint",
+          "what": "A read-only linter for the agent configuration in a repository that reports duplicate MCP servers, skills that look unused, instructions that seem to contradict each other and stale paths, as a command-line tool or a pull request comment.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-07",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "Checks over skills and instruction files with no model and no fix mode, which is the profile's preference for deterministic checks and for low upkeep.",
+          "verdict": "study",
+          "caution": "Two commits by one author. Its own README says it cannot guarantee that a skill is truly unused or that two rules truly conflict.",
+          "featured": false
+        },
+        {
+          "repo": "lou1sxluv2302/trust-the-exit-code",
+          "url": "https://github.com/lou1sxluv2302/trust-the-exit-code",
+          "what": "A Claude Code plugin with an agent team and skills built on one idea, that a rule is more reliable as a tool that fails the build than as something the agent remembers.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-11",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "Its premise is the profile's working style, deterministic checks over prompts, and one of its skills turns a repeated correction into a check.",
+          "verdict": "study",
+          "caution": "Two days of commits by one author, tested by the author on one version of the harness. It is built on two other skill packs. Every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "petar-nauka/project-harness",
+          "url": "https://github.com/petar-nauka/project-harness",
+          "what": "A standard of 38 short rules, templates and read-only scripts for the system files around a coding agent, such as AGENTS.md, CLAUDE.md, memory, knowledge and checks.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 8,
+          "lastActivity": "2026-12-13",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile asks for knowledge kept as plain files with checks over them, and this writes the rules down, ships a check that only reads and asks every lesson to carry its evidence.",
+          "verdict": "study",
+          "caution": "One author and one week old. The fall in session-start tokens it reports is the author's own figure from one project. It ships a skill, and every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "interstellarninja/auto-hillclimb",
+          "url": "https://github.com/interstellarninja/auto-hillclimb",
+          "what": "A loop that proposes changes to an agent harness, scores each beside an unchanged control on a frozen set of cases, and keeps one only if it beats the noise and holds on cases kept out of the search.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 58,
+          "lastActivity": "2026-12-13",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "A held-out set and a control run are the profile's kind of evidence for whether a change to an agent helped. It targets whole harnesses, not skills.",
+          "verdict": "watch",
+          "caution": "One author and one week old. Its one reported win rests on 18 small tasks, which the README itself calls a demonstration and not a benchmark. Each run spends money on model calls.",
+          "featured": false
+        },
+        {
+          "repo": "ranajahanzaib/mcp-agent-skill-supply-chain-scanner",
+          "url": "https://github.com/ranajahanzaib/mcp-agent-skill-supply-chain-scanner",
+          "what": "A Rust command-line tool and a browser-local dashboard that scan a skill or MCP bundle with six static rules, pin its contents with a hash lockfile, gate it against a policy and sign the report.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-09",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Skill security scanning is on the profile's list, and pinning a skill's exact contents is a check that needs no model.",
+          "verdict": "watch",
+          "caution": "Eight commits in one day and only six rules. Its README says a clean scan is not a safety certification and that a signature does not establish who published a skill.",
+          "featured": false
+        },
+        {
+          "repo": "anomalyco/tear",
+          "url": "https://github.com/anomalyco/tear",
+          "what": "A toolkit for deterministic simulation and model-based testing that drives a real app through thousands of orderings of its actions, shrinks a failure and replays it exactly from a token, with an agent skill for writing the first test.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 1753,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "Replayable, deterministic tests an agent can write and a person can re-run sit on the profile's tester-agent line. The testing engine is broader than the profile.",
+          "verdict": "watch",
+          "caution": "Four days old with 1,753 stars, and stars measure attention. Its README opens by asking the reader to paste a prompt that makes an agent fetch a remote skill file and follow it, which should not be done before that skill has had a security review.",
+          "featured": false
+        },
+        {
+          "repo": "Urbelis/prune-tests",
+          "url": "https://github.com/Urbelis/prune-tests",
+          "what": "An agent skill with a scanner for JavaScript and TypeScript tests that proposes which tests to remove or move to a lower layer, and checks that the tests kept still fail when the behaviour is broken.",
+          "language": "JavaScript",
+          "license": "unconfirmed",
+          "stars": 24,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "Proving a kept test still catches a planted bug is the mutation-testing idea on the profile's list, applied to cutting a slow suite.",
+          "verdict": "watch",
+          "caution": "No licence file was found and GitHub reports none, so the licence is unconfirmed. It is one week old and its install route asks an agent to follow an install file from the repository. Every skill or plugin needs a security review before use.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -3378,6 +3546,38 @@
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "skillnest-dev/skill-doctor",
+      "url": "https://github.com/skillnest-dev/skill-doctor",
+      "what": "A Claude Code skill with standard-library Python scripts that scan installed skills for the mistakes that make one silently fail to load or trigger, and a loop that measures in headless sessions how often a description loads its skill.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
+    },
+    {
+      "repo": "Sh0oya/agent-stack-lint",
+      "url": "https://github.com/Sh0oya/agent-stack-lint",
+      "what": "A read-only linter for the agent configuration in a repository that reports duplicate MCP servers, skills that look unused, instructions that seem to contradict each other and stale paths, as a command-line tool or a pull request comment.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
+    },
+    {
+      "repo": "lou1sxluv2302/trust-the-exit-code",
+      "url": "https://github.com/lou1sxluv2302/trust-the-exit-code",
+      "what": "A Claude Code plugin with an agent team and skills built on one idea, that a rule is more reliable as a tool that fails the build than as something the agent remembers.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
+    },
+    {
+      "repo": "petar-nauka/project-harness",
+      "url": "https://github.com/petar-nauka/project-harness",
+      "what": "A standard of 38 short rules, templates and read-only scripts for the system files around a coding agent, such as AGENTS.md, CLAUDE.md, memory, knowledge and checks.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
     }
   ],
   "seen": [
@@ -3896,6 +4096,38 @@
     {
       "repo": "glassray/good-mcp-server",
       "day": "2026-12-13"
+    },
+    {
+      "repo": "skillnest-dev/skill-doctor",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "Sh0oya/agent-stack-lint",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "lou1sxluv2302/trust-the-exit-code",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "petar-nauka/project-harness",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "interstellarninja/auto-hillclimb",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "ranajahanzaib/mcp-agent-skill-supply-chain-scanner",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "anomalyco/tear",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "Urbelis/prune-tests",
+      "day": "2026-12-14"
     }
   ],
   "featured": [
@@ -3993,6 +4225,11 @@
       "repo": "0xff-ai/ael",
       "day": "2026-12-13",
       "id": "2026-12-13-ael"
+    },
+    {
+      "repo": "skillnest-dev/skill-doctor",
+      "day": "2026-12-14",
+      "id": "2026-12-14-skill-doctor"
     }
   ]
 }

@@ -13,6 +13,7 @@ import { tapeRecorder } from './parts/recording.ts';
 import { nailFixture } from './parts/fixtures.ts';
 import { cardCatalogue, chainedLog } from './parts/library.ts';
 import { xrayScanner } from './parts/security.ts';
+import { bellBoard } from './parts/signals.ts';
 import { boundaryFence, laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
@@ -34,6 +35,7 @@ export const PARTS: readonly Part[] = [
   barrierGate,
   laneStop,
   boundaryFence,
+  bellBoard,
   witnessBoard,
   figureProofDesk,
   conveyor,
