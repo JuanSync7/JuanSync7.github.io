@@ -21,3 +21,4 @@ export { default as r2026_12_11_leanhardware } from './2026-12-11-leanhardware';
 export { default as r2026_12_12_figure_police } from './2026-12-12-figure-police';
 export { default as r2026_12_13_ael } from './2026-12-13-ael';
 export { default as r2026_12_14_skill_doctor } from './2026-12-14-skill-doctor';
+export { default as r2026_12_15_quire } from './2026-12-15-quire';
