@@ -1,5 +1,6 @@
 import { hexOf } from '../figures/kit/ink';
 import { recolour } from '../styles/theme/figure-filters';
+import { A3 } from '../figures/kit/drawing/base';
 import { WEIGHT } from '../figures/kit/drawing/scene';
 import { notes, sheet, text, titleBlock } from '../figures/kit/drawing/frame';
 import { layout, sizeKey, type Drawing } from './drawing';
@@ -17,6 +18,9 @@ const PX_MM = 25.4 / 96;
 const SCALES = [10, 5, 2, 1, 0.5, 0.25, 0.2];
 const AREA = { w: 360, h: 150 };
 const T = { line: 3.5, char: 2.8 };
+/** Sheet layout, paper mm: the drawing's top, a table row, the room the view label takes under the drawing,
+ *  and the gap between the tables and the notes strip they stand on. */
+const SHEET = { top: 18, row: 5.5, label: 12, gap: 4 };
 
 function arrows(ctx: CanvasRenderingContext2D, tip: P, ux: number, uy: number, mm: number): void {
   const t = Math.tan((15 * Math.PI) / 180);
@@ -128,8 +132,8 @@ function tables(ctx: CanvasRenderingContext2D, m: Measured, d: Drawing, mm: numb
       let x = x0;
       row.forEach((cell, c) => {
         const w = widths[c] ?? 20;
-        ctx.strokeRect(x * mm, (top + r * 5.5) * mm, w * mm, 5.5 * mm);
-        text(ctx, cell.toUpperCase(), (x + 1.2) * mm, (top + r * 5.5 + 2.75) * mm, 2.5 * mm);
+        ctx.strokeRect(x * mm, (top + r * SHEET.row) * mm, w * mm, SHEET.row * mm);
+        text(ctx, cell.toUpperCase(), (x + 1.2) * mm, (top + r * SHEET.row + SHEET.row / 2) * mm, 2.5 * mm);
         x += w;
       });
     });
@@ -141,23 +145,31 @@ function tables(ctx: CanvasRenderingContext2D, m: Measured, d: Drawing, mm: numb
 export function blueprintSheet(m: Measured, theme: 'day' | 'night' = 'day', width = 2400): string {
   const root = m.boxes[1];
   if (!root) throw new Error(`blueprint: ${m.spec.id} has no root at ${m.view.name}`);
+  // The tables stand on the notes strip, at the foot of the sheet, so the drawing has all the room above
+  // them. When the drawing at the smallest scale would not fit there, they follow it as before.
+  const rows = Math.max(m.sizes.length, m.sizing.length) + 1;
+  const foot = A3.h - A3.edge - A3.block - SHEET.gap - rows * SHEET.row;
+  const room = { w: AREA.w, h: Math.max(AREA.h, foot - SHEET.top - SHEET.label) };
   let scale = SCALES[SCALES.length - 1] ?? 0.2;
   let d = layout(m, PX_MM * scale, T);
   for (const s of SCALES) {
     const t = layout(m, PX_MM * s, T);
-    if (t.bounds.w <= AREA.w && t.bounds.h <= AREA.h) [scale, d] = [s, t];
-    if (t.bounds.w <= AREA.w && t.bounds.h <= AREA.h) break;
+    if (t.bounds.w <= room.w && t.bounds.h <= room.h) [scale, d] = [s, t];
+    if (t.bounds.w <= room.w && t.bounds.h <= room.h) break;
   }
+  const atFoot = SHEET.top + d.bounds.h + SHEET.label <= foot;
   const s = sheet(width);
   const { ctx, mm } = s;
-  const o: P = [(420 + 20 - d.bounds.w) / 2 - d.bounds.x, 18 - d.bounds.y];
+  // With the tables at the foot, the drawing sits in the middle of the room above them.
+  const slack = atFoot ? (foot - SHEET.top - SHEET.label - d.bounds.h) / 2 : 0;
+  const o: P = [(420 + 20 - d.bounds.w) / 2 - d.bounds.x, SHEET.top + slack - d.bounds.y];
   ctx.lineWidth = WEIGHT.thin * mm;
   draw(ctx, d, m, PX_MM * scale, o, mm);
   const view = `${m.view.name === 'desktop' ? 'Front view' : 'Phone view'} (${scale >= 1 ? `${scale}:1` : `1:${1 / scale}`})`;
   const below = o[1] + d.bounds.y + d.bounds.h + 6;
   text(ctx, view.toUpperCase(), (o[0] + (root.w * PX_MM * scale) / 2) * mm, below * mm, 3.5 * mm, 'center');
   ctx.lineWidth = WEIGHT.thin * mm;
-  tables(ctx, m, d, mm, Math.min(below + 6, 200));
+  tables(ctx, m, d, mm, atFoot ? foot : Math.min(below + 6, 200));
   const kind = m.spec.kind === 'component' ? 'Component blueprint' : 'Template blueprint';
   titleBlock(ctx, [
     [['Title', m.spec.title, 120], ['Document type', kind, 60]],
