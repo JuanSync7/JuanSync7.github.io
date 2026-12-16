@@ -38,11 +38,13 @@ if (args.includes('--selftest')) {
     'a literal that equals the token',
     'a template part that is not there',
     'a fixed column marked fill',
+    'tables under the drawing while the foot has room',
   ];
   let missed = 0;
   for (const name of names) {
     const only = name.includes('template') || name.includes('column') ? 'blog-post' : 'paper-action';
-    const r = await results(`only=${only}&break=${encodeURIComponent(name)}`);
+    const sheets = name.startsWith('tables') ? '&sheets' : ''; // a sheet's fault shows only when sheets are drawn
+    const r = await results(`only=${only}&break=${encodeURIComponent(name)}${sheets}`);
     const found = r.some((x) => x.problems.length > 0);
     if (!found) missed++;
     console.log(`blueprint selftest: ${found ? 'ok' : 'MISSED'} - ${name}`);

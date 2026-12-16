@@ -92,6 +92,24 @@ export interface Blueprint {
   drawn: string;
 }
 
+/** Where a sheet put its drawing and its tables, in paper mm from the sheet's top (R-PD-17, R-BP-12). */
+export interface SheetPlan {
+  /** The top of the notes strip and title block the tables stand on. */
+  foot: number;
+  /** The gap the tables keep above the foot. */
+  gap: number;
+  /** The drawing, its view label included: top and bottom. */
+  drawing: [number, number];
+  /** The tables: the top and bottom of the tallest. */
+  tables: [number, number];
+}
+
+/** How a sheet is drawn; a fixture sets these to plant a fault the harness must find. */
+export interface SheetOptions {
+  /** Put the tables under the drawing even where the foot has room (only the selftest does). */
+  tablesUnder?: boolean;
+}
+
 /** Where a component is shown on /design-system/: measured at the desktop width only. */
 export function onDesignSystem(root: string): View[] {
   return [{ name: 'desktop', route: '/design-system/', root, width: 1280, height: 900 }];

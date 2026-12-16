@@ -5,6 +5,7 @@ import { WEIGHT } from '../figures/kit/drawing/scene';
 import { notes, sheet, text, titleBlock } from '../figures/kit/drawing/frame';
 import { layout, sizeKey, type Drawing } from './drawing';
 import type { Box, Measured, P } from './measure';
+import type { SheetOptions, SheetPlan } from './types';
 import { BREAK } from './window';
 
 /** A blueprint on an A3 sheet, for review and for the design system's stored copy: the view drawn
@@ -141,23 +142,33 @@ function tables(ctx: CanvasRenderingContext2D, m: Measured, d: Drawing, mm: numb
   grid(parts, [10, 40, 16, 20], 300);
 }
 
-/** The sheet for one measured view, as a PNG data URL. */
-export function blueprintSheet(m: Measured, theme: 'day' | 'night' = 'day', width = 2400): string {
+/** The sheet for one measured view: the PNG data URL, and where it put the drawing and the tables, for the
+ *  harness's foot check (R-PD-17). */
+export function blueprintSheet(
+  m: Measured,
+  theme: 'day' | 'night' = 'day',
+  opts: SheetOptions = {},
+  width = 2400,
+): { url: string; plan: SheetPlan } {
   const root = m.boxes[1];
   if (!root) throw new Error(`blueprint: ${m.spec.id} has no root at ${m.view.name}`);
   // The tables stand on the notes strip, at the foot of the sheet, so the drawing has all the room above
   // them. When the drawing at the smallest scale would not fit there, they follow it as before.
   const rows = Math.max(m.sizes.length, m.sizing.length) + 1;
   const foot = A3.h - A3.edge - A3.block - SHEET.gap - rows * SHEET.row;
-  const room = { w: AREA.w, h: Math.max(AREA.h, foot - SHEET.top - SHEET.label) };
-  let scale = SCALES[SCALES.length - 1] ?? 0.2;
-  let d = layout(m, PX_MM * scale, T);
-  for (const s of SCALES) {
-    const t = layout(m, PX_MM * s, T);
-    if (t.bounds.w <= room.w && t.bounds.h <= room.h) [scale, d] = [s, t];
-    if (t.bounds.w <= room.w && t.bounds.h <= room.h) break;
-  }
-  const atFoot = SHEET.top + d.bounds.h + SHEET.label <= foot;
+  // The largest scale that fits above the tables at the foot; when none does, the largest that fits the old
+  // drawing area, and the tables follow the drawing.
+  const fit = (room: { w: number; h: number }): [number, Drawing] | null => {
+    for (const s of SCALES) {
+      const t = layout(m, PX_MM * s, T);
+      if (t.bounds.w <= room.w && t.bounds.h <= room.h) return [s, t];
+    }
+    return null;
+  };
+  const smallest = SCALES[SCALES.length - 1] ?? 0.2;
+  const [scale, d] = fit({ w: AREA.w, h: foot - SHEET.top - SHEET.label }) ??
+    fit(AREA) ?? [smallest, layout(m, PX_MM * smallest, T)];
+  const atFoot = SHEET.top + d.bounds.h + SHEET.label <= foot && !opts.tablesUnder;
   const s = sheet(width);
   const { ctx, mm } = s;
   // With the tables at the foot, the drawing sits in the middle of the room above them.
@@ -169,7 +180,14 @@ export function blueprintSheet(m: Measured, theme: 'day' | 'night' = 'day', widt
   const below = o[1] + d.bounds.y + d.bounds.h + 6;
   text(ctx, view.toUpperCase(), (o[0] + (root.w * PX_MM * scale) / 2) * mm, below * mm, 3.5 * mm, 'center');
   ctx.lineWidth = WEIGHT.thin * mm;
-  tables(ctx, m, d, mm, atFoot ? foot : Math.min(below + 6, 200));
+  const tableTop = atFoot ? foot : Math.min(below + 6, 200);
+  tables(ctx, m, d, mm, tableTop);
+  const plan: SheetPlan = {
+    foot: A3.h - A3.edge - A3.block,
+    gap: SHEET.gap,
+    drawing: [o[1] + d.bounds.y, o[1] + d.bounds.y + d.bounds.h + SHEET.label],
+    tables: [tableTop, tableTop + rows * SHEET.row],
+  };
   const kind = m.spec.kind === 'component' ? 'Component blueprint' : 'Template blueprint';
   titleBlock(ctx, [
     [['Title', m.spec.title, 120], ['Document type', kind, 60]],
@@ -185,5 +203,5 @@ export function blueprintSheet(m: Measured, theme: 'day' | 'night' = 'day', widt
   // Drawn in the night palette like every figure, then put on the page's own paper or night, so the
   // stored sheet matches the page it is shown on in either theme.
   recolour(ctx, theme === 'day' ? 0 : 1);
-  return s.canvas.toDataURL('image/png');
+  return { url: s.canvas.toDataURL('image/png'), plan };
 }

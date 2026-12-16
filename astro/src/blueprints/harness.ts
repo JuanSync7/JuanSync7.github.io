@@ -2,7 +2,7 @@ import { BLUEPRINTS } from './index';
 import { measureIn, widths, type Measured } from './measure';
 import { inWindow } from './window';
 import { blueprintSheet } from './sheet';
-import type { Blueprint, View } from './types';
+import type { Blueprint, SheetOptions, SheetPlan, View } from './types';
 
 /** Measures every blueprint on its real page, for /lab/blueprints/check/ and the scripts that read
  *  it (`npm run blueprint:check`, `blueprint:selftest`, `blueprint -- <id> --store`). Each view's
@@ -49,14 +49,31 @@ async function measureView(host: HTMLElement, spec: Blueprint, view: View, css: 
 }
 
 /** Ways to break a spec or the code on purpose; the check must catch each (`?break=<name>`). */
-export const FIXTURES: Record<string, { spec?: (b: Record<string, Blueprint>) => void; css?: string }> = {
+export const FIXTURES: Record<
+  string,
+  { spec?: (b: Record<string, Blueprint>) => void; css?: string; sheet?: SheetOptions }
+> = {
   'a size set by the wrong token': { spec: (b) => void (b['paper-action']?.sizes[1] && (b['paper-action'].sizes[1].token = '--pa-padding-x')) }, // prettier-ignore
   'a part that fills marked hug': { spec: (b) => void (b['paper-action']?.parts[1] && (b['paper-action'].parts[1].sizing = 'hug')) }, // prettier-ignore
   'a slot that hugs marked fill': { spec: (b) => void (b['paper-action']?.parts[2] && (b['paper-action'].parts[2].sizing = 'fill')) }, // prettier-ignore
   'a literal that equals the token': { css: '.paper-action .pa-face { padding-left: 20px !important }' },
   'a template part that is not there': { spec: (b) => void (b['blog-post']?.parts[5] && (b['blog-post'].parts[5].selector = '.no-such-pane')) }, // prettier-ignore
   'a fixed column marked fill': { spec: (b) => void (b['blog-post']?.parts[5] && (b['blog-post'].parts[5].sizing = 'fill')) }, // prettier-ignore
+  'tables under the drawing while the foot has room': { sheet: { tablesUnder: true } },
 };
+
+/** R-PD-17 on one sheet: its tables stand at the foot unless the drawing would not fit above them there, and no
+ *  table overlaps the drawing. -> the problems, empty when the sheet keeps the rule. */
+export function footProblems(p: SheetPlan, tol = 0.5): string[] {
+  const out: string[] = [];
+  const tall = p.tables[1] - p.tables[0];
+  const atFoot = Math.abs(p.tables[1] - (p.foot - p.gap)) <= tol;
+  if (!atFoot && p.drawing[1] <= p.foot - p.gap - tall + tol)
+    out.push(`sheet: the tables end at ${p.tables[1].toFixed(1)} mm, under the drawing, while the foot (${(p.foot - p.gap).toFixed(1)} mm) has room for them (R-PD-17)`); // prettier-ignore
+  if (p.tables[0] < p.drawing[1] - tol && p.tables[1] > p.drawing[0] + tol)
+    out.push('sheet: a table overlaps the drawing (R-PD-17)');
+  return out;
+}
 
 export interface Result {
   id: string;
@@ -83,7 +100,9 @@ export async function run(
       const r: Result = { id: spec.id, view: view.name, problems: m.problems };
       if (opts.sheets && m.boxes[1]) {
         const w = inWindow(m);
-        [r.sheet, r.sheetNight] = [blueprintSheet(w, 'day'), blueprintSheet(w, 'night')];
+        const [day, night] = [blueprintSheet(w, 'day', fx?.sheet), blueprintSheet(w, 'night', fx?.sheet)];
+        [r.sheet, r.sheetNight] = [day.url, night.url];
+        r.problems.push(...footProblems(day.plan));
       }
       out.push(r);
     }
