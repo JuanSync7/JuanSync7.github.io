@@ -19,7 +19,13 @@ interface Props {
 const { spec } = Astro.props;
 const rows = ROWS.filter((r) => r.blueprint === spec.id);
 const first = rows.find((r) => r.measure === 'gap') ?? rows[0];
-const sheets = spec.views.map((v) => ({ name: v.name, href: `/blueprints/${spec.id}${v.name === 'desktop' ? '' : `-${v.name}`}.png` }));
+const sheets = spec.views.flatMap((v) => {
+  const stem = `/blueprints/${spec.id}${v.name === 'desktop' ? '' : `-${v.name}`}`;
+  return [
+    { name: v.name, href: `${stem}.png` },
+    { name: `${v.name} at night`, href: `${stem}-night.png` },
+  ];
+});
 ---
 
 <NightPage title={`${spec.title} · Blueprints · Lab · Juan Kok`} description={spec.summary}>

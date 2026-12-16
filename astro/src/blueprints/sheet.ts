@@ -1,4 +1,5 @@
 import { hexOf } from '../figures/kit/ink';
+import { recolour } from '../styles/theme/figure-filters';
 import { WEIGHT } from '../figures/kit/drawing/scene';
 import { notes, sheet, text, titleBlock } from '../figures/kit/drawing/frame';
 import { layout, sizeKey, type Drawing } from './drawing';
@@ -9,7 +10,8 @@ import { BREAK } from './window';
  *  from what rendered at a standard scale, parts outlined (slots dashed) and numbered, every
  *  length dimensioned, notes for lines, radii and the printed edge, the sizes table with each
  *  token's value against what rendered, the parts table and the ISO 7200 title block.
- *  Monochrome, lettered in ISO 3098. Paper millimetres throughout. */
+ *  Monochrome, lettered in ISO 3098. Paper millimetres throughout. One sheet per theme: drawn in the night
+ *  palette, then recoloured to the paper's day or night tokens (figure-filters' recolour). */
 
 const PX_MM = 25.4 / 96;
 const SCALES = [10, 5, 2, 1, 0.5, 0.25, 0.2];
@@ -136,7 +138,7 @@ function tables(ctx: CanvasRenderingContext2D, m: Measured, d: Drawing, mm: numb
 }
 
 /** The sheet for one measured view, as a PNG data URL. */
-export function blueprintSheet(m: Measured, width = 2400): string {
+export function blueprintSheet(m: Measured, theme: 'day' | 'night' = 'day', width = 2400): string {
   const root = m.boxes[1];
   if (!root) throw new Error(`blueprint: ${m.spec.id} has no root at ${m.view.name}`);
   let scale = SCALES[SCALES.length - 1] ?? 0.2;
@@ -168,5 +170,8 @@ export function blueprintSheet(m: Measured, width = 2400): string {
     'Slots dashed. Hug wraps its content, fill takes its parent’s room, fixed keeps its size.',
     `Code: ${m.spec.source.map((f) => f.split('/').pop()).join(', ')}.`,
   ]);
+  // Drawn in the night palette like every figure, then put on the page's own paper or night, so the
+  // stored sheet matches the page it is shown on in either theme.
+  recolour(ctx, theme === 'day' ? 0 : 1);
   return s.canvas.toDataURL('image/png');
 }

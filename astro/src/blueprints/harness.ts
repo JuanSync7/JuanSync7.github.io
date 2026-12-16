@@ -62,7 +62,9 @@ export interface Result {
   id: string;
   view: string;
   problems: string[];
+  /** The A3 sheet on the day paper, and on the night: a page shows the one for its theme. */
   sheet?: string;
+  sheetNight?: string;
 }
 
 export async function run(
@@ -79,7 +81,10 @@ export async function run(
     for (const view of spec.views) {
       const m = await measureView(host, spec, view, fx?.css ?? '');
       const r: Result = { id: spec.id, view: view.name, problems: m.problems };
-      if (opts.sheets && m.boxes[1]) r.sheet = blueprintSheet(inWindow(m));
+      if (opts.sheets && m.boxes[1]) {
+        const w = inWindow(m);
+        [r.sheet, r.sheetNight] = [blueprintSheet(w, 'day'), blueprintSheet(w, 'night')];
+      }
       out.push(r);
     }
   }

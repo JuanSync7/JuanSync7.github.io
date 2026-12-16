@@ -14,11 +14,11 @@
       "astro/scripts/library-art/kernel/render.py": "321026d12b66a9d93d013741e12a5a5a485fed35ea984799485306233215d5ee"
     },
     "blueprint": {
-      "astro/scripts/blueprints/run.mjs": "21138d011fa25ff2d36c1474aacf9b733f1db903315090fe8cfafcfc71f49543",
+      "astro/scripts/blueprints/run.mjs": "3c05842eabf2031fad93ee34763a200955f398d044d3564014ac44b51012092f",
       "astro/src/blueprints/catalogue.ts": "78ecf2bb251adbcdfee304e232cb2c8eaff8041ede84d6c33c8699c791f20623",
       "astro/src/blueprints/dom.ts": "116e56a6656b749602f6d08bbf11e2378ee62bf99fc1b230e8e5cdf4952f98d9",
       "astro/src/blueprints/drawing.ts": "7241fa46a7d3ce25ea86a12bd63af2c1e5e6dd2f5bf92176ac3b5c5d2ebbef5d",
-      "astro/src/blueprints/harness.ts": "1741cf69f8f51716de5d72fda4dc07eaef60effd47a07ed39ddada22575e78f5",
+      "astro/src/blueprints/harness.ts": "39050cd3aed4ea6237417e41f9c31f1ffa2d4ac846cde64e11ad23d318d7c0eb",
       "astro/src/blueprints/measure.ts": "1c66d2fbb003efa714ffee86af639afbfba5efce2e2e32b99cc22d72c59a55e4",
       "astro/src/blueprints/overlay.ts": "c7747422326ee3abd26b50b729db3479a3452932100fd2f61348f91921ddf5bc",
       "astro/src/blueprints/sizing.ts": "10d1b76293d56a3d95fe14b6c24de5dad76c7ee2c6ed11af172dcb90f6f91980",
