@@ -15,6 +15,7 @@ import { cardCatalogue, chainedLog } from './parts/library.ts';
 import { xrayScanner } from './parts/security.ts';
 import { bellBoard } from './parts/signals.ts';
 import { sewingFrame } from './parts/binding.ts';
+import { leverFrame, semaphoreSignal } from './parts/railway.ts';
 import { boundaryFence, laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
@@ -81,6 +82,8 @@ export const PARTS: readonly Part[] = [
   gloveBox,
   pageForme,
   sewingFrame,
+  leverFrame,
+  semaphoreSignal,
   stampPress,
   diagramBoard,
   citationBoard,

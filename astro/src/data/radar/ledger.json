@@ -3256,6 +3256,174 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-16",
+      "focus": "platform plumbing",
+      "main": "2026-12-16-claix-core",
+      "search": "2026-12-16-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 815,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 22,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "claix-dev/claix-core",
+          "url": "https://github.com/claix-dev/claix-core",
+          "what": "A self-hosted server an agent asks before it runs a SQL write. It parses the statement, reads the rows it would touch, judges them against rules kept as files with no model call, and can write the undo script before the write runs.",
+          "language": "TypeScript",
+          "license": "Apache-2.0",
+          "stars": 3,
+          "lastActivity": "2026-12-14",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "The profile names guardrails and prefers deterministic kernels and checks over prompts. The check here is a parser, a read and one query, and any doubt ends in a denial.",
+          "verdict": "study",
+          "caution": "The open core of a hosted product, under two weeks old, with 24 commits by two authors and 3 stars. The guard is asked and never runs the write, so a caller that skips the check is not stopped, and rows can change between the check and the write. Undo scripts for schema changes cover one database engine only. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "soulsteads/soulsteads-agent-gateway",
+          "url": "https://github.com/soulsteads/soulsteads-agent-gateway",
+          "what": "A self-hosted gateway that lets a network-isolated agent use an outside service only through named operations an owner granted, each set to deny, human approval or automatic, while the provider key stays on the gateway.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 4,
+          "lastActivity": "2026-12-11",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "The profile names gateways, guardrails and budgets. This gives an agent a short-lived key scoped to operations, daily budgets and two approvers for sensitive calls, and lists the command that repeats each release check.",
+          "verdict": "study",
+          "caution": "Fifteen commits by two authors and no release. It can hold passwords and session cookies and fill website sign-in forms on the gateway side, which needs care before any use. The isolation rests on network rules the operator sets outside it.",
+          "featured": false
+        },
+        {
+          "repo": "aws-samples/sample-network-guardrails",
+          "url": "https://github.com/aws-samples/sample-network-guardrails",
+          "what": "Eight network rules for traffic that must never be possible, written as infrastructure code, each proven by deploying a correct network and a copy with one planted mistake and checking that only the broken one is flagged.",
+          "language": "TypeScript",
+          "license": "MIT-0",
+          "stars": 3,
+          "lastActivity": "2026-12-10",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "The profile names cloud platform plumbing and prefers checks over prompts. A rule shown to fire on a planted mistake and stay quiet on a correct network is a check that has itself been tested.",
+          "verdict": "study",
+          "caution": "A vendor sample that says it is not for production. It needs a disposable cloud account and costs a few dollars a run by its own figure. The analyzer it relies on covers one account and region and does not read firewall rules.",
+          "featured": false
+        },
+        {
+          "repo": "withsay-ai/withsay",
+          "url": "https://github.com/withsay-ai/withsay",
+          "what": "A command-line tool and client libraries that check what an agent says it did, such as pushed or tests pass, against git, the file system, its tool calls and a re-run, and print a signed receipt with a verdict and an exit code.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 104,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names harnesses and reviewer agents and prefers checks over prompts. A claim checked against the repository, with exit 2 when it is contradicted, is that preference applied to an agent's report.",
+          "verdict": "watch",
+          "caution": "545 commits in five days, 511 of them under one name, and 104 stars with no forks. It installs hooks into an agent harness, and every skill or plugin needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ashanpicture-hue/narrowband",
+          "url": "https://github.com/ashanpicture-hue/narrowband",
+          "what": "A stdio proxy placed in front of an MCP server that trims tool descriptions and schemas and caps oversized tool results, to cut the tokens spent on tool definitions each turn.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 34,
+          "lastActivity": "2026-12-15",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names MCP servers and low upkeep. It is a drop-in wrapper with no network calls that keeps required keys, types and constraint sentences.",
+          "verdict": "watch",
+          "caution": "The savings in its README are marked as example output, and the benchmark results file in the repository records no tools measured. Trimming a tool description changes what the model is told, and its wrap command rewrites the agent configuration file. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "proofofian/agent-budget-conformance",
+          "url": "https://github.com/proofofian/agent-budget-conformance",
+          "what": "A dependency-free test suite of thirteen scenarios that checks whether an agent wallet's spending limits hold when pushed, comparing what a reference check expects with what the wallet did.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-08",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names budgets. The method, a reference verdict per attempt and a scorecard of what was let through, carries over to any budget gate.",
+          "verdict": "watch",
+          "caution": "It tests payment wallets on a cryptocurrency network, which is outside the profile, and its live adapters need a local test network. Nine commits by one author.",
+          "featured": false
+        },
+        {
+          "repo": "aymendn/gw",
+          "url": "https://github.com/aymendn/gw",
+          "what": "A local gateway between coding agents and MCP servers that shows each agent five small tools, loads an app's tools on demand, keeps write tools hidden until allowed and asks for approval in a system dialog.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 25,
+          "lastActivity": "2026-12-12",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names MCP servers and progressive disclosure, and loading tool schemas only when needed is that idea applied to tools.",
+          "verdict": "watch",
+          "caution": "It stores API keys and tokens in a plain file readable by any process of the user, by its own account, and installs through a script piped to a shell. Its token figures are its own. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "amodelaweb/composer",
+          "url": "https://github.com/amodelaweb/composer",
+          "what": "One MCP server in front of many, where the agent writes a short script against typed tool interfaces and the host runs it in a sandbox with pinned tool definitions, risk classes and approval rules on every call.",
+          "language": "Rust",
+          "license": "none",
+          "stars": 3,
+          "lastActivity": "2026-12-16",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names MCP servers and one agent with many playbooks. Saved scripts that run by name, with approvals on writes, sit close to that shape.",
+          "verdict": "watch",
+          "caution": "No licence file, so no right to use it is granted. 47 commits in two days by one author. It runs model-written code on the host, inside an operating-system sandbox it can be told to switch off.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -3770,6 +3938,30 @@
       "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
       "verdict": "study",
       "firstSeen": "2026-12-15"
+    },
+    {
+      "repo": "claix-dev/claix-core",
+      "url": "https://github.com/claix-dev/claix-core",
+      "what": "A self-hosted server an agent asks before it runs a SQL write. It parses the statement, reads the rows it would touch, judges them against rules kept as files with no model call, and can write the undo script before the write runs.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "repo": "soulsteads/soulsteads-agent-gateway",
+      "url": "https://github.com/soulsteads/soulsteads-agent-gateway",
+      "what": "A self-hosted gateway that lets a network-isolated agent use an outside service only through named operations an owner granted, each set to deny, human approval or automatic, while the provider key stays on the gateway.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "repo": "aws-samples/sample-network-guardrails",
+      "url": "https://github.com/aws-samples/sample-network-guardrails",
+      "what": "Eight network rules for traffic that must never be possible, written as infrastructure code, each proven by deploying a correct network and a copy with one planted mistake and checking that only the broken one is flagged.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-16"
     }
   ],
   "seen": [
@@ -4352,6 +4544,38 @@
     {
       "repo": "Serin-srk/adaptive-chunking-lab",
       "day": "2026-12-15"
+    },
+    {
+      "repo": "claix-dev/claix-core",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "soulsteads/soulsteads-agent-gateway",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "aws-samples/sample-network-guardrails",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "withsay-ai/withsay",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "ashanpicture-hue/narrowband",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "proofofian/agent-budget-conformance",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "aymendn/gw",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "amodelaweb/composer",
+      "day": "2026-12-16"
     }
   ],
   "featured": [
@@ -4459,6 +4683,11 @@
       "repo": "Heni-Loukil/quire",
       "day": "2026-12-15",
       "id": "2026-12-15-quire"
+    },
+    {
+      "repo": "claix-dev/claix-core",
+      "day": "2026-12-16",
+      "id": "2026-12-16-claix-core"
     }
   ]
 }
