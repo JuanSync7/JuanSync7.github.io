@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-09",
+  "tag": "Security",
+  "title": "A hidden game log hides cards only if the host never sends them.",
+  "why": "A card game added a house rule that hides the play-by-play so players cannot count cards. Hiding it on screen would not do that, so the host strips the hidden entries before sending, and no card reaches a player's browser.",
+  "problem": "In a browser card game, the table can choose to hide the log of every card played, because a full log lets players count cards. The quick way is to keep sending the log and not draw it.",
+  "cause": "Anything the host sends to a browser can be read there, through the developer tools, a network trace or a small script. A log that is sent but not shown is hidden only from the honest players. The player the rule is meant to stop is the one most likely to look.",
+  "steps": [
+    "Decide on the host, the one place that runs the table, which data each player may know under each setting.",
+    "Strip what they may not know before the message leaves the host, including any running total a player could add back up.",
+    "Check a real message on the network, not the page, to see what arrives."
+  ],
+  "solution": "With the log hidden, the host removes the hidden entries from what it sends, so the cards never reach a player's browser.",
+  "verification": "The source reports the host stripping the hidden log. A check of the messages on the wire is the expected test, and the source does not quote one.",
+  "limitations": "This protects what the host holds back from the other players. Here the host is one player's own browser, which holds every card, so that player could still read them. Only a server that holds the rules would close that gap. No rule stops a player remembering what was shown.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "games",
+    "frontend"
+  ]
+}

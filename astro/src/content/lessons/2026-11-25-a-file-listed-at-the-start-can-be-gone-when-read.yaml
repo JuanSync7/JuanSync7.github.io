@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-25",
+  "tag": "Ops",
+  "title": "A file listed at the start of a run can be gone when you read it.",
+  "why": "A nightly job listed documents, then read them one by one. When one vanished in between, the not-found error stopped the whole night. Log it as gone, keep its last reading, and let other errors still stop the run.",
+  "problem": "A nightly job listed design documents across several repositories, then read and summarised each one. One night another session switched a repository's branch while the job ran. A listed document was gone when its turn came, the not-found error escaped the worker pool, and that night's summaries were neither rendered nor pushed.",
+  "cause": "Listing and reading are two moments, and anything outside the job can change the files in between, so a missing file is an expected event. The first fix, leaving the file out, had a second problem. Pages were rebuilt only from that run's reading, so a document skipped for one night would lose its page.",
+  "steps": [
+    "Catch only the not-found error on read, log the file as gone, and do not count it as a failure.",
+    "Keep the file's reading from the last good run, so its page survives. Leave out a file never read before.",
+    "Let every other read error, such as a permission error, still stop the run.",
+    "Test a file deleted after listing, and one gone mid-run that keeps its last reading."
+  ],
+  "solution": "Expect files to change under a long run, and fall back to the last good state.",
+  "verification": "The source names tests for a document deleted after discovery that is reported gone without a failure, and one gone mid-run that keeps its last reading.",
+  "limitations": "Keeping the last reading shows stale content until the file comes back. A file deleted for good keeps its page until something else removes it.",
+  "category": "systems-and-operations",
+  "tags": [
+    "error-handling",
+    "ops"
+  ]
+}

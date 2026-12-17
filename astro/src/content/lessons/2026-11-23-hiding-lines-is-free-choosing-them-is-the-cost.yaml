@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-23",
+  "tag": "Rendering",
+  "title": "In a line drawing, hiding lines is cheap. Choosing them is the cost.",
+  "why": "A simple drawing painted back to front loaded at once while a 3D drawing took 360 ms, so the cheap painter looked like the fix. The time went on choosing which edges to draw, and for a fixed view that can be done once at build time.",
+  "problem": "On one site a simple drawing of a safe appeared at once, while a 3D line drawing took about 360 ms to build in the browser. The tempting fix was to draw everything the safe's way, painting opaque shapes back to front.",
+  "cause": "The 3D drawings already hid lines cheaply. The graphics card keeps a depth for every pixel and each part is filled with the paper colour, so hidden edges vanish for almost nothing. The cost was choosing which edges to draw at all. A round flask is hundreds of small faces, and the drawing keeps only its outline from this angle and its real corners. The safe was fast because it was a few simple shapes with one hand-written shortcut.",
+  "steps": [
+    "Profile which stage takes the time before changing how hidden parts are removed.",
+    "If the edge choice depends only on the geometry and a fixed view, make it once at build time and ship the chosen lines.",
+    "Keep the live depth test for hiding. It costs almost nothing."
+  ],
+  "solution": "Move the edge choice, not the hiding, out of the browser.",
+  "verification": "The source reports the heavy drawing shipping its baked lines, about 100 KB gzipped, and the page rebuilding the rest in about 40 ms, instead of 360 ms in the browser.",
+  "limitations": "This holds for a fixed camera. A view the reader can turn changes the outline, so its edges have to be chosen live or per view.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "frontend"
+  ]
+}

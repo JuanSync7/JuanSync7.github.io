@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-17",
+  "tag": "Performance",
+  "title": "Narrow to the lines you need before the slow pass, not after.",
+  "why": "A pre-push check spent 55 minutes running a pattern over the whole repository, and only then kept the few thousand lines a commit held. Filter first, then run the costly steps.",
+  "problem": "A privacy scanner has a mode that checks only what local commits add, run before a push. After a settings change marked every line as unread, a branch of about 3,400 committed lines spent 55 minutes at full CPU before any model call.",
+  "cause": "The mode ran two checks over every unread line, then narrowed the result to the committed lines. One check matched a long alternation of names against each line. With everything unread, that was more than half a million lines through a slow pattern to answer a question about a few thousand.",
+  "steps": [
+    "Take a stack dump of the slow run to see where the time goes. Here it was the pattern check.",
+    "Move the filter to the front, so the unread lines are cut to the committed ones before either check runs.",
+    "Check that the final step still receives the same set of lines as before.",
+    "Decide which way a skipped line fails. Here an unchecked line stays unread, so its file stays held, which is the safe direction."
+  ],
+  "solution": "Apply the cheap filter that sets the scope first, then do the expensive work on what is left.",
+  "verification": "The source reports tests on what each step receives in both modes, and a measurement: 78.9 s for a sample of 20,000 of 553,993 unread lines, about 36 minutes extrapolated, against no measurable time for a checkout with no unpushed commit.",
+  "limitations": "This fixes one mode. The full scan still walks every line, and a change that marks every line unread still needs a plan for the re-read.",
+  "category": "software-engineering",
+  "tags": [
+    "performance",
+    "measurement",
+    "python"
+  ]
+}

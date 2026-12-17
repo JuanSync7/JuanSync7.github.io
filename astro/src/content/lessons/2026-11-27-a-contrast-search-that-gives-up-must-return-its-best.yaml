@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-27",
+  "tag": "Accessibility",
+  "title": "A contrast search that gives up must return its best try.",
+  "why": "A palette tool walked a text colour's lightness towards a contrast target, and on a mid-grey ground it gave up and suggested text at 1.01:1. When the target is out of reach, return the strongest end, and sweep every input in a test.",
+  "problem": "A palette tool suggests a text colour for a given ground by walking its lightness until body text reaches a contrast target, 9:1 by default. On a mid-grey ground it suggested text at 1.01:1, which is unreadable.",
+  "cause": "The walk starts at the ground's own lightness. From a mid-grey ground, neither darker nor lighter text may reach a high target, so the walk gave up and returned a colour almost the same as the ground.",
+  "steps": [
+    "Walk towards the side, darker or lighter, that can reach the target.",
+    "When neither can, return the end with the most contrast, not the last step.",
+    "Sweep the inputs in a self-test. Here that was 24 hues, 5 colour harmonies and both themes, 2,160 pairs, checking the contrast of every suggestion."
+  ],
+  "solution": "A search that cannot meet its target still returns the best it found, and a sweep proves no input falls through.",
+  "verification": "The source reports the sweep finding the 1.01:1 case before any page showed it, and the self-test running in the site's check.",
+  "limitations": "On a mid-grey ground even the best text may fall short of the target. The tool can only return the best and show the real ratio.",
+  "category": "frontend-and-design",
+  "tags": [
+    "accessibility",
+    "testing",
+    "design"
+  ]
+}

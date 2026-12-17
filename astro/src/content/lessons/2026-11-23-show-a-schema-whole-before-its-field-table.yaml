@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "tag": "Docs",
+  "title": "Show a schema whole before its field table.",
+  "why": "A page that listed each data format as a table of fields did not show the actual schema. Lead with a skeleton, one line per field, then the table.",
+  "problem": "A page listed each data format as a table of fields, giving each field's type, whether it was required and its allowed values. Reading it, I could not see the actual schema.",
+  "cause": "A table splits a format into rows, so the reader has to put the shape back together. A schema is read whole, to see which fields sit together, which are optional and what values each can take.",
+  "steps": [
+    "Lead each format with a skeleton: a comment naming the format and its version, then one `field: values` line per field.",
+    "Mark an optional field with a trailing `?`, and cut a long closed list after a few values with an ellipsis.",
+    "Put the full table under the skeleton for the detail.",
+    "Generate the skeleton where the format is defined, so the page that shows it never works one out on its own."
+  ],
+  "solution": "Shape first, detail second.",
+  "verification": "The source records tests that print every format with its skeleton and cut a long list, and an export for the public page that prints nothing when the index check fails.",
+  "limitations": "A skeleton suits flat or shallow formats. A deeply nested schema needs folding or a tree, and the table still carries the types.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "docs",
+    "contracts"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-08",
+  "tag": "Testing",
+  "title": "When someone doubts the shuffle, measure it and prove the test can fail.",
+  "why": "A player doubted a card game's reshuffle. A simulation showed the logic was already right, and a count over 26,000 shuffles showed it was fair, with a test that also catches two well-known broken shuffles.",
+  "problem": "In a browser card game, a player asked whether the reshuffle was really random. The obvious move was to rewrite it.",
+  "cause": "Nothing was wrong with the logic. A long simulated round showed the reshuffle took back every cleared card and the rest of the pile. The cards it left out were still in a hand or on the table, and taking those back would have changed the players' totals. Reading the code could only say the shuffle had the right shape. Fairness needed a number.",
+  "steps": [
+    "Before changing a rule someone doubts, simulate it and see what it does.",
+    "Shuffle one deck many times with the real random source and count where each card lands.",
+    "Compare that table with an even spread using a chi-square statistic and a fixed limit.",
+    "Run the same test on a naive swap shuffle and on a sort with a random comparator, and check that both fail.",
+    "Keep the test, and show the reshuffle on screen so a player can see it happen."
+  ],
+  "solution": "The logic stayed. The reshuffle got a visible riffle and a log line, and the fairness test joined the game's self-tests.",
+  "verification": "The source reports the real shuffle at 2602 against a mean of 2601, the naive swap at 20918 and the random sort at 37726, so the test tells them apart clearly.",
+  "limitations": "A count of positions finds bias in where cards land. It does not prove the random source is unpredictable, which needs a secure source.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "games",
+    "measurement"
+  ]
+}

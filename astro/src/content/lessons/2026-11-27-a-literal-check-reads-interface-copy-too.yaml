@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-27",
+  "tag": "Lint",
+  "title": "A check for hard-coded sizes also reads the words on screen.",
+  "why": "A check that bans pixel literals in components failed a new component whose help text said '24px'. Write sizes in interface copy as words, and change the copy, not the rule.",
+  "problem": "A site bans colour, gradient and pixel literals in its component files, and a ratchet check counts them per file. A new file starts at zero. A new palette component failed it, though the literals it counted were in its help text.",
+  "cause": "Its help text said '24px' and '18.7px' to explain a type size. The ratchet reads the whole text of each component file, prose included, so words meant for the screen counted as literals.",
+  "steps": [
+    "Write sizes in interface copy as words or as the token's name, not as a literal.",
+    "Keep colour maths and generated values in plain library files outside the components, where values are data rather than styling.",
+    "Change the copy, not the rule."
+  ],
+  "solution": "When a literal check fires on copy, change the copy.",
+  "verification": "The source reports the check failing on the help text and passing once the copy changed.",
+  "limitations": "Moving values into library files is fair only for data, such as colours computed from a reader's input. Moving fixed styling there to dodge the check defeats it.",
+  "category": "frontend-and-design",
+  "tags": [
+    "lint",
+    "design",
+    "css"
+  ]
+}

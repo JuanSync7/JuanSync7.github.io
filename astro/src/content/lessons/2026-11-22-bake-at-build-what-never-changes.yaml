@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Performance",
+  "title": "Bake at build what never changes, and build the rest one at a time.",
+  "why": "Landing on a page with ten figures ran one 1.5 s task. Baking the fixed geometry at build and building figures one at a time turned it into tasks of 50 to 300 ms.",
+  "problem": "Landing on my site's home page at its work section ran one long task of about 1.5 s, because ten figures built in one go. Six were 3D line scenes that worked out their hidden lines and ran their clash and cable checks on every visit.",
+  "cause": "Work whose answer never changes ran in every visitor's browser. A scene's geometry, and the checks on it, give the same result each time. Building every figure in one go also made one long task, which blocks taps, scrolling and anything painted on the main thread.",
+  "steps": [
+    "Split the drawing step in two: a bake that works out the lines as plain numbers, and a cheap draw that renders them.",
+    "Run the bake and its checks at the site's build, and ship the numbers.",
+    "Build a page's figures one at a time, the one nearest the middle of the window first, with a painted frame between builds."
+  ],
+  "solution": "Move fixed work to the build, and break the rest into small tasks.",
+  "verification": "The source reports the 1.5 s task becoming tasks of 50 to 300 ms, and about 0.45 s of main-thread work per visit becoming 116 KB of numbers, gzipped, fetched once.",
+  "limitations": "Only fixed geometry can be baked. Hidden lines that change as parts move are still worked out live. Two figures on another page still block for about 1 s each, and the numbers come from a headless machine with no GPU.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "build",
+    "frontend"
+  ]
+}

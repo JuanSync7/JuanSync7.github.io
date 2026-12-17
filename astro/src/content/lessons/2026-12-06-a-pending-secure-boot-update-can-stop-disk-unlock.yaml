@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "tag": "Linux",
+  "title": "A pending Secure Boot update can stop disk unlock at the next reboot.",
+  "why": "A pending update to the Secure Boot revocation list would change the state the TPM disk unlock was bound to. The next reboot would stop at a passphrase prompt on a machine used remotely.",
+  "problem": "A machine's disk unlocks itself at boot through the TPM, so it can restart with nobody at the console. A firmware update to the Secure Boot revocation list, the dbx, was pending. Nothing warned about it, and another tool's health check happened to find it.",
+  "cause": "TPM unlock can be bound to measurements of the boot state. Binding to PCR 7 ties it to the Secure Boot settings, and a dbx update changes them. After the reboot the measurement no longer matches, the TPM keeps the key, and boot waits for a passphrase that nobody remote can type.",
+  "steps": [
+    "List what your disk unlock is bound to, for example which PCRs.",
+    "Before any reboot, check for pending firmware or Secure Boot changes that touch those values.",
+    "Plan such a reboot with someone at the console, or with another way to enter the passphrase.",
+    "Afterwards, enrol the unlock again against the new state."
+  ],
+  "solution": "The machine tool is to get a check for this case, and the reboot is planned with the owner present.",
+  "verification": "The source reports the pending update was found by a health triage. The new check is planned, not built.",
+  "limitations": "Unlock bound to other PCRs, or protected with a PIN, behaves differently. The PCR 7 mechanism is general TPM behaviour, not something measured here.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "linux",
+    "ops"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-19",
+  "tag": "Security",
+  "title": "Two paths can name one file, so compare what is on disk.",
+  "why": "A guard compared paths to stop a page vouching for itself, so a hard-linked copy under another name could clear it. Compare device and inode numbers instead.",
+  "problem": "A leak check sets aside text that belongs to a published piece. The piece's source file is passed in, and its lines are not counted as hidden. The check refuses a file that is both the page being checked and its own published source. A review found that a hard link to the page, under another path, could be named as the published source and clear the page.",
+  "cause": "The guard compared path strings. A hard link is a second name for the same file: same bytes, same inode, different path. Comparing paths sees two files where the filesystem has one.",
+  "steps": [
+    "Stat each file and compare the pair of device and inode numbers, which is what makes two names one file.",
+    "Compare the files themselves, not the strings you were given.",
+    "Add a test that makes a hard link and a symlink and names each on both sides."
+  ],
+  "solution": "When a rule says two files must be different, ask the filesystem, not the path.",
+  "verification": "The source reports the guard now compares device and inode, with a test for the hard-linked copy beside the existing symlink test.",
+  "limitations": "Device and inode say two names are one file on one machine, while it exists. They say nothing about two different files with the same content, which a hash comparison would catch.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "linux",
+    "validation"
+  ]
+}

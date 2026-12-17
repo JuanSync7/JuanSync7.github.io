@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Privacy",
+  "title": "A check over a diff should not judge what the diff removes.",
+  "why": "A privacy check over a branch's commits judged every path, removals included, so it refused exactly the branches that took a listed name out. A removal adds no text, so judge what is added.",
+  "problem": "Before a branch lands, a check reads every file version its commits carry and refuses one whose path or text holds a name on a confidential list. It refused the branches meant to fix that: a file renamed to its label, or deleted, was reported as holding the listed name.",
+  "cause": "The check judged the path of every entry in the diff, a removal's too. A removal carries no new text. The path it removes was either added earlier in the same range, where that add is judged, or is already on the base and so already published. Judging it again blocks the clean-up and protects nothing.",
+  "steps": [
+    "Skip removed entries when judging content. In `git diff --raw`, a removed side shows as an all-zero mode.",
+    "Still count a removal as a changed path, so a branch that only removes is not reported as empty.",
+    "Add a test that a name added and removed inside the branch is still found by its add."
+  ],
+  "solution": "Judge additions. Let removals through.",
+  "verification": "The source reports the new test failing on the old code and passing with the fix, and the module's tests passing on two Python versions.",
+  "limitations": "This is about checking content. A check that guards who may delete what still needs to look at removals.",
+  "category": "security-and-networking",
+  "tags": [
+    "privacy",
+    "git",
+    "testing"
+  ]
+}

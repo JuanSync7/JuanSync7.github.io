@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-22",
+  "tag": "Frontend",
+  "title": "Made beforehand is fine. A second art system is not.",
+  "why": "Art too heavy to draw live was baked as images, which looked like a break from 'every drawing is a figure'. The risk was never baking. It was a second system with its own colours, checks and image paths.",
+  "problem": "My site has a rule that every drawing is a figure: drawn live, coloured from the design tokens and checked by one audit. The library's pen-and-wash wall and desk were too heavy to draw live, so they were baked as images. That looked like an exception to the rule.",
+  "cause": "Being made ahead of time was never the problem. A loose pile of images is. They can drift into their own palette, their own checks and image paths written straight into pages, and nothing notices when the site's colours change.",
+  "steps": [
+    "Have the baking code read every colour from the site's token file, with no colour written in the code.",
+    "Have it write a manifest for each plate: its sources, the tokens used with their digest, and anchors that say where things stand on it.",
+    "Show a plate only through one component, by id, never by an image path.",
+    "Run the same audit on plates as on live figures, and fail a plate whose tokens changed after it was baked."
+  ],
+  "solution": "Keep one system with two ways to draw, live or baked, as a site keeps one styling system.",
+  "verification": "The source reports that moving the baking code onto the tokens re-baked byte-identical images, which showed the palette had not changed. One system also lets a live part, such as a candle flame, sit on a baked plate, placed by its anchors.",
+  "limitations": "A plate is still baked again by hand when a token it uses changes. The audit only says it is stale.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "art",
+    "maintainability"
+  ]
+}

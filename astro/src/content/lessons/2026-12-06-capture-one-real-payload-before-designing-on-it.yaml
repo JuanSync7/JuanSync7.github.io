@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-06",
+  "tag": "Tooling",
+  "title": "Capture one real payload before you design on it.",
+  "why": "A status line built from the documented fields of Claude Code's JSON showed 37% for a one-million-token window holding 149 thousand. The field counts to the auto-compact point. One saved payload showed it.",
+  "problem": "A status line for Claude Code showed how full the context was, from the JSON the tool passes to it. It read 37% on a window of one million tokens that held 149 thousand, which looked wrong.",
+  "cause": "The field context_window.used_percentage counts toward the point where the tool compacts the conversation, about 403 thousand tokens here, not toward the window's end. 149 of 403 is 37%. The design had been built on what the fields were said to mean, without one real instance to check against.",
+  "steps": [
+    "Before designing on an input another tool sends, save one real instance of it.",
+    "Read every field, including the ones you did not plan to use.",
+    "Check each number you show against values you can work out yourself.",
+    "Label what a number counts toward when it could be read two ways."
+  ],
+  "solution": "The line keeps the reading counted to auto-compact, which the owner liked, and now shows the point it counts to. The saved payload also showed useful fields that were not in use.",
+  "verification": "The source reports the saved payload confirmed the meaning, and the owner chose the labelled form.",
+  "limitations": "Payloads change between versions, so a saved sample needs refreshing when the tool updates.",
+  "category": "software-engineering",
+  "tags": [
+    "interfaces",
+    "tooling"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-16",
+  "tag": "Linux",
+  "title": "Compare paths after resolving both sides, or cron's home will not match yours.",
+  "why": "A test passed in every shell and failed only in the nightly cron job. Cron's HOME was a symlink to the home a login shell shows, and one side of a path comparison was resolved while the other was not.",
+  "problem": "A test checked that the interpreter a gate used lived inside the project's environment, by checking that one path started with the other. It passed by hand and failed in the nightly run.",
+  "cause": "Cron takes HOME from the password file, and on that machine the password file's home was a symlink to the folder a login shell reports. The config code expanded ~ and then resolved it to its real path. The test expanded ~ with the literal HOME and did not resolve it. In a login shell both came out the same, so the bug was invisible. Under cron one side had the link and the other its target, and the prefix check failed.",
+  "steps": [
+    "Resolve both paths with the same function before comparing them.",
+    "Resolve only the part you mean to compare. Here only the folder was resolved, because a virtual environment's bin/python3 is itself a symlink out of the environment.",
+    "Add a test that reaches HOME through a symlink, so the cron case runs everywhere.",
+    "When something fails only under cron, compare its environment with your shell's first, HOME and PATH most of all."
+  ],
+  "solution": "Both sides are now compared resolved, and a test runs the check with a symlinked HOME.",
+  "verification": "The source reports the nightly failure and the new test with HOME through a symlink.",
+  "limitations": "Resolving changes the meaning when the link itself is the point, as with the interpreter here. Decide for each comparison whether you mean the name or what it points to.",
+  "category": "systems-and-operations",
+  "tags": [
+    "linux",
+    "testing",
+    "configuration"
+  ]
+}

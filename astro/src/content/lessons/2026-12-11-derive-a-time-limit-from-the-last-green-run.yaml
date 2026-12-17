@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "CI",
+  "title": "Derive a time limit from the last green run, with a floor above the slowest one you measured.",
+  "why": "A fixed 3,000-second limit on a test gate kept killing a healthy suite that had outgrown it. The limit is now twice the last green run, never below a floor taken from the slowest measured run plus headroom.",
+  "problem": "Before a change could land, a gate ran the whole test suite under one fixed limit. As the suite grew, its slowest run went from 2,863 s to 3,000 s, then over, and landings with no failing test were refused.",
+  "cause": "A fixed number fits one size of suite at one load, and raising it by hand, already done once, lasts only until the suite grows again. The limit still frees the landing lock when something hangs, so dropping it was no answer.",
+  "steps": [
+    "Record how long each green run took, in a file that belongs to that machine.",
+    "Set the next limit to a factor times that record, here two, rounded up.",
+    "Never let the limit fall below a floor set from the slowest green run you measured, with headroom, so a first run with no record is not killed.",
+    "If a run is killed at its limit, record that limit, marked as killed, not the time it ran. The next limit grows from it."
+  ],
+  "solution": "The gate's limit now follows the suite. The floor rose from 3,000 s to 4,500 s after a green run took 3,446 s.",
+  "verification": "The source reports the green 3,446 s run and the floor ruling, and warns that each measured row is one run on a loaded host, not a baseline.",
+  "limitations": "A limit that grows from killed runs doubles each time a real hang reaches it, so a separate per-test limit is what catches a hang early.",
+  "category": "software-engineering",
+  "tags": [
+    "ci",
+    "testing",
+    "measurement"
+  ]
+}

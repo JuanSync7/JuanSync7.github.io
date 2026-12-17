@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-06",
+  "tag": "Logging",
+  "title": "Write the log record right once, and make it pretty when it is read.",
+  "why": "Old scripts wrote one log line for machines and a second, prettier copy for people. Now each event is one logfmt record, sent to the journal, and a terminal renders that same record in colour when it is read.",
+  "problem": "Scripts wrote each event twice, a plain line for machines and a coloured copy for people. The two could drift, so grep, the system journal and a person at the terminal might each see something different.",
+  "cause": "Readability was added at write time, so it needed a second copy. Two copies of one fact age apart.",
+  "steps": [
+    "Write one record per event in one format, here logfmt with fields in a fixed order: time, level, app, section, the event's fields, then the message.",
+    "Send that record to the journal as it is.",
+    "Render it with colours only when it is read on a terminal. When output goes to a pipe, print it raw.",
+    "Keep themes as data, such as colours and icons, never as code in the renderer."
+  ],
+  "solution": "One record serves grep, the journal and a reader, and rendering never changes it.",
+  "verification": "The source reports a shared conformance fixture of 37 cases passes for the bash and Python loggers, and 17 planted faults are each caught.",
+  "limitations": "A human-friendly format at write time is fine for a script nobody parses. The gain comes when machines and people read the same logs.",
+  "category": "software-engineering",
+  "tags": [
+    "observability",
+    "shell"
+  ]
+}

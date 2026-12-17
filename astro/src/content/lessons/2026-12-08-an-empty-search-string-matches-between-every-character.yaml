@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "tag": "Code",
+  "title": "An empty search string matches between every character.",
+  "why": "An edit that replaced an empty target wrote the new code between every character of a file. Check that the target is present and not empty before any replace.",
+  "problem": "An agent edited a source file with a find-and-replace step and passed an empty string as the text to find. The file came back with the new block inserted between every pair of characters.",
+  "cause": "An empty string matches at every position in a text: before the first character, between each pair and after the last. In Python, for example, 'abc'.replace('', 'X') gives 'XaXbXcX'. So a replace whose target is empty does not fail. It edits everywhere, and nothing upstream had checked that the target held anything.",
+  "steps": [
+    "Before replacing, assert that the target is not empty.",
+    "Assert that the target occurs as many times as you expect. An edit meant for one place should find exactly one match.",
+    "Keep the original until the result has been checked.",
+    "If the damage is done, split the text on the inserted block and join the pieces. Because the block sits between every character, that gives back the original exactly."
+  ],
+  "solution": "Guard every replace with a non-empty target and the expected match count. Here the file was recovered by splitting on the inserted text.",
+  "verification": "The source reports the file recovered exactly by that split. The same mistake came back the next day, so the guard is the lesson, not a measured fix.",
+  "limitations": "Some edit tools already refuse an empty target or a target that matches more than once. Recovery by splitting works only if the inserted text never appeared in the original.",
+  "category": "software-engineering",
+  "tags": [
+    "code",
+    "agents",
+    "validation"
+  ]
+}

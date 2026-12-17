@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-07",
+  "tag": "Performance",
+  "title": "Narrow the candidates by a key they must share, then prove nothing changed.",
+  "why": "A matcher scored every item against every row, though a row with nothing in common always scored zero. Scoring only the rows that share a key gave the same answers about twenty times faster.",
+  "problem": "A report matched about ten thousand short observations against a registry of pages, scoring each note against every row to build a shortlist. The scoring alone took about 105 seconds.",
+  "cause": "The score only counted shared topics and domains. A row that shared none of them scored zero, so it could never reach the shortlist, and almost every row was like that. The work grew with notes times rows, while the answer depended only on the few rows that overlapped.",
+  "steps": [
+    "Check from the scoring rule that a row with no shared key can only score zero. If any part of the score can be earned without one, the narrowing is not exact.",
+    "Build a lookup from each folded key value to the rows that hold it, once per run.",
+    "Score each item only against the rows its keys point to.",
+    "Run the full scan and the narrowed scan over the real data and compare every result, not a sample."
+  ],
+  "solution": "Score only the rows that share a folded key with the item. The shortlist stays exact because the skipped rows could only have scored zero.",
+  "verification": "The source reports equal results from both scorings on all 10,003 real items and in a test, with the scoring time falling from 105.5 s to 5.2 s.",
+  "limitations": "This holds only while the score needs a shared key. If the score gains a part that rewards something else, such as text similarity, the narrowing starts dropping real candidates. Keep the equality check as a test so that change shows.",
+  "category": "software-engineering",
+  "tags": [
+    "performance",
+    "testing",
+    "data"
+  ]
+}

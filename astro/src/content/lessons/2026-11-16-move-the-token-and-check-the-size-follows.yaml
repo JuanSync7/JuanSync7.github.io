@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-16",
+  "tag": "Frontend",
+  "title": "A size that equals its token is not proof the token drives it.",
+  "why": "A layout check compared each measured size with its design token's value, so a hard-coded `20px` passed against a 20 px token. Change the token and require the size to follow.",
+  "problem": "I wanted every shared component's sizes tied to design tokens, the named values in the stylesheet, so a change asked for in a drawing lands on one line of code. The first check measured each part on the real page and compared it with its token's value. A literal `padding: 20px` passed against a 20 px token. A review caught it before the check was rolled out to fifteen blueprints of components and pages.",
+  "cause": "Equal numbers cannot show where a value came from. A literal that happens to match the token passes today, and breaks without a word the first time the token changes.",
+  "steps": [
+    "In the browser, set the token a fixed step larger, 8 px here.",
+    "Measure the part again. Its size must change with the token, or the check fails.",
+    "Put the token back before measuring the next size.",
+    "Keep a planted case, a literal that equals its token, to show the check still fails."
+  ],
+  "solution": "To prove a value is driven by its input, change the input and watch the output move.",
+  "verification": "The source reports the rule was adopted and held across fifteen blueprints, measured on the real page at 1280 and 390 px.",
+  "limitations": "It proves the token drives the size at the widths you measure. A size that follows the token only at some widths needs each of those widths measured.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "testing",
+    "css"
+  ]
+}

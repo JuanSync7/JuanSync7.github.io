@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "tag": "Testing",
+  "title": "A library's transform helper can be wrong for an off-centre box.",
+  "why": "Switching a clash check to oriented boxes gave false clashes on turned parts, because three.js's `OBB.applyMatrix4` moves the centre without turning it. Prove a precise check on planted cases before trusting it.",
+  "problem": "After a build-time clash check was fixed to test parts where they are drawn, it still used plain axis-aligned boxes, which were too strict for turned and round parts. It was made precise with oriented bounding boxes. At once it reported clashes on parts drawn in turned frames, parts that clearly did not touch.",
+  "cause": "To move an oriented box, the check called `OBB.applyMatrix4`. That helper turns the box's axes and adds the matrix's translation to its centre, but it does not turn the centre itself. A box centred on the origin comes out right. A box whose centre is off the origin, like most parts in a scene, ends up in the wrong place.",
+  "steps": [
+    "Carry the centre through the whole matrix, turn and move together.",
+    "Before trusting the check, plant cases with known answers: two boxes touching, one sunk in another, a turned part, an off-origin part, a moving one.",
+    "Keep those cases as a self-test that runs with the other checks."
+  ],
+  "solution": "A helper is right for the cases its authors had in mind. Test the check you built on the cases you need.",
+  "verification": "The source reports the false clashes gone once the centre went through the matrix, and a self-test of seven planted cases now runs in the site's check.",
+  "limitations": "This is about the three.js version used at the time. Read the helper's current code before you work around it.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "debugging",
+    "frontend"
+  ]
+}

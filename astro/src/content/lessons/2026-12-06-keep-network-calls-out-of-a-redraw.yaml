@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "tag": "Performance",
+  "title": "Keep network calls out of anything that redraws often.",
+  "why": "A status line redraws constantly, and its pull-request lookup goes over the network. Read the slow values from a cache and refresh that cache in a detached background job.",
+  "problem": "A terminal status line shows the branch's pull request and its check state. Looking that up calls the GitHub CLI over the network, which is slow, and the line redraws all the time.",
+  "cause": "Anything a redraw waits on is added to every redraw. A network call that takes a second makes the whole line, and the prompt around it, feel stuck.",
+  "steps": [
+    "Split the line into fast local reads and slow remote ones.",
+    "Read the slow values from a cache file.",
+    "When the cache is older than a set age, here two minutes, start a detached background job to refresh it, and show the old value meanwhile.",
+    "Keep the fast part cheap too. Here one jq call reads every field."
+  ],
+  "solution": "The redraw shows the last known answer and never waits on the network.",
+  "verification": "The source reports the whole line takes about 0.13 s.",
+  "limitations": "The value can be up to the cache age out of date. It is also worth making sure two redraws do not start two refreshes, which the source does not discuss.",
+  "category": "software-engineering",
+  "tags": [
+    "performance",
+    "caching",
+    "shell"
+  ]
+}

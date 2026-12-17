@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-27",
+  "tag": "Agents",
+  "title": "Start from the playbook that already does the work.",
+  "why": "An AI assistant drew its first rounds freehand although a written guide for isometric drawing, with its checks, already existed. Look for the existing playbook first, and name it in the brief.",
+  "problem": "The first rounds of a graphics card drawing were made freehand by an AI assistant, though a playbook for isometric drawing already existed: written steps, rules and checks for that kind of work. I had to name it before the card stood in true 2:1 isometric, and later ask again for the playbooks available.",
+  "cause": "Nothing in the request named the playbook, and the source does not record whether the assistant looked for one. A playbook holds the corrections someone already paid for, so starting without it repeats them.",
+  "steps": [
+    "Before making a new kind of thing, look for a playbook or code library that already does that kind of work.",
+    "Name the one you start from in the brief.",
+    "Go freehand only when none fits, and say so.",
+    "Fold new corrections back into that playbook, or start a new one if the craft is really different."
+  ],
+  "solution": "Reuse paid-for corrections first.",
+  "verification": "The source records the two prompts it took and the rule added to the agents' guide. Whether the next drawing takes fewer rounds is not yet measured.",
+  "limitations": "A playbook for a nearby craft can mislead. A flat, front-on scene with a wash is a different craft from a 3D object shaded by hatching alone, and that one got its own playbook.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "process"
+  ]
+}

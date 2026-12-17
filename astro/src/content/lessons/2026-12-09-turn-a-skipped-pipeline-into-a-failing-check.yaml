@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-09",
+  "tag": "Frontend",
+  "title": "When a drawing skipped its pipeline, make skipping it fail the build.",
+  "why": "A game's drawing used the right pen but its own bake, so none of the checks that make such drawings look finished ever ran. A guard now fails the build for any drawing baked outside the shared pipeline.",
+  "problem": "A browser game's table, a small power station, looked less finished than a showcase drawing in the same line style, and nobody could say why. It was drawn with the same pen, but baked by its own code.",
+  "cause": "The shared pipeline does more than draw. It removes hidden lines at a fine tolerance and fails on sunk parts, floating parts, stray cables and lines that show through. It also starts from a list of parts and ends with a sheet someone reads. The game's own bake had a coarser cull and only a clash check, so pipes floated with nothing under them and no check said so.",
+  "steps": [
+    "Move the drawing onto the shared pipeline for every setting it is drawn at.",
+    "Fix what the checks find. Here they found four sunk details, a camera that did not fit a deep scene, and a pipe flange half inside a wall.",
+    "Add a guard that fails any file outside the pipeline that calls the pen's bake step directly.",
+    "Prove the guard with planted files that break it."
+  ],
+  "solution": "The fix for a skipped step is a check that refuses the shortcut, not a reminder in a guide. The old bake would have failed this guard on its first day.",
+  "verification": "The source reports the guard with two planted fixtures, and a later build stopping on the flange flaw at a table size an earlier sweep had passed.",
+  "limitations": "A guard catches only the shortcut it names, and the drawing still has to be read.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "ci",
+    "validation"
+  ]
+}
