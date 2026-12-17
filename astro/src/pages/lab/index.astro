@@ -158,7 +158,8 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
                   </div>
                 ) : t.art === 'sheet' ? (
                   <div class="lab-sheet">
-                    <img class="page-ink" src="/blueprints/home.png" alt="" loading="lazy" decoding="async" />
+                    <img class="pp-theme-day" src="/blueprints/home.png" alt="" loading="lazy" decoding="async" />
+                    <img class="pp-theme-night" src="/blueprints/home-night.png" alt="" loading="lazy" decoding="async" />
                   </div>
                 ) : t.art === 'icons' ? (
                   <IconCycle />
@@ -280,8 +281,9 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
     height: 100%;
     overflow: hidden;
   }
+  /* No display here: the sheet's theme classes (.pp-theme-day, .pp-theme-night) decide which one shows. */
   .lab-sheet img {
-    display: block;
+    vertical-align: top;
     width: 160%;
     max-width: none;
   }
