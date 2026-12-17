@@ -3424,6 +3424,204 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-17",
+      "focus": "coding-agent ecosystem",
+      "main": "2026-12-17-mutaprobe",
+      "search": "2026-12-17-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 1116,
+          "picks": 10
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 28,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "atul48kumar90/mutaprobe",
+          "url": "https://github.com/atul48kumar90/mutaprobe",
+          "what": "A command-line tool, agent Stop hook and CI action that judges the tests in a change with no model call. It flags tests that assert nothing, plants small faults in the changed lines to see which tests notice, and reverts the change under its new tests to prove they fail without it.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-15",
+          "area": "Coding-agent ecosystem",
+          "fit": 5,
+          "fitWhy": "The profile names mutation testing and reviewer and tester agents, and prefers deterministic kernels and checks over prompts. Every verdict here comes from a syntax tree, a test run or an exit code.",
+          "verdict": "study",
+          "caution": "Four days old at its last push, with 51 commits by one author, seven tags and 3 stars. Its speed and repository figures are its own, and its README gives two different counts of repositories tried. By its own plan a test for a wholly new module fails the red proof. Its global setup writes hooks and rules into agent folders in the home directory, and every plugin needs a security review before use. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "AmerAlali/mutdiff",
+          "url": "https://github.com/AmerAlali/mutdiff",
+          "what": "A command-line tool that runs mutation testing only on the lines of a diff, in twelve languages, and prints the surviving faults as text, as JSON for an agent or as code-scanning annotations.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-15",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names mutation testing and low upkeep for a solo developer. One tool with no configuration across languages, with no model call, fits both.",
+          "verdict": "study",
+          "caution": "Eight commits by three authors in two days and 3 stars. It edits source files in place and restores them from a snapshot afterwards, which matters where an agent is editing the same files. Its timings are its own. Nothing was run.",
+          "featured": false
+        },
+        {
+          "repo": "an80sPWNstar/homer-loop",
+          "url": "https://github.com/an80sPWNstar/homer-loop",
+          "what": "A Claude Code plugin whose Stop hook reads the final reply and sends it back when it finds a blank table cell, a phrase such as should work, an offer to hand the work back or a failed command the reply never mentions.",
+          "language": "Perl",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-16",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names Claude Code hooks and prefers checks over prompts. The check is a script, its patterns are kept as data, and both editions are tested against one set of cases.",
+          "verdict": "study",
+          "caution": "24 commits by one author in two days. It matches wording, so a reply reworded past the patterns goes through, and it reads what a reply says, not what was done. A reply is sent back at most twice. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "Sh0oya/agent-secrets-hooks",
+          "url": "https://github.com/Sh0oya/agent-secrets-hooks",
+          "what": "Claude Code hooks in standard-library Python that let an agent see the names of environment variables and never their values, by denying the calls that would print them and replying with a names-only command.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-07",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names Claude Code hooks and prefers checks over prompts. A refusal that says what to run instead keeps the agent moving, and the README lists what the hook cannot catch.",
+          "verdict": "study",
+          "caution": "Three commits by one author and no release. It filters commands and is not a secrets manager, and its own limits section names shell tricks that get past it. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+          "url": "https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+          "what": "A hook, MCP server and command wrapper with no model call that returns one line for a passing shell command and only the error lines for a failing one, and keeps the full output in a log file.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-10",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names Claude Code hooks and deterministic kernels. Its README reports its own unflattering result beside the good one, a saving within noise on a codebase that already trims its output.",
+          "verdict": "study",
+          "caution": "17 commits by one author and no release. Hiding output can hide a warning the agent needed. The token figures are its author's measurements. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "himanshu5trpth/test-the-tests",
+          "url": "https://github.com/himanshu5trpth/test-the-tests",
+          "what": "A zero-dependency Python mutation tester packaged as an agent skill. It copies a project to a temporary folder, plants faults one at a time and reports which ones the tests missed, with a score and suggested assertions.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 8,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names mutation testing and agent skills. It is Python only and standard library only, which suits small script repositories.",
+          "verdict": "watch",
+          "caution": "Eight commits and no release. The repository carries three copies of the same skill for different hosts. Every skill needs a security review before use. Nothing was run.",
+          "featured": false
+        },
+        {
+          "repo": "carlosmachel/examen",
+          "url": "https://github.com/carlosmachel/examen",
+          "what": "A harness that walks a coding agent through a fixed state machine with two human approvals, real build and test runs outside the agent, a read-only reviewer and a retry limit of three.",
+          "language": "C#",
+          "license": "Apache-2.0",
+          "stars": 18,
+          "lastActivity": "2026-12-15",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names harnesses and reviewer agents and prefers deterministic scaffolding. The states and gates are code, and the agent has no shell.",
+          "verdict": "watch",
+          "caution": "The build and test verifier covers one language stack only, which the profile owner does not use. 37 commits by one author. Its count of passing tests is its own.",
+          "featured": false
+        },
+        {
+          "repo": "runtypelabs/rsim",
+          "url": "https://github.com/runtypelabs/rsim",
+          "what": "A command-line tool that records an agent's model calls, replays saved conversations against a changed prompt or tool rule, and compares two runs with confidence intervals.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 9,
+          "lastActivity": "2026-12-17",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names the evaluation of agents and harnesses. Replaying recorded calls and regrading a saved run without calling the agent again is a cheap regression test for a prompt change.",
+          "verdict": "watch",
+          "caution": "It records by sitting between the agent and the model provider as an intercepting proxy, and a proxy sees all traffic, keys and prompts included. 60 commits and eleven tags in four days.",
+          "featured": false
+        },
+        {
+          "repo": "papapitufo/atlas",
+          "url": "https://github.com/papapitufo/atlas",
+          "what": "A Claude Code plugin that builds one interactive page of a codebase as nested boxes, with real imports, database tables and a timeline that lights up what each commit or agent turn changed.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 890,
+          "lastActivity": "2026-12-17",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names Claude Code plugins and graph builders over code. Showing what an agent turn touched, uncommitted work included, is a review aid.",
+          "verdict": "watch",
+          "caution": "The grouping of files is written by a model, so two runs can differ. The published page can hold source code that anyone it is shared with can read, unless built without it. Every plugin needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "warpdotdev/open-factory-spec",
+          "url": "https://github.com/warpdotdev/open-factory-spec",
+          "what": "A specification from a terminal vendor for describing a team's agents, workflows, triggers, sandboxes and evaluation as Markdown and YAML files in one repository.",
+          "language": "none",
+          "license": "MIT",
+          "stars": 1510,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names multi-agent orchestration and one agent with many playbooks. A shared, versioned definition of workers and skills sits close to that shape.",
+          "verdict": "watch",
+          "caution": "Four commits. It is a vendor's specification with that vendor's product behind it, and its scorers are model judges, not checks. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -3962,6 +4160,46 @@
       "area": "LLM gateways and platform plumbing",
       "verdict": "study",
       "firstSeen": "2026-12-16"
+    },
+    {
+      "repo": "atul48kumar90/mutaprobe",
+      "url": "https://github.com/atul48kumar90/mutaprobe",
+      "what": "A command-line tool, agent Stop hook and CI action that judges the tests in a change with no model call. It flags tests that assert nothing, plants small faults in the changed lines to see which tests notice, and reverts the change under its new tests to prove they fail without it.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "AmerAlali/mutdiff",
+      "url": "https://github.com/AmerAlali/mutdiff",
+      "what": "A command-line tool that runs mutation testing only on the lines of a diff, in twelve languages, and prints the surviving faults as text, as JSON for an agent or as code-scanning annotations.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "an80sPWNstar/homer-loop",
+      "url": "https://github.com/an80sPWNstar/homer-loop",
+      "what": "A Claude Code plugin whose Stop hook reads the final reply and sends it back when it finds a blank table cell, a phrase such as should work, an offer to hand the work back or a failed command the reply never mentions.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "Sh0oya/agent-secrets-hooks",
+      "url": "https://github.com/Sh0oya/agent-secrets-hooks",
+      "what": "Claude Code hooks in standard-library Python that let an agent see the names of environment variables and never their values, by denying the calls that would print them and replying with a names-only command.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+      "url": "https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+      "what": "A hook, MCP server and command wrapper with no model call that returns one line for a passing shell command and only the error lines for a failing one, and keeps the full output in a log file.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
     }
   ],
   "seen": [
@@ -4576,6 +4814,46 @@
     {
       "repo": "amodelaweb/composer",
       "day": "2026-12-16"
+    },
+    {
+      "repo": "atul48kumar90/mutaprobe",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "AmerAlali/mutdiff",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "an80sPWNstar/homer-loop",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "Sh0oya/agent-secrets-hooks",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "himanshu5trpth/test-the-tests",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "carlosmachel/examen",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "runtypelabs/rsim",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "papapitufo/atlas",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "warpdotdev/open-factory-spec",
+      "day": "2026-12-17"
     }
   ],
   "featured": [
@@ -4688,6 +4966,11 @@
       "repo": "claix-dev/claix-core",
       "day": "2026-12-16",
       "id": "2026-12-16-claix-core"
+    },
+    {
+      "repo": "atul48kumar90/mutaprobe",
+      "day": "2026-12-17",
+      "id": "2026-12-17-mutaprobe"
     }
   ]
 }

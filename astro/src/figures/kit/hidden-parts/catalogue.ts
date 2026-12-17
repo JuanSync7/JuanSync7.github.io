@@ -16,6 +16,7 @@ import { xrayScanner } from './parts/security.ts';
 import { bellBoard } from './parts/signals.ts';
 import { sewingFrame } from './parts/binding.ts';
 import { leverFrame, semaphoreSignal } from './parts/railway.ts';
+import { canaryCage, tippingSkip } from './parts/mining.ts';
 import { boundaryFence, laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
@@ -84,6 +85,8 @@ export const PARTS: readonly Part[] = [
   sewingFrame,
   leverFrame,
   semaphoreSignal,
+  canaryCage,
+  tippingSkip,
   stampPress,
   diagramBoard,
   citationBoard,
