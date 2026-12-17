@@ -40,7 +40,7 @@ function named(data: unknown): unknown {
 export default defineCanvasFigure<State>({
   id: 'flip-book',
   title: 'Flip-book',
-  alt: 'A small booklet stapled along one edge. The pages still to come stand bent up from the staples and fan apart, one page is falling onto the block of pages below, and each page holds the same drawing moved a little, so the drawing moves as the pages fall.',
+  alt: 'A small booklet stapled along one edge. The pages still to come are lifted by their free edge and bend as one stack in a smooth curve, one page is falling onto the block of pages below, and each page holds the same drawing moved a little, so the drawing moves as the pages fall.',
   idea: 'A stapled booklet whose pages fall one at a time, each drawing a little different from the last: the drawing moves only because the page changes.',
   style: 'hairline',
   motion: 'ambient',

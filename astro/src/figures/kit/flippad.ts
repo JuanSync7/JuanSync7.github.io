@@ -4,24 +4,26 @@ import { ink } from './ink';
 import type { Noise2 } from './noise';
 
 /** The flip-book as a thing, seen from the front and a little above: a booklet stapled along one
- *  edge. The pages still to come stand bent up from the staples and fan apart at their free edge,
- *  the pages already let go lie flat in a block with the drawing on top, and one page falls between
- *  them with its drawing on it. A sheet keeps its length when it bends, and every sheet is a plate
- *  in the ground colour, so it hides what is behind it. */
+ *  edge. The pages still to come are lifted by their free edge as one stack: they bend in a single
+ *  smooth curve, tightest at the staples and straight at the edge, and stay nested, so only their
+ *  edges are staggered. The pages already let go lie flat in a block with the drawing on top, and
+ *  one page falls between the two with its drawing on it. A sheet keeps its length when it bends,
+ *  and every sheet is a plate in the ground colour, so it hides what is behind it. */
 
-/** How far a point across the page slides left and climbs on the screen: the view from above. */
-const SHEAR = 0.28;
+/** How far a point across the page slides and climbs on the screen: the view from above. The slide is
+ *  to the right, the view from the stapled side, so the lifted stack leans away from the drawing
+ *  and covers only the strip of page beside the staples. */
+const SHEAR = -0.12;
 const DEPTH = 0.6;
 const SPINE = 7;
-/** How far round a waiting page is bent, the angle between its free edge and the table. A page let
- *  go falls from here to flat. Each page behind it stands `FAN` further back. */
-const HELD = 1.3;
-const FAN = 0.07;
-/** The bend sits near the staples: a sheet has turned most of the way this far along it. */
-const CURL = 13;
+/** How far round the lifted stack is bent, the angle between its free edge and the table. A page
+ *  let go falls from here to flat. Each page above it in the stack is bent `NEST` further, which
+ *  keeps the stack closed at the staples and staggers its edges. */
+const HELD = 1.0;
+const NEST = 0.012;
 const STEPS = 24;
 /** Room above the flat page for the standing pages, in page units. */
-const TOP = 98;
+const TOP = 78;
 /** How far the falling page has come in the still frame: nearly down, its drawing readable. */
 export const REST_TURN = 0.7;
 
@@ -35,8 +37,8 @@ export interface Pad {
 export type Place = (u: number, v: number) => Pt;
 
 export function padFor(w: number, h: number): Pad {
-  const left = SHEAR * PAGE.h + SPINE + 6;
-  const tw = left + PAGE.w + 8;
+  const left = SPINE + 6;
+  const tw = left + PAGE.w - SHEAR * PAGE.h + 8;
   const th = TOP + DEPTH * PAGE.h + 20;
   const s = Math.min(w / tw, h / th);
   return { x: (w - tw * s) / 2 + left * s, y: (h - th * s) / 2 + (th - 12) * s, s };
@@ -47,14 +49,16 @@ export function flat(pad: Pad, drop = 0): Place {
   return (u, v) => [pad.x + (u - SHEAR * v) * pad.s, pad.y - (DEPTH * v - drop) * pad.s];
 }
 
-/** A sheet bent up from the staples until its free edge stands at angle `a`. Its profile is walked
- *  in equal steps, so the sheet is as long bent as it is flat. */
+/** A sheet lifted by its free edge until that edge stands at angle `a`: it bends as a strip held at
+ *  one end and pushed at the other does, most at the staples and not at all at the edge. Its profile
+ *  is walked in equal steps, so the sheet is as long bent as it is flat. */
 function bent(pad: Pad, a: number): Place {
   const xs = [0];
   const zs = [0];
   const ds = PAGE.w / STEPS;
   for (let k = 0; k < STEPS; k++) {
-    const turn = a * (1 - Math.exp(-((k + 0.5) * ds) / CURL));
+    const t = (k + 0.5) / STEPS;
+    const turn = a * t * (2 - t);
     xs.push((xs[k] ?? 0) + Math.cos(turn) * ds);
     zs.push((zs[k] ?? 0) + Math.sin(turn) * ds);
   }
@@ -107,9 +111,9 @@ export function drawPile(ctx: CanvasRenderingContext2D, pad: Pad, left: number):
   }
 }
 
-/** The pages still to come, standing from the staples and fanned apart, the next one in front. */
+/** The stack of pages still to come, lifted and bent as one, the next page to fall underneath. */
 export function drawHeld(ctx: CanvasRenderingContext2D, pad: Pad, left: number): void {
-  for (let k = 2 + Math.round(left * 6); k >= 0; k--) plate(ctx, bent(pad, HELD + k * FAN), ink.line(k ? 0.4 : 0.7));
+  for (let k = 3 + Math.round(left * 9); k >= 0; k--) plate(ctx, bent(pad, HELD + k * NEST), ink.line(k ? 0.4 : 0.7));
 }
 
 /** A line through `pts`, rounded at each point the way a hand draws it. */
