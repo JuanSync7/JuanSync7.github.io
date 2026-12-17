@@ -242,6 +242,11 @@ function crossChecks(results, posts) {
   const out = [];
   const byId = new Map(results.map((r) => [r.id, r]));
   const resolve = (cover) => {
+    // A piece's own hidden-line scene (kit/pieces/<day>-<slug>.ts, shown by the piece-scene figure). Each is
+    // its own composed drawing, held apart from the others by hidden-line:check's variety rule, so it counts
+    // as a style of its own here rather than sharing piece-scene's.
+    const scene = /^scene-(\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(cover ?? '');
+    if (scene) return existsSync(new URL(`../../src/figures/kit/pieces/${scene[1]}.ts`, import.meta.url)) ? { style: cover, ok: true } : null; // prettier-ignore
     const m = /^([a-z0-9]+(?:-[a-z0-9]+)*)~(0|[1-9]\d{0,8})$/.exec(cover ?? '');
     if (m) {
       const t = byId.get(m[1]);
@@ -261,7 +266,7 @@ function crossChecks(results, posts) {
       out.push({
         id: p.slug,
         code: 'covers',
-        msg: `cover '${p.cover}' is neither a figure in group 'cover' nor <template>~<seed>`,
+        msg: `cover '${p.cover}' is neither a figure in group 'cover', <template>~<seed>, nor scene-<a kit/pieces scene>`,
       });
     if (p.cover && used.has(p.cover))
       out.push({ id: p.slug, code: 'covers', msg: `cover '${p.cover}' is already used by ${used.get(p.cover)}` });

@@ -3,7 +3,7 @@ title: "Unknown is not zero"
 excerpt: "A missing value that turns into a zero looks like an answer, and that is exactly why it gets trusted."
 category: software
 date: 2026-10-18
-cover: ridge-field~4
+cover: scene-2026-12-17-unknown-is-not-zero
 readTime: "5 min"
 tags: ["Data", "Testing", "Observability", "Agents"]
 ---

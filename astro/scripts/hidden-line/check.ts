@@ -26,7 +26,8 @@ import { seenAtRest, seenIssues } from '../../src/figures/kit/hiddenseen';
 import { shipScene, spanOf } from '../../src/figures/kit/hiddenship';
 import { wrapOf } from '../../src/figures/kit/hiddenwrap';
 import { RADAR_LISTED } from '../../src/figures/kit/radar';
-import { radarIssues } from './radar';
+import { pieceIssues, radarIssues } from './radar';
+import { PIECE_LISTED } from '../../src/figures/kit/pieces';
 import { sourceIssues, type Files } from './source';
 
 const SRC = fileURLToPath(new URL('../../src/', import.meta.url));
@@ -76,6 +77,17 @@ console.log(
   `hidden-line: ${radar.length ? 'FAILED' : 'ok'} - radar scenes (${RADAR_LISTED.length} listed, each its file's own)`,
 );
 for (const f of radar) console.log(`    ${f}`);
+// Every post's and article's cover scene in kit/pieces/, the same way.
+const PIECES = join(SRC, 'figures', 'kit', 'pieces');
+const pieceFiles = new Map<string, unknown>();
+for (const name of readdirSync(PIECES).sort())
+  pieceFiles.set(name, ((await import(pathToFileURL(join(PIECES, name)).href)) as { default?: unknown }).default);
+const pieces = pieceIssues(pieceFiles, PIECE_LISTED);
+bad += pieces.length;
+console.log(
+  `hidden-line: ${pieces.length ? 'FAILED' : 'ok'} - piece cover scenes (${PIECE_LISTED.length} listed, each its file's own)`,
+);
+for (const f of pieces) console.log(`    ${f}`);
 // A scene composed from the parts library held together when it was built (else its import threw above);
 // this says how much of it the catalogue already held, the number the scene_compose playbook records.
 const composed = [...radarFiles.values()].filter(isComposed);
@@ -124,6 +136,20 @@ for (const c of composed) {
   const least = [...seen.parts].sort((a, b) => a.share - b.share)[0];
   console.log(
     `hidden-line: ${found.length ? 'FAILED' : 'ok'} - ${c.spec.id} at rest: the hot piece ${seen.hot.toFixed(2)} seen, the least-seen part ${least ? `${least.id} ${least.share.toFixed(2)}` : 'none'}; held against ${recentOf(c.spec, specs).length} earlier radar scene(s) for variety`,
+  );
+  for (const f of found) console.log(`    ${f}`);
+}
+// The covers of posts and articles: the same per-scene numbers, held for variety against each other (not
+// against the radar, whose run of days they are not part of).
+const pieceComposed = [...pieceFiles.values()].filter(isComposed);
+const pieceSpecs = pieceComposed.map((c) => c.spec);
+for (const c of pieceComposed) {
+  const r = reuseOf(c.spec);
+  const seen = seenAtRest(c);
+  const found = [...seenIssues(c, seen), ...checkVariety(c.spec, pieceSpecs)];
+  bad += found.length;
+  console.log(
+    `hidden-line: ${found.length ? 'FAILED' : 'ok'} - cover ${c.spec.id}: reused ${r.reused.length} (${r.reused.join(', ') || 'none'}), its own ${r.own.length}; ${composition(c.spec)}; the hot piece ${seen.hot.toFixed(2)} seen`,
   );
   for (const f of found) console.log(`    ${f}`);
 }

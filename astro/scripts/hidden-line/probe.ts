@@ -32,10 +32,17 @@ import {
 } from '../../src/figures/kit/hidden-parts/index.ts';
 import { PROBE, isComposed, type Composed } from '../../src/figures/kit/hiddencompose';
 
-const RADAR = fileURLToPath(new URL('../../src/figures/kit/radar/', import.meta.url));
+// A radar day's scene (kit/radar/<day>-<slug>.ts), or a post's or article's cover (kit/pieces/<slug>.ts), whose
+// variety is held against the other covers.
 const id = process.argv[2];
-if (!id || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(id) || !existsSync(join(RADAR, `${id}.ts`))) {
-  console.log(`usage: npm run scene:probe -- <scene id>, a file of src/figures/kit/radar/ (got ${id ?? 'nothing'})`);
+const inRadar =
+  id !== undefined && existsSync(fileURLToPath(new URL(`../../src/figures/kit/radar/${id}.ts`, import.meta.url)));
+const RADAR = fileURLToPath(new URL(`../../src/figures/kit/${inRadar ? 'radar' : 'pieces'}/`, import.meta.url));
+const SIBLING = /^\d{4}-.*\.ts$/;
+if (!id || !/^[a-z0-9-]+$/.test(id) || !existsSync(join(RADAR, `${id}.ts`))) {
+  console.log(
+    `usage: npm run scene:probe -- <scene id>, a file of src/figures/kit/radar/ or kit/pieces/ (got ${id ?? 'nothing'})`,
+  );
   console.log('scene:probe: exit 2 USAGE');
   process.exit(2);
 }
@@ -59,7 +66,7 @@ const load = async (name: string): Promise<Composed | null> => {
 let scene: Composed | null = null;
 await step('load', async () => {
   scene = await load(`${id}.ts`);
-  if (!scene) throw new Error(`kit/radar/${id}.ts does not export default composed(spec)`);
+  if (!scene) throw new Error(`${id}.ts does not export default composed(spec)`);
 });
 const s = scene as Composed | null;
 if (!s) {
@@ -117,7 +124,7 @@ await step('seen', async () => {
 });
 await step('variety', async () => {
   const others: Spec[] = [];
-  for (const name of readdirSync(RADAR).filter((n) => /^\d{4}-.*\.ts$/.test(n) && n !== `${id}.ts`)) {
+  for (const name of readdirSync(RADAR).filter((n) => SIBLING.test(n) && n !== `${id}.ts`)) {
     const c = await load(name).catch(() => null);
     if (c) others.push(c.spec);
   }

@@ -171,9 +171,10 @@ export function useFigureLoop(ref: RefObject<HTMLCanvasElement>, o: LoopOptions)
         inst = fig.mount(canvas);
         canvas.dataset.kind = fig.kind;
         setFigure(fig);
+        // The layout size, not getBoundingClientRect: a figure that mounts inside a transformed parent (the
+        // blog's featured book mid-turn) would otherwise be sized, and drawn, as its projection.
         const ro = new ResizeObserver(() => {
-          const r = canvas.getBoundingClientRect();
-          size = [r.width, r.height, Math.min(window.devicePixelRatio || 1, DPR_CAP)];
+          size = [canvas.clientWidth, canvas.clientHeight, Math.min(window.devicePixelRatio || 1, DPR_CAP)];
           inst?.resize(size[0], size[1], size[2]);
           if (still) settle();
           // Paint the first frame now, in view or not, so the picture is there (and its shaders

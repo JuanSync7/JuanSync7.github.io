@@ -3,7 +3,7 @@ title: "Build the bump, not the sign"
 excerpt: "Most of the rules I wrote for my agents either never reached them or quietly stopped being true, until I started writing the check instead."
 category: thoughts
 date: 2026-10-18
-cover: pattern-cards~6
+cover: scene-2026-12-17-build-the-bump-not-the-sign
 readTime: "6 min"
 tags: ["Agents", "Rules", "CI", "Process"]
 ---
