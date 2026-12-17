@@ -1,21 +1,15 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import type { Brief } from '../../lib/palette/export';
 import { face } from '../../lib/palette/fonts';
-import { ROLES } from '../../lib/palette/harmony';
 import { applyToSite, siteRoles } from '../../lib/palette/site';
 import { system } from '../../lib/palette/shades';
 import { initial, reduce } from '../../lib/palette/state';
-import Adjusters from './Adjusters';
-import ContrastPanel from './ContrastPanel';
-import ExportPanel from './ExportPanel';
 import MockSite, { type SceneId } from './MockSite';
-import RolePicker from './RolePicker';
-import ShadesPanel from './ShadesPanel';
-import Toolbar from './Toolbar';
+import SidePanel from './SidePanel';
 import './palette.css';
 
-/** The palette studio: pick a ground, an ink, an accent and a second accent (60/30/10), watch a
- *  sample site and three drawings take them, read every contrast against WCAG 2.2, and take the
+/** The palette studio: pick a ground, an ink, an accent and a second accent (60/30/10) in the
+ *  side panel, watch the sample site beside it and its three drawings take them, read every contrast against WCAG 2.2, and take the
  *  system away as a prompt or as code. It starts from juansync.dev's own palette. */
 export default function PaletteStudio() {
   const [s, dispatch] = useReducer(reduce, null, () => initial(siteRoles('light'), siteRoles('dark')));
@@ -27,7 +21,6 @@ export default function PaletteStudio() {
   const light = system(s.themes.light, 'light');
   const dark = system(s.themes.dark, 'dark');
   const tokens = s.mode === 'light' ? light : dark;
-  const roles = s.themes[s.mode];
   const body = face(s.body).stack;
   const heading = face(s.heading).stack;
   const brief: Brief = { light, dark, harmony: s.harmony, body: s.body, heading: s.heading };
@@ -59,43 +52,35 @@ export default function PaletteStudio() {
     };
   }, [full]);
 
-  const mock = (
-    <MockSite tokens={tokens} body={body} heading={heading} scene={scene} onScene={setScene} full={full} />
-  );
+  const mock = <MockSite tokens={tokens} body={body} heading={heading} scene={scene} onScene={setScene} full={full} />;
 
   return (
     <div className="pal">
-      <Toolbar s={s} dispatch={dispatch} whole={whole} onWhole={setWhole} onFull={() => setFull(true)} />
-      <div className="pal-main">
-        <div className="pal-picks">
-          {ROLES.map((role) => (
-            <RolePicker
-              key={role}
-              role={role}
-              color={roles[role]}
-              ground={roles.ground}
-              lock={s.locks[role]}
-              active={s.active === role}
-              dispatch={dispatch}
-            />
-          ))}
-        </div>
-        <div className="pal-preview">
-          <p className="pal-preview-label">
-            {'// preview · '}
-            {s.mode} theme{s.linked ? ' · dark follows light' : ' · dark edited by hand'}
-          </p>
-          {full ? null : mock}
-        </div>
+      <div className="pal-stage">
+        <p className="pal-preview-label">
+          {'// preview · '}
+          {s.mode} theme
+        </p>
+        {full ? null : mock}
       </div>
-      <div className="pal-lower">
-        <Adjusters role={s.active} color={roles[s.active]} dispatch={dispatch} />
-        <ContrastPanel tokens={tokens} mode={s.mode} />
-      </div>
-      <ShadesPanel tokens={tokens} />
-      <ExportPanel brief={brief} />
+      <SidePanel
+        s={s}
+        dispatch={dispatch}
+        tokens={tokens}
+        brief={brief}
+        whole={whole}
+        onWhole={setWhole}
+        onFull={() => setFull(true)}
+      />
       {full ? (
-        <div ref={overlay} className="pal-full" role="dialog" aria-modal="true" aria-label="Full screen preview" tabIndex={-1}>
+        <div
+          ref={overlay}
+          className="pal-full"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full screen preview"
+          tabIndex={-1}
+        >
           <button type="button" className="pal-full-close" onClick={() => setFull(false)}>
             Close preview
           </button>

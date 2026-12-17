@@ -175,6 +175,8 @@
   --pp-tracker-rail-w: 188px;
   --pp-tracker-gap: 56px;
   --pp-tracker-main-w: 1200px;
+  /* Lab tools (the palette studio): the settings panel at the right of the preview. */
+  --pp-studio-side-w: clamp(300px, 26vw, 380px);
   /* Notepad furniture: the double margin line, where it and the punched strip sit from the page
      column's edge, and the strip's holes. */
   --pp-margin-line-w: 3px;
