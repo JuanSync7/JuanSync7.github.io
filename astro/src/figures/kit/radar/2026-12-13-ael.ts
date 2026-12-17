@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** AEL (radar, 13 December 2026): a typed spec kept beside the code that a check compares with the syntax
  *  trees. Two components stand on their own sides of a boundary fence, and the edit contract stands at it. An
@@ -11,8 +11,11 @@ import type { Spec } from '../hidden-parts/index.ts';
 
 /** The gate stands open at the start, is part way shut at 0.8 s and home by 1.9 s; the check has printed its
  *  cross and the decision is written by 2.6 s, so the two frames the audit compares show the boundary closing,
- *  then the reason (R-HL-10). It swings open again by 6.6 s. */
-const SWING: [number, number][] = [[0, -1], [0.3, -1], [0.8, -0.72], [1.9, 0], [5.6, 0], [6.6, -1]]; // prettier-ignore
+ *  then the reason (R-HL-10). The second half of the cycle rewinds it, the gate swinging open again on its
+ *  hinges, so the loop has no seam. */
+const CYCLE = 7;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const SWING = there([[0, -1], [0.3, -1], [0.8, -0.72], [1.9, 0]]); // prettier-ignore
 
 const spec: Spec = {
   id: '2026-12-13-ael',
@@ -38,14 +41,15 @@ const spec: Spec = {
   hot: 'fence.notice',
   signature: { part: 'fence', noun: 'boundary' },
   motion: {
-    cycle: 7,
+    cycle: CYCLE,
     says: 'the gate in the boundary swings shut on an import that may not cross, then the check prints a cross and the decision behind the rule is written out', // prettier-ignore
+    lead: 'tick',
     tracks: [
-      { mover: 'fence.gate', channel: 'turnY', keys: SWING },
-      { mover: 'fence.notice', channel: 'turnY', keys: SWING },
-      { mover: 'check.output', channel: 'reveal', keys: [[0.8, 0], [2.1, 1], [5.6, 1], [6.2, 0]] }, // prettier-ignore
-      { mover: 'check.verdict', channel: 'reveal', keys: [[1.9, 0], [2.4, 1], [5.6, 1], [6.2, 0]] }, // prettier-ignore
-      { mover: 'decision.entry', channel: 'reveal', keys: [[2, 0], [2.55, 1], [5.6, 1], [6.2, 0]] }, // prettier-ignore
+      { mover: 'fence.gate', action: 'open', keys: SWING },
+      { mover: 'fence.notice', action: 'open', keys: SWING },
+      { mover: 'check.output', action: 'type', keys: there([[0.8, 0], [2.1, 1]]) }, // prettier-ignore
+      { mover: 'check.verdict', action: 'tick', keys: there([[1.9, 0], [2.4, 1]]) }, // prettier-ignore
+      { mover: 'decision.entry', action: 'scribble', keys: there([[2, 0], [2.55, 1]]) }, // prettier-ignore
     ],
   },
 };

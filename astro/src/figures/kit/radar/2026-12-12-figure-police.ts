@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Figure Police (radar, 12 December 2026): a tool that shrinks a figure to the column it will be printed in
  *  and audits it there with twelve fixed rules. The figure is made on the wide screen at the back; on the
@@ -13,8 +13,10 @@ const DEG = Math.PI / 180;
 
 /** The gauge starts at the head of the column, is part way down at 0.8 s and on the labels by 1.8 s; the rules
  *  have printed a cross and the needle has fallen by 2.6 s, so the two frames the audit compares show the
- *  measuring, then the verdict (R-HL-10). Everything is back by 5.8 s. */
-const SLIDE: [number, number][] = [[0, -0.25], [0.4, -0.25], [0.8, -0.22], [2, 0.17], [5, 0.17], [5.6, -0.25]]; // prettier-ignore
+ *  measuring, then the verdict (R-HL-10). The second half of the cycle rewinds it, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const SLIDE = there([[0, -0.25], [0.4, -0.25], [0.8, -0.22], [2, 0.17]]); // prettier-ignore
 
 const spec: Spec = {
   id: '2026-12-12-figure-police',
@@ -41,15 +43,16 @@ const spec: Spec = {
   hot: 'proof.gauge',
   signature: { part: 'proof', noun: 'figure' },
   motion: {
-    cycle: 6,
+    cycle: CYCLE,
     says: 'the gauge slides down the printed column to the chart’s labels, then the rules print a fail and the score falls', // prettier-ignore
+    lead: 'slide',
     tracks: [
-      { mover: 'proof.edge', channel: 'moveX', keys: SLIDE },
-      { mover: 'proof.gauge', channel: 'moveX', keys: SLIDE },
-      { mover: 'screen.screen', channel: 'reveal', keys: [[0.8, 0], [2.4, 1], [5.4, 1], [5.8, 0]] }, // prettier-ignore
-      { mover: 'rules.output', channel: 'reveal', keys: [[0.8, 0], [2.2, 1], [5.2, 1], [5.6, 0]] }, // prettier-ignore
-      { mover: 'rules.verdict', channel: 'reveal', keys: [[2, 0], [2.5, 1], [5.2, 1], [5.6, 0]] }, // prettier-ignore
-      { mover: 'score.needle', channel: 'turnZ', keys: [[0, -55 * DEG], [1.6, -55 * DEG], [2.4, 55 * DEG], [5, 55 * DEG], [5.6, -55 * DEG]] }, // prettier-ignore
+      { mover: 'proof.edge', action: 'slide', keys: SLIDE },
+      { mover: 'proof.gauge', action: 'slide', keys: SLIDE },
+      { mover: 'screen.screen', action: 'type', keys: there([[0.8, 0], [2.4, 1]]) }, // prettier-ignore
+      { mover: 'rules.output', action: 'type', keys: there([[0.8, 0], [2.2, 1]]) }, // prettier-ignore
+      { mover: 'rules.verdict', action: 'tick', keys: there([[2, 0], [2.5, 1]]) }, // prettier-ignore
+      { mover: 'score.needle', action: 'swing', keys: there([[0, -55 * DEG], [1.6, -55 * DEG], [2.4, 55 * DEG]]) }, // prettier-ignore
     ],
   },
 };

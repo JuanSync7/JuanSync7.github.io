@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** A bench press that puts a stamp on a result: the evidence stamp of a verification flow. */
@@ -19,8 +20,8 @@ export const stampPress = definePart({
   box: () => [-0.18, 0, -0.2, 0.18, 0.77, 0.2],
   foot: () => [-0.18, -0.2, 0.18, 0.2],
   movers: () => [
-    { name: 'ram', pivot: [RX, RY, 0], motions: ['moveY'], means: 'the ram with its stamp head: moveY 0 raised, −0.18 down on the card' }, // prettier-ignore
-    { name: 'seal', pivot: [RX, 0.06, 0], motions: ['reveal'], means: 'the seal the stamp leaves on the card: drawn in when the head comes down' }, // prettier-ignore
+    { name: 'ram', pivot: [RX, RY, 0], does: [act('press', 'moveY', [-0.18, 0], 'its column over the anvil')], means: 'the ram with its stamp head: moveY 0 raised, −0.18 down on the card' }, // prettier-ignore
+    { name: 'seal', pivot: [RX, 0.06, 0], does: [act('print', 'reveal', [0, 1], 'the stamp head')], means: 'the seal the stamp leaves on the card: drawn in when the head comes down' }, // prettier-ignore
   ],
   hot: ['seal'],
   build(k, _p, o) {

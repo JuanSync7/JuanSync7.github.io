@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { rides, turns } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 
@@ -14,6 +15,8 @@ const SPOKES: V3[][] = [0, 1, 2].map((i) => {
   const a = (i * 2 * Math.PI) / 3;
   return [[0.03 * Math.cos(a), 0.03 * Math.sin(a), 0.0255], [0.11 * Math.cos(a), 0.11 * Math.sin(a), 0.0255]]; // prettier-ignore
 });
+
+const TURN = Math.PI * 2;
 
 export const tapeRecorder = definePart({
   id: 'tape-recorder',
@@ -31,10 +34,20 @@ export const tapeRecorder = definePart({
     jack: { at: [RX, 0.1, -0.3], kind: 'port', means: 'a lead into the front, low on the left' },
   }),
   movers: () => [
-    { name: 'reel-a', pivot: [RX + 0.02, FY, -FZ], motions: ['turnX'], means: 'the left reel, paying tape out: turnX' },
-    { name: 'reel-b', pivot: [RX + 0.02, FY, FZ], motions: ['turnX'], means: 'the right reel, taking tape up: turnX' },
-    { name: 'tape-a', pivot: [RX + 0.02, FY, -FZ], motions: ['turnX'], means: 'the tape wound on the left reel: turns with it (the same turnX)' }, // prettier-ignore
-    { name: 'tape-b', pivot: [RX + 0.02, FY, FZ], motions: ['turnX'], means: 'the tape wound on the right reel: turns with it (the same turnX)' }, // prettier-ignore
+    {
+      name: 'reel-a',
+      pivot: [RX + 0.02, FY, -FZ],
+      does: [turns('spin', 'turnX', TURN, 'its hub on the deck')],
+      means: 'the left reel, paying tape out: turnX',
+    },
+    {
+      name: 'reel-b',
+      pivot: [RX + 0.02, FY, FZ],
+      does: [turns('spin', 'turnX', TURN, 'its hub on the deck')],
+      means: 'the right reel, taking tape up: turnX',
+    },
+    { name: 'tape-a', pivot: [RX + 0.02, FY, -FZ], does: [rides(turns('spin', 'turnX', TURN, 'the reel it is wound on'), 'reel-a')], means: 'the tape wound on the left reel: turns with it (the same turnX)' }, // prettier-ignore
+    { name: 'tape-b', pivot: [RX + 0.02, FY, FZ], does: [rides(turns('spin', 'turnX', TURN, 'the reel it is wound on'), 'reel-b')], means: 'the tape wound on the right reel: turns with it (the same turnX)' }, // prettier-ignore
   ],
   hot: ['tape-a', 'tape-b'],
   build(k, _p, o) {

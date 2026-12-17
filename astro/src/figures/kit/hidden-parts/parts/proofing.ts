@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { Pen, V3 } from '../pen.ts';
 import { legs } from './pieces.ts';
@@ -10,6 +11,8 @@ import { legs } from './pieces.ts';
 const [DX, DZ, T] = [0.32, 0.48, 0.88];
 const PAD = T + 0.01;
 const [R0, R1, RAIL] = [0.08, 0.11, T + 0.02];
+/** The straightedge slides along the ruled rail, from the head of the column to its foot. */
+const SLIDES = act('slide', 'moveX', [-0.25, 0.17], 'the ruled rail it rides over');
 
 /** A bar chart lying on a pad: its baseline at x `base` from z0 to z1, its bars rising toward −x by `rise`
  *  times each of `bars` (shares 0..1), a title line beyond the tallest. */
@@ -36,8 +39,8 @@ export const figureProofDesk = definePart({
   box: () => [-DX, 0, -DZ, DX, RAIL + 0.058, DZ],
   foot: () => [-DX, -DZ, DX, DZ],
   movers: () => [
-    { name: 'edge', pivot: [0, RAIL, 0], motions: ['moveX'], means: 'the straightedge across the desk: moveX −0.25 at the head of the column, 0.17 on the labels of the printed chart' }, // prettier-ignore
-    { name: 'gauge', pivot: [0, RAIL, 0], motions: ['moveX'], means: 'the column gauge on the straightedge: give it the straightedge’s track' }, // prettier-ignore
+    { name: 'edge', pivot: [0, RAIL, 0], does: [SLIDES], means: 'the straightedge across the desk: moveX −0.25 at the head of the column, 0.17 on the labels of the printed chart' }, // prettier-ignore
+    { name: 'gauge', pivot: [0, RAIL, 0], does: [rides(SLIDES, 'edge')], means: 'the column gauge on the straightedge: give it the straightedge’s track' }, // prettier-ignore
   ],
   hot: ['gauge'],
   build(k, _p, o) {

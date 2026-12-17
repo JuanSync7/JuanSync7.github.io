@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** A library's furniture at its real size: a card catalogue of small drawers, one of them pulled out. */
@@ -26,13 +27,16 @@ export const cardCatalogue = definePart({
     {
       name: 'drawer',
       pivot: [0, 0, 0],
-      motions: ['moveX'],
+      does: [act('slide', 'moveX', [0, 0.3], 'its rails in the cabinet')],
       means: 'the drawer drawn out: moveX 0 shut, 0.3 out on its rails',
     },
     {
       name: 'card',
       pivot: [0, 0, 0],
-      motions: ['moveX', 'moveY'],
+      does: [
+        rides(act('slide', 'moveX', [0, 0.3], 'the drawer it is filed in'), 'drawer'),
+        act('lift', 'moveY', [0, 0.14], 'the drawer it is filed in'),
+      ],
       means: 'the cited card, last in the drawer: moveX as the drawer (0..0.3), moveY 0..0.1 raised out of it once the drawer is out', // prettier-ignore
     },
   ],
@@ -94,9 +98,9 @@ export const chainedLog = definePart({
   box: () => [-PL, 0, -PD, PL, 0.04 + EHOVER + VH, PD],
   foot: () => [-PL, -PD, PL, PD],
   movers: () => [
-    { name: 'entry', pivot: [EXS, 0.04 + EHOVER, 0], motions: ['moveY'], means: 'the new volume: moveY 0 hangs above the end of the row, −0.25 set down on the plinth' }, // prettier-ignore
-    { name: 'links', pivot: [EXS - 0.15, 0.2, PD], motions: ['reveal'], means: 'the pair of links that chain the new volume to the last' }, // prettier-ignore
-    { name: 'seal', pivot: [EXS, 0.04 + EHOVER, 0], motions: ['moveY'], means: 'the new volume’s seal, its fingerprint, on its face: moves with it (the same moveY)' }, // prettier-ignore
+    { name: 'entry', pivot: [EXS, 0.04 + EHOVER, 0], does: [act('stack', 'moveY', [-0.25, 0], 'the plinth at the row’s end')], means: 'the new volume: moveY 0 hangs above the end of the row, −0.25 set down on the plinth' }, // prettier-ignore
+    { name: 'links', pivot: [EXS - 0.15, 0.2, PD], does: [act('connect', 'reveal', [0, 1], 'the two volumes they chain')], means: 'the pair of links that chain the new volume to the last' }, // prettier-ignore
+    { name: 'seal', pivot: [EXS, 0.04 + EHOVER, 0], does: [rides(act('stack', 'moveY', [-0.25, 0], 'the volume it is on'), 'entry')], means: 'the new volume’s seal, its fingerprint, on its face: moves with it (the same moveY)' }, // prettier-ignore
   ],
   hot: ['seal'],
   build(k, _p, o) {

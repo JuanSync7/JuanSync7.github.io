@@ -50,6 +50,31 @@ export const LIMITS = {
   cardMargin: 1.02,
   /** A motion's cycle, seconds. */
   cycle: [3, 10],
+  /** A loop closes (code `loop`; the owner, 11 December 2026: "the animation loop at start at end need to be side
+   *  by side frames"). Beside each track's own closure (actioncheck.ts), its rate over the last `loopEps` seconds of
+   *  the cycle and over the first may differ by at most `loopRate` a second (metres, radians or a share):
+   *  an eased track rests at both (0), a steady one runs at one rate, so any honest track reads 0 apart. */
+  loopEps: 0.00001,
+  loopRate: 0.01,
+  /** The site's frame check on the wrap (code `wrap`): the scene is posed `wrapStep` seconds before the cycle's
+   *  end and `wrapStep` after its start, two frames apart at 60 a second, and drawn on the `phoneCard` px card.
+   *  No line endpoint may move more than `wrapMove` px between them, and at most `wrapDrawn` px of line may
+   *  appear or go. Set on the seventeen radar scenes of 12 December 2026, once each loop closed: fifteen read
+   *  0.00 px moved (every track at rest at the wrap), the two with reels turning steadily 0.51 and 0.55 px,
+   *  and none drew or lost any line. The scenes as they were before, each popping its parts back at the wrap,
+   *  moved tens of px. So 1.5 px leaves a steady reel room and still fails any restart a reader could see. */
+  wrapStep: 1 / 60,
+  wrapMove: 1.5,
+  wrapDrawn: 2,
+  /** The lead action's variety (code `lead`; the owner, 11 December 2026: "the animation are always something
+   *  sliding"). A scene from `leadFrom` on does not lead with the action any of the last `leadWindow` scenes led
+   *  with, and once the library holds `leadShareFrom` scenes no action leads more than `leadShare` of them. A
+   *  trial: with seventeen actions to pick from, three days without a repeat and a quarter of the library at
+   *  most leaves every action open again within the week, and no one action can become the house style. */
+  leadFrom: '2026-11-21',
+  leadWindow: 3,
+  leadShare: 0.25,
+  leadShareFrom: 8,
   /** A cable's radius (metres) and tier when the scene does not say. */
   cableR: 0.003,
   /** The site's cable rule, mirrored so a route the build would refuse fails at the spec: a lead crosses at

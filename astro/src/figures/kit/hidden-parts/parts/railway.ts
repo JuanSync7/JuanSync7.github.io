@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { Pen, Tier } from '../pen.ts';
 
@@ -41,9 +42,10 @@ export const leverFrame = definePart({
   foot: () => [-BX, -BZ, BX, BZ],
   movers: () => {
     const reach: [number, number, number, number, number, number] = [-0.32, BH, ZM - 0.03, 0.34, 1.18, ZM + 0.03];
+    const over = act('swing', 'turnZ', [-2 * LEAN, 0], 'its pivot in the base');
     return [
-      { name: 'lever', pivot: [LX, BH, ZM], motions: ['turnZ'], reach, means: `the lever that is pulled: turnZ 0 normal, leaning back, −${2 * LEAN} reversed, pulled over toward the signalman (+x)` }, // prettier-ignore
-      { name: 'catch', pivot: [LX, BH, ZM], motions: ['turnZ'], reach, means: 'the catch handle of the pulled lever: comes over with it (the same turnZ)' }, // prettier-ignore
+      { name: 'lever', pivot: [LX, BH, ZM], does: [over], reach, means: `the lever that is pulled: turnZ 0 normal, leaning back, −${2 * LEAN} reversed, pulled over toward the signalman (+x)` }, // prettier-ignore
+      { name: 'catch', pivot: [LX, BH, ZM], does: [rides({ ...over, by: 'the lever it is on' }, 'lever')], reach, means: 'the catch handle of the pulled lever: comes over with it (the same turnZ)' }, // prettier-ignore
     ];
   },
   hot: ['catch'],
@@ -93,7 +95,7 @@ export const semaphoreSignal = definePart({
   box: () => [FX - 0.012, 0, -QS, QS, PT + 0.12, QS],
   foot: () => [-QS, -QS, QS, QS],
   movers: () => [
-    { name: 'arm', pivot: [AX, AY, 0], motions: ['turnX'], reach: [AX - 0.012, 0.86, -0.7, AX + 0.014, 1.66, 0.26], means: 'the arm with its spectacle: turnX 0 level (stop), −0.75 dropped (the line is clear)' }, // prettier-ignore
+    { name: 'arm', pivot: [AX, AY, 0], does: [act('open', 'turnX', [-0.75, 0], 'its spindle on the post')], reach: [AX - 0.012, 0.86, -0.7, AX + 0.014, 1.66, 0.26], means: 'the arm with its spectacle: turnX 0 level (stop), −0.75 dropped (the line is clear)' }, // prettier-ignore
   ],
   build(k) {
     k.object('body', () => {

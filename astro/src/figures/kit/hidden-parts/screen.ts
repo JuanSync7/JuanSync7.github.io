@@ -1,8 +1,8 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
-import type { Spec } from './compose.ts';
+import { layout, tracksOf, type Spec } from './compose.ts';
 import { LIMITS } from './limits.ts';
 import { cornersOf, type Mark } from './measure.ts';
-import { axisOf, isShown, valueAt, type Track } from './motion.ts';
+import { axisOf, valueAt, type Played } from './motion.ts';
 import type { Tier, V3 } from './pen.ts';
 
 /** How much of the card a scene's motion changes between the two frames the site's figure audit compares,
@@ -25,7 +25,7 @@ const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const INK: Record<Tier, number> = { edge: 0.9, soft: 0.5, faint: 0.22, hot: 0.6 };
 const SIGNAL = 0.5;
 
-/** A mover posed at a time: shown or gone, how far it is shifted, its turn about x, y and z, its height's
+/** A mover posed at a time: shown or gone (a level at nothing), how far it is shifted, its turn about x, y and z, its height's
  *  share, and the share of its lines a reveal has drawn. */
 interface Pose {
   shown: boolean;
@@ -36,23 +36,20 @@ interface Pose {
 }
 
 /** A mover's pose at u seconds into the cycle, as the package's `play` sets it. */
-function poseOf(tracks: readonly Track[], yaw: number, u: number): Pose {
+function poseOf(tracks: readonly Played[], yaw: number, u: number): Pose {
   const pose: Pose = { shown: true, shift: [0, 0, 0], turn: [0, 0, 0], scale: 1, reveal: 1 };
   for (const tr of tracks) {
-    const v = valueAt(tr.keys, u);
-    const shown = isShown(tr, u);
+    const v = valueAt(tr.keys, u, tr.ease);
     const axis = axisOf(tr.channel.slice(-1) as 'X' | 'Y' | 'Z', yaw);
-    if (tr.channel === 'reveal') pose.reveal = shown ? Math.min(1, Math.max(0, v)) : 0;
+    if (tr.channel === 'reveal') pose.reveal = Math.min(1, Math.max(0, v));
     else if (tr.channel === 'scaleY') {
       pose.scale = Math.max(LIMITS.scaleMin, v);
-      pose.shown &&= shown && v > LIMITS.scaleMin;
+      pose.shown &&= v > LIMITS.scaleMin;
     } else if (tr.channel.startsWith('move')) {
       pose.shift = pose.shift.map((d, i) => d + (axis[i] ?? 0) * v) as V3;
-      pose.shown &&= shown;
     } else {
       const i = axis.findIndex((a) => a !== 0);
       pose.turn[i] = (axis[i] ?? 1) * v;
-      pose.shown &&= shown;
     }
   }
   return pose;
@@ -147,7 +144,8 @@ export function shotsAt(
   t: number,
 ): Shot[] {
   const { onCard } = cardOf(spec);
-  const poses = new Map([...rest].map(([name, at]) => [name, poseOf(spec.motion.tracks.filter((tr) => tr.mover === name), at.yaw, t)])); // prettier-ignore
+  const tracks = tracksOf(spec, layout(spec).placed);
+  const poses = new Map([...rest].map(([name, at]) => [name, poseOf(tracks.filter((tr) => tr.mover === name), at.yaw, t)])); // prettier-ignore
   const totals = new Map<string, number>();
   for (const m of marks) totals.set(m.mover ?? '', (totals.get(m.mover ?? '') ?? 0) + 1);
   const count = new Map<string, number>();

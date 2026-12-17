@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** A layout board for a diagram of boxes and lines, with the gauge that checks the gap between two boxes. */
@@ -20,8 +21,8 @@ export const diagramBoard = definePart({
   box: () => [-0.2, 0, -0.5, 0.2, GY, 0.5],
   foot: () => [-0.2, -0.5, 0.2, 0.5],
   movers: () => [
-    { name: 'gauge', pivot: [BX, GY, 0], motions: ['moveY'], means: 'the clearance gauge: moveY 0 raised above the gap, −0.4 down in it' }, // prettier-ignore
-    { name: 'links', pivot: [BX, B0, 0], motions: ['reveal'], means: 'the lines between the panels, drawn in as they are routed' }, // prettier-ignore
+    { name: 'gauge', pivot: [BX, GY, 0], does: [act('press', 'moveY', [-0.4, 0], 'its guide over the gap')], means: 'the clearance gauge: moveY 0 raised above the gap, −0.4 down in it' }, // prettier-ignore
+    { name: 'links', pivot: [BX, B0, 0], does: [act('connect', 'reveal', [0, 1], 'the panels they join')], means: 'the lines between the panels, drawn in as they are routed' }, // prettier-ignore
   ],
   hot: ['gauge'],
   build(k, _p, o) {
@@ -93,7 +94,7 @@ export const citationBoard = definePart({
   box: () => [-0.2, 0, -0.4, 0.2, D1 + 0.01, 0.4],
   foot: () => [-0.2, -0.4, 0.2, 0.4],
   movers: () => [
-    { name: 'cursor', pivot: [DX, CY, 0], motions: ['moveY'], means: 'the cursor bar: moveY 0 at the top line, −0.2 on a cited line inside a hunk' }, // prettier-ignore
+    { name: 'cursor', pivot: [DX, CY, 0], does: [act('slide', 'moveY', [-0.2, 0], 'the margin of the sheet')], means: 'the cursor bar: moveY 0 at the top line, −0.2 on a cited line inside a hunk' }, // prettier-ignore
   ],
   hot: ['cursor'],
   build(k, _p, o) {

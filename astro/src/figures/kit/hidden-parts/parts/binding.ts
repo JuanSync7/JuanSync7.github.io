@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** Bookbinding: the sewing frame a book is gathered and sewn on, section by section. */
@@ -29,7 +30,7 @@ export const sewingFrame = definePart({
   box: () => [-BX, 0, -BZ, BX, CY + 0.06, BZ],
   foot: () => [-BX, -BZ, BX, BZ],
   movers: () => [
-    { name: 'quire', pivot: [HX, HY, 0], motions: ['turnZ'], means: `the next section, hinged at its fore-edge: turnZ 0 held up by its spine edge, −${UP} laid on the pile with its spine to the cords` }, // prettier-ignore
+    { name: 'quire', pivot: [HX, HY, 0], does: [act('open', 'turnZ', [-UP, 0], 'its fore-edge on the pile')], means: `the next section, hinged at its fore-edge: turnZ 0 held up by its spine edge, −${UP} laid on the pile with its spine to the cords` }, // prettier-ignore
   ],
   hot: ['quire'],
   build(k, _p, o) {

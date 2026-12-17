@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Ratchet (radar, 6 December 2026): turns the rules written in an agent's instruction files into typed checks
  *  with tests, and runs them in the harness's own hook before a command executes, like a poka-yoke jig on a
@@ -8,6 +8,12 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  rides the belt towards the hook, is stopped and sent back with the fix, and the log keeps the event.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+/** One tooth of the twelve: the wheel ends each cycle a tooth on, where it looks as it did. */
+const TOOTH = Math.PI / 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-12-06-ratchet',
@@ -46,46 +52,15 @@ const spec: Spec = {
   hot: 'log.tape-a',
   signature: { part: 'jig', noun: 'ratchet' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'a command rides the belt to the hook, the rule’s wheel clicks one tooth forward and the pawl drops behind it, and the command is sent back with the fix, while the log’s tape turns, taking down every call', // prettier-ignore
+    lead: 'spin',
     tracks: [
-      {
-        mover: 'command',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [2.2, 0.85],
-          [3.2, 0.85],
-          [4.4, 0],
-        ],
-      },
-      {
-        mover: 'belt.slats',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [2.2, 0.3],
-        ],
-      },
-      {
-        mover: 'jig.wheel',
-        channel: 'turnX',
-        keys: [
-          [1.4, 0],
-          [2.4, 0.52],
-          [4.6, 0.52],
-        ],
-      },
-      ...(['reel-a', 'tape-a', 'reel-b', 'tape-b'] as const).map((m) => ({ mover: `log.${m}`, channel: 'turnX' as const, keys: [[0, 0], [5, 2 * Math.PI]] as [number, number][] })), // prettier-ignore
-      {
-        mover: 'jig.pawl',
-        channel: 'turnX',
-        keys: [
-          [1.4, 0],
-          [1.9, 0.15],
-          [2.4, 0],
-        ],
-      },
+      { mover: 'command', action: 'travel', channel: 'moveX', keys: there([[0, 0], [2.2, 0.24]]) }, // prettier-ignore
+      { mover: 'belt.slats', action: 'run', keys: there([[0, 0], [2.2, 0.24]]) }, // prettier-ignore
+      { mover: 'jig.wheel', action: 'spin', keys: [[1.4, 0], [2.4, TOOTH]] }, // prettier-ignore
+      { mover: 'jig.pawl', action: 'swing', keys: [[1.4, 0], [1.9, 0.15], [2.4, 0]] }, // prettier-ignore
+      ...(['reel-a', 'tape-a', 'reel-b', 'tape-b'] as const).map((m) => ({ mover: `log.${m}`, action: 'spin' as const, ease: 'steady' as const, keys: [[0, 0], [CYCLE, 2 * Math.PI]] as [number, number][] })), // prettier-ignore
     ],
   },
 };

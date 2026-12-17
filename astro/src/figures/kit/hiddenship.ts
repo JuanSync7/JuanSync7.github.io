@@ -7,6 +7,7 @@ import { cullBaked } from './hiddencull';
 import { depthField } from './hiddendepth';
 import type { HiddenScene } from './hiddenline';
 import { LOOK, RIGHT, UP, cornersOf, type Frame } from './hiddenview';
+import { wrapIssues, wrapOf } from './hiddenwrap';
 
 /** Builds a hidden-line scene the way the site ships it, and checks it. The build calls this for
  *  every scene (pages/baked/[scene].json.ts) and fails on any finding; `npm run hidden-line:check`
@@ -111,6 +112,7 @@ export function shipScene(s: HiddenScene): Shipped {
       ...leakIssues('moving parts at rest: their', lives, field, coarse, step, ink),
       ...leakIssues('still lines behind a moving part at rest: the', still, livesField, coarse, step, ink),
     );
+  if (s.move && s.loop !== undefined) findings.push(...wrapIssues(wrapOf(s.move, baked, s.loop, span), s.loop));
   const segments = Object.values(baked.root.line).reduce((n, a) => n + (a ? a.length / 6 : 0), 0);
   return { baked, findings, stats: { segments, cut, ms: Math.round(performance.now() - t0) } };
 }

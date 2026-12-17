@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** quire (radar, 15 December 2026): a wiki written from a repository by the coding agent already in use, with
  *  a deterministic kernel around the model. Git decides which pages are stale and who wrote the code under
@@ -10,6 +10,10 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  board in the corner is where a cited line is looked up.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-12-15-quire',
@@ -34,13 +38,14 @@ const spec: Spec = {
   hot: 'frame.quire',
   signature: { part: 'frame', noun: 'wiki' },
   motion: {
-    cycle: 6,
+    cycle: CYCLE,
     says: 'the line that went stale is set back into the page, the next section turns down onto the sewn pile, its collating mark the next step up the spine, and the press comes down to stamp the page with its authors', // prettier-ignore
+    lead: 'print',
     tracks: [
-      { mover: 'forme.clause', channel: 'moveY', keys: [[0, 0.22], [0.6, 0.22], [1.6, 0], [4.6, 0], [5.6, 0.22], [6, 0.22]] }, // prettier-ignore
-      { mover: 'frame.quire', channel: 'turnZ', keys: [[0, 0], [0.8, 0], [2.2, -0.45], [4.8, -0.45], [5.6, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'authors.ram', channel: 'moveY', keys: [[0, 0], [1.6, 0], [2.5, -0.18], [3.4, -0.18], [4.2, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'authors.seal', channel: 'reveal', keys: [[0, 0], [2.4, 0], [2.6, 1], [5.2, 1], [5.6, 0], [6, 0]] }, // prettier-ignore
+      { mover: 'forme.clause', action: 'lift', keys: there([[0.6, 0.22], [1.6, 0]]) }, // prettier-ignore
+      { mover: 'frame.quire', action: 'open', keys: there([[0.8, 0], [2.2, -0.45]]) }, // prettier-ignore
+      { mover: 'authors.ram', action: 'press', keys: there([[1.6, 0], [2.5, -0.18]]) }, // prettier-ignore
+      { mover: 'authors.seal', action: 'print', keys: there([[2.4, 0], [2.6, 1]]) }, // prettier-ignore
     ],
   },
 };

@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { Pen, Tier } from '../pen.ts';
 
@@ -11,6 +12,9 @@ const [SX, PY] = [0.14, 1.32];
 const BELLS = [-0.48, 0, 0.48];
 /** The pull's pivot on the board's face near its +z end, and how long its lever is. */
 const [LX, LY, LZ, LL] = [WX + 0.025, 1.05, 0.66, 0.3];
+
+/** How a bell rings: it swings on its sprung arm either way along the board, about the carrier it hangs from. */
+const RINGS = act('swing', 'turnX', [-0.55, 0.55], 'its carrier on the board');
 
 /** A bell on its sprung arm, drawn about the arm's pivot: the arm, the crown and the cup. */
 const bell = (k: Pen): void => {
@@ -39,9 +43,9 @@ export const bellBoard = definePart({
   box: () => [-0.2, 0, -HZ, SX + 0.08, W1, HZ],
   foot: () => [-0.2, -HZ, 0.2, HZ],
   movers: () => [
-    { name: 'bell', pivot: [SX, PY, 0], motions: ['turnX'], means: 'the middle bell on its sprung arm: turnX 0 hangs still, ±0.55 is a full swing either way along the board' }, // prettier-ignore
-    { name: 'pull', pivot: [LX, LY, LZ], motions: ['turnX'], reach: [WX, LY - 0.02, LZ - 0.04, LX + 0.04, LY + LL + 0.06, LZ + 0.34], means: 'the pull lever: turnX 0 stands upright, 0.9 is pulled outward past the board’s end' }, // prettier-ignore
-    { name: 'tag', pivot: [SX, PY, 0], motions: ['turnX'], means: 'the name tag under the middle bell: swings with it (the same turnX)' }, // prettier-ignore
+    { name: 'bell', pivot: [SX, PY, 0], does: [RINGS], means: 'the middle bell on its sprung arm: turnX 0 hangs still, ±0.55 is a full swing either way along the board' }, // prettier-ignore
+    { name: 'pull', pivot: [LX, LY, LZ], does: [act('swing', 'turnX', [0, 0.9], 'its pivot on the board’s face')], reach: [WX, LY - 0.02, LZ - 0.04, LX + 0.04, LY + LL + 0.06, LZ + 0.34], means: 'the pull lever: turnX 0 stands upright, 0.9 is pulled outward past the board’s end' }, // prettier-ignore
+    { name: 'tag', pivot: [SX, PY, 0], does: [rides({ ...RINGS, by: 'the bell it hangs under' }, 'bell')], means: 'the name tag under the middle bell: swings with it (the same turnX)' }, // prettier-ignore
   ],
   hot: ['tag'],
   build(k, _p, o) {

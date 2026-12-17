@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** LeanHardware (radar, 11 December 2026): a research method that asks the designer what an unclear hardware
  *  spec means before any RTL is written, then proves the generated RTL does that in Lean 4. The spec stands on
@@ -12,6 +12,10 @@ import type { Spec } from '../hidden-parts/index.ts';
 
 /** The pick starts over reading A, is part way across at 0.8 s and over reading B by 1.8 s; the press is down at 2.6 s, so the two
  *  frames the audit compares show the answer, then the proof (R-HL-10). Everything is back by 5.8 s. */
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+
 const spec: Spec = {
   id: '2026-12-11-leanhardware',
   day: '2026-12-11',
@@ -37,13 +41,14 @@ const spec: Spec = {
   hot: 'witness.pick',
   signature: { part: 'witness', noun: 'witness' },
   motion: {
-    cycle: 6,
+    cycle: CYCLE,
     says: 'the pick slides from one reading to the one the designer says is right, then the press comes down as the proof is checked', // prettier-ignore
+    lead: 'press',
     tracks: [
-      { mover: 'witness.pick', channel: 'moveZ', keys: [[0, -0.25], [0.4, -0.22], [0.8, -0.17], [1.8, 0.25], [5, 0.25], [5.6, -0.25]] }, // prettier-ignore
-      { mover: 'screen.screen', channel: 'reveal', keys: [[0, 0], [2.4, 1], [5.4, 1], [5.8, 0]] }, // prettier-ignore
-      { mover: 'kernel.ram', channel: 'moveY', keys: [[1.8, 0], [2.3, -0.18], [3.4, -0.18], [3.9, 0]] }, // prettier-ignore
-      { mover: 'kernel.seal', channel: 'reveal', keys: [[2.2, 0], [2.4, 1], [5.2, 1], [5.6, 0]] }, // prettier-ignore
+      { mover: 'witness.pick', action: 'slide', keys: there([[0, -0.25], [0.4, -0.22], [0.8, -0.17], [1.8, 0.25]]) }, // prettier-ignore
+      { mover: 'screen.screen', action: 'type', keys: there([[0, 0], [2.4, 1]]) }, // prettier-ignore
+      { mover: 'kernel.ram', action: 'press', keys: there([[1.8, 0], [2.3, -0.18]]) }, // prettier-ignore
+      { mover: 'kernel.seal', action: 'print', keys: there([[2.2, 0], [2.4, 1]]) }, // prettier-ignore
     ],
   },
 };

@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, num, toneOf } from '../part.ts';
 
 /** Things that stop what travels before it gets through: a lane's pop-up stop, the brakes of a lane, and a
@@ -29,14 +30,14 @@ export const laneStop = definePart({
       {
         name: 'plate',
         pivot: [HX, HY, 0],
-        motions: ['turnZ'],
+        does: [act('open', 'turnZ', [-0.95, 0], 'its hinge across the lane')],
         reach: [-D / 2, 0.01, -wi, D / 2, 0.4, wi],
         means: 'the plate: turnZ 0 lying flat in the lane, −0.95 tilted up across it',
       },
       {
         name: 'band',
         pivot: [HX, HY, 0],
-        motions: ['turnZ'],
+        does: [rides(act('open', 'turnZ', [-0.95, 0], 'the plate it is on'), 'plate')],
         reach: [-D / 2, 0.01, -wi, D / 2, 0.4, wi],
         means: 'the chevron band across the plate: tilts with it (the same turnZ)',
       },
@@ -88,9 +89,10 @@ export const boundaryFence = definePart({
   movers: (p) => {
     const hz = num(p, 'length') / 2 - PS - GW;
     const reach: [number, number, number, number, number, number] = [-GW, G0 - 0.01, hz, 0.03, G1 + 0.01, hz + GW]; // prettier-ignore
+    const swings = act('open', 'turnY', [-1, 0], 'its strap hinges on the hinge post');
     return [
-      { name: 'gate', pivot: [0, 0, hz], motions: ['turnY'], reach, means: 'the gate leaf on its hinge: turnY 0 shut in the line of the fence, −1 swung open into the plot behind (−x)' }, // prettier-ignore
-      { name: 'notice', pivot: [0, 0, hz], motions: ['turnY'], reach, means: 'the no-entry notice on the gate: swings with it (the same turnY)' }, // prettier-ignore
+      { name: 'gate', pivot: [0, 0, hz], does: [swings], reach, means: 'the gate leaf on its hinge: turnY 0 shut in the line of the fence, −1 swung open into the plot behind (−x)' }, // prettier-ignore
+      { name: 'notice', pivot: [0, 0, hz], does: [rides({ ...swings, by: 'the gate it is screwed to' }, 'gate')], reach, means: 'the no-entry notice on the gate: swings with it (the same turnY)' }, // prettier-ignore
     ];
   },
   hot: ['notice'],

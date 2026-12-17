@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** skill-doctor (radar, 14 December 2026): a checker for agent skills that fail without an error, and a loop
  *  that measures whether a description makes the agent load its skill. Below stairs, a call comes in from the
@@ -10,9 +10,13 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
 /** The pull tips out by 0.7 s and is let back by 2.4 s. The bell hangs still, is at the top of its first swing
- *  at 0.8 s and at the far side at 2.6 s, so the two frames the audit compares show the call made and the bell
- *  ringing (R-HL-10); it settles by 4.4 s. */
-const RING: [number, number][] = [[0, 0], [0.45, 0], [0.8, 0.55], [1.4, -0.55], [2, 0.55], [2.6, -0.55], [3.1, 0.34], [3.6, -0.18], [4.4, 0], [6, 0]]; // prettier-ignore
+ *  at 0.8 s and on its way back from the far side at 2.6 s, so the two frames the audit compares show the call
+ *  made and the bell ringing (R-HL-10). It is at the top of a swing at 3 s, where the second half of the cycle
+ *  takes the same keys backwards: a second call, the bell swinging on and then hanging still, so the loop has
+ *  no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const RING = there([[0, 0], [0.45, 0], [0.8, 0.55], [1.35, -0.55], [1.9, 0.55], [2.45, -0.55], [3, 0.55]]); // prettier-ignore
 
 const spec: Spec = {
   id: '2026-12-14-skill-doctor',
@@ -37,13 +41,14 @@ const spec: Spec = {
   hot: 'board.tag',
   signature: { part: 'board', noun: 'trigger' },
   motion: {
-    cycle: 6,
+    cycle: CYCLE,
     says: 'a test prompt pulls the call lever, the one bell whose name tag matches swings and the others hang still, and the meter rises to the share of calls that were answered', // prettier-ignore
+    lead: 'swing',
     tracks: [
-      { mover: 'board.bell', channel: 'turnX', keys: RING },
-      { mover: 'board.tag', channel: 'turnX', keys: RING },
-      { mover: 'board.pull', channel: 'turnX', keys: [[0, 0], [0.2, 0], [0.7, 0.9], [1.3, 0.9], [2.4, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'rate.needle', channel: 'turnZ', keys: [[0, 1.05], [0.8, 0.9], [2.4, -0.84], [5, -0.84], [5.8, 1.05]] }, // prettier-ignore
+      { mover: 'board.bell', action: 'swing', keys: RING },
+      { mover: 'board.tag', action: 'swing', keys: RING },
+      { mover: 'board.pull', action: 'swing', keys: there([[0.2, 0], [0.7, 0.9], [1.3, 0.9], [2.4, 0]]) }, // prettier-ignore
+      { mover: 'rate.needle', action: 'swing', keys: there([[0, 1.05], [0.8, 0.9], [2.4, -0.84]]) }, // prettier-ignore
     ],
   },
 };

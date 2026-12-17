@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 import { drawerFront, padlock, slatsX } from './pieces.ts';
@@ -49,8 +50,13 @@ export const filingCabinet = definePart({
   box: () => [X0, 0, Z0, X1 + 0.025, H + 0.001, Z1],
   foot: () => [X0, Z0, X1, Z1],
   movers: () => [
-    { name: 'drawer', pivot: [0, 0, 0], motions: ['moveX'], means: 'the third drawer: moveX 0..0.55 pulls it out' },
-    { name: 'sheet', pivot: SHEET, motions: ['moveX', 'moveY'], means: 'the document: moveX with the drawer, moveY 0..0.42 lifts it' }, // prettier-ignore
+    {
+      name: 'drawer',
+      pivot: [0, 0, 0],
+      does: [act('slide', 'moveX', [0, 0.55], 'its runners in the cabinet')],
+      means: 'the third drawer: moveX 0..0.55 pulls it out',
+    },
+    { name: 'sheet', pivot: SHEET, does: [rides(act('slide', 'moveX', [0, 0.55], 'the drawer it is filed in'), 'drawer'), act('lift', 'moveY', [0, 0.42], 'the drawer it is filed in')], means: 'the document: moveX with the drawer, moveY 0..0.42 lifts it' }, // prettier-ignore
   ],
   hot: ['sheet'],
   build(k, _p, o) {

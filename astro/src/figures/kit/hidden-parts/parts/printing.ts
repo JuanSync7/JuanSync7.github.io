@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** A letterpress imposing stone at its real size: a page of type locked in a chase, one line lifted out and set again. */
@@ -25,7 +26,7 @@ export const pageForme = definePart({
   box: () => [-SX, 0, -SZ, SX, SY + 0.03, SZ],
   foot: () => [-SX, -SZ, SX, SZ],
   movers: () => [
-    { name: 'clause', pivot: [rowX(ROW), LY, 0], motions: ['moveY'],
+    { name: 'clause', pivot: [rowX(ROW), LY, 0], does: [act('lift', 'moveY', [0, 0.22], 'its row in the page')],
       reach: [rowX(ROW) - 0.015, LY, -LEN / 2, rowX(ROW) + 0.015, LY + 0.31, LEN / 2], means: 'the clause: moveY 0 locked in its row, 0.22 lifted out of the page' }, // prettier-ignore
   ],
   hot: ['clause'],

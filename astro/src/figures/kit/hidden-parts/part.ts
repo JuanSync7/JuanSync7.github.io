@@ -8,8 +8,51 @@ import type { Pen, V3 } from './pen.ts';
  *  (where its doors, dials and labels are) faces +x or +z, the two faces the one isometric view sees. */
 
 export type Category = 'surface' | 'furniture' | 'storage' | 'machine' | 'flow' | 'record' | 'freight' | 'item';
-/** How a moving part may move: slide along, turn about, grow up its own axis, or be drawn in along its lines. */
+/** What a motion sets on a mover: a move along, a turn about, a growth up its own axis, or a share of its lines
+ *  drawn in. A mover never declares a channel bare: it declares an action (actions.ts) that drives one. */
 export type Channel = 'moveX' | 'moveY' | 'moveZ' | 'turnX' | 'turnY' | 'turnZ' | 'scaleY' | 'reveal';
+/** The closed vocabulary of motion (actions.ts says what each means, the channels it may drive and what the part
+ *  must have for it to make sense). */
+export type Action =
+  | 'slide'
+  | 'open'
+  | 'spin'
+  | 'run'
+  | 'swing'
+  | 'press'
+  | 'lift'
+  | 'stack'
+  | 'travel'
+  | 'fill'
+  | 'type'
+  | 'tick'
+  | 'scribble'
+  | 'trace'
+  | 'connect'
+  | 'print'
+  | 'blink';
+
+/** One way a mover moves, and the mechanism that lets it: a slide names its guide, an open its hinge edge and
+ *  stop, a spin its axle. A scene's track names the action, and the checks hold the track to this. */
+export interface Does {
+  action: Action;
+  /** The channel it drives, about or along the part's own axis. */
+  channel: Channel;
+  /** The mechanism, as a person would name it: the guide or rail a slide runs in, the hinge edge an open turns
+   *  on, the axle a spin turns on, the pivot a swing hangs from, the column a press runs down, what a lift
+   *  raises it out of, the seat a stack sets it on, the screen or sheet a drawn action draws on. */
+  by: string;
+  /** The values it may take, from its rest (0) to its stops: metres along, radians about, a share (0..1) for
+   *  fill and the drawn actions. Left out for a spin, which turns on for ever. */
+  range?: readonly [number, number];
+  /** A spin: the step after which it looks the same again (radians: a turn, or a tooth of a wheel). A loop
+   *  advances it by whole steps. */
+  period?: number;
+  /** It rides another mover of the part (a label on its card, a tape on its reel, a tag on a level): its track
+   *  is that mover's track of the same action, its values `times` that mover's. */
+  with?: string;
+  times?: number;
+}
 /** [x0, y0, z0, x1, y1, z1] in the part's own frame. */
 export type Box = readonly [number, number, number, number, number, number];
 export type Params = Readonly<Record<string, number>>;
@@ -41,7 +84,8 @@ export interface Mover {
   name: string;
   /** Where it turns or grows from, in the part's frame. */
   pivot: V3;
-  motions: readonly Channel[];
+  /** Every way it moves (actions.ts), each with its mechanism. */
+  does: readonly Does[];
   /** The space it fills at rest beyond the part's box (a barrier's boom across a lane), if any. */
   reach?: Box;
   means: string;
@@ -77,8 +121,8 @@ export interface Part {
   /** Free space inside its box where another part may stand on the floor (under a desk). */
   bays(p: Params): Readonly<Record<string, Box>>;
   movers(p: Params): readonly Mover[];
-  /** When the whole part may move as one (a parcel carried along), how. */
-  carried: readonly Channel[];
+  /** When the whole part may move as one (a parcel carried along), how: a `travel` on what carries it. */
+  carried: readonly Does[];
   /** Its pieces that may be the scene's hot thing (a mover's name, or a named piece). */
   hot: readonly string[];
   /** How a hot piece is drawn hot: by default in the hot tier on the ground (`outline`); `solid`, filled with

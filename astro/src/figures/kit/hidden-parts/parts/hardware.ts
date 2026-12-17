@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 
@@ -27,8 +28,8 @@ export const fpgaCard = definePart({
     power: { at: [RW, 0.015, 0.012], kind: 'port', means: 'the riser’s power and PCIe lead, low on its end' },
   }),
   movers: () => [
-    { name: 'card', pivot: [0, RH, 0], motions: ['moveY'], means: 'the card: moveY 0 seated in the riser, up to 0.12 lifted out' }, // prettier-ignore
-    { name: 'lights', pivot: [0, RH, 0], motions: ['moveY'], means: 'the card’s status lights: move with it (the same moveY)' }, // prettier-ignore
+    { name: 'card', pivot: [0, RH, 0], does: [act('lift', 'moveY', [0, 0.12], 'the riser it seats in')], means: 'the card: moveY 0 seated in the riser, up to 0.12 lifted out' }, // prettier-ignore
+    { name: 'lights', pivot: [0, RH, 0], does: [rides(act('lift', 'moveY', [0, 0.12], 'the card they are on'), 'card')], means: 'the card’s status lights: move with it (the same moveY)' }, // prettier-ignore
   ],
   hot: ['lights'],
   build(k, _p, o) {
@@ -72,8 +73,8 @@ export const testSocket = definePart({
     lead: { at: [EW, 0.012, -0.05], kind: 'port', means: 'the board’s lead, at its +x edge' },
   }),
   movers: () => [
-    { name: 'lid', pivot: [0, ET + SH, -SW], motions: ['turnX'], means: 'the lid: turnX 0 shut, −1.9 open' },
-    { name: 'chip', pivot: [0, ET + 0.01, 0], motions: ['moveY'], means: 'the chip: moveY 0 seated, up to 0.08 lifted out' }, // prettier-ignore
+    { name: 'lid', pivot: [0, ET + SH, -SW], does: [act('open', 'turnX', [-1.9, 0], 'its hinge along the socket’s back')], means: 'the lid: turnX 0 shut, −1.9 open' }, // prettier-ignore
+    { name: 'chip', pivot: [0, ET + 0.01, 0], does: [act('lift', 'moveY', [0, 0.08], 'the socket it seats in')], means: 'the chip: moveY 0 seated, up to 0.08 lifted out' }, // prettier-ignore
   ],
   hot: ['chip'],
   hotFill: { chip: 'solid' },
@@ -147,7 +148,7 @@ export const circuitBoard = definePart({
     header: { at: [CW, CS + 0.002, -0.08], kind: 'port', means: 'the pin header’s lead, at the board’s +x edge' },
   }),
   movers: () => [
-    { name: 'traces', pivot: [0, CS + 0.003, 0], motions: ['reveal'], means: 'the signal path, lit along its traces from chip to chip' }, // prettier-ignore
+    { name: 'traces', pivot: [0, CS + 0.003, 0], does: [act('trace', 'reveal', [0, 1], 'the board’s copper traces')], means: 'the signal path, lit along its traces from chip to chip' }, // prettier-ignore
   ],
   hot: ['traces'],
   build(k, _p, o) {
@@ -193,7 +194,7 @@ export const trainiumTray = definePart({
     {
       name: 'kernel',
       pivot: [0, TP, KZ],
-      motions: ['moveY', 'moveZ'],
+      does: [act('lift', 'moveY', [0, 0.05], 'the chips it lies on'), act('slide', 'moveZ', [0, 0.62], 'the tray’s side rails')], // prettier-ignore
       reach: [-0.35, TP, -0.36, 0.35, 0.09, 0.34],
       means:
         'the fused kernel, a band: moveY 0.04 lifts it clear of the chips, moveZ 0..0.62 sweeps it from the lane to the last row',

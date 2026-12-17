@@ -50,6 +50,28 @@ for (const [name, s, want] of scenes) {
   report(want === null ? got === '' : got.includes(want), name, got);
 }
 
+// The frame check on a loop's wrap (the owner, 11 December 2026: "it should not suddenly restart"): a cart that
+// rolls out and back passes; one that rolls out and starts again, a mark drawn in and never out, and a part
+// there at the end and gone at the start are each caught.
+{
+  const cart = (k: Sketch): void => (
+    floor(k),
+    k.moving('cart', [0.6, 0, 1], () => k.box(-0.2, 0, -0.2, 0.2, 0.3, 0.2))
+  );
+  const mark = (k: Sketch): void => (floor(k), k.moving('mark', [1, 0.001, 1], () => [0, 1, 2, 3].forEach((i) => k.line([[-0.4, 0, i * 0.1], [0.4, 0, i * 0.1]])))); // prettier-ignore
+  const out = (t: number): number => Math.sin((Math.PI * t) / 4) ** 2;
+  const loops: [string, HiddenScene, string | null][] = [
+    ['a cart that rolls out and back, its loop closed', scene(cart, { move: (d, t) => d.moving.get('cart')?.position.set(0.6 + 0.8 * out(t), 0, 1), cycle: 4, loop: 4 }), null], // prettier-ignore
+    ['a cart that rolls out and starts again', scene(cart, { move: (d, t) => d.moving.get('cart')?.position.set(0.6 + 0.2 * (t % 4), 0, 1), cycle: 4, loop: 4 }), 'across the wrap'], // prettier-ignore
+    ['a mark drawn in and never drawn out', scene(mark, { move: (d, t) => { const g = d.moving.get('mark'); if (g) reveal(g, (t % 4) / 4); }, cycle: 4, loop: 4 }), 'appear or go across the wrap'], // prettier-ignore
+    ['a part there at the end and gone at the start', scene(cart, { move: (d, t) => { const g = d.moving.get('cart'); if (g) g.visible = t % 4 > 1; }, cycle: 4, loop: 4 }), 'one side of the wrap'], // prettier-ignore
+  ];
+  for (const [name, s, want] of loops) {
+    const got = shipScene(s).findings.join(' | ');
+    report(want === null ? got === '' : got.includes(want), name, got);
+  }
+}
+
 // The cull: a thin board's back edges show through its top in a plain bake, and none do after it.
 {
   const k = new Sketch();
@@ -164,7 +186,7 @@ for (const [name, plant, registered, want] of planted) {
   };
   const seen: [string, Composed, string | null][] = [
     ['garmr at rest', garmr, null],
-    ['a hot piece not yet shown at 0.8 s', edit((s) => { const t = s.motion.tracks.find((r) => r.mover === s.hot); if (t) t.shown = [1.0, 4.6]; }), 'of the hot budget.tag'], // prettier-ignore
+    ['a hot piece not yet drawn at 0.8 s', edit((s) => void (s.hot = 'ledger.entry')), 'of the hot ledger.entry'], // prettier-ignore
     ['a low part behind a tall one', edit((s) => { const p = s.parts.find((x) => x.id === 'provider'); if (p) p.at = [0.7, 0.2]; }), 'of provider'], // prettier-ignore
   ];
   for (const [name, scene, want] of seen) {

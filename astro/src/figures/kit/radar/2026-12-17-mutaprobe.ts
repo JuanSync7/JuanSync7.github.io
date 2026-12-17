@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** mutaprobe (radar, 17 December 2026): a gate that asks whether the tests an agent wrote can fail. It plants
  *  one fault at a time in the lines a change touched and counts the tests that notice. At the mouth of a mine
@@ -9,6 +9,10 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  book on the table.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-12-17-mutaprobe',
@@ -29,12 +33,13 @@ const spec: Spec = {
   hot: 'canary.bird',
   signature: { part: 'canary', noun: 'test' },
   motion: {
-    cycle: 6,
+    cycle: CYCLE,
     says: 'the skip is tipped over, as a fault is planted in the change, then the canary drops from its perch because the test can fail, and the result is entered in the tally book', // prettier-ignore
+    lead: 'scribble',
     tracks: [
-      { mover: 'skip.tub', channel: 'turnZ', keys: [[0, 0], [0.9, 0], [1.8, -0.6], [4.4, -0.6], [5.4, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'canary.bird', channel: 'turnZ', keys: [[0, 0], [1.8, 0], [2.3, 3.14], [4.6, 3.14], [5.4, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'tally.entry', channel: 'reveal', keys: [[0, 0], [2.3, 0], [2.8, 1], [5.2, 1], [5.6, 0], [6, 0]] }, // prettier-ignore
+      { mover: 'skip.tub', action: 'swing', keys: there([[0.9, 0], [1.8, -0.6]]) }, // prettier-ignore
+      { mover: 'canary.bird', action: 'swing', keys: there([[1.8, 0], [2.3, 3.14]]) }, // prettier-ignore
+      { mover: 'tally.entry', action: 'scribble', keys: there([[2.3, 0], [2.8, 1]]) }, // prettier-ignore
     ],
   },
 };

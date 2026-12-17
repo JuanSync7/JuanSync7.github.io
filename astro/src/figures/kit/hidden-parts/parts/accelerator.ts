@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** An inference accelerator chassis at its real size: four matrix-unit sleds in a row, one drawn out. */
@@ -26,14 +27,14 @@ export const npuChassis = definePart({
     {
       name: 'unit',
       pivot: [S0, SY0, CD],
-      motions: ['moveZ'],
+      does: [act('slide', 'moveZ', [0, 0.18], 'its slot in the chassis')],
       reach: [S0 - SW, SY0, CD - SD, S0 + SW, SY1, CD + 0.2],
       means: 'the first matrix-unit sled: moveZ 0 seated, 0.18 drawn out of its slot',
     },
     {
       name: 'die',
       pivot: [S0, SY0, CD],
-      motions: ['moveZ'],
+      does: [rides(act('slide', 'moveZ', [0, 0.18], 'the sled it is mounted on'), 'unit')],
       reach: [S0 - SW, SY0, CD - SD, S0 + SW, SY1, CD + 0.2],
       means: 'the matrix unit’s die on the sled’s top, its array of cells: moves with the sled (the same moveZ)',
     },

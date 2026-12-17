@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** rust-anything (radar, 22 November 2026): a tool that lets an agent rewrite a slow function in Rust and
  *  leaves the verdict to a recording. The original program runs on its monitor and its behaviour is taped
@@ -9,8 +9,11 @@ import type { Spec } from '../hidden-parts/index.ts';
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-const SHOWN: [number, number] = [0, 5];
 const TURN = Math.PI * 2;
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-11-22-rust-anything',
@@ -39,17 +42,15 @@ const spec: Spec = {
   hot: 'recorder.tape-a',
   signature: { part: 'recorder', noun: 'recording' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'the original runs and is recorded, the recording replays on the reels against the Rust port, and the gate draws its tick only when every case matches', // prettier-ignore
+    lead: 'spin',
     tracks: [
-      { mover: 'recorder.reel-a', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
-      { mover: 'recorder.tape-a', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
-      { mover: 'recorder.reel-b', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
-      { mover: 'recorder.tape-b', channel: 'turnX', keys: [[0, 0], [0.5, 0.9], [2.6, 3.8], [4, 5.2], [5, TURN]] }, // prettier-ignore
-      { mover: 'case-2', channel: 'moveX', keys: [[0.4, 0], [2.4, 0.4]], shown: [0, 4.6] }, // prettier-ignore
-      { mover: 'original.screen', channel: 'reveal', keys: [[0, 0.3], [1.4, 1]], shown: SHOWN }, // prettier-ignore
-      { mover: 'gate.output', channel: 'reveal', keys: [[0.6, 0], [2, 1]], shown: SHOWN }, // prettier-ignore
-      { mover: 'gate.verdict', channel: 'reveal', keys: [[2, 0], [2.7, 1]], shown: SHOWN }, // prettier-ignore
+      ...(['reel-a', 'tape-a', 'reel-b', 'tape-b'] as const).map((m) => ({ mover: `recorder.${m}`, action: 'spin' as const, ease: 'steady' as const, keys: [[0, 0], [CYCLE, TURN]] as [number, number][] })), // prettier-ignore
+      { mover: 'case-2', action: 'travel', channel: 'moveX', keys: there([[0.4, 0], [2.4, 0.36]]) }, // prettier-ignore
+      { mover: 'original.screen', action: 'type', keys: there([[0, 0.3], [1.4, 1]]) }, // prettier-ignore
+      { mover: 'gate.output', action: 'type', keys: there([[0.6, 0], [2, 1]]) }, // prettier-ignore
+      { mover: 'gate.verdict', action: 'tick', keys: there([[2, 0], [2.7, 1]]) }, // prettier-ignore
     ],
   },
 };

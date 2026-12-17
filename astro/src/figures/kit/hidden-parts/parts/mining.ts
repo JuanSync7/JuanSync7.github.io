@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { Pen, Tier } from '../pen.ts';
 
@@ -32,7 +33,7 @@ export const canaryCage = definePart({
   box: () => [-GR, 0, -CZ, GR, CT + 0.02, CZ],
   foot: () => [-0.09, -CZ, 0.09, CZ],
   movers: () => [
-    { name: 'bird', pivot: [0, PERCH, 0], motions: ['turnZ'], means: 'the canary: turnZ 0 upright on its perch, 3.14 dropped, hanging under it' }, // prettier-ignore
+    { name: 'bird', pivot: [0, PERCH, 0], does: [act('swing', 'turnZ', [0, Math.PI], 'its grip on the perch')], means: 'the canary: turnZ 0 upright on its perch, 3.14 dropped, hanging under it' }, // prettier-ignore
   ],
   hot: ['bird'],
   build(k, _p, o) {
@@ -93,7 +94,7 @@ export const tippingSkip = definePart({
   box: () => [-0.45, 0, -TZ, 0.45, TY + 0.04, TZ],
   foot: () => [-0.45, -TZ, 0.45, TZ],
   movers: () => [
-    { name: 'tub', pivot: [0, TY, 0], motions: ['turnZ'], reach: [-0.46, 0.36, -BZ, 0.56, 1.14, BZ], means: 'the body on its trunnions: turnZ 0 upright, −0.6 tipped over toward +x' }, // prettier-ignore
+    { name: 'tub', pivot: [0, TY, 0], does: [act('swing', 'turnZ', [-0.6, 0], 'its trunnions on the stands')], reach: [-0.46, 0.36, -BZ, 0.56, 1.14, BZ], means: 'the body on its trunnions: turnZ 0 upright, −0.6 tipped over toward +x' }, // prettier-ignore
   ],
   build(k) {
     k.object('track', () => {

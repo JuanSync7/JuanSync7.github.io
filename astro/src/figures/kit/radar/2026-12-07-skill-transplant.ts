@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Skill Transplant (radar, 7 December 2026): takes a stranger's agent skill in without ever installing it. The
  *  foreign folder waits in quarantine and is scanned by plain rules; a first reader with no shell reads it as
@@ -9,6 +9,10 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  that carries only the card from one hatch to the other.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-12-07-skill-transplant',
@@ -61,71 +65,18 @@ const spec: Spec = {
   hot: 'wall.card',
   signature: { part: 'wall', noun: 'quarantine' },
   motion: {
-    cycle: 5,
-    says: 'the method card rides the tray through the wall from the first reader to the second, and the original’s card jams on its gauge while the copy’s goes through', // prettier-ignore
+    cycle: CYCLE,
+    says: 'the scanner types out its findings and marks them, the method card rides the tray through the wall from the first reader to the second, and the original’s card jams on its gauge while the copy’s goes through', // prettier-ignore
+    lead: 'slide',
     tracks: [
-      {
-        mover: 'wall.tray',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [0.6, 0],
-          [2.6, 0.8],
-          [4, 0.8],
-          [4.6, 0],
-        ],
-      },
-      {
-        mover: 'wall.card',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [0.6, 0],
-          [2.6, 0.8],
-          [4, 0.8],
-          [4.6, 0],
-        ],
-      },
-      {
-        mover: 'original.card',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [2.4, -0.2],
-          [4, -0.2],
-          [4.6, 0],
-        ],
-      },
-      {
-        mover: 'original.label',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [2.4, -0.2],
-          [4, -0.2],
-          [4.6, 0],
-        ],
-      },
-      {
-        mover: 'copy.card',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [2.4, -0.43],
-          [4, -0.43],
-          [4.6, 0],
-        ],
-      },
-      {
-        mover: 'copy.label',
-        channel: 'moveX',
-        keys: [
-          [0, 0],
-          [2.4, -0.43],
-          [4, -0.43],
-          [4.6, 0],
-        ],
-      },
+      { mover: 'scan.output', action: 'type', keys: there([[0.2, 0], [1.6, 1]]) }, // prettier-ignore
+      { mover: 'scan.verdict', action: 'tick', keys: there([[1.6, 0], [2.2, 1]]) }, // prettier-ignore
+      { mover: 'wall.tray', action: 'slide', keys: there([[0.6, 0], [2.6, 0.8]]) }, // prettier-ignore
+      { mover: 'wall.card', action: 'slide', keys: there([[0.6, 0], [2.6, 0.8]]) }, // prettier-ignore
+      { mover: 'original.card', action: 'slide', keys: there([[0, 0], [2.4, -0.2]]) }, // prettier-ignore
+      { mover: 'original.label', action: 'slide', keys: there([[0, 0], [2.4, -0.2]]) }, // prettier-ignore
+      { mover: 'copy.card', action: 'slide', keys: there([[0, 0], [2.4, -0.43]]) }, // prettier-ignore
+      { mover: 'copy.label', action: 'slide', keys: there([[0, 0], [2.4, -0.43]]) }, // prettier-ignore
     ],
   },
 };

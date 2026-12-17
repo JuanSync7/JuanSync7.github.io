@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, rides } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 
 /** Security equipment at its real size: a baggage X-ray scanner whose tray rides the belt into the tunnel. */
@@ -21,8 +22,8 @@ export const xrayScanner = definePart({
   box: () => [-0.7, 0, -0.3, 0.7, HY + 0.09, 0.3],
   foot: () => [-0.7, -0.3, 0.7, 0.3],
   movers: () => [
-    { name: 'tray', pivot: [WAIT, BY, 0], motions: ['moveX'], means: 'the tray: moveX 0 waits on the infeed table, −0.5 in the tunnel, −1.0 out at the far end' }, // prettier-ignore
-    { name: 'bag', pivot: [WAIT, BY, 0], motions: ['moveX'], means: 'the bag in the tray, what is scanned: moves with it (the same moveX)' }, // prettier-ignore
+    { name: 'tray', pivot: [WAIT, BY, 0], does: [act('slide', 'moveX', [-1.0, 0], 'the scanner’s roller bed')], means: 'the tray: moveX 0 waits on the infeed table, −0.5 in the tunnel, −1.0 out at the far end' }, // prettier-ignore
+    { name: 'bag', pivot: [WAIT, BY, 0], does: [rides(act('slide', 'moveX', [-1.0, 0], 'the tray it lies in'), 'tray')], means: 'the bag in the tray, what is scanned: moves with it (the same moveX)' }, // prettier-ignore
   ],
   hot: ['bag'],
   build(k, _p, o) {

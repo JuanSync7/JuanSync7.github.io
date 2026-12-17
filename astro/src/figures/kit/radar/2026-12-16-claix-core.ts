@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** claix-core (radar, 16 December 2026): a guard that answers allow, deny or needs approval for a write to a
  *  database before the write happens, with no model in the decision, and that captures the undo first. In a
@@ -10,6 +10,11 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  the database the write is bound for.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const OVER = there([[0.6, 0], [1.8, -0.48]]); // prettier-ignore
 
 const spec: Spec = {
   id: '2026-12-16-claix-core',
@@ -34,13 +39,14 @@ const spec: Spec = {
   hot: 'frame.catch',
   signature: { part: 'frame', noun: 'guard' },
   motion: {
-    cycle: 6,
+    cycle: CYCLE,
     says: 'the entry is written in the register first, then the catch is gripped and the lever comes over because the locking lets it, and only then does the arm of the signal drop', // prettier-ignore
+    lead: 'open',
     tracks: [
-      { mover: 'register.entry', channel: 'reveal', keys: [[0, 0], [0.2, 0], [0.6, 1], [5.2, 1], [5.6, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'frame.lever', channel: 'turnZ', keys: [[0, 0], [0.6, 0], [1.8, -0.48], [4.6, -0.48], [5.6, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'frame.catch', channel: 'turnZ', keys: [[0, 0], [0.6, 0], [1.8, -0.48], [4.6, -0.48], [5.6, 0], [6, 0]] }, // prettier-ignore
-      { mover: 'signal.arm', channel: 'turnX', keys: [[0, 0], [1.8, 0], [2.5, -0.75], [4.2, -0.75], [5.0, 0], [6, 0]] }, // prettier-ignore
+      { mover: 'register.entry', action: 'scribble', keys: there([[0.2, 0], [0.6, 1]]) }, // prettier-ignore
+      { mover: 'frame.lever', action: 'swing', keys: OVER },
+      { mover: 'frame.catch', action: 'swing', keys: OVER },
+      { mover: 'signal.arm', action: 'open', keys: there([[1.8, 0], [2.5, -0.75]]) }, // prettier-ignore
     ],
   },
 };

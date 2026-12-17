@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** safe-anything (radar, 30 November 2026): a Rust security scanner that walks a folder once and applies 110
  *  fixed rules, each tied to a CWE, and reads the files that decide what a coding agent may do: its
@@ -9,6 +9,10 @@ import type { Spec } from '../hidden-parts/index.ts';
  *  is kept in a drawer.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
+
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-11-30-safe-anything',
@@ -30,13 +34,15 @@ const spec: Spec = {
   hot: 'scanner.bag',
   signature: { part: 'scanner', noun: 'scanner' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'a file is pulled from the folder’s cabinet and rides the scanner’s tray into the tunnel, where it is read against the rules and nothing is run', // prettier-ignore
+    lead: 'lift',
     tracks: [
-      { mover: 'scanner.tray', channel: 'moveX', keys: [[0, 0], [0.4, -0.1], [2.6, -0.8], [3.8, -0.8], [4.6, 0]] }, // prettier-ignore
-      { mover: 'scanner.bag', channel: 'moveX', keys: [[0, 0], [0.4, -0.1], [2.6, -0.8], [3.8, -0.8], [4.6, 0]] }, // prettier-ignore
-      { mover: 'files.drawer', channel: 'moveX', keys: [[0, 0], [0.4, 0.12], [1.6, 0.17], [4, 0.17], [4.6, 0]] }, // prettier-ignore
-      { mover: 'files.sheet', channel: 'moveY', keys: [[0.2, 0], [0.8, 0.1], [2.4, 0.3], [4, 0.3], [4.6, 0]] }, // prettier-ignore
+      { mover: 'scanner.tray', action: 'slide', keys: there([[0, 0], [0.4, -0.1], [2.6, -0.8]]) }, // prettier-ignore
+      { mover: 'scanner.bag', action: 'slide', keys: there([[0, 0], [0.4, -0.1], [2.6, -0.8]]) }, // prettier-ignore
+      { mover: 'files.drawer', action: 'slide', keys: there([[0, 0], [0.4, 0.12], [1.6, 0.17]]) }, // prettier-ignore
+      { mover: 'files.sheet', action: 'slide', keys: there([[0, 0], [0.4, 0.12], [1.6, 0.17]]) }, // prettier-ignore
+      { mover: 'files.sheet', action: 'lift', keys: there([[0.2, 0], [0.8, 0.1], [2.4, 0.3]]) }, // prettier-ignore
     ],
   },
 };

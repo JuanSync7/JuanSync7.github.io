@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import type { Spec } from '../hidden-parts/index.ts';
+import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
 
 /** trnrt (radar, 21 November 2026): an inference engine that serves one 320B model on one AWS Trainium box,
  *  and proves each new build still matches a recorded one. A router takes the request and keeps each session
@@ -9,7 +9,9 @@ import type { Spec } from '../hidden-parts/index.ts';
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-const SHOWN: [number, number] = [0, 5];
+/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+const CYCLE = 6;
+const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-11-21-trnrt',
@@ -35,15 +37,16 @@ const spec: Spec = {
   hot: 'trainium.kernel',
   signature: { part: 'trainium', noun: 'Trainium' },
   motion: {
-    cycle: 5,
+    cycle: CYCLE,
     says: 'the request reaches the cache, the fused kernel sweeps the Trainium chips row by row to decode it, and the check desk matches the new output to the recording', // prettier-ignore
+    lead: 'tick',
     tracks: [
-      { mover: 'trainium.kernel', channel: 'moveY', keys: [[0, 0], [0.5, 0.045], [4, 0.045], [4.8, 0]] }, // prettier-ignore
-      { mover: 'trainium.kernel', channel: 'moveZ', keys: [[0.3, 0], [2.6, 0.62], [4, 0.62], [4.8, 0]] }, // prettier-ignore
-      { mover: 'cache.drawer', channel: 'moveX', keys: [[0, 0], [0.4, 0.2], [2, 0.5], [4, 0.5], [5, 0]] }, // prettier-ignore
-      { mover: 'cache.sheet', channel: 'moveX', keys: [[0, 0], [0.4, 0.2], [2, 0.5], [4, 0.5], [5, 0]] }, // prettier-ignore
-      { mover: 'verdict.output', channel: 'reveal', keys: [[0.3, 0], [1.6, 1]], shown: SHOWN }, // prettier-ignore
-      { mover: 'verdict.verdict', channel: 'reveal', keys: [[1.9, 0], [2.6, 1]], shown: SHOWN }, // prettier-ignore
+      { mover: 'trainium.kernel', action: 'lift', keys: there([[0, 0], [0.5, 0.045]]) }, // prettier-ignore
+      { mover: 'trainium.kernel', action: 'slide', keys: there([[0.3, 0], [2.6, 0.62]]) }, // prettier-ignore
+      { mover: 'cache.drawer', action: 'slide', keys: there([[0, 0], [0.4, 0.2], [2, 0.5]]) }, // prettier-ignore
+      { mover: 'cache.sheet', action: 'slide', keys: there([[0, 0], [0.4, 0.2], [2, 0.5]]) }, // prettier-ignore
+      { mover: 'verdict.output', action: 'type', keys: there([[0.3, 0], [1.6, 1]]) }, // prettier-ignore
+      { mover: 'verdict.verdict', action: 'tick', keys: there([[1.9, 0], [2.6, 1]]) }, // prettier-ignore
     ],
   },
 };

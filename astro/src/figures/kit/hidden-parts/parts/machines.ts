@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { act, turns } from '../actions.ts';
 import { definePart, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 import { slatsX } from './pieces.ts';
@@ -182,8 +183,8 @@ export const ratchetWheel = definePart({
   box: () => [-0.12, 0, -0.28, 0.12, 0.64, 0.28],
   foot: () => [-0.12, -0.28, 0.12, 0.28],
   movers: () => [
-    { name: 'wheel', pivot: [0, RC, 0], motions: ['turnX'], means: 'the wheel on its hub: turnX, one tooth is 0.52 rad, forward only' }, // prettier-ignore
-    { name: 'pawl', pivot: [0, 0.6, 0.2], motions: ['turnX'], means: 'the pawl: turnX 0 down on the teeth, about 0.15 to lift over a tooth' }, // prettier-ignore
+    { name: 'wheel', pivot: [0, RC, 0], does: [turns('spin', 'turnX', (Math.PI * 2) / RN, 'its hub between the posts')], means: 'the wheel on its hub: turnX, one tooth is 0.52 rad, forward only' }, // prettier-ignore
+    { name: 'pawl', pivot: [0, 0.6, 0.2], does: [act('swing', 'turnX', [0, 0.15], 'its pin on the post')], means: 'the pawl: turnX 0 down on the teeth, about 0.15 to lift over a tooth' }, // prettier-ignore
   ],
   hot: ['pawl'],
   build(k, _p, o) {

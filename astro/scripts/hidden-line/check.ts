@@ -10,6 +10,8 @@ import {
   buildSpec,
   checkVariety,
   compositionLine,
+  leadShares,
+  LIMITS,
   compositionOf,
   layout,
   MeasurePen,
@@ -21,7 +23,8 @@ import {
 import { isComposed } from '../../src/figures/kit/hiddencompose';
 import { HIDDEN } from '../../src/figures/kit/hiddenline';
 import { seenAtRest, seenIssues } from '../../src/figures/kit/hiddenseen';
-import { shipScene } from '../../src/figures/kit/hiddenship';
+import { shipScene, spanOf } from '../../src/figures/kit/hiddenship';
+import { wrapOf } from '../../src/figures/kit/hiddenwrap';
 import { RADAR_LISTED } from '../../src/figures/kit/radar';
 import { radarIssues } from './radar';
 import { sourceIssues, type Files } from './source';
@@ -44,6 +47,14 @@ for (const [id, scene] of Object.entries(HIDDEN)) {
   const head = `${id}: ${stats.segments} still segments shipped, ${stats.cut.toFixed(1)} m of hidden line removed, ${stats.ms} ms`;
   console.log(`hidden-line: ${findings.length ? 'FAILED' : 'ok'} - ${head}`);
   for (const f of findings) console.log(`    ${f}`);
+  // A looped scene: what the frame check on its wrap measured (its findings are among shipScene's above).
+  if (scene.move && scene.loop !== undefined) {
+    const { parts } = wrapOf(scene.move, shipScene(scene).baked, scene.loop, spanOf(scene.frame));
+    const most = (k: 'move' | 'drawn'): string => Math.max(0, ...parts.map((p) => p[k])).toFixed(2);
+    console.log(
+      `hidden-line: ok - ${id} across the wrap of its ${scene.loop} s loop: lines move at most ${most('move')} px (limit ${LIMITS.wrapMove}), ${most('drawn')} px of line appears or goes (limit ${LIMITS.wrapDrawn}), on the ${LIMITS.phoneCard} px card`,
+    );
+  }
 }
 // The figures, and the pages: a page's build step that bakes a drawing is held to the same rule.
 const files = filesUnder(join(SRC, 'figures'));
@@ -97,6 +108,15 @@ console.log(
   }`,
 );
 for (const f of origins) console.log(`    ${f}`);
+// The lead actions of the whole run: no one action leads too large a share of the scenes (code `lead`).
+const shares = leadShares(specs);
+bad += shares.length;
+const leads = new Map<string, number>();
+for (const s of specs) leads.set(s.motion.lead, (leads.get(s.motion.lead) ?? 0) + 1);
+console.log(
+  `hidden-line: ${shares.length ? 'FAILED' : 'ok'} - the radar's lead actions over ${specs.length} scenes: ${[...leads].map(([a, n]) => `${a} ${n}`).join(', ')} (no action over ${LIMITS.leadShare} of them)`,
+);
+for (const f of shares) console.log(`    ${f}`);
 for (const c of composed) {
   const seen = seenAtRest(c);
   const found = [...seenIssues(c, seen), ...checkVariety(c.spec, specs)];
