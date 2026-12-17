@@ -4,7 +4,7 @@ import { face } from '../../lib/palette/fonts';
 import { applyToSite, siteRoles } from '../../lib/palette/site';
 import { system } from '../../lib/palette/shades';
 import { initial, reduce } from '../../lib/palette/state';
-import MockSite, { type SceneId } from './MockSite';
+import MockSite from './MockSite';
 import SidePanel from './SidePanel';
 import './palette.css';
 
@@ -13,9 +13,9 @@ import './palette.css';
  *  system away as a prompt or as code. It starts from juansync.dev's own palette. */
 export default function PaletteStudio() {
   const [s, dispatch] = useReducer(reduce, null, () => initial(siteRoles('light'), siteRoles('dark')));
-  const [scene, setScene] = useState<SceneId>('swatch-room');
   const [whole, setWhole] = useState(false);
   const [full, setFull] = useState(false);
+  const [side, setSide] = useState(true);
   const overlay = useRef<HTMLDivElement>(null);
 
   const light = system(s.themes.light, 'light');
@@ -52,10 +52,10 @@ export default function PaletteStudio() {
     };
   }, [full]);
 
-  const mock = <MockSite tokens={tokens} body={body} heading={heading} scene={scene} onScene={setScene} full={full} />;
+  const mock = <MockSite tokens={tokens} body={body} heading={heading} full={full} />;
 
   return (
-    <div className="pal">
+    <div className="pal" data-side={side ? undefined : 'closed'}>
       <div className="pal-stage">
         <p className="pal-preview-label">
           {'// preview · '}
@@ -71,6 +71,8 @@ export default function PaletteStudio() {
         whole={whole}
         onWhole={setWhole}
         onFull={() => setFull(true)}
+        open={side}
+        onOpen={setSide}
       />
       {full ? (
         <div
