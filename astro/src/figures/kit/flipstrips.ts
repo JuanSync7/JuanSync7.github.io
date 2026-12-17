@@ -4,8 +4,6 @@ import type { Mark, Pt, Strip } from './flipbook';
  *  A strip is added here and must pass `stripIssues` (the figure throws on one that does not). */
 
 const TAU = Math.PI * 2;
-const clamp = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x);
-const ease = (x: number): number => x * x * (3 - 2 * x);
 
 function ring(cx: number, cy: number, rx: number, ry: number, n = 18): Pt[] {
   return Array.from(
@@ -18,72 +16,93 @@ function run(x0: number, x1: number, y: number, n = 6): Pt[] {
   return Array.from({ length: n }, (_, i): Pt => [x0 + ((x1 - x0) * i) / (n - 1), y]);
 }
 
-/** A leaf: a lens from its stalk at (x, y), `len` long along angle `a`. */
-function leaf(x: number, y: number, a: number, len: number): Pt[] {
-  const side = (u: number, k: number): Pt => {
-    const along = len * u;
-    const out = Math.sin(u * Math.PI) * len * 0.22 * k;
-    return [x + Math.cos(a) * along - Math.sin(a) * out, y + Math.sin(a) * along + Math.cos(a) * out];
-  };
-  return [0, 0.25, 0.5, 0.75, 1].map((u) => side(u, 1)).concat([0.75, 0.5, 0.25].map((u) => side(u, -1)));
+/** A straight-edged outline through `corners`, each edge cut in `n` so the hand rounds only the corners. */
+function poly(corners: readonly Pt[], closed: boolean, n = 4): Pt[] {
+  const out: Pt[] = [];
+  const edges = closed ? corners.length : corners.length - 1;
+  for (let e = 0; e < edges; e++) {
+    const p = corners[e] ?? [0, 0];
+    const q = corners[(e + 1) % corners.length] ?? p;
+    for (let k = 0; k < n; k++) out.push([p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n]);
+  }
+  if (!closed) out.push(corners[corners.length - 1] ?? [0, 0]);
+  return out;
 }
 
-/** The first exercise of every animator: a ball that stretches as it falls and squashes as it
- *  lands, with its spacing closest at the top of the bounce. */
+/** A flat slab seen from above its corner: its outline, the two near edges of its top, its near corner. */
+function slab(cx: number, cy: number, a: number, th: number, tag: Partial<Mark> = {}): Mark[] {
+  const front: Pt = [cx, cy + a / 2];
+  const outline: Pt[] = [
+    [cx - a, cy],
+    [cx, cy - a / 2],
+    [cx + a, cy],
+    [cx + a, cy + th],
+    [cx, cy + a / 2 + th],
+    [cx - a, cy + th],
+  ];
+  return [
+    { pts: poly(outline, true), closed: true, ...tag },
+    { pts: poly([[cx - a, cy], front, [cx + a, cy]], false), fixed: tag.fixed },
+    { pts: [front, [cx, cy + a / 2 + th]], fixed: tag.fixed },
+  ];
+}
+
+/** The animator's first exercise, crossing the page: three bounces, each lower and shorter, the
+ *  ball stretching as it falls and squashing as it lands, its spacing closest at the top of each
+ *  arc. It does not loop: the ball comes to rest and the book is started again. */
+const BOUNCES: readonly (readonly [number, number])[] = [
+  [24, 36],
+  [14, 20],
+  [8, 9],
+];
 const ball: Strip = {
   id: 'ball',
   name: 'bouncing ball',
   look: 'pencil',
-  pages: 24,
-  loop: true,
+  pages: 47,
+  loop: false,
   page(i) {
-    const u = i / 24;
+    let k = i;
+    let top = 0;
+    let u = 0;
+    for (const [n, height] of BOUNCES) {
+      if (k < n) {
+        top = height;
+        u = k / n;
+        break;
+      }
+      k -= n;
+    }
     const h = 4 * u * (1 - u);
-    const land = Math.max(0, 1 - h * 3.2);
-    const tall = 1 + 0.22 * Math.abs(1 - 2 * u) * (1 - land) - 0.24 * land;
-    const r = 7.5;
+    const land = top ? Math.max(0, 1 - h * 3.2) : 0;
+    const force = top / 36;
+    const tall = 1 + force * (0.22 * Math.abs(1 - 2 * u) * (1 - land) - 0.24 * land);
+    const r = 6;
+    const x = 30 + i * 1.28;
+    const up = (top * h) / 36;
     const marks: Mark[] = [
-      { pts: run(10, 90, 58), fixed: true },
-      { pts: ring(50, 60.5, 3 + 5 * (1 - h), 1.1, 10), closed: true },
-      { pts: ring(50, 58 - r * tall - 34 * h, r / tall, r * tall), closed: true, signal: true },
+      { pts: run(22, 96, 58), fixed: true },
+      { pts: ring(x, 60.5, 2.4 + 3.6 * (1 - up), 1.1, 10), closed: true },
+      { pts: ring(x, 58 - r * tall - top * h, r / tall, r * tall), closed: true, signal: true },
     ];
     return marks;
   },
 };
 
-/** A seed leaf by leaf: the stem climbs and sways, two leaves open, the bud swells. It does not
- *  loop: the book ends on the flower and is started again. */
-const sprout: Strip = {
-  id: 'sprout',
-  name: 'sprout',
+/** A chip package taken apart and put back: the lid lifts first and the die follows it up off the
+ *  board, then both come down and the lid closes over the die. The board never moves. */
+const pack: Strip = {
+  id: 'package',
+  name: 'chip package',
   look: 'pencil',
-  pages: 20,
-  loop: false,
+  pages: 24,
+  loop: true,
   page(i) {
-    const g = ease(i / 19);
-    const tall = 4 + 32 * g;
-    const stem = Array.from({ length: 9 }, (_, k): Pt => {
-      const u = k / 8;
-      return [50 + Math.sin(u * 2.2 + i * 0.35) * 1.8 * u, 60 - tall * u];
-    });
-    const open = ease(clamp((g - 0.2) / 0.6));
-    const at = (k: number): Pt => stem[k] ?? [50, 60];
+    const open = (1 + Math.cos((i / 24) * TAU)) / 2;
     const marks: Mark[] = [
-      { pts: run(22, 78, 60), fixed: true },
-      { pts: stem },
-      { pts: leaf(at(3)[0], at(3)[1], -0.5 - 0.25 * open, 13 * open), closed: true },
-      { pts: leaf(at(5)[0], at(5)[1], Math.PI + 0.45 + 0.25 * open, 11 * open), closed: true },
-      {
-        pts: ring(
-          at(8)[0],
-          at(8)[1] - 1,
-          1.2 + 3.4 * ease(clamp((g - 0.5) / 0.5)),
-          1.2 + 3.4 * ease(clamp((g - 0.5) / 0.5)),
-          12,
-        ),
-        closed: true,
-        signal: true,
-      },
+      ...slab(56, 47, 30, 2.5, { fixed: true }),
+      ...slab(56, 45.5 - 9 * open ** 1.6, 9, 1.5, { signal: true }),
+      ...slab(56, 42 - 22 * open, 20, 5),
     ];
     return marks;
   },
@@ -121,7 +140,7 @@ const crane: Strip = {
   },
 };
 
-export const STRIPS: readonly Strip[] = [ball, sprout, crane];
+export const STRIPS: readonly Strip[] = [ball, crane, pack];
 
 export function stripOf(id: unknown): Strip {
   return STRIPS.find((s) => s.id === id) ?? ball;

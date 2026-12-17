@@ -1,11 +1,11 @@
 import { defineCanvasFigure } from './define';
 import { boiled, pageAt, stripIssues, turning, type Mark, type Strip } from './kit/flipbook';
-import { drawMarks, drawPad, padFor, sheet, REST_TURN } from './kit/flippad';
+import { drawHeld, drawMarks, drawPile, drawThumb, falling, flat, padFor, plate, REST_TURN } from './kit/flippad';
 import { stripOf } from './kit/flipstrips';
 import { ink } from './kit/ink';
 import { noise2, type Noise2 } from './kit/noise';
 
-/** A flip-book: a pad of pages, each a slightly different drawing, let go one at a time so the
+/** A flip-book: a booklet of pages, each a slightly different drawing, let go off a thumb one at a time so the
  *  drawing moves. The strip it flips comes from the page (`{ strip }`); every strip is whole pages
  *  drawn in its subject's own look, and this figure only pages them. Left alone it flips at twelve
  *  pages a second. The pointer is a thumb: it holds the book and picks the page under it, with the
@@ -40,14 +40,14 @@ function named(data: unknown): unknown {
 export default defineCanvasFigure<State>({
   id: 'flip-book',
   title: 'Flip-book',
-  alt: 'A small stapled pad with a drawing on its top page and a page caught turning. Each page under it holds the same drawing moved a little, so the drawing moves as the pages are let go.',
-  idea: 'A pad of pages, each drawing a little different from the last, let go one at a time: the drawing moves only because the page changes.',
+  alt: 'A small stapled booklet held by its bound edge. A thumb bends back the pages still to come, one page is falling onto the pile, and each page holds the same drawing moved a little, so the drawing moves as the pages are let go.',
+  idea: 'A booklet whose pages slip off a thumb one at a time, each drawing a little different from the last: the drawing moves only because the page changes.',
   style: 'hairline',
   motion: 'ambient',
   answers: true,
   group: 'feature',
   seed: 1217,
-  aspect: 1.4,
+  aspect: 1,
   setup: ({ rng }) => ({ noise: noise2(rng), books: new Map(), shown: -1, since: 1 }),
   draw: ({ ctx, w, h, t, dt, pointer, hover, still, state, data }) => {
     const strip = stripOf(named(data));
@@ -64,15 +64,27 @@ export default defineCanvasFigure<State>({
           : -1
         : turning(strip, t);
     const pad = padFor(w, h);
-    drawPad(ctx, pad, 1 - page / strip.pages);
+    const left = 1 - page / strip.pages;
+    // While a page is in the air the pile still shows the page before it; the falling page brings the new one.
+    const before = strip.loop ? (page - 1 + strip.pages) % strip.pages : page - 1;
+    const inAir = air >= 0 && before >= 0;
+    const down = inAir ? before : page;
+    drawPile(ctx, pad, left);
     const through = still ? 1 : hover;
     if (through > 0.02)
       for (const back of [2, 1]) {
-        const i = strip.loop ? (page - back + strip.pages) % strip.pages : page - back;
-        if (i >= 0) drawMarks(ctx, pad, pages[i] ?? [], strip.look, state.noise, through * (back === 1 ? 1 : 0.6));
+        const i = strip.loop ? (down - back + strip.pages) % strip.pages : down - back;
+        if (i >= 0)
+          drawMarks(ctx, pad, flat(pad), pages[i] ?? [], strip.look, state.noise, through * (back === 1 ? 1 : 0.6));
       }
-    drawMarks(ctx, pad, pages[page] ?? [], strip.look, state.noise);
-    if (air >= 0) sheet(ctx, pad, air, ink.line(0.7));
+    drawMarks(ctx, pad, flat(pad), pages[down] ?? [], strip.look, state.noise);
+    drawHeld(ctx, pad, left);
+    if (inAir) {
+      const sheet = falling(pad, air);
+      plate(ctx, sheet, ink.line(0.7));
+      drawMarks(ctx, pad, sheet, pages[page] ?? [], strip.look, state.noise);
+    }
+    drawThumb(ctx, pad);
     return thumb ? `page ${page + 1}/${strip.pages}` : 'rest';
   },
 });
