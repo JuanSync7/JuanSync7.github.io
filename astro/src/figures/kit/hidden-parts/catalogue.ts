@@ -13,7 +13,11 @@ import { tapeRecorder } from './parts/recording.ts';
 import { nailFixture } from './parts/fixtures.ts';
 import { cardCatalogue, chainedLog } from './parts/library.ts';
 import { xrayScanner } from './parts/security.ts';
-import { laneStop } from './parts/stops.ts';
+import { bellBoard } from './parts/signals.ts';
+import { sewingFrame } from './parts/binding.ts';
+import { leverFrame, semaphoreSignal } from './parts/railway.ts';
+import { canaryCage, tippingSkip } from './parts/mining.ts';
+import { boundaryFence, laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
 import { pageForme } from './parts/printing.ts';
@@ -33,6 +37,8 @@ export const PARTS: readonly Part[] = [
   parcel,
   barrierGate,
   laneStop,
+  boundaryFence,
+  bellBoard,
   witnessBoard,
   figureProofDesk,
   conveyor,
@@ -76,6 +82,11 @@ export const PARTS: readonly Part[] = [
   npuChassis,
   gloveBox,
   pageForme,
+  sewingFrame,
+  leverFrame,
+  semaphoreSignal,
+  canaryCage,
+  tippingSkip,
   stampPress,
   diagramBoard,
   citationBoard,

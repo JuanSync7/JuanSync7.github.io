@@ -1,0 +1,148 @@
+/* The studio's two columns: the preview takes the page, every setting sits in a panel at the
+   right. On a wide screen both stay in view while the page scrolls, each one screen tall, and
+   the panel scrolls inside itself. On a narrow screen the preview leads and the panel follows. */
+
+.pal-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  min-width: 0;
+}
+
+.pal-side {
+  display: grid;
+  align-content: start;
+  gap: var(--hf-space-4);
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .pal {
+    grid-template-columns: minmax(0, 1fr) var(--pp-studio-side-w);
+    align-items: start;
+    gap: var(--hf-space-6);
+  }
+
+  .pal-stage,
+  .pal-side {
+    position: sticky;
+    top: calc(var(--pp-nav-h) + var(--hf-space-4));
+    height: calc(100dvh - var(--pp-nav-h) - var(--hf-space-8));
+  }
+
+  .pal-stage .mk-window {
+    flex: 1;
+    height: auto;
+  }
+
+  .pal-side {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    padding-left: var(--hf-space-6);
+    border-left: 1px solid var(--pp-rule);
+  }
+
+  .pal-side-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: var(--hf-space-2);
+  }
+}
+
+.pal-side-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hf-space-2);
+}
+
+.pal-side-head .pal-preview-label {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.pal-preview-label {
+  margin: 0;
+}
+
+/* Tabs: a hairline row, the open tab underlined in the signal. */
+.pal-side-tabs {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--pp-rule);
+}
+
+.pal-side-tabs button {
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-1);
+  border: 0;
+  border-bottom: var(--hf-focus-w) solid transparent;
+  background: transparent;
+  color: var(--pp-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  cursor: pointer;
+}
+
+.pal-side-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--pp-signal);
+  color: var(--pp-signal-text);
+}
+
+.pal-side-body {
+  display: grid;
+  align-content: start;
+  gap: var(--hf-space-6);
+  min-height: 0;
+}
+
+.pal-side-body > .pal-panel:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* The one colour being edited: no card around it, the panel is its frame. */
+.pal-side .pal-role {
+  padding: 0;
+  border: 0;
+}
+
+/* The four colours, one button each, the one being edited marked. */
+.pal-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--hf-space-2);
+}
+
+.pal-strip button {
+  display: grid;
+  justify-items: start;
+  gap: var(--hf-space-1);
+  padding: var(--hf-space-2);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-sm);
+  background: transparent;
+  color: var(--pp-ink);
+  font-family: var(--pp-sans);
+  font-size: var(--pp-fs-caption);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pal-strip button[aria-pressed='true'] {
+  border-color: var(--pp-signal);
+  color: var(--pp-ink-strong);
+}
+
+.pal-strip-chip {
+  width: 100%;
+  height: var(--hf-space-6);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--hf-radius-xs);
+}
+
+.pal-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--hf-space-3);
+}

@@ -3,7 +3,7 @@
 
 .pal {
   display: grid;
-  gap: var(--hf-space-10);
+  gap: var(--hf-space-8);
   font-family: var(--pp-sans);
   color: var(--pp-ink);
 }
@@ -35,16 +35,6 @@
   margin: 0;
   font-size: var(--pp-fs-small);
   color: var(--pp-ink-muted);
-}
-
-/* Settings: a wrapped row of fields above everything. */
-.pal-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: var(--hf-space-4) var(--hf-space-6);
-  padding-block: var(--hf-space-4);
-  border-block: 1px solid var(--pp-rule);
 }
 
 .pal-field {
@@ -106,34 +96,6 @@
 .pal :not(.mk, .mk *):focus-visible {
   outline: var(--hf-focus-w) solid var(--pp-signal);
   outline-offset: var(--hf-focus-offset);
-}
-
-/* Picks on the left, the preview on the right (stacked on narrow screens). */
-.pal-main,
-.pal-lower {
-  display: grid;
-  gap: var(--hf-space-8);
-}
-
-@media (min-width: 1100px) {
-  .pal-main {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
-    align-items: start;
-  }
-  .pal-preview {
-    position: sticky;
-    top: var(--hf-space-20);
-  }
-  .pal-lower {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    align-items: start;
-  }
-}
-
-.pal-picks {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--nt-thumb-min)), 1fr));
-  gap: var(--hf-space-4);
 }
 
 .pal-role {
@@ -216,12 +178,6 @@
 
 .pal-locks .pal-toggle {
   padding: 0;
-}
-
-/* Preview column. */
-.pal-preview {
-  display: grid;
-  gap: var(--hf-space-2);
 }
 
 /* Panels below: hairline-topped sections, never filled slabs. */
@@ -546,11 +502,3 @@
   z-index: 1;
   background: var(--pp-ground);
 }
-
-/* On narrow screens the preview leads, so every pick shows its result straight away. */
-@media (max-width: 1099px) {
-  .pal-preview {
-    order: -1;
-  }
-}
-

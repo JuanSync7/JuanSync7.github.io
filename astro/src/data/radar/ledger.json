@@ -2715,6 +2715,913 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-13",
+      "focus": "follow-up",
+      "main": "2026-12-13-ael",
+      "search": "2026-12-13-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 811,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 9,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "0xff-ai/ael",
+          "url": "https://github.com/0xff-ai/ael",
+          "what": "A Rust CLI and typed spec format, kept in a folder beside the code, that names each component, the boundaries it may not cross and the decision behind each rule, and checks the code against it from the syntax trees with no model call.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 231,
+          "lastActivity": "2026-12-13",
+          "area": "Coding-agent ecosystem",
+          "fit": 5,
+          "fitWhy": "A schema-first, deterministic check that ties each architecture rule to the decision behind it and prints that decision when an agent breaks the rule. The profile asks for exactly this kind of kernel over a prompt, and for work that can be traced to its spec.",
+          "verdict": "study",
+          "caution": "Twelve days old and nearly all by one author. The spec is drafted by an agent and anything not bound to code is unchecked. The project says local acceptance of a spec change is self-declared, so the real gate is CI and code owners. Stars measure attention. It installs a skill and hooks, and every skill or plugin needs a security review before use.",
+          "featured": true
+        },
+        {
+          "repo": "NVlabs/nanolize",
+          "url": "https://github.com/NVlabs/nanolize",
+          "what": "A research tool that has agents rewrite a repository as a much smaller one, with the behaviour frozen first as a set of checks the small version must still pass.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1022,
+          "lastActivity": "2026-12-11",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "It treats frozen behaviour checks as the contract an agent rewrite has to meet, which is the profile's line on measured agent work and on refactoring with a reference to compare against.",
+          "verdict": "study",
+          "caution": "The token cuts of 19.8 to 99.2 percent across 23 repositories are the authors' own numbers and nothing was run to confirm them. Its selected scope drops features on purpose. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ancker1/agentcop",
+          "url": "https://github.com/ancker1/agentcop",
+          "what": "A TypeScript linter that reads the instruction files, skills and hooks of a coding-agent setup offline and reports on 39 fixed rules, with fixes for some of them.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 7,
+          "lastActivity": "2026-12-09",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "A deterministic linter for agent instruction files and skills, tuned on a corpus of 48 public repositories. The profile asks for skill evaluation that does not depend on a model's opinion.",
+          "verdict": "study",
+          "caution": "Six days old with 7 stars and two author names. Its rules are one project's reading of what good instruction files look like, and its corpus results are its own.",
+          "featured": false
+        },
+        {
+          "repo": "oniondas/Onion-SOC",
+          "url": "https://github.com/oniondas/Onion-SOC",
+          "what": "A RISC-V system on chip written as a Python reference model first, then RTL checked against that model with cocotb, taken to an FPGA board and to open-PDK layouts.",
+          "language": "Verilog",
+          "license": "Apache-2.0",
+          "stars": 11,
+          "lastActivity": "2026-12-13",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "A golden reference model that the RTL is checked against at every step is the verification pattern the profile's chip-design line cares about, shown end to end in the open.",
+          "verdict": "study",
+          "caution": "One author, no tags, and no AI in it. The 71.4 MHz, CoreMark and layout results are the author's own and were not reproduced.",
+          "featured": false
+        },
+        {
+          "repo": "VadimKalaskin/lore",
+          "url": "https://github.com/VadimKalaskin/lore",
+          "what": "A Go program that keeps a team's decisions and notes as files in the repository and serves them to coding agents through an MCP server.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-11",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "File-based memory kept in the repository and served over MCP matches the profile's line on agent memory that stays readable and versioned.",
+          "verdict": "watch",
+          "caution": "Three days old with 6 stars. Whether agents retrieve the right note from it has not been measured by anyone outside the project.",
+          "featured": false
+        },
+        {
+          "repo": "Ilexpwh/istack",
+          "url": "https://github.com/Ilexpwh/istack",
+          "what": "A set of 13 playbooks and 34 skills for coding agents behind one router, with a ledger engine that records what each run did and two hooks.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 5,
+          "lastActivity": "2026-12-08",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "A router in front of playbooks and a ledger of runs is close to how the profile describes organising agent work, but it is one person's whole setup and not a part that can be lifted out.",
+          "verdict": "watch",
+          "caution": "A large bundle of skills and hooks from one author. Every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "kasimlohar/engram",
+          "url": "https://github.com/kasimlohar/engram",
+          "what": "A Python memory layer for coding agents that stores what a session learned and recalls it in later sessions.",
+          "language": "Python",
+          "license": "unconfirmed",
+          "stars": 22,
+          "lastActivity": "2026-12-11",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "Agent memory is on the profile, and this is one more small take on it with no measurement of recall quality yet.",
+          "verdict": "watch",
+          "caution": "GitHub does not report a licence for it, although a licence file with Apache-2.0 text is in the repository, so the licence is unconfirmed. One author and four days old.",
+          "featured": false
+        },
+        {
+          "repo": "glassray/good-mcp-server",
+          "url": "https://github.com/glassray/good-mcp-server",
+          "what": "An agent skill that audits an MCP server against a checklist of 22 items, from tool naming to error messages.",
+          "language": "unconfirmed",
+          "license": "MIT",
+          "stars": 44,
+          "lastActivity": "2026-12-04",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "A written checklist for MCP servers is useful reading for the profile's platform-plumbing line, but the audit is done by a model reading prose and not by a fixed check.",
+          "verdict": "watch",
+          "caution": "Four commits and no code, only instructions for an agent. It is a skill, and every skill or plugin needs a security review before use.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "erkamyaman/rust-anything",
+          "note": "2026-12-13 follow-up: releases 5.2.0, 5.3.0 and 5.3.1, and GitHub stars rose from about 14,500 to about 16,400 in a week. 5.3.0 keeps in Python any export that asks for the working directory, after a recording was found to hold the recording machine's path. An unreleased change stops the diff help calling its redacted output safe to paste, as the hashes in it are unsalted."
+        },
+        {
+          "repo": "itsthecsguy/ratchet",
+          "note": "2026-12-13 follow-up: releases 0.2.0 and 0.3.0. 0.2.0 measures its lint on 80 public repositories and adds a baseline file and SARIF output. 0.3.0 is a security release: write rules now follow a change of directory and more programs, and its update command verifies build provenance."
+        },
+        {
+          "repo": "YouthRealistic/AgentBrakes",
+          "note": "2026-12-13 follow-up: releases 1.6.0 to 1.8.0 add a PyPI package and a guard that reads MCP tool calls. Its changelog says 14 public incidents were added to its bench, that three of them got through 1.7.1, and that those three are fixed."
+        },
+        {
+          "repo": "alexeyw/lot-map",
+          "note": "2026-12-13 follow-up: release 0.16.0 adds a frame-rate option. No security fix is listed since 0.15.3."
+        },
+        {
+          "repo": "inboxpraveen/relock",
+          "note": "2026-12-13 follow-up: release 0.4.0 adds an optional review step for the edits it proposes."
+        },
+        {
+          "repo": "vitorsilverio/pdfsift",
+          "note": "2026-12-13 follow-up: releases 1.2.0 and 1.3.0 add a find command, printed page numbers and tables that continue across a page break."
+        },
+        {
+          "repo": "NVIDIA/SkillSpector",
+          "note": "2026-12-13 follow-up: no new release since 2.13.9. An open issue of 9 December reports that a static scan of a public security-scanner skill returned 1,054 findings, half of them in comments and docs, and a partial result."
+        },
+        {
+          "repo": "erkamyaman/safe-anything",
+          "note": "2026-12-13 follow-up: no new release since 1.2.1. Two reports of 9 December about its Terraform open-ingress rule, one a false alarm on an egress rule and one a missed newer rule type, are closed."
+        },
+        {
+          "repo": "janestreet/agent_skills",
+          "note": "2026-12-13 follow-up: no new commits since 30 November, while GitHub stars rose from about 10,700 to about 18,500 in three weeks. Stars measure attention, not quality."
+        }
+      ]
+    },
+    {
+      "day": "2026-12-14",
+      "focus": "agent skills and playbooks",
+      "main": "2026-12-14-skill-doctor",
+      "search": "2026-12-14-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 839,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 15,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "skillnest-dev/skill-doctor",
+          "url": "https://github.com/skillnest-dev/skill-doctor",
+          "what": "A Claude Code skill with standard-library Python scripts that scan installed skills for the mistakes that make one silently fail to load or trigger, and a loop that measures in headless sessions how often a description loads its skill.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-07",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "The profile's first line asks how to build agents that reliably fire. This splits that into a static check with an exit code and no model, and a trigger rate measured on prompts that should and should not load the skill.",
+          "verdict": "study",
+          "caution": "Two weeks old, 18 commits and no tagged release. It is published by a skills directory that it links to and queries, so it also promotes that site. The trigger test writes into the project's skills folder while it runs and spends the account's usage, and its own test file holds eight prompts. Stars measure attention. It ships as a skill, and every skill or plugin needs a security review before use.",
+          "featured": true
+        },
+        {
+          "repo": "Sh0oya/agent-stack-lint",
+          "url": "https://github.com/Sh0oya/agent-stack-lint",
+          "what": "A read-only linter for the agent configuration in a repository that reports duplicate MCP servers, skills that look unused, instructions that seem to contradict each other and stale paths, as a command-line tool or a pull request comment.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-07",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "Checks over skills and instruction files with no model and no fix mode, which is the profile's preference for deterministic checks and for low upkeep.",
+          "verdict": "study",
+          "caution": "Two commits by one author. Its own README says it cannot guarantee that a skill is truly unused or that two rules truly conflict.",
+          "featured": false
+        },
+        {
+          "repo": "lou1sxluv2302/trust-the-exit-code",
+          "url": "https://github.com/lou1sxluv2302/trust-the-exit-code",
+          "what": "A Claude Code plugin with an agent team and skills built on one idea, that a rule is more reliable as a tool that fails the build than as something the agent remembers.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-11",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "Its premise is the profile's working style, deterministic checks over prompts, and one of its skills turns a repeated correction into a check.",
+          "verdict": "study",
+          "caution": "Two days of commits by one author, tested by the author on one version of the harness. It is built on two other skill packs. Every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "petar-nauka/project-harness",
+          "url": "https://github.com/petar-nauka/project-harness",
+          "what": "A standard of 38 short rules, templates and read-only scripts for the system files around a coding agent, such as AGENTS.md, CLAUDE.md, memory, knowledge and checks.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 8,
+          "lastActivity": "2026-12-13",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile asks for knowledge kept as plain files with checks over them, and this writes the rules down, ships a check that only reads and asks every lesson to carry its evidence.",
+          "verdict": "study",
+          "caution": "One author and one week old. The fall in session-start tokens it reports is the author's own figure from one project. It ships a skill, and every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "interstellarninja/auto-hillclimb",
+          "url": "https://github.com/interstellarninja/auto-hillclimb",
+          "what": "A loop that proposes changes to an agent harness, scores each beside an unchanged control on a frozen set of cases, and keeps one only if it beats the noise and holds on cases kept out of the search.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 58,
+          "lastActivity": "2026-12-13",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "A held-out set and a control run are the profile's kind of evidence for whether a change to an agent helped. It targets whole harnesses, not skills.",
+          "verdict": "watch",
+          "caution": "One author and one week old. Its one reported win rests on 18 small tasks, which the README itself calls a demonstration and not a benchmark. Each run spends money on model calls.",
+          "featured": false
+        },
+        {
+          "repo": "ranajahanzaib/mcp-agent-skill-supply-chain-scanner",
+          "url": "https://github.com/ranajahanzaib/mcp-agent-skill-supply-chain-scanner",
+          "what": "A Rust command-line tool and a browser-local dashboard that scan a skill or MCP bundle with six static rules, pin its contents with a hash lockfile, gate it against a policy and sign the report.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-09",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "Skill security scanning is on the profile's list, and pinning a skill's exact contents is a check that needs no model.",
+          "verdict": "watch",
+          "caution": "Eight commits in one day and only six rules. Its README says a clean scan is not a safety certification and that a signature does not establish who published a skill.",
+          "featured": false
+        },
+        {
+          "repo": "anomalyco/tear",
+          "url": "https://github.com/anomalyco/tear",
+          "what": "A toolkit for deterministic simulation and model-based testing that drives a real app through thousands of orderings of its actions, shrinks a failure and replays it exactly from a token, with an agent skill for writing the first test.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 1753,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "Replayable, deterministic tests an agent can write and a person can re-run sit on the profile's tester-agent line. The testing engine is broader than the profile.",
+          "verdict": "watch",
+          "caution": "Four days old with 1,753 stars, and stars measure attention. Its README opens by asking the reader to paste a prompt that makes an agent fetch a remote skill file and follow it, which should not be done before that skill has had a security review.",
+          "featured": false
+        },
+        {
+          "repo": "Urbelis/prune-tests",
+          "url": "https://github.com/Urbelis/prune-tests",
+          "what": "An agent skill with a scanner for JavaScript and TypeScript tests that proposes which tests to remove or move to a lower layer, and checks that the tests kept still fail when the behaviour is broken.",
+          "language": "JavaScript",
+          "license": "unconfirmed",
+          "stars": 24,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "Proving a kept test still catches a planted bug is the mutation-testing idea on the profile's list, applied to cutting a slow suite.",
+          "verdict": "watch",
+          "caution": "No licence file was found and GitHub reports none, so the licence is unconfirmed. It is one week old and its install route asks an agent to follow an install file from the repository. Every skill or plugin needs a security review before use.",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-12-15",
+      "focus": "memory, knowledge graphs and RAG",
+      "main": "2026-12-15-quire",
+      "search": "2026-12-15-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 618,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 17,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "Heni-Loukil/quire",
+          "url": "https://github.com/Heni-Loukil/quire",
+          "what": "A command-line tool that reads a folder of git repositories and writes an interlinked Markdown wiki and a knowledge graph of what was built and by whom, then answers questions by walking from the wiki to the code with citations it checks.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 8,
+          "lastActivity": "2026-12-12",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 5,
+          "fitWhy": "The profile names wiki generators and graph builders over code and docs, and prefers deterministic checks over prompts. This takes its facts from git, leaves judgment to the model and has code check every model answer.",
+          "verdict": "study",
+          "caution": "Four commits in one day by one author, 8 stars and no release. Its own small evaluation was removed from the README. It works best on Python, three of its five model providers are untested against the live services by its own account, and every provider except the local one sends code off the machine. The citation check proves the cited lines were opened, not that the claim about them is true. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "DeltaRAG-Studio/DeltaRAG",
+          "url": "https://github.com/DeltaRAG-Studio/DeltaRAG",
+          "what": "A retrieval platform for documents that keep being revised, whose ingestion uses no generative model and re-processes only changed pages, reuses vectors for unchanged text and re-anchors citations for text that moved.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 4,
+          "lastActivity": "2026-12-13",
+          "area": "RAG and document ingestion",
+          "fit": 4,
+          "fitWhy": "The profile asks for document ingestion and drift detection and prefers deterministic kernels. Ingestion here is a hash and a diff, and the README states where the approach loses.",
+          "verdict": "study",
+          "caution": "A large platform with sign-in, connectors and container stacks, which is heavy upkeep for one person. Its public history is ten days long and starts from a squashed first commit. Every benchmark figure is the project's own and was not rerun.",
+          "featured": false
+        },
+        {
+          "repo": "yonetomo113/memory-doctor",
+          "url": "https://github.com/yonetomo113/memory-doctor",
+          "what": "A single-file Python tool with no dependencies that checks file-based agent memory against size budgets and moves entries into detail files through a reviewed plan, with hashes, backups and read-back checks and no model rewriting anything.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-12",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile's working style prefers deterministic kernels and low upkeep, and this maintains a memory file with a plan, a hash and a dry run, never a summary.",
+          "verdict": "study",
+          "caution": "Three commits by one author, one per release, and verified by its author on one system only. It cannot stop another writer changing the files during a run, and its update check has a mode that replaces the program file.",
+          "featured": false
+        },
+        {
+          "repo": "cocoindex-io/cocomem",
+          "url": "https://github.com/cocoindex-io/cocomem",
+          "what": "A full-text index over the session logs that coding agents already write to disk, with no model and no embeddings, which the agent searches through a command, an MCP server, a skill and two hooks.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 23,
+          "lastActivity": "2026-12-12",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile names agent memory and prefers deterministic kernels. Searching the raw log leaves the choice of what matters to query time and needs no model to store anything.",
+          "verdict": "watch",
+          "caution": "Published by a company whose indexing engine it is built on, and its benchmark figures are its own. It adds a skill, hooks or an MCP server to an agent's configuration and starts a background process, and every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "Janiecc/chat-memory-refinery",
+          "url": "https://github.com/Janiecc/chat-memory-refinery",
+          "what": "A reference pipeline that parses a chat export offline and turns it into long-term memory candidates, each with a source reference and a checked quote, left in a pending state for review.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 27,
+          "lastActivity": "2026-12-02",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile names personal knowledge kept from chats, and this keeps a source reference on every candidate and treats model output as unconfirmed.",
+          "verdict": "watch",
+          "caution": "Seven commits on one day by one author and nothing since. Only one export format is built in, and the extraction step is an interface the user must supply.",
+          "featured": false
+        },
+        {
+          "repo": "InspiringGroup-NeoLab/AuthMem-Bench",
+          "url": "https://github.com/InspiringGroup-NeoLab/AuthMem-Bench",
+          "what": "The code and dataset of a paper that measures whether an agent's memory keeps a claim but loses the limits on who said it and how far it may be acted on.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-13",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile names agent memory, and the question of whether a stored note carries more authority than its source is one a knowledge store built by a model has to answer.",
+          "verdict": "watch",
+          "caution": "A research benchmark, not a tool. Six commits by one author, and its results are the paper's own. Running it needs paid model access.",
+          "featured": false
+        },
+        {
+          "repo": "choococo/okf-skill",
+          "url": "https://github.com/choococo/okf-skill",
+          "what": "A set of agent skills with a standard-library search script for a folder of linked Markdown knowledge, with an outline mode, a link and staleness linter and a graph export.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-08",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile names progressive disclosure and deterministic checks, and this pairs an outline-first search with a linter for broken links and stale pages.",
+          "verdict": "watch",
+          "caution": "Twelve commits and no release, tied to one knowledge format. It ships as skills, and every skill or plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "Serin-srk/adaptive-chunking-lab",
+          "url": "https://github.com/Serin-srk/adaptive-chunking-lab",
+          "what": "A document chunker built on an open parser that picks the cut per file type and per block, so tables, lists and numbered clauses stay whole, and a search script that returns evidence within a token budget.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-14",
+          "area": "RAG and document ingestion",
+          "fit": 3,
+          "fitWhy": "The profile names chunking and retrieval evaluation, and this chunks by document structure and checks its own output.",
+          "verdict": "watch",
+          "caution": "A single commit. Its gains over fixed-size chunks are its own figures and were not rerun.",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-12-16",
+      "focus": "platform plumbing",
+      "main": "2026-12-16-claix-core",
+      "search": "2026-12-16-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 815,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 22,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "claix-dev/claix-core",
+          "url": "https://github.com/claix-dev/claix-core",
+          "what": "A self-hosted server an agent asks before it runs a SQL write. It parses the statement, reads the rows it would touch, judges them against rules kept as files with no model call, and can write the undo script before the write runs.",
+          "language": "TypeScript",
+          "license": "Apache-2.0",
+          "stars": 3,
+          "lastActivity": "2026-12-14",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "The profile names guardrails and prefers deterministic kernels and checks over prompts. The check here is a parser, a read and one query, and any doubt ends in a denial.",
+          "verdict": "study",
+          "caution": "The open core of a hosted product, under two weeks old, with 24 commits by two authors and 3 stars. The guard is asked and never runs the write, so a caller that skips the check is not stopped, and rows can change between the check and the write. Undo scripts for schema changes cover one database engine only. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "soulsteads/soulsteads-agent-gateway",
+          "url": "https://github.com/soulsteads/soulsteads-agent-gateway",
+          "what": "A self-hosted gateway that lets a network-isolated agent use an outside service only through named operations an owner granted, each set to deny, human approval or automatic, while the provider key stays on the gateway.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 4,
+          "lastActivity": "2026-12-11",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "The profile names gateways, guardrails and budgets. This gives an agent a short-lived key scoped to operations, daily budgets and two approvers for sensitive calls, and lists the command that repeats each release check.",
+          "verdict": "study",
+          "caution": "Fifteen commits by two authors and no release. It can hold passwords and session cookies and fill website sign-in forms on the gateway side, which needs care before any use. The isolation rests on network rules the operator sets outside it.",
+          "featured": false
+        },
+        {
+          "repo": "aws-samples/sample-network-guardrails",
+          "url": "https://github.com/aws-samples/sample-network-guardrails",
+          "what": "Eight network rules for traffic that must never be possible, written as infrastructure code, each proven by deploying a correct network and a copy with one planted mistake and checking that only the broken one is flagged.",
+          "language": "TypeScript",
+          "license": "MIT-0",
+          "stars": 3,
+          "lastActivity": "2026-12-10",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 4,
+          "fitWhy": "The profile names cloud platform plumbing and prefers checks over prompts. A rule shown to fire on a planted mistake and stay quiet on a correct network is a check that has itself been tested.",
+          "verdict": "study",
+          "caution": "A vendor sample that says it is not for production. It needs a disposable cloud account and costs a few dollars a run by its own figure. The analyzer it relies on covers one account and region and does not read firewall rules.",
+          "featured": false
+        },
+        {
+          "repo": "withsay-ai/withsay",
+          "url": "https://github.com/withsay-ai/withsay",
+          "what": "A command-line tool and client libraries that check what an agent says it did, such as pushed or tests pass, against git, the file system, its tool calls and a re-run, and print a signed receipt with a verdict and an exit code.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 104,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names harnesses and reviewer agents and prefers checks over prompts. A claim checked against the repository, with exit 2 when it is contradicted, is that preference applied to an agent's report.",
+          "verdict": "watch",
+          "caution": "545 commits in five days, 511 of them under one name, and 104 stars with no forks. It installs hooks into an agent harness, and every skill or plugin needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ashanpicture-hue/narrowband",
+          "url": "https://github.com/ashanpicture-hue/narrowband",
+          "what": "A stdio proxy placed in front of an MCP server that trims tool descriptions and schemas and caps oversized tool results, to cut the tokens spent on tool definitions each turn.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 34,
+          "lastActivity": "2026-12-15",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names MCP servers and low upkeep. It is a drop-in wrapper with no network calls that keeps required keys, types and constraint sentences.",
+          "verdict": "watch",
+          "caution": "The savings in its README are marked as example output, and the benchmark results file in the repository records no tools measured. Trimming a tool description changes what the model is told, and its wrap command rewrites the agent configuration file. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "proofofian/agent-budget-conformance",
+          "url": "https://github.com/proofofian/agent-budget-conformance",
+          "what": "A dependency-free test suite of thirteen scenarios that checks whether an agent wallet's spending limits hold when pushed, comparing what a reference check expects with what the wallet did.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-08",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names budgets. The method, a reference verdict per attempt and a scorecard of what was let through, carries over to any budget gate.",
+          "verdict": "watch",
+          "caution": "It tests payment wallets on a cryptocurrency network, which is outside the profile, and its live adapters need a local test network. Nine commits by one author.",
+          "featured": false
+        },
+        {
+          "repo": "aymendn/gw",
+          "url": "https://github.com/aymendn/gw",
+          "what": "A local gateway between coding agents and MCP servers that shows each agent five small tools, loads an app's tools on demand, keeps write tools hidden until allowed and asks for approval in a system dialog.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 25,
+          "lastActivity": "2026-12-12",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names MCP servers and progressive disclosure, and loading tool schemas only when needed is that idea applied to tools.",
+          "verdict": "watch",
+          "caution": "It stores API keys and tokens in a plain file readable by any process of the user, by its own account, and installs through a script piped to a shell. Its token figures are its own. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "amodelaweb/composer",
+          "url": "https://github.com/amodelaweb/composer",
+          "what": "One MCP server in front of many, where the agent writes a short script against typed tool interfaces and the host runs it in a sandbox with pinned tool definitions, risk classes and approval rules on every call.",
+          "language": "Rust",
+          "license": "none",
+          "stars": 3,
+          "lastActivity": "2026-12-16",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names MCP servers and one agent with many playbooks. Saved scripts that run by name, with approvals on writes, sit close to that shape.",
+          "verdict": "watch",
+          "caution": "No licence file, so no right to use it is granted. 47 commits in two days by one author. It runs model-written code on the host, inside an operating-system sandbox it can be told to switch off.",
+          "featured": false
+        }
+      ],
+      "followUps": []
+    },
+    {
+      "day": "2026-12-17",
+      "focus": "coding-agent ecosystem",
+      "main": "2026-12-17-mutaprobe",
+      "search": "2026-12-17-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 1116,
+          "picks": 10
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 28,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "atul48kumar90/mutaprobe",
+          "url": "https://github.com/atul48kumar90/mutaprobe",
+          "what": "A command-line tool, agent Stop hook and CI action that judges the tests in a change with no model call. It flags tests that assert nothing, plants small faults in the changed lines to see which tests notice, and reverts the change under its new tests to prove they fail without it.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-15",
+          "area": "Coding-agent ecosystem",
+          "fit": 5,
+          "fitWhy": "The profile names mutation testing and reviewer and tester agents, and prefers deterministic kernels and checks over prompts. Every verdict here comes from a syntax tree, a test run or an exit code.",
+          "verdict": "study",
+          "caution": "Four days old at its last push, with 51 commits by one author, seven tags and 3 stars. Its speed and repository figures are its own, and its README gives two different counts of repositories tried. By its own plan a test for a wholly new module fails the red proof. Its global setup writes hooks and rules into agent folders in the home directory, and every plugin needs a security review before use. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "AmerAlali/mutdiff",
+          "url": "https://github.com/AmerAlali/mutdiff",
+          "what": "A command-line tool that runs mutation testing only on the lines of a diff, in twelve languages, and prints the surviving faults as text, as JSON for an agent or as code-scanning annotations.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-15",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names mutation testing and low upkeep for a solo developer. One tool with no configuration across languages, with no model call, fits both.",
+          "verdict": "study",
+          "caution": "Eight commits by three authors in two days and 3 stars. It edits source files in place and restores them from a snapshot afterwards, which matters where an agent is editing the same files. Its timings are its own. Nothing was run.",
+          "featured": false
+        },
+        {
+          "repo": "an80sPWNstar/homer-loop",
+          "url": "https://github.com/an80sPWNstar/homer-loop",
+          "what": "A Claude Code plugin whose Stop hook reads the final reply and sends it back when it finds a blank table cell, a phrase such as should work, an offer to hand the work back or a failed command the reply never mentions.",
+          "language": "Perl",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-16",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names Claude Code hooks and prefers checks over prompts. The check is a script, its patterns are kept as data, and both editions are tested against one set of cases.",
+          "verdict": "study",
+          "caution": "24 commits by one author in two days. It matches wording, so a reply reworded past the patterns goes through, and it reads what a reply says, not what was done. A reply is sent back at most twice. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "Sh0oya/agent-secrets-hooks",
+          "url": "https://github.com/Sh0oya/agent-secrets-hooks",
+          "what": "Claude Code hooks in standard-library Python that let an agent see the names of environment variables and never their values, by denying the calls that would print them and replying with a names-only command.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-07",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names Claude Code hooks and prefers checks over prompts. A refusal that says what to run instead keeps the agent moving, and the README lists what the hook cannot catch.",
+          "verdict": "study",
+          "caution": "Three commits by one author and no release. It filters commands and is not a secrets manager, and its own limits section names shell tricks that get past it. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+          "url": "https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+          "what": "A hook, MCP server and command wrapper with no model call that returns one line for a passing shell command and only the error lines for a failing one, and keeps the full output in a log file.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 11,
+          "lastActivity": "2026-12-10",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names Claude Code hooks and deterministic kernels. Its README reports its own unflattering result beside the good one, a saving within noise on a codebase that already trims its output.",
+          "verdict": "study",
+          "caution": "17 commits by one author and no release. Hiding output can hide a warning the agent needed. The token figures are its author's measurements. Every plugin needs a security review before use.",
+          "featured": false
+        },
+        {
+          "repo": "himanshu5trpth/test-the-tests",
+          "url": "https://github.com/himanshu5trpth/test-the-tests",
+          "what": "A zero-dependency Python mutation tester packaged as an agent skill. It copies a project to a temporary folder, plants faults one at a time and reports which ones the tests missed, with a score and suggested assertions.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 8,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names mutation testing and agent skills. It is Python only and standard library only, which suits small script repositories.",
+          "verdict": "watch",
+          "caution": "Eight commits and no release. The repository carries three copies of the same skill for different hosts. Every skill needs a security review before use. Nothing was run.",
+          "featured": false
+        },
+        {
+          "repo": "carlosmachel/examen",
+          "url": "https://github.com/carlosmachel/examen",
+          "what": "A harness that walks a coding agent through a fixed state machine with two human approvals, real build and test runs outside the agent, a read-only reviewer and a retry limit of three.",
+          "language": "C#",
+          "license": "Apache-2.0",
+          "stars": 18,
+          "lastActivity": "2026-12-15",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names harnesses and reviewer agents and prefers deterministic scaffolding. The states and gates are code, and the agent has no shell.",
+          "verdict": "watch",
+          "caution": "The build and test verifier covers one language stack only, which the profile owner does not use. 37 commits by one author. Its count of passing tests is its own.",
+          "featured": false
+        },
+        {
+          "repo": "runtypelabs/rsim",
+          "url": "https://github.com/runtypelabs/rsim",
+          "what": "A command-line tool that records an agent's model calls, replays saved conversations against a changed prompt or tool rule, and compares two runs with confidence intervals.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 9,
+          "lastActivity": "2026-12-17",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names the evaluation of agents and harnesses. Replaying recorded calls and regrading a saved run without calling the agent again is a cheap regression test for a prompt change.",
+          "verdict": "watch",
+          "caution": "It records by sitting between the agent and the model provider as an intercepting proxy, and a proxy sees all traffic, keys and prompts included. 60 commits and eleven tags in four days.",
+          "featured": false
+        },
+        {
+          "repo": "papapitufo/atlas",
+          "url": "https://github.com/papapitufo/atlas",
+          "what": "A Claude Code plugin that builds one interactive page of a codebase as nested boxes, with real imports, database tables and a timeline that lights up what each commit or agent turn changed.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 890,
+          "lastActivity": "2026-12-17",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names Claude Code plugins and graph builders over code. Showing what an agent turn touched, uncommitted work included, is a review aid.",
+          "verdict": "watch",
+          "caution": "The grouping of files is written by a model, so two runs can differ. The published page can hold source code that anyone it is shared with can read, unless built without it. Every plugin needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "warpdotdev/open-factory-spec",
+          "url": "https://github.com/warpdotdev/open-factory-spec",
+          "what": "A specification from a terminal vendor for describing a team's agents, workflows, triggers, sandboxes and evaluation as Markdown and YAML files in one repository.",
+          "language": "none",
+          "license": "MIT",
+          "stars": 1510,
+          "lastActivity": "2026-12-14",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names multi-agent orchestration and one agent with many playbooks. A shared, versioned definition of workers and skills sits close to that shape.",
+          "verdict": "watch",
+          "caution": "Four commits. It is a vendor's specification with that vendor's product behind it, and its scorers are model judges, not checks. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -3141,6 +4048,158 @@
       "area": "Inference engines and inference silicon",
       "verdict": "study",
       "firstSeen": "2026-12-12"
+    },
+    {
+      "repo": "0xff-ai/ael",
+      "url": "https://github.com/0xff-ai/ael",
+      "what": "A Rust CLI and typed spec format, kept in a folder beside the code, that names each component, the boundaries it may not cross and the decision behind each rule, and checks the code against it from the syntax trees with no model call.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "NVlabs/nanolize",
+      "url": "https://github.com/NVlabs/nanolize",
+      "what": "A research tool that has agents rewrite a repository as a much smaller one, with the behaviour frozen first as a set of checks the small version must still pass.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "ancker1/agentcop",
+      "url": "https://github.com/ancker1/agentcop",
+      "what": "A TypeScript linter that reads the instruction files, skills and hooks of a coding-agent setup offline and reports on 39 fixed rules, with fixes for some of them.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "oniondas/Onion-SOC",
+      "url": "https://github.com/oniondas/Onion-SOC",
+      "what": "A RISC-V system on chip written as a Python reference model first, then RTL checked against that model with cocotb, taken to an FPGA board and to open-PDK layouts.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-13"
+    },
+    {
+      "repo": "skillnest-dev/skill-doctor",
+      "url": "https://github.com/skillnest-dev/skill-doctor",
+      "what": "A Claude Code skill with standard-library Python scripts that scan installed skills for the mistakes that make one silently fail to load or trigger, and a loop that measures in headless sessions how often a description loads its skill.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
+    },
+    {
+      "repo": "Sh0oya/agent-stack-lint",
+      "url": "https://github.com/Sh0oya/agent-stack-lint",
+      "what": "A read-only linter for the agent configuration in a repository that reports duplicate MCP servers, skills that look unused, instructions that seem to contradict each other and stale paths, as a command-line tool or a pull request comment.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
+    },
+    {
+      "repo": "lou1sxluv2302/trust-the-exit-code",
+      "url": "https://github.com/lou1sxluv2302/trust-the-exit-code",
+      "what": "A Claude Code plugin with an agent team and skills built on one idea, that a rule is more reliable as a tool that fails the build than as something the agent remembers.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
+    },
+    {
+      "repo": "petar-nauka/project-harness",
+      "url": "https://github.com/petar-nauka/project-harness",
+      "what": "A standard of 38 short rules, templates and read-only scripts for the system files around a coding agent, such as AGENTS.md, CLAUDE.md, memory, knowledge and checks.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-14"
+    },
+    {
+      "repo": "Heni-Loukil/quire",
+      "url": "https://github.com/Heni-Loukil/quire",
+      "what": "A command-line tool that reads a folder of git repositories and writes an interlinked Markdown wiki and a knowledge graph of what was built and by whom, then answers questions by walking from the wiki to the code with citations it checks.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "repo": "DeltaRAG-Studio/DeltaRAG",
+      "url": "https://github.com/DeltaRAG-Studio/DeltaRAG",
+      "what": "A retrieval platform for documents that keep being revised, whose ingestion uses no generative model and re-processes only changed pages, reuses vectors for unchanged text and re-anchors citations for text that moved.",
+      "area": "RAG and document ingestion",
+      "verdict": "study",
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "repo": "yonetomo113/memory-doctor",
+      "url": "https://github.com/yonetomo113/memory-doctor",
+      "what": "A single-file Python tool with no dependencies that checks file-based agent memory against size budgets and moves entries into detail files through a reviewed plan, with hashes, backups and read-back checks and no model rewriting anything.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-15"
+    },
+    {
+      "repo": "claix-dev/claix-core",
+      "url": "https://github.com/claix-dev/claix-core",
+      "what": "A self-hosted server an agent asks before it runs a SQL write. It parses the statement, reads the rows it would touch, judges them against rules kept as files with no model call, and can write the undo script before the write runs.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "repo": "soulsteads/soulsteads-agent-gateway",
+      "url": "https://github.com/soulsteads/soulsteads-agent-gateway",
+      "what": "A self-hosted gateway that lets a network-isolated agent use an outside service only through named operations an owner granted, each set to deny, human approval or automatic, while the provider key stays on the gateway.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "repo": "aws-samples/sample-network-guardrails",
+      "url": "https://github.com/aws-samples/sample-network-guardrails",
+      "what": "Eight network rules for traffic that must never be possible, written as infrastructure code, each proven by deploying a correct network and a copy with one planted mistake and checking that only the broken one is flagged.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-16"
+    },
+    {
+      "repo": "atul48kumar90/mutaprobe",
+      "url": "https://github.com/atul48kumar90/mutaprobe",
+      "what": "A command-line tool, agent Stop hook and CI action that judges the tests in a change with no model call. It flags tests that assert nothing, plants small faults in the changed lines to see which tests notice, and reverts the change under its new tests to prove they fail without it.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "AmerAlali/mutdiff",
+      "url": "https://github.com/AmerAlali/mutdiff",
+      "what": "A command-line tool that runs mutation testing only on the lines of a diff, in twelve languages, and prints the surviving faults as text, as JSON for an agent or as code-scanning annotations.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "an80sPWNstar/homer-loop",
+      "url": "https://github.com/an80sPWNstar/homer-loop",
+      "what": "A Claude Code plugin whose Stop hook reads the final reply and sends it back when it finds a blank table cell, a phrase such as should work, an offer to hand the work back or a failed command the reply never mentions.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "Sh0oya/agent-secrets-hooks",
+      "url": "https://github.com/Sh0oya/agent-secrets-hooks",
+      "what": "Claude Code hooks in standard-library Python that let an agent see the names of environment variables and never their values, by denying the calls that would print them and replying with a names-only command.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+      "url": "https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+      "what": "A hook, MCP server and command wrapper with no model call that returns one line for a passing shell command and only the error lines for a failing one, and keeps the full output in a log file.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-17"
     }
   ],
   "seen": [
@@ -3627,6 +4686,174 @@
     {
       "repo": "HumanHarness/MOGA",
       "day": "2026-12-12"
+    },
+    {
+      "repo": "0xff-ai/ael",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "NVlabs/nanolize",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "ancker1/agentcop",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "oniondas/Onion-SOC",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "VadimKalaskin/lore",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "Ilexpwh/istack",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "kasimlohar/engram",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "glassray/good-mcp-server",
+      "day": "2026-12-13"
+    },
+    {
+      "repo": "skillnest-dev/skill-doctor",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "Sh0oya/agent-stack-lint",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "lou1sxluv2302/trust-the-exit-code",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "petar-nauka/project-harness",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "interstellarninja/auto-hillclimb",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "ranajahanzaib/mcp-agent-skill-supply-chain-scanner",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "anomalyco/tear",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "Urbelis/prune-tests",
+      "day": "2026-12-14"
+    },
+    {
+      "repo": "Heni-Loukil/quire",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "DeltaRAG-Studio/DeltaRAG",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "yonetomo113/memory-doctor",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "cocoindex-io/cocomem",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "Janiecc/chat-memory-refinery",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "InspiringGroup-NeoLab/AuthMem-Bench",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "choococo/okf-skill",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "Serin-srk/adaptive-chunking-lab",
+      "day": "2026-12-15"
+    },
+    {
+      "repo": "claix-dev/claix-core",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "soulsteads/soulsteads-agent-gateway",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "aws-samples/sample-network-guardrails",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "withsay-ai/withsay",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "ashanpicture-hue/narrowband",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "proofofian/agent-budget-conformance",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "aymendn/gw",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "amodelaweb/composer",
+      "day": "2026-12-16"
+    },
+    {
+      "repo": "atul48kumar90/mutaprobe",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "AmerAlali/mutdiff",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "an80sPWNstar/homer-loop",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "Sh0oya/agent-secrets-hooks",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "ibrahim-bayer/claude-code-token-optimization-by-tool-call",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "himanshu5trpth/test-the-tests",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "carlosmachel/examen",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "runtypelabs/rsim",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "papapitufo/atlas",
+      "day": "2026-12-17"
+    },
+    {
+      "repo": "warpdotdev/open-factory-spec",
+      "day": "2026-12-17"
     }
   ],
   "featured": [
@@ -3719,6 +4946,31 @@
       "repo": "himanshu5trpth/figure-police",
       "day": "2026-12-12",
       "id": "2026-12-12-figure-police"
+    },
+    {
+      "repo": "0xff-ai/ael",
+      "day": "2026-12-13",
+      "id": "2026-12-13-ael"
+    },
+    {
+      "repo": "skillnest-dev/skill-doctor",
+      "day": "2026-12-14",
+      "id": "2026-12-14-skill-doctor"
+    },
+    {
+      "repo": "Heni-Loukil/quire",
+      "day": "2026-12-15",
+      "id": "2026-12-15-quire"
+    },
+    {
+      "repo": "claix-dev/claix-core",
+      "day": "2026-12-16",
+      "id": "2026-12-16-claix-core"
+    },
+    {
+      "repo": "atul48kumar90/mutaprobe",
+      "day": "2026-12-17",
+      "id": "2026-12-17-mutaprobe"
     }
   ]
 }
