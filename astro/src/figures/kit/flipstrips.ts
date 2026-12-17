@@ -90,7 +90,8 @@ const sprout: Strip = {
 };
 
 /** A crane in ink, from the side: two brushed wings beating, the far one a little behind the near
- *  one, the body rising as they come down. The sun stays where it is on every page. */
+ *  one, the body rising as they come down. The moon stays where it is on every page;
+ *  the one bright mark is the red crown, which rides with the head. */
 const crane: Strip = {
   id: 'crane',
   name: 'crane',
@@ -108,12 +109,13 @@ const crane: Strip = {
       });
     };
     const marks: Mark[] = [
-      { pts: ring(74, 20, 7, 7), closed: true, signal: true, fixed: true },
+      { pts: ring(74, 20, 7, 7), closed: true, fixed: true },
       { pts: wing(0.5, 3) },
       {
         pts: [0, 1, 2, 3, 4, 5].map((k): Pt => [32 + k * 7.2, 40 + bob - Math.sin((k / 5) * Math.PI) * 2.4 - k * 0.5]),
       },
       { pts: wing(0, 0) },
+      { pts: ring(69.6, 36.4 + bob, 1.6, 1.6, 10), closed: true, signal: true },
     ];
     return marks;
   },
