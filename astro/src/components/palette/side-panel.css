@@ -1,5 +1,5 @@
 /* The studio's two columns: the preview takes the page, every setting sits in a panel at the
-   right. On a wide screen both stay in view while the page scrolls, each one screen tall, and
+   right that folds away to its button. On a wide screen both stay in view while the page scrolls, each one screen tall, and
    the panel scrolls inside itself. On a narrow screen the preview leads and the panel follows. */
 
 .pal-stage {
@@ -36,9 +36,23 @@
   }
 
   .pal-side {
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     padding-left: var(--hf-space-6);
     border-left: 1px solid var(--pp-rule);
+  }
+
+  /* Folded away: the panel keeps only its button, and the preview takes the width. */
+  .pal[data-side='closed'] {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pal-side[data-closed] {
+    padding-left: var(--hf-space-4);
+  }
+
+  .pal-side-content {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-height: 0;
   }
 
   .pal-side-body {
@@ -46,6 +60,36 @@
     overscroll-behavior: contain;
     padding-right: var(--hf-space-2);
   }
+}
+
+.pal-side-content {
+  display: grid;
+  align-content: start;
+  gap: var(--hf-space-4);
+}
+
+.pal-side-content[hidden] {
+  display: none;
+}
+
+/* The fold button at the top of the panel, at its right edge when open. */
+.pal-side-toggle {
+  justify-self: end;
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-3);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-sm);
+  background: transparent;
+  color: var(--pp-ink);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  cursor: pointer;
+}
+
+.pal-side[data-closed] .pal-side-toggle {
+  justify-self: start;
+  border-color: var(--pp-signal);
+  color: var(--pp-signal-text);
 }
 
 .pal-side-head {

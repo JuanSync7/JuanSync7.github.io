@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 /** Below the fold of the sample landing page: three feature cards, the latest posts, an article
  *  read on the page (headings, a highlight, a quote, a comment, code), a sign-up and a footer.
  *  Cards are the ground with a hairline edge; the accent stays on links and the one action. */
@@ -14,7 +16,8 @@ const POSTS = [
   { date: '30 Oct', tag: 'contrast', title: 'Dark mode is not the light theme inverted', read: '8 min' },
 ];
 
-export default function MockSections() {
+/** `middle` is the showcase, set between the features and the writing. */
+export default function MockSections({ middle }: { middle: ReactNode }) {
   return (
     <>
       <section className="mk-section" aria-labelledby="mk-features">
@@ -32,8 +35,10 @@ export default function MockSections() {
         </div>
       </section>
 
+      {middle}
+
       <section className="mk-section" aria-labelledby="mk-notes">
-        <span className="mk-kicker">{'// 0x03 · from the notes'}</span>
+        <span className="mk-kicker">{'// 0x07 · from the notes'}</span>
         <h2 id="mk-notes">Latest writing</h2>
         <ul className="mk-posts">
           {POSTS.map((p) => (

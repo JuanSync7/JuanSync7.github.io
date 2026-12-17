@@ -1,0 +1,202 @@
+/* The middle of the sample page: a flowchart, two sections with a drawing beside the words, and a
+   data table. Only --mk-* colours, so every part takes the reader's palette. */
+
+/* Flowchart: steps as raised boxes joined by ink arrows; one step in the accent. Down the page in
+   a narrow window, across it in a wide one. */
+.mk-flow {
+  display: grid;
+  gap: var(--hf-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-flow-step {
+  position: relative;
+  display: grid;
+  gap: var(--hf-space-1);
+  align-content: start;
+  padding: var(--hf-space-4);
+  border: 1px solid var(--mk-line);
+  border-radius: var(--pp-radius-md);
+  background: var(--mk-ground-raised);
+  font-size: var(--pp-fs-small);
+}
+
+.mk-flow-step strong {
+  color: var(--mk-ink-strong);
+  font-family: var(--mk-heading);
+}
+
+.mk-flow-step[data-key] {
+  border-color: var(--mk-accent);
+  box-shadow: inset 0 var(--hf-space-1) 0 var(--mk-accent);
+}
+
+.mk-flow-n {
+  color: var(--mk-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.mk-flow-step[data-key] .mk-flow-n {
+  color: var(--mk-accent-text);
+}
+
+.mk-flow-step:not(:last-child)::after {
+  content: '↓';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: var(--hf-space-6);
+  color: var(--mk-ink);
+  line-height: var(--hf-space-6);
+  transform: translateX(-50%);
+}
+
+/* Mid widths: number, title and line on one row, so the column stays short. */
+@container (min-width: 480px) and (max-width: 759px) {
+  .mk-flow-step {
+    grid-template-columns: var(--hf-space-8) auto minmax(0, 1fr);
+    gap: var(--hf-space-3);
+    align-items: baseline;
+    padding-block: var(--hf-space-3);
+  }
+}
+
+@container (min-width: 760px) {
+  .mk-flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .mk-flow-step:not(:last-child)::after {
+    content: '→';
+    top: 50%;
+    left: 100%;
+    width: var(--hf-space-6);
+    text-align: center;
+    transform: translateY(-50%);
+  }
+}
+
+.mk-flow-loop {
+  justify-self: start;
+  margin: 0;
+  padding: var(--hf-space-2) var(--hf-space-3);
+  border: 1px dashed var(--mk-accent2);
+  border-radius: var(--pp-radius-sm);
+  background: var(--mk-accent2-soft);
+  color: var(--mk-ink-strong);
+  font-size: var(--pp-fs-small);
+}
+
+.mk-flow-loop span {
+  color: var(--mk-accent2-text);
+}
+
+/* Words and a drawing side by side; the second one turns the order round. */
+.mk-split {
+  gap: var(--hf-space-8);
+  align-items: center;
+}
+
+@container (min-width: 640px) {
+  .mk-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .mk-split-flip {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+.mk-split-copy {
+  display: grid;
+  gap: var(--hf-space-4);
+  align-content: start;
+}
+
+.mk-split-copy p {
+  margin: 0;
+}
+
+.mk-ticks {
+  display: grid;
+  gap: var(--hf-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-ticks li::before {
+  content: '✓';
+  margin-right: var(--hf-space-2);
+  color: var(--mk-accent-text);
+}
+
+/* Table: a header in the sunk ground, hairline rows, numbers in mono. */
+.mk-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--mk-line);
+  border-radius: var(--pp-radius-md);
+}
+
+.mk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pp-fs-small);
+}
+
+.mk-table th,
+.mk-table td {
+  padding: var(--hf-space-2) var(--hf-space-4);
+  border-bottom: 1px solid var(--mk-line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mk-table thead th {
+  background: var(--mk-ground-sunk);
+  color: var(--mk-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  font-weight: var(--pp-w-label);
+}
+
+.mk-table tbody th {
+  color: var(--mk-ink-strong);
+  font-weight: var(--pp-w-heading);
+}
+
+.mk-table tbody tr:nth-child(even) {
+  background: var(--mk-ground-raised);
+}
+
+.mk-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.mk-table code,
+.mk-num {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.mk-grade {
+  padding: 0 var(--hf-space-2);
+  border: 1px solid var(--mk-line);
+  border-radius: var(--hf-radius-pill);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.mk-grade[data-grade='AAA'] {
+  border-color: var(--mk-ink-strong);
+  color: var(--mk-ink-strong);
+}
+
+.mk-grade[data-grade='fails'] {
+  border-color: var(--mk-accent);
+  background: var(--mk-accent-soft);
+  color: var(--mk-ink-strong);
+}
