@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-19",
+  "tag": "Security",
+  "title": "A leak check that matches raw text is beaten by a tag or an escape.",
+  "why": "A check that looks for private lines in pages bound for a public site missed a line split by a tag, an entity or a JSON escape. Compare both sides by their letters and digits, at word boundaries.",
+  "problem": "Some of my playbooks hold private material, and the site shows only a short card for each. A leak check fails a built page that carries a hidden line. An independent review found thirteen ways past the card checks, this one among them. A second review found six more, two made by the first fix.",
+  "cause": "The check compared text as written, and a page can spell the same words many ways. A tag inside a word, a tag standing for a space, an HTML entity, a JSON string escape or a wrapped line all leave the reader seeing the hidden line while the strings differ.",
+  "steps": [
+    "Fold both sides to letters and digits alone before comparing.",
+    "Require a match to start and end where a word does, so a longer word at either end is not a hit.",
+    "Read each page as it is and through up to three layers of entities and JSON escapes, with tags kept and with tags removed.",
+    "Keep the public card text plain, with no `<`, `>` or `&`, so markup cannot spell a name another way.",
+    "Let nothing unread pass. An unreadable or empty file stops the run."
+  ],
+  "solution": "Normalise both sides to what a reader sees, then compare.",
+  "verification": "The source reports 38 of 38 planted faults caught in an offline container copy for one round of fixes.",
+  "limitations": "It catches what a build copies by accident. It does not catch a line reworded on purpose, a short line, or part of a line.",
+  "category": "security-and-networking",
+  "tags": [
+    "privacy",
+    "security",
+    "validation"
+  ]
+}

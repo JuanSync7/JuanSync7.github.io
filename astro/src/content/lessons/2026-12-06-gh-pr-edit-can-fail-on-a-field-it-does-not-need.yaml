@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "tag": "Git",
+  "title": "gh pr edit can fail on a field it does not need. The REST call still works.",
+  "why": "The command gh pr edit stopped with a Projects (classic) deprecation error and changed nothing. A direct REST PATCH of the pull request's title and body worked.",
+  "problem": "A session tried to update a pull request's title and description with gh pr edit. The command failed with an error that Projects (classic) is being deprecated, and nothing changed.",
+  "cause": "The command's GraphQL request also read the pull request's classic project cards, a field the API was retiring. That part failed and took the whole command with it, though the edit itself did not need projects.",
+  "steps": [
+    "Read the error for the field it names. Here it was projectCards on the pull request.",
+    "Use the REST endpoint for the one change you need: gh api -X PATCH repos/OWNER/REPO/pulls/N with a JSON body holding title and body.",
+    "Build that body with jq --rawfile, so a multi-line description is quoted correctly.",
+    "Check the pull request afterwards to see that the change landed."
+  ],
+  "solution": "The REST call updated the pull request.",
+  "verification": "The source reports the failure and that the REST call worked.",
+  "limitations": "This depends on the CLI and API versions at the time. A newer gh release may no longer ask for that field.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "tooling",
+    "error-handling"
+  ]
+}

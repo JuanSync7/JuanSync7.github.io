@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-05",
+  "tag": "Terminal",
+  "title": "Print main text in the terminal's own colour, so it follows a theme switch.",
+  "why": "A banner printed in a fixed 24-bit colour stayed light when the terminal switched to its light theme. The terminal's default foreground changes with the theme. A fixed colour does not.",
+  "problem": "A shell banner printed its main letter in the light ink of the dark theme. When the terminal switched from dark to light, the letter stayed light on the light background and nearly vanished.",
+  "cause": "A 24-bit colour escape gives text an exact colour, and the terminal has no reason to change it when its theme changes. The default foreground, set with SGR 39, is a role, so the terminal draws it in the new theme's ink.",
+  "steps": [
+    "Print main text with the default foreground, SGR 39, not a fixed colour.",
+    "Keep fixed colours for accents that read on both light and dark grounds.",
+    "In tools that redraw, such as a prompt or a status line, detect the theme on every redraw.",
+    "Test by switching the theme with the output on screen."
+  ],
+  "solution": "The banner's main ink is now the terminal's default foreground.",
+  "verification": "The source reports the switch was seen to fail and was checked after the change.",
+  "limitations": "Text already printed in a fixed colour stays that colour. Mapping accents to the 16 basic colours, which a theme can remap, is another way to follow a switch.",
+  "category": "systems-and-operations",
+  "tags": [
+    "shell",
+    "design"
+  ]
+}

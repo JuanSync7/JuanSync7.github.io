@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "tag": "LLMs",
+  "title": "A fallback that cannot work turns a pause into a failure.",
+  "why": "A job moved to a second model backend when the first hit its usage limit. The second had no key any more, so every later call failed and a required step was lost. Remove a fallback you cannot use.",
+  "problem": "A nightly pipeline sends its model calls to a subscription first and, when that reaches its usage limit, moves on to the next backend in a configured order. In one catch-up run, ten calls in a row failed with an authentication error, then a required classification step had no answer and the publish stopped.",
+  "cause": "The second backend was a paid API, and no API key was kept any more, but the order still listed it. At the usage limit the run did what it was told and moved on, to a backend that could only refuse. Without that fallback the run would have stopped as it does at a spending cap, and the rest would have waited for the next run.",
+  "steps": [
+    "Check that each fallback in the order can actually answer, with credentials present and the account active.",
+    "Remove the ones that cannot, rather than keep them as a hopeful default.",
+    "Make a run that runs out of backends stop the same clean way as at a cap, keeping the remaining work."
+  ],
+  "solution": "The shipped order is now the subscription alone, so a run at its limit stops cleanly and the rest waits.",
+  "verification": "The source reports the ten failed calls and the lost step, and a test that the shipped order is the subscription alone.",
+  "limitations": "Stopping costs time while the limit resets. Where a delay is worse than paying, keep a paid fallback that works, with a key and its own cap.",
+  "category": "ai-and-agents",
+  "tags": [
+    "llm",
+    "configuration",
+    "error-handling"
+  ]
+}

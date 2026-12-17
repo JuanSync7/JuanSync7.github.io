@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-16",
+  "tag": "Python",
+  "title": "Join parts with a separator and two inputs can hash the same.",
+  "why": "A cache key hashed its parts joined by NUL, and one part could itself hold a NUL. Hash an encoding that cannot be ambiguous, such as JSON.",
+  "problem": "A detector keeps a key that says which settings each line was checked under. It hashed the version, the prompt, the model name, the batch size and a list of names from config, joined by a NUL character. When the settings change, the key changes, and every line is read again. A name that holds the separator can make two different settings produce the same key.",
+  "cause": "A joined string is ambiguous when a part can contain the separator. A name holding a NUL gives the same string as two separate names, or as a name followed by the next part. Lines cleared under one setting then count as cleared under the other.",
+  "steps": [
+    "Serialise the parts with an encoding that escapes every character, such as a JSON array, and hash that.",
+    "Keep a list part as a nested list, not spliced into the outer one.",
+    "Refuse control characters in names when the config is read, where the reason is easy to say.",
+    "Expect the new encoding to change every key once, and plan for the re-read it causes."
+  ],
+  "solution": "Hash a structure, not a string you built by hand.",
+  "verification": "The source states the change and its reason: the key now hashes a JSON serialisation, so a name holding a NUL can no longer collide. No collision in real use is reported.",
+  "limitations": "This removes ambiguity, not hash collisions. Prefixing each part with its length is another sound choice.",
+  "category": "software-engineering",
+  "tags": [
+    "caching",
+    "python",
+    "validation"
+  ]
+}

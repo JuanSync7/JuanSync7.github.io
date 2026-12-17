@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-21",
+  "tag": "Rendering",
+  "title": "A see-through line beads where its segments meet.",
+  "why": "Fainter lines drawn with opacity came out beaded on soft circles, because each joint was drawn twice. Mix the faint tone onto the background as one solid colour instead.",
+  "problem": "In a line drawing, some lines were meant to be fainter than others, so they were drawn with partial opacity. Soft circles, like the ring of a dish on a monitor, came out as a string of beads instead of a smooth curve.",
+  "cause": "Thick lines in three.js are drawn as one flat strip per segment. On a curve, the end of one strip overlaps the start of the next. With a solid colour the overlap cannot be seen. With a see-through colour the overlap is blended twice and comes out stronger, so every joint shows as a dot.",
+  "steps": [
+    "Pick the few brightness levels the drawing needs.",
+    "For each level, mix the line colour onto the background colour ahead of time to get one solid colour.",
+    "Draw every line fully opaque in its mixed colour."
+  ],
+  "solution": "Fake a fainter line with a solid, pre-mixed colour, not with opacity.",
+  "verification": "The source reports before and after pictures: the beaded ring was smooth once each level was a solid mixed colour.",
+  "limitations": "This works when the line sits on a known flat background. Over a busy or moving background a pre-mixed colour is wrong, and you need another way, such as drawing the line at full strength to its own layer and fading the whole layer.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "design"
+  ]
+}

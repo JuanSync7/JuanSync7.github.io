@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-27",
+  "tag": "Testing",
+  "title": "A bounding-box clash check cannot judge a terrain.",
+  "why": "A generated 3D scene was checked for clashing parts by their bounding boxes. Once the hills became one terrain mesh, its box covered everything near a hill and every seed failed. Test parts against the terrain's height instead.",
+  "problem": "A generated 3D district scene is checked for parts that clash, with each part tested as its oriented bounding box. Once the hills became one height-field terrain mesh, every seed of the scene failed the check.",
+  "cause": "A terrain is one mesh, and its box covers every building, tree and road anywhere near a hill. So everything near the ground clashed with it. Splitting the terrain into tiles was no way out either: the edge renderer draws every edge that belongs to only one face, so each tile seam would show as a line.",
+  "steps": [
+    "Keep the box test for solid parts.",
+    "Test a part against the terrain by sampling the height field under its footprint, so a house beside a hill passes and one sunk into it fails.",
+    "Give the check a self-test that proves both cases."
+  ],
+  "solution": "Judge ground by its height, not by its box.",
+  "verification": "The source reports a scene-specific check doing this, with a self-test, and a sweep of 200 seeds passing. Moving the height test into the shared drawing kernel is still a proposal.",
+  "limitations": "Sampling under the footprint can miss ground that rises between samples. A denser sample narrows that.",
+  "category": "frontend-and-design",
+  "tags": [
+    "testing",
+    "art",
+    "validation"
+  ]
+}

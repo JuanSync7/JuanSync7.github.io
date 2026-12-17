@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "tag": "Shell",
+  "title": "Shorten a value only where you print it.",
+  "why": "A status line looked up a branch's pull request with the branch name after it had been cut short for display, and found nothing. Keep the display form and the data form in separate variables.",
+  "problem": "A status line shows the git branch and its pull request. The lookup came back empty for long branch names.",
+  "cause": "The script shortened the branch name to fit the line, to something like feature/a-very-lo...ng-name, and then passed that text to the lookup. No pull request has that branch name, so the search found nothing. Short names were never cut, so they worked, and that hid the bug.",
+  "steps": [
+    "Keep the real value in one variable and the display form in another.",
+    "Shorten, pad or colour only at the point of printing.",
+    "Pass the real value to every lookup, comparison and file name.",
+    "Test with a value long enough to be shortened."
+  ],
+  "solution": "The lookup now gets the full branch name.",
+  "verification": "The source reports the fix was checked. The lookup needs the network and the GitHub CLI and has no automated test yet.",
+  "limitations": "Without that test, a regression would not be caught automatically.",
+  "category": "software-engineering",
+  "tags": [
+    "code",
+    "shell",
+    "testing"
+  ]
+}

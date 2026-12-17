@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-27",
+  "tag": "Art",
+  "title": "Draw what makes an object itself before any detail.",
+  "why": "Early drawings of a graphics card had careful shading on the wrong shape: too long, fans too small, a connector at the wrong end. Fix proportions and part placement from real references first.",
+  "problem": "The first versions of a graphics card drawing were detailed but wrong. One was long and thin with small fans, and a later one had its slot connector at the wrong end. The shading on them was wasted.",
+  "cause": "Detail was added before the proportions and the placement of the defining parts were fixed from real references. Once the shape is wrong, every hour of shading goes onto the wrong shape.",
+  "steps": [
+    "Before drawing, look at two or three real references of the object.",
+    "Write down its identity: overall proportions, where each defining part sits, such as fans, connector, bracket and ports, and which way each faces.",
+    "Draw and check that shape first, with no shading.",
+    "Only then add detail."
+  ],
+  "solution": "Identity first, detail second.",
+  "verification": "The source reports a check that refuses a drawing brief with no identity features or references. Whether the parts sit where the references put them stays a judgement by eye.",
+  "limitations": "An invented object has no reference, so its identity has to be decided and written down instead.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "planning"
+  ]
+}

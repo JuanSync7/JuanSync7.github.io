@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "tag": "Design",
+  "title": "Hatching needs a key light that stands somewhere, not just a direction.",
+  "why": "A raised panel hatched from one light direction read as a pattern on a flat card. Placing the key light at a point, and shading each stroke by its angle to and distance from that point, gave the panel depth.",
+  "problem": "A settings panel in a browser game was redrawn in a pen-and-ink style, as a slab raised off the page with hatched bevels. The hatching followed one light direction, and the panel still looked flat.",
+  "cause": "With only a direction, every point of a face meets the light at the same angle, so each face gets one even tone from end to end. Real objects darken along a face as it turns or moves away from the light. Those gradients read as depth. One direction keeps faces consistent with each other, but to grade along a face the key must stand somewhere.",
+  "steps": [
+    "Decide where the key light stands before any hatching, say up and left of the panel.",
+    "Take each stroke's tone from how its face turns to the key at that point and how far the point is from it.",
+    "Light everything in one scene, the panel and each button on it, from the same key.",
+    "Add a fill light that only lifts the deepest shade, so no face goes solid."
+  ],
+  "solution": "Each bevel now grades along its length, the far bevels are darker, and the cast shadow falls away from the key.",
+  "verification": "The source reports a review of each round, a first pass too dark fixed by a fill light and a lower key, and the rule added to the illustration deck.",
+  "limitations": "This is for a drawn, lit look. The shared shading code still takes only a direction, so the key's position lives in this panel's hatcher.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "art"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-17",
+  "tag": "Git",
+  "title": "Check that the last step can succeed before running the first.",
+  "why": "A nightly job ran for almost four hours and then failed at its final `git push`, for a reason local git config showed from the start. Check the push before the first step.",
+  "problem": "A nightly sync pulls, scans, summarises with a paid model, tests, builds and commits, then pushes. One night it ran from a worktree on a branch named differently from the `origin/main` it tracks. Every step passed, and the push failed after 3 h 46 min.",
+  "cause": "The script ended with a bare `git push`. Under git's default `push.default=simple`, a push refuses a branch named differently from its upstream, a detached HEAD and a branch with no upstream. The pull at the start had worked, because `git pull` follows the upstream whatever the branch is called. Everything that broke the push was readable from local config before the run began.",
+  "steps": [
+    "At the start, read local git state only: HEAD attached, an upstream set, the upstream equal to the expected remote branch, and that remote not a mirror, since git refuses a refspec push to a mirror.",
+    "Fail that step with the fix in its message.",
+    "Push with an explicit refspec, `git push <remote> HEAD:refs/heads/main`, never forced, so a non-fast-forward is refused and recorded."
+  ],
+  "solution": "When the last step of a long, paid run can fail on facts known at the start, check them first.",
+  "verification": "The source reports tests against a bare remote. The check passes for main and for a differently named branch and refuses each bad case. With the bare push put back, the push tests fail with git's own upstream-mismatch error.",
+  "limitations": "A check at the start cannot see the network or a remote that moves during the run, so the run must still record a refused push.",
+  "category": "systems-and-operations",
+  "tags": [
+    "git",
+    "ops",
+    "configuration"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-16",
+  "tag": "Security",
+  "title": "Check a sandbox command the way the sandbox reads it.",
+  "why": "A check meant to keep a sandbox's private `/tmp` private passed commands that covered it, because it read paths and options differently from bubblewrap. Parse the command by the program's own rules.",
+  "problem": "An eval runner starts agents under bubblewrap (`bwrap`) with a private `/tmp`. A config check refuses any later mount over `/` or `/tmp`, so what a session writes to `/tmp` stays in its private copy. Yet some commands passed the check and still covered the private `/tmp` with a host folder.",
+  "cause": "The check and bwrap disagreed about what the command said. bwrap reads a relative destination against the new root, so `--ro-bind /var/tmp tmp` mounts over `/tmp`, while the check treated `tmp` as harmless. Some options take one word after them and some take two, so a check that does not know which can mistake a value for an option. A path through `/proc/self/root` or a host link lands where the host does not look.",
+  "steps": [
+    "Walk the whole command with a table of every option's word count, taken from the program's help and man page. Refuse any option the table does not know.",
+    "Normalise each destination the way the program does, relative to `/`, with `.`, `..` and repeated slashes resolved. So `tmp`, `./tmp`, `//tmp` and `/x/../tmp` are all `/tmp`.",
+    "Refuse a destination under a `/proc` the command mounts, or through a host link.",
+    "Add a test case for each spelling."
+  ],
+  "solution": "Copy the program's parsing rules into the check.",
+  "verification": "The source reports tests for `tmp`, `./tmp`, `tmp/`, `x/../tmp`, a relative `--tmpfs` and `.`, and for option words read out of place.",
+  "limitations": "This guards only mounts over `/` and `/tmp`. Reads are not confined, and a new bwrap option needs its own row in the table.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "isolation",
+    "validation"
+  ]
+}

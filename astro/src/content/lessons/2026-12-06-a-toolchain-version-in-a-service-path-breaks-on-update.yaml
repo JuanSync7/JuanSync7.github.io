@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "tag": "Linux",
+  "title": "A toolchain version written into a service's path breaks at the next update.",
+  "why": "Five user services and an MCP server entry named a Node version folder and a downloaded browser build. The next toolchain update would have stopped all of them. Resolve the program when the job starts.",
+  "problem": "Several always-on user services and one MCP server entry started their programs by full path, and the paths named a Node version folder from the version manager and a downloaded browser build.",
+  "cause": "A version folder is a value that something else, the version manager, produced. When it installs a new version and moves its default, the old folder can go away, and every unit that names it fails to start. Nothing in the unit says it depends on that version.",
+  "steps": [
+    "Point the unit at a small launcher instead of a versioned path.",
+    "In the launcher, check an explicit override first, then PATH, then the version manager's default.",
+    "Fail with a clear message naming what was missing.",
+    "Test by moving the default to a version that is not installed, and expect the launcher to say so rather than run the old one."
+  ],
+  "solution": "Two launchers now resolve the programs when each job starts.",
+  "verification": "The source reports the launchers were tested by moving the version manager's default to a version that does not exist. The note that filed it did not rerun them.",
+  "limitations": "A launcher adds one step to every start. When a job must not change, pin a version on purpose and write that down.",
+  "category": "systems-and-operations",
+  "tags": [
+    "configuration",
+    "systemd",
+    "linux"
+  ]
+}

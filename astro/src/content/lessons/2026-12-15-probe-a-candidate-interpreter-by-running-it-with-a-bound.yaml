@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-15",
+  "tag": "Linux",
+  "title": "Choose an interpreter by running it under a bound that also kills.",
+  "why": "A launcher took the first python3 on the PATH that was executable, so a broken or hanging one would have stopped every start. It now runs each candidate briefly under a time limit that also kills a process ignoring the polite signal, and takes the first that answers.",
+  "problem": "A shell launcher has to find a working Python before it can read any config. Its first version took the first executable python3 on the PATH.",
+  "cause": "Executable is not the same as working. A python3 on the PATH can be a broken link, a stub that hangs, or a base interpreter dressed up as a virtual environment, and trusting the first one lets one bad entry stop every command. A plain timeout is not enough either, because it sends TERM first, and a process that ignores TERM keeps running.",
+  "steps": [
+    "Run each candidate with a trivial command, such as python3 -c pass, and take the first that exits cleanly.",
+    "Bound each run with timeout, and add -k so a candidate that ignores TERM is killed a second later.",
+    "Use the same bound for every later query of that candidate.",
+    "Refuse a bound that is not a positive number, by name.",
+    "Check that a virtual environment's interpreter has its pyvenv.cfg beside the bin folder."
+  ],
+  "solution": "The launcher now boots on the first python3 that runs within the bound, and a hanging or TERM-ignoring one is passed over.",
+  "verification": "The source reports tests with a hanging stub and a TERM-ignoring stub using the real timeout, and a probe cost of about 13 ms median over 60 runs.",
+  "limitations": "A probe proves the interpreter starts, not that it has the packages you need.",
+  "category": "systems-and-operations",
+  "tags": [
+    "linux",
+    "shell",
+    "python"
+  ]
+}

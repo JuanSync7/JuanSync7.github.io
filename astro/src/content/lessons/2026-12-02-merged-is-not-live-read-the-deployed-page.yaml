@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "tag": "Deployment",
+  "title": "Merged is not live. Read the deployed page.",
+  "why": "A server address was set as a build variable after the site had already built, so the live page kept the old value until a second deploy. After a merge, check the thing that is running.",
+  "problem": "A browser game gained a room server. The server was merged and answered at its address, and its address was set as a build variable on the site. Yet the live page still used the old way of joining players.",
+  "cause": "A static site reads a public build variable once, while it builds, and writes the value into the page. The site's build had run before the variable existed, so the page held no address and fell back to the old line. Setting the variable later changed nothing until the next build.",
+  "steps": [
+    "After a merge, open the deployed service at its own address.",
+    "Read the built page for the value it should hold, rather than the settings screen that says the value is set.",
+    "If a variable was added after the last build, deploy again.",
+    "Make the page show which path it took, so a stale build is visible."
+  ],
+  "solution": "A second deploy picked the variable up. The habit is to check what is live, not what was merged.",
+  "verification": "The source reports the page used the old line until the site was deployed again. A check is to search the served page for the expected address after each deploy.",
+  "limitations": "Values read at run time, such as a server's environment, follow different rules. This is about values baked in at build time.",
+  "category": "systems-and-operations",
+  "tags": [
+    "delivery",
+    "configuration",
+    "build"
+  ]
+}
