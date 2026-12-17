@@ -78,10 +78,10 @@ const ball: Strip = {
     const force = top / 36;
     const tall = 1 + force * (0.22 * Math.abs(1 - 2 * u) * (1 - land) - 0.24 * land);
     const r = 6;
-    const x = 30 + i * 1.28;
+    const x = 37 + i * 1.13;
     const up = (top * h) / 36;
     const marks: Mark[] = [
-      { pts: run(22, 96, 58), fixed: true },
+      { pts: run(28, 96, 58), fixed: true },
       { pts: ring(x, 60.5, 2.4 + 3.6 * (1 - up), 1.1, 10), closed: true },
       { pts: ring(x, 58 - r * tall - top * h, r / tall, r * tall), closed: true, signal: true },
     ];

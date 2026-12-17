@@ -3,19 +3,25 @@ import { PAGE, type Mark, type Look, type Pt } from './flipbook';
 import { ink } from './ink';
 import type { Noise2 } from './noise';
 
-/** The flip-book as a thing, seen from the front and a little above: a booklet held by its stapled
- *  edge, the pages still to come bent back under a thumb, the pages already let go lying flat with
- *  the drawing on top, and one page falling between them with its drawing on it. Every sheet is a
- *  plate in the ground colour, so it hides what is behind it. */
+/** The flip-book as a thing, seen from the front and a little above: a booklet stapled along one
+ *  edge. The pages still to come stand bent up from the staples and fan apart at their free edge,
+ *  the pages already let go lie flat in a block with the drawing on top, and one page falls between
+ *  them with its drawing on it. A sheet keeps its length when it bends, and every sheet is a plate
+ *  in the ground colour, so it hides what is behind it. */
 
 /** How far a point across the page slides left and climbs on the screen: the view from above. */
 const SHEAR = 0.28;
 const DEPTH = 0.6;
 const SPINE = 7;
-/** The angle the thumb holds the waiting pages at. A page let go falls from here to flat. */
-const HELD = (80 * Math.PI) / 180;
-/** Room above the flat page for the bent pages and the thumb, in page units. */
-const TOP = 86;
+/** How far round a waiting page is bent, the angle between its free edge and the table. A page let
+ *  go falls from here to flat. Each page behind it stands `FAN` further back. */
+const HELD = 1.3;
+const FAN = 0.07;
+/** The bend sits near the staples: a sheet has turned most of the way this far along it. */
+const CURL = 13;
+const STEPS = 24;
+/** Room above the flat page for the standing pages, in page units. */
+const TOP = 98;
 /** How far the falling page has come in the still frame: nearly down, its drawing readable. */
 export const REST_TURN = 0.7;
 
@@ -29,33 +35,40 @@ export interface Pad {
 export type Place = (u: number, v: number) => Pt;
 
 export function padFor(w: number, h: number): Pad {
-  const left = SHEAR * PAGE.h + SPINE + 3;
+  const left = SHEAR * PAGE.h + SPINE + 6;
   const tw = left + PAGE.w + 8;
   const th = TOP + DEPTH * PAGE.h + 20;
   const s = Math.min(w / tw, h / th);
   return { x: (w - tw * s) / 2 + left * s, y: (h - th * s) / 2 + (th - 12) * s, s };
 }
 
-/** A sheet lying flat, `drop` page units below the top of the pile. */
+/** A sheet lying flat, `drop` page units below the top of the block. */
 export function flat(pad: Pad, drop = 0): Place {
   return (u, v) => [pad.x + (u - SHEAR * v) * pad.s, pad.y - (DEPTH * v - drop) * pad.s];
 }
 
-/** A sheet bent up from the staples so its free edge stands at angle `a`: flat at the staples,
- *  curving to the edge, and a little shorter across as it bends. */
+/** A sheet bent up from the staples until its free edge stands at angle `a`. Its profile is walked
+ *  in equal steps, so the sheet is as long bent as it is flat. */
 function bent(pad: Pad, a: number): Place {
-  const reach = PAGE.w - 22 * Math.sin(a);
-  const tx = reach * Math.cos(a);
-  const tz = reach * Math.sin(a);
+  const xs = [0];
+  const zs = [0];
+  const ds = PAGE.w / STEPS;
+  for (let k = 0; k < STEPS; k++) {
+    const turn = a * (1 - Math.exp(-((k + 0.5) * ds) / CURL));
+    xs.push((xs[k] ?? 0) + Math.cos(turn) * ds);
+    zs.push((zs[k] ?? 0) + Math.sin(turn) * ds);
+  }
   return (u, v) => {
-    const t = u / PAGE.w;
-    const cu = (1 - t) * t * reach * (1 - 0.55 * Math.sin(a)) + t * t * tx;
-    return [pad.x + (cu - SHEAR * v) * pad.s, pad.y - (t * t * tz + DEPTH * v) * pad.s];
+    const f = Math.min(STEPS, Math.max(0, u / ds));
+    const k = Math.min(STEPS - 1, Math.floor(f));
+    const x = (xs[k] ?? 0) + ((xs[k + 1] ?? 0) - (xs[k] ?? 0)) * (f - k);
+    const z = (zs[k] ?? 0) + ((zs[k + 1] ?? 0) - (zs[k] ?? 0)) * (f - k);
+    return [pad.x + (x - SHEAR * v) * pad.s, pad.y - (z + DEPTH * v) * pad.s];
   };
 }
 
-/** The page in the air, `p` of the way from the thumb (0) down onto the pile (1). It leaves the thumb
- *  fast and settles slowly, so most of its fall is spent nearly flat, where its drawing can be read. */
+/** The page in the air, `p` of the way from standing (0) down onto the block (1). It leaves fast
+ *  and settles slowly, so most of its fall is spent nearly flat, where its drawing can be read. */
 export const falling = (pad: Pad, p: number): Place => bent(pad, HELD * (1 - p) ** 2);
 
 export function plate(ctx: CanvasRenderingContext2D, at: Place, edge: string, u0 = 0, u1: number = PAGE.w): void {
@@ -76,13 +89,13 @@ export function plate(ctx: CanvasRenderingContext2D, at: Place, edge: string, u0
   ctx.stroke();
 }
 
-/** The pile of pages already let go, its top page blank, and the stapled edge. `left` is the share
- *  of the book still to come (1 at page one): the pile grows as the held pages thin. */
+/** The block of pages already let go, its top page blank, and the stapled edge. `left` is the share
+ *  of the book still to come (1 at page one): the block thickens as the standing pages thin. */
 export function drawPile(ctx: CanvasRenderingContext2D, pad: Pad, left: number): void {
-  for (let k = 2 + Math.round((1 - left) * 4); k >= 1; k--) plate(ctx, flat(pad, k * 0.9), ink.line(0.26));
+  for (let k = 3 + Math.round((1 - left) * 7); k >= 1; k--) plate(ctx, flat(pad, k * 0.8), ink.line(0.3));
   const top = flat(pad);
-  plate(ctx, top, ink.line(0.55));
-  plate(ctx, top, ink.line(0.55), -SPINE, 0);
+  plate(ctx, top, ink.line(0.6));
+  plate(ctx, top, ink.line(0.6), -SPINE, 0);
   ctx.strokeStyle = ink.line(0.9);
   for (const v of [0.26, 0.74]) {
     const a = top(-SPINE / 2, PAGE.h * v - 4);
@@ -94,27 +107,9 @@ export function drawPile(ctx: CanvasRenderingContext2D, pad: Pad, left: number):
   }
 }
 
-/** The pages still to come, bent back, and the thumb that holds their edges. */
+/** The pages still to come, standing from the staples and fanned apart, the next one in front. */
 export function drawHeld(ctx: CanvasRenderingContext2D, pad: Pad, left: number): void {
-  for (let k = 1 + Math.round(left * 5); k >= 0; k--) plate(ctx, bent(pad, HELD + k * 0.035), ink.line(k ? 0.3 : 0.6));
-}
-
-export function drawThumb(ctx: CanvasRenderingContext2D, pad: Pad): void {
-  const [x, y] = bent(pad, HELD)(PAGE.w, 20);
-  const s = pad.s;
-  ctx.beginPath();
-  ctx.moveTo(x + 40 * s, y + 21 * s);
-  ctx.bezierCurveTo(x + 16 * s, y + 17 * s, x - 7 * s, y + 8 * s, x - 5 * s, y - 2 * s);
-  ctx.bezierCurveTo(x - 3 * s, y - 9 * s, x + 9 * s, y - 8 * s, x + 42 * s, y + 3 * s);
-  ctx.fillStyle = ink.ground(1);
-  ctx.fill();
-  ctx.strokeStyle = ink.line(0.7);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x + 9 * s, y - 6.5 * s);
-  ctx.quadraticCurveTo(x - 1 * s, y - 5 * s, x - 2 * s, y + 2 * s);
-  ctx.strokeStyle = ink.line(0.35);
-  ctx.stroke();
+  for (let k = 2 + Math.round(left * 6); k >= 0; k--) plate(ctx, bent(pad, HELD + k * FAN), ink.line(k ? 0.4 : 0.7));
 }
 
 /** A line through `pts`, rounded at each point the way a hand draws it. */

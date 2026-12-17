@@ -1,11 +1,11 @@
 import { defineCanvasFigure } from './define';
 import { boiled, pageAt, stripIssues, turning, type Mark, type Strip } from './kit/flipbook';
-import { drawHeld, drawMarks, drawPile, drawThumb, falling, flat, padFor, plate, REST_TURN } from './kit/flippad';
+import { drawHeld, drawMarks, drawPile, falling, flat, padFor, plate, REST_TURN } from './kit/flippad';
 import { stripOf } from './kit/flipstrips';
 import { ink } from './kit/ink';
 import { noise2, type Noise2 } from './kit/noise';
 
-/** A flip-book: a booklet of pages, each a slightly different drawing, let go off a thumb one at a time so the
+/** A flip-book: a booklet of pages, each a slightly different drawing, let go one at a time so the
  *  drawing moves. The strip it flips comes from the page (`{ strip }`); every strip is whole pages
  *  drawn in its subject's own look, and this figure only pages them. Left alone it flips at twelve
  *  pages a second. The pointer is a thumb: it holds the book and picks the page under it, with the
@@ -40,8 +40,8 @@ function named(data: unknown): unknown {
 export default defineCanvasFigure<State>({
   id: 'flip-book',
   title: 'Flip-book',
-  alt: 'A small stapled booklet held by its bound edge. A thumb bends back the pages still to come, one page is falling onto the pile, and each page holds the same drawing moved a little, so the drawing moves as the pages are let go.',
-  idea: 'A booklet whose pages slip off a thumb one at a time, each drawing a little different from the last: the drawing moves only because the page changes.',
+  alt: 'A small booklet stapled along one edge. The pages still to come stand bent up from the staples and fan apart, one page is falling onto the block of pages below, and each page holds the same drawing moved a little, so the drawing moves as the pages fall.',
+  idea: 'A stapled booklet whose pages fall one at a time, each drawing a little different from the last: the drawing moves only because the page changes.',
   style: 'hairline',
   motion: 'ambient',
   answers: true,
@@ -84,7 +84,6 @@ export default defineCanvasFigure<State>({
       plate(ctx, sheet, ink.line(0.7));
       drawMarks(ctx, pad, sheet, pages[page] ?? [], strip.look, state.noise);
     }
-    drawThumb(ctx, pad);
     return thumb ? `page ${page + 1}/${strip.pages}` : 'rest';
   },
 });

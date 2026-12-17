@@ -68,7 +68,7 @@ The design-system page contains the live component specimens and starting recipe
 11. **A flip-book is a strip of whole pages** (Juan, 17 December 2026). A drawing that moves as a flip-book is a
     strip in `figures/kit/flipstrips.ts`: a rule from a page number to that page's marks, in the look its subject
     already has (`pencil` or `brush` today). The kernel (`kit/flipbook.ts`, `kit/flippad.ts`) pages it at 12 a
-    second, adds the hand's seeded boil and draws the booklet (pages bent back under a thumb, one falling); the `flip-book` figure throws on a strip that fails
+    second, adds the hand's seeded boil and draws the booklet (a stapled block, the pages to come standing fanned, one falling); the `flip-book` figure throws on a strip that fails
     `stripIssues` (a jump, a repeated page, a registered mark that moves, a loop that does not close).
     `npm run figures:flipbook:selftest` is in `npm run check`. The rules are R-FIG-35 to 38 and the playbook is
     the experience vault's `Playbooks/flip_book` (a draft card, so no copy is synced here yet). Its page is
