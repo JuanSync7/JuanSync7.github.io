@@ -28,6 +28,7 @@ import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/rec
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
 import { workstationTower } from './parts/tower.ts';
+import { weighbridge } from './parts/weighing.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -87,6 +88,7 @@ export const PARTS: readonly Part[] = [
   semaphoreSignal,
   canaryCage,
   tippingSkip,
+  weighbridge,
   stampPress,
   diagramBoard,
   citationBoard,

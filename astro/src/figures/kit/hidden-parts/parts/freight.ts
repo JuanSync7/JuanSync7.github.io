@@ -1,4 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
+import { CARRIED } from '../actions.ts';
 import { definePart } from '../part.ts';
 
 /** Freight: a pallet and the crate that ships on it. */
@@ -29,13 +30,27 @@ export const crate = definePart({
   id: 'crate',
   name: 'Shipping crate',
   depicts: 'A 86 by 76 by 71 cm crate: planked sides, a lid, corner battens and a label on +z',
-  labels: ['crate', 'package', 'shipment', 'release', 'deliverable', 'product', 'ship', 'deploy', 'artifact'],
+  labels: [
+    'crate',
+    'package',
+    'shipment',
+    'release',
+    'deliverable',
+    'product',
+    'ship',
+    'deploy',
+    'artifact',
+    'block',
+    'code block',
+    'unit',
+  ],
   category: 'freight',
   stands: 'any',
   front: 'z',
   from: 'measurement',
   box: () => [x0 - 0.02, 0, z0 - 0.02, x1 + 0.03, y1 + 0.04, z1 + 0.06],
   foot: () => [x0, z0, x1, z1],
+  carried: CARRIED,
   build(k) {
     k.object('body', () => {
       k.box(x0, y0, z0, x1, y1, z1);
