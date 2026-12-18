@@ -1,7 +1,7 @@
 import type { Vec3 } from './camera';
 import { box, circle, cylinder, path, place, type Seg } from './shapes';
 
-/** The three machines among the wire objects (`kit/wireobjects.ts`): a rocket, a turbine and a
+/** The three machines once drawn among the wire objects: a rocket, a turbine and a
  *  satellite. Each returns its body and the one moving part (flame, blade, dish) kept apart. */
 
 export interface Wire {

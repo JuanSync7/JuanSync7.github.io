@@ -28,6 +28,16 @@ import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/rec
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
 import { workstationTower } from './parts/tower.ts';
+import { gameConsole } from './parts/games.ts';
+import { tarePot } from './parts/kitchen.ts';
+import { speedHump } from './parts/roads.ts';
+import { musicStand } from './parts/music.ts';
+import { paperStack } from './parts/paper.ts';
+import { patientMonitor } from './parts/clinic.ts';
+import { flapBoard } from './parts/airport.ts';
+import { andonStation } from './parts/factory.ts';
+import { toolChest } from './parts/workshop.ts';
+import { cardReader } from './parts/punchcards.ts';
 import { weighbridge } from './parts/weighing.ts';
 import { holds, synonymsOf } from './words.ts';
 
@@ -98,6 +108,16 @@ export const PARTS: readonly Part[] = [
   nailFixture,
   pallet,
   crate,
+  gameConsole,
+  tarePot,
+  speedHump,
+  musicStand,
+  paperStack,
+  patientMonitor,
+  flapBoard,
+  andonStation,
+  toolChest,
+  cardReader,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);

@@ -7,6 +7,7 @@ import { plantHidden } from './cards/plantscene';
 import { labRoom } from './labroom';
 import { LAB_FRAME } from './labshell';
 import { RADAR_SCENES } from './radar';
+import { PIECE_SCENES } from './pieces';
 
 /** Every hidden-line scene on the site, in one place: what builds it, the box its camera frames,
  *  the figure that shows it and the sizes it is shown at. The build bakes each one
@@ -54,6 +55,8 @@ export const HIDDEN: Record<string, HiddenScene> = {
   ...cards(SMALL, 'experience-icon'),
   // Each repo radar article's own scene (kit/radar/), keyed by its piece id.
   ...cards(RADAR_SCENES, 'radar-scene'),
+  // Each post's and article's own cover scene (kit/pieces/), keyed by its slug.
+  ...cards(PIECE_SCENES, 'piece-scene'),
   // The lab hero (figures/lab-room.ts): 28,000 line segments. It moves in its figure, not here.
   'lab-room': { build: labRoom, frame: LAB_FRAME, figure: 'lab-room', plates: false, px: [700, 3000] },
   // Meltdown's plant (figures/meltdown-plant.ts) at a four-player table with two shared reactors.

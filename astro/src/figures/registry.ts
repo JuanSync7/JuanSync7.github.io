@@ -1,5 +1,6 @@
 import { parseInstanceId, type Template } from './defineTemplate';
 import type { Figure } from './types';
+import { SCENE_COVER } from './kit/piecescene';
 
 /** Every file directly in this folder (other than the support files listed below) is a
  *  figure, and every file in `templates/` is a template, each loaded only when a page shows
@@ -63,6 +64,9 @@ export async function loadTemplate(id: string, withFixtures = false): Promise<Te
 export async function loadFigure(id: string, withFixtures = false, data?: unknown): Promise<Figure> {
   const inst = parseInstanceId(id);
   if (inst) return (await loadTemplate(inst.template, withFixtures)).instance(inst.seed);
+  // A piece's own cover scene, `scene-<slug>` (kit/piecescene.ts): the piece-scene figure bound to it.
+  const piece = SCENE_COVER.exec(id)?.[1];
+  if (piece && !FIGURES.has(id)) return (await import('./piece-scene')).forScene(piece);
   const load = FIGURES.get(id) ?? (withFixtures ? FIXTURES.get(id) : undefined);
   if (!load) throw new Error(`no figure called "${id}"`);
   const mod = await load();
