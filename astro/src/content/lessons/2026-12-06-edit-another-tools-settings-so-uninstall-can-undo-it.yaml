@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "tag": "Shell",
+  "title": "Edit another tool's settings so an uninstall can put them back.",
+  "why": "An installer that changes another program's settings should save the value it replaces only the first time, change only its own key, and restore it on uninstall, even after two installs.",
+  "problem": "A theme kit's installer changes settings that belong to other programs, such as the editor theme, desktop settings and a coding assistant's status line in its JSON settings file. A careless edit can wipe the user's own choices, and a second install can overwrite the saved original with the kit's own value.",
+  "cause": "If an installer saves the current value on every run, the second run saves the value the first run wrote. The user's original is then lost, and uninstall restores the wrong thing.",
+  "steps": [
+    "Save the value you replace only the first time, so later installs keep the original.",
+    "Change only your own key, and keep everything else in the file.",
+    "Write through a temporary file and a rename, so a crash cannot leave half a file.",
+    "Refuse a file that is not plain JSON rather than rewriting it.",
+    "Test in a throwaway home folder that install keeps other settings, and that two installs then an uninstall restore the original."
+  ],
+  "solution": "The installer follows these steps for every settings file it touches.",
+  "verification": "The source names the test that uninstall puts the old status line back, even after two installs.",
+  "limitations": "If the user changes the same key after installing, uninstall restores the old value over their new one.",
+  "category": "software-engineering",
+  "tags": [
+    "configuration",
+    "idempotency",
+    "testing"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-15",
+  "tag": "Git",
+  "title": "A branch that merges main gets blamed for main's files.",
+  "why": "A check that refused branches for touching protected paths also refused branches that only merged main. List a merge as a combined diff, and compare the branch's result with main.",
+  "problem": "A landing check refused any branch that changed a protected folder. After main gained two files there, a branch that had merged main was refused, though its own commits never touched them. The work was rebuilt by cherry-pick.",
+  "cause": "The check listed the incoming history with `git log --diff-merges=separate`, which shows a merge once against each parent. Against the branch-side parent, a merge of main shows every file main gained since the branch forked, and those files look like the branch's own work.",
+  "steps": [
+    "List ordinary commits in full and merge commits as a combined diff (`--diff-merges=combined`). A combined diff names only the paths whose merged result differs from every parent, so a file taken as it is from main drops out.",
+    "Also compare the branch's final tree with main, so anything the branch really adds is still seen.",
+    "Pass `--root`, so a root commit's files are listed whatever `log.showRoot` says.",
+    "Test both sides. A branch that adds a protected file and then merges main is refused, and one that only merges main lands."
+  ],
+  "solution": "Judge a branch by what its own commits and merges change, not by what a merge took from main.",
+  "verification": "The source reports tests for both cases and one that pins the gap.",
+  "limitations": "The combined view has a known gap. An old copy of a file main once held and later deleted can return through a side branch unflagged. Both stricter rules I tried brought the false refusal back for a branch that merges main twice, so I accepted the gap and pinned it with a test.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "ci",
+    "validation"
+  ]
+}

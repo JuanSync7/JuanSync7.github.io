@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-05",
+  "tag": "Figures",
+  "title": "Check a flat drawing of a solid against a real 3D render.",
+  "why": "A logo drawn as flat shapes of solid blocks took five rounds of corrections by eye, each fixing the case shown. Building it as real solids and rendering it showed every hidden-surface error at once.",
+  "problem": "A logo was drawn in 2D as an oblique view of solid bars with holes through them. Each round of review found another spot where a face showed in front of something that should hide it, and each fix handled only the case pointed at. It took five rounds.",
+  "cause": "The drawing decided which face hides which with hand-written rules for each part. Each complaint was a symptom of one class of bug, the order of hidden surfaces, and fixing symptoms one at a time never showed the class.",
+  "steps": [
+    "When the first occlusion bug appears, build the object as real solids in a 3D tool. Here that was Blender run headless.",
+    "Render it with flat colours and an orthographic camera set to the same angle as the drawing.",
+    "Compare the two and list every place they differ.",
+    "Fix the class. Here wall strips were clipped where another part buries them, and walls were ordered by depth at shared screen points."
+  ],
+  "solution": "The class fix replaced the case-by-case patches.",
+  "verification": "The source reports the render showed every hidden-surface error at once, and the class fix was checked against it.",
+  "limitations": "Setting up the 3D model costs time, so it pays when the drawing stands for a real object. The source lists setup gotchas, such as the default far clip cutting the geometry.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "art",
+    "debugging"
+  ]
+}

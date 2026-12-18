@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-27",
+  "tag": "Rendering",
+  "title": "A hidden-line drawing turns coarse facets into creases.",
+  "why": "In a line drawing that draws an edge wherever faces meet at a sharp angle, coarse rocks read as crystals and trees as diamonds on sticks. Build round forms finer than the crease angle, and model ground as one surface.",
+  "problem": "In a hidden-line drawing of a district, rocks were 7-sided shapes, tree crowns were diamonds and cylinders had 12 sides. Every facet drew as an edge, so rock read as a pile of crystals and trees as diamonds on sticks. They were rejected.",
+  "cause": "The drawing draws an edge where two faces meet at more than a crease angle, here 24 degrees. Coarse facets meet at steeper angles than that, so each joint becomes a line. A 12-sided cylinder turns 30 degrees per face, over the line. At 16 sides it turns 22.5, under it.",
+  "steps": [
+    "Build round and organic solids with at least 16 segments, so neighbouring faces meet under the crease angle. The outline then comes from the drawing's silhouette pass, and only real breaks draw as creases.",
+    "Model rock, hills and mesas as one height-field terrain, not overlapping solids. Join bumps with a smooth maximum so they meet in saddles, cap slopes near 1:1, and blur the grid lightly to remove stair-step creases.",
+    "Draw faint contour lines to show the ground's shape."
+  ],
+  "solution": "Keep facets finer than the crease angle, and model ground as one surface.",
+  "verification": "The source reports the scene's seed sheet read before and after the change. The look was judged by eye.",
+  "limitations": "More segments mean more geometry to process. A drawing built live from a seed pays that cost on every page load.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "design"
+  ]
+}

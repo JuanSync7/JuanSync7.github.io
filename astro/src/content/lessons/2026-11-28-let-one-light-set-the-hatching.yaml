@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-28",
+  "tag": "Art",
+  "title": "Hatching shows depth only when one light sets its spacing.",
+  "why": "A pen-and-ink drawing of a graphics card read flat because hatch spacing was picked face by face. Give each face a tone from one light, and let the tone set spacing, shade and weight.",
+  "problem": "A graphics card was drawn from code as a pen-and-ink illustration, with hatching for shade. The spacing of the hatch lines was picked face by face, and the card read flat.",
+  "cause": "Hatching carries depth through how tight and how dark it is. When each face gets its spacing by hand, neighbouring faces disagree about where the light is. Three hatched reference drawings, measured, did it differently. The most lit face carried the least ink, about 20%. Faces turned away and wells were tighter and darker, about 47 to 52%. The pale strokes were a slightly warmer grey than the dark ones.",
+  "steps": [
+    "Pick one light direction for the whole drawing.",
+    "Give each face a tone from the angle between its normal and the light.",
+    "Let the tone set the spacing, the stroke shade and the weight. Never set a spacing by hand.",
+    "Check that a lit face carries no ink, and that a darker face never carries less ink than a lighter one."
+  ],
+  "solution": "One light, one tone per face, and everything else follows from the tone.",
+  "verification": "The source reports the measured coverage of the references, from compressed phone screenshots, and a check on the final drawing that fails a lit face with ink or a tone out of order.",
+  "limitations": "One tone per face is a first step. A face also grades along its length away from the light, and a later drawing that kept one tone per face read flat.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "design"
+  ]
+}

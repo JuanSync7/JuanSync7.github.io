@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "tag": "Git",
+  "title": "A pre-commit check must read what the commit carries.",
+  "why": "A check passed on the working tree while the commit left out pages that notes cited, so the main branch ended up citing pages it did not have. Check the staged index, not the files on disk.",
+  "problem": "A nightly sync stages its changes, then a privacy hold takes some pages back out of the commit. A later check makes sure every note's links point at real pages. It passed, and yet on the main branch sixteen notes cited renamed pages the hold had kept out of the same commit.",
+  "cause": "The check read the working tree, the files on disk. A held page is left out of the commit but still exists on disk, so every link resolved locally. What reached the main branch was the index, Git's staging area, and the index did not hold those pages.",
+  "steps": [
+    "Run the check against the index, the exact set of files the next commit will carry.",
+    "One way is to write the index out to a scratch folder, check that copy, and remove it afterwards.",
+    "Treat an empty copy of the index as a failure with its own message, not a pass.",
+    "Add a test where a cited page exists on disk but is not staged, and expect the check to name it."
+  ],
+  "solution": "The sync's check now judges the staged index, and the hold also keeps back any note that cites a held page.",
+  "verification": "The source names tests for a citation to a page the commit leaves out, a staged note read in place of the disk copy, and a whole staged tree that passes and is cleaned up.",
+  "limitations": "Writing the index out costs time on a large tree. Unstaged edits are, by design, not judged.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "testing",
+    "validation"
+  ]
+}

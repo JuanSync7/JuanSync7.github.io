@@ -3622,6 +3622,189 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-18",
+      "focus": "chip design",
+      "main": "2026-12-18-hairball",
+      "search": "2026-12-18-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 669,
+          "picks": 9
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 8,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "c4milo/hairball",
+          "url": "https://github.com/c4milo/hairball",
+          "what": "A command-line linter for Verilog and SystemVerilog that gives each block a cognitive complexity score, ranks the blocks and exits with an error when one is over a limit. It reads the code as a syntax tree and calls no model.",
+          "language": "Zig",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-17",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "The profile names lint and RTL, and prefers deterministic kernels and checks over prompts. Every score here comes from a parse tree and a stated rule, with the rule written down next to a worked example.",
+          "verdict": "study",
+          "caution": "Three days of history, 30 commits by one author and 1 star. The figures on four open designs are its own and were not rerun. It does not run the preprocessor, so lines with a macro or an ifdef in the wrong place go unscored. Its score says nothing about timing, widths or correctness. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "SanskaarUndale21/kestrel-1-gpu",
+          "url": "https://github.com/SanskaarUndale21/kestrel-1-gpu",
+          "what": "A small GPU core written in Verilog and taken to a SkyWater 130 nm layout with open tools only, with its simulation, scan and signoff results in the README.",
+          "language": "Verilog",
+          "license": "unconfirmed",
+          "stars": 20,
+          "lastActivity": "2026-12-12",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile names RTL, verification and EDA flow automation. The repository shows a whole path from design to a checked layout and a signoff table that a reader can compare with the scripts.",
+          "verdict": "study",
+          "caution": "Created and last pushed within a day of each other, with 15 commits by one author and no licence file in the clone. Every figure is the author's own and none was rerun. A 25 MHz core in an old process is a teaching size, as the README says. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ai4icer/ic-design-agent-skills",
+          "url": "https://github.com/ai4icer/ic-design-agent-skills",
+          "what": "Three agent skills for chip designers covering RTL and synthesis review, HDL verification and paper research, plus one dependency-free Python script that summarises an EDA log.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-16",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile names agent skills and chip design together. The log scanner is a deterministic helper with a JSON mode and an exit code, which suits the profile better than the prose checklists around it.",
+          "verdict": "study",
+          "caution": "Fifteen commits in three days by one author and 3 stars. Every skill needs a security review before use. The checklists are advice, not checks, and were not compared against real designs. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ds54e/zams",
+          "url": "https://github.com/ds54e/zams",
+          "what": "An analog and mixed-signal circuit simulator in Rust for SPICE, RF and Verilog-A models, with SystemVerilog co-simulation and open process kits.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-18",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The profile names EDA flow automation and verification. Analog simulation is one step off the front-end focus, but the determinism claim and the differential check against another simulator are the kind of evidence the profile asks for.",
+          "verdict": "watch",
+          "caution": "Nineteen commits and several releases in eight days by one author. The speedups and the bit-identical results are its own claims from its own corpus. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "tongchen126/LiteNPU",
+          "url": "https://github.com/tongchen126/LiteNPU",
+          "what": "A configurable quantised neural-network accelerator for LiteX FPGA systems, with a model compiler, a C runtime and Linux, PCIe and bare-metal integrations.",
+          "language": "Python",
+          "license": "BSD-2-Clause",
+          "stars": 13,
+          "lastActivity": "2026-12-18",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The profile names inference silicon. Building the hardware once and swapping models by loading a package is a clear design, with a stated capability check at load time.",
+          "verdict": "watch",
+          "caution": "Ninety-five commits from two authors in a week, on an experimental branch, with races still being fixed. Supported models and speeds are its own claims. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "yanxi-lin/OpenNPU",
+          "url": "https://github.com/yanxi-lin/OpenNPU",
+          "what": "An open FPGA neural-network accelerator with a compiler and a runtime, reported to run twelve models on one fixed bitstream on a Xilinx board.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 8,
+          "lastActivity": "2026-12-18",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The profile names inference engines and silicon. One frozen bitstream running many model families is a strong claim worth reading the evidence for.",
+          "verdict": "watch",
+          "caution": "Eleven commits in two days and 8 stars. The results table is the authors' own and its prebuilt packs are large downloads that were not fetched. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "hhh2639168682/uvm-wave-debug",
+          "url": "https://github.com/hhh2639168682/uvm-wave-debug",
+          "what": "An agent skill that finds the cause of a failed UVM simulation from its waveform, logs and source, with two points where a person must confirm before any fix is made.",
+          "language": "Python",
+          "license": "unconfirmed",
+          "stars": 1,
+          "lastActivity": "2026-12-17",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The profile names verification and agent skills. The two confirmation gates and the evidence-first method fit, and the skill leans on a separate waveform server for the real work.",
+          "verdict": "watch",
+          "caution": "One commit and 1 star, with no licence found. It depends on a third-party MCP server that was not read. Every skill needs a security review before use. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "GavinnnTann/cadence-harness",
+          "url": "https://github.com/GavinnnTann/cadence-harness",
+          "what": "A repository that lets a coding agent drive a commercial chip-design tool flow on a remote server over SSH, from RTL to an extracted layout, and report a pass or fail for each stage.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-17",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The profile names EDA flow automation. A verdict per stage that comes from the tools' own reports, and a golden model beside the testbench, match the profile's taste for checks over claims.",
+          "verdict": "watch",
+          "caution": "Two commits and 1 star. It needs licensed commercial tools and an SSH login to a shared server, so an agent given it holds that access. The example is on a 0.35 micron kit. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "siderix/soru",
+          "url": "https://github.com/siderix/soru",
+          "what": "An open 5G radio unit for an RF system-on-chip board, compiled from Rust to hardware by a framework from the same authors, with a paper and prebuilt board files.",
+          "language": "Verilog",
+          "license": "GPL-3.0",
+          "stars": 43,
+          "lastActivity": "2026-12-18",
+          "area": "outside profile",
+          "fit": 2,
+          "fitWhy": "Software-to-hardware compilation touches the profile's RTL interest, but the work is a radio product on a costly board and the compiler it depends on is the authors' own.",
+          "verdict": "watch",
+          "caution": "Nine commits in two weeks. The claims come from the authors' paper and were not checked. Its tool flow needs a commercial FPGA toolchain. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -4200,6 +4383,30 @@
       "area": "Coding-agent ecosystem",
       "verdict": "study",
       "firstSeen": "2026-12-17"
+    },
+    {
+      "repo": "c4milo/hairball",
+      "url": "https://github.com/c4milo/hairball",
+      "what": "A command-line linter for Verilog and SystemVerilog that gives each block a cognitive complexity score, ranks the blocks and exits with an error when one is over a limit. It reads the code as a syntax tree and calls no model.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-18"
+    },
+    {
+      "repo": "SanskaarUndale21/kestrel-1-gpu",
+      "url": "https://github.com/SanskaarUndale21/kestrel-1-gpu",
+      "what": "A small GPU core written in Verilog and taken to a SkyWater 130 nm layout with open tools only, with its simulation, scan and signoff results in the README.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-18"
+    },
+    {
+      "repo": "ai4icer/ic-design-agent-skills",
+      "url": "https://github.com/ai4icer/ic-design-agent-skills",
+      "what": "Three agent skills for chip designers covering RTL and synthesis review, HDL verification and paper research, plus one dependency-free Python script that summarises an EDA log.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-18"
     }
   ],
   "seen": [
@@ -4854,6 +5061,42 @@
     {
       "repo": "warpdotdev/open-factory-spec",
       "day": "2026-12-17"
+    },
+    {
+      "repo": "c4milo/hairball",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "SanskaarUndale21/kestrel-1-gpu",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "ai4icer/ic-design-agent-skills",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "ds54e/zams",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "tongchen126/LiteNPU",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "yanxi-lin/OpenNPU",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "hhh2639168682/uvm-wave-debug",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "GavinnnTann/cadence-harness",
+      "day": "2026-12-18"
+    },
+    {
+      "repo": "siderix/soru",
+      "day": "2026-12-18"
     }
   ],
   "featured": [
@@ -4971,6 +5214,11 @@
       "repo": "atul48kumar90/mutaprobe",
       "day": "2026-12-17",
       "id": "2026-12-17-mutaprobe"
+    },
+    {
+      "repo": "c4milo/hairball",
+      "day": "2026-12-18",
+      "id": "2026-12-18-hairball"
     }
   ]
 }

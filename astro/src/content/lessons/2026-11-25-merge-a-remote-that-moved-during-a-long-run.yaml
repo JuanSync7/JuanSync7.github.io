@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-25",
+  "tag": "Git",
+  "title": "A long job that pulls once must merge a remote that moved before it pushes.",
+  "why": "A nightly job pulled at the start and pushed hours later, so anyone pushing in between got the job's push refused. Fetch and merge a moved remote, recheck, and retry a bounded number of times.",
+  "problem": "A nightly job pulled a repository at the start, rebuilt generated pages for hours, then committed and pushed. When someone pushed to the same branch in between, the remote refused the job's push. The night's rebuild stayed a local commit and reached no one.",
+  "cause": "A plain push only fast-forwards. A job that holds an old base for hours will sometimes find the branch has moved, and the job had no step for that case.",
+  "steps": [
+    "Before pushing, fetch and compare the remote tip with the job's base. If it has not moved, push once.",
+    "If it moved, merge the remote tip with a merge commit, so both sides land.",
+    "Where conflicts are only in files the job generates, take the job's side. Any other conflict aborts the merge, restores the tree and names every path.",
+    "Re-run the outgoing checks on the merged tree before the push.",
+    "If the remote moves again before the push lands, retry a bounded number of times, and never force."
+  ],
+  "solution": "Treat a moved remote as a normal case of a long run, with a merge, a recheck and a bounded retry.",
+  "verification": "The source names a test for each case: an unmoved remote takes one push, a moved one is merged and both changes land, a conflict outside the generated files aborts, and a second move is retried up to the limit without forcing.",
+  "limitations": "Taking the job's side is safe only for files the job fully owns and rebuilds. A conflict in a hand-edited file needs a person.",
+  "category": "systems-and-operations",
+  "tags": [
+    "git",
+    "ops"
+  ]
+}

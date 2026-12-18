@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "tag": "Testing",
+  "title": "A warn-only check must not run inside a blocking gate.",
+  "why": "A new vocabulary check was meant only to warn, but a test ran it over the real tree inside suites that the nightly run and the landing gate both treat as fatal. One new value would have stopped both.",
+  "problem": "A new check compares page fields with a catalogue of allowed values. Its design said it only warns and is not wired into the nightly sync. Yet a test ran the check over the real tree.",
+  "cause": "The test was first marked for the real-tree group, which the nightly sync runs under set -e, so one off-list value or an edit to the owner's list would stop the night. Removing the mark was not enough. The ordinary suite is also run by the nightly tests and the landing gate, so the same edit would still fail a landing.",
+  "steps": [
+    "When a check is meant to warn, list every runner that executes it, including test suites that call it indirectly.",
+    "Make sure none of them treats its failure as fatal.",
+    "Test the check on fixtures, and leave the real-tree run as a manual step until it is wired in on purpose.",
+    "Write the scope into the requirement, so a reviewer can hold the code to it."
+  ],
+  "solution": "No test runs the check over the real tree. The requirement now asks only that the shipped catalogue is well formed.",
+  "verification": "The source reports two review rounds, each finding one of the two paths.",
+  "limitations": "Keeping it manual means drift is found only when someone runs the check.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "ci",
+    "configuration"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "tag": "Agents",
+  "title": "Ask what goes in a scene before building it.",
+  "why": "With a long list of contents, a builder can draw a scene that holds up. With only 'build a lab', it guesses. Propose the inventory first and wait for a yes.",
+  "problem": "I asked an agent for a drawing of a lab and gave it a long list: bench, flask, fridge, fan, sink and more. That build held. Asked only to 'build a lab', the same agent would have picked the contents itself, and any guess that missed what I had in mind would be drawn again.",
+  "cause": "A one-word brief leaves the costliest choice, what is in the scene, to the builder. The drawing steps covered the idea, the style and the motion. Nothing asked for the contents before the work started.",
+  "steps": [
+    "If the brief is thin, propose an inventory before drawing: objects zone by zone, the camera, the one thing that should catch the eye, and the motion.",
+    "Wait for a yes.",
+    "If the brief already lists the contents, build it, and name anything you add."
+  ],
+  "solution": "Settle a scene's contents first. A list is cheaper to change than a drawing.",
+  "verification": "The source reports the step used the same day on six home-page cards: the agent proposed the inventory, focus and motion for all six and waited for approval before drawing.",
+  "limitations": "It adds a round trip. A tiny icon or a fully specified brief does not need it.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "planning",
+    "design"
+  ]
+}

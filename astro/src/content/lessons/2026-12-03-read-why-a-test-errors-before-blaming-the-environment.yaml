@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "tag": "Testing",
+  "title": "Read why a test errors before blaming the environment.",
+  "why": "A suite's errors were set aside as environmental because the main branch errored the same way. The first error line said the suite runs only inside a private PID namespace. Started that way, it ran.",
+  "problem": "In a cloud session a large set of tests errored at setup. The first note called them environmental, because the same tests errored on the main branch too, so the change seemed not to be the cause.",
+  "cause": "The suite has a guard. It refuses to run in the host's own PID namespace, because it starts and stops processes and must not reach real ones. The landing gate starts it inside a private namespace. Run by hand without that, every test stopped at the guard, on the main branch and on the change alike. The same failure on both said nothing about the change.",
+  "steps": [
+    "Read the first error line of one failing test before classifying the whole group.",
+    "Find how the official gate starts the suite, and start it the same way.",
+    "Here that meant a line like unshare -Upf --kill-child --mount-proc before the test command.",
+    "Only call a failure environmental once you can name the part of the environment and show it."
+  ],
+  "solution": "Under the same start line as the gate, every test ran, and the change could be judged.",
+  "verification": "The source records the ruling, and that the suite was then run inside the private namespace for the rest of the run.",
+  "limitations": "Matching the main branch is still useful evidence once the failure is explained. Some failures really are environmental, such as a missing network or word list, and the same source lists those by cause.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "debugging",
+    "isolation"
+  ]
+}

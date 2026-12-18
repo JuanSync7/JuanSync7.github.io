@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-23",
+  "tag": "Git",
+  "title": "Land the original before the copy that needs it.",
+  "why": "A site keeps recorded copies of files whose originals live in another repository. Two site changes carried copies that had not come through a sync from the original's main branch. Merge the original first, then sync, then merge the copy.",
+  "problem": "A site keeps copies of instructions and scripts whose originals live in a second repository. A sync copies a file only from a published original and records the hash of what it wrote, and a check fails when a copy no longer matches its record. Two site changes, opened before that record existed, then conflicted with it.",
+  "cause": "One change had edited its copies by hand. The other had synced them from a branch of the source repository that had not merged yet. Neither copy had come through a sync from the source's main, so neither could be recorded.",
+  "steps": [
+    "Resolve a conflict in a copy by running the sync from the source's main branch, never by editing the copy.",
+    "If the sync changes nothing, the copies on main were already right, and only the change's other edits remain.",
+    "If a change needs a new original, merge that in the source repository first, then sync, then merge the dependent change.",
+    "Drop a copy taken from an unmerged branch rather than merging it unrecorded."
+  ],
+  "solution": "A change that spans both repositories goes in order: the original first, then the sync, then the change that uses the copy.",
+  "verification": "The source reports that rerunning every sync from the source's main changed nothing for the first change, that the second merged without its two copied pages, and that both passed the full check after merging with main.",
+  "limitations": "This assumes one-way copies with one owner. Where both repositories edit the same file, the two need a merge procedure instead.",
+  "category": "software-engineering",
+  "tags": [
+    "provenance",
+    "git",
+    "ownership"
+  ]
+}

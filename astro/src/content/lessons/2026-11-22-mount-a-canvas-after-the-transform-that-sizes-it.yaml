@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Frontend",
+  "title": "Mount a canvas after the transform that sizes it has ended.",
+  "why": "A cover animation mounted while its paper was scaled down to a tenth sized its canvas from that small box and stayed blurry at full size. A resize observer does not fire for a transform.",
+  "problem": "On my site's library page, opening a binder grows a sheet of paper from small to full size, and the piece's cover animation plays on it. The cover drew small and stayed blurry once the paper had opened.",
+  "cause": "The cover's canvas sized itself from its box on screen, and that box includes CSS transforms. It mounted while the paper was still scaled down to about a tenth, so it made a tiny canvas. As the paper grew, the transform stretched that canvas. A `ResizeObserver` watches the layout size, which a transform does not change, so nothing told the figure to redraw.",
+  "steps": [
+    "Mount a live canvas figure only after the transform that grows its box has ended.",
+    "If there is no transition, for example under reduced motion, mount it at once.",
+    "Look at the figure at full size after the animation, not only when it first appears."
+  ],
+  "solution": "Size a canvas from its final box, not from the middle of an animation.",
+  "verification": "The source reports the fix: the cover now mounts once the paper has finished opening. No measurement of the result is recorded.",
+  "limitations": "A figure that must play during the transition needs another trigger to redraw when the transition ends.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "css",
+    "debugging"
+  ]
+}

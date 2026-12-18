@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-18",
+  "tag": "Testing",
+  "title": "A nightly test run that differs from the gate goes red for nothing.",
+  "why": "The nightly tests failed five nights running for reasons the merge gate never saw, because the nightly had its own copy of how to run the suite. Run both from one definition.",
+  "problem": "A nightly job ran the test suite directly on the host under cron. The merge gate runs the same suite another way: inside a private process namespace, then a second pass in a sandbox, at a set priority. The nightly failed five nights in a row while the gate stayed green, and a night that is red for no real reason teaches you to ignore red.",
+  "cause": "Two copies of how to run the suite drifted apart. Under cron, tests that signal processes refused to run outside a namespace, by design, and gave hundreds of errors. One test passed only where the caller's shell set a session variable, which cron does not.",
+  "steps": [
+    "Make the nightly call the gate's own runner and settings, not a second command line.",
+    "Fix tests that read the caller's environment, so they pass under cron's bare one.",
+    "Name each failing test in the log, and fail a pass that ran zero tests.",
+    "Prove the change under cron, not only by hand."
+  ],
+  "solution": "Keep one definition of how the suite runs, and let every caller use it.",
+  "verification": "The source reports the nightly ran its tests step green after the change, both passes with 0 failed. Proving it under cron first turned up a race in one test, a stub the new step lacked, and 210 tests whose settings asked for niceness 15 under a pass running at 19, which the runner refuses.",
+  "limitations": "One definition removes drift between callers. Tests that depend on their host still need fixing one by one.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "ci",
+    "configuration"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-18",
+  "tag": "Testing",
+  "title": "A writing check must read the text a reader sees.",
+  "why": "Checks over Markdown posts counted text hidden in comments and code fences, and lost the text after them. Judge what the reader sees, through one shared reader.",
+  "problem": "A set of checks judges posts and articles written in Markdown: the opening hook, the recap lists, the rule ids cited. A review found six ways a check could pass without judging. One counted a list inside an HTML comment. One stopped reading at a `---` rule inside a fenced code example. One read a folded YAML excerpt as the single character `>`.",
+  "cause": "Each check read the raw file line by line, while a reader sees the rendered page. Comments and code are invisible to the reader but visible to the check, and a fence, a comment or a YAML block header changes what the following lines mean. The first fix patched each reported input on its own, so the next review found more.",
+  "steps": [
+    "Write one reader that turns the source into what the page shows. Cut comments as spans, close a fence only on the same character at least as long, and read YAML block headers properly.",
+    "Make every check use it, or hold every copy to one test table.",
+    "When the reader meets something it cannot classify, refuse the file rather than guess.",
+    "Plant a case for each way past the check and see it fail before the fix."
+  ],
+  "solution": "Judge the page the reader gets, not the file the writer typed.",
+  "verification": "The source reports a case that failed before each change, and planted faults caught, six for the first fix and 27 for the second.",
+  "limitations": "A hand-written reader still differs from the real Markdown and MDX parsers. Later rounds compared the two on generated text and wrote the gaps down.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "validation",
+    "docs"
+  ]
+}

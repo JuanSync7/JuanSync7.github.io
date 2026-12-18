@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "tag": "Caching",
+  "title": "Excluding a source should also drop what was cached from it.",
+  "why": "A docs pipeline stopped reading an excluded project, but its cached summaries stayed, so its pages were still built and scanned. An exclusion has to reach the cache too.",
+  "problem": "A test sandbox under a documentation root added about a thousand pages to a pipeline that summarises documents. Each page had to pass a personal-data scan before anything could publish. The project was added to the exclude list, and new reads stopped. Its pages kept being built and scanned anyway.",
+  "cause": "The exclude list was checked only at discovery, when the pipeline decides what to read. The summaries already cached from that project were not tied to discovery, so the later stages kept finding them and building pages from them.",
+  "steps": [
+    "When you exclude a source, list every stage that holds data from it, not only the reader.",
+    "On a full run, remove cache entries whose stored source now matches the exclude list.",
+    "Leave caches alone in a quick run if that is the trade you want, and say so.",
+    "While deleting, follow no directory links, and refuse a cache folder that is itself a link."
+  ],
+  "solution": "A full run now prunes cached summaries of excluded projects, and the exclude rule also matches names with sandbox or a scratch suffix.",
+  "verification": "The source states the change and its reason. No count of pages before and after the prune is recorded.",
+  "limitations": "A quick run keeps every cache, so an excluded source can still appear until the next full run.",
+  "category": "software-engineering",
+  "tags": [
+    "caching",
+    "configuration"
+  ]
+}

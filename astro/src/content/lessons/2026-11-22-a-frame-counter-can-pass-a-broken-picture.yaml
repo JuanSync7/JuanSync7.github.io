@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Performance",
+  "title": "A frame counter can pass a broken picture.",
+  "why": "A stall test counted 8 new frames out of 8 for a page turn while the main thread was blocked. The turn's layers had no size, so there was nothing to stall. Read a screenshot beside every performance number.",
+  "problem": "A page turn was rebuilt to run off the browser's main thread. The first test blocked the main thread mid-turn and counted how many new frames the browser still painted. It counted 8 out of 8, which looked like a clean pass.",
+  "cause": "At that moment the turn's layers had zero size. The browser was painting frames of nothing, which is easy to do while the main thread is blocked. The counter measured that frames arrived, not what was in them.",
+  "steps": [
+    "Take a screenshot at the same moment as each performance number.",
+    "Read the screenshot before trusting the number.",
+    "Measure the old and the new version on the same machine and the same built pages."
+  ],
+  "solution": "A performance number counts only next to a picture that shows the thing was really there.",
+  "verification": "The source reports that only the screenshots showed the empty turn, and that the performance rules now pair every number with a screenshot taken at the same moment.",
+  "limitations": "The test machine had 2 cores and no GPU, so its numbers are relative only, not the real frame rate a reader sees.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "measurement",
+    "testing"
+  ]
+}

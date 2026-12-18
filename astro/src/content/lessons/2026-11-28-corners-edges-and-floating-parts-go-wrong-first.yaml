@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28",
+  "tag": "Art",
+  "title": "Corners, edges and floating parts go wrong first.",
+  "why": "In a drawing of a graphics card, the cooler's corners were cut but the board under them stayed square, and screws floated where corners had been. Shape each body once, and hang every layer and part on it.",
+  "problem": "In a drawing of a graphics card, the cooler's corners were cut at an angle, but the board and backplate under them stayed square and left a ledge. Screws sat on corner points that had been cut away, so they floated in the air. These were the first faults a reader saw.",
+  "cause": "Each layer had its own outline, so changing one corner changed nothing else. The screws were placed on fixed points, not on a surface, so they stayed put when the surface moved.",
+  "steps": [
+    "Draw every layer of a body from that body's one outline, so a cut corner carries down through all of them.",
+    "Bevel or round the edges that face the viewer, or say why one is sharp.",
+    "Place small parts on a declared surface, clear of its edge, and refuse a placement that floats."
+  ],
+  "solution": "Shape the body once, and hang every layer and part on it.",
+  "verification": "The source reports checks for seated fasteners, layers that share the outline and declared edges, and the final drawing passing them.",
+  "limitations": "This list comes from one object, one session and one judge. Another kind of drawing may go wrong first somewhere else.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "design"
+  ]
+}

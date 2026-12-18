@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-25",
+  "tag": "Git",
+  "title": "Turn off git's automatic housekeeping in a script that treats warnings as doubt.",
+  "why": "A cleanup script answers UNKNOWN when any git call warns. A fetch can start git's automatic garbage collection, whose warning made the script answer UNKNOWN for a branch that had landed. Turn housekeeping off for the script's git calls.",
+  "problem": "A cleanup script removes a branch and its worktree only when it can prove the branch has landed. It answers UNKNOWN whenever a git call fails or only warns. In a repository with many unreachable loose objects, it could answer UNKNOWN for a branch that had plainly landed.",
+  "cause": "A fetch can start `git gc --auto`. In a repository with many unreachable loose objects, that housekeeping prints a warning, 'too many unreachable loose objects', on stderr. The script read the warning as doubt about its own answer, though it had nothing to do with the question. A cleanup should not start a slow garbage collection of its own either.",
+  "steps": [
+    "Pass `-c gc.auto=0 -c maintenance.auto=false` to every git call in the script, so no call starts housekeeping.",
+    "Keep treating other warnings as doubt, since the script cannot judge them.",
+    "Reproduce it in a test: make a repository noisy, confirm a plain fetch warns, then confirm the cleanup still succeeds."
+  ],
+  "solution": "Turn off what the script does not need, rather than loosening how it reads stderr.",
+  "verification": "The source names a test that makes housekeeping noisy, checks that a plain fetch warns, and then checks that the cleanup removes the landed branch with no UNKNOWN. It records the fix and the test, not the run that first hit it.",
+  "limitations": "Housekeeping still has to run somewhere. Turning it off in one script leaves it to normal fetches or scheduled git maintenance.",
+  "category": "systems-and-operations",
+  "tags": [
+    "git",
+    "error-handling"
+  ]
+}

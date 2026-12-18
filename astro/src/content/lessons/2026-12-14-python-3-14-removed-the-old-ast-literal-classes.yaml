@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "tag": "Python",
+  "title": "Python 3.14 removed ast.Str and ast.Num, so read literals as ast.Constant.",
+  "why": "Moving a code base's checks to Python 3.14 failed 136 tests from one cause: code that matched literals as ast.Str, ast.Num or ast.NameConstant, which 3.14 removed. Read every literal as ast.Constant, and add a scan that fails if an old name comes back.",
+  "problem": "A project's lint and scan tools walk Python syntax trees to find strings and numbers. When its environment moved to Python 3.14, 136 tests failed at once.",
+  "cause": "Since Python 3.8 the parser makes an ast.Constant for every literal, and the old classes were kept only as deprecated aliases. Python 3.14 removed them. Code that checks isinstance(node, ast.Str), or compares a node's type name with \"Str\", now either crashes on the missing name or quietly matches nothing.",
+  "steps": [
+    "Search the code for every way of naming the old classes, including attribute access, isinstance checks and type names written as strings.",
+    "Match ast.Constant and look at the type of node.value, such as str, int, bytes or None.",
+    "Add a test that scans the source tree and fails on any old name, the string forms too.",
+    "Run the suite on the new interpreter before switching anything else."
+  ],
+  "solution": "The code reads literals as ast.Constant only, and a scan test keeps the old names out.",
+  "verification": "The source reports 136 failures from this one cause on 3.14, and a scan test with a case for each way of naming a removed class.",
+  "limitations": "ast.Constant also covers True, False, None and the ellipsis, so code that wanted only strings must check the value's type.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "migration",
+    "lint"
+  ]
+}

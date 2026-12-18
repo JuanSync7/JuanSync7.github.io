@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "tag": "Documentation",
+  "title": "Setup steps should name every value and where to find it.",
+  "why": "Steps said to add two secrets, and the person following them had one token. Each value in a setup step needs its meaning, whether it is secret, and where it is found.",
+  "problem": "A session wrote cloud setup steps for me to follow. They said to create an API token and then add two repository secrets. With one token in hand, I had to stop and ask what the second secret was. It was the account id, shown in the provider's dashboard.",
+  "cause": "The steps named each value by its variable name only. The writer knew what ACCOUNT_ID meant and where it lives. The reader did not, and the steps assumed that knowledge.",
+  "steps": [
+    "Count the values the steps ask for, and say the count up front.",
+    "For each value, say what it is, whether it is a secret, and the screen or command where it is found.",
+    "Keep the person who owns the account doing the steps. The writer never asks for the token or handles it.",
+    "Read the steps once as someone who has never seen the provider."
+  ],
+  "solution": "The steps now begin by saying where the dashboard shows the account id.",
+  "verification": "The source records my two questions. A check is a fresh reader following the steps without asking anything.",
+  "limitations": "This is a stated rule from one setup. Providers move their screens, so a where-to-find note needs checking when the steps are reused.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "docs",
+    "security",
+    "configuration"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-28",
+  "tag": "Process",
+  "title": "Change one thing per round, and go back when an earlier round was better.",
+  "why": "A drawing round that changed shading and geometry together was rejected and took its good parts with it. Render and look before each hand-over, change one aspect per round, and restart from the better round.",
+  "problem": "In a series of drawing rounds, one round changed both the shading and the geometry. The round before it was preferred, and the heat pipes had broken too, so the whole round was rejected and its good parts went with it. The first two rounds had also gone out without anyone looking at the render, and both failed at a glance.",
+  "cause": "With two changes in one round, a rejection cannot say which change was wrong. And patching forward from a worse round builds on its mistakes.",
+  "steps": [
+    "Render and look before every hand-over.",
+    "Change one aspect per round, after the render is read.",
+    "Log each note and what changed in response.",
+    "When an earlier round was better, start again from it."
+  ],
+  "solution": "One change, one look and one log line per round.",
+  "verification": "The source reports the drawing reverted to the preferred round and finished from there. The two unseen rounds made the total count of eight higher than it needed to be.",
+  "limitations": "One change per round is slower when changes are independent and obvious. It pays when someone is comparing looks.",
+  "category": "frontend-and-design",
+  "tags": [
+    "process",
+    "review",
+    "art"
+  ]
+}

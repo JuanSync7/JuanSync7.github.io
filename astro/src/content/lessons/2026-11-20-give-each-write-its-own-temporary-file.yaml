@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-20",
+  "tag": "Python",
+  "title": "A fixed temporary file name turns an atomic write into a race.",
+  "why": "Two threads caching the same key both wrote to `<file>.tmp`. The first rename moved it, and the second found nothing and failed the run. Give every write its own temporary file.",
+  "problem": "A summarising step caches each model answer as a file. It writes to a temporary file and renames it into place, so a reader never sees half a file. The step runs on a thread pool. One full run failed with `FileNotFoundError` from the rename.",
+  "cause": "Every write used the same temporary name, the cache path plus `.tmp`. When two threads held the same key, both wrote that one file. The first rename moved it into place. The second found nothing to rename and raised.",
+  "steps": [
+    "Make a new temporary file for each write, in the same folder as the target so the rename stays on one filesystem. A name built from the process id, the thread id and a counter works, opened with exclusive create.",
+    "Rename it into place. If the write fails, remove the temporary file only if it is still there.",
+    "Ignore the temporary pattern in version control, so a file left by a killed run is never committed, and check the pattern does not also match real cache files.",
+    "Test with a barrier that holds each rename until both threads have written, so the overlap is forced."
+  ],
+  "solution": "Write-then-rename is atomic only when each writer has its own temporary file.",
+  "verification": "The source reports the two-thread test fails with the same `FileNotFoundError` when the fixed name is put back.",
+  "limitations": "Two writers on one key still both do the work, and the last rename wins. That is fine for a cache of the same answer, not for data that must be merged.",
+  "category": "software-engineering",
+  "tags": [
+    "caching",
+    "python",
+    "debugging"
+  ]
+}

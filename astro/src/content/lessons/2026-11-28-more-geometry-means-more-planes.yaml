@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28",
+  "tag": "Art",
+  "title": "More geometry means more planes, not more lines.",
+  "why": "Asked to improve a drawing's geometry, an assistant added shading and line detail when more angles were meant. Add depth as levels and planes first: a raised frame round a sunken deck made the shape read as 3D.",
+  "problem": "Asked to improve the geometry of a graphics card drawing, an AI assistant added shading and line detail. What I meant was more angles, a shape with more distinct planes.",
+  "cause": "Lines on one flat plane add busyness, not depth. A new level gives a new face with its own tone from the light, and that is what makes a shape read as solid.",
+  "steps": [
+    "Add depth as a level or a plane first: a bevel, a cut corner, a raised block, a sunken deck or a well.",
+    "Let each new face take its tone from the light.",
+    "Add line detail only once the planes are there."
+  ],
+  "solution": "Depth comes from faces.",
+  "verification": "The source reports that a raised frame around a sunken fan deck, three levels instead of one, was what made the card's top read as 3D.",
+  "limitations": "How many levels an object needs is a judgement. More planes than the real object has look busy too.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "design"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "tag": "Testing",
+  "title": "Run the browser checks that touch a page before you change its structure.",
+  "why": "A page change passed the local checks and failed in CI, because a browser check found a drawing by looking inside a link the new layout no longer wrapped around it.",
+  "problem": "A page of cards was redone: each card now had copy, a live drawing and a call-to-action link. The local check passed. The first CI run failed in a browser test that waited 30 s for a canvas inside a card's link and timed out.",
+  "cause": "The browser test found the card's drawing with a selector that meant 'a canvas inside the link to this page'. The new card linked only its call to action, so the canvas was no longer inside any link. A second test counted one link per card, so adding a second link would have failed that one. A selector that finds an element by where it sits is a copy of the page's structure.",
+  "steps": [
+    "Before pushing a layout change, search the browser tests for the page's address and selectors.",
+    "Run the ones that touch the page locally.",
+    "Decide whether the page or the test is wrong. Here the card became one link holding its drawing, as the old card had been."
+  ],
+  "solution": "Treat structural selectors as part of the page's contract, and run their tests with the change.",
+  "verification": "The source reports the failing selector and its 30 s timeout, and CI going green after each card became a single link.",
+  "limitations": "This matters when the browser tests are not in the local gate. A selector by test id or role is less tied to layout, but the element still has to exist.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "frontend",
+    "ci"
+  ]
+}

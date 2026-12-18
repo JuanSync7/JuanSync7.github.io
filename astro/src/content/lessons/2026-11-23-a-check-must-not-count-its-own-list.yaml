@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "tag": "Testing",
+  "title": "A check must not count its own list as evidence.",
+  "why": "A check meant to catch index entries that nothing used also scanned the index, so every entry found itself and looked used. Take the evidence from somewhere other than the thing being checked.",
+  "problem": "A check kept an index of every data format and version a set of scripts writes. It scanned the code for format ids and failed when one was missing from the index. It was also meant to fail when the index listed a version that nothing wrote. At first that half could never fire.",
+  "cause": "The scan read every file, the index included. Each listed version was found in the index itself, so it counted as used. A version no code wrote still looked real, and the source reports four version lists that had grown that way.",
+  "steps": [
+    "Name the files a check judges, and leave them out of the files it reads as evidence.",
+    "Add a test with a listed entry that nothing uses, and confirm the check fails it.",
+    "Keep the exclusion in the check with a comment that says why, so a later change to the scan does not quietly put the index back."
+  ],
+  "solution": "Evidence that an entry is used has to come from the code that uses it, never from the list that names it.",
+  "verification": "The source reports the corrected check refusing a listed version that no code uses, and four inflated version lists corrected. A later note reports that the fixed check then caught a new command printing a format version before the index listed it.",
+  "limitations": "Leaving the index out works because the index only names entries and never uses them. A file that both lists a format and really writes it needs its uses told apart from its listing.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "evidence",
+    "integrity"
+  ]
+}

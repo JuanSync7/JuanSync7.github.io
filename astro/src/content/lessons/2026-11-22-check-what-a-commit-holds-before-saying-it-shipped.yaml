@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Git",
+  "title": "Check what a commit holds before saying it shipped.",
+  "why": "A stash and pop around a test left the edits unstaged, so the pushed commit held one new file while its description promised a whole rule. Read the pushed commit's file list before reporting it.",
+  "problem": "To run a test against the base branch, I stashed my changes and popped them back, then committed and pushed. The pull request described a complete new rule with its document row, config and code, but the commit held only the new code file. A copy synced into another project had been made from the working tree, so it was ahead of what was pushed.",
+  "cause": "By default, `git stash pop` puts changes back in the working tree but does not restore what was staged, so the edits came back unstaged. A file that was new in the index is the exception: pop adds it back, so it is not left untracked. So the new file came back staged and the edits did not. The commit then took only what was staged.",
+  "steps": [
+    "Use `git stash pop --index` when you want the staged state back.",
+    "Before reporting a push, read `git show --stat` of what was pushed and compare it with the description.",
+    "Sync other projects from a commit, not from a working tree."
+  ],
+  "solution": "Report what the commit holds, not what you meant it to hold.",
+  "verification": "The source reports a follow-up commit that added the missing edits, after which the other project's sync check matched the source.",
+  "limitations": "A file list catches missing files, not wrong content inside a file that is there.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "delivery",
+    "evidence"
+  ]
+}

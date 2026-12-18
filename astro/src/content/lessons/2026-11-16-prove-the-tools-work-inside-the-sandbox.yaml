@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-16",
+  "tag": "Agents",
+  "title": "Prove an agent's tools work inside its sandbox before you score it.",
+  "why": "An eval scored agent sessions whose every shell call had failed inside the sandbox. Start each run with a probe that must use the tool for real, and void the run when it cannot.",
+  "problem": "An evaluation ran agent sessions inside a sandbox that confines their writes, and scored their work with and without a playbook. In fact every shell call in every scored session had failed.",
+  "cause": "The sandbox gave the agent's process no writable `/tmp`, and its shell tool needs one. The agent carried on without a shell, and nothing in the result said so. Once that was fixed, the probe found a second gap of the same kind: Python was allowed only through a per-session wrapper, and no prompt named it.",
+  "steps": [
+    "Give the sandbox what the tool needs. Here that was a private, empty `/tmp` mounted after the root bind.",
+    "Before any scored session, run a probe that must use the tool to write a known token to a known file. Void the run unless the file holds exactly those bytes.",
+    "Tell the agent how its environment works. Name the wrapper in the probe prompt and in every scored prompt, and refuse a config that leaves it out."
+  ],
+  "solution": "Count a result only after a probe has shown that the agent could act inside that exact sandbox.",
+  "verification": "The source reports that results written while the shell failed were set aside and run again, and that no probe could pass until the prompts named the wrapper.",
+  "limitations": "A probe proves one tool worked once, at the start. It does not prove the agent used its tools well.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "evals",
+    "isolation"
+  ]
+}

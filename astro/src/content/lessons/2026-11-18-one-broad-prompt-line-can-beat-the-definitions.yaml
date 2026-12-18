@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-18",
+  "tag": "LLM",
+  "title": "One broad line in a prompt can outweigh the definitions above it.",
+  "why": "One added sentence telling a name detector to list any name inside a redaction marker pulled its precision below the bar. Point a detector at where to look, and leave what counts alone.",
+  "problem": "A model reads text and lists personal names to redact. Its prompt defines each kind of name, with exclusions such as generic roles and famous public figures. To catch a name someone had typed inside an existing redaction marker, one line was added: list any name you see, inside a marker or not. The next eval scored precision 0.768 against a minimum of 0.8, mostly single generic words flagged as people.",
+  "cause": "The new line was broad and absolute, and the model gave it more weight than the exclusions in the definitions. This is inferred, not proven by a controlled revert, but rewording that one line brought precision back.",
+  "steps": [
+    "Say where to look without changing what counts. Text inside a marker is judged by the same definitions and listed only when it is one of the kinds.",
+    "Add an eval case for each side: a real name typed in a marker must be found, and a generic word in one must not.",
+    "Run the eval more than once, since one model run can pass by luck."
+  ],
+  "solution": "Every line of a prompt competes with the others. An instruction that widens the search should point at a place, not override a rule.",
+  "verification": "The source reports three runs over 384 cases after the change, all passing, with precision 0.842, 0.867 and 0.825 and recall 0.947 to 0.969. The margin over 0.8 is thin.",
+  "limitations": "This is one case. The two new eval cases were not seen failing under the old wording, so other cases kept locally hold the regression.",
+  "category": "ai-and-agents",
+  "tags": [
+    "llm",
+    "evals",
+    "privacy"
+  ]
+}

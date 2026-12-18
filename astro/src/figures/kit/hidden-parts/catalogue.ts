@@ -38,6 +38,7 @@ import { flapBoard } from './parts/airport.ts';
 import { andonStation } from './parts/factory.ts';
 import { toolChest } from './parts/workshop.ts';
 import { cardReader } from './parts/punchcards.ts';
+import { weighbridge } from './parts/weighing.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -97,6 +98,7 @@ export const PARTS: readonly Part[] = [
   semaphoreSignal,
   canaryCage,
   tippingSkip,
+  weighbridge,
   stampPress,
   diagramBoard,
   citationBoard,
