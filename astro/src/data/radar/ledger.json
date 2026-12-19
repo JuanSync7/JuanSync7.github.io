@@ -3805,6 +3805,174 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-19",
+      "focus": "inference and site tooling",
+      "main": "2026-12-19-amafloat",
+      "search": "2026-12-19-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 756,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 15,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "AmaLS367/AmaFloat",
+          "url": "https://github.com/AmaLS367/AmaFloat",
+          "what": "A codec and inference runtime that packs the weights of a BF16 model to about two thirds of their size with no loss, keeps them packed in GPU memory and unpacks each weight in registers as it is multiplied.",
+          "language": "Cuda",
+          "license": "Apache-2.0",
+          "stars": 44,
+          "lastActivity": "2026-12-18",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "The profile names inference engines and prefers checks over claims. The codec has no GPU dependency, every tensor carries a checksum and the README states a bit-identical roundtrip that a reader can verify with its own command.",
+          "verdict": "study",
+          "caution": "Thirteen days old and the shallow clone showed one commit, so its history is unconfirmed. Every speed and size figure is the author's own and none was rerun. The Metal backend is described as not run on hardware. Installing its binaries needs a security review. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "Dao-AILab/sealkv-kv-quant-inference",
+          "url": "https://github.com/Dao-AILab/sealkv-kv-quant-inference",
+          "what": "A compressor for the key-value cache of a language model that seals old blocks into 2 to 4 bit codes, reads them directly in fused attention kernels and ships a vLLM plugin.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 38,
+          "lastActivity": "2026-12-18",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "The profile names inference engines. The three cache regions and the sealing steps are written down in order, so the method can be read before any speed claim is trusted.",
+          "verdict": "study",
+          "caution": "Affiliation with the named lab is unconfirmed. The paper link and every accuracy and speed figure are the authors' own and were not rerun. Needs a recent datacentre GPU for the headline numbers. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Hugohong258/difftape",
+          "url": "https://github.com/Hugohong258/difftape",
+          "what": "A command-line tool and offline editor that turn a git diff into an animated SVG for a README, with no scripts, remote fonts or video.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 52,
+          "lastActivity": "2026-12-14",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "The profile names figures for a static site. The output is one small SVG that is also the project file, and the command line has no runtime dependencies.",
+          "verdict": "study",
+          "caution": "Two days of history at the last push. It makes README art, not a site figure, so it would need its motion checked against the site rules. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "latrixlabs/flash-hadamard",
+          "url": "https://github.com/latrixlabs/flash-hadamard",
+          "what": "A CUDA library of Hadamard transforms that fuse the rotation with the residual add, normalisation, rotary embedding and quantisation steps around it.",
+          "language": "Cuda",
+          "license": "Apache-2.0",
+          "stars": 36,
+          "lastActivity": "2026-12-16",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The profile names inference kernels. The comparison against two named libraries comes with a written method.",
+          "verdict": "watch",
+          "caution": "Timings are the authors' own, on datacentre GPUs a solo developer does not have. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Mr-Skeleton-Max/Ledger",
+          "url": "https://github.com/Mr-Skeleton-Max/Ledger",
+          "what": "A research implementation of a cache rule that keeps only the latest occurrence of each token type, with Triton and CUDA kernels and a paper.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 137,
+          "lastActivity": "2026-12-12",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The profile names inference engines. The access rule is simple to state and the results come with an archive.",
+          "verdict": "watch",
+          "caution": "Very large claims, such as a 1,125 times smaller cache, come from one author and were not rerun. It needs training a model to use the rule. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "2954-ly/shale",
+          "url": "https://github.com/2954-ly/shale",
+          "what": "An inference engine tuned for one older NVIDIA card, with long lists of speed figures and two editions for one or two cards.",
+          "language": "C++",
+          "license": "MIT",
+          "stars": 84,
+          "lastActivity": "2026-12-19",
+          "area": "Inference engines and inference silicon",
+          "fit": 2,
+          "fitWhy": "The profile names inference engines, but this one serves a single hardware setup and the README is a wall of figures with no stated method.",
+          "verdict": "watch",
+          "caution": "Hardware specific, figures unverified, and the README mixes several release tracks. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "RitOnchain/llm-inference-engineering",
+          "url": "https://github.com/RitOnchain/llm-inference-engineering",
+          "what": "A free handbook of 36 chapters on serving language models, from the maths to large clusters, with buttons that send each section to a chat assistant.",
+          "language": "Python",
+          "license": "unconfirmed",
+          "stars": 66,
+          "lastActivity": "2026-12-18",
+          "area": "Inference engines and inference silicon",
+          "fit": 2,
+          "fitWhy": "The profile names inference engines. A reference text is useful, but it is outside what the profile asks for, which is code and checks.",
+          "verdict": "watch",
+          "caution": "A day old at the last push. The buttons send the text of a page to a third-party assistant. The licence text is custom and unconfirmed. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "made-in-common/sketch-svg-match",
+          "url": "https://github.com/made-in-common/sketch-svg-match",
+          "what": "A zero-dependency library that matches a freehand sketch to SVG icons by their outlines, with a compact binary index.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 400,
+          "lastActivity": "2026-12-11",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "The profile names tooling for a static site. It has no dependencies and a stated index format.",
+          "verdict": "watch",
+          "caution": "The 400 stars arrived within days, which measures attention more than use. It serves an icon search, not the site's figures. Nothing was run.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -4407,6 +4575,30 @@
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2026-12-18"
+    },
+    {
+      "repo": "AmaLS367/AmaFloat",
+      "url": "https://github.com/AmaLS367/AmaFloat",
+      "what": "A codec and inference runtime that packs the weights of a BF16 model to about two thirds of their size with no loss, keeps them packed in GPU memory and unpacks each weight in registers as it is multiplied.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-19"
+    },
+    {
+      "repo": "Dao-AILab/sealkv-kv-quant-inference",
+      "url": "https://github.com/Dao-AILab/sealkv-kv-quant-inference",
+      "what": "A compressor for the key-value cache of a language model that seals old blocks into 2 to 4 bit codes, reads them directly in fused attention kernels and ships a vLLM plugin.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-19"
+    },
+    {
+      "repo": "Hugohong258/difftape",
+      "url": "https://github.com/Hugohong258/difftape",
+      "what": "A command-line tool and offline editor that turn a git diff into an animated SVG for a README, with no scripts, remote fonts or video.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-19"
     }
   ],
   "seen": [
@@ -5097,6 +5289,38 @@
     {
       "repo": "siderix/soru",
       "day": "2026-12-18"
+    },
+    {
+      "repo": "AmaLS367/AmaFloat",
+      "day": "2026-12-19"
+    },
+    {
+      "repo": "Dao-AILab/sealkv-kv-quant-inference",
+      "day": "2026-12-19"
+    },
+    {
+      "repo": "Hugohong258/difftape",
+      "day": "2026-12-19"
+    },
+    {
+      "repo": "latrixlabs/flash-hadamard",
+      "day": "2026-12-19"
+    },
+    {
+      "repo": "Mr-Skeleton-Max/Ledger",
+      "day": "2026-12-19"
+    },
+    {
+      "repo": "2954-ly/shale",
+      "day": "2026-12-19"
+    },
+    {
+      "repo": "RitOnchain/llm-inference-engineering",
+      "day": "2026-12-19"
+    },
+    {
+      "repo": "made-in-common/sketch-svg-match",
+      "day": "2026-12-19"
     }
   ],
   "featured": [
@@ -5219,6 +5443,11 @@
       "repo": "c4milo/hairball",
       "day": "2026-12-18",
       "id": "2026-12-18-hairball"
+    },
+    {
+      "repo": "AmaLS367/AmaFloat",
+      "day": "2026-12-19",
+      "id": "2026-12-19-amafloat"
     }
   ]
 }
