@@ -3973,6 +3973,231 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-20",
+      "focus": "follow-up",
+      "main": "2026-12-20-design-system-audit",
+      "search": "2026-12-20-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 232,
+          "picks": 8
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 26,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "strongeron/design-system-audit",
+          "url": "https://github.com/strongeron/design-system-audit",
+          "what": "A plugin and command-line tool that reads a React, Astro, Svelte or Vue app as text, counts hard-coded colours and sizes, unused components and missing hover and focus styles with a file and line for each, and fails CI when a fixed count goes up again.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 13,
+          "lastActivity": "2026-12-13",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 5,
+          "fitWhy": "The profile names design tokens for an Astro site and prefers deterministic checks to prompts. The counts come from a script with no model call, every finding has a file and line, and the guard holds a number instead of asking for good behaviour.",
+          "verdict": "study",
+          "caution": "Thirteen days old with 13 stars and one commit in the clone. The licence file names a company as copyright holder while the repository sits under a personal account, so who maintains it is unconfirmed. Every figure from its 29 sample apps is the authors' own and was not rerun. It ships a skill and an MCP server, and every skill or plugin needs a security review before use. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "avito-tech/component-eval-kit",
+          "url": "https://github.com/avito-tech/component-eval-kit",
+          "what": "A Python toolkit and worked example for testing one component of an LLM agent at a time, with a component map, risks linked to metrics and reviewed cases, and a plan that maps changed files to the checks to run.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 8,
+          "lastActivity": "2026-12-18",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile asks for skill and agent evaluation that does not lean on a model's opinion. Cases start as candidates and only reviewed ones count, and two commands run with no model at all.",
+          "verdict": "study",
+          "caution": "Eight stars and one commit in the clone. The demo is a pizza chatbot and the full run needs a 2.5 GB model download. Whether the pattern carries over to a real agent is untested. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "hamdiwanis/arko",
+          "url": "https://github.com/hamdiwanis/arko",
+          "what": "A Claude skill that draws diagrams as hand-laid SVG from a short spec through one dependency-free Python script, with a checker for crossings and overflow.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-10",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "The profile names diagrams for a static site. The layout is placed by a script and judged by a checker, which is the kind of kernel the profile prefers to a prompt.",
+          "verdict": "study",
+          "caution": "Ten days old with 6 stars. GitHub does not detect its licence type although a licence file is present. It is a skill, so it needs a security review before use. Its checks were not compared with any site's own diagram rules. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "SanskaarUndale21/kestrel-1-gpu",
+          "url": "https://github.com/SanskaarUndale21/kestrel-1-gpu",
+          "what": "One streaming multiprocessor of a small GPU, written in Verilog and taken to a SkyWater 130 nm layout with open-source tools, with a learning course beside it.",
+          "language": "Verilog",
+          "license": "unconfirmed",
+          "stars": 20,
+          "lastActivity": "2026-12-12",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile names RTL and EDA flow automation. The whole flow from RTL to layout is on open tools and the README lists its limits plainly, including that it is not a Blackwell-class chip.",
+          "verdict": "study",
+          "caution": "No licence file was found in the clone, so reuse is unconfirmed. One author, one commit, and every sign-off figure is the author's own and was not rerun. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "papapitufo/atlas",
+          "url": "https://github.com/papapitufo/atlas",
+          "what": "A Claude Code plugin that turns a codebase into boxes that open in place, with the database tables and a timeline of commits and of what the agent changed.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 923,
+          "lastActivity": "2026-12-19",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile names Claude Code plugins. The picture is built from real imports, tables and git history, though the grouping of boxes is the model's.",
+          "verdict": "watch",
+          "caution": "Thirteen days old. It installs hooks that run on every prompt, so it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "PluralisResearch/lampas",
+          "url": "https://github.com/PluralisResearch/lampas",
+          "what": "A research preview that serves very large models as a ring of rented GPUs over the public internet, each GPU running one slice of the layers.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 91,
+          "lastActivity": "2026-12-16",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The profile names inference engines. The ring and the stages are drawn and explained, and the cost of a reproduction run is stated.",
+          "verdict": "watch",
+          "caution": "Reproducing it rents machines with a paid key and the README gives a cost of 20.78 USD for the small run and about 545 USD for the large one. Every speed figure is the authors' own. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Kalmantic/KalGateway",
+          "url": "https://github.com/Kalmantic/KalGateway",
+          "what": "A self-run gateway in Rust for LLM, MCP and A2A traffic with routing, fallback, rate limits, budgets and access policies behind one endpoint.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 24,
+          "lastActivity": "2026-12-20",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile names gateways with budgets and MCP servers. Budgets, keys per caller and a local console are in the README.",
+          "verdict": "watch",
+          "caution": "Five days old. Its quickstart pipes a script from the web into a shell, which needs reading first. Its benchmarks are its own and were not rerun. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "cocoindex-io/cocomem",
+          "url": "https://github.com/cocoindex-io/cocomem",
+          "what": "A local search over a coding agent's own session logs, built on SQLite full-text search with no model and no vector database.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 36,
+          "lastActivity": "2026-12-15",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile names agent memory. The log itself is the memory and the method is plain full-text search.",
+          "verdict": "watch",
+          "caution": "The headline of 2.4 to 4.7 times more questions answered is the authors' own benchmark and was not rerun. It also shows the agent matching a hinted agent at a lower cost on only some benchmarks. It adds plugins for several agents, which need review. Nothing was run. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "erkamyaman/rust-anything",
+          "note": "2026-12-20 follow-up: releases 6.0.0 to 6.3.0 since last Sunday, and GitHub stars rose from about 16,400 to about 17,650. The MCP server now refuses the arguments that go past a check and leaves that decision to the user, which breaks MCP clients, and the gate has a new canary check that replays recorded calls with a changed answer."
+        },
+        {
+          "repo": "itsthecsguy/ratchet",
+          "note": "2026-12-20 follow-up: release 0.4.0 is a security release. Its changelog says a review of 0.3.0 found 64 problems, that 55 are fixed and that six are left for later."
+        },
+        {
+          "repo": "NVIDIA/SkillSpector",
+          "note": "2026-12-20 follow-up: release 2.14.0 on 15 December, and GitHub stars about 30,100. The unreleased list holds many scanner fixes, and no open security issue was found since 13 December."
+        },
+        {
+          "repo": "NVIDIA/SkillEvaluator",
+          "note": "2026-12-20 follow-up: release 1.5.0 on 15 December. An open request of 18 December asks for a distinct exit code when a security scan stage is incomplete."
+        },
+        {
+          "repo": "therandomsecurityguy/signet",
+          "note": "2026-12-20 follow-up: release 0.1.120 on 15 December adds keyless provenance signatures, a key-rotation policy for the trust root and staged publishing behind a second approval."
+        },
+        {
+          "repo": "0xff-ai/ael",
+          "note": "2026-12-20 follow-up: release 0.3.0 on 16 December renames the lock file to a pins file and replaces several commands, and its changelog carries a migration prompt for agents. GitHub stars rose from 231 to about 540 in a week."
+        },
+        {
+          "repo": "YouthRealistic/AgentBrakes",
+          "note": "2026-12-20 follow-up: release 1.9.0 on 13 December warns when the hook did not run in the bench and adds an optional rule that a changed test needs a stated reason. No release since."
+        },
+        {
+          "repo": "alexeyw/lot-map",
+          "note": "2026-12-20 follow-up: no release since 0.16.0 on 8 December. GitHub stars about 1,300."
+        },
+        {
+          "repo": "janestreet/agent_skills",
+          "note": "2026-12-20 follow-up: still no new commits since 30 November, while GitHub stars rose from about 18,500 to about 20,700 in a week. Stars measure attention, not quality."
+        },
+        {
+          "repo": "yonetomo113/memory-doctor",
+          "note": "2026-12-20 follow-up: five releases from 2.0.0 to 2.2.1 on the same day. The repository could not be found by the search API, so its stars and licence are unconfirmed."
+        },
+        {
+          "repo": "yulongwu-x/BriefCheck",
+          "note": "2026-12-20 follow-up: the repository could not be read from this host, so it may be renamed, private or removed. Unconfirmed."
+        },
+        {
+          "repo": "Dao-AILab/sealkv-kv-quant-inference",
+          "note": "2026-12-20 follow-up: GitHub no longer reports a licence type although a licence file is present. Unconfirmed. Affiliation with the named lab stays unconfirmed."
+        },
+        {
+          "repo": "Keio-CSG/tsumiki",
+          "note": "2026-12-20 follow-up: release 3.0 on 14 December. GitHub reports no licence type although the file reads as Apache 2.0, so the change is a detection quirk until confirmed."
+        },
+        {
+          "repo": "AmaLS367/AmaFloat",
+          "note": "2026-12-20 follow-up: tagged release 0.1.0 on 17 December and GitHub stars rose from 44 to 47. History beyond the tags was not read."
+        }
+      ]
     }
   ],
   "catalogue": [
@@ -4563,7 +4788,7 @@
     {
       "repo": "SanskaarUndale21/kestrel-1-gpu",
       "url": "https://github.com/SanskaarUndale21/kestrel-1-gpu",
-      "what": "A small GPU core written in Verilog and taken to a SkyWater 130 nm layout with open tools only, with its simulation, scan and signoff results in the README.",
+      "what": "One streaming multiprocessor of a small GPU, written in Verilog and taken to a SkyWater 130 nm layout with open-source tools, with a learning course beside it.",
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2026-12-18"
@@ -4599,6 +4824,30 @@
       "area": "Static-site and design tooling for an Astro site",
       "verdict": "study",
       "firstSeen": "2026-12-19"
+    },
+    {
+      "repo": "strongeron/design-system-audit",
+      "url": "https://github.com/strongeron/design-system-audit",
+      "what": "A plugin and command-line tool that reads a React, Astro, Svelte or Vue app as text, counts hard-coded colours and sizes, unused components and missing hover and focus styles with a file and line for each, and fails CI when a fixed count goes up again.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "repo": "avito-tech/component-eval-kit",
+      "url": "https://github.com/avito-tech/component-eval-kit",
+      "what": "A Python toolkit and worked example for testing one component of an LLM agent at a time, with a component map, risks linked to metrics and reviewed cases, and a plan that maps changed files to the checks to run.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-20"
+    },
+    {
+      "repo": "hamdiwanis/arko",
+      "url": "https://github.com/hamdiwanis/arko",
+      "what": "A Claude skill that draws diagrams as hand-laid SVG from a short spec through one dependency-free Python script, with a checker for crossings and overflow.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-20"
     }
   ],
   "seen": [
@@ -5321,6 +5570,26 @@
     {
       "repo": "made-in-common/sketch-svg-match",
       "day": "2026-12-19"
+    },
+    {
+      "repo": "strongeron/design-system-audit",
+      "day": "2026-12-20"
+    },
+    {
+      "repo": "avito-tech/component-eval-kit",
+      "day": "2026-12-20"
+    },
+    {
+      "repo": "hamdiwanis/arko",
+      "day": "2026-12-20"
+    },
+    {
+      "repo": "PluralisResearch/lampas",
+      "day": "2026-12-20"
+    },
+    {
+      "repo": "Kalmantic/KalGateway",
+      "day": "2026-12-20"
     }
   ],
   "featured": [
@@ -5448,6 +5717,11 @@
       "repo": "AmaLS367/AmaFloat",
       "day": "2026-12-19",
       "id": "2026-12-19-amafloat"
+    },
+    {
+      "repo": "strongeron/design-system-audit",
+      "day": "2026-12-20",
+      "id": "2026-12-20-design-system-audit"
     }
   ]
 }

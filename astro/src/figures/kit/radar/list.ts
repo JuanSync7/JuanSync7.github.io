@@ -26,3 +26,4 @@ export { default as r2026_12_16_claix_core } from './2026-12-16-claix-core';
 export { default as r2026_12_17_mutaprobe } from './2026-12-17-mutaprobe';
 export { default as r2026_12_18_hairball } from './2026-12-18-hairball';
 export { default as r2026_12_19_amafloat } from './2026-12-19-amafloat';
+export { default as r2026_12_20_design_system_audit } from './2026-12-20-design-system-audit';
