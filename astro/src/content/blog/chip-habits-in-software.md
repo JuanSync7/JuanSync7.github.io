@@ -3,7 +3,7 @@ title: "Chip habits: most help, a few lie"
 excerpt: "The habits I brought from chip design mostly help, and the few that lie look exactly like the ones that don't."
 category: thoughts
 date: 2026-10-18
-cover: pixel-fabric~12
+cover: scene-2026-12-21-chip-habits-in-software
 readTime: "6 min"
 tags: ["Chip design", "SystemVerilog", "Software", "Agents"]
 ---

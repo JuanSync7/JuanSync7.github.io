@@ -49,8 +49,8 @@ const learn = defineCollection({
     summary: z.string().optional(),
     cover: z.string().optional(),
     featured: z.boolean().default(false),
-    /** The shelf's drawing, when it is not the cover, and two captions under it: what to look at. */
-    shelfFigure: z.string().optional(),
+    /** Two captions under the cover on the blog's shelf: what to look at. The shelf shows the cover itself, so a
+     *  reader who clicks through finds the same drawing on the page. */
     shelfNotes: z.tuple([z.string(), z.string()]).optional(),
     eyebrow: z.string().optional(),
     tracker: z.string().refine((id) => trackers.some((tracker) => tracker.id === id), 'Unknown tracker').optional(),
