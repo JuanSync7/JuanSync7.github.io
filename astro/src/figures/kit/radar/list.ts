@@ -28,3 +28,4 @@ export { default as r2026_12_18_hairball } from './2026-12-18-hairball';
 export { default as r2026_12_19_amafloat } from './2026-12-19-amafloat';
 export { default as r2026_12_20_design_system_audit } from './2026-12-20-design-system-audit';
 export { default as r2026_12_21_pdd_kit } from './2026-12-21-pdd-kit';
+export { default as r2026_12_22_dejarag } from './2026-12-22-dejarag';

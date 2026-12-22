@@ -4414,6 +4414,176 @@
           "note": "2026-12-21 follow-up: 8 stars and the last push on 18 December."
         }
       ]
+    },
+    {
+      "day": "2026-12-22",
+      "focus": "memory, knowledge graphs and RAG",
+      "main": "2026-12-22-dejarag",
+      "search": "2026-12-22-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 122,
+          "picks": 7
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 20,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "Peasac/DejaRAG",
+          "url": "https://github.com/Peasac/DejaRAG",
+          "what": "A Python runtime that treats a revised RAG question like a build, rerunning only the search steps whose inputs, document versions or permissions changed and checking each reuse against current access.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 10,
+          "lastActivity": "2026-12-21",
+          "area": "RAG and document ingestion",
+          "fit": 5,
+          "fitWhy": "The profile asks for deterministic checks over prompts and for retrieval evaluation. Here a reused result must equal a fresh search, the model never decides reuse or access, and the report publishes its negative results.",
+          "verdict": "study",
+          "caution": "Alpha and two days old with 10 stars. The benchmark is built by the authors on one domain with simulated permissions, and the cache file holds passage text. The README lists unaddressed timing and cache-hit side channels. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "EonHao/CertMem",
+          "url": "https://github.com/EonHao/CertMem",
+          "what": "An agent memory that answers only when every preferred repair of the conflicting facts agrees, and otherwise says the answer is not determined and names the versions in conflict.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-15",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile prefers deterministic kernels. A plain engine gives the verdict while the model only extracts facts and translates questions, and a memory that can say it does not know suits it.",
+          "verdict": "study",
+          "caution": "A week old with 6 stars and the paper not yet out. The 3 million query check is the authors own and was not rerun. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Rreeqqwel/cfs-mcp",
+          "url": "https://github.com/Rreeqqwel/cfs-mcp",
+          "what": "An MCP server that archives session records and lets an agent mount the exact original text of one record and release it again, instead of relying on a summary.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 14,
+          "lastActivity": "2026-12-17",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile asks for progressive disclosure, and this loads only a small index and mounts one record on demand. A byte for byte export check is the kind of script a person can rerun.",
+          "verdict": "study",
+          "caution": "Experimental, single user and tested on Linux only. The token numbers come from one controlled local example. It reads session history, so its privacy section needs reading before any real use. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Rafse7en/sage-witness",
+          "url": "https://github.com/Rafse7en/sage-witness",
+          "what": "A standard-library Python memory for agents that stamps each fact with its source, a confidence that decays, and what contradicts it.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-17",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile favours memory that carries its source and its doubt, and low upkeep. It has no dependencies beyond the standard library.",
+          "verdict": "watch",
+          "caution": "Five days old with 6 stars. The comparison table runs on the authors own dataset against baselines they chose. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "harlliu/HaroMemory",
+          "url": "https://github.com/harlliu/HaroMemory",
+          "what": "A Rust long-term memory engine and MCP server that keeps plain text in one SQLite file and uses no vectors and no embedding model.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 8,
+          "lastActivity": "2026-12-20",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile asks for low upkeep and a single local file is as small as memory gets. Whether structured text beats vectors is the open question.",
+          "verdict": "watch",
+          "caution": "Four days old with 8 stars. Only the start of the README was read, so its size and quality claims are unconfirmed. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "tkellogg/zap",
+          "url": "https://github.com/tkellogg/zap",
+          "what": "A research tool that lets one local model release chosen parts of its working memory while it keeps working.",
+          "language": "HTML",
+          "license": "Apache-2.0",
+          "stars": 21,
+          "lastActivity": "2026-12-13",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile lists agent memory and the README is frank about what failed. It is tied to one model and one local server, so it is a read for ideas.",
+          "verdict": "watch",
+          "caution": "Research code for one model on one server, and the README calls unlimited operation an open question. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Deltadb-AI/lexigraph",
+          "url": "https://github.com/Deltadb-AI/lexigraph",
+          "what": "A small Node.js engine that searches documents with SQLite full text and BM25, with an optional knowledge graph and no vector database.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 6,
+          "lastActivity": "2026-12-11",
+          "area": "RAG and document ingestion",
+          "fit": 3,
+          "fitWhy": "The profile asks for retrieval that is auditable and cheap to keep. Lexical search in one file fits, and the README itself declines to claim a benchmark.",
+          "verdict": "watch",
+          "caution": "Eleven days old with 6 stars and no push since 11 December. The README gives no benchmark. Nothing was run. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "yb-zhai/agent-memory",
+          "note": "2026-12-22 follow-up: GitHub stars about 103 and the last push today."
+        },
+        {
+          "repo": "kasimlohar/engram",
+          "note": "2026-12-22 follow-up: 37 stars and the last push on 17 December."
+        },
+        {
+          "repo": "cocoindex-io/cocomem",
+          "note": "2026-12-22 follow-up: 37 stars and the last push on 15 December."
+        },
+        {
+          "repo": "mcrimi/agent-memory-ledger",
+          "note": "2026-12-22 follow-up: 1 star and no push since 9 December."
+        }
+      ]
     }
   ],
   "catalogue": [
@@ -5096,6 +5266,30 @@
       "area": "Agent skills, playbooks and their evaluation",
       "verdict": "study",
       "firstSeen": "2026-12-21"
+    },
+    {
+      "repo": "Peasac/DejaRAG",
+      "url": "https://github.com/Peasac/DejaRAG",
+      "what": "A Python runtime that treats a revised RAG question like a build, rerunning only the search steps whose inputs, document versions or permissions changed and checking each reuse against current access.",
+      "area": "RAG and document ingestion",
+      "verdict": "study",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "repo": "EonHao/CertMem",
+      "url": "https://github.com/EonHao/CertMem",
+      "what": "An agent memory that answers only when every preferred repair of the conflicting facts agrees, and otherwise says the answer is not determined and names the versions in conflict.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-22"
+    },
+    {
+      "repo": "Rreeqqwel/cfs-mcp",
+      "url": "https://github.com/Rreeqqwel/cfs-mcp",
+      "what": "An MCP server that archives session records and lets an agent mount the exact original text of one record and release it again, instead of relying on a summary.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-22"
     }
   ],
   "seen": [
@@ -5874,6 +6068,34 @@
     {
       "repo": "intelligaia-open-labs/agent-config-audit",
       "day": "2026-12-21"
+    },
+    {
+      "repo": "Peasac/DejaRAG",
+      "day": "2026-12-22"
+    },
+    {
+      "repo": "EonHao/CertMem",
+      "day": "2026-12-22"
+    },
+    {
+      "repo": "Rreeqqwel/cfs-mcp",
+      "day": "2026-12-22"
+    },
+    {
+      "repo": "Rafse7en/sage-witness",
+      "day": "2026-12-22"
+    },
+    {
+      "repo": "harlliu/HaroMemory",
+      "day": "2026-12-22"
+    },
+    {
+      "repo": "tkellogg/zap",
+      "day": "2026-12-22"
+    },
+    {
+      "repo": "Deltadb-AI/lexigraph",
+      "day": "2026-12-22"
     }
   ],
   "featured": [
@@ -6011,6 +6233,11 @@
       "repo": "githubnext/pdd-kit",
       "day": "2026-12-21",
       "id": "2026-12-21-pdd-kit"
+    },
+    {
+      "repo": "Peasac/DejaRAG",
+      "day": "2026-12-22",
+      "id": "2026-12-22-dejarag"
     }
   ]
 }
