@@ -1,22 +1,25 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** The software stays, and so does code (post, 14 November 2026): every agent still builds on software and speaks
  *  code. He plays piano from chord charts: the chart gives the chords and the bars and he improvises inside it,
  *  which only works because a key gives the same note every time. The piano is the software underneath, the
  *  chart on the lectern is the playbook, the checks inspect what comes out, and the EDA tools stand layered on
- *  the rack. The chord held down (the one working part) is the exact part done exactly.
+ *  the rack.
+ *
+ *  The beats, in the post's order: the chord is pressed (the one working part), the player improvising on the
+ *  instrument that gives the same note every time; then a slide is passed through the limit gauge of the
+ *  checks, the exact part done exactly. On the way back the chord is let go, and later the slide is drawn back
+ *  out of the gauge. The lid stays shut: nothing in the post opens it.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
-const GAUGE = there([[0.6, 0], [2.4, -0.4]]); // prettier-ignore
+const CYCLE = 8;
+const GAUGE = thenBack([[1.2, 0], [2.6, -0.435]], 5.6, 1.2); // prettier-ignore
 
 const spec: Spec = {
-  id: '2026-12-21-the-software-stays',
-  day: '2026-12-21',
+  id: '2026-12-22-the-software-stays',
+  day: '2026-12-22',
   source: 'post: the model improvises like a player on a piano reading a chord chart; the piano is the software underneath, the chart the playbook, and checks do the exact part', // prettier-ignore
   concepts: [
     { concept: 'the instrument', why: 'a key gives the same note every time, and that is the only reason improvising works at all', parts: ['piano'] }, // prettier-ignore
@@ -36,18 +39,10 @@ const spec: Spec = {
   signature: { part: 'piano', noun: 'piano' },
   motion: {
     cycle: CYCLE,
-    says: 'the chord is pressed and the piano’s lid lifts, while a slide is passed through the limit gauge of the checks', // prettier-ignore
-    lead: 'open',
+    says: 'the chord is pressed on the piano that gives the same note every time, then a slide is passed through the limit gauge of the checks', // prettier-ignore
+    lead: 'slide',
     tracks: [
-      { mover: 'piano.chord', action: 'press', keys: there([[0.3, 0], [0.8, -0.006], [1.2, -0.012]]) }, // prettier-ignore
-      {
-        mover: 'piano.lid',
-        action: 'open',
-        keys: there([
-          [0.5, 0],
-          [2.4, 1.0],
-        ]),
-      },
+      { mover: 'piano.chord', action: 'press', keys: thenBack([[0.8, 0], [1.3, -0.012]], 3.4, 0.3) }, // prettier-ignore
       { mover: 'checks.card', action: 'slide', keys: GAUGE },
       { mover: 'checks.label', action: 'slide', keys: GAUGE },
     ],

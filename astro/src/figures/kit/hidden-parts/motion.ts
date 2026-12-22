@@ -63,6 +63,15 @@ export function thereAndBack(keys: readonly (readonly [number, number])[], cycle
   return [...out, ...[...out].reverse().map(([t, v]): [number, number] => [cycle - t, v])];
 }
 
+/** The story's keys, held, then brought back by the same action in its own time: from `at` the last value
+ *  returns to the first over `over` seconds (the press lifts, the drawer shuts, the screen clears). Unlike
+ *  `thereAndBack` it does not run the story backwards (R-SC-35). */
+export function thenBack(keys: readonly (readonly [number, number])[], at: number, over: number): [number, number][] {
+  const out = keys.map(([t, v]): [number, number] => [t, v]);
+  const [first, last] = [out[0]?.[1] ?? 0, out[out.length - 1]?.[1] ?? 0];
+  return [...out, [at, last], [at + over, first]];
+}
+
 /** Smoothstep of x between a and b. */
 export function ease(a: number, b: number, x: number): number {
   const u = Math.min(1, Math.max(0, (x - a) / (b - a)));

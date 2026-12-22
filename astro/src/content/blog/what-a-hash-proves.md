@@ -3,7 +3,7 @@ title: "What a hash can and can't prove"
 excerpt: "A hash proves the bytes haven't changed, which is a lot, and it's very easy to let it vouch for much more than that."
 category: software
 date: 2026-10-18
-cover: scene-2026-12-21-what-a-hash-proves
+cover: scene-2026-12-22-what-a-hash-proves
 readTime: "6 min"
 tags: ["Hashing", "Provenance", "Security", "Ledgers"]
 ---

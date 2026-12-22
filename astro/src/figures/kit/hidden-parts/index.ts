@@ -41,7 +41,7 @@ export type { Composition } from './composition.ts';
 export { shapeIssues } from './shape.ts';
 export { holds, stem, synonymsOf } from './words.ts';
 export { SYNONYMS } from './synonyms.ts';
-export { axisOf, ease, play, thereAndBack, valueAt } from './motion.ts';
+export { axisOf, ease, play, thenBack, thereAndBack, valueAt } from './motion.ts';
 export type { Motion, MoverLike, Played, Rest, Track } from './motion.ts';
 export { boundsOf, MeasurePen } from './measure.ts';
 export type { Aabb, Mark } from './measure.ts';

@@ -1,5 +1,5 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
-import { actionIssues, leadIssues, loopIssues } from './actioncheck.ts';
+import { actionIssues, leadIssues, loopIssues, returnIssues } from './actioncheck.ts';
 import { restOf, splitRef, type Placed, type Spec } from './compose.ts';
 import { LIMITS } from './limits.ts';
 import type { Aabb, Mark } from './measure.ts';
@@ -28,6 +28,7 @@ export function motionIssues(
   let changes = false;
   const known = actionIssues(spec, placedMap, say);
   leadIssues(spec, known, say);
+  returnIssues(spec, known, say);
   for (const [tr, d] of known) {
     const how = tr.ease ?? 'smooth';
     const ts = tr.keys.map(([k]) => k);

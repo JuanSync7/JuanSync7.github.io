@@ -1,23 +1,24 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Unknown is not zero (post, 18 October 2026): a dashboard said a set of jobs wasted no memory at all, when
  *  their waste could not be worked out; a missing value had become a zero. Hospital heart monitors refuse that:
- *  when an electrode falls off, the monitor does not draw a flat line, it sounds "lead off". The heart monitor
- *  draws its trace until the lead swings loose (the loose lead is the one working part); the dashboard's
- *  recorder plots on; the meter on the trolley drops to a confident zero; and the store behind them holds the
- *  rows the missing values came from.
+ *  when an electrode falls off, the monitor does not draw a flat line, it sounds "lead off".
+ *
+ *  The beats, in the post's order: the heart monitor draws its trace; the lead swings loose (the one working
+ *  part) and the monitor clears its screen to show lead off, never a flat line. Then the dashboard, fed the
+ *  missing values as zeros, plots on, and the meter on the trolley swings to a confident zero. On the way back
+ *  the lead is plugged in again, the dashboard's chart is cleared and its pen goes home, and the meter falls
+ *  back. The store behind them holds the rows the missing values came from, and stays still.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
-const PLOT = there([[0.3, 0], [2.4, 0.6]]); // prettier-ignore
+const CYCLE = 10;
+const PLOT = thenBack([[2.4, 0], [4.4, 0.6]], 7.0, 1.0); // prettier-ignore
 
 const spec: Spec = {
-  id: '2026-12-17-unknown-is-not-zero',
-  day: '2026-12-17',
+  id: '2026-12-22-unknown-is-not-zero',
+  day: '2026-12-22',
   source: 'post: a missing value that turns into a zero looks like an answer; a heart monitor sounds lead off instead of drawing a flat line, because unknown is not zero', // prettier-ignore
   concepts: [
     { concept: 'lead off', why: 'a loose wire means nobody knows anything yet, so go and look; it is not a flat line', parts: ['monitor'] }, // prettier-ignore
@@ -38,16 +39,16 @@ const spec: Spec = {
   signature: { part: 'monitor', noun: 'heart monitor' },
   motion: {
     cycle: CYCLE,
-    says: 'the heart monitor draws its trace until the lead swings loose, which it shows as lead off and not as a flat line, while the dashboard plots on and the meter drops to a confident zero', // prettier-ignore
+    says: 'the heart monitor draws its trace until the lead swings loose and it clears to lead off, not a flat line; then the dashboard plots the missing values on and the meter swings to a confident zero', // prettier-ignore
     lead: 'swing',
     tracks: [
-      { mover: 'monitor.trace', action: 'trace', keys: there([[0, 0], [0.9, 0.6]]) }, // prettier-ignore
-      { mover: 'monitor.lead', action: 'swing', keys: there([[0.4, 0], [0.8, -0.15], [2.2, -0.7]]) }, // prettier-ignore
-      { mover: 'dashboard.trace', action: 'trace', keys: PLOT },
+      { mover: 'monitor.trace', action: 'trace', keys: thenBack([[0, 0], [0.6, 0.6]], 1.1, 0.4) }, // prettier-ignore
+      { mover: 'monitor.lead', action: 'swing', keys: thenBack([[0.4, 0], [0.8, -0.15], [2.4, -0.7]], 6.0, 0.8) }, // prettier-ignore
+      { mover: 'dashboard.trace', action: 'trace', keys: thenBack([[2.4, 0], [4.4, 0.6]], 7.0, 0.4) }, // prettier-ignore
       { mover: 'dashboard.gantry', action: 'slide', keys: PLOT },
       { mover: 'dashboard.pen', action: 'slide', channel: 'moveX', keys: PLOT },
-      { mover: 'dashboard.pen', action: 'slide', channel: 'moveZ', keys: there([[0.3, 0], [1.2, -0.4], [1.6, 0], [2.4, -0.3]]) }, // prettier-ignore
-      { mover: 'zero.needle', action: 'swing', keys: there([[0.8, 0], [2.0, 1.0]]) }, // prettier-ignore
+      { mover: 'dashboard.pen', action: 'slide', channel: 'moveZ', keys: [[2.4, 0], [3.0, -0.4], [3.5, 0]] }, // prettier-ignore
+      { mover: 'zero.needle', action: 'swing', keys: thenBack([[3.4, 0], [4.4, 1.04]], 7.3, 0.8) }, // prettier-ignore
     ],
   },
 };

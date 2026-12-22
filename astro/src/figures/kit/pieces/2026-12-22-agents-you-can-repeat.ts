@@ -1,22 +1,25 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Agents you can repeat (article, 24 October 2026): the agents I trust are the ones with every decision a script
  *  could make taken away from them. A foundry ships a rule deck and a program checks every layout against it,
  *  every time; a playbook packs the rules, the kernel, the checks and the examples for one job, and workers each
- *  take one narrow brief. The card reader feeds the deck one card at a time (the card is the one working part),
- *  the gauge passes the next card through its slot the same way every time, the board is the kernel the agent
- *  builds with, and the sorter posts each worker its brief.
+ *  take one narrow brief. The beats, in the article's order:
+ *  1. the reader feeds the next card of the rule deck (hot): one rule, kept with the failure that made it;
+ *  2. the rule turns into a check: the gauge takes a card through its slot, the same way every time;
+ *  3. the sorter posts a worker its brief: one narrow slice each;
+ *  4. the worker builds with the kernel: its functions run, lit along the board's traces chip to chip.
+ *  Then, after a hold, the line resets in the order it ran: the gauge's card comes back out of its slot, the
+ *  reader's next card stands half fed, the posted slip goes back into its cubby, and the kernel's run clears.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const CYCLE = 9;
+const GAUGE = thenBack([[1.4, 0], [2.5, -0.435]], 5.2, 0.8); // prettier-ignore
 
 const spec: Spec = {
-  id: '2026-12-17-agents-you-can-repeat',
-  day: '2026-12-17',
+  id: '2026-12-22-agents-you-can-repeat',
+  day: '2026-12-22',
   source: 'article: an agent you can repeat works from a rule deck that a check decides the same way every time, with a kernel to build with and workers that each take one brief', // prettier-ignore
   concepts: [
     { concept: 'the rule deck', why: 'one rule per card, each kept with the failure that created it', parts: ['reader'] }, // prettier-ignore
@@ -37,14 +40,14 @@ const spec: Spec = {
   signature: { part: 'reader', noun: 'deck' },
   motion: {
     cycle: CYCLE,
-    says: 'the reader feeds the rule deck one card at a time, the gauge takes the next card through its slot the same way every time, and the sorter posts a worker its brief', // prettier-ignore
+    says: 'the reader feeds the next card of the rule deck, the gauge takes a card through its slot the same way every time, the sorter posts a worker its brief, and the worker builds with the kernel', // prettier-ignore
     lead: 'slide',
     tracks: [
-      { mover: 'reader.card', action: 'slide', keys: there([[0.3, 0], [0.8, 0.08], [1.8, 0.28]]) }, // prettier-ignore
-      { mover: 'kernel.traces', action: 'trace', keys: there([[0.6, 0], [1.6, 1]]) }, // prettier-ignore
-      { mover: 'gauge.card', action: 'slide', keys: there([[1.4, 0], [2.6, -0.435]]) }, // prettier-ignore
-      { mover: 'gauge.label', action: 'slide', keys: there([[1.4, 0], [2.6, -0.435]]) }, // prettier-ignore
-      { mover: 'briefs.slip', action: 'slide', keys: there([[2.0, 0], [2.8, 0.3]]) }, // prettier-ignore
+      { mover: 'reader.card', action: 'slide', keys: thenBack([[0.3, 0], [0.8, 0.08], [1.6, 0.28]], 6.0, 0.8) }, // prettier-ignore
+      { mover: 'gauge.card', action: 'slide', keys: GAUGE },
+      { mover: 'gauge.label', action: 'slide', keys: GAUGE },
+      { mover: 'briefs.slip', action: 'slide', keys: thenBack([[2.4, 0], [3.2, 0.3]], 6.8, 0.7) }, // prettier-ignore
+      { mover: 'kernel.traces', action: 'trace', keys: thenBack([[3.1, 0], [4.1, 1]], 7.6, 0.4) }, // prettier-ignore
     ],
   },
 };
