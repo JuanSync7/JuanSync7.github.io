@@ -14,7 +14,7 @@ file. The rules and the kernel's one source are the experience vault's playbook
 | `<id>.ts` | One spec per blueprint: parts (number, plain name, other names, sizing), sizes (measure, part, token), views, title-block fields. Structure only: never colours, motion or content. |
 | `index.ts` | Every spec, in order: components, page chrome, templates. |
 | `INDEX.md` | The translator's index, generated (`npm run blueprint:index`); match a request to one row. |
-| `sheet.ts` | The A3 sheet, on the site's sheet frame (`figures/kit/drawing/frame.ts`, synced from the vault's drawing kernel) in the ISO 3098 lettering. |
+| `sheet.ts` | The A3 sheet, on the site's sheet frame (`figures/kit/drawing/frame.ts`, synced from the vault's drawing kernel) in the ISO 3098 lettering. Drawn in the night palette, then recoloured to the day or night paper tokens by `figure-filters.ts` `recolour`, the same matrix the figure filter uses. |
 | `view.ts` | The live views (`<BlueprintView>`): a component's specimen enlarged, a template's page in a frame, with the drawing over it and the table filled from what rendered. |
 | `catalogue-data.ts` | The index's data for the lab pages, read when the site builds. |
 
@@ -27,7 +27,7 @@ not follow is set by a literal, and fails.
 |---|---|
 | `npm run blueprint:check` | Every blueprint at every view against its page. Needs the dev server (or `astro preview`). |
 | `npm run blueprint:selftest` | Breaks specs and code six ways; each must be caught. |
-| `npm run blueprint -- <id\|all> [--store]` | The A3 sheets; `--store` keeps them in `public/blueprints/`. |
+| `npm run blueprint -- <id\|all> [--store]` | The A3 sheets, one on the day paper (`<id>.png`) and one at night (`<id>-night.png`); `--store` keeps them in `public/blueprints/`. A page shows the one for its theme (`.pp-theme-day`, `.pp-theme-night`), never through the figure filter. |
 | `npm run blueprint:index[:check]` | Writes or checks `INDEX.md`, coverage of the shared components and that no renderer names a component's selector. The check is in `npm run check`. |
 
 To add a blueprint: read the code and its tokens, give any size set by a literal or a sum its own
