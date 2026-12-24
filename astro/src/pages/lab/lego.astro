@@ -5,12 +5,14 @@ import NightFooter from '../../components/layout/NightFooter.astro';
 import FigureCanvas from '../../components/ui/FigureCanvas.tsx';
 import { AREA, draftLayout, titleFields } from '../../figures/kit/drawing/scene';
 import { build } from '../../figures/kit/legoswap';
+import { DONKEY } from '../../figures/kit/legodonkey';
 import { F1 } from '../../figures/kit/legoformula';
 
 // The drawing's text is DOM, set from the same layout the figure draws by, so it lines up.
 const layout = draftLayout('rearwing');
 const pct = (f: number): string => `${(f * 100).toFixed(2)}%`;
 const pieces = build(F1).length;
+const donkeyPieces = build(DONKEY).length;
 const stud = Math.round(layout.sketch.scale * 1000);
 const steps = [
   ['Brief', 'Name the object and what makes it read as itself. Pick a scale: one stud is its real width over the studs you can spare.'],
@@ -102,8 +104,18 @@ npm run figure -- lego-f1                 # the build, audited`;
       <div class="lg-stage"><FigureCanvas client:visible id="lego-f1" /></div>
     </section>
 
+    <section class="lg-section" aria-labelledby="lg-donkey">
+      <h2 id="lg-donkey"><span>03</span> Something alive</h2>
+      <p>
+        A car has straight edges to follow. An animal does not, so this one tests the same steps on a softer shape. Meet Bramble, a sleepy pack
+        donkey made of {donkeyPieces} pieces. The body and ears are longer than a real donkey's on purpose. Each ear is a chain of slopes, every
+        one hung a stud further out than the last, and each basket of carrots hangs from two straps across the back.
+      </p>
+      <div class="lg-stage"><FigureCanvas client:visible id="lego-donkey" /></div>
+    </section>
+
     <section class="lg-section" aria-labelledby="lg-playbook">
-      <h2 id="lg-playbook"><span>03</span> The playbook</h2>
+      <h2 id="lg-playbook"><span>04</span> The playbook</h2>
       <p>The same eight steps for anything, a car or a building. Each one ends with its sheet read before the next starts.</p>
       <ol class="lg-steps">
         {
