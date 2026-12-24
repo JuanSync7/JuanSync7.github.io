@@ -1,0 +1,103 @@
+/* The lab's drawing-style pages (pen and ink, pen and wash, hidden line). Scoped under .ink-page so a rule
+   outranks the site's paragraph reset, as the page's scoped style did. */
+.ink-page .ink-head {
+  max-width: var(--nt-measure);
+  display: grid;
+  gap: var(--hf-space-5);
+  margin-bottom: var(--hf-space-12);
+}
+.ink-page .ink-head > a,
+.ink-page .ink-head > span,
+.ink-page .ink-meta,
+.ink-page .ink-caption {
+  font: var(--nt-fs-meta) / var(--nt-lh-body) var(--nt-mono);
+}
+.ink-page .ink-head > a {
+  color: var(--nt-ink-muted);
+}
+.ink-page .ink-head > span {
+  color: var(--nt-signal-text);
+}
+.ink-page .ink-head h1 {
+  font-family: var(--nt-display);
+  font-size: var(--nt-fs-h1);
+  letter-spacing: var(--nt-tracking-display);
+  line-height: var(--nt-lh-heading);
+}
+.ink-page .ink-head p,
+.ink-page .ink-lead {
+  color: var(--nt-ink-soft);
+  max-width: var(--nt-measure);
+}
+.ink-page .ink-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-space-3) var(--hf-space-6);
+  color: var(--nt-ink-muted);
+}
+.ink-page .ink-plate {
+  position: relative;
+  margin: 0;
+}
+.ink-page .ink-caption {
+  margin-top: var(--hf-space-4);
+  color: var(--nt-ink-muted);
+}
+.ink-page .ink-section {
+  display: grid;
+  gap: var(--hf-space-6);
+  margin-top: var(--hf-space-16);
+}
+.ink-page .ink-section h2 {
+  font-family: var(--nt-display);
+  font-size: var(--nt-fs-h2);
+  line-height: var(--nt-lh-heading);
+}
+.ink-page .ink-grid,
+.ink-page .ink-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--nt-card-min), 1fr));
+  gap: var(--hf-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ink-page .ink-grid li,
+.ink-page .ink-levels li {
+  display: grid;
+  align-content: start;
+  gap: var(--hf-space-2);
+  padding: var(--hf-space-5);
+  border: 1px solid var(--nt-rule);
+  border-radius: var(--hf-radius-xl);
+}
+.ink-page .ink-grid h3,
+.ink-page .ink-levels h3 {
+  font-size: var(--nt-fs-h3);
+  line-height: var(--nt-lh-heading);
+}
+.ink-page .ink-grid p,
+.ink-page .ink-levels p {
+  color: var(--nt-ink-soft);
+}
+.ink-page .ink-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-space-4) var(--hf-space-8);
+  margin-top: var(--hf-space-16);
+}
+.ink-page .ink-links a {
+  color: var(--nt-signal-text);
+}
+.ink-page .ink-scene {
+  aspect-ratio: 3 / 2;
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .ink-page .ink-scene {
+    aspect-ratio: 4 / 3;
+  }
+}
+.ink-page .ink-small {
+  aspect-ratio: 1.3;
+}

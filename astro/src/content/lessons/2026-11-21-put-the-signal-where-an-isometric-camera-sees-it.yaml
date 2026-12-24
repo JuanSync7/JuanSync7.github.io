@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-21",
+  "tag": "Figures",
+  "title": "In an isometric view, put the signal where the camera can see it.",
+  "why": "From front-right and above, only three faces of anything show. A padlock behind a monitor and a request hidden behind a rack carried nothing, so details and moving signals go on visible faces and open floor.",
+  "problem": "In small isometric scenes, each card had one orange signal and one motion meant to carry its point. In an early version a cabinet's padlock sat behind a monitor, and a request travelling through a gateway spent most of its trip hidden behind the cabinet and a rack.",
+  "cause": "This isometric camera looks from front-right and above, so only the top, front-left and front-right faces show. Anything on a back face is hidden, and anything behind a taller object is covered. A route placed by logic, not by sight lines, easily runs behind other parts.",
+  "steps": [
+    "Put screens, dials, ports and locks on visible faces, above anything that stands in front of them.",
+    "Route a moving signal through open floor, not behind tall objects.",
+    "Look at the scene at its real size and follow the signal from start to end."
+  ],
+  "solution": "Place what carries the meaning where the camera can see it, and check it in the render.",
+  "verification": "The source reports both faults in an early version, and in the merged scene the lock sits on the cabinet door facing the desks. An automatic check that samples what the camera sees was suggested, not built.",
+  "limitations": "This is for a fixed camera. A scene the reader can turn needs the signal visible from every view it allows.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "frontend"
+  ]
+}

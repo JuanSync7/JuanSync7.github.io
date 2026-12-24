@@ -4,6 +4,7 @@
  * and Experience come from profile.ts, generated from the CV, so edit those in the career repo.
  */
 
+import { LIBRARY } from './library';
 import { PROFILE } from './profile';
 
 export interface Principle {
@@ -187,52 +188,36 @@ export const CONTACT_SECTION = {
   body: 'Happy to talk agentic systems, LLM platforms, or getting AI past an IT security review.',
 } as const;
 
-export const FOOTER = {
-  joke: 'Built by agents, checked like silicon, and it still met timing.',
-  part: 'JUAN-SOC-1999-X1 · rev. 2026 · ed. 03',
-} as const;
+/** One row of a header menu: where it goes and a plain line on what is there. */
+export interface HeaderMenuItem {
+  readonly label: string;
+  readonly href: string;
+  readonly note: string;
+}
+
+/** A page in the header. Its own address stays a real link; a `menu` adds a panel of further pages under it. */
+export interface HeaderLink {
+  readonly label: string;
+  readonly href: string;
+  readonly menu?: readonly HeaderMenuItem[];
+}
 
 /** The header carries the pages; the footer carries every destination, grouped. */
-export const HEADER_LINKS = [
+export const HEADER_LINKS: readonly HeaderLink[] = [
   { label: 'About', href: '/about/' },
   { label: 'Work', href: '/#work' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'Library', href: '/library/' },
+  {
+    label: LIBRARY.label,
+    href: LIBRARY.href,
+    menu: [
+      { label: 'Library', href: LIBRARY.href, note: 'Every post and guide on one shelf.' },
+      { label: 'Lessons', href: LIBRARY.lessons, note: 'What each piece of work taught me, by category.' },
+      { label: 'Field guides', href: LIBRARY.articles, note: 'Long explainers on inference, silicon and agents.' },
+      { label: 'Playbooks', href: '/playbooks/', note: 'How the agents I work with do each kind of work.' },
+    ],
+  },
   { label: 'Lab', href: '/lab/' },
+  { label: 'Games', href: '/games/' },
   { label: 'Vault', href: '/vault/' },
-] as const;
-
-export const FOOTER_GROUPS = [
-  {
-    label: '// pages',
-    links: [
-      { label: 'About', href: '/about/' },
-      { label: 'Blog', href: '/blog/' },
-      { label: 'Library', href: '/library/' },
-      { label: 'Playbooks', href: '/playbooks/' },
-      { label: 'Formats', href: '/formats/' },
-      { label: 'Lab', href: '/lab/' },
-      { label: 'Vault', href: '/vault/' },
-      { label: 'Anatomy', href: '/anatomy/chip-package/' },
-      { label: 'Design system', href: '/design-system/' },
-    ],
-  },
-  {
-    label: '// on the home page',
-    links: [
-      { label: 'System', href: '/#system' },
-      { label: 'The vault', href: '/#the-vault' },
-      { label: 'Work', href: '/#work' },
-      { label: 'Thinking', href: '/#thinking' },
-    ],
-  },
-] as const;
-
-/** The footer's title block, as on an engineering drawing. */
-export const TITLE_BLOCK = [
-  { label: 'Drawn by', value: 'Juan Kok' },
-  { label: 'Part no.', value: 'JUAN-SOC-1999-X1' },
-  { label: 'Rev', value: '2026' },
-  { label: 'Edition', value: '03' },
-  { label: 'Sheet', value: '1 of 1' },
-] as const;
+];

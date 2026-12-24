@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "tag": "Testing",
+  "title": "A see-through wireframe hides layout clashes that solids show.",
+  "why": "A generated 3D scene was laid out while it was drawn as a wireframe, where overlaps blend in. Drawn as opaque solids, a pylon through a factory and trees sunk in lawns showed. Give layout its own stage with a check that sweeps seeds.",
+  "problem": "A district scene's generators were tuned when it was drawn as a see-through wireframe. When every part became an opaque solid with hidden lines removed, clashes appeared: a pylon through a factory, a road into a dam's wall, trees sunk into lawns, and a column whose platform rings reached far past its footprint.",
+  "cause": "The layout compared 2D footprints shrunk to 86% and ignored pylons, conveyors and rooftop parts. In a wireframe every line shows through, so overlaps blend into the clutter. Solids make each overlap visible.",
+  "steps": [
+    "Measure each part by its solid's real reach, not its declared footprint.",
+    "Lift what dips under the ground, and stand props on surfaces and slopes.",
+    "Group what is one thing, such as a building's masses or a roof's plant, so intended overlaps belong to one object.",
+    "Keep roads clear, and leave out what still clashes, least important first and never the landmark.",
+    "Sweep many seeds with a check that fails on any clash, a lost landmark or a lost building."
+  ],
+  "solution": "Give layout its own stage, between generating parts and drawing them, with a seed-sweep check.",
+  "verification": "The source reports 200 seeds passing the sweep, and two generator bugs it brought out: a road into the dam, and copied parts that silently unhooked every power line.",
+  "limitations": "Leaving parts out to clear clashes changes the scene. Some generators may need fixing at the source instead.",
+  "category": "frontend-and-design",
+  "tags": [
+    "testing",
+    "art"
+  ]
+}

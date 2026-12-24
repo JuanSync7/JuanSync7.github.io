@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Git",
+  "title": "Check open branches before taking the next free id.",
+  "why": "A new rule was about to take the next free number on main, but an open branch already used it, and another project had already copied it. Search open work, not only main, before taking a number.",
+  "problem": "A shared document of numbered rules gives each new rule the next free id. A new rule was about to take the number after the last one on main. An open branch already used that number for a different rule, and another project had already synced a copy from that branch.",
+  "cause": "Main shows only what has landed. Ids are handed out in parallel work too, and a copy made from an open branch can spread a number before it lands. Two rules with one id would make every reference to it ambiguous.",
+  "steps": [
+    "Before taking the next id, search open pull requests and branches for ids already in use.",
+    "Search the projects that hold synced copies, not only the source.",
+    "If a number is taken in open work, take the next one and say why in the commit."
+  ],
+  "solution": "Treat open work as part of the id space.",
+  "verification": "The source reports the clash caught before landing. The new rule took the following number, and its commit says the earlier one is left free for the rule on the open branch.",
+  "limitations": "This is a manual search. Ids that cannot collide, such as ones derived from a name, or one shared counter would remove the need.",
+  "category": "work-and-delivery",
+  "tags": [
+    "git",
+    "process",
+    "docs"
+  ]
+}

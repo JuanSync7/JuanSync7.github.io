@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Testing",
+  "title": "Measure depth as distance from the paper, not as lightness.",
+  "why": "A depth check asked whether far things were lighter than near ones. It passed on cream paper, failed on dark paper, and let dark-mode mist read as fog in front. Measure how far a tone is from the paper colour.",
+  "problem": "In graphite pictures, things further away are drawn fainter. A check made sure of it by asking whether the far band was lighter than the near band. That passed in the light theme and failed in the dark one. It also let the dark theme's mist be drawn in pale chalk, which read as fog in front instead of distance behind.",
+  "cause": "Faint means close to the paper, not light. On cream paper the two are the same. On dark paper a faint mark is a dark one, so 'lighter' points the wrong way and rewards a mark that stands out.",
+  "steps": [
+    "Measure each band's tone as its distance from the paper colour in that theme.",
+    "Require the far band to sit closer to the paper than the near band.",
+    "Run the check in every theme."
+  ],
+  "solution": "State depth relative to the ground, so one check holds on any paper.",
+  "verification": "The source reports the check now measured as distance from the paper colour, holding on both cream and dark paper.",
+  "limitations": "This is for drawings where distance fades into the paper. A style that shows depth with colour or blur needs its own measure.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "testing",
+    "design"
+  ]
+}

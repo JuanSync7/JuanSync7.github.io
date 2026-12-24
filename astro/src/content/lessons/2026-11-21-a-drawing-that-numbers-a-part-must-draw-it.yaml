@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-21",
+  "tag": "Design",
+  "title": "A drawing that numbers a part must draw it.",
+  "why": "A page blueprint measured all eight parts, but its sheet drew only the first screen. Cut the page with a broken view so every numbered part is on the sheet.",
+  "problem": "A blueprint for a page names each part, measures it on the real page, and stores a drawing sheet with numbered callouts. The lab page's blueprint measured and passed all eight parts. Its stored sheet drew only the first screen, so parts 4 to 8 were in the table and not in the drawing.",
+  "cause": "The sheet drew one window of the page, and a long page puts its later parts screens below. A first fix drew down to the lowest part, up to three windows. That still missed a section three screens down on another page. Shrinking the page to fit would make each part too small to read.",
+  "steps": [
+    "Keep the top of each numbered part.",
+    "Cut out the page between parts and draw break lines across each cut. Engineering drawing calls this an interrupted view (ISO 128).",
+    "Redraw every stored sheet and read it."
+  ],
+  "solution": "When the parts are far apart, break the view rather than shrink it or leave parts off.",
+  "verification": "The source reports that the broken view drew every part on every sheet, and that every stored sheet was redrawn. Only some of the phone sheets were read.",
+  "limitations": "The measuring passed while the sheet was wrong. Nothing yet fails a sheet that numbers a part it does not draw. That check was proposed, not built.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "frontend"
+  ]
+}

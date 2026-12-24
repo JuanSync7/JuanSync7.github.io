@@ -59,6 +59,11 @@
   --pp-signal-shadow: #a8340c;
   --pp-signal-text: light-dark(#a8340c, #ff5a1f);
   --pp-on-signal: #1a0800;
+  /* The second accent (27 November 2026): the signal's opposite on the OKLCH wheel, turned a
+     little towards violet (hue about 267), a blue with a touch of purple. A sliver of the 10%,
+     never a rival to the orange. Worked out by the palette studio (src/lib/palette, `second`). */
+  --pp-signal-2: light-dark(#5980ec, #7498ff);
+  --pp-signal-2-text: light-dark(#3f62cc, #7498ff);
   --pp-strip: light-dark(#ece2cd, #272c34);
   --pp-hole-edge: light-dark(#46341e, #07080b);
   --pp-ink-shadow: light-dark(#281e12, #000000);
@@ -70,6 +75,8 @@
 
   /* Both themes are a notepad: the punched strip, margin line and tearing hero sheet. */
   --pp-notepad-display: block;
+  /* A room page (the library) is a place, not a page of the notepad: no punched strip or margin. */
+  --pp-room-notepad-display: none;
   --pp-chalk-display: none;
   --pp-anim-rip: pp-rip;
   --pp-anim-lift: none;
@@ -107,8 +114,10 @@
   --pp-tracking-mark: 0.02em;
   --pp-tracking-label: 0.03em;
 
-  /* Page frame */
-  --pp-measure: 1440px;
+  /* Page frame. The page column fills the window up to --pp-measure, so a wide screen (a 27-inch at
+     2560) is used edge to edge and the extra width goes between the parts of a page, not to its
+     sides (Juan, 5 December 2026). Reading text keeps its own measure inside it. */
+  --pp-measure: 2560px;
   --pp-measure-min: 1040px;
   --pp-gutter-max: 120px;
   --pp-pad: var(--hf-space-6);
@@ -157,15 +166,36 @@
   --pp-doc-gap: 56px;
   /* The article's reading measure: 70 to 81 characters a line at the body size (Juan, 18 Nov). */
   --pp-doc-measure: 608px;
+  /* Running text anywhere else on a page: the same 70 to 81 characters, at the text's own size, so a
+     paragraph in a card or a section stays readable when a wide screen widens the column around it. */
+  --pp-text-measure: 60ch;
   /* The home hero's lead. */
   --pp-lead-w: 600px;
   /* Tracker pages: the version rail, the gap beside it, the widest the main panel goes. */
   --pp-tracker-rail-w: 188px;
   --pp-tracker-gap: 56px;
   --pp-tracker-main-w: 1200px;
+  /* Lab tools (the palette studio): the settings panel at the right of the preview. */
+  --pp-studio-side-w: clamp(300px, 26vw, 380px);
   /* Notepad furniture: the double margin line, where it and the punched strip sit from the page
      column's edge, and the strip's holes. */
   --pp-margin-line-w: 3px;
+  /* A solid mask layer: placed and sized by a component to keep part of itself (the nav keeps all
+     but the punched strip, so the page's strip shows through it). */
+  --pp-mask-fill: linear-gradient(currentColor, currentColor);
+  /* A paper dialog (a sheet of the notepad over the page): its width, the most of the window's
+     height it takes, and how dark the page behind it goes. */
+  --pp-dialog-w: 680px;
+  --pp-dialog-h: 88vh;
+  --pp-dialog-veil: 55%;
+  /* The info pop-up (InfoPop.tsx): a drawn "i" and the bubble it opens, always whole in the window. */
+  --pp-pop-i: 18px;
+  --pp-pop-dot: 2px;
+  --pp-pop-stem: 6px;
+  --pp-pop-w: min(300px, 78vw);
+  --pp-pop-gap: var(--hf-space-2);
+  --pp-pop-edge: var(--hf-space-3);
+  --pp-pop-pad: var(--hf-space-3);
   --pp-margin-min: 10px;
   --pp-margin-inset: 28px;
   --pp-strip-inset: 78px;
@@ -193,12 +223,24 @@
   --pp-nav-mark-h: 34px;
   --pp-nav-tab: 2px;
   --pp-nav-icon: 36px;
+  /* The menu that opens under a nav entry (Library): its width and the chevron that opens it. */
+  --pp-nav-menu-w: 320px;
+  --pp-nav-chevron-w: 16px;
   --pp-fs-nav: 15px;
   --pp-fs-micro: 11px;
   --pp-w-nav: 600;
   --pp-tracking-micro: 0.08em;
   --pp-foot-mark-h: 40px;
   --pp-foot-brand-w: 340px;
+  /* The site search: the field in the bar, and the sheet it opens under the bar. */
+  --pp-search-field-w: 116px;
+  --pp-search-w: 640px;
+  --pp-search-top: calc(var(--pp-nav-h) + var(--hf-space-4));
+  --pp-search-list-h: min(56vh, 480px);
+  /* The site index: how far each level of the tree steps in, and how wide the tree runs, so a page's
+     route file stays in reach of its name. */
+  --pp-index-indent: var(--hf-space-6);
+  --pp-index-w: 960px;
 
   /* Baked art: the palette every baked figure (a plate drawn ahead of time by a playbook's kernel,
      src/figures/plates/) is drawn in. The kernels read these declarations from this file and
@@ -230,10 +272,8 @@
   --pp-lib-edge: light-dark(rgb(22 25 30 / 0.2), rgb(0 0 0 / 0.42));
   --pp-lib-shadow: light-dark(rgb(22 25 30 / 0.22), rgb(0 0 0 / 0.55));
   --pp-lib-shadow-low: light-dark(rgb(22 25 30 / 0.1), rgb(0 0 0 / 0.3));
-  /* A spine's shaded right edge: hatching over a darkening wash (the pen-and-wash rule, in CSS). */
-  --pp-lib-grad-edge:
-    repeating-linear-gradient(45deg, transparent 0 3px, var(--pp-lib-hatch) 3px 3.8px),
-    linear-gradient(90deg, transparent, var(--pp-lib-edge));
+  /* A spine's shaded right edge: a darkening wash alone, since the spine carries its title. */
+  --pp-lib-grad-edge: linear-gradient(90deg, transparent, var(--pp-lib-edge));
   /* The page edges of a binder's paper block, seen from the side or from above. */
   --pp-lib-grad-leaves: repeating-linear-gradient(90deg, var(--pp-lib-paper) 0 2px, var(--pp-outline) 2px 3px);
   --pp-lib-grad-leaves-flat: repeating-linear-gradient(180deg, var(--pp-lib-paper) 0 2px, var(--pp-outline) 2px 3px);
@@ -242,17 +282,38 @@
   /* The wall fades into the page at the edges of the view. */
   --pp-lib-grad-fade: linear-gradient(90deg, var(--pp-ground), transparent);
   --pp-lib-view-min: 560px;
+  /* The widest the archive grows: under two wall units, so a side shelf always shows less than
+     half of itself (R-BAKE-3), and the page's own column no longer limits it. */
+  --pp-lib-view-max: 1480px;
+  --pp-lib-room-pad: var(--hf-space-4);
   --pp-lib-band-h: 72px;
   --pp-lib-fade-w: 150px;
   --pp-lib-line-w: 1.25px;
-  --pp-lib-lift: 10px;
+  --pp-lib-lift: 6px;
   --pp-lib-label-x: 4px;
-  --pp-lib-label-y: 10px;
-  --pp-lib-label-h: 22px;
-  --pp-lib-title-top: 38px;
-  --pp-lib-title-bottom: 33px;
-  --pp-lib-ring: 14px;
-  --pp-lib-ring-y: 13px;
+  --pp-lib-label-y: 6px;
+  --pp-lib-label-h: 16px;
+  /* The spine's title run: these four are the spine kernel's numbers (spine.ts SPINE), and
+     npm run library:spines fails when they differ. */
+  --pp-lib-title-top: 24px;
+  --pp-lib-title-bottom: 20px;
+  --pp-lib-title-pad: 6px;
+  --pp-lib-title-lh: 1.15;
+  --pp-lib-ring: 10px;
+  --pp-lib-ring-y: 8px;
+  /* The tag that names a binder above it on hover or focus. */
+  --pp-lib-tip-w: 220px;
+  --pp-lib-tip-gap: 8px;
+  --pp-lib-tip-pad: 6px 10px;
+  --pp-lib-tip-point: 6px;
+  --pp-lib-tip-lh: 1.35;
+  /* The shelf's directory: a board nailed to the wall bay right of the shelf facing you. */
+  --pp-lib-dir-pad: 14px;
+  --pp-lib-dir-nail: 7px;
+  --pp-lib-dir-row: 30px;
+  --pp-lib-dir-shadow: 5px;
+  --pp-lib-dir-inline-h: 320px;
+  --pp-lib-dir-rule: 3px;
   --pp-lib-edge-w: 12px;
   /* A cover board and the foot of a spine. */
   --pp-lib-board: 5px;
@@ -282,9 +343,53 @@
   --pp-lib-ease-slide: cubic-bezier(0.65, 0, 0.35, 1);
   --pp-lib-ease-x: cubic-bezier(0.6, 0.05, 0.3, 1);
   --pp-lib-ease-y: cubic-bezier(0.55, 0, 0.9, 0.45);
+  /* The way back retraces the way down: each ease mirrored (x1, y1, x2, y2 -> 1-x2, 1-y2, 1-x1,
+     1-y1), so the binder rises fast off the desk and settles slowly into its slot. */
+  --pp-lib-ease-x-back: cubic-bezier(0.7, 0, 0.4, 0.95);
+  --pp-lib-ease-y-back: cubic-bezier(0.1, 0.55, 0.45, 1);
   --pp-lib-ease-turn: cubic-bezier(0.45, 0, 0.25, 1);
   --pp-lib-ease-open: cubic-bezier(0.45, 0, 0.2, 1);
   --pp-lib-ease-sheet: cubic-bezier(0.5, 0, 0.2, 1);
+
+  /* The repo radar (/radar/): a commit timeline of days beside a filter rail. The block starts at the
+     page column's left edge, clear of the punched strip and margin line, and runs to within
+     --pp-radar-bleed of the window's right edge, so it uses nearly the whole width up to --pp-radar-max. */
+  --pp-radar-max: 1560px;
+  --pp-radar-bleed: var(--hf-space-6);
+  --pp-radar-gap: var(--hf-space-8);
+  --pp-radar-hero-h: 280px;
+  /* Under 720px the hero's mountains leave the words: they become a band of this height below them, so
+     no part of the figure is drawn through the title (radar/RadarHero.astro repeats the width). */
+  --pp-radar-hero-band-h: 140px;
+  /* The rail: open, and minimised to a tab. From --pp-radar-wide it stands beside the list; under it,
+     it is a bar above the list (a media query cannot read a token, so radar.css and radar-rail.css
+     repeat this width, and the island reads it from here). */
+  --pp-radar-wide: 1200px;
+  --pp-radar-rail-w: 248px;
+  --pp-radar-tab-w: 44px;
+  /* The graph: the date beside the trunk, one lane per line (the trunk, then a lane for each branch),
+     the trunk's weight, a day's dot and a branch's smaller one, how far below the top of a day its dot
+     sits (on the card's first line), the radius a branch turns with and the step between two forks. */
+  --pp-radar-date-w: 60px;
+  --pp-radar-lane: 24px;
+  --pp-radar-trunk-w: 2px;
+  --pp-radar-dot: 12px;
+  --pp-radar-dot-branch: 8px;
+  --pp-radar-dot-y: 26px;
+  --pp-radar-turn: 10px;
+  --pp-radar-fork-step: 6px;
+  --pp-radar-line: var(--pp-outline);
+  /* A card: the figure slot is 264px wide because the hidden-line card scenes are checked from 260
+     device pixels across (HIDDEN in figures/kit/hiddenline.ts), so the drawing is never shown smaller.
+     The least height of a main card follows from it: three show whole in a 1280 by 800 window, never
+     more than five. The simple view has no figure, so no least height. A branch card (the search
+     report) is one compact row. */
+  --pp-radar-figure-w: 264px;
+  --pp-radar-figure-ratio: 1.3;
+  --pp-radar-card-h: 236px;
+  --pp-radar-branch-h: 44px;
+  /* The blog's radar section: the search panel beside the day's card. */
+  --pp-radar-aside-w: 300px;
 }
 
 :root[data-theme='light'] {

@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-21",
+  "tag": "Rendering",
+  "title": "An edge finder draws no outline on a round object.",
+  "why": "Drawing a 3D scene as lines from the mesh's sharp edges would have left every flask, bottle and stool without an outline. The outline of a round body depends on the view, so draw the view's silhouette too.",
+  "problem": "I wanted a lab scene drawn as clean lines with hidden lines removed. The three.js recipe I was following takes its lines from `EdgesGeometry`, which keeps an edge only where the two faces beside it meet at more than a set angle. Boxes and benches came out fine. Every flask, beaker, bottle and stool would have been drawn with no outline at all.",
+  "cause": "A smooth round body has no sharp edge along its outline. Its faces meet at small angles everywhere, so a crease finder keeps nothing there. The outline is where the surface turns away from the viewer, and that line moves when the camera moves. It belongs to the view, not to the mesh.",
+  "steps": [
+    "Take the hard edges from the mesh, as before.",
+    "For the one direction the scene is seen from, add the silhouette edges: the edges between a face turned toward the camera and one turned away.",
+    "Hide both sets the same way, so a silhouette behind another object is removed like any other line."
+  ],
+  "solution": "Treat the outline as part of drawing for one camera, not as a property of the model.",
+  "verification": "The source reports that adding the view's silhouette drew those round bodies, and the lab scene was built that way.",
+  "limitations": "This is for line drawings of curved objects. A shaded render shows the outline through light and needs no silhouette lines. If the camera moves, the silhouette has to be worked out again for each view.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "design"
+  ]
+}

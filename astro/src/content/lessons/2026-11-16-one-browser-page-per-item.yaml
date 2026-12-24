@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-16",
+  "tag": "Testing",
+  "title": "Give each item in a browser check its own page.",
+  "why": "One browser page that measured all fifteen components ran past its timeout and named nothing. One page per item finished and pointed at the slow one.",
+  "problem": "A browser check measured the layout of fifteen components, and a second job drew a sheet for each. Both ran every item in one page. The run passed its timeout, failed as a whole and did not name the slow item.",
+  "cause": "A shared page puts every item under one timeout and one failure. Time spent on a slow item is charged to the whole run. A page can also carry state from one item into the next, so in general an error in one can surface as a failure in another.",
+  "steps": [
+    "Open a fresh page for each item, and close it when the item is done.",
+    "Give each page its own timeout, sized for one item.",
+    "Report results per item, so a failure names its item and the others still finish."
+  ],
+  "solution": "Isolate the items of a browser check the way you isolate tests: one page each.",
+  "verification": "The source reports that one page per blueprint finished and named the slow one.",
+  "limitations": "A fresh page per item costs start-up time on every item. For many tiny items, small batches may be the better trade.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "frontend"
+  ]
+}

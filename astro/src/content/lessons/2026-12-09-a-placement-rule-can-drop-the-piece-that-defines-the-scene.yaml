@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-09",
+  "tag": "Frontend",
+  "title": "A placement rule that drops what doesn't fit can remove the piece that defines the scene.",
+  "why": "A new rule kept scenery away from a site's fence by dropping any piece that came too close. It quietly removed every cooling tower from a drawn power station, and every check stayed green.",
+  "problem": "A browser game draws its table as a power station whose layout changes with the number of players. A new rule kept scenery off the fence round the site, and after it went in every check passed.",
+  "cause": "The rule's answer to a piece that was too close was to drop it. Cooling towers are the biggest pieces, so they were the ones most often too close, and at most table sizes all of them went. The checks counted clashes and lines. None asked whether the drawing still looked like a power station.",
+  "steps": [
+    "When a placement rule turns a piece away, move it first, in from the edge or to the next gap, and drop it only when no place is left.",
+    "List the pieces that make the place what it is, and check from the built drawing that each still stands at every setting.",
+    "Read the drawing after any change to placement, even when the checks are green."
+  ],
+  "solution": "Big pieces now step inward before they are dropped, and the towers came back.",
+  "verification": "The source reports the towers missing at most sizes with every check green, found only by reading the drawing, and three towers back at four players after the change.",
+  "limitations": "A count of defining pieces catches this only if someone listed them. A piece pushed somewhere that looks wrong still needs a person to look.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "testing",
+    "games"
+  ]
+}

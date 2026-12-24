@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "tag": "Docs",
+  "title": "Gather every format as it is before you set the standard.",
+  "why": "One index was meant to give every data format across several projects one version scheme. Copying the other projects' formats in as they were showed they did not fit. Survey first, then agree the standard from the differences.",
+  "problem": "One index was meant to list every data format across several of my projects. The aim was one index with one version scheme, which every project would then follow.",
+  "cause": "Copying the other projects' formats in, unchanged, showed they did not fit. One project's documents carried no version at all. Its machine records put a file path in a `schema` field and a number in a separate `schema_version`, where the index wrote family and version together, like `family/1`. Two projects, both checked strictly, could not agree on how to say version 1.",
+  "steps": [
+    "Copy each outside format in unchanged, with the commit it came from.",
+    "Record each project's own version scheme as a field of the index, and teach the reader to read both.",
+    "Write down every difference that shows up, then agree the standard from that list.",
+    "Move a project to the standard as its own tracked change, not as part of the import."
+  ],
+  "solution": "Standardise from what you find, not from what you assume each project does.",
+  "verification": "The source reports the index recording the other project's own scheme and reading those schemas whole, and the move to one scheme filed as an issue on that project. The standard itself is not settled.",
+  "limitations": "The lesson is the order of work. Which scheme wins is still open.",
+  "category": "software-engineering",
+  "tags": [
+    "contracts",
+    "interfaces"
+  ]
+}

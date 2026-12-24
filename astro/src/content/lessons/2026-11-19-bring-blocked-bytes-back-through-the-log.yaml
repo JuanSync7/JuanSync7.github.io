@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-19",
+  "tag": "CI",
+  "title": "When a CI artifact can't be downloaded, pass its bytes through the log.",
+  "why": "The host that serves CI artifacts was blocked from my working session. The workflow printed the file's SHA-256 and base64 into its log, and the bytes were rebuilt from the log and matched.",
+  "problem": "A CI job renders an image that has to come from CI, not from a local machine. My working session could read the job's log but could not reach the host that serves artifacts, so the file could not be downloaded.",
+  "cause": "The artifact and the log travel through different services, and only one of them was reachable. A local render looks like a shortcut, but it is a different file, made with whatever browser and fonts happen to be local.",
+  "steps": [
+    "In the workflow, print the file's SHA-256, then its base64 encoding, into the job log.",
+    "Copy the base64 from the log and decode it.",
+    "Hash the result and compare it with the printed hash before using it.",
+    "Never replace the CI file with a local render."
+  ],
+  "solution": "Route the same bytes through a channel that works, and prove they are the same bytes by hash.",
+  "verification": "The source reports the session rebuilt the poster's bytes from the log and matched the hash.",
+  "limitations": "Logs have size limits and are often kept only for a short time, so this suits small files. Never do it for anything secret, since logs are widely readable.",
+  "category": "software-engineering",
+  "tags": [
+    "ci",
+    "provenance",
+    "integrity"
+  ]
+}

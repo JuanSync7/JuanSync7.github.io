@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-17",
+  "tag": "Security",
+  "title": "A short hex hash is sometimes all digits, and a secret scanner will flag it.",
+  "why": "Names cut from a hash to 12 hex characters were all digits about once in 280, and a secret scanner's account-id pattern matches exactly 12 digits. A nightly test failed on one. Cut to a length the pattern cannot match.",
+  "problem": "A pipeline named each plan by the first 12 hex characters of its hash and put that name in commit subjects and file names. A privacy step scanned the same text for secrets. One night a test failed because the scan held a plan as if it contained an account number.",
+  "cause": "Each hex character is a digit with a chance of 10 in 16. Twelve in a row are all digits about (10/16)^12 of the time, roughly once in 280 names. A common secret pattern, a cloud account id, matches a bare run of exactly 12 digits. So now and then a harmless hash looked like an account number, and the failure seemed random.",
+  "steps": [
+    "List the patterns your scanner uses and check whether any of your own identifiers can match one by chance.",
+    "Pick a length the pattern can never match. A pattern that needs exactly 12 digits cannot match a 16-character run.",
+    "Keep reading the old length, so names already written still work.",
+    "Add a test with an all-digit hash, so the case does not depend on luck."
+  ],
+  "solution": "New names use a 16-character cut, and old 12-character names are still accepted when read.",
+  "verification": "The source reports the nightly failure from an all-digit cut and the change to 16 characters, with tests for both lengths.",
+  "limitations": "This avoids one pattern. A looser one, such as any long run of digits, could still match, so test identifiers against the scanner's real rules.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "privacy",
+    "testing"
+  ]
+}

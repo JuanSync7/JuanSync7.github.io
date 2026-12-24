@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-22",
+  "tag": "Performance",
+  "title": "Bake heavy art into an image pyramid, and keep the vector for print.",
+  "why": "Pen-and-wash art with live grain, blur and masks took 22 to 39 seconds to paint at 4x. Bake each piece once into 4x, 2x and 1x images within a size budget.",
+  "problem": "My site's library page is a wall of shelves drawn in pen and wash, with hatching and graphite pictures. As vector art with live filters for grain, blur and masks, one plate took 22 to 39 seconds to paint at 4x. That is far too slow for a page.",
+  "cause": "The look depends on filters the browser has to compute every time it paints. The drawing never changes between visits, so that work is repeated for nothing.",
+  "steps": [
+    "Bake each plate once into 4x, 2x and 1x images.",
+    "Make the 1x a Lanczos downsample of a larger one, so fine hatching averages into tone.",
+    "Set a size budget for each level, and have the page load 1x or 2x by screen resolution.",
+    "Keep the vector for print only."
+  ],
+  "solution": "Paint once, ship sized images, and keep the source where it is needed.",
+  "verification": "The source reports the pyramid built with a budget for each level, and the 4x paint time that led to it. The page's load time is not reported.",
+  "limitations": "A baked image cannot follow a colour change by itself, so it has to be baked again when its colours change. Live parts, like a flame, still have to be drawn on top.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "art",
+    "frontend"
+  ]
+}

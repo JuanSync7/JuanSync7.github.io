@@ -1,4 +1,5 @@
 import { anchor, anchors, plate } from '../../../figures/plates/registry';
+import { shelveOn } from './shelving';
 import type { BinderBox, Flame, Prop } from './types';
 
 /** The two baked figures the archive stands on. Where things are on them (the shelf boards, a
@@ -8,6 +9,7 @@ export const WALL = plate('library-wall');
 export const DESK = plate('library-desk');
 const [runFrom, runTo] = anchors(WALL, 'run');
 const [plaqueX, plaqueY, plaqueW, plaqueH] = anchors(WALL, 'plaque');
+const [boardX, boardY, boardW, boardH] = anchors(WALL, 'board');
 
 export const PLATE = {
   /** The bottom edge of each shelf, from the wall unit's top. */
@@ -16,6 +18,8 @@ export const PLATE = {
   runFrom,
   runTo,
   plaque: { left: plaqueX, top: plaqueY, width: plaqueW, height: plaqueH },
+  /** The directory board in the wall bay right of the shelf, from the wall unit's top-left. */
+  directory: { left: boardX, top: boardY, width: boardW, height: boardH },
   /** Where a thing on the desk rests, and the free spot on it, from the desk plate's top-left. */
   deskTop: anchor(DESK, 'rest'),
   deskSpot: anchor(DESK, 'spot'),
@@ -34,28 +38,9 @@ export const PLATE = {
   sheetInBinder: 86,
 } as const;
 
-const WIDTHS = [34, 38, 36, 40];
-const FILLS = ['a', 'b', 'a', 'c'] as const;
-const GAP = 2;
-
-/** Stands a shelf's binders left to right, top shelf first, the way a person files them. A
- *  shelf holds what fits; the archive never lets a binder hang past the run. */
-export function shelve(count: number): BinderBox[] {
-  const out: BinderBox[] = [];
-  let row = 0;
-  let x = PLATE.runFrom;
-  for (let i = 0; i < count; i++) {
-    const w = WIDTHS[(i * 3) % WIDTHS.length];
-    const h = 132 - ((i * 5) % 3) * 6;
-    if (x + w > PLATE.runTo) {
-      row += 1;
-      x = PLATE.runFrom;
-    }
-    if (row >= PLATE.rows.length) break;
-    out.push({ x, y: PLATE.rows[row] - h, w, h, fill: FILLS[i % FILLS.length] });
-    x += w + GAP;
-  }
-  return out;
+/** Stands a shelf's binders on this wall (shelving.ts). */
+export function shelve(pieces: readonly { title: string; slug: string }[]): BinderBox[] {
+  return shelveOn(pieces, { from: PLATE.runFrom, to: PLATE.runTo, rows: PLATE.rows });
 }
 
 /** The shelf fillers: baked figures that are plainly not binders. Each stands with its foot on a
@@ -145,6 +130,8 @@ export interface Metrics {
   band: number;
   deskW: number;
   viewMin: number;
+  /** How wide the fade into the page is at each side of the view. */
+  fade: number;
   sheetW: number;
   dur: { slide: number; lift: number; fly: number; plop: number; open: number; sheet: number };
 }
@@ -165,6 +152,7 @@ export function readMetrics(el: Element): Metrics {
     band: num(st, '--pp-lib-band-h'),
     deskW: DESK.size[0],
     viewMin: num(st, '--pp-lib-view-min'),
+    fade: num(st, '--pp-lib-fade-w'),
     sheetW: num(st, '--pp-lib-sheet-w'),
     dur: { slide: d('slide'), lift: d('lift'), fly: d('fly'), plop: d('plop'), open: d('open'), sheet: d('sheet') },
   };

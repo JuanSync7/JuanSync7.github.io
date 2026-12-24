@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "tag": "Frontend",
+  "title": "A tool that suggests must never overwrite what the person chose.",
+  "why": "In a palette tool, each pick re-suggested every unlocked colour, so picking an ink threw away the accent the reader had just chosen. Lock a colour the moment it is set by hand.",
+  "problem": "A palette tool lets a reader pick a ground, an ink and an accent, and suggests good partners for the rest. Each pick re-suggested every unlocked colour, as the brief asked. So a reader who picked an accent and then an ink lost the accent: the tool replaced it with a suggestion.",
+  "cause": "A colour was locked only when the reader pressed its lock. A colour the reader had just typed in still counted as unlocked, so the next suggestion treated it like any other free slot.",
+  "steps": [
+    "Lock a colour the moment the reader sets it by hand.",
+    "Show the lock on its card, and let one press free it.",
+    "Let suggestions fill only the slots the reader has not chosen.",
+    "Drive the page in a browser test: pick two colours in turn, then read the first one back."
+  ],
+  "solution": "A suggestion fills gaps. It never replaces a choice.",
+  "verification": "The source reports that a browser test driving the page caught the overwrite before any person did, and that the fix shipped with the tool.",
+  "limitations": "A reader who wants a fresh suggestion for a colour they set has to unlock it first. That is the trade.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "design",
+    "testing"
+  ]
+}

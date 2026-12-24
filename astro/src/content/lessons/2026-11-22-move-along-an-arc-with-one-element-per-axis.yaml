@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Frontend",
+  "title": "Move along an arc with one element per axis.",
+  "why": "Flying a binder to a desk by animating left and top repainted the page every frame. Three nested transforms, each with its own easing, give the curve and stay on the compositor.",
+  "problem": "On my site's library page, a picked binder flies from its shelf to a desk, turning as it goes. The prototype moved it by animating `left` and `top`, which makes the browser lay out and repaint on every frame.",
+  "cause": "Position properties change layout, so the main thread has to redo that work each frame. Moving to a single `transform` fixes that, but one transform with one easing moves every axis in step, which gives a straight line.",
+  "steps": [
+    "Wrap the binder in nested elements: one for the move across, one for the move down, one for the 3D turn.",
+    "Animate only `transform` on each, with its own easing. When across eases out and down eases in, for example, the combined path curves.",
+    "Read the durations from the same tokens the CSS uses, so script and styles cannot drift."
+  ],
+  "solution": "Let a separate easing per axis draw the arc, and keep every step a transform.",
+  "verification": "The source reports the site using three nested transforms with their own easings, and a timeline that reads its durations from the tokens. No frame timing for this motion is reported.",
+  "limitations": "Nesting adds elements. For a path that is not a simple arc, a motion path or keyframes may be clearer.",
+  "category": "frontend-and-design",
+  "tags": [
+    "css",
+    "performance",
+    "frontend"
+  ]
+}

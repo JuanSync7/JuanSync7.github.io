@@ -5,6 +5,8 @@ import { erlenmeyer, glass, jar } from './labware';
  *  and the left wall's x = 0, so everything stands in x > 0, z > 0. The bench top is at `TOP`. */
 
 export const ROOM = { w: 6.45, d: 3.0, h: 2.8, t: 0.12 };
+/** The box the lab's camera frames: the room and its walls. */
+export const LAB_FRAME = [-ROOM.t, -ROOM.t, -ROOM.t, ROOM.w, ROOM.h, ROOM.d] as const;
 export const TOP = 0.92;
 
 export function shell(k: Sketch): void {

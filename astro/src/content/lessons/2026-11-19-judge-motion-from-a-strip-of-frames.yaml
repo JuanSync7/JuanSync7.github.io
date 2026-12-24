@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-19",
+  "tag": "Frontend",
+  "title": "Judge an animation from a strip of frames, not its end frames.",
+  "why": "Screenshots of an animated safe at rest and fully open looked right while the swing between them was wrong. Capture frames through the whole motion, at least one per stage.",
+  "problem": "My site has an animated safe: a dial turns, bolts draw back, the door swings open. Still screenshots at rest and at the end passed. In motion, the hinges vanished for a frame, the door passed through them, and the inside 'suddenly appeared'.",
+  "cause": "Most motion bugs live between the end states. A draw order that flips at a fixed angle, a part placed inside another part's swept path, or an easing curve that finishes most of a 90-degree swing in a third of a second all leave both end frames correct.",
+  "steps": [
+    "Capture dense frames through the whole transition, at least one per stage.",
+    "Lay them side by side as a strip, and read it.",
+    "Drive staged motion from a steady clock that gives each stage its own share of time, so each stage is long enough to see."
+  ],
+  "solution": "The motion is what is under test, so look at the motion.",
+  "verification": "The source reports the swing, the hinges and the dial were judged right only after dense frame-by-frame captures through the whole transition.",
+  "limitations": "A strip is still a sample. A very fast event between captured frames can hide, and a person still has to read it.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "testing",
+    "design"
+  ]
+}

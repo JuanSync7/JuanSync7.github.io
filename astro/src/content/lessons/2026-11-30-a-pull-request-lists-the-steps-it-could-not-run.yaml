@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-30",
+  "tag": "Process",
+  "title": "A pull request should list the steps its author could not run.",
+  "why": "A change made where a step cannot run is not finished when its tests pass. Write the missing steps into the pull request, in order, and leave it open for the run that can do them.",
+  "problem": "Some changes need a step that only one machine can run, such as rebuilding an index that reads a private list, or publishing a card through a gate. A session working elsewhere can make the change and pass its tests, but it cannot finish the job. If the pull request is merged as it stands, those steps are simply forgotten.",
+  "cause": "The run that merges the pull request only knows what the pull request tells it. A green check says the change is sound. It does not say what is still owed.",
+  "steps": [
+    "When a step cannot run where you are, say so in the pull request description rather than skipping it quietly.",
+    "List each missing step in the order it must run, including which other pull request has to merge first.",
+    "Leave the pull request open. The run that can do the steps merges it.",
+    "If another site links to work that is still waiting, show it as waiting, not as a broken link."
+  ],
+  "solution": "The description carries the remaining work, and the merge waits for the run that can finish it.",
+  "verification": "The source is the owner's stated rule after a change made without access to the private list. A check is that every pull request whose session could not run a needed step names that step and stays open until it has run.",
+  "limitations": "This is a stated working rule. No count of forgotten steps before or after it is recorded. It fits a setup where one trusted run does the merging.",
+  "category": "work-and-delivery",
+  "tags": [
+    "delivery",
+    "process",
+    "git"
+  ]
+}

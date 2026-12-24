@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "tag": "Agents",
+  "title": "Place a skill by who needs it, not by what it holds.",
+  "why": "Sorting an agent's skills by whether they had their own scripts sorted nothing, since any skill can grow scripts. Nest a skill under the one agent that uses it, keep shared ones top-level, and show the agent only its umbrellas.",
+  "problem": "An agent had a growing list of skills, the written instruction sets a coding agent can load, and the worry was that it would see too many. The first test for which skills to nest under a broader one asked whether a skill had its own scripts or checks.",
+  "cause": "Any skill can grow its own scripts and checks, so that test sorted nothing. It described what a skill holds, not who uses it. And every skill, nested or not, still showed in the list the model reads at the start.",
+  "steps": [
+    "Ask who needs the skill. If only one agent's work uses it, nest it under that agent. If another agent, project or published package needs it, keep it top-level.",
+    "Give the agent a few umbrella skills that route to the nested ones by link.",
+    "Hide each nested skill from the model's list with Claude Code's `disable-model-invocation` flag, so it loads only when an umbrella sends the work there.",
+    "Leave folders where they are if scripts name them by path. Hiding needs only the flag."
+  ],
+  "solution": "Sort skills by their users, and show an agent only its umbrellas.",
+  "verification": "The source reports thirteen nested skills flagged and the agent listing three umbrellas, with its lint and rule checks passing. Whether the agent now loads detail at the right time was not measured.",
+  "limitations": "A skill another surface also uses stays visible. Hiding relies on the umbrellas' links staying current, and no check yet fails a nested skill that is still listed.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "maintainability"
+  ]
+}

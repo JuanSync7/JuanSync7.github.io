@@ -3,6 +3,7 @@ import { HEADER_LINKS } from '../../data/home';
 import { IDENTITY } from '../../data/site';
 import Monogram from '../ui/Monogram.astro';
 import PixelButton from '../ui/PixelButton.astro';
+import SiteSearch from './SiteSearch.astro';
 
 interface Props {
   /** The page this is, by its lower-case nav label ('library', 'lab', ...). */
@@ -24,16 +25,38 @@ const { current } = Astro.props;
 
     <nav id="pp-menu" class="links" aria-label="Primary">
       <ul>
-        {HEADER_LINKS.map((l) => (
-          <li>
-            <a href={l.href} aria-current={l.label.toLowerCase() === current ? 'page' : undefined}>{l.label}</a>
-          </li>
-        ))}
+        {HEADER_LINKS.map((l) => {
+          const slug = l.label.toLowerCase();
+          const isCurrent = slug === current;
+          return (
+            <li class:list={[l.menu && 'has-menu']} data-menu={l.menu ? slug : undefined}>
+              <a href={l.href} aria-current={isCurrent ? 'page' : undefined}>{l.label}</a>
+              {l.menu && (
+                <>
+                  <button class="chev" type="button" aria-expanded="false" aria-controls={`pp-sub-${slug}`} aria-label={`${l.label}: more pages`}>
+                    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+                  </button>
+                  <ul class="sub" id={`pp-sub-${slug}`}>
+                    {l.menu.map((m) => (
+                      <li>
+                        <a href={m.href}>
+                          <span class="sub-title">{m.label}</span>
+                          <span class="sub-note">{m.note}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </li>
+          );
+        })}
       </ul>
       <PixelButton class="cv cv-menu" href={IDENTITY.cvFile}>Download CV ↓</PixelButton>
     </nav>
 
     <div class="tools">
+      <SiteSearch />
       <button class="icon theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
       </button>
@@ -81,19 +104,68 @@ const { current } = Astro.props;
       nav.addEventListener('click', function (e) { if (e.target.closest('.links a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     }
-    // The bar draws its hairline once the page has scrolled under it.
-    function stuck() {
+    // A page with pages under it (Library) opens a panel below its label: on hover (CSS), on keyboard
+    // focus and on the chevron's click or tap. The label stays a link. Escape, a press outside and
+    // focus leaving close it. Document listeners are dropped before a swap so they never pile up.
+    function sub() {
       var nav = document.querySelector('.pp-nav');
-      if (!nav || nav.dataset.watch) return;
-      nav.dataset.watch = '1';
-      function on() { nav.toggleAttribute('data-stuck', window.scrollY > 4); }
-      on();
-      window.addEventListener('scroll', on, { passive: true });
+      if (!nav || nav.dataset.sub) return;
+      nav.dataset.sub = '1';
+      var items = nav.querySelectorAll('.has-menu');
+      var ac = new AbortController();
+      document.addEventListener('astro:before-swap', function () { ac.abort(); }, { once: true });
+      // The panel also opens on hover in CSS, so what the button reports is what is shown, not only data-open.
+      var wide = matchMedia('(hover: hover) and (min-width: 800px)');
+      function hovered(li) {
+        return wide.matches && li.matches(':hover') && !li.hasAttribute('data-dismissed');
+      }
+      function report(li) {
+        li.querySelector('.chev').setAttribute('aria-expanded', String(li.hasAttribute('data-open') || hovered(li)));
+      }
+      function set(li, open) {
+        li.toggleAttribute('data-open', open);
+        if (open) li.removeAttribute('data-dismissed');
+        report(li);
+      }
+      // A window made narrow, or a pointer that stops hovering, closes the hover panel with no pointer event.
+      wide.addEventListener('change', function () { items.forEach(report); }, { signal: ac.signal });
+      items.forEach(function (li) {
+        var chev = li.querySelector('.chev');
+        chev.addEventListener('click', function () {
+          var shown = li.hasAttribute('data-open') || hovered(li);
+          if (shown) li.setAttribute('data-dismissed', '');
+          set(li, !shown);
+        });
+        li.addEventListener('pointerenter', function () { report(li); });
+        li.addEventListener('focusin', function (e) {
+          if (e.target.matches(':focus-visible')) set(li, true);
+        });
+        li.addEventListener('focusout', function (e) {
+          if (!li.contains(e.relatedTarget)) set(li, false);
+        });
+        li.addEventListener('pointerleave', function () {
+          li.removeAttribute('data-dismissed');
+          li.querySelector('.chev').setAttribute('aria-expanded', String(li.hasAttribute('data-open')));
+        });
+      });
+      document.addEventListener('pointerdown', function (e) {
+        items.forEach(function (li) { if (!li.contains(e.target)) set(li, false); });
+      }, { signal: ac.signal });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        items.forEach(function (li) {
+          var had = li.hasAttribute('data-open') || li.matches(':hover');
+          if (!had) return;
+          if (li.contains(document.activeElement)) li.querySelector('.chev').focus();
+          li.setAttribute('data-dismissed', '');
+          set(li, false);
+        });
+      }, { signal: ac.signal });
     }
     apply();
     menu();
-    stuck();
-    document.addEventListener('astro:page-load', function () { apply(); menu(); stuck(); });
+    sub();
+    document.addEventListener('astro:page-load', function () { apply(); menu(); sub(); });
     document.addEventListener('astro:after-swap', function () {
       try {
         var t = localStorage.getItem('pp-theme');
@@ -105,19 +177,55 @@ const { current } = Astro.props;
 
 <style>
   /* The scrim runs the full width of the page (17 Nov 2026), so content scrolling under the bar
-     is covered edge to edge, the punched strip and margin line included. */
+     is covered edge to edge. The bar is the notepad's head (Juan, 6 Dec 2026): the scrim is cut
+     open over the punched strip and the margin line, so the page's own strip and line run up
+     through the bar to the top (one strip, its holes in line wherever the page has scrolled), and
+     an orange double rule like the margin line runs from the margin line to the right edge under
+     the bar. The scrim is its own layer so the cut leaves the menus and the search sheet whole. */
   .pp-nav {
     position: sticky;
     top: 0;
     z-index: var(--hf-z-nav);
-    background: var(--nt-scrim);
-    backdrop-filter: blur(var(--pp-nav-blur));
-    border-bottom: 1px solid transparent;
-    transition: border-color var(--pa-motion-duration) ease;
   }
 
-  .pp-nav[data-stuck] {
-    border-bottom-color: var(--pp-rule);
+  .pp-nav::before,
+  .pp-nav::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .pp-nav::before {
+    inset: 0;
+    z-index: -1;
+    background: var(--nt-scrim);
+    backdrop-filter: blur(var(--pp-nav-blur));
+    mask-image: var(--pp-mask-fill), var(--pp-mask-fill), var(--pp-mask-fill);
+    mask-position:
+      0 0,
+      calc(var(--pp-strip-x) + var(--pp-strip-w)) 0,
+      calc(var(--pp-margin-x) + var(--pp-margin-line-w)) 0;
+    mask-size:
+      max(0px, var(--pp-strip-x)) 100%,
+      max(0px, calc(var(--pp-margin-x) - var(--pp-strip-x) - var(--pp-strip-w))) 100%,
+      100% 100%;
+    mask-repeat: no-repeat;
+  }
+
+  .pp-nav::after {
+    left: calc(var(--pp-margin-x) + var(--pp-margin-line-w));
+    right: 0;
+    bottom: 0;
+    border-bottom: var(--pp-margin-line-w) double color-mix(in srgb, var(--pp-signal) var(--pp-margin-mix), transparent);
+  }
+
+  /* A room page has no strip or margin line: the scrim is whole and the rule runs edge to edge. */
+  :global(.pp-page[data-room]) .pp-nav::before {
+    mask: none;
+  }
+
+  :global(.pp-page[data-room]) .pp-nav::after {
+    left: 0;
   }
 
   /* One bar, three zones: who (left), where (centre), tools (right). */
@@ -172,20 +280,24 @@ const { current } = Astro.props;
     display: flex;
   }
 
-  ul {
-    display: flex;
-    align-items: stretch;
-    gap: var(--hf-space-1);
+  .links ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .links li {
+  .links > ul {
+    display: flex;
+    align-items: stretch;
+    gap: var(--hf-space-1);
+  }
+
+  .links > ul > li {
+    position: relative;
     display: flex;
   }
 
-  .links ul a {
+  .links > ul > li > a {
     position: relative;
     display: flex;
     align-items: center;
@@ -196,7 +308,7 @@ const { current } = Astro.props;
     transition: color var(--pa-motion-duration) ease;
   }
 
-  .links ul a::after {
+  .links > ul > li > a::after {
     content: '';
     position: absolute;
     left: var(--hf-space-3);
@@ -208,20 +320,148 @@ const { current } = Astro.props;
     transition: transform var(--pa-motion-duration) var(--pp-ease-rise);
   }
 
-  .links ul a:hover {
+  .links > ul > li > a:hover {
     color: var(--pp-ink-strong);
   }
 
-  .links ul a:hover::after {
+  .links > ul > li > a:hover::after {
     transform: scaleX(0.5);
   }
 
-  .links ul a[aria-current='page'] {
+  .links > ul > li > a[aria-current='page'] {
     color: var(--pp-ink-strong);
   }
 
-  .links ul a[aria-current='page']::after {
+  .links > ul > li > a[aria-current='page']::after {
     transform: scaleX(1);
+  }
+
+  /* A page with pages under it: the label stays a link and a chevron button opens the panel. The
+     chevron sits in the link's right padding, so the tab runs under both. */
+  .links > ul > li.has-menu > a {
+    padding-right: var(--pp-nav-chevron-w);
+  }
+
+  .links > ul > li.has-menu > a::after {
+    right: var(--hf-space-1);
+  }
+
+  .chev {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pp-nav-chevron-w);
+    padding: 0;
+    color: var(--pp-ink-muted);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    transition: color var(--pa-motion-duration) ease;
+  }
+
+  .chev svg {
+    width: var(--hf-space-3);
+    height: var(--hf-space-3);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform var(--pa-motion-duration) var(--pp-ease-rise);
+  }
+
+  .chev:hover,
+  .has-menu:hover > .chev,
+  .has-menu[data-open] > .chev {
+    color: var(--pp-ink-strong);
+  }
+
+  .has-menu[data-open] .chev svg {
+    transform: rotate(180deg);
+  }
+
+  /* The panel is the search sheet's paper: the page's ground, a hairline edge and the hard step
+     shadow. It is hidden by visibility, not removed, so it keeps its box and nothing in it can be
+     reached by Tab while it is shut. Only transform and opacity move. */
+  .sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: var(--hf-z-content);
+    width: var(--pp-nav-menu-w);
+    background: var(--pp-ground);
+    border: 1px solid var(--pp-outline);
+    border-radius: var(--pp-radius-md);
+    box-shadow: var(--pp-shadow-step) var(--pp-shadow-step) 0 var(--pp-outline);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--hf-space-2)));
+    transition:
+      opacity var(--pa-motion-duration) ease,
+      transform var(--pa-motion-duration) var(--pp-ease-rise),
+      visibility var(--pa-motion-duration) step-end;
+  }
+
+  .has-menu[data-open] > .sub {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--pa-motion-duration) ease,
+      transform var(--pa-motion-duration) var(--pp-ease-rise),
+      visibility var(--pa-motion-duration) step-start;
+  }
+
+  @media (hover: hover) and (min-width: 800px) {
+    .has-menu:not([data-dismissed]):hover > .sub {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity var(--pa-motion-duration) ease,
+        transform var(--pa-motion-duration) var(--pp-ease-rise),
+        visibility var(--pa-motion-duration) step-start;
+    }
+
+    .has-menu:not([data-dismissed]):hover > .chev svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  .sub li {
+    border-bottom: 1px solid var(--pp-rule);
+  }
+
+  .sub li:last-child {
+    border-bottom: 0;
+  }
+
+  .sub a {
+    display: grid;
+    gap: var(--hf-space-1);
+    padding: var(--hf-space-3) var(--hf-space-4);
+    color: var(--pp-ink-strong);
+    transition: background-color var(--pa-motion-duration) ease;
+  }
+
+  .sub a:hover,
+  .sub a:focus-visible {
+    background: var(--pp-face);
+  }
+
+  .sub-title {
+    font-size: var(--pp-fs-nav);
+    font-weight: var(--pp-w-nav);
+  }
+
+  .sub-note {
+    font-size: var(--pp-fs-caption);
+    line-height: var(--pp-lh-statement);
+    color: var(--pp-ink-muted);
   }
 
   /* The CV is the hero's pixel button at bar height. It is another component's element, so
@@ -230,13 +470,14 @@ const { current } = Astro.props;
     min-height: var(--pp-nav-icon);
     padding: var(--hf-space-2) var(--hf-space-4);
     font-size: var(--pp-fs-caption);
+    white-space: nowrap;
   }
 
   :global(.pp-nav .links .cv-menu) {
     display: none;
   }
 
-  /* Tools: theme and CV, one height. */
+  /* Tools: search, theme and CV, one height. */
   .tools {
     display: flex;
     align-items: center;
@@ -334,23 +575,34 @@ const { current } = Astro.props;
       display: none;
     }
 
-    .links ul a {
+    .links > ul > li > a {
       padding: 0 var(--hf-space-2);
     }
 
-    .links ul a::after {
+    .links > ul > li.has-menu > a {
+      padding-right: var(--pp-nav-chevron-w);
+    }
+
+    .links > ul > li > a::after {
       left: var(--hf-space-2);
       right: var(--hf-space-2);
+    }
+
+    .links > ul > li.has-menu > a::after {
+      right: var(--hf-space-1);
     }
   }
 
   /* On a phone the pages fold into a menu, as in an app: a list under the bar with the CV at
      its foot. The scrim is dropped so the margin line and punched strip run to the top. */
   @media (max-width: 799px) {
+    /* The bar scrolls away with the page on a phone: no scrim, but it still holds its rule. */
     .pp-nav {
-      position: static;
-      background: none;
-      backdrop-filter: none;
+      position: relative;
+    }
+
+    .pp-nav::before {
+      display: none;
     }
 
     .pp-nav-inner {
@@ -386,19 +638,50 @@ const { current } = Astro.props;
       display: flex;
     }
 
-    ul {
+    .links > ul {
       flex-direction: column;
       gap: 0;
     }
 
-    .links ul a {
+    .links > ul > li.has-menu {
+      flex-direction: column;
+    }
+
+    .links > ul > li > a {
       flex: 1;
       padding: var(--hf-space-3) 0;
       font-size: var(--pp-fs-lead);
       border-bottom: 1px solid var(--pp-rule);
     }
 
-    .links ul a::after {
+    .links > ul > li.has-menu > a {
+      flex: none;
+    }
+
+    /* The pages under Library are an indented group in the open menu, with no panel and no chevron. */
+    .chev {
+      display: none;
+    }
+
+    .links .sub {
+      position: static;
+      width: auto;
+      padding-left: var(--hf-space-4);
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .sub a {
+      padding: var(--hf-space-3) 0;
+    }
+
+    .links > ul > li > a::after {
       left: 0;
       right: auto;
       top: 0;
@@ -408,11 +691,11 @@ const { current } = Astro.props;
       transform: scaleY(0);
     }
 
-    .links ul a[aria-current='page'] {
+    .links > ul > li > a[aria-current='page'] {
       padding-left: var(--hf-space-4);
     }
 
-    .links ul a[aria-current='page']::after {
+    .links > ul > li > a[aria-current='page']::after {
       transform: scaleY(1);
     }
 
@@ -424,8 +707,15 @@ const { current } = Astro.props;
       font-size: var(--pp-fs-label);
     }
 
-    .links ul a:hover::after {
+    .links > ul > li > a:hover::after {
       transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sub,
+    .chev svg {
+      transition: none;
     }
   }
 

@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "tag": "Code",
+  "title": "Refuse a whole class of tricks, not each bypass as it turns up.",
+  "why": "A code check went through review round after review round, each finding one more dynamic way around it. Refusing every construct it cannot prove harmless let it land, at the cost of some false refusals.",
+  "problem": "A static check made sure a Python program ends by calling one shared exit helper with the shared table of exit codes. Each review round found another way around it: a rebound name, a star argument, a nested main guard, a name bound by a match pattern, then dynamic routes to a module or to code built at run time. Each fix closed one example.",
+  "cause": "A program can reach a value through many dynamic routes, such as `getattr` with a computed name, `globals()`, `exec` or an `importlib` import. A check that lists bypasses one at a time is always one example behind.",
+  "steps": [
+    "Decide what the check can prove from the syntax tree alone.",
+    "Refuse by default every reflective or dynamic construct it cannot prove harmless, named by kind, so a new bypass of a known kind needs no new rule.",
+    "Keep a short allowlist of plain facts, and add to it with a test when a harmless read is refused."
+  ],
+  "solution": "Fail closed by class, and pay for it with a small, tested allowlist.",
+  "verification": "The source records the review rounds, the switch to refusing by class, and the first cost the same day: a program that read the filesystem encoding was refused until that read joined the allowlist with a test. Two other refused programs wait on a decision.",
+  "limitations": "This is a conformance check on code an agent writes, not a sandbox against a hostile author. Some routes stay open, such as code in an imported module, and review covers those.",
+  "category": "software-engineering",
+  "tags": [
+    "code",
+    "lint",
+    "python"
+  ]
+}

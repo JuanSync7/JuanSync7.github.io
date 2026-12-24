@@ -84,6 +84,14 @@ implements." The direction is his; propose, don't impose.
 - Icons drawn in the night palette (HardwareIcon, SlideIcon) take the page's colours through the
   figure filter, like every figure. Only a download preview shows the exported colours (`exact`).
 
+**Pop-ups are sheets of the notepad** (1 Dec 2026, about the Meltdown rulebook)
+- "the 'how to play' pop up don't have the punch holes, add that to match the aesthetic and make
+  sure this is capture as a design system template." Anything that opens over a page is a PaperDialog:
+  the punched strip and the margin line down its left edge, as on every page. It is in the design
+  system with its blueprint (`paper-dialog`). A pop-up styled as a new surface is wrong.
+- A game's rulebook teaches with drawings first: "a step by step with drawings, making it easier to
+  understand with graphic rather than just words."
+
 **Lines you can see** (3 Oct 2026)
 - "I like to be able to see the lines and characters, or a low-poly drawing, so that it
   emulates a real diagram." Admired: shan-shui-inf; a low-poly line shader of city skylines

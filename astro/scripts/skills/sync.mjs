@@ -39,6 +39,7 @@ export const SKILLS = [
   { name: 'web-design-agent', agent: true },
   { name: 'slide-icons' },
   { name: 'lego' },
+  { name: 'hidden-line' },
 ];
 // A skill folder the site wrote itself, which only points at a playbook the vault lists; nothing is copied into it.
 export const POINTERS = [

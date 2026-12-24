@@ -1,0 +1,16 @@
+{
+  "name": "meltdown-rooms",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --var ALLOWED_ORIGINS:http://127.0.0.1:4321,http://localhost:4321",
+    "check": "tsc --noEmit",
+    "test": "node test/check.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5",
+    "typescript": "^5",
+    "wrangler": "^4"
+  }
+}

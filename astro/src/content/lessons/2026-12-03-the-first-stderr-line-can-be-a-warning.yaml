@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "tag": "Python",
+  "title": "Showing only the first stderr line can show a warning instead of the error.",
+  "why": "A wrapper reported the first line of a validator's stderr. On a newer Python that line was a deprecation warning, so a refused report said nothing about what was wrong.",
+  "problem": "A small tool sends a report and first runs a validator on it, showing the first line of the validator's error output when it refuses. On Python 3.13 a refused report showed only a DeprecationWarning about datetime.utcnow, and nothing about the real fault.",
+  "cause": "Python prints warnings to stderr, ahead of the program's own message. Python 3.12 deprecated datetime.utcnow, so on newer versions the first line became the warning. The wrapper assumed the first line was the reason.",
+  "steps": [
+    "Do not pick a line by position. Pick the line the tool marks as its own, for example the line that starts with its name.",
+    "Or run the child with -W ignore when only its own message matters.",
+    "Better still, remove the deprecated call, here by using datetime.now(timezone.utc).",
+    "Test the wrapper with a child that prints a warning before its message."
+  ],
+  "solution": "The real cause was found by running the validator directly, and the fix options were recorded.",
+  "verification": "The source reports the real cause, that evidence entries must be objects with a kind and a ref, was found by running the validator directly. The fixes are proposed, not yet applied.",
+  "limitations": "Some tools have no marked line. Then show the last few lines, or all of stderr, rather than one.",
+  "category": "software-engineering",
+  "tags": [
+    "error-handling",
+    "python",
+    "debugging"
+  ]
+}

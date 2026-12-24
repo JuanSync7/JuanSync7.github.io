@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "tag": "Python",
+  "title": "Flush before you exec, or the message you just printed is lost.",
+  "why": "A launcher printed a note saying which interpreter it fell back to, then replaced itself with that interpreter. On an older Python the note never appeared. Flush before any exec.",
+  "problem": "A small launcher picks a Python interpreter and replaces itself with it through exec, so a start that works adds nothing. When it has to fall back, it first prints one line to stderr. When the host's old python3 started the launcher, that line was missing.",
+  "cause": "An exec replaces the whole process image, and anything still in the process's output buffers goes with it, unwritten. Before Python 3.9, stderr is block-buffered when it is not a terminal, for example under a test runner or a pipe. The note sat in the buffer and the exec threw it away. In a terminal the line would show, so the fault appears only where nobody is watching.",
+  "steps": [
+    "Flush stdout and stderr just before every exec.",
+    "Test the message with output going to a pipe or a file, not a terminal.",
+    "If the program can run on old interpreters, test there too, since the buffering rules changed between versions."
+  ],
+  "solution": "The launcher flushes its fallback note before it execs, and a test checks that the note arrives.",
+  "verification": "The source reports the lost note on the old interpreter and a test that the note is flushed before the process is replaced.",
+  "limitations": "The same loss happens with os._exit. Flushing covers Python's own buffers, not those of a C library the program called.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "linux",
+    "observability"
+  ]
+}

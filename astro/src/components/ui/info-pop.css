@@ -1,0 +1,86 @@
+/* The "i" beside a word, and the bubble it opens (InfoPop.tsx). The bubble is laid on the page's
+   top and placed in window pixels by placePop, so all of it is in the window wherever the "i" is. */
+.info-pop {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.info-pop-i {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pp-pop-dot);
+  width: var(--pp-pop-i);
+  height: var(--pp-pop-i);
+  padding: 0;
+  border: 1px solid var(--pp-ink-muted);
+  border-radius: var(--hf-radius-pill);
+  background: none;
+  color: var(--pp-ink-muted);
+  cursor: help;
+}
+
+/* The "i" is drawn, not set: a letter sits on its font's baseline, low in the ring. */
+.info-pop-i::before,
+.info-pop-i::after {
+  content: '';
+  width: var(--pp-pop-dot);
+  background: currentColor;
+}
+
+.info-pop-i::before {
+  height: var(--pp-pop-dot);
+  border-radius: var(--hf-radius-pill);
+}
+
+.info-pop-i::after {
+  height: var(--pp-pop-stem);
+}
+
+.info-pop-i:hover,
+.info-pop-i:focus-visible,
+.info-pop-i[aria-expanded='true'] {
+  border-color: var(--pp-signal);
+  color: var(--pp-signal-text);
+}
+
+.info-pop-bubble {
+  position: fixed;
+  z-index: var(--hf-z-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  width: var(--pp-pop-w);
+  padding: var(--pp-pop-pad);
+  overflow-y: auto;
+  border: 1px solid var(--pp-rule);
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-ground);
+  box-shadow: var(--pp-shadow-step) var(--pp-shadow-step) 0 var(--pp-rule);
+  font-weight: normal;
+  text-align: left;
+  visibility: hidden;
+}
+
+.info-pop-bubble[data-placed] {
+  visibility: visible;
+}
+
+/* Shown open where it stands (the design system's specimen): under its "i", in the flow. */
+.info-pop[data-inline] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pp-pop-gap);
+}
+
+.info-pop[data-inline] .info-pop-bubble {
+  position: static;
+}
+
+.info-pop-text {
+  color: var(--pp-ink);
+  font-size: var(--pp-fs-small);
+  line-height: var(--nt-lh-body);
+}

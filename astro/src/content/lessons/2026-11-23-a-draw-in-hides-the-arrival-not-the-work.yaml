@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-23",
+  "tag": "Performance",
+  "title": "A draw-in animation hides the arrival, not the work.",
+  "why": "A drawing that draws itself in looks deliberate, but a pen moving over a page that is still computing only stalls more nicely. Move the work out of the browser first.",
+  "problem": "Line drawings on a site flickered in as the reader scrolled, and one page's hero took long tasks to build. The idea was to let each drawing draw itself in, so its arrival became part of its look.",
+  "cause": "The hero's 28,000 line pieces took about 360 ms to work out on the browser's main thread. A draw-in running then competes with that work, so the page still freezes. The animation can only reveal lines that already exist.",
+  "steps": [
+    "First do the work the drawing needs ahead of time: bake what never changes and queue the rest (an earlier lesson covers how). Here the build shipped the lines, about 100 KB gzipped, and drawings below the fold were built before the reader reached them.",
+    "Then add the draw-in: about 1.0 s for a hero, 0.6 s for a card. Under about 0.4 s it reads as a flicker.",
+    "End every draw-in inside the drawing's rest time, so a still frame and reduced motion show the whole drawing."
+  ],
+  "solution": "Bake, queue and build ahead first. The draw-in comes last.",
+  "verification": "The source reports long tasks on landing falling from 0.8 to 1.1 s to 0.27 to 0.52 s, and the page turn from 2.1 to 2.5 s to 1.3 to 1.5 s, on one machine with no GPU, so the numbers are relative only.",
+  "limitations": "Only work whose answer never changes can move to the build. A drawing made from a random seed still builds in the browser.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "frontend",
+    "design"
+  ]
+}

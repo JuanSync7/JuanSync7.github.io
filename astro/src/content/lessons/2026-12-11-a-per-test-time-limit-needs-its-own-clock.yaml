@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "tag": "Testing",
+  "title": "A per-test time limit needs its own clock and an exception tests cannot catch.",
+  "why": "A limit per test built on the process's alarm timer could be cancelled by any test that set its own alarm, and swallowed by any test that caught Exception. A watchdog thread with its own clock, raising a BaseException, cannot be.",
+  "problem": "A large test suite needed a limit per test, so a hang would fail that one test by name in minutes instead of stalling the whole run until the gate's overall limit killed it. A timeout plugin needed approval to install, so the limit went into the suite's own setup.",
+  "cause": "A process has one alarm timer. Timing out a test by arming that alarm is undone by any test that sets or cancels its own, and some tests here did. A timeout raised as an ordinary exception is also lost inside a test that catches Exception and carries on.",
+  "steps": [
+    "Keep the clock in a watchdog thread, not in the process's alarm.",
+    "When the budget for setup, call and teardown runs out, have the thread signal the main thread, but only while the limit's own handler is installed.",
+    "Raise an exception derived from BaseException, so a test's except Exception cannot hide it.",
+    "Fail the test in its report if the signal reached it, whatever the test did with the exception.",
+    "Kill and reap any processes the test started before the next test runs."
+  ],
+  "solution": "The suite now fails a test that outlives its limit by name and moves on to the next.",
+  "verification": "The source lists a test for each of these, including a caught timeout that still fails and a timed-out test whose children are reaped.",
+  "limitations": "The signal does not reach child processes, and a call it cannot interrupt is caught only by the gate's overall limit.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "python",
+    "error-handling"
+  ]
+}

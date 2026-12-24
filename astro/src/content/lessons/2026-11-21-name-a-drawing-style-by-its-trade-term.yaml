@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-21",
+  "tag": "Design",
+  "title": "Name a drawing style by its trade term, not where you copied it from.",
+  "why": "A line style was called 'hairline' after the repository it came from. The drawing trade's names, hidden-line and monoline, say what it is to anyone who knows the field.",
+  "problem": "My site's line drawings were called 'hairline' because the style was copied from a repository with that name. I was not sure the name was right. 'Hairline' says only that the lines are thin, so a fresh agent asked for it has to guess the rest.",
+  "cause": "A borrowed name says where a thing came from, not what it is. The drawing trade already has words for this look. A hidden-line drawing shows only the edges a viewer could see (CAD calls it 'hidden lines removed'). Monoline means one stroke width. The brightness levels are part of the style, not a second width.",
+  "steps": [
+    "When a style carries a borrowed or private name, look up what the trade calls it.",
+    "Write the request in those words, for example '3D isometric hidden-line drawing, monoline'.",
+    "Keep what the trade name does not cover, here the brightness levels, as explicit rules."
+  ],
+  "solution": "Use the established term, so the request is clear to anyone who knows the field.",
+  "verification": "The source records the choice of name and the reason for it. Whether every agent now gets the same result is not measured.",
+  "limitations": "A trade term can still be read loosely. Pair it with one example picture when the look really matters.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "agents"
+  ]
+}

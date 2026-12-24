@@ -59,7 +59,20 @@ The design-system page contains the live component specimens and starting recipe
    as a flame) are placed by its anchors. Re-bake with the kernel's command when a token it names changes.
 8. **Paper and night systems.** Every public page (home, writing, learn, trackers, vault, anatomy, lab indexes, design system) uses `PaperLayout.astro` (through `NightPage`, `NightNav`, `NightFooter`, which keep their night-era names): cream notepad by day, gunmetal notepad by night (same paper tear, punched strip and orange margin line), `--pp-*` tokens remapped onto the `--nt-*` ones on `<html class="paper">`. The figure bench (`/figures`) keeps `NightLayout.astro`, `styles/night.css` and the `--nt-*` tokens. Every public page's layout puts `<ViewTransitions />` in its head and `<PageTurn />` (`components/layout/PageTurn.astro`) in its body, so every page swap turns the whole page. Nothing else takes a `view-transition-name` during a swap (`styles/page-turn.css`). The turn moves only `transform` and `opacity` (`components/layout/page-curl.ts`), so it runs on the compositor and nothing on the main thread can stall it: never animate `clip-path`, a gradient, a filter or a size in it. The bench stays off the router, because the figure audit fails any console line and the router writes one under reduced motion. `npm run site:turn` checks every other built page for both, and runs after every build (`postbuild`). Figures take colour only through `figures/kit/ink.ts`, which reads the `night` mirror in `palette.ts`.
 
-9. **A figure never holds the page.** Figures build one at a time, the one nearest the middle of the window first, with a painted frame between builds (`hooks/figureQueue.ts`). Work whose answer never changes is done at the site's build, not in a visitor's browser: a hidden-line scene's geometry is baked by the drawing kernel's `bake` in `pages/baked/[scene].json.ts`, which also runs its clash and cable checks. Unlike a plate (rule 7), such a figure still draws live, and only its numbers are made ahead. The figure module exports `ready`, which the registry awaits before mounting, so the first frame draws the baked numbers (`drawBaked`). A big scene ships its lines only and the page merges its plates from the sketch (`kit/bakedplates.ts`, the lab hero). A heavy figure draws itself in when the reader reaches it, part by part, so its arrival is part of its look (`kit/drawin.ts`: a hero 1.0 s, a card 0.6 s with a 0.08 s stagger, every draw-in done inside `REST_T`, so a still is whole); a figure below the fold builds ahead of the reader (`ahead` with `client:idle`) so only the pen is left when it scrolls in. The draw-in hides the arrival, not the work: bake and queue first. The rules and budgets are the web design playbook's performance rules in the experience vault.
+9. **A figure never holds the page.** Figures build one at a time, the one nearest the middle of the window first, with a painted frame between builds (`hooks/figureQueue.ts`). Work whose answer never changes is done at the site's build, not in a visitor's browser: a hidden-line scene's geometry is baked by the drawing kernel's `bake` in `pages/baked/[scene].json.ts`, through `shipScene` (rule 10). Unlike a plate (rule 7), such a figure still draws live, and only its numbers are made ahead. The figure module exports `ready`, which the registry awaits before mounting, so the first frame draws the baked numbers (`drawBaked`). A big scene ships its lines only and the page merges its plates from the sketch (`kit/bakedplates.ts`, the lab hero). A heavy figure draws itself in when the reader reaches it, part by part, so its arrival is part of its look (`kit/drawin.ts`: a hero 1.0 s, a card 0.6 s with a 0.08 s stagger, every draw-in done inside `REST_T`, so a still is whole); a figure below the fold builds ahead of the reader (`ahead` with `client:idle`) so only the pen is left when it scrolls in. The draw-in hides the arrival, not the work: bake and queue first. The rules and budgets are the web design playbook's performance rules in the experience vault.
+
+10. **A hidden-line scene follows the hidden-line playbook** (`.claude/skills/hidden-line/SKILL.md`, the owner's request of 1 December 2026: every hidden line hidden, no clipping, proper build mechanics and checks for all of it). Every scene is registered in `HIDDEN` (`figures/kit/hiddenline.ts`); the build bakes each through `shipScene` (`kit/hiddenship.ts`), which removes every stretch of still line a still plate hides (`kit/hiddencull.ts`) and fails on a clash, a cable off its route, a part outside its frame at rest or in motion, a line that would show through a plate, or a sunk detail. `npm run hidden-line:check` and `hidden-line:selftest` are in `npm run check`. The pen itself is the drawing kernel's and is not edited here.
+
+## Links to a part of a page
+
+A link with `#name` lands on that part. `npm run site:anchors` (`scripts/site/anchor-check.mjs`, after
+every build) fails any link on the site whose `#name` no element on its page carries, and `site:anchors:selftest`
+is in `npm run check`. A link to something published elsewhere is built from the data that makes it, so it
+exists only when its target does: a playbook card through `playbookHref` (`src/data/playbooks.ts`).
+`components/layout/land-on-hash.ts`, carried by `PageTurn` on every public page, keeps the target at the top
+of the window while the page settles after a direct load or a page turn, until the reader scrolls. A step
+back or forward keeps the position the router restores. The rule is R-SHIP-15 in the experience vault's
+`Notes/Decks/Shipping the site.md`.
 
 ## Component blueprints
 
@@ -85,7 +98,8 @@ sources; every other file's counts only go down).
 
 1. **The rules live in the experience vault, not here.** Before writing or editing a post in `astro/src/content/blog/`, read from the `JuanSync7/experience-vault` repo: `Notes/Me/SOUL.md`, `Notes/Me/Knowledge/Writing voice.md`, then `Blog writing.md` (a post) or `Article writing.md` (a `/learn` explainer), and the deck `Notes/Decks/Writing posts and articles.md` (rules R-POST-*, R-ART-*). The worked examples are in `Notes/Examples/Writing/`. If the vault isn't reachable, say so before writing.
 2. **`npm run posts:check` holds the mechanical rules** for posts dated from `rulesFrom` in `scripts/posts/config.json`: a one-sentence hook as the excerpt, no table above the first heading, a real opening before it, 3 to 5 headings, no links to other posts before the ending, length and read time, ending on a paragraph. It runs inside `npm run check`; `npm run posts:selftest` proves each rule still catches a post that breaks it. Change `config.json` only with a reason in the commit message.
-3. **Done means the check passed and a fresh reader compared it.** Before merging a new post, a fresh agent reads it against the previous draft (or a plain alternative) blind, with shuffled labels, and says which reads better and why (R-POST-11).
+3. **Every post and article is covered by its own hidden-line scene** (Juan, 21 December 2026), the same drawing on the blog, the library and its own page. Compose it like a radar day's scene with the vault's `Playbooks/scene_compose` (pick 3 to 5 concepts from the piece, map each to a part of frontend-kit's `hidden-parts`, add a part there only when none fits, then `npm run hidden-parts:sync`): one file `src/figures/kit/pieces/<day>-<slug>.ts` and its line in `kit/pieces/list.ts`, named in the piece's front matter as `cover: scene-<day>-<slug>`. `npm run figures:check` fails any other cover; `npm run scene:probe -- <day>-<slug>` and `hidden-line:check` judge the scene.
+4. **Done means the check passed and a fresh reader compared it.** Before merging a new post, a fresh agent reads it against the previous draft (or a plain alternative) blind, with shuffled labels, and says which reads better and why (R-POST-11).
 
 ## The library
 
@@ -98,6 +112,14 @@ pieces (the shelf of explainers, the lesson log, the posts) and links to the lib
 index (`/library/`) lists every post and article. A piece is never read under `/blog/`. `src/pages/library/[slug].astro` picks `PostPage` or
 `ArticlePage` (`src/components/library/`) by kind. Only `/learn/art-gallery/`, a reference
 sheet, keeps an old address.
+
+A piece's title is set down its binder's spine by the spine kernel (`components/library/archive/spine.ts`,
+with the font's advance widths in `spine-metrics.json`, made by `npm run library:spines:metrics`): the
+binder is as thick as its title needs, one to three lines, and never cuts it. A title is at most 44
+characters and three spine lines (the writing deck's title rule says how to make it short and still carry the
+piece). `npm run library:spines` (every title fits; the kernel's numbers match the `--pp-lib-*` tokens; every
+shelf stands) and `library:spines:selftest` are in `npm run check`; `npx tsx scripts/library/spines.ts
+--url=<site>` proves in a browser that no title is cut at 1280 and 390.
 
 `src/data/library-legacy.json` is frozen: the addresses the site served before the library, each
 built as a forwarding page (`redirects` in `astro.config.mjs`), and the feed id each piece had,
@@ -130,7 +152,10 @@ it, a sync never does). Each sync records the hash
 of what it wrote in `astro/scripts/playbooks/copies.lock.json`; `npm run playbooks:copies:check`
 (in `npm run check`, so in CI) fails when a recorded copy was changed or removed here, or when a
 sync script that copies from the vault's `Playbooks/` does not ask the card and record.
-`playbooks:copies:selftest` proves each refusal. An original and a copy are plain files reached through no link (the vault itself may be named through one; nothing inside it may be), named in letters, digits, `.`, `_` and `-`:
+`playbooks:copies:selftest` proves each refusal. When a session cannot reach the vault and a playbook must
+change with the work, it changes the copies here, re-records them with `record`, and hands over a patch of the
+originals (with the notes, key decisions and lessons the change came from); the pull request names the sync
+`--check` to run once the patch lands. That is the only time a copy is edited here. An original and a copy are plain files reached through no link (the vault itself may be named through one; nothing inside it may be), named in letters, digits, `.`, `_` and `-`:
 a sync refuses anything else before it writes. The reading of sync scripts catches a guard that was forgotten,
 not one written round; a change to `copies.lock.json` is read in review, and only a sync's `--check`, run with
 the vault, compares a copy with its original. A new sync uses `mustReveal` and `record`
@@ -160,6 +185,19 @@ time, and refuses (never repairs) a field it does not know, markup, or an empty 
 `playbooks.json` by hand, and never give the page a field the vault's list does not carry.
 `playbooks:selftest` (in `npm run check`) proves each refusal. CI never reads the vault. The page's search
 filters on the words a card shows (`src/components/playbooks/match.ts`); `playbooks:search:selftest` holds it.
+
+## Repo radar
+
+The daily repo write-ups are owned by the experience vault, not here: its `_scripts/repo_radar.py` kernel,
+the pieces in `Site/Radar/` and the day ledgers in `Notes/Research/Repo radar/Days/` (procedure:
+`Notes/Protocols/Repo radar.md`). This repo only serves the view. `npm run radar:sync -- --vault <vault>`
+compares, `--write` writes `src/content/radar/<id>.md` (each day's main article, its search report and any
+further articles) and `src/data/radar/ledger.json`; never edit those by hand. Pages: `/radar/` (the commit
+timeline: one trunk, the search report as a branch that leaves and rejoins each day) and `/radar/<id>/`;
+the blog's `#radar` section shows the latest day. Links are built with `radarHref` (`src/data/radar.ts`).
+`radar:selftest` and `radar:check` are in `npm run check`; `radar:pages` runs after the build in CI, and
+`npm run radar:page -- --url=<served build>` is the browser check (figures only near the window, filters,
+settings, both sizes). Old `/trackers/releases/repo-radar/*` addresses forward (`src/data/radar-legacy.json`).
 
 ## Writing lessons
 
@@ -191,7 +229,7 @@ not a free-text category in one file. `npm run lessons:check` checks the whole c
 
 ## Doing the work
 
-- **Skills are reached through the web design agent.** `.claude/skills/web-design-agent/SKILL.md` lists three umbrellas (page design, figures and drawings, motion and performance), and the skills under them (`site-taste`, `design-system`, `blueprint`, `figure`, `drawing`, `lego`, the rooms, voxel, deepdive and baked-art skills) carry `disable-model-invocation: true`, so they are not in the skill list and are opened through an umbrella or by the paths named in these rules. `slide-icons` stays listed: slides use it too. The rule is R-AGT-70 and 71 in the experience vault's `Notes/Decks/Creating agents and playbooks.md`.
+- **Skills are reached through the web design agent.** `.claude/skills/web-design-agent/SKILL.md` lists three umbrellas (page design, figures and drawings, motion and performance), and the skills under them (`site-taste`, `design-system`, `blueprint`, `figure`, `drawing`, `hidden-line`, `lego`, the rooms, voxel, deepdive and baked-art skills) carry `disable-model-invocation: true`, so they are not in the skill list and are opened through an umbrella or by the paths named in these rules. `slide-icons` stays listed: slides use it too. The rule is R-AGT-70 and 71 in the experience vault's `Notes/Decks/Creating agents and playbooks.md`.
 - **Design pages to Juan's taste.** Before designing or changing a page, section, component or page motion, read the `site-taste` skill (`.claude/skills/site-taste/SKILL.md`): what he has said, what is built, what he rejected, and what is still open. Drawings use the `figure` skill.
 - Don't introduce abstractions for hypothetical futures. Three repetitions is the bar for extraction.
 - Don't write comments that restate the code. Comments are for *why*, not *what*.

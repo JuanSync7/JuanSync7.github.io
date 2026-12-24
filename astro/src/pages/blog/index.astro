@@ -8,6 +8,7 @@ import WritingHero from '../../components/writing/WritingHero.astro';
 import FeaturedBook from '../../components/writing/FeaturedBook.tsx';
 import LessonLog from '../../components/writing/LessonLog.tsx';
 import PostGrid from '../../components/writing/PostGrid.tsx';
+import RadarToday from '../../components/writing/RadarToday.astro';
 import Trackers from '../../components/writing/Trackers.astro';
 import Follow from '../../components/writing/Follow.astro';
 import type { Lesson } from '../../components/writing/types';
@@ -16,8 +17,9 @@ import { LEARN_COPY, learnEntries, learnShelf } from '../../data/learn';
 import { BLOG, LIBRARY } from '../../data/library';
 import { postCards } from '../../data/library-cards';
 
-// The blog features: the shelf of explainers, the lesson log and the posts. Everything written,
-// articles included, is listed in the library, which this page links to.
+// The blog features: the shelf of explainers, the lesson log, the posts and the newest day of the repo
+// radar. Everything written, articles included, is listed in the library, which this page links to; the
+// radar's write-ups are on their own page (/radar/).
 const posts = await postCards();
 
 const featured = learnShelf(await learnEntries());
@@ -52,6 +54,7 @@ const lessons: Lesson[] = (await getCollection('lessons'))
       <PostGrid client:visible posts={posts} labels={CATEGORY_LABEL} cta="Read" />
     </section>
 
+    <RadarToday />
     <Trackers />
     <Follow />
   </main>

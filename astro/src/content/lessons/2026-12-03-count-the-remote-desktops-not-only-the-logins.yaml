@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "tag": "Linux",
+  "title": "Count the remote desktops, not only the logins.",
+  "why": "A run budget kept a reserve for each person on a shared host, so it had to count them. The who command lists login sessions, and a remote desktop started by its own server may add none.",
+  "problem": "A tool that sets a heavy script's limits keeps a reserve of CPU and memory for each person on a shared host. It first counted people with the who command. On a host where people work through remote desktops, that count could read nobody while people worked.",
+  "cause": "The who command reads the login records. A VNC desktop started by its own server often writes no login entry, so its user never appears. A count of zero people then gives the script the cores and memory the budget would have kept for them.",
+  "steps": [
+    "Ask how people actually reach the host before trusting a count of them.",
+    "Count the distinct users who lists, plus the owners of remote-desktop processes, each user once.",
+    "If the sessions command fails, use a configured assumed count and say so, because unknown is not zero.",
+    "Keep the list of desktop programs in config, since hosts differ."
+  ],
+  "solution": "The budget now counts distinct login users plus remote-desktop owners.",
+  "verification": "The source names tests for distinct users and desktop owners, and for an unknown count falling back to the assumed number.",
+  "limitations": "A desktop program not on the configured list is still missed. The finding that who skips these sessions came from a design review for this host, not a survey of every desktop server.",
+  "category": "systems-and-operations",
+  "tags": [
+    "linux",
+    "resource-limits",
+    "ops"
+  ]
+}
