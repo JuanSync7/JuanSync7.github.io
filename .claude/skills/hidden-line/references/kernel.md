@@ -22,8 +22,9 @@ cull and the checks. Paths are from `astro/src/figures/`.
 
 | File | What it holds |
 |---|---|
-| `kit/hiddenview.ts` | `DIR` and `LOOK` (the one view), `RIGHT` and `UP`, `CAMERA` (distance, near, far) and `frameCamera(cam, frame, w, h, margin)` |
-| `kit/hiddenline.ts` | `HIDDEN`: every scene with its build, frame, figure, plates and device-pixel range, and a small scene's motion |
+| `kit/hiddenview.ts` | `DIR` and `LOOK` (the one view), `RIGHT` and `UP`, `CAMERA` (distance, near, far), `cameraAt(dist)` for a scene that declares its own distance, and `frameCamera(cam, frame, w, h, margin, dist?)` |
+| `kit/hiddenline.ts` | `HIDDEN`: every scene with its build, frame, figure, plates and device-pixel range, its camera `dist` when deeper than the room, and a small scene's motion |
+| `kit/cards/plantscene.ts` (`plantHidden`) | a scene made for a game: one `HiddenScene` per table setting; the game's bake (`kit/cards/plantbake.ts`) ships each through `shipScene` and draws the result as an SVG sheet (R-HL-13) |
 | `kit/hiddenscenes.ts` | the small scenes (`Small`: build, move, frame) the cards draw |
 | `kit/hiddenshared.ts` | the one shared renderer the cards draw with (`preloadSmall`, `paintSmall`) |
 | `kit/hiddendepth.ts` | the plates as a depth field: the nearest plate and its slope under any point on screen |
@@ -37,7 +38,7 @@ cull and the checks. Paths are from `astro/src/figures/`.
 
 | Command | What it proves |
 |---|---|
-| `npm run hidden-line:check` | every registered scene ships clean, and the build mechanics hold (in `npm run check`) |
+| `npm run hidden-line:check` | every registered scene ships clean, and the build mechanics hold, nothing in `src/figures` or `src/pages` baking outside `shipScene` included (in `npm run check`) |
 | `npm run hidden-line:selftest` | each check still catches its planted fault, and a sound scene passes (in `npm run check`) |
 | `npm run figures:clash:selftest`, `figures:cable:selftest` | the clash and cable checks, on their own fixtures |
 | `npm run figure -- <figure>` | the figure audit and its sheet in `figures-out/<figure>.png` |

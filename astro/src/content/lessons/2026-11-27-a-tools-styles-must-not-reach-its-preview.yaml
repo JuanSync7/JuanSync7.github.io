@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "tag": "CSS",
+  "title": "A tool's own styles must not reach the preview it hosts.",
+  "why": "A palette tool's own heading rule matched the headings of the sample site it previewed and hid them in dark mode. Scope the host's styles to its own panels.",
+  "problem": "A palette tool shows a sample website painted in the reader's colours. In dark mode, the sample's card and article headings vanished.",
+  "cause": "The tool had a heading rule for its own panels, written against its root class, a selector like `.tool h2`. The sample sat inside that root, so the rule matched its headings too. It had the same specificity as the sample's own rule and came later, so it won and painted the headings in the tool's ink, which did not show on the sample's dark ground. Reading the matched rules over the browser's DevTools protocol showed which one won.",
+  "steps": [
+    "When a style looks wrong, list the rules that match the element and see which one wins, rather than guessing.",
+    "Scope the host's own rules to its own panels, not to a root that also holds the preview.",
+    "Have the preview name its colours by role through its own custom properties, so nothing outside sets them by accident.",
+    "Check the preview in both themes."
+  ],
+  "solution": "Keep the host's styles inside the host's parts.",
+  "verification": "The source reports the headings visible again once the rules were scoped, and the built-site contrast check passing in both themes.",
+  "limitations": "Shadow DOM or an iframe isolates a preview more strongly. Scoping by selector works only while every host rule stays scoped.",
+  "category": "frontend-and-design",
+  "tags": [
+    "css",
+    "frontend",
+    "debugging"
+  ]
+}

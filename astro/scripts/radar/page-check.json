@@ -1,0 +1,21 @@
+{
+  "route": "/radar/",
+  "out": "radar-out",
+  "chromiumFallback": "/opt/pw-browsers/chromium",
+  "views": {
+    "desktop": { "width": 1280, "height": 800 },
+    "phone": { "width": 390, "height": 844 }
+  },
+  "themes": ["light", "dark"],
+  "mainCardsInFirstWindow": 5,
+  "fixtureParam": "radar-fixture",
+  "visitorHost": "radar-visitor.test",
+  "fixtureDays": 400,
+  "liveFigures": 16,
+  "scrollStepWindows": 2,
+  "scrollSteps": 600,
+  "stillMs": 1200,
+  "movingPairs": 6,
+  "stillTries": 9,
+  "waitMs": 20000
+}

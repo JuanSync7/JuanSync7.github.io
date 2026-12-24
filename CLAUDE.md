@@ -100,7 +100,8 @@ sources; every other file's counts only go down).
 
 1. **The rules live in the experience vault, not here.** Before writing or editing a post in `astro/src/content/blog/`, read from the `JuanSync7/experience-vault` repo: `Notes/Me/SOUL.md`, `Notes/Me/Knowledge/Writing voice.md`, then `Blog writing.md` (a post) or `Article writing.md` (a `/learn` explainer), and the deck `Notes/Decks/Writing posts and articles.md` (rules R-POST-*, R-ART-*). The worked examples are in `Notes/Examples/Writing/`. If the vault isn't reachable, say so before writing.
 2. **`npm run posts:check` holds the mechanical rules** for posts dated from `rulesFrom` in `scripts/posts/config.json`: a one-sentence hook as the excerpt, no table above the first heading, a real opening before it, 3 to 5 headings, no links to other posts before the ending, length and read time, ending on a paragraph. It runs inside `npm run check`; `npm run posts:selftest` proves each rule still catches a post that breaks it. Change `config.json` only with a reason in the commit message.
-3. **Done means the check passed and a fresh reader compared it.** Before merging a new post, a fresh agent reads it against the previous draft (or a plain alternative) blind, with shuffled labels, and says which reads better and why (R-POST-11).
+3. **Every post and article is covered by its own hidden-line scene** (Juan, 21 December 2026), the same drawing on the blog, the library and its own page. Compose it like a radar day's scene with the vault's `Playbooks/scene_compose` (pick 3 to 5 concepts from the piece, map each to a part of frontend-kit's `hidden-parts`, add a part there only when none fits, then `npm run hidden-parts:sync`): one file `src/figures/kit/pieces/<day>-<slug>.ts` and its line in `kit/pieces/list.ts`, named in the piece's front matter as `cover: scene-<day>-<slug>`. `npm run figures:check` fails any other cover; `npm run scene:probe -- <day>-<slug>` and `hidden-line:check` judge the scene.
+4. **Done means the check passed and a fresh reader compared it.** Before merging a new post, a fresh agent reads it against the previous draft (or a plain alternative) blind, with shuffled labels, and says which reads better and why (R-POST-11).
 
 ## The library
 
@@ -186,6 +187,19 @@ time, and refuses (never repairs) a field it does not know, markup, or an empty 
 `playbooks.json` by hand, and never give the page a field the vault's list does not carry.
 `playbooks:selftest` (in `npm run check`) proves each refusal. CI never reads the vault. The page's search
 filters on the words a card shows (`src/components/playbooks/match.ts`); `playbooks:search:selftest` holds it.
+
+## Repo radar
+
+The daily repo write-ups are owned by the experience vault, not here: its `_scripts/repo_radar.py` kernel,
+the pieces in `Site/Radar/` and the day ledgers in `Notes/Research/Repo radar/Days/` (procedure:
+`Notes/Protocols/Repo radar.md`). This repo only serves the view. `npm run radar:sync -- --vault <vault>`
+compares, `--write` writes `src/content/radar/<id>.md` (each day's main article, its search report and any
+further articles) and `src/data/radar/ledger.json`; never edit those by hand. Pages: `/radar/` (the commit
+timeline: one trunk, the search report as a branch that leaves and rejoins each day) and `/radar/<id>/`;
+the blog's `#radar` section shows the latest day. Links are built with `radarHref` (`src/data/radar.ts`).
+`radar:selftest` and `radar:check` are in `npm run check`; `radar:pages` runs after the build in CI, and
+`npm run radar:page -- --url=<served build>` is the browser check (figures only near the window, filters,
+settings, both sizes). Old `/trackers/releases/repo-radar/*` addresses forward (`src/data/radar-legacy.json`).
 
 ## Writing lessons
 

@@ -6,7 +6,8 @@ corner, the busiest detail and an opening.
 1. Does it read as this object at a glance, with the proportions and parts the brief's identity lists? Evidence: the
    whole render beside one reference photo.
 2. Is there one light? Is every lit face bare or nearly bare, and does every shaded face get tighter and darker
-   strokes the further it turns away? Evidence: name the lightest and the darkest face.
+   strokes the further it turns away? Where is the key, and does each face darken along its length away from it,
+   with its shadow falling away from it? Evidence: name the key's place, the lightest and the darkest face.
 3. Are the corners and edges right: cut corners carried down through every layer, bevels on the edges facing the
    viewer, nothing square where the rest is cut? Evidence: the corner crop.
 4. Does every small part sit on a surface? Name any screw, plate or contact that floats or overhangs an edge.

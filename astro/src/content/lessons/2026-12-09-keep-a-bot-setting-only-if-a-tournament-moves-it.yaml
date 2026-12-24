@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-09",
+  "tag": "Games",
+  "title": "Tune game bots with a tournament, and keep a setting only if it moves the result.",
+  "why": "Easy, Medium and Hard bots were tuned by seating one bot of each level against three Medium bots on the same deals. Over 3,000 rounds the levels came out clearly apart, and two ideas that sounded strong did nothing or hurt.",
+  "problem": "A browser card game needed Easy, Medium and Hard bots. A level picked by feel tends to feel wrong at the table, and it is hard to tell whether an idea such as counting cards makes a bot stronger.",
+  "cause": "Each level is a set of knobs, such as how much random error a bot adds and who it targets. Without a measurement every knob looks useful, and card games are noisy enough that a few games prove nothing.",
+  "steps": [
+    "Describe every level as one row of the same knobs, not as separate bots.",
+    "Seat one bot of the level under test against three Medium bots, on the same deals for every level, so the deals do not decide the result.",
+    "Play thousands of rounds and record the share that seat lost. A fair seat loses about one in four.",
+    "Change one knob at a time, and keep it only if the loss rate moves."
+  ],
+  "solution": "Easy now adds a wide random error to every move and passes a meltdown on only half the time. Hard judges a quiet move by what it changes and presses players low on lives.",
+  "verification": "The source reports, over 3,000 rounds, random play losing 75.7%, Easy 39.6%, Medium 25.0% and Hard 20.3%. Card counting made the bot worse, and keeping finishing cards did nothing.",
+  "limitations": "A bot that looks one move ahead topped out near 21%, so a clearly harder level needs lookahead. A loss rate says nothing about fun.",
+  "category": "software-engineering",
+  "tags": [
+    "games",
+    "measurement",
+    "testing"
+  ]
+}

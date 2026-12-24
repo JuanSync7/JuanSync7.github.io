@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-22",
+  "tag": "Performance",
+  "title": "An animation on the main thread stalls whenever the page is busy.",
+  "why": "A page turn that animated a clip shape and a gradient froze while the page it landed on built its figures. Rebuilt to move painted layers with transform and opacity only, it played through a 700 ms block.",
+  "problem": "My site turns the whole page on every page change. The turn lagged when it landed on pages that build heavy figures as they load. An earlier fix made the figures wait for the turn to end, which only moved the problem. The figures appeared later, and anything else on the main thread could still stall the turn.",
+  "cause": "The turn animated `clip-path` and a gradient, which the browser repaints on the main thread every frame. When the page is busy running script, the turn waits. Changes to `transform` and `opacity` on a layer can be played by the compositor on its own thread, with no repaint.",
+  "steps": [
+    "Paint each shape, gradient or shadow once, on its own layer.",
+    "Animate only `transform` and `opacity`. Here a cut along the fold is a layer turned to the fold's angle that clips what it holds, with the page inside turned back by the same amount.",
+    "Keep blurring filters off moving layers. A `box-shadow` painted with the layer replaced a `drop-shadow` filter."
+  ],
+  "solution": "Build anything that moves to run on the compositor from the start.",
+  "verification": "The source reports that with the main thread blocked for 700 ms mid-turn, the old turn showed 1 picture and the new one 4 to 7, and that one `drop-shadow` had been enough to pull it back. Screenshots at 25, 50 and 75% matched the old turn.",
+  "limitations": "The numbers came from a headless browser with no GPU, so they are relative.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "css",
+    "frontend"
+  ]
+}

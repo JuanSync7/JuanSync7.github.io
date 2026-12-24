@@ -114,8 +114,10 @@
   --pp-tracking-mark: 0.02em;
   --pp-tracking-label: 0.03em;
 
-  /* Page frame */
-  --pp-measure: 1440px;
+  /* Page frame. The page column fills the window up to --pp-measure, so a wide screen (a 27-inch at
+     2560) is used edge to edge and the extra width goes between the parts of a page, not to its
+     sides (Juan, 5 December 2026). Reading text keeps its own measure inside it. */
+  --pp-measure: 2560px;
   --pp-measure-min: 1040px;
   --pp-gutter-max: 120px;
   --pp-pad: var(--hf-space-6);
@@ -164,20 +166,36 @@
   --pp-doc-gap: 56px;
   /* The article's reading measure: 70 to 81 characters a line at the body size (Juan, 18 Nov). */
   --pp-doc-measure: 608px;
+  /* Running text anywhere else on a page: the same 70 to 81 characters, at the text's own size, so a
+     paragraph in a card or a section stays readable when a wide screen widens the column around it. */
+  --pp-text-measure: 60ch;
   /* The home hero's lead. */
   --pp-lead-w: 600px;
   /* Tracker pages: the version rail, the gap beside it, the widest the main panel goes. */
   --pp-tracker-rail-w: 188px;
   --pp-tracker-gap: 56px;
   --pp-tracker-main-w: 1200px;
+  /* Lab tools (the palette studio): the settings panel at the right of the preview. */
+  --pp-studio-side-w: clamp(300px, 26vw, 380px);
   /* Notepad furniture: the double margin line, where it and the punched strip sit from the page
      column's edge, and the strip's holes. */
   --pp-margin-line-w: 3px;
+  /* A solid mask layer: placed and sized by a component to keep part of itself (the nav keeps all
+     but the punched strip, so the page's strip shows through it). */
+  --pp-mask-fill: linear-gradient(currentColor, currentColor);
   /* A paper dialog (a sheet of the notepad over the page): its width, the most of the window's
      height it takes, and how dark the page behind it goes. */
   --pp-dialog-w: 680px;
   --pp-dialog-h: 88vh;
   --pp-dialog-veil: 55%;
+  /* The info pop-up (InfoPop.tsx): a drawn "i" and the bubble it opens, always whole in the window. */
+  --pp-pop-i: 18px;
+  --pp-pop-dot: 2px;
+  --pp-pop-stem: 6px;
+  --pp-pop-w: min(300px, 78vw);
+  --pp-pop-gap: var(--hf-space-2);
+  --pp-pop-edge: var(--hf-space-3);
+  --pp-pop-pad: var(--hf-space-3);
   --pp-margin-min: 10px;
   --pp-margin-inset: 28px;
   --pp-strip-inset: 78px;
@@ -205,6 +223,9 @@
   --pp-nav-mark-h: 34px;
   --pp-nav-tab: 2px;
   --pp-nav-icon: 36px;
+  /* The menu that opens under a nav entry (Library): its width and the chevron that opens it. */
+  --pp-nav-menu-w: 320px;
+  --pp-nav-chevron-w: 16px;
   --pp-fs-nav: 15px;
   --pp-fs-micro: 11px;
   --pp-w-nav: 600;
@@ -329,6 +350,46 @@
   --pp-lib-ease-turn: cubic-bezier(0.45, 0, 0.25, 1);
   --pp-lib-ease-open: cubic-bezier(0.45, 0, 0.2, 1);
   --pp-lib-ease-sheet: cubic-bezier(0.5, 0, 0.2, 1);
+
+  /* The repo radar (/radar/): a commit timeline of days beside a filter rail. The block starts at the
+     page column's left edge, clear of the punched strip and margin line, and runs to within
+     --pp-radar-bleed of the window's right edge, so it uses nearly the whole width up to --pp-radar-max. */
+  --pp-radar-max: 1560px;
+  --pp-radar-bleed: var(--hf-space-6);
+  --pp-radar-gap: var(--hf-space-8);
+  --pp-radar-hero-h: 280px;
+  /* Under 720px the hero's mountains leave the words: they become a band of this height below them, so
+     no part of the figure is drawn through the title (radar/RadarHero.astro repeats the width). */
+  --pp-radar-hero-band-h: 140px;
+  /* The rail: open, and minimised to a tab. From --pp-radar-wide it stands beside the list; under it,
+     it is a bar above the list (a media query cannot read a token, so radar.css and radar-rail.css
+     repeat this width, and the island reads it from here). */
+  --pp-radar-wide: 1200px;
+  --pp-radar-rail-w: 248px;
+  --pp-radar-tab-w: 44px;
+  /* The graph: the date beside the trunk, one lane per line (the trunk, then a lane for each branch),
+     the trunk's weight, a day's dot and a branch's smaller one, how far below the top of a day its dot
+     sits (on the card's first line), the radius a branch turns with and the step between two forks. */
+  --pp-radar-date-w: 60px;
+  --pp-radar-lane: 24px;
+  --pp-radar-trunk-w: 2px;
+  --pp-radar-dot: 12px;
+  --pp-radar-dot-branch: 8px;
+  --pp-radar-dot-y: 26px;
+  --pp-radar-turn: 10px;
+  --pp-radar-fork-step: 6px;
+  --pp-radar-line: var(--pp-outline);
+  /* A card: the figure slot is 264px wide because the hidden-line card scenes are checked from 260
+     device pixels across (HIDDEN in figures/kit/hiddenline.ts), so the drawing is never shown smaller.
+     The least height of a main card follows from it: three show whole in a 1280 by 800 window, never
+     more than five. The simple view has no figure, so no least height. A branch card (the search
+     report) is one compact row. */
+  --pp-radar-figure-w: 264px;
+  --pp-radar-figure-ratio: 1.3;
+  --pp-radar-card-h: 236px;
+  --pp-radar-branch-h: 44px;
+  /* The blog's radar section: the search panel beside the day's card. */
+  --pp-radar-aside-w: 300px;
 }
 
 :root[data-theme='light'] {

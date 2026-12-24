@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "tag": "Testing",
+  "title": "A room hosted in a phone tab ends when the tab goes to sleep.",
+  "why": "Three rooms opened on a phone looked broken, but the host's tab had been put to sleep while the link was shared. Test a host-run room straight after opening it, and say what such a room cannot promise.",
+  "problem": "In a browser game the host's own browser holds the room. Rooms opened on a phone failed when a guest tried them, which looked like the new room server was broken. A slow test made it worse, because the join ran 13 minutes after the room was made.",
+  "cause": "To send the link, the host switched to another app. Mobile browsers pause or drop pages that are not in front, so the tab that was the room stopped and the room was gone before anyone joined. The server was fine. A room opened and tested straight away worked first time.",
+  "steps": [
+    "Before blaming the server, check that the host was still there when the guest joined.",
+    "Join straight after opening the room, from another device, while the host stays in front.",
+    "Say in the game what a host-run room cannot promise. It ends with the host's tab, and a phone that leaves the tab drops it.",
+    "If rooms must survive this, move them to a server that holds the room while the host is away."
+  ],
+  "solution": "The limit is now written down in the rules for building these games. A server that holds a room for a few minutes is recorded as not built.",
+  "verification": "The source reports three such rooms failed, and a room tested straight after opening worked first time.",
+  "limitations": "How long a phone keeps a background tab alive differs by browser and battery setting. No timing was measured here.",
+  "category": "software-engineering",
+  "tags": [
+    "debugging",
+    "testing",
+    "frontend"
+  ]
+}

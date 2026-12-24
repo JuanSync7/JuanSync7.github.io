@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-21",
+  "tag": "Performance",
+  "title": "Many small 3D scenes can share one WebGL context.",
+  "why": "Six card scenes would have added six WebGL contexts to a page that already ran three. Draw them all in one hidden renderer and copy each picture to its card.",
+  "problem": "My site's home page already ran three 3D scenes, and six small cards were about to become 3D line drawings too. Drawn the usual way, each scene needs a WebGL context of its own.",
+  "cause": "Browsers cap the number of live WebGL contexts, at about sixteen in Chrome, which drops the oldest when a page asks for more. Each context also holds its own memory and GPU state. Small repeated scenes pay that cost for very little drawing.",
+  "steps": [
+    "Create one hidden WebGL renderer for the page.",
+    "Build each scene once and draw it there.",
+    "Copy the result onto the card's own 2D canvas.",
+    "Mark which canvases come from the renderer, so an audit can tell a real scene from its fallback, and show a plain fallback when WebGL is missing."
+  ],
+  "solution": "Keep one context however many small scenes there are, with each card holding only a 2D copy.",
+  "verification": "The source reports the six cards drawn through one shared renderer, with a frame of 6.6 ms on software WebGL once it dropped antialiasing and redrew at four frames a second there. Handing the picture over as an image bitmap was tried and rejected: it still waited for the GPU and is missing in older Safari.",
+  "limitations": "This suits small repeated scenes. A large or interactive scene may still be better in a context of its own.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "frontend",
+    "gpu"
+  ]
+}

@@ -53,6 +53,7 @@
 }
 
 .ld-kind {
+  max-inline-size: none;
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-label);
   font-weight: var(--pp-w-label);
@@ -62,6 +63,7 @@
 }
 
 .ld-count {
+  max-inline-size: none;
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-micro);
   color: var(--pp-ink-muted);

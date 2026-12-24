@@ -89,15 +89,22 @@ export function districtSketch(k: Sketch, plan: Plan): void {
       'faint',
     );
   city.parts.forEach((p, i) => {
-    k.object(objects[i] ?? p.kind, () =>
-      k.frame(frameOf(p), () => {
-        solid(k, p, p === mark ? 'hot' : 'edge');
-        facade(k, p, PROUD);
-      }),
+    // A building made of masses (the library's wings and range, an L of blocks, plant on a roof)
+    // is drawn as the one solid they make, so its blocks never show through (R-DRW-23). The
+    // ground is not: it is held by the terrain check (`kit/districtcheck.ts`).
+    const name = objects[i] ?? p.kind;
+    k.object(
+      name,
+      () =>
+        k.frame(frameOf(p), () => {
+          solid(k, p, p === mark ? 'hot' : 'edge');
+          facade(k, p, PROUD);
+        }),
+      { union: name !== 'board' },
     );
   });
   for (const pipe of city.pipes ?? []) k.line(pipe.map(v3), 'soft');
-  rides.forEach((r, i) => k.moving(`ride-${i}`, v3(r.start), () => vehicle(k, r.model)));
+  rides.forEach((r, i) => k.moving(`ride-${i}`, v3(r.start), () => vehicle(k, r.model), { union: true }));
   movers(k, plan);
 }
 

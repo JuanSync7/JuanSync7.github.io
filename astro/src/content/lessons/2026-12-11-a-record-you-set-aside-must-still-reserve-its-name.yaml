@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Data",
+  "title": "A record you set aside must still reserve its name.",
+  "why": "A registry left out some broken rows so the rest could still be built. Because the rows were simply dropped, their names looked free, and a new page could be written under a name that already existed.",
+  "problem": "A registry of pages was built before each import, and every new item was matched against it by name and alias. Some generated pages had a known clash among themselves, so the build set their rows aside and built the rest, instead of refusing everything.",
+  "cause": "Setting the rows aside removed them from the index the matcher read. An item named like one of those pages found no match, was treated as new, and could create a second page with the same name. The name check had two more gaps. It read only rows that resolve, and it ran only for some kinds of write, so a replacement page skipped it.",
+  "steps": [
+    "When a row is left out of the index, keep its names and aliases in a reserved list.",
+    "Treat an item whose name or alias is reserved as unsure, with a question that names the set-aside rows, never as new.",
+    "Run the same name check on every page a change writes, whatever route writes it.",
+    "Report what was set aside in every run."
+  ],
+  "solution": "Set-aside rows now reserve their names, and every page a plan writes is checked against them.",
+  "verification": "The source reports the three fixes with their tests: a reserved name makes an item unsure, a page whose name folds to one is refused, and replacement pages are checked too.",
+  "limitations": "Reserving names stops the clash spreading, but the set-aside rows are still broken and need their own fix.",
+  "category": "data-and-databases",
+  "tags": [
+    "data",
+    "validation",
+    "integrity"
+  ]
+}

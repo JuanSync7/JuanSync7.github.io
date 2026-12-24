@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-19",
+  "tag": "Design",
+  "title": "Before changing a global token, list everything that reads it.",
+  "why": "Removing one accent colour broke icon reviews pinned to hashes, generated diagrams, a poster and a hue copied by hand into an audit, each as its own CI failure. Find every consumer first and change them together.",
+  "problem": "I removed a teal accent so the site has one signal colour. The token change itself was small. Then the CI failures came one by one: about 50 slide-icon reviews pinned to proof hashes, diagram SVGs, a poster, a signal hue of 175 copied by hand into the figure audit, a test fixture the new colour now sat close to, and a file list in another proof.",
+  "cause": "A token has consumers that never read it through the stylesheet: generated files, recorded reviews keyed on output hashes, and constants someone copied. A search for the token's name finds none of them, so each one surfaced only when its own check failed.",
+  "steps": [
+    "Before the change, search for the token's name and for its value in every form it can take, such as a hex code, a hue number or an RGB triple.",
+    "List generated outputs, and recorded reviews that hash those outputs.",
+    "Change them in the same piece of work, regenerating rather than editing by hand.",
+    "Replace any copied constant with a read from the source."
+  ],
+  "solution": "A global change has a blast radius. Map it before you change the value.",
+  "verification": "The source reports the audit now reads the signal hue from the palette instead of a copied 175, and its hue tolerance went from 26 to 14 degrees with a red fixture still caught.",
+  "limitations": "Some consumers only show up in output, like a rendered poster. Those still need a check that renders them.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "maintainability",
+    "css"
+  ]
+}

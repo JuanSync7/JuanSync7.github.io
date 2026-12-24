@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-20",
+  "tag": "Git",
+  "title": "Split git's output only on NUL, or a commit message can forge a record.",
+  "why": "A check read many commits in one `git log` call and split the output on control bytes. A commit message can hold those bytes, so it could fake a record and hide a name. Read each commit on its own and split only on NUL.",
+  "problem": "Before a branch lands, a check reads each incoming commit's message, author and committer, looking for names on a confidential list. It ran one `git log` with a format that marked each record with byte 0x01 and each field with 0x02, then split the output on those bytes.",
+  "cause": "Git stores any byte in a commit message except NUL. A message that holds 0x01 starts a fake record, and the text after it is read as another commit's fields. A listed name placed there lands in the slot read as the commit id, which is never judged.",
+  "steps": [
+    "List commit ids with `git rev-list` over the range.",
+    "Read each commit on its own with `git log -1`, using NUL (`%x00`) between fields.",
+    "Split only on NUL, since git cannot store one in a message.",
+    "Add a test that commits a message holding the old separators and a listed name, and expects exactly one finding, against that commit."
+  ],
+  "solution": "Delimit untrusted fields with a byte the data cannot contain, or read them one at a time.",
+  "verification": "The source reports a test that commits such a message and checks the name is found once, against the right commit.",
+  "limitations": "Reading commits one by one costs a process per commit. For a large range, `git log -z` with NUL between fields keeps one process, as long as nothing is split on another byte.",
+  "category": "security-and-networking",
+  "tags": [
+    "git",
+    "security",
+    "validation"
+  ]
+}

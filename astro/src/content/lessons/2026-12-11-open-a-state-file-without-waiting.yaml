@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Linux",
+  "title": "Open a state file without waiting, and refuse anything that is not a regular file.",
+  "why": "A gate read a small record file to set its time limit. A named pipe at that path would make the open wait forever and hold the landing. Open without waiting, check for a regular file, and fall back to a safe default for anything odd.",
+  "problem": "A landing gate keeps a small JSON file of how long recent runs took and reads it at the start of each run. The reading code assumed the path was an ordinary file.",
+  "cause": "On Linux, opening a named pipe (a FIFO) for reading blocks until a writer opens the other end. A FIFO at the record's path would stop the gate on its first line, before any limit applied, and hold the landing lock. The file could hold other surprises too, such as nesting too deep to parse or a number too big for the wait call.",
+  "steps": [
+    "Open the file with the non-blocking flag, so an open on a pipe returns at once.",
+    "Check that the open handle is a regular file, and refuse anything else.",
+    "Treat every bad record the same way, whether unreadable, the wrong shape, too deeply nested, too large or beyond what the platform can wait. Fall back to the floor and say why.",
+    "Write records through a temporary file renamed into place."
+  ],
+  "solution": "The record is opened without waiting and refused unless it is a regular file. Every unusable record gives the floor, with a message.",
+  "verification": "The source reports a test with a FIFO at the record's path that gets the floor without blocking, and tests for the nested, oversized and out-of-range cases.",
+  "limitations": "This guards a file the process owns. A path others can write needs its own owner and permission checks.",
+  "category": "systems-and-operations",
+  "tags": [
+    "linux",
+    "error-handling",
+    "validation"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-07",
+  "tag": "Git",
+  "title": "A branch scan should judge what the branch publishes, not what main already did.",
+  "why": "A privacy scan of a branch kept flagging old file versions that main had already published and fixed. Skip only a version that main's history holds and its current tree no longer does.",
+  "problem": "Before a branch landed, a scanner read every file version in the commits the branch added, looking for personal names and secrets. Once a branch merged main in, it was refused on text nobody on the branch had written.",
+  "cause": "Merging main brings main's history into the branch's range. That history held old versions of files that had already been pushed, then flagged and fixed on main. The scanner saw them as new, and nothing on the branch could remove them.",
+  "steps": [
+    "Ask the remote where main is now, not a possibly stale local ref.",
+    "Skip a file finding only when that exact file version (git calls it a blob) is in the history of the remote's main and no path in main's current tree holds it.",
+    "Never skip when the branch's own tree still holds the blob, when the finding is in a commit message, or when only another branch holds it.",
+    "If the remote cannot be read, report that the scan did not run instead of passing it."
+  ],
+  "solution": "Judge only what the branch would newly publish. A version main already published and replaced is not the branch's to fix, but anything it still carries is.",
+  "verification": "The source reports the skip with these conditions and a follow-up that never skips a blob the branch still holds. A later review added a test for the remote-tree condition alone.",
+  "limitations": "The skip does not undo the earlier exposure, and a leaked secret still needs rotating. This only stops an old, fixed version from blocking unrelated work.",
+  "category": "security-and-networking",
+  "tags": [
+    "git",
+    "privacy",
+    "ci"
+  ]
+}

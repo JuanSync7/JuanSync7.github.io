@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28",
+  "tag": "Process",
+  "title": "Set how far to take a drawing before you start.",
+  "why": "A drawing took eight rounds with no level of detail set, so each round could add more and nothing said it was done. Set the level from the request first, and stop when it is met.",
+  "problem": "A graphics card drawing took eight rounds. No level of detail had been set, so each round could add more and there was no point at which it was done.",
+  "cause": "How long to keep drawing, shading and adding detail depends on what was asked. Without a level written down, the work either stops short or never stops.",
+  "steps": [
+    "Read the request and set a level: sketch, illustration or showcase.",
+    "Let the level fix the passes the drawing needs and how many rounds to plan.",
+    "Stop when the passes are done and the look is met. Ask before going past the planned rounds."
+  ],
+  "solution": "Decide what done means before starting.",
+  "verification": "The source reports a check that refuses a drawing brief with no level, and a drawing library that records which passes a drawing actually used. Whether this cuts the rounds is untested until the next drawing.",
+  "limitations": "A level is a starting agreement. If the request changes part way, reset the level openly.",
+  "category": "frontend-and-design",
+  "tags": [
+    "planning",
+    "art"
+  ]
+}

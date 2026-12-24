@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "tag": "Frontend",
+  "title": "A flicker is usually layout, so find what changes height between the press and the settled page.",
+  "why": "Pressing a setting made a game's waiting room flicker. The buttons were fine. A drawing above them was swapped for a one-line message for a few frames, so everything below it jumped up and back.",
+  "problem": "In a browser game's waiting room, pressing a button to change the number of seats made the whole page flicker. The first suspect was the button itself, its pressed state and its shadow.",
+  "cause": "The press started a redraw of a large drawing of the table. While the new one was being made, the drawing was replaced by a short \"Drawing the plant\" line. That line was much shorter than the drawing, so for a few frames everything under it moved up, then moved back when the drawing arrived. The eye reads that as a flicker.",
+  "steps": [
+    "Record the page's boxes every frame after a press, not only before and after.",
+    "Look for anything whose height changes and changes back.",
+    "Give anything drawn late a frame of one fixed shape.",
+    "Keep the last drawing up until the new one is ready, instead of a shorter loading line.",
+    "Keep a check that lets each box change once after a press, its own change, and never twice."
+  ],
+  "solution": "The drawing now sits in a fixed frame and keeps its last version up until the next arrives, so nothing below it moves.",
+  "verification": "The source reports a browser check that follows the boxes every frame after a press, with a self-test that plants a breakage in each part.",
+  "limitations": "Some flickers are paint, such as a late font or a theme swap. Checking layout first is a good default, not a rule.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "css",
+    "testing"
+  ]
+}

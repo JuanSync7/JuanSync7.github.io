@@ -63,9 +63,9 @@ export function learnShelf(entries: readonly CollectionEntry<'learn'>[]): Featur
   return entries
     .filter((e) => e.data.featured)
     .map((e) => {
-      const figure = e.data.shelfFigure ?? e.data.cover;
+      const figure = e.data.cover;
       if (!figure || !e.data.shelfNotes) {
-        throw new Error(`featured learn article "${e.slug}" needs a cover (or shelfFigure) and shelfNotes`);
+        throw new Error(`featured learn article "${e.slug}" needs a cover and shelfNotes`);
       }
       return {
         slug: e.slug,

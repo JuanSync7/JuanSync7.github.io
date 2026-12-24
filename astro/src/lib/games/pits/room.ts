@@ -1,7 +1,7 @@
 import { auditShoe, minDecks } from './deck';
 import { actFor } from './auto';
 import { choose, newGame, play, removePlayer } from './engine';
-import { yieldTo } from './react';
+import { land, yieldTo } from './react';
 import { cleanSettings, type Intent, type RoomView, type SeatView } from './protocol';
 import { DEFAULT_SETTINGS, LIMITS, type GameState, type Outcome, type Rng, type Settings } from './types';
 
@@ -9,6 +9,8 @@ export interface Seat {
   id: string;
   name: string;
   connected: boolean;
+  /** Played by the host's browser (see bots.ts). */
+  bot?: boolean;
   lost: number;
   won: number;
 }
@@ -105,6 +107,8 @@ export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome 
   if (!g || intent.t === 'hello' || intent.t === 'leave') return { ok: false, error: 'No round is being played.' };
   const result =
     intent.t === 'play' ? play(g, pid, intent.card, intent.pit, intent.ace, rng) : intent.t === 'yield' ? yieldTo(g, pid) : choose(g, pid, intent.victim, rng);
+  // With no clock to react to, there is nothing to wait for: taking it lands it.
+  if (result.ok && intent.t === 'yield' && g.settings.reactSeconds === 0) land(g, rng);
   if (result.ok) {
     const problems = auditShoe(g);
     if (problems.length) console.error('Meltdown: the shoe failed its audit', problems);
@@ -133,6 +137,7 @@ export function viewFor(room: Room, pid: string): RoomView {
       name: seat?.name ?? p.name,
       connected: seat?.connected ?? false,
       host: p.id === room.hostId,
+      bot: seat?.bot === true,
       lost: seat?.lost ?? 0,
       won: seat?.won ?? 0,
       playing: true,
@@ -144,7 +149,7 @@ export function viewFor(room: Room, pid: string): RoomView {
   });
   for (const seat of room.seats) {
     if (seats.some((s) => s.id === seat.id)) continue;
-    seats.push({ id: seat.id, name: seat.name, connected: seat.connected, host: seat.id === room.hostId, lost: seat.lost, won: seat.won, playing: false, lives: 0, out: false, handCount: 0, stats: { hits: 0, busts: 0, taken: 0 } });
+    seats.push({ id: seat.id, name: seat.name, connected: seat.connected, host: seat.id === room.hostId, bot: seat.bot === true, lost: seat.lost, won: seat.won, playing: false, lives: 0, out: false, handCount: 0, stats: { hits: 0, busts: 0, taken: 0 } });
   }
   return {
     code: room.code,
@@ -153,7 +158,8 @@ export function viewFor(room: Room, pid: string): RoomView {
     seats,
     round: room.round,
     table: g && {
-      pits: g.pits,
+      // Off, each core shows its total and only the card on top, as a real table would.
+      pits: g.settings.playByPlay ? g.pits : g.pits.map((p) => ({ ...p, cards: p.cards.slice(-1) })),
       hand: g.players.find((p) => p.id === pid)?.hand ?? [],
       deckCount: g.deck.length,
       discardCount: g.discard.length,
@@ -167,7 +173,9 @@ export function viewFor(room: Room, pid: string): RoomView {
       react: g.react && { ...g.react, yielded: g.react.yielded && g.react.victim === pid },
       loser: g.loser,
       winner: g.winner,
-      log: g.log,
+      // With the play-by-play off, a play is sent as who played on which core, not the card or the
+      // total it left, so nobody (or their browser) can read the cards back out of the log.
+      log: g.settings.playByPlay ? g.log : g.log.map((e) => (e.kind === 'play' ? { n: e.n, kind: e.kind, by: e.by, pit: e.pit } : e)),
     },
   };
 }

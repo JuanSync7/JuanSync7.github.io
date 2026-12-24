@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-20",
+  "tag": "Testing",
+  "title": "A race test must prove the race happened.",
+  "why": "A two-thread test forced an overlap with a barrier keyed on a `.tmp` suffix. When the temporary name changed, the barrier never fired and the test passed without testing anything. Assert that both threads reached the barrier.",
+  "problem": "To test a fix for a cache-write race, a test held each rename until both threads had written, so the overlap that caused the bug happened on every run. A later change gave the temporary files short names without the `.tmp` suffix. The test stayed green.",
+  "cause": "The barrier recognised a rename by its source name, ending in `.tmp`. With the new names no rename matched, so the threads ran one after the other and the race was never set up. Green now meant nothing, and nothing in the test said so.",
+  "steps": [
+    "Key the barrier on something the fix cannot change, here the destination path.",
+    "Assert at the end that both threads reached the barrier.",
+    "Plant the old bug back in a disposable copy and confirm the test fails again."
+  ],
+  "solution": "A test that sets up a condition should also check that the condition was set up.",
+  "verification": "The source reports that with the old fixed temporary name planted back in a container copy, both race tests fail again.",
+  "limitations": "This shows one overlap happened at one point. It does not search other interleavings, which needs a different kind of tool.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "debugging"
+  ]
+}

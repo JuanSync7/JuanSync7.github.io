@@ -14,6 +14,7 @@ rebuilt on the compositor on 22 November 2026 (site PR #130).
 | TRN-7 | During a swap only the transition's own layers keep a `view-transition-name`. | A post card's cover slid across on top while the page turned under it. | `page-turn.css` and the site's `site:turn` build check |
 | TRN-8 | Timing comes from a duration token (`--pp-dur-flip` for the turn), and the easing is the recipe's. Back plays the same transition in reverse with the pages swapped. | | `recipes/page-turn.md` |
 | TRN-9 | Under reduced motion no layer is named and the page swaps at once. | | The `prefers-reduced-motion` block in `page-turn.css` |
+| TRN-10 | A swap to an address with `#name` ends with the reader on that part (WEB-NAV-2). The router scrolls before the new page's scripts run, so anything they reveal above the target moves it: hold the target until the page settles or the reader moves, and leave a history step at the restored position. | `#pen_and_wash` landed at 232 px after a turn and at 80 px on a direct load, because the register's search box is revealed by its script. | The site's `land-on-hash.ts`, imported by `PageTurn.astro`. Measure the target's top after a direct load and after a routed click, with and without reduced motion |
 
 A recipe says which directions it supports. A new direction (a turn from the top, a slide up) is
 the same geometry turned by a quarter, a half or three quarters: write it into the recipe, then

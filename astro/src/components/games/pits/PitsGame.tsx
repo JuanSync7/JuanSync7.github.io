@@ -1,4 +1,5 @@
 import GameButton from '../GameButton';
+import { SOLO_CODE } from '../../../lib/games/pits/protocol';
 import Entry from './Entry';
 import Lobby from './Lobby';
 import PitsTable from './PitsTable';
@@ -34,9 +35,9 @@ export default function PitsGame() {
         <>
           <PitsTable view={view} table={view.table} session={session} host={state.host} notice={state.notice} />
           <div className="pits-actions pits-foot">
-            <span className="pits-tag">room {view.code}</span>
+            <span className="pits-tag">{view.code === SOLO_CODE ? 'practice table' : `room ${view.code}`}</span>
             <GameButton variant="outline" onClick={room.leave}>
-              {state.host ? 'Close the room' : 'Leave the table'}
+              {state.host && view.code !== SOLO_CODE ? 'Close the room' : 'Leave the table'}
             </GameButton>
           </div>
         </>

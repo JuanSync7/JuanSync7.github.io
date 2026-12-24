@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-19",
+  "tag": "Performance",
+  "title": "Keep a one-time cost out of a per-frame average.",
+  "why": "A 3D scene failed its frame budget in CI because a new warm-up frame, spent compiling shaders, was counted in the average. Record start-up cost apart, and never move the threshold to absorb it.",
+  "problem": "A browser check holds each 3D scene on my site to a frame-time budget, 14 ms for a desk scene. After a change added a warm-up frame, the scene failed the budget again on another branch. That frame, spent compiling shaders, took 300 to 400 ms.",
+  "cause": "The check averaged every frame it saw. One slow frame in a short run lifts the mean on its own. Over 60 frames of 10 ms, for example, one 350 ms frame adds almost 6 ms. No steady frame got slower, but the number no longer measured what it claimed, the cost of drawing a frame.",
+  "steps": [
+    "Decide what the number claims to measure. Here that is the steady cost per frame.",
+    "Leave warm-up frames out of that average, and record them as a separate start-up figure.",
+    "Do not raise the threshold to make room for the warm-up.",
+    "Check the scene again on the branch where it failed."
+  ],
+  "solution": "Split one-time and per-frame costs before comparing either with a budget.",
+  "verification": "The source reports the failure and the rule taken from it. It does not report the scene's result after the change.",
+  "limitations": "Start-up cost still matters to a visitor. Give it a budget of its own rather than hiding it.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "measurement",
+    "frontend"
+  ]
+}

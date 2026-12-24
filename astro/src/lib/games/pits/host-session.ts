@@ -1,9 +1,13 @@
+import { addBot, botMoment, moveBot } from './bots';
 import { secureRng } from './deck';
 import { parseIntent, type HostMessage, type Intent } from './protocol';
 import { act, expire, join, leave, setSettings, start, toLobby, viewFor, type Room } from './room';
 import { Store, type Session, type SessionState } from './session';
 import { saveRoom } from './storage';
 import type { HostLink, Link } from './transport';
+
+/** The shortest time a bot takes over a move, in milliseconds; the longest is twice it. */
+const BOT_PAUSE = 1100;
 
 /** The host's end: it holds the room, applies every move and sends each seat its own view. */
 export class HostSession implements Session {
@@ -12,6 +16,8 @@ export class HostSession implements Session {
   private timer: ReturnType<typeof setTimeout> | undefined;
   /** The moment of the game the clock is running on, so a view sent twice does not restart it. */
   private armed: string | null = null;
+  private botTimer: ReturnType<typeof setTimeout> | undefined;
+  private thinking: string | null = null;
 
   constructor(
     private readonly room: Room,
@@ -41,8 +47,23 @@ export class HostSession implements Session {
     }, seconds * 1000);
   }
 
+  /** A bot to act takes a moment over it, long enough to follow what it did. */
+  private think(): void {
+    const moment = botMoment(this.room);
+    if (moment === this.thinking) return;
+    clearTimeout(this.botTimer);
+    this.thinking = moment;
+    if (moment === null) return;
+    this.botTimer = setTimeout(() => {
+      this.thinking = null;
+      moveBot(this.room, secureRng);
+      this.publish();
+    }, BOT_PAUSE + secureRng(BOT_PAUSE));
+  }
+
   private publish(notice: string | null = null): void {
     this.clock();
+    this.think();
     for (const [pid, guest] of this.links) guest.send({ t: 'view', view: viewFor(this.room, pid) } satisfies HostMessage);
     saveRoom(this.room);
     this.store.set({ view: viewFor(this.room, this.room.hostId), notice });
@@ -118,6 +139,11 @@ export class HostSession implements Session {
     this.publish(result.ok ? null : result.error);
   }
 
+  addBot(): void {
+    if (this.room.game === null) addBot(this.room);
+    this.publish();
+  }
+
   toLobby(): void {
     toLobby(this.room);
     this.publish();
@@ -136,6 +162,7 @@ export class HostSession implements Session {
   leave(): void {
     for (const guest of this.links.values()) guest.send({ t: 'reject', reason: 'The host closed the room.' } satisfies HostMessage);
     clearTimeout(this.timer);
+    clearTimeout(this.botTimer);
     saveRoom(null);
     setTimeout(() => this.link.close(), 300);
     this.store.set({ status: 'closed', view: null });
@@ -143,6 +170,7 @@ export class HostSession implements Session {
 
   dispose(): void {
     clearTimeout(this.timer);
+    clearTimeout(this.botTimer);
     this.link.close();
   }
 }

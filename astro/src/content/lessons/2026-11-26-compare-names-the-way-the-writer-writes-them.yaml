@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-26",
+  "tag": "Debugging",
+  "title": "Compare names the way the file writer will write them.",
+  "why": "A step merged topic names that differed only by case, but the page writer also replaced characters, so two topics still became one file and the build stopped every night. Build the comparison key with the writer's own transform.",
+  "problem": "A nightly build wrote one page per topic, after a step that merged topics whose names differed only by case. Then two topics, one spelled with a slash and one with a dash, became one page file. The build stopped on a name collision every night until the fix, and nothing was published.",
+  "cause": "The merge compared names lower-cased, but the page writer did more. It replaced characters such as `/` with `-`, and it lower-cased the whole path, suffix included. Review found two more gaps. Unicode lower-casing depends on context: a capital sigma becomes a final sigma only at the end of a word, so the bare name and the name with `.md` after it can fold differently. And comparing names after the length cut would wrongly merge two long, different topics.",
+  "steps": [
+    "Build the comparison key with the writer's own transform: the same character replacements, on the same full path, lower-cased the same way.",
+    "Leave out steps that throw information away, such as a length cut, and let a clash there stay a loud error.",
+    "Test a case-only pair, a pair that differs only by a replaced character, and two long names that share only their first cut."
+  ],
+  "solution": "A uniqueness check is only as good as the match between its key and the real file name.",
+  "verification": "The source names tests for each pair and reports both review findings fixed.",
+  "limitations": "The key has to follow the writer when the writer changes. Calling one shared function is safer than keeping two in step.",
+  "category": "software-engineering",
+  "tags": [
+    "unicode",
+    "validation",
+    "debugging"
+  ]
+}

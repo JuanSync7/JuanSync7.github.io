@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-16",
+  "tag": "Testing",
+  "title": "A time limit below the job's own run time refuses every run.",
+  "why": "A merge gate killed a green test suite at 30 minutes because the suite took about 26 and ran slower on a busy host. Size a time limit from measured runs, with room to grow.",
+  "problem": "Each landing ran the full test suite under an 1800-second limit, there to kill a gate that hangs. The suite took 1523 s, then 1548 s, then 1579 s as tests were added. The gate runs at the lowest scheduling priority, beside other work, and one landing was killed at 1800 s with the suite still running. Every queued change sat on the same edge.",
+  "cause": "The limit was set once, and the suite kept growing. A limit is meant to catch a hang, but this one was catching normal runs, so it refused changes for a reason that had nothing to do with them.",
+  "steps": [
+    "Measure the job's run time where the gate runs it, at the same priority and load.",
+    "Set the limit well above that, with room for the suite to grow. Here it went to 3000 s.",
+    "Keep the test that a hung job is still killed and cleaned up under the new limit."
+  ],
+  "solution": "A limit is for hangs. Put it well above a normal run, and move it as the suite grows.",
+  "verification": "The source reports the limit is enforced by the same code and test as before, which runs a gate past a small limit and sees it killed. Only the configured value changed.",
+  "limitations": "A higher limit means a real hang holds the queue longer, 50 minutes instead of 30 here. The suite later outgrew 3000 s as well, so a fixed limit only buys time. A later fix derived it from the last green run.",
+  "category": "software-engineering",
+  "tags": [
+    "ci",
+    "testing",
+    "resource-limits"
+  ]
+}

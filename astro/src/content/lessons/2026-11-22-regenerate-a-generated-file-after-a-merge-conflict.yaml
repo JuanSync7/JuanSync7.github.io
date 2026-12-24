@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-22",
+  "tag": "Git",
+  "title": "Resolve a conflict in a generated file by generating it again.",
+  "why": "A merge conflicted in ten generated drawing sheets. Picking one side would keep a sheet drawn from one branch's code alone. Redraw them from the merged code.",
+  "problem": "Two branches both changed a site's pages, and each had redrawn the stored blueprint sheets that are generated from the page code. Merging main into one branch conflicted in ten of those sheets, and in a build script where each side had added a check.",
+  "cause": "A generated file is a function of its inputs. After a merge, its input is the merged code, which neither side has seen. Taking 'ours' or 'theirs' keeps a sheet drawn from one branch alone, so it is quietly wrong for the result.",
+  "steps": [
+    "Resolve hand-written files by meaning. Here the build script kept both sides' checks.",
+    "For generated files, take either side to clear the conflict, then run the generator on the merged tree.",
+    "Read the regenerated output, and commit it as part of the merge."
+  ],
+  "solution": "Never pick a side in a generated file. Generate it again.",
+  "verification": "The source reports the ten sheets redrawn from the merged code with the generator and read, rather than picked by side.",
+  "limitations": "This needs the generator to run on the merge result. If it is slow or needs a live service, mark the files so git does not merge their text, and regenerate in CI.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "build"
+  ]
+}

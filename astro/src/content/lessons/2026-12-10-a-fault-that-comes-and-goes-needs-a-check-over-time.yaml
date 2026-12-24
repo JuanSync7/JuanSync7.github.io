@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "tag": "Testing",
+  "title": "A visual fault that comes and goes needs a check that samples time.",
+  "why": "A line sometimes ran into the words of an animated rule drawing. Pausing every drawing at seven points of its loop and checking each word's box for ink found 31 places, among them the line that came and went, which a check of one still frame would have passed.",
+  "problem": "A browser game explains its rules with small looping drawings in which cards slide in and a reactor blows. Sometimes a line or moving card crossed a word. It came and went, so a screenshot rarely showed it.",
+  "cause": "The fault exists only at some moments of the loop. A check that looks at one frame, usually the first or the resting one, sees a clean drawing. The overlap lived between the frames anyone tested, so a check must sample the loop as a strip of frames does.",
+  "steps": [
+    "Pause each animated drawing at several fixed points through its loop. Seven worked here.",
+    "At each point, hide the words and look for ink inside each word's box, and for anything cut at the frame's edge.",
+    "Mark text that is meant to sit on a mark, such as a card's printed rank, so it is not counted.",
+    "Fix each place the check finds, and keep it with a self-test that plants one breakage and expects it to fail."
+  ],
+  "solution": "Names moved above an incoming card, labels moved below the ground line and a blast moved in from the edge. The sampled check now holds them.",
+  "verification": "The source reports 31 places found and fixed, and a self-test that plants a fault in each part of the check.",
+  "limitations": "Fixed samples can miss a fault shorter than the gap between them. Use more points for fast motion, or sample where the animation changes.",
+  "category": "frontend-and-design",
+  "tags": [
+    "testing",
+    "frontend",
+    "design"
+  ]
+}

@@ -15,9 +15,11 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
-import { edgeModel, viewEdges } from './edges';
 import { hexOf } from './host';
 import { posOf, type Fill, type Lines, type Part, type Sketch, type Tier, type V3 } from './monoline';
+import { linesOf } from './views';
+
+export { linesOf, unionIssues } from './views';
 
 /** Draws a `monoline.ts` sketch: plates merged per fill, lines merged per brightness, each
  *  moving set as its own group. Lines are the drawing kernel's fat lines, one CSS pixel wide at
@@ -91,14 +93,7 @@ export interface Baked {
 }
 
 function layerOf(parts: Part[], extra: Lines[], look: Vector3): Layer {
-  const lines: Record<Tier, number[]> = { edge: [], soft: [], faint: [], hot: [] };
-  for (const p of parts) {
-    const plain = new BufferGeometry().setAttribute('position', posOf(p.geo));
-    if (p.geo.index) plain.setIndex(p.geo.index);
-    for (const v of viewEdges(edgeModel(plain), look)) lines[p.tier].push(v);
-    plain.dispose();
-  }
-  for (const e of extra) for (const v of e.pts) lines[e.tier].push(v);
+  const lines = linesOf(parts, look, extra);
   const out: Layer = { fill: {}, line: {} };
   for (const fill of ['ground', 'signal'] as const) {
     const geos = parts

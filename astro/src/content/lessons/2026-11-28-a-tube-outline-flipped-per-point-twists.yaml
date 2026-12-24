@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-28",
+  "tag": "Rendering",
+  "title": "A tube outline flipped per point twists at every bend.",
+  "why": "Heat pipes in a drawing twisted halfway round each bend because the outline's side was chosen per point to pick the shading. Build the outline from one side, and choose the shaded side separately.",
+  "problem": "Heat pipes in a line drawing were drawn as tubes: a centre line offset to both sides to make an outline, with one side shaded. The outline twisted halfway round every bend.",
+  "cause": "The code chose which offset side to treat as the first one at each point, based on which side should be shaded. Around a bend that choice flipped, so the outline swapped sides mid-curve and crossed itself. A later fix kinked it again: a point repeated where a bend met a straight run made a segment of zero length, which has no direction, so the offset there went wrong.",
+  "steps": [
+    "Build the outline from one consistent side all the way along the centre line.",
+    "Choose the shaded side as a separate step.",
+    "Drop repeated points before offsetting.",
+    "Check that no outline crosses itself."
+  ],
+  "solution": "Keep geometry and shading as separate steps.",
+  "verification": "The source reports the check failing the pipes at the joins before repeated points were dropped, and passing after.",
+  "limitations": "A path that doubles back tightly can still make its own offset cross. That needs a thinner tube or a rounder bend.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "debugging"
+  ]
+}

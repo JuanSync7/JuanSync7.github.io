@@ -46,7 +46,7 @@ export function binPlates(tris: Float32Array): Map<string, number[][]> {
 }
 
 /** Whether a solid stands between the viewer and a point. */
-function hidden(bins: Map<string, number[][]>, x: number, y: number, depth: number): boolean {
+export function hidden(bins: Map<string, number[][]>, x: number, y: number, depth: number): boolean {
   for (const t of bins.get(`${Math.floor(x / CELL)},${Math.floor(y / CELL)}`) ?? []) {
     const [ax, ay, ad, bx, by, bd, cx, cy, cd] = t as [
       number,

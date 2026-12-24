@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-28",
+  "tag": "Git",
+  "title": "When the base moves under an open pull request, merge it in and keep both sides.",
+  "why": "A ready pull request went into conflict while it waited, but every conflict was an addition on both sides. Merge the base in, keep both sides, regenerate generated files, and wait for CI on the merge commit.",
+  "problem": "A pull request was ready, but while it waited the main branch merged two other features and the request went into conflict. The conflicts were additions on both sides: two self-tests added to the same check script, two notes on the same page, and the usage counts in a generated index.",
+  "cause": "Both branches appended to the same short lists, so git could not tell which addition came first. Neither side was wrong. The generated index conflicted because it is written from the tree, which both sides had changed.",
+  "steps": [
+    "Merge main into the branch rather than rebasing it, so nothing has to be force-pushed.",
+    "Keep both sides of each additive conflict.",
+    "Regenerate generated files (an earlier lesson covers why).",
+    "Reinstall dependencies and rerun the whole gate.",
+    "Wait for CI to pass on the merge commit before merging the request."
+  ],
+  "solution": "Additive conflicts keep both sides, generated files are rebuilt, and the new head is tested.",
+  "verification": "The source reports the request landing with no rework and no force push, after CI passed on the merge commit.",
+  "limitations": "This is for additions. When both sides change the same line to different values, someone has to decide.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "ci",
+    "delivery"
+  ]
+}

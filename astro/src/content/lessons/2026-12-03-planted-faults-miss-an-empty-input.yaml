@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "tag": "Testing",
+  "title": "Planted faults never test an input with nothing to judge.",
+  "why": "A layout check caught all 24 faults planted in it and still passed a layout with no box. Every planted fault broke the check on a layout that had boxes and lines. None asked what it does with nothing to judge, so put the empty input in the check's own tests.",
+  "problem": "A check scores flow-chart layouts against drawing rules, such as lines too short, lines through boxes and crossings. It had a full set of tests, and 24 planted faults were each caught. It still passed a layout with no box in it.",
+  "cause": "Every finding the check can report is about a box or a line. An empty layout has neither, so it produces no finding, and no findings read as a pass. The tests only ever gave it something to judge.",
+  "steps": [
+    "For each check, write three cases: a good input, a bad input and an empty one.",
+    "Decide what empty means. Usually the check cannot judge, which is not the same as passing.",
+    "Give that its own exit code, here 3 for cannot judge, apart from 0 for pass and 1 for findings.",
+    "Keep the empty case in the check's own tests."
+  ],
+  "solution": "A layout with no box now stops the check with the cannot-judge code.",
+  "verification": "The source reports the empty case found the fault on its first run, and a test now holds it.",
+  "limitations": "An older lesson, that a pass over zero items is a failure, says what an empty pass means. This one is about why planted faults did not find it. A layout with boxes and no lines may hide the same gap for the line rules.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "validation"
+  ]
+}

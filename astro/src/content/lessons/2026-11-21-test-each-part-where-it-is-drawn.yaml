@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "tag": "Testing",
+  "title": "Test each part where it is drawn, not where it was built.",
+  "why": "A clash check reported moving parts hitting the room because it tested them at the origin. Tested where they are drawn, it found a real fault nobody had seen.",
+  "problem": "A 3D line scene had a check at build time that fails when two solid parts overlap. Its first run reported the room clashing with the moving parts, which was plainly wrong. Once that was fixed, it caught a tap rising through a drip tray, where it would have been hard to see behind other objects.",
+  "cause": "Moving parts, like a fan, are built around their own pivot and then placed by a transform. The check took their boxes before that transform, so it tested them at the scene's origin, where the room's floor and walls were.",
+  "steps": [
+    "Apply each part's full transform, pivot and placement included, before testing it.",
+    "Test moving parts at the poses they actually take, not only at rest.",
+    "Make the check throw at build, so a clash stops the scene instead of waiting for someone to spot it."
+  ],
+  "solution": "A geometry check is only as right as the frame it measures in. Measure every part where the renderer puts it.",
+  "verification": "The source reports the false room clashes gone after the fix, and the check catching the tap in the drip tray before the scene was drawn. The rack moved up 16 cm.",
+  "limitations": "Plain boxes are rough for round or turned parts, so a box check can still raise false clashes there. It also only sees parts that go through it.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "testing",
+    "debugging"
+  ]
+}

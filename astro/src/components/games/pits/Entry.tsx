@@ -20,6 +20,23 @@ export default function Entry({ room }: { room: PitsRoom }) {
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={16} autoComplete="nickname" placeholder="Name at the table" />
       </label>
 
+      {room.last && (!room.invited || room.invited === room.last.code) && (
+        <div className="pits-entry-way pits-entry-back">
+          <span className="pits-kicker">// back to your room</span>
+          <p className="pits-note">
+            You were {room.last.host ? 'hosting' : 'in'} room <strong>{room.last.code}</strong> as {room.last.name}. Your seat is kept.
+          </p>
+          <div className="pits-actions">
+            <GameButton onClick={room.rejoin} disabled={room.busy}>
+              Rejoin room {room.last.code}
+            </GameButton>
+            <GameButton variant="outline" onClick={room.forget} disabled={room.busy}>
+              Forget it
+            </GameButton>
+          </div>
+        </div>
+      )}
+
       {room.invited ? (
         <p className="pits-note">
           You were invited to room <strong>{room.invited}</strong>.
@@ -51,6 +68,13 @@ export default function Entry({ room }: { room: PitsRoom }) {
           <p className="pits-note">You get a code to share. You set the players, lives and decks, and your browser runs the table.</p>
           <GameButton variant="outline" onClick={() => room.create(name)} disabled={room.busy || !ready}>
             Create room
+          </GameButton>
+        </div>
+        <div className="pits-entry-way">
+          <span className="pits-kicker">// play alone</span>
+          <p className="pits-note">Play straight away against three bots.</p>
+          <GameButton variant="outline" onClick={() => room.solo(name || 'You')} disabled={room.busy}>
+            Play the bots
           </GameButton>
         </div>
       </div>

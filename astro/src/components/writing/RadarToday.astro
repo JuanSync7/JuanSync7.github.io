@@ -1,0 +1,137 @@
+---
+// The blog's radar section: the newest day's article as its card, and beside it the search that found
+// it, in numbers, with the way into the search report and the whole radar.
+import SectionHead from '../ui/SectionHead.astro';
+import RadarCard from '../radar/RadarCard';
+import { RADAR_TODAY, RADAR_VERDICT_LABEL, reachedLine } from '../radar/copy';
+import { dayLong, toRows } from '../radar/rows';
+import taxonomy from '../../config/lesson-taxonomy.json';
+import { RADAR, RADAR_VERDICTS, radarHref, radarSearchSummary } from '../../data/radar';
+import { radarTimeline } from '../../data/radar-pieces';
+
+const [today] = await radarTimeline();
+const [row] = today ? toRows([today]) : [];
+const verdicts = today ? radarSearchSummary(today.day).verdicts : undefined;
+const pick = (list: { id: string; label: string }[], ids: string[]) => Object.fromEntries(list.filter((item) => ids.includes(item.id)).map((item) => [item.id, item.label]));
+const labels = row ? { categories: pick(taxonomy.categories, [row.main.category]), tags: pick(taxonomy.tags, row.main.tags) } : undefined;
+---
+
+{row && labels && verdicts ? (
+  <section id="radar" class="nt-wrap nt-section radar-today" data-radar-today>
+    <SectionHead label={RADAR_TODAY.label} title={RADAR_TODAY.title} accent={dayLong(row.day)} lead={RADAR_TODAY.lead}>
+      <a class="all" href={RADAR.href}>{RADAR_TODAY.all}</a>
+    </SectionHead>
+    <div class="pair">
+      <RadarCard client:visible piece={row.main} labels={labels} level={3} />
+      <aside class="search" aria-label={RADAR_TODAY.search}>
+        <h3>{RADAR_TODAY.search}</h3>
+        <dl>
+          <div><dt>Focus</dt><dd>{row.focus}</dd></div>
+          <div><dt>Sources</dt><dd>{reachedLine(row.search)}</dd></div>
+          <div><dt>Candidates</dt><dd>{row.search.candidates}</dd></div>
+          <div>
+            <dt>Kept</dt>
+            <dd>{row.search.picks}: {RADAR_VERDICTS.filter((verdict) => verdicts[verdict] > 0).map((verdict) => `${verdicts[verdict]} ${RADAR_VERDICT_LABEL[verdict]}`).join(', ')}</dd>
+          </div>
+        </dl>
+        {row.report ? (
+          <a class="report" href={radarHref(row.report.id)}>{RADAR_TODAY.report}</a>
+        ) : (
+          <p class="none">{RADAR_TODAY.noReport}</p>
+        )}
+      </aside>
+    </div>
+  </section>
+) : null}
+
+<style>
+  .radar-today {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-8);
+  }
+
+  .all,
+  .report {
+    align-self: flex-start;
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-meta);
+    color: var(--nt-signal-text);
+  }
+
+  /* The day's card, and the search beside it: both transparent, a hairline between them. */
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pp-radar-aside-w);
+    border-bottom: 1px solid var(--nt-rule);
+  }
+
+  .pair :global(.radar-card) {
+    padding-left: 0;
+    padding-right: var(--hf-space-6);
+  }
+
+  .search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-4);
+    padding: var(--hf-space-4) 0 var(--hf-space-4) var(--hf-space-6);
+    border-top: 1px solid var(--nt-rule);
+    border-left: 1px solid var(--nt-rule);
+    font-size: var(--nt-fs-small);
+  }
+
+  h3,
+  dt,
+  .none {
+    font-family: var(--nt-mono);
+    font-size: var(--nt-fs-caption);
+    font-weight: var(--pp-w-label);
+    color: var(--nt-ink-muted);
+  }
+
+  h3 {
+    line-height: var(--pp-lh-lead);
+    color: var(--nt-ink-strong);
+  }
+
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hf-space-2);
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: var(--hf-space-26) minmax(0, 1fr);
+    gap: var(--hf-space-3);
+    align-items: baseline;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .report {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--nt-hit);
+    margin-top: auto;
+  }
+
+  @media (max-width: 900px) {
+    .pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pair :global(.radar-card) {
+      padding-right: 0;
+    }
+
+    .search {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

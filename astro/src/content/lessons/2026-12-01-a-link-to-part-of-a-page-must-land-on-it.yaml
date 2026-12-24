@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "tag": "Frontend",
+  "title": "A link to part of a page has to land on that part.",
+  "why": "A #name link can fail twice. The target may not exist yet, or scripts can push it down after the browser has scrolled. Build the link from the target's own data, check every built page, and hold the target in place while the page settles.",
+  "problem": "A page linked to a card on another page with #name, and following it opened that page at the top. A second link, whose target did exist, landed about 150 px short after an in-site page turn, though a direct load landed right.",
+  "cause": "The first card was published later by a separate step, so the link pointed at nothing, and no check read the built pages for that. The second fault came from the order of events. After a page turn the router scrolled to the target before the new page's scripts ran. A search box hidden until its script showed it then added 151 px of form above the card. On a direct load the browser jumps after the scripts, so that case looked fine.",
+  "steps": [
+    "After every build, read each built page and fail any link to this site whose #name no element on the target page carries.",
+    "Build a link to something published elsewhere from the same data as its target, so the link only appears once the target exists.",
+    "On arrival with a #name, put the target back at the top each time the page changes height, and stop as soon as the reader scrolls, taps or types.",
+    "Leave back and forward alone, so the position the router restores is kept."
+  ],
+  "solution": "One build check for missing targets, and one small script on every page that holds the landing.",
+  "verification": "The source reports the check found exactly one broken link on its first run, and that in Chromium both a direct load and a page turn then landed the card at the same 80 px, with and without reduced motion.",
+  "limitations": "The hold lasts 2.5 s, so content that arrives later can still move the target. The build check only sees links within the same site.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "testing",
+    "build"
+  ]
+}

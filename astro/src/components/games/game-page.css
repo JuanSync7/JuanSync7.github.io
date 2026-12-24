@@ -1,0 +1,46 @@
+/* The shell of a game's page (GameLayout.astro): a head that names the game and opens its
+   rulebook, then the board. Its blueprint is game-page. */
+.game-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-game-page-gap);
+}
+
+.game-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-game-head-gap);
+  max-width: var(--nt-measure);
+}
+
+.game-label {
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-meta);
+  color: var(--nt-signal-text);
+  text-decoration: none;
+}
+
+.game-head h1 {
+  font-size: var(--nt-fs-h1);
+  letter-spacing: var(--nt-tracking-display);
+  line-height: var(--nt-lh-heading);
+}
+
+.game-head p {
+  color: var(--nt-ink-soft);
+}
+
+.game-board {
+  min-height: var(--pp-game-board-min);
+}
+
+.game-manual-open {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.game-manual-open .pb-label {
+  background: var(--pb-face);
+}

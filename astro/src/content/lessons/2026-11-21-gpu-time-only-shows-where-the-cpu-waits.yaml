@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "tag": "Performance",
+  "title": "GPU time only shows where the CPU waits for it.",
+  "why": "A WebGL render call returned in 0.3 ms while the picture took about 110 ms. A frame budget timed in script misses GPU work unless something makes it wait.",
+  "problem": "Small 3D line scenes on my site were checked by an audit with a frame budget. On software WebGL (no GPU, as in the audit), the render call returned in about 0.3 ms, so each scene looked cheap. When six scenes moved to one shared hidden renderer that copies each picture onto its card's canvas, the copy showed the real cost: about 110 ms a picture.",
+  "cause": "WebGL calls queue work for the GPU and return. The cost lands on whatever next has to wait for the result, such as reading pixels back or copying the canvas. A scene drawn straight to its own canvas never waits in script, so a script timer never sees the time.",
+  "steps": [
+    "When you time a GPU scene, force the wait inside the timed span, for example by copying the canvas or reading a pixel back.",
+    "Make sure the audit can tell a real scene from its fallback, so it times the right thing.",
+    "Then cut the cost. Here the shared renderer dropped antialiasing and redrew at four frames a second on software WebGL."
+  ],
+  "solution": "Treat a fast render call as unmeasured, not as cheap.",
+  "verification": "The source reports about 110 ms a picture on software WebGL, and a frame of 6.6 ms after those changes.",
+  "limitations": "Software WebGL numbers are relative only. A real GPU is far faster, but the same rule about where the time shows applies.",
+  "category": "frontend-and-design",
+  "tags": [
+    "performance",
+    "measurement",
+    "frontend"
+  ]
+}

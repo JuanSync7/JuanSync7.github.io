@@ -5,49 +5,9 @@ import { actFor } from '../../src/lib/games/pits/auto';
 import { choose, newGame, play, removePlayer } from '../../src/lib/games/pits/engine';
 import { cleanCode, cleanSettings, makeCode, parseIntent } from '../../src/lib/games/pits/protocol';
 import { act, join, openRoom, start, viewFor } from '../../src/lib/games/pits/room';
+import { cardOf, expect, failures, load, rigged, seats } from './rig';
 import { DEFAULT_SETTINGS, type Card, type GameState, type Rank, type Settings } from '../../src/lib/games/pits/types';
 
-let failed = 0;
-function expect(name: string, ok: boolean, detail = ''): void {
-  if (!ok) failed += 1;
-  console.log(`pits selftest: ${ok ? 'ok' : 'FAILED'} - ${name}${ok || !detail ? '' : ` (${detail})`}`);
-}
-
-const seats = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `P${i}` }));
-
-/** A dealt game with the current player's hand swapped for the ranks asked for, shoe kept whole. */
-function rigged(settings: Partial<Settings>, n: number, ranks: Rank[]): GameState {
-  const g = newGame({ ...DEFAULT_SETTINGS, ...settings }, seats(n), seededRng(7));
-  g.turn = 0;
-  const me = g.players[0];
-  if (!me) throw new Error('no player');
-  g.deck.push(...me.hand);
-  me.hand = [];
-  for (const rank of ranks) {
-    const at = g.deck.findIndex((c) => c.rank === rank);
-    const [card] = g.deck.splice(at, 1);
-    if (card) me.hand.push(card);
-  }
-  return g;
-}
-const cardOf = (g: GameState, rank: Rank): Card => {
-  const c = g.players[g.turn]?.hand.find((x) => x.rank === rank);
-  if (!c) throw new Error(`no ${rank} in hand`);
-  return c;
-};
-/** Put a pit at a total by moving real cards from the draw pile onto it. */
-function load(g: GameState, pitId: string, ranks: Rank[]): void {
-  const pit = g.pits.find((p) => p.id === pitId);
-  if (!pit) throw new Error('no pit');
-  for (const rank of ranks) {
-    const at = g.deck.findIndex((c) => c.rank === rank);
-    const [card] = g.deck.splice(at, 1);
-    if (!card) throw new Error('no card');
-    const value = rank === 'K' ? 10 : Number(rank);
-    pit.cards.push({ ...card, value, by: 'p1' });
-    pit.total += value;
-  }
-}
 const rng = seededRng(11);
 
 // 1. The shoe.
@@ -69,6 +29,7 @@ g = rigged({}, 3, ['5', 'K', '2', '3']);
 load(g, 'p1', ['K', '6']);
 play(g, 'p0', cardOf(g, '5').id, 'p1', 1, rng);
 expect("a meltdown on an opponent's core is aimed at them and waits", g.phase === 'react' && g.react?.victim === 'p1' && g.players[1]?.lives === 5 && auditShoe(g).length === 0);
+expect('the player who made it draws at once, so their hand is whole while it is in flight', g.players[0]?.hand.length === 4);
 expect('nobody plays a normal card while it is in flight', !play(g, 'p0', g.players[0]?.hand[0]?.id ?? '', 'mid-0', 1, rng).ok);
 actFor(g, rng);
 expect('when the clock runs out it lands on them', g.players[1]?.lives === 4 && g.players[0]?.lives === 5 && g.players[0]?.stats.hits === 1 && g.phase === 'play' && g.turn === 1);
@@ -81,7 +42,7 @@ expect('an overload costs the player who pushed it, whoever owns the core', g.pl
 g = rigged({}, 3, ['5', 'K', '2', '3']);
 load(g, 'mid-0', ['K', '6']);
 play(g, 'p0', cardOf(g, '5').id, 'mid-0', 1, rng);
-expect('a meltdown on a shared core waits for a choice', g.phase === 'choose' && g.chooser === 'p0' && auditShoe(g).length === 0);
+expect('a meltdown on a shared core waits for a choice', g.phase === 'choose' && g.chooser === 'p0' && auditShoe(g).length === 0 && g.players[0]?.hand.length === 4);
 expect('nobody else may choose', !choose(g, 'p1', 'p0', rng).ok);
 choose(g, 'p0', 'p2', rng);
 expect('the chosen player is given the chance to pass it on', g.phase === 'react' && g.react?.victim === 'p2');
@@ -238,7 +199,20 @@ expect('junk from a guest is dropped', parseIntent({ t: 'play', card: 5 }) === n
 expect('settings are held inside their limits', cleanSettings({ lives: 99, decks: 0, maxPlayers: 8 }).lives === 10 && cleanSettings({ maxPlayers: 8, decks: 1 }).decks === 2);
 expect('a room code is five unambiguous characters', /^[A-HJ-KM-NP-Z2-9]{5}$/.test(makeCode(rng)) && cleanCode(' ab-c0de1f ') === 'ABCDE');
 
-if (failed) {
-  console.error(`pits selftest: ${failed} failed`);
+// 5. No clock to react to.
+const slow = openRoom('ABCDE', 'p0', 'P0');
+join(slow, 'p1', 'P1');
+join(slow, 'p2', 'P2');
+slow.settings = cleanSettings({ ...DEFAULT_SETTINGS, reactSeconds: 0 });
+slow.game = rigged({ reactSeconds: 0 }, 3, ['5', 'K', '2', '3']);
+load(slow.game, 'p1', ['K', '6']);
+act(slow, 'p0', { t: 'play', card: cardOf(slow.game, '5').id, pit: 'p1', ace: 1 }, rng);
+expect('the time to react can be turned off, and a custom one is kept', slow.settings.reactSeconds === 0 && cleanSettings({ reactSeconds: 20 }).reactSeconds === 20 && cleanSettings({ reactSeconds: 1 }).reactSeconds === DEFAULT_SETTINGS.reactSeconds);
+expect('with it off, a meltdown waits on the player it is aimed at', slow.game.phase === 'react' && slow.game.react?.victim === 'p1');
+act(slow, 'p1', { t: 'yield' }, rng);
+expect('with it off, taking it lands at once', slow.game.phase === 'play' && slow.game.players[1]?.lives === DEFAULT_SETTINGS.lives - 1 && auditShoe(slow.game).length === 0);
+
+if (failures()) {
+  console.error(`pits selftest: ${failures()} failed`);
   process.exit(1);
 }

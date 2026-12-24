@@ -2,7 +2,8 @@
  * The district template's layout check: `npm run figures:district [-- --seeds=N] [--selftest]`.
  *
  * For seeds 1..N, lays each district out (`districtOf`), sketches it and runs the district's clash
- * check (`districtClashes`: the kernel's box test, the terrain held by its height field). It fails
+ * check (`districtClashes`: the kernel's box test, the terrain held by its height field) and its
+ * union check (`districtUnions`, R-DRW-23: every building drawn as one solid, its blocks never showing). It fails
  * when any seed has parts standing in each other (R-FIG-31), when a district loses its landmark,
  * or when a building the wireframe layout kept is left out (only loose rock and pylons, whose
  * lines are restrung, may go). `--selftest` plants the faults the check exists for and fails if
@@ -10,10 +11,11 @@
  * through a building.
  */
 import tpl from '../../src/figures/templates/district';
-import { districtClashes } from '../../src/figures/kit/districtcheck';
+import { districtClashes, districtUnions } from '../../src/figures/kit/districtcheck';
 import { MOBILE } from '../../src/figures/kit/districtlayout';
 import { districtOf, type P } from '../../src/figures/kit/districtscene';
-import { districtSketch, type Plan } from '../../src/figures/kit/districtsketch';
+import { districtSketch, lookFrom, type Plan } from '../../src/figures/kit/districtsketch';
+import type { Vector3 } from 'three';
 import { Sketch } from '../../src/figures/kit/drawing/monoline';
 import { terrainOf } from '../../src/figures/kit/terrain';
 import type { Part, PartKind } from '../../src/figures/kit/city';
@@ -37,10 +39,10 @@ const MAY_GO: readonly PartKind[] = [
   'person',
 ];
 
-const clashesOf = (plan: Plan): string[] => {
+const clashesOf = (plan: Plan, look?: Vector3): string[] => {
   const k = new Sketch();
   districtSketch(k, plan);
-  return districtClashes(k, plan.terrain?.height);
+  return [...districtClashes(k, plan.terrain?.height), ...(look ? districtUnions(k, look) : [])];
 };
 
 function selftest(): number {
@@ -105,7 +107,7 @@ let bad = 0;
 for (let seed = 1; seed <= seeds; seed++) {
   const params = (tpl.instance(seed) as unknown as { params: P }).params;
   const plan = districtOf(params.board, params.salt);
-  const problems = clashesOf(plan);
+  const problems = clashesOf(plan, lookFrom(params.yaw, params.pitch).negate());
   if (!plan.mark || !plan.city.parts.includes(plan.mark)) problems.push('its landmark is left out');
   const lost = plan.left.filter((q) => !MAY_GO.includes(q.kind));
   if (lost.length) problems.push(`left out: ${lost.map((q) => q.kind).join(', ')}`);

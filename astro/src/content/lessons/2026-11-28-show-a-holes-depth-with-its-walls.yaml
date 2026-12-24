@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-28",
+  "tag": "Art",
+  "title": "Show a hole's depth with its walls, not a dark shape.",
+  "why": "In a drawing of a graphics card, ports and vents drawn as flat dark shapes read as stickers. Draw each opening with a lit wall, a shaded wall and a dark back.",
+  "problem": "In a drawing of a graphics card, the ports and vents were flat dark shapes and read as stickers. Fans drawn flat read as decals.",
+  "cause": "A dark patch says that something is there, not that it goes in. The eye reads depth from the walls it can see: one lit, one shaded, and a dark back.",
+  "steps": [
+    "Draw every hole, socket, vent and well with inner walls shaded by their tone, and a dark back.",
+    "Set a socket's tongue back inside it, and show a vent's sheet thickness and the fins behind it.",
+    "Sit fans in wells with shaded rims and hubs.",
+    "Check that every opening has a wall and a back."
+  ],
+  "solution": "Draw the inside of an opening.",
+  "verification": "The source reports the accepted drawing using walled sockets and vents, and a check that fails an opening with no wall or no back.",
+  "limitations": "At very small sizes there is no room to draw walls.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "design"
+  ]
+}

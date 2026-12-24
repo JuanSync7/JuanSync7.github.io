@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-08",
+  "tag": "Frontend",
+  "title": "When a setting changes what is on the table, place pieces by measuring the drawing.",
+  "why": "Hand-picked angles for the shared pieces of a game table looked fine at one player count and covered two gauges at another. Trying each allowed spot and keeping the one furthest from every label worked for all 28 layouts.",
+  "problem": "A browser card game draws its table as a small industrial site, with a gauge on each shared piece and a name tag for each player. A new setting let the host choose one to four shared pieces, so across every player count the table had 28 layouts. The first version placed the shared pieces at a fixed set of angles.",
+  "cause": "Fixed angles are tuned by eye for the layouts you looked at. With four players, the front players' name tags fell over two of the shared gauges. Each player count moves the tags, so the right angle for one count is the wrong one for the next.",
+  "steps": [
+    "List the places a shared piece may stand.",
+    "For each layout, measure how far each candidate's gauge sits from every name tag.",
+    "Keep the candidate with the most room.",
+    "Do this at build time for every layout, so nothing is placed by hand.",
+    "Look at the result in a real browser at desktop and phone width."
+  ],
+  "solution": "Placement became a measured choice made at build for every layout, not a table of hand-picked angles.",
+  "verification": "The source reports the fixed angles failing at four players, then every layout built with measured placement, and the table looked at in a browser at two widths in both themes.",
+  "limitations": "Measuring only improves what you measure, here the distance from gauges to tags. Balance and how natural the site looks still need someone to look.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "games",
+    "measurement"
+  ]
+}

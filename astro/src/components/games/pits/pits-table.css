@@ -49,6 +49,30 @@
   stroke-width: var(--pp-game-plant-faint);
 }
 
+/* The plant arrives in tone order, the faint ground lines first and the edges last, so it seems to
+   be drawn in. Opacity only, once, when the drawing mounts. */
+@media (prefers-reduced-motion: no-preference) {
+  .pits-plant-faint,
+  .pits-plant-soft,
+  .pits-plant-edge {
+    animation: pits-arrive var(--pp-game-plant-arrive) ease-out both;
+  }
+
+  .pits-plant-soft {
+    animation-delay: var(--pp-game-plant-arrive);
+  }
+
+  .pits-plant-edge {
+    animation-delay: calc(2 * var(--pp-game-plant-arrive));
+  }
+}
+
+@keyframes pits-arrive {
+  from {
+    opacity: 0;
+  }
+}
+
 /* The fluid in a vessel, under the drawing's lines: the outline of the vessel clips a block that
    slides down inside it, so the level moves by transform alone. */
 .pits-fluid {
@@ -68,6 +92,10 @@
 
 .pits-fluid[data-near] i {
   opacity: var(--pp-game-fluid-near);
+}
+
+.pits-fluid[data-full] i {
+  opacity: var(--pp-game-fluid-full);
 }
 
 .pits-fluid[data-empty] {
@@ -94,6 +122,38 @@
   transform: translate(-50%, -100%);
 }
 
+/* A tag standing on its own faces out of the table: over a back seat, under a front one, and
+   beside a seat at either end, its inner edge toward the seat. It is as wide as its words, so the
+   edge set against the seat is the words' own edge. */
+.pits-plate[data-side] {
+  width: auto;
+  max-width: var(--pp-game-plate-w);
+}
+
+.pits-plate[data-side='bottom'] {
+  transform: translate(-50%, 0);
+}
+
+.pits-plate[data-side='left'] {
+  transform: translate(-100%, -50%);
+}
+
+/* Beside a seat near the drawing's edge a tag may be narrow: its name and lives wrap, held to the
+   seat's side. */
+.pits-plate[data-side='left'] .pits-plate-line,
+.pits-plate[data-side='right'] .pits-plate-line {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pits-plate[data-side='right'] .pits-plate-line {
+  justify-content: flex-start;
+}
+
+.pits-plate[data-side='right'] {
+  transform: translate(0, -50%);
+}
+
 /* The top card of the deck lies flat on the stack in the fuel store's cradle: the card is laid
    on the ground plane of the drawing (a 2:1 isometric), its width along one ground axis and its
    length along the other. */
@@ -107,6 +167,24 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* A reshuffle: the top card lifts and turns on the stack twice, as a riffle does. */
+.pits-deck[data-riffle] svg {
+  animation: pits-riffle var(--pp-game-riffle) ease-in-out 2;
+}
+
+@keyframes pits-riffle {
+  50% {
+    transform: translate(var(--pp-game-riffle-lift), calc(-1 * var(--pp-game-riffle-lift)))
+      rotate(var(--pp-game-riffle-turn));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-deck[data-riffle] svg {
+    animation: none;
+  }
 }
 
 .pits-plate {
@@ -123,8 +201,21 @@
   line-height: var(--nt-lh-heading);
 }
 
-.pits-plate-name {
+.pits-plate-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--hf-space-1);
   max-width: 100%;
+}
+
+.pits-plate .pits-lives {
+  flex: none;
+  font-size: var(--pp-game-plate-fs);
+}
+
+.pits-plate-name {
+  min-width: 0;
   overflow: hidden;
   font-size: var(--pp-game-plate-fs);
   font-weight: var(--pp-w-heading);
@@ -159,30 +250,17 @@
 
 .pits-lives {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: var(--hf-space-1);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
   color: var(--pp-ink-strong);
 }
 
-.pits-life-row {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1px;
-}
-
-.pits-life {
-  width: var(--pp-game-life);
-  height: var(--pp-game-life);
-  border: 1px solid var(--pp-ink-strong);
-  border-radius: var(--hf-radius-pill);
-}
-
-.pits-life[data-on] {
-  background: var(--pp-signal);
-  border-color: var(--pp-signal);
+/* One heart beside the count: the number says how many, the heart says what they are. */
+.pits-heart {
+  display: inline-block;
+  color: var(--pp-signal);
 }
 
 /* A reactor takes a card anywhere on it. Its foot is ringed when a card may be played there. */
@@ -212,7 +290,8 @@
   border-color: var(--pp-outline);
 }
 
-/* On a reactor's foot: the last card played into it, and its gauge. */
+/* On a reactor's foot: its gauge, and under it the owner's name tag, so a core's total and whose
+   it is read as one label. The label hangs from the foot by the gauge's middle. */
 .pits-readout {
   position: absolute;
   left: 50%;
@@ -223,13 +302,55 @@
   transform: translate(-50%, 35%);
 }
 
+.pits-pit .pits-readout {
+  top: 100%;
+  bottom: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: calc(-0.7 * var(--pp-game-total));
+  transform: translateX(-50%);
+}
+
+/* A tag under a gauge sits in the label's flow; its turn badge goes under the name, pointing up at
+   nothing, so it loses its arrow. */
+.pits-readout .pits-plate {
+  position: static;
+  width: auto;
+  max-width: var(--pp-game-plate-w);
+  transform: none;
+}
+
+.pits-readout .pits-turn-badge {
+  order: 1;
+}
+
+.pits-readout .pits-turn-badge i {
+  display: none;
+}
+
+@keyframes pits-wobble {
+  20% {
+    translate: -8% 0;
+    rotate: -3deg;
+  }
+  40% {
+    translate: 8% 0;
+    rotate: 3deg;
+  }
+  60% {
+    translate: -5% 0;
+    rotate: -2deg;
+  }
+  80% {
+    translate: 4% 0;
+    rotate: 1deg;
+  }
+}
+
 .pits-deck-count {
   bottom: auto;
   transform: translate(-50%, 120%);
-}
-
-.pits-last-card {
-  width: var(--pp-game-yard-card);
 }
 
 /* The gauge on a reactor's foot: the core's total out of 21. */
@@ -299,6 +420,53 @@
   font-size: var(--pp-fs-caption);
 }
 
+/* The plant and, beside it on a wide screen, the side panel: the hand, the buttons and what the
+   table needs of you. On a narrow one the panel follows the plant. */
+.pits-board,
+.pits-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-6);
+}
+
+.pits-side .pits-panel {
+  padding: var(--hf-space-4);
+}
+
+@container pits-game (min-width: 900px) {
+  .pits-game > * {
+    --pp-game-table-max: 100%;
+  }
+
+  .pits-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pp-game-side-w);
+    align-items: center;
+    gap: var(--hf-space-8);
+  }
+
+  .pits-side .pits-hand {
+    grid-template-columns: repeat(2, minmax(0, var(--pp-game-hand-card)));
+  }
+
+  .pits-side .pits-hint {
+    text-align: center;
+  }
+
+  /* The panel is narrow: the hint's label takes its own line and the text has the width. */
+  .pits-side .pits-coach {
+    display: block;
+    position: relative;
+    padding-right: var(--hf-space-8);
+  }
+
+  .pits-side .pits-coach .pits-remove {
+    position: absolute;
+    top: var(--hf-space-2);
+    right: var(--hf-space-2);
+  }
+}
+
 .pits-hand-area {
   display: flex;
   flex-direction: column;
@@ -354,10 +522,6 @@
   border-collapse: collapse;
   font-size: var(--pp-fs-small);
   color: var(--pp-ink-strong);
-}
-
-.pits-score .pits-life-row {
-  flex-wrap: nowrap;
 }
 
 .pits-score caption {
@@ -599,70 +763,28 @@
   }
 }
 
-/* The player who takes the blast: their plate shakes and the lost life pops as it goes out. */
+/* The player who takes the blast: their plate shakes and the heart pops as the count drops. The
+   shake moves the tag by the translate and rotate properties, which add to the transform that
+   sets it on its side, so it shakes where it stands, whichever side that is. */
 .pits-plate[data-hit] {
-  animation: pits-shake var(--pp-game-fx-blast) ease-in-out var(--pp-game-fx-blast-at) both;
+  animation: pits-wobble var(--pp-game-fx-blast) ease-in-out var(--pp-game-fx-blast-at) both;
 }
 
 .pits-plate[data-hit='now'],
-.pits-plate[data-hit='now'] .pits-life[data-lost] {
+.pits-plate[data-hit='now'] .pits-heart[data-lost] {
   animation-delay: var(--pp-game-fx-bolt);
 }
 
-@keyframes pits-shake {
-  0%,
-  100% {
-    transform: translate(-50%, -100%);
-  }
-  20% {
-    transform: translate(-58%, -100%) rotate(-3deg);
-  }
-  40% {
-    transform: translate(-42%, -100%) rotate(3deg);
-  }
-  60% {
-    transform: translate(-55%, -100%) rotate(-2deg);
-  }
-  80% {
-    transform: translate(-46%, -100%) rotate(1deg);
-  }
+.pits-heart[data-lost] {
+  animation: pits-heart-out var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
 }
 
-.pits-life[data-lost] {
-  animation-delay: var(--pp-game-fx-bolt);
-}
-
-@keyframes pits-shake {
-  0%,
-  100% {
-    transform: translate(-50%, -50%);
-  }
-  20% {
-    transform: translate(-58%, -50%) rotate(-3deg);
-  }
-  40% {
-    transform: translate(-42%, -50%) rotate(3deg);
-  }
-  60% {
-    transform: translate(-55%, -50%) rotate(-2deg);
-  }
-  80% {
-    transform: translate(-46%, -50%) rotate(1deg);
-  }
-}
-
-.pits-life[data-lost] {
-  animation: pits-life-out var(--pp-game-fx-blast) ease-out var(--pp-game-fx-blast-at) both;
-}
-
-@keyframes pits-life-out {
+@keyframes pits-heart-out {
   0% {
-    background: var(--pp-signal);
     transform: scale(1);
   }
   40% {
-    background: var(--pp-signal);
-    transform: scale(2.4);
+    transform: scale(1.8);
   }
   100% {
     transform: scale(1);
@@ -720,7 +842,7 @@
   .pits-stage[data-alarm] .pits-beacon,
   .pits-pit[data-full] .pits-gauge,
   .pits-plate[data-hit],
-  .pits-life[data-lost] {
+  .pits-heart[data-lost] {
     animation: none;
   }
 
@@ -742,4 +864,50 @@
   .pits-gauge small {
     display: none;
   }
+}
+
+/* The waiting room's plant (PlantPreview): a tag over each reactor, a seat's name or "open", and
+   the shared reactors' letters. */
+.pits-preview {
+  margin: 0;
+}
+
+.pits-preview-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0 var(--hf-space-1);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  white-space: nowrap;
+}
+
+.pits-preview-tag[data-side='bottom'] {
+  transform: translate(-50%, 0);
+}
+
+.pits-preview-tag[data-side='left'] {
+  transform: translate(-100%, -50%);
+}
+
+.pits-preview-tag[data-side='right'] {
+  transform: translate(0, -50%);
+}
+
+.pits-preview-tag[data-open] {
+  border-style: dashed;
+  color: var(--pp-ink-muted);
+}
+
+.pits-preview-tag[data-you] {
+  border-color: var(--pp-signal);
+  color: var(--pp-signal-text);
+}
+
+.pits-preview-tag[data-shared] {
+  border-color: var(--pp-ink-muted);
+  color: var(--pp-ink-muted);
 }
