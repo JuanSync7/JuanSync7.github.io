@@ -6,11 +6,13 @@ import { thenBack, type Spec } from '../hidden-parts/index.ts';
  *  Here it is a hand-worked telephone exchange: the line is written down, the orange cord places the call and
  *  the drop shutters fall to ask for an answer, with the operator's chair waiting beside it.
  *
+ *  The beats: the line is written first; then the cord goes up to its jack and the call is out; then the
+ *  shutters fall to ask for an answer. On the way back the shutters are lifted shut, the cord is pulled, and
+ *  the page is turned for the next line.
+ *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told, held, then put back by hand (R-SC-35): the shutters are pushed shut, the cord is pulled
- *  and the ledger line is cleared, each by its own action, all at rest before the loop starts again. */
-const CYCLE = 6;
+const CYCLE = 8;
 
 const spec: Spec = {
   id: '2026-12-23-makegood',
@@ -32,12 +34,12 @@ const spec: Spec = {
   signature: { part: 'exchange', noun: 'call' },
   motion: {
     cycle: CYCLE,
-    says: 'the line is written in the ledger, the cord is plugged up to the jack to place the call, and the drop shutters fall open to ask for an answer', // prettier-ignore
+    says: 'the line is written in the ledger, then the cord is plugged up to the jack to place the call, then the drop shutters fall open to ask for an answer', // prettier-ignore
     lead: 'connect',
     tracks: [
-      { mover: 'record.entry', action: 'scribble', keys: thenBack([[0, 0], [1, 1]], 5.3, 0.4) }, // prettier-ignore
-      { mover: 'exchange.cord', action: 'connect', keys: thenBack([[0, 0], [0.8, 0.65], [2.2, 1]], 4.8, 0.4) }, // prettier-ignore
-      { mover: 'exchange.drops', action: 'open', keys: thenBack([[0, 0], [1, 0], [2.6, 1.5]], 4.1, 0.6) }, // prettier-ignore
+      { mover: 'record.entry', action: 'scribble', keys: thenBack([[0, 0], [0.4, 1]], 6.9, 0.4) }, // prettier-ignore
+      { mover: 'exchange.cord', action: 'connect', keys: thenBack([[0.35, 0], [0.75, 0.65], [2.2, 1]], 6.2, 0.4) }, // prettier-ignore
+      { mover: 'exchange.drops', action: 'open', keys: thenBack([[2.3, 0], [3.3, 1.5]], 5.3, 0.7) }, // prettier-ignore
     ],
   },
 };

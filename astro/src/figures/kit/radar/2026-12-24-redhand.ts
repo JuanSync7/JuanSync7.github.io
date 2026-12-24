@@ -6,12 +6,13 @@ import { thenBack, type Spec } from '../hidden-parts/index.ts';
  *  been let down, and it is carried back up to the pegs at the set height, its orange card with it. The lectern
  *  holds the height written down before the first attempt, and the lane is the run of changes up to the bar.
  *
+ *  The beats: the bar goes up in two pulls, its card on it, and rests at the set height. On the way back it is
+ *  let down in one go, which is the cheat the check looks for.
+ *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The bar is carried up, held at the set height, then let down again by its own lift (R-SC-35), so the
- *  loop starts where the story does. The card rides the bar, so both share one set of keys. */
 const CYCLE = 6;
-const LIFT = thenBack([[0, 0], [0.8, 0.18], [2.4, 0.45]], 4.6, 0.8); // prettier-ignore
+const BAR = thenBack([[0, 0], [0.8, 0.18], [2.4, 0.45]], 4.6, 0.8); // prettier-ignore
 
 const spec: Spec = {
   id: '2026-12-24-redhand',
@@ -35,8 +36,8 @@ const spec: Spec = {
     says: 'the let-down bar is lifted back up to the pegs at the set height, its card going up with it',
     lead: 'lift',
     tracks: [
-      { mover: 'jump.bar', action: 'lift', keys: LIFT },
-      { mover: 'jump.tag', action: 'lift', keys: LIFT },
+      { mover: 'jump.bar', action: 'lift', keys: BAR },
+      { mover: 'jump.tag', action: 'lift', keys: BAR },
     ],
   },
 };
