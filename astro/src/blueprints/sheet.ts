@@ -1,20 +1,27 @@
 import { hexOf } from '../figures/kit/ink';
+import { recolour } from '../styles/theme/figure-filters';
+import { A3 } from '../figures/kit/drawing/base';
 import { WEIGHT } from '../figures/kit/drawing/scene';
 import { notes, sheet, text, titleBlock } from '../figures/kit/drawing/frame';
 import { layout, sizeKey, type Drawing } from './drawing';
 import type { Box, Measured, P } from './measure';
+import type { SheetOptions, SheetPlan } from './types';
 import { BREAK } from './window';
 
 /** A blueprint on an A3 sheet, for review and for the design system's stored copy: the view drawn
  *  from what rendered at a standard scale, parts outlined (slots dashed) and numbered, every
  *  length dimensioned, notes for lines, radii and the printed edge, the sizes table with each
  *  token's value against what rendered, the parts table and the ISO 7200 title block.
- *  Monochrome, lettered in ISO 3098. Paper millimetres throughout. */
+ *  Monochrome, lettered in ISO 3098. Paper millimetres throughout. One sheet per theme: drawn in the night
+ *  palette, then recoloured to the paper's day or night tokens (figure-filters' recolour). */
 
 const PX_MM = 25.4 / 96;
 const SCALES = [10, 5, 2, 1, 0.5, 0.25, 0.2];
 const AREA = { w: 360, h: 150 };
 const T = { line: 3.5, char: 2.8 };
+/** Sheet layout, paper mm: the drawing's top, a table row, the room the view label takes under the drawing,
+ *  and the gap between the tables and the notes strip they stand on. */
+const SHEET = { top: 18, row: 5.5, label: 12, gap: 4 };
 
 function arrows(ctx: CanvasRenderingContext2D, tip: P, ux: number, uy: number, mm: number): void {
   const t = Math.tan((15 * Math.PI) / 180);
@@ -126,8 +133,8 @@ function tables(ctx: CanvasRenderingContext2D, m: Measured, d: Drawing, mm: numb
       let x = x0;
       row.forEach((cell, c) => {
         const w = widths[c] ?? 20;
-        ctx.strokeRect(x * mm, (top + r * 5.5) * mm, w * mm, 5.5 * mm);
-        text(ctx, cell.toUpperCase(), (x + 1.2) * mm, (top + r * 5.5 + 2.75) * mm, 2.5 * mm);
+        ctx.strokeRect(x * mm, (top + r * SHEET.row) * mm, w * mm, SHEET.row * mm);
+        text(ctx, cell.toUpperCase(), (x + 1.2) * mm, (top + r * SHEET.row + SHEET.row / 2) * mm, 2.5 * mm);
         x += w;
       });
     });
@@ -135,27 +142,52 @@ function tables(ctx: CanvasRenderingContext2D, m: Measured, d: Drawing, mm: numb
   grid(parts, [10, 40, 16, 20], 300);
 }
 
-/** The sheet for one measured view, as a PNG data URL. */
-export function blueprintSheet(m: Measured, width = 2400): string {
+/** The sheet for one measured view: the PNG data URL, and where it put the drawing and the tables, for the
+ *  harness's foot check (R-PD-17). */
+export function blueprintSheet(
+  m: Measured,
+  theme: 'day' | 'night' = 'day',
+  opts: SheetOptions = {},
+  width = 2400,
+): { url: string; plan: SheetPlan } {
   const root = m.boxes[1];
   if (!root) throw new Error(`blueprint: ${m.spec.id} has no root at ${m.view.name}`);
-  let scale = SCALES[SCALES.length - 1] ?? 0.2;
-  let d = layout(m, PX_MM * scale, T);
-  for (const s of SCALES) {
-    const t = layout(m, PX_MM * s, T);
-    if (t.bounds.w <= AREA.w && t.bounds.h <= AREA.h) [scale, d] = [s, t];
-    if (t.bounds.w <= AREA.w && t.bounds.h <= AREA.h) break;
-  }
+  // The tables stand on the notes strip, at the foot of the sheet, so the drawing has all the room above
+  // them. When the drawing at the smallest scale would not fit there, they follow it as before.
+  const rows = Math.max(m.sizes.length, m.sizing.length) + 1;
+  const foot = A3.h - A3.edge - A3.block - SHEET.gap - rows * SHEET.row;
+  // The largest scale that fits above the tables at the foot; when none does, the largest that fits the old
+  // drawing area, and the tables follow the drawing.
+  const fit = (room: { w: number; h: number }): [number, Drawing] | null => {
+    for (const s of SCALES) {
+      const t = layout(m, PX_MM * s, T);
+      if (t.bounds.w <= room.w && t.bounds.h <= room.h) return [s, t];
+    }
+    return null;
+  };
+  const smallest = SCALES[SCALES.length - 1] ?? 0.2;
+  const [scale, d] = fit({ w: AREA.w, h: foot - SHEET.top - SHEET.label }) ??
+    fit(AREA) ?? [smallest, layout(m, PX_MM * smallest, T)];
+  const atFoot = SHEET.top + d.bounds.h + SHEET.label <= foot && !opts.tablesUnder;
   const s = sheet(width);
   const { ctx, mm } = s;
-  const o: P = [(420 + 20 - d.bounds.w) / 2 - d.bounds.x, 18 - d.bounds.y];
+  // With the tables at the foot, the drawing sits in the middle of the room above them.
+  const slack = atFoot ? (foot - SHEET.top - SHEET.label - d.bounds.h) / 2 : 0;
+  const o: P = [(420 + 20 - d.bounds.w) / 2 - d.bounds.x, SHEET.top + slack - d.bounds.y];
   ctx.lineWidth = WEIGHT.thin * mm;
   draw(ctx, d, m, PX_MM * scale, o, mm);
   const view = `${m.view.name === 'desktop' ? 'Front view' : 'Phone view'} (${scale >= 1 ? `${scale}:1` : `1:${1 / scale}`})`;
   const below = o[1] + d.bounds.y + d.bounds.h + 6;
   text(ctx, view.toUpperCase(), (o[0] + (root.w * PX_MM * scale) / 2) * mm, below * mm, 3.5 * mm, 'center');
   ctx.lineWidth = WEIGHT.thin * mm;
-  tables(ctx, m, d, mm, Math.min(below + 6, 200));
+  const tableTop = atFoot ? foot : Math.min(below + 6, 200);
+  tables(ctx, m, d, mm, tableTop);
+  const plan: SheetPlan = {
+    foot: A3.h - A3.edge - A3.block,
+    gap: SHEET.gap,
+    drawing: [o[1] + d.bounds.y, o[1] + d.bounds.y + d.bounds.h + SHEET.label],
+    tables: [tableTop, tableTop + rows * SHEET.row],
+  };
   const kind = m.spec.kind === 'component' ? 'Component blueprint' : 'Template blueprint';
   titleBlock(ctx, [
     [['Title', m.spec.title, 120], ['Document type', kind, 60]],
@@ -168,5 +200,8 @@ export function blueprintSheet(m: Measured, width = 2400): string {
     'Slots dashed. Hug wraps its content, fill takes its parent’s room, fixed keeps its size.',
     `Code: ${m.spec.source.map((f) => f.split('/').pop()).join(', ')}.`,
   ]);
-  return s.canvas.toDataURL('image/png');
+  // Drawn in the night palette like every figure, then put on the page's own paper or night, so the
+  // stored sheet matches the page it is shown on in either theme.
+  recolour(ctx, theme === 'day' ? 0 : 1);
+  return { url: s.canvas.toDataURL('image/png'), plan };
 }

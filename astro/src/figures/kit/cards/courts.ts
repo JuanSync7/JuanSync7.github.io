@@ -1,28 +1,37 @@
 import { pathOf, type Mark, type Poly } from './geometry';
 import { knight } from './knight';
+import { disc } from './rounded';
 import { extrude, shadow, slab } from './slab';
 import { isRed, type SuitId } from './suits';
 import { arc, ball, BASE, CX, FOOT, on, radiusAt, S, sized, turned } from './turned';
 
 export type CourtId = 'J' | 'Q' | 'K';
 
-/** The queen: a ringed stem, a pearled collar and a fluted cup that opens into the coronet. */
-const QUEEN = sized([
-  ...FOOT,
-  [25, 5.8],
-  [26, 7],
-  [27.5, 7],
-  [28.5, 5.6],
-  [38, 5],
-  [40, 8.4],
-  [42.5, 8.4],
+const FOOT_RIMS = [3, 8, 10].map((h) => h * S);
+
+/** The queen: a ringed stem, a pearled collar and a fluted cup that opens into the coronet. The
+ *  ring and the collar are discs drawn over what is under them, so no stem shows through. */
+const QUEEN_STEM = sized([...FOOT, [27, 5.7]]);
+const QUEEN_NECK = sized([
+  [27.5, 5.7],
+  [41, 5],
+]);
+const QUEEN_CUP = sized([
+  [42.5, 6],
   [44.5, 6],
   [50, 8],
   [57, 11],
 ]);
-const QUEEN_RIMS = [3, 8, 10, 26, 27.5, 40, 42.5].map((h) => h * S);
-const KING = sized([...FOOT, [29, 6.2], [41, 5.6], [43, 9.4], [46, 9.4], [48, 6.6], [55, 8.6], [60, 10]]);
-const KING_RIMS = [3, 8, 10, 43, 46].map((h) => h * S);
+const QUEEN_COLLAR = 8.4 * S;
+
+/** The king: a tall stem, a deep collar and the head that carries his cross. */
+const KING_STEM = sized([...FOOT, [29, 6.2], [44, 5.5]]);
+const KING_HEAD = sized([
+  [46, 6.6],
+  [48, 6.6],
+  [55, 8.6],
+  [60, 10],
+]);
 
 /** One point of the coronet, standing on the rim and tipped with a pearl. */
 function point(h: number, r: number, deg: number, accent: boolean): Mark[] {
@@ -34,15 +43,13 @@ function point(h: number, r: number, deg: number, accent: boolean): Mark[] {
 /** The queen's detail: pearls round her collar, flutes down the cup, a coronet of eight points
  *  (the far ones drawn first, so the near ones stand in front) and a ball at its centre. */
 function queenDetail(accent: boolean): Mark[] {
-  const [h, r] = QUEEN[QUEEN.length - 1] ?? [0, 0];
+  const [h, r] = QUEEN_CUP[QUEEN_CUP.length - 1] ?? [0, 0];
   const collar = 41.2 * S;
   const waist = 44.5 * S;
-  const pearls = [20, 45, 70, 95, 120, 145, 170].map((deg) =>
-    ball(on(collar, radiusAt(QUEEN, collar) + 0.4, deg), 1.15, accent),
-  );
+  const pearls = [20, 45, 70, 95, 120, 145, 170].map((deg) => ball(on(collar, QUEEN_COLLAR + 0.4, deg), 1.15, accent));
   const flutes = [25, 50, 75, 100, 125, 150].map(
     (deg): Mark => ({
-      d: pathOf([on(h, r, deg), on(waist, radiusAt(QUEEN, waist), deg)], false),
+      d: pathOf([on(h, r, deg), on(waist, radiusAt(QUEEN_CUP, waist), deg)], false),
       role: 'frame',
       accent,
     }),
@@ -78,7 +85,7 @@ const CROSS: Poly = [
 
 /** The king's cross: a solid cross standing on a small dome, with the thickness of the piece. */
 function kingDetail(accent: boolean): Mark[] {
-  const top = KING[KING.length - 1]?.[0] ?? 0;
+  const top = KING_HEAD[KING_HEAD.length - 1]?.[0] ?? 0;
   const y = BASE - top;
   const dome: Poly = [...arc(top, 5, 0, 180), [CX - 3.6, y - 4.2], [CX, y - 5.8], [CX + 3.6, y - 4.2]];
   return [
@@ -87,15 +94,25 @@ function kingDetail(accent: boolean): Mark[] {
   ];
 }
 
+export const queen = (accent: boolean): Mark[] => [
+  ...turned(QUEEN_STEM, FOOT_RIMS, accent),
+  ...disc(26 * S, 27.5 * S, 7 * S, accent),
+  ...turned(QUEEN_NECK, [], accent),
+  ...disc(40 * S, 42.5 * S, QUEEN_COLLAR, accent),
+  ...turned(QUEEN_CUP, [], accent),
+  ...queenDetail(accent),
+];
+export const king = (accent: boolean): Mark[] => [
+  ...turned(KING_STEM, FOOT_RIMS, accent),
+  ...disc(43 * S, 46 * S, 9.4 * S, accent),
+  ...turned(KING_HEAD, [], accent),
+  ...kingDetail(accent),
+];
+
+const COURT: Record<CourtId, (accent: boolean) => Mark[]> = { J: knight, Q: queen, K: king };
+
 /** A court card is a chess piece: a knight for the jack, a queen and a king, with the card's
  *  suit standing beside it. Spades and clubs are the dark pieces, hearts and diamonds the light. */
 export function courtArt(rank: CourtId, suit: SuitId): Mark[] {
-  const accent = isRed(suit);
-  const piece =
-    rank === 'J'
-      ? knight(accent)
-      : rank === 'Q'
-        ? [...turned(QUEEN, QUEEN_RIMS, accent), ...queenDetail(accent)]
-        : [...turned(KING, KING_RIMS, accent), ...kingDetail(accent)];
-  return [shadow(47, BASE + 3, 27), ...piece, ...slab(suit, 22, BASE - 1, 8)];
+  return [shadow(47, BASE + 3, 27), ...COURT[rank](isRed(suit)), ...slab(suit, 22, BASE - 1, 8)];
 }

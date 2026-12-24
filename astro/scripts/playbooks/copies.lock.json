@@ -14,15 +14,15 @@
       "astro/scripts/library-art/kernel/render.py": "321026d12b66a9d93d013741e12a5a5a485fed35ea984799485306233215d5ee"
     },
     "blueprint": {
-      "astro/scripts/blueprints/run.mjs": "21138d011fa25ff2d36c1474aacf9b733f1db903315090fe8cfafcfc71f49543",
+      "astro/scripts/blueprints/run.mjs": "54910f7fc7d924b5d11252d3a70a80e0c58955d88181acce97f916ccea6cb0ac",
       "astro/src/blueprints/catalogue.ts": "78ecf2bb251adbcdfee304e232cb2c8eaff8041ede84d6c33c8699c791f20623",
       "astro/src/blueprints/dom.ts": "116e56a6656b749602f6d08bbf11e2378ee62bf99fc1b230e8e5cdf4952f98d9",
       "astro/src/blueprints/drawing.ts": "7241fa46a7d3ce25ea86a12bd63af2c1e5e6dd2f5bf92176ac3b5c5d2ebbef5d",
-      "astro/src/blueprints/harness.ts": "1741cf69f8f51716de5d72fda4dc07eaef60effd47a07ed39ddada22575e78f5",
+      "astro/src/blueprints/harness.ts": "16fa5355bdc65a41ca4fe47a5f2d1458cd7b485bd7cca99a04bf94bcf1d21566",
       "astro/src/blueprints/measure.ts": "1c66d2fbb003efa714ffee86af639afbfba5efce2e2e32b99cc22d72c59a55e4",
       "astro/src/blueprints/overlay.ts": "c7747422326ee3abd26b50b729db3479a3452932100fd2f61348f91921ddf5bc",
       "astro/src/blueprints/sizing.ts": "10d1b76293d56a3d95fe14b6c24de5dad76c7ee2c6ed11af172dcb90f6f91980",
-      "astro/src/blueprints/types.ts": "894133ade0b31ba01f95b355028a55ec070d4b1bb6fa31c865ba39ae108e18b9",
+      "astro/src/blueprints/types.ts": "518de5dd21ead84b44ce1132457290b252535bcdd07124a525c1b8e4e9e3e792",
       "astro/src/blueprints/window.ts": "b1b8e31a732e8ea845eaf63b4c586aea40b0276792fa4ca46f7f7e36f3172ab9"
     },
     "deepdive-agent": {
@@ -227,7 +227,7 @@
       "astro/scripts/library-art/kernel/tokens.py": "835959193b899a26544ac94a8f953220c6615e1f34ff8d3c2f94acc4b7a73418"
     },
     "site-taste": {
-      ".claude/skills/site-taste/SKILL.md": "c62df4a9adcbce70db738b43150a8b835159e99e787418d1281a9ce90eac26a5"
+      ".claude/skills/site-taste/SKILL.md": "492c84588451200e08b231ddb6a26d896354c107e7e7b2b6b2b81cf5ed001505"
     },
     "slide-icons": {
       ".claude/skills/slide-icons/EVAL.md": "c77401a67c30f3ed52f2751a082a54a69048462d574d8168f4ecaa873db5f8a1",

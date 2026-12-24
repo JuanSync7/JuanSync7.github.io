@@ -6,14 +6,13 @@ import { thenBack, type Spec } from '../hidden-parts/index.ts';
  *  Here it is a hand-worked telephone exchange: the line is written down, the orange cord places the call and
  *  the drop shutters fall to ask for an answer, with the operator's chair waiting beside it.
  *
- *  The beats, in the server's order: the line is written in the ledger first; then the cord is plugged up to
- *  the jack and the call leaves (the orange cord, the one working part); then no reply comes and the drop
- *  shutters fall open to ask. On the way back the shutters are pushed shut, the cord is pulled and the ledger's
- *  page is turned.
+ *  The beats: the line is written first; then the cord goes up to its jack and the call is out; then the
+ *  shutters fall to ask for an answer. On the way back the shutters are lifted shut, the cord is pulled, and
+ *  the page is turned for the next line.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-const CYCLE = 9;
+const CYCLE = 8;
 
 const spec: Spec = {
   id: '2026-12-23-makegood',
@@ -38,9 +37,9 @@ const spec: Spec = {
     says: 'the line is written in the ledger, then the cord is plugged up to the jack to place the call, then the drop shutters fall open to ask for an answer', // prettier-ignore
     lead: 'connect',
     tracks: [
-      { mover: 'record.entry', action: 'scribble', keys: thenBack([[0, 0], [0.6, 1]], 7.8, 0.4) }, // prettier-ignore
-      { mover: 'exchange.cord', action: 'connect', keys: thenBack([[0.5, 0], [0.8, 0.15], [2.4, 1]], 7.2, 0.4) }, // prettier-ignore
-      { mover: 'exchange.drops', action: 'open', keys: thenBack([[2.3, 0], [3.8, 1.5]], 5.9, 1.0) }, // prettier-ignore
+      { mover: 'record.entry', action: 'scribble', keys: thenBack([[0, 0], [0.4, 1]], 6.9, 0.4) }, // prettier-ignore
+      { mover: 'exchange.cord', action: 'connect', keys: thenBack([[0.35, 0], [0.75, 0.65], [2.2, 1]], 6.2, 0.4) }, // prettier-ignore
+      { mover: 'exchange.drops', action: 'open', keys: thenBack([[2.3, 0], [3.3, 1.5]], 5.3, 0.7) }, // prettier-ignore
     ],
   },
 };
