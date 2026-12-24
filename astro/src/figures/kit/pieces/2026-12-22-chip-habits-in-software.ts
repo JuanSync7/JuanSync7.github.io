@@ -1,21 +1,28 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Chip habits: most help, a few lie (post, 18 October 2026): the habits an ASIC designer brings to software.
  *  He still draws the block diagram first, boxes and the wires between them; he declares every port before the
  *  logic; the standard lives in a shared lint deck that runs on every block; and the habit that lied was time,
- *  exact in a simulator's waveform and nowhere else. The gauge checking the diagram's boxes is the one working
- *  part, while its wires are drawn in, the board's ports traced and the deck read card by card.
+ *  exact in a simulator's waveform (it stands still here: it is a lesson, not a step).
+ *
+ *  Beats, in the post's order:
+ *  1. the block diagram's wires are connected box to box, before any code;
+ *  2. the gauge drops over the boxes to check they are drawn clear (the one working part): if you can't draw it,
+ *     you don't understand it;
+ *  3. the board's ports are traced, chip to chip, the interface you can see without running anything;
+ *  4. the lint deck reads a card, the rule held one level up.
+ *  Then, as in the world: the gauge lifts off when its check is done, the reader feeds its next card, the board's
+ *  light goes off and the board is wiped for the next design.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+/** Four beats from 0.7 to 2.6 s, one after another, each held, then put away by its own action; all at rest from 6.6 s until the loop joins. */
+const CYCLE = 8;
 
 const spec: Spec = {
-  id: '2026-12-21-chip-habits-in-software',
-  day: '2026-12-21',
+  id: '2026-12-22-chip-habits-in-software',
+  day: '2026-12-22',
   source: 'post: an ASIC designer still draws the block diagram, boxes and wires, before any code; ports first, state in its own corner, the rules in a lint deck, and time that is exact only in a simulator', // prettier-ignore
   concepts: [
     { concept: 'boxes and wires first', why: 'before any code, I draw boxes and the wires between them, and pick the design that is easier to draw', parts: ['diagram'] }, // prettier-ignore
@@ -37,42 +44,13 @@ const spec: Spec = {
   signature: { part: 'diagram', noun: 'diagram' },
   motion: {
     cycle: CYCLE,
-    says: 'the block diagram’s wires are connected box to box while the gauge checks its boxes, the board’s ports are traced and the lint deck reads a card', // prettier-ignore
+    says: 'the block diagram’s wires are connected box to box, the gauge checks its boxes are drawn clear, the board’s ports are traced and the lint deck reads a card', // prettier-ignore
     lead: 'connect',
     tracks: [
-      {
-        mover: 'diagram.links',
-        action: 'connect',
-        keys: there([
-          [0.1, 0],
-          [2.4, 1],
-        ]),
-      },
-      { mover: 'diagram.gauge', action: 'press', keys: there([[0.2, 0], [0.8, -0.12], [2.3, -0.38]]) }, // prettier-ignore
-      {
-        mover: 'board.traces',
-        action: 'trace',
-        keys: there([
-          [0.6, 0],
-          [2.6, 1],
-        ]),
-      },
-      {
-        mover: 'reader.card',
-        action: 'slide',
-        keys: there([
-          [0.6, 0],
-          [2.4, 0.26],
-        ]),
-      },
-      {
-        mover: 'waveform.pick',
-        action: 'slide',
-        keys: there([
-          [0.9, 0],
-          [2.4, 0.2],
-        ]),
-      },
+      { mover: 'diagram.links', action: 'connect', keys: thenBack([[0.7, 0], [1.35, 1]], 6.2, 0.4) }, // prettier-ignore
+      { mover: 'diagram.gauge', action: 'press', keys: thenBack([[1.15, 0], [1.8, -0.4]], 3.2, 0.7) }, // prettier-ignore
+      { mover: 'board.traces', action: 'trace', keys: thenBack([[1.6, 0], [2.2, 1]], 5.4, 0.4) }, // prettier-ignore
+      { mover: 'reader.card', action: 'slide', keys: thenBack([[2.0, 0], [2.6, 0.26]], 4.6, 0.5) }, // prettier-ignore
     ],
   },
 };

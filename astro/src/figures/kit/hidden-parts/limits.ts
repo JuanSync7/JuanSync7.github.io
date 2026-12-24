@@ -72,6 +72,15 @@ export const LIMITS = {
    *  trial: with seventeen actions to pick from, three days without a repeat and a quarter of the library at
    *  most leaves every action open again within the week, and no one action can become the house style. */
   leadFrom: '2026-11-21',
+  /** The way back (code `return`; the owner, 22 December 2026, asked whether a loop's second half should play
+   *  the story backwards or undo it with real actions: "Use real actions"). A scene from `returnFrom` on
+   *  brings each thing back by its own action at its own time (the press lifts, the barrier falls after the car
+   *  has passed), never as its first half mirrored; carries nothing along a lane or belt, which could only come
+   *  back by running backwards; and clears a drawn thing (typed, written, printed) within `clearMax` seconds, as a
+   *  screen clears or a page is turned, never un-written stroke by stroke. The scenes before it are as they were
+   *  drawn. `clearMax` is a trial value: a quick wipe a reader sees as one action at the card's 24 frames. */
+  returnFrom: '2026-12-22',
+  clearMax: 0.5,
   leadWindow: 3,
   leadShare: 0.25,
   leadShareFrom: 8,

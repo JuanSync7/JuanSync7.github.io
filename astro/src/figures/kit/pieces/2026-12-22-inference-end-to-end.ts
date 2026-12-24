@@ -1,24 +1,26 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Inference, end to end (article, 14 June 2026): every request runs in two phases. Prefill takes the whole prompt
  *  in one parallel pass, like setting a page of type at once; decode then writes one token per pass, like a
  *  typewriter striking one letter and stepping its carriage, reading back the whole KV cache each time. In
- *  speculative decoding a small draft proposes tokens and the big target model checks them in one pass. The
- *  typewriter's sheet (the one working part) steps along as its line is typed, the cache's card is drawn, the
- *  page is lifted from the forme, and the checker reads out its verdict.
+ *  speculative decoding a small draft proposes tokens and the big target model checks them in one pass.
+ *
+ *  Beats, in the article's order: the prompt's page stands set in the forme (prefill is done at once, so the
+ *  forme stays still); decode types its line one token a stroke, the carriage and sheet stepping with each; the
+ *  KV cache's drawer is drawn to look back; the target reads out its check. Back by real actions: the drawer
+ *  shuts, the carriage returns and the sheet is cleared for the next line, the readout clears.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
-const STEP = there([[0.2, 0], [0.8, -0.03], [2.4, -0.12]]); // prettier-ignore
-const DRAW = there([[0.3, 0], [2.2, 0.28]]); // prettier-ignore
+const CYCLE = 9;
+// prettier-ignore
+const STEP = thenBack([[0.3, 0], [0.8, -0.03], [1.3, -0.06], [1.8, -0.09], [2.3, -0.12]], 5.6, 0.6); // a token a stroke; the carriage returns
+const DRAW = thenBack([[2.0, 0], [2.9, 0.28]], 4.6, 0.7); // prettier-ignore
 
 const spec: Spec = {
-  id: '2026-12-21-inference-end-to-end',
-  day: '2026-12-21',
+  id: '2026-12-22-inference-end-to-end',
+  day: '2026-12-22',
   source: 'article: prefill sets the whole prompt at once like a page of type, then decode writes one token per pass like a typewriter, reading back the KV cache each time', // prettier-ignore
   concepts: [
     { concept: 'decode', why: 'one forward pass per token: embed the last token, attend over the whole cache, sample, append, repeat', parts: ['desk', 'decode'] }, // prettier-ignore
@@ -38,38 +40,16 @@ const spec: Spec = {
   signature: { part: 'decode', noun: 'typewriter' },
   motion: {
     cycle: CYCLE,
-    says: 'the typewriter types one token at a time, its sheet stepping along with the carriage, while the cache’s card is drawn to look back, the prompt’s page is lifted from the forme and the target reads out its check', // prettier-ignore
+    says: 'with the prompt’s page set in the forme at once, the typewriter types one token a stroke, its carriage and sheet stepping with each; then the cache’s drawer is drawn to look back, and the target reads out its check', // prettier-ignore
     lead: 'type',
     tracks: [
       { mover: 'decode.carriage', action: 'slide', keys: STEP },
       { mover: 'decode.sheet', action: 'slide', keys: STEP },
       { mover: 'decode.text', action: 'slide', keys: STEP },
-      {
-        mover: 'decode.text',
-        action: 'type',
-        keys: there([
-          [0.2, 0],
-          [2.4, 1],
-        ]),
-      },
+      { mover: 'decode.text', action: 'type', keys: thenBack([[0.3, 0], [2.3, 1]], 5.6, 0.4) }, // prettier-ignore
       { mover: 'cache.drawer', action: 'slide', keys: DRAW },
       { mover: 'cache.card', action: 'slide', keys: DRAW },
-      {
-        mover: 'prefill.clause',
-        action: 'lift',
-        keys: there([
-          [0.3, 0],
-          [1.6, 0.2],
-        ]),
-      },
-      {
-        mover: 'target.readout',
-        action: 'type',
-        keys: there([
-          [1.6, 0],
-          [2.6, 1],
-        ]),
-      },
+      { mover: 'target.readout', action: 'type', keys: thenBack([[3.1, 0], [3.9, 1]], 6.6, 0.4) }, // prettier-ignore
     ],
   },
 };

@@ -100,6 +100,30 @@ function riderIssues(placedMap: ReadonlyMap<string, Placed>, known: ReadonlyMap<
   }
 }
 
+/** Code `return` (`returnFrom`, in limits.ts): from that day a track comes back by its own action, not by its
+ *  first half run backwards; a carried thing or a belt, which can only come back by reversing, does not move;
+ *  and a drawn thing is cleared at once, not un-drawn. */
+export function returnIssues(spec: Spec, known: ReadonlyMap<Track, Does>, say: Say): void {
+  if (spec.day < LIMITS.returnFrom) return;
+  const half = spec.motion.cycle / 2;
+  for (const [tr, d] of known) {
+    const loop = ACTIONS[d.action].loop;
+    if (loop === 'period') continue;
+    if (d.action === 'travel' || d.action === 'run') {
+      say('return', `${tr.mover}: a ${d.action} can close its loop only by running backwards: leave the carried thing and its belt still, and let another beat tell the motion (R-SC-35)`); // prettier-ignore
+      continue;
+    }
+    const k = tr.keys;
+    const mirrored = k.length >= 3 && k.every(([t, v], i) => { const [t2, v2] = k[k.length - 1 - i] ?? [0, 0]; return Math.abs(t + t2 - 2 * half) < 1e-6 && Math.abs(v - v2) < TOL; }); // prettier-ignore
+    if (mirrored) say('return', `${tr.mover}: its second half is its first played backwards (thereAndBack): bring it back by its own ${d.action}, at its own time, after a hold (thenBack, R-SC-35)`); // prettier-ignore
+    if (loop !== 'drawn' || d.action === 'blink') continue;
+    for (let i = 1; i < k.length; i++) {
+      const [[ta, va], [tb, vb]] = [k[i - 1] ?? [0, 0], k[i] ?? [0, 0]];
+      if (vb < va - TOL && tb - ta > LIMITS.clearMax + TOL) say('return', `${tr.mover}: it is un-drawn over ${(tb - ta).toFixed(2)} s (${ta} to ${tb}): clear it within ${LIMITS.clearMax} s, as a screen clears or a page turns (R-SC-35)`); // prettier-ignore
+    }
+  }
+}
+
 /** Code `lead`: the scene names the action it is about, a track does it, and something in it does not slide. */
 export function leadIssues(spec: Spec, known: ReadonlyMap<Track, Does>, say: Say): void {
   const { lead, tracks } = spec.motion;

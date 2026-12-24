@@ -1,22 +1,27 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** How I draw the figures on this site (post, 17 October 2026): every drawing is a small file run by one clock and
  *  checked by an audit that photographs it six ways and measures the pictures. Some files are templates: a seed
  *  number, seeded noise and a grammar, a different picture for every number. The audit is a camera on a copy
- *  stand: the flash fires and the drawing under the lens (the one working part) is squared up for its picture;
- *  the board flips to the next seed, a broken fixture is opened to prove the check still catches it, and the kit
- *  underneath stays small.
+ *  stand; the seed board's clock is the shared clock every figure runs by, its second hand always turning.
+ *
+ *  Beats, in the post's order:
+ *  1. the drawing is squared up under the camera (the one working part);
+ *  2. the lamps fire and light the drawing while it is photographed;
+ *  3. a broken fixture is opened, to prove the check still catches what it was built to catch.
+ *  The kit underneath stays still: it is small, not busy.
+ *  Then, as in the world: the lamps go dark at once, the photographed drawing is slid aside for the next, and
+ *  the fixture's lid is shut once it has been looked at.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+/** Three beats over 8 s under one steady clock; all at rest from 5.4 s until the loop joins. */
+const CYCLE = 8;
 
 const spec: Spec = {
-  id: '2026-12-21-how-i-draw-figures',
-  day: '2026-12-21',
+  id: '2026-12-22-how-i-draw-figures',
+  day: '2026-12-22',
   source: 'post: every figure is a small file drawn from a seed and checked by an audit that photographs it like a camera on a copy stand, with broken fixtures it must catch', // prettier-ignore
   concepts: [
     { concept: 'the audit photographs', why: 'it opens every figure in a headless browser and photographs it six ways, then measures the pictures', parts: ['desk', 'camera'] }, // prettier-ignore
@@ -37,51 +42,13 @@ const spec: Spec = {
   signature: { part: 'camera', noun: 'camera' },
   motion: {
     cycle: CYCLE,
-    says: 'the flash fires as the drawing under the camera is squared up and photographed, the board flips to the next seed, and the broken fixture is opened to prove the check catches it', // prettier-ignore
+    says: 'under the one clock, the drawing is squared up under the camera, the flash fires and photographs it, and the broken fixture is opened to prove the check catches it', // prettier-ignore
     lead: 'blink',
     tracks: [
-      {
-        mover: 'camera.flash',
-        action: 'blink',
-        keys: there([
-          [0.3, 0],
-          [0.7, 1],
-        ]),
-      },
-      {
-        mover: 'camera.sheet',
-        action: 'slide',
-        keys: there([
-          [0.2, 0.1],
-          [0.8, 0.07],
-          [2.3, 0],
-        ]),
-      },
-      {
-        mover: 'camera.camera',
-        action: 'lift',
-        keys: there([
-          [0.6, 0],
-          [2.4, 0.14],
-        ]),
-      },
-      {
-        mover: 'seed.flap',
-        action: 'open',
-        keys: there([
-          [0.6, 0],
-          [2.0, -3],
-        ]),
-      },
       { mover: 'seed.hand', action: 'spin', ease: 'steady', keys: [[0, 0], [CYCLE, 2 * Math.PI]] }, // prettier-ignore
-      {
-        mover: 'fixture.lid',
-        action: 'open',
-        keys: there([
-          [0.8, 0],
-          [2.5, 1.2],
-        ]),
-      },
+      { mover: 'camera.sheet', action: 'slide', keys: thenBack([[0.3, 0.1], [1.5, 0]], 3.4, 0.8) }, // prettier-ignore
+      { mover: 'camera.flash', action: 'blink', keys: thenBack([[1.5, 0], [1.8, 1]], 3.0, 0.2) }, // prettier-ignore
+      { mover: 'fixture.lid', action: 'open', keys: thenBack([[1.9, 0], [2.7, 1.2]], 4.6, 0.8) }, // prettier-ignore
     ],
   },
 };

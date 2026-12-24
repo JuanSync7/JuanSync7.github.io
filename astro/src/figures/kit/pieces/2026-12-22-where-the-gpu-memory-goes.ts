@@ -1,21 +1,23 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Where the GPU memory goes (article, 18 October 2026): a shared GPU is a car park. The staff cars are the
  *  weights, parked once and never moved; the visitor spaces are the KV cache, marked out before the car park
- *  opens; and a server's share of the card is a target it fills, not a cap it stays under. A visitor's car rides
- *  up the lane, the barrier lifts to let it in (the one working part), and the share's hold rises.
+ *  opens; and a server's share of the card is a target it fills, not a cap it stays under.
+ *
+ *  The beats, in the article's order: the weights are already parked (the crate stands still), and the share's
+ *  hold rises to its target, its tag the one working part, the spaces marked out before the car park opens;
+ *  then the barrier lifts for the visitor waiting at it. The car does not drive in: it waits at the barrier, where it
+ *  reads. On the way back the barrier falls after a hold, then the share falls back as the server lets go.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
-const HOLD: [number, number][] = [[0.3, 0], [1.2, 0.4], [2.4, 0.9]]; // prettier-ignore
+const CYCLE = 9;
+const HOLD = thenBack([[0.4, 0], [0.9, 0.12], [2.6, 1]], 6.6, 1.2); // prettier-ignore
 
 const spec: Spec = {
-  id: '2026-12-21-where-the-gpu-memory-goes',
-  day: '2026-12-21',
+  id: '2026-12-22-where-the-gpu-memory-goes',
+  day: '2026-12-22',
   source: 'article: a shared GPU is a car park with a barrier, staff cars for the weights and visitor spaces for the KV cache, marked out before it opens', // prettier-ignore
   concepts: [
     { concept: 'the car park opens or it does not', why: 'it promises one conversation of the longest length before it opens; if that does not fit, the server refuses to start', parts: ['gate'] }, // prettier-ignore
@@ -31,32 +33,16 @@ const spec: Spec = {
     { id: 'car', part: 'parcel', at: [0.5, 1.9], on: 'lane.top', carried: true, means: 'a visitor: one request’s cache' }, // prettier-ignore
     { id: 'gate', part: 'barrier-gate', at: [1.5, 1.5], means: 'the car park barrier, the check before it opens' },
   ],
-  hot: 'gate.boom',
+  hot: 'share.tag',
   signature: { part: 'gate', noun: 'barrier' },
   motion: {
     cycle: CYCLE,
-    says: 'a visitor rides up the lane, the barrier lifts to let it into the KV cache, and the share’s hold rises toward its target', // prettier-ignore
+    says: 'the share’s hold rises to its target, the cache marked out before the car park opens; then the barrier lifts for the visitor waiting at it', // prettier-ignore
     lead: 'open',
     tracks: [
-      {
-        mover: 'gate.boom',
-        action: 'open',
-        keys: there([
-          [0.6, 0],
-          [1.4, -1.35],
-        ]),
-      },
-      {
-        mover: 'car',
-        action: 'travel',
-        channel: 'moveX',
-        keys: there([
-          [0.3, 0],
-          [2.4, 1.35],
-        ]),
-      },
-      { mover: 'share.hold', action: 'fill', keys: there(HOLD) },
-      { mover: 'share.tag', action: 'fill', keys: there(HOLD.map(([t, v]): [number, number] => [t, v * 0.66])) },
+      { mover: 'share.hold', action: 'fill', keys: HOLD },
+      { mover: 'share.tag', action: 'fill', keys: HOLD.map(([t, v]): [number, number] => [t, v * 0.66]) },
+      { mover: 'gate.boom', action: 'open', keys: thenBack([[2.3, 0], [3.6, -1.35]], 5.2, 1.1) }, // prettier-ignore
     ],
   },
 };

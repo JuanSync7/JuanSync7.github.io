@@ -3,7 +3,7 @@ title: "Software's loop, silicon's checker"
 excerpt: "Software let me fix things after shipping them, and that freedom made it easy to drop the one habit chip design is built around."
 category: thoughts
 date: 2026-12-17
-cover: scene-2026-12-17-silicon-vs-software
+cover: scene-2026-12-22-silicon-vs-software
 readTime: "6 min"
 tags: ["Chip design", "Software", "Verification", "Agents"]
 ---
