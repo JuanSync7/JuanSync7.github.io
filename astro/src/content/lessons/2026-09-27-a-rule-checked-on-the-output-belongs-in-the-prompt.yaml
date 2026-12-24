@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-27",
+  "tag": "LLMs",
+  "title": "A rule you check on a model's answer belongs in its prompt too.",
+  "why": "A validator rejected a model's answers for breaking rules the prompt never stated. Write each acceptance rule into the instructions, and test the pair with realistic answers, not stubs shaped to pass.",
+  "problem": "A pipeline asks a model for document metadata, the entities in a document and the relations between them, and a validator decides what to accept. To test it without a network, the model was played by hand: the real prompts were captured, answered, and replayed through the real validator. The first run rejected every entity. Once entities were accepted, only 19% of relation endpoints named a declared entity.",
+  "cause": "The validator enforced rules the prompt never told the model: which entity groups exist, no Markdown in keywords, and that a relation's endpoints must be declared as entities. The source counts these as one class of bug. The source notes that the 40-odd tests used stub clients shaped to pass, so prompt and check never met.",
+  "steps": [
+    "List every rule the validator enforces.",
+    "Make sure each one is stated in the prompt. Share one rule, such as how names are matched, between the prompt side and the check.",
+    "Replay realistic answers through the real prompt and the real validator, and count what is accepted."
+  ],
+  "solution": "The endpoint rule was stated in the prompt and enforced on accept, resolving only against entities already accepted or stored, so a refused entity cannot gain edges. On the rerun the gate reported 42 of 42 endpoints resolved. Relations dropped, from 5 to 4 on one document, which was the aim: fewer real edges beat dangling ones.",
+  "verification": "The source reports the 19% and 42 of 42 measurements from the replay.",
+  "limitations": "A hand-played model is not the real model. It proves the contract between prompt and check, not the quality of real answers.",
+  "category": "ai-and-agents",
+  "tags": [
+    "llm",
+    "validation",
+    "contracts"
+  ]
+}

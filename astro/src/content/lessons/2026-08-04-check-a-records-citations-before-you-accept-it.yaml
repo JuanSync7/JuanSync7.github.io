@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-04",
+  "tag": "Docs",
+  "title": "Check a decision record's citations before you accept it.",
+  "why": "Once a decision record is accepted, its text never changes, and a fix means writing a new record that replaces it. So a wrong citation has to be caught before acceptance, when it is still cheap.",
+  "problem": "A set of design decision records, short documents that each fix one architecture choice and its reasons, cited requirements by id. In review before commit, three of those citations turned out to point at the wrong requirements.",
+  "cause": "The project treats an accepted record as fixed: a change is a new record that supersedes the old one, which keeps the history honest. The cost is that a small error can't be patched in place. A wrong citation would stay in the accepted text, or need a whole new record to correct one line.",
+  "steps": [
+    "Before accepting a record, check every id it cites against the current requirement text, not against memory.",
+    "Have a second reader do the check, separate from the author.",
+    "Only then mark it accepted and commit it."
+  ],
+  "solution": "After acceptance, the rule that protects the history also protects the mistake.",
+  "verification": "The source reports that adversarial review of the records caught three wrong requirement citations before commit. A useful check is a script that resolves every cited id and fails on one that no longer exists or has changed.",
+  "limitations": "A citation can resolve and still be the wrong requirement, so a script only catches dead ids. Teams that allow typo fixes in accepted records face a smaller version of this problem.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "docs",
+    "review",
+    "provenance"
+  ]
+}

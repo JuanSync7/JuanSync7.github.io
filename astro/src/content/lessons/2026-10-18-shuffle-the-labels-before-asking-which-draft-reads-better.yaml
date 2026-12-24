@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-18",
+  "tag": "Writing",
+  "title": "Shuffle the labels before asking which draft reads better.",
+  "why": "I asked for the old and new drafts to be compared without bias, and the agent that wrote the rewrite couldn't read it fresh. A fresh agent that read both with shuffled labels picked the rewrite and also said what it had lost.",
+  "problem": "Three blog post drafts read like reference pages, so they were rewritten as one stream of prose. I asked for the two versions to be compared \"without the bias\" of knowing which was new, and the agent that wrote both versions knew which one was newer.",
+  "cause": "A judge who knows which draft is new, or who made it, reads with that in mind. The writer also cannot see its own draft as a reader does.",
+  "steps": [
+    "Give a fresh agent both versions with the labels shuffled by a script, and keep the key where it can't see it.",
+    "Ask which reads better and how strongly, why with quotes, and what the winner does worse.",
+    "Decode the key afterwards, and send the findings back to the writer."
+  ],
+  "solution": "The reader preferred the stream in all three posts, but said it was hard to skim and had dropped details. That led to a mixed version, story prose with a few headings and lists only for catalogues, which the session judged better than both.",
+  "verification": "The source keeps the reader's verdicts and quotes per post, and the post rule now asks for this read before a new post is merged.",
+  "limitations": "One reader on three posts is a small sample. The read checks how a draft reads, so truth needs its own step.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "review"
+  ]
+}

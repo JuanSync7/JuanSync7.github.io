@@ -11,6 +11,7 @@ are paths in the site's `.claude/skills/`, where this agent runs.
 |---|---|
 | A whole scene in the monoline hidden-line pen (the lab hero, the work cards, a game's table such as Meltdown's plant): its inventory, the registry, the checks at the build, its sheet | [hidden-line](../../hidden-line/SKILL.md); a game's table also follows the browser game playbook's rules on the look |
 | A real object, assembly or part as a hidden-line or engineering drawing, the isometric work cards included, and their words | [drawing](../../drawing/SKILL.md), which sets its words by the lettering playbook |
+| A hidden-line scene made from a source (a repo, a radar day, a prompt, a text, an image), or a part added to the hidden-parts library | [scene-compose](../../scene-compose/SKILL.md), which builds the scene from the library's parts and its checks |
 | Anything built in LEGO | [lego](../../lego/SKILL.md) |
 | Hardware atlas models, wiring, repeated parts, SVG exports | [hardware-atlas](../../hardware-atlas/SKILL.md) |
 | A seeded themed room: proportions, layout, furniture, materials | [tabletop-room](../../tabletop-room/SKILL.md), then [seeded rooms](seeded-room.md) |
@@ -23,6 +24,19 @@ are paths in the site's `.claude/skills/`, where this agent runs.
 | A framed picture in a baked plate drawn in graphite pencil | [graphite-pencil](../../graphite-pencil/SKILL.md) |
 | A real object drawn as a hatched pen-and-ink illustration in isometric view (a graphics card, a device, a machine part), shaded only by hatching | [pen-and-ink](../../pen-and-ink/SKILL.md) |
 | A static SVG icon for a slide or a page | `slide-icons` (visible on its own: slides use it too) |
+
+## A drawing generated from a source
+
+When a drawing is generated from a source (a repo, a prompt, a text, an image) rather than drawn to a brief that
+lists its contents, compose it from named parts, as the owner asked on 10 December 2026: "pick a few words or
+concepts that you want from the repo and your breakdown of the repo, then generate the image you want from ready
+components or create new that don't exist, and make them coherent" (R-FIG-34). Break the source down, pick 3 to 5
+concepts, map each to a ready part of the kind's library by its labels, add a part to that library only when none
+fits, and let the library's checks hold the scene together. A drawing that moves tells the source in
+beats, one at a time and in the order the source has them happen, and a part moves only for a step of
+the source (scene-compose R-SC-32 to 34, from the owner's review of the post covers, 22 December 2026). For a hidden-line scene the library and the steps are
+[scene-compose](../../scene-compose/SKILL.md); a kind with no library yet starts one the same way before its
+second generated drawing.
 
 ## Rooms
 

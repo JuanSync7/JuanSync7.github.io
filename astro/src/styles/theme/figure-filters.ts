@@ -16,7 +16,9 @@ const lum = ([r, g, b]: Rgb): number => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 /** Reads `--pp-<name>` from the token file as a [day, night] pair of hex colours. */
 export function paperPair(name: string): [string, string] {
-  const m = paperCss.match(new RegExp(`--pp-${name}:\\s*light-dark\\(\\s*(#[0-9a-fA-F]{6})\\s*,\\s*(#[0-9a-fA-F]{6})\\s*\\)`));
+  const m = paperCss.match(
+    new RegExp(`--pp-${name}:\\s*light-dark\\(\\s*(#[0-9a-fA-F]{6})\\s*,\\s*(#[0-9a-fA-F]{6})\\s*\\)`),
+  );
   if (!m?.[1] || !m[2]) throw new Error(`paper token --pp-${name} is not a light-dark(#hex, #hex) pair`);
   return [m[1], m[2]];
 }
@@ -50,8 +52,8 @@ function fit(samples: { from: Rgb; to: Rgb; w: number }[]): number[][] {
   });
 }
 
-/** The feColorMatrix `values` for one mode: 0 is day (light), 1 is night (dark). */
-export function figureMatrix(mode: 0 | 1): string {
+/** The colour matrix for one mode as three rows of [r, g, b, offset]: 0 is day (light), 1 is night (dark). */
+export function figureRows(mode: 0 | 1): number[][] {
   const ground = hex(paperPair('ground')[mode]);
   const ink = hex(paperPair('ink-strong')[mode]);
   const signal = hex(paperPair('signal')[mode]);
@@ -66,7 +68,12 @@ export function figureMatrix(mode: 0 | 1): string {
       return { from, to, w: k === 'ground' ? 6 : 1 };
     });
   samples.push({ from: hex(night.signal), to: signal, w: 8 });
-  const rows = fit(samples);
+  return fit(samples);
+}
+
+/** The feColorMatrix `values` for one mode: 0 is day (light), 1 is night (dark). */
+export function figureMatrix(mode: 0 | 1): string {
+  const rows = figureRows(mode);
   const r = (n: number): string => n.toFixed(4);
   return [...rows.flatMap((row) => [r(row[0]!), r(row[1]!), r(row[2]!), '0', r(row[3]!)]), '0 0 0 1 0'].join(' ');
 }
@@ -75,4 +82,23 @@ export function figureMatrix(mode: 0 | 1): string {
 export function worldContrast(mode: 0 | 1, slope = 1.7): { slope: number; intercepts: string[] } {
   const ground = hex(paperPair('ground')[mode]);
   return { slope, intercepts: ground.map((g) => (g * (1 - slope)).toFixed(4)) };
+}
+
+/** Recolours a canvas drawn in the night palette onto the page's own, pixel by pixel, with the same matrix
+ *  the figure filter uses: a stored drawing (a blueprint sheet) then sits on the page's paper by day and
+ *  on its night by night, with no filter on the page that shows it. */
+export function recolour(ctx: CanvasRenderingContext2D, mode: 0 | 1): void {
+  const rows = figureRows(mode);
+  const { width, height } = ctx.canvas;
+  const img = ctx.getImageData(0, 0, width, height);
+  const d = img.data;
+  const clamp = (v: number): number => Math.max(0, Math.min(255, Math.round(v * 255)));
+  for (let i = 0; i < d.length; i += 4) {
+    const [r, g, b] = [d[i]! / 255, d[i + 1]! / 255, d[i + 2]! / 255];
+    for (let c = 0; c < 3; c++) {
+      const row = rows[c]!;
+      d[i + c] = clamp(row[0]! * r + row[1]! * g + row[2]! * b + row[3]!);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
 }

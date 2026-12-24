@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-18",
+  "tag": "Lint",
+  "title": "A linter's suggested fix can move code past your own check.",
+  "why": "A project's check caught swallowed errors, while a linter rule it also ran suggests rewriting try/except/pass as contextlib.suppress, which the check could not see. When you add a check, look at what your other tools rewrite code into.",
+  "problem": "A project had its own gate against swallowed errors. It also enabled ruff's SIM rules, and SIM105 tells you to replace a try/except/pass block with a with contextlib.suppress(...) block.",
+  "cause": "The gate matched the shape of the code, not what it does. contextlib.suppress drops the same errors, but there is no except block left to match. Following the linter's advice would move the swallowed error past the gate, and both tools would stay green.",
+  "steps": [
+    "List the rewrites your other tools suggest or apply for the pattern your check looks for.",
+    "Make the check match the behaviour in each form. Here that means flagging a with item that calls contextlib.suppress, including through an import alias, as well as the empty except.",
+    "Add a test for each form that must fail, and one that a nearby harmless form passes."
+  ],
+  "solution": "Judge a check by what it is meant to stop, then follow that through every spelling of the code that tools will produce.",
+  "verification": "The finding came from reading the project's settings and code, not from a run. A later version of my own gate reports a suppress item as the same rule and has tests for the direct call, the bare imported name and aliases.",
+  "limitations": "A check can't follow every way code can drop an error. Other context managers that swallow exceptions are still not followed, so list the forms you cover and keep a reviewer for the rest.",
+  "category": "software-engineering",
+  "tags": [
+    "lint",
+    "python",
+    "error-handling"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-18",
+  "tag": "Lint",
+  "title": "Turn a new check on with a baseline that can only shrink.",
+  "why": "Fixing every existing hit before a new check goes on puts a pile of unrelated changes in front of it. Record today's hits in a baseline instead, fail any new hit, and fail any entry whose hit is gone.",
+  "problem": "A new code check found 12 existing hits in the scripts it covered. Fixing them all first would have put a dozen unrelated changes in one review, and the check would wait for all of them.",
+  "cause": "A check that fails on old hits can't go on until the code is clean. A check that ignores old hits forever lets them stay, and a plain ignore list can quietly grow.",
+  "steps": [
+    "Write today's hits to a baseline file, each entry as the rule, the file and the line's text, counted, so it survives the line moving.",
+    "Fail on any hit the baseline doesn't hold, including a second copy of a line it does hold.",
+    "Fail on a baseline entry whose hit is gone, so each fix is recorded when it lands.",
+    "Give the tool a command that only removes entries, and make the first-time setup refuse to rewrite an existing baseline."
+  ],
+  "solution": "The check is on from the first day for new code, and the old debt can only go down.",
+  "verification": "The source names a test for each rule above, covering today's hits held and only shrinking, a second copy of a known line as a new hit, and an entry that still matches after its line moves.",
+  "limitations": "A baseline holds debt, it does not pay it. Nothing forces the old entries to be fixed, so someone still has to work them down.",
+  "category": "software-engineering",
+  "tags": [
+    "lint",
+    "ci",
+    "migration"
+  ]
+}

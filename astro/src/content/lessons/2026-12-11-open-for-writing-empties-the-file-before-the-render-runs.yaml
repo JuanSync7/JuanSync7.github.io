@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Python",
+  "title": "open(path, 'w').write(render()) empties the file before render runs.",
+  "why": "An index tool rewrote a marked block in some of its pages with open(p, 'w').write(...) around its splice. Python opens, and so empties, the file before it works out the argument, so a page whose end marker was missing could be left empty. It now renders first and replaces each page whole.",
+  "problem": "A tool kept a generated block inside hand-written pages, between a start marker and an end marker, and rewrote only that block. If a page had the start marker but someone had deleted the end marker, the code that spliced in the new block raised an error.",
+  "cause": "In a call such as open(p, 'w').write(build()), Python evaluates open(p, 'w') before build(). Opening with 'w' empties the file at once. So if build() raises, nothing is written and the page, hand-written part and all, is left empty. A crash between opening and writing does the same. The source reports the fix, not a page that was lost.",
+  "steps": [
+    "Build the new text completely before you open any output.",
+    "Make a missing end marker a clear error that names the marker, before any page is touched.",
+    "Write the text to a temporary file in the same folder, then move it over the page with os.replace.",
+    "Remove the temporary file if anything fails."
+  ],
+  "solution": "The tool now renders each page first, stops with an error when the end marker is missing, and replaces each page whole through a temporary file, keeping its file mode.",
+  "verification": "The source reports tests that a page with an unclosed block and a page whose replace fails are both left as they were, with no temporary file behind.",
+  "limitations": "os.replace swaps the file in one step only within one file system, which is why the temporary file goes in the same folder.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "error-handling",
+    "integrity"
+  ]
+}

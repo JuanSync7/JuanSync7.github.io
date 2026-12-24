@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "tag": "Testing",
+  "title": "A test gate must not inherit the caller's pytest options.",
+  "why": "Two merge gates ran pytest with the environment of whoever started them. A PYTEST_ADDOPTS value set for other work could deselect a failing test, or make pytest only list tests and exit 0. The gates now drop those variables, and one needs proof that a test passed.",
+  "problem": "Before a branch could land, a gate ran the test suite over it and passed on exit 0. One gate ran a single branch and another ran a batch. Both started pytest as a child process with the parent's environment.",
+  "cause": "pytest reads extra command-line options from the PYTEST_ADDOPTS environment variable. A person or script that had set it for their own work, say to run one test with -k, passed it to the gate without knowing. With -k a failing test can be deselected. With --collect-only, pytest only lists the tests and exits 0. Exit 0 then said the suite passed, whatever had run.",
+  "steps": [
+    "Build the gate's environment yourself, and drop the PYTEST_ variables you do not set on purpose.",
+    "Have the run write a small report of how many tests passed, and fail the gate unless at least one passed and the report's exit status matches.",
+    "Keep the gate's scratch folder outside the repository, so tests do not find the repository's own pytest config above them.",
+    "Test the gate with -k and --collect-only set in the parent environment."
+  ],
+  "solution": "Both gates now drop the configured prefixes, and the batch gate needs a report with at least one passed test.",
+  "verification": "The source reports tests with an inherited selector and with collect-only for the gates. A review five days later moved the gate's scratch folder out of the repository, where the repository's pytest config had changed the test ids.",
+  "limitations": "A gate that already runs in a clean, isolated environment has nothing to inherit. Other tools read options from the environment too.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "ci",
+    "isolation",
+    "python"
+  ]
+}

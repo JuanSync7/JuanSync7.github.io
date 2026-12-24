@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-06",
+  "tag": "Operations",
+  "title": "A run that reaches its spending cap should still publish what is done.",
+  "why": "A nightly job counted the calls its cap stopped as failures and exited before publishing, so four nights paid in full and shipped nothing.",
+  "problem": "A nightly job summarises notes with a model, then rebuilds and pushes a site, under a $15 spending cap. For four nights every run reached the cap. The stopped calls counted as failures, so each run paid about $16 and exited before rebuilding. Four nights cost about $65 and published nothing.",
+  "cause": "A call stopped by the cap was treated like a call that broke. But every stopped page already fell back to its last good version, so the site was safe to publish all along.",
+  "steps": [
+    "Keep the cap as the fuse against a change that makes every page due at once.",
+    "Mark a call stopped by the cap as carried over, not failed. It is due again next run.",
+    "Treat as a hole only an item with no earlier result that other pages need, and stop the publish only for those.",
+    "Let an item nothing else needs yet wait a night, such as a page never written or a document not yet read, and say so on the build page.",
+    "Log each hole with its kind, key and cause."
+  ],
+  "solution": "With this rule a night does what fits under the cap and publishes. The first version still stopped on every item with no earlier result, so later nights published nothing until new pages, unread documents and a new project's story were each allowed to wait.",
+  "verification": "The source records the four nights and each kind later allowed to wait.",
+  "limitations": "This works only where a stopped item has a last good version, or is a kind nothing else needs yet. An item with neither, such as a summary other pages are built from, is still a hole and still stops the publish.",
+  "category": "systems-and-operations",
+  "tags": [
+    "cost-control",
+    "error-handling",
+    "ops"
+  ]
+}

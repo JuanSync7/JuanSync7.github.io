@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "tag": "Design",
+  "title": "Show each drawing rule as a drawing, so it can be judged by eye.",
+  "why": "My rules for diagrams and drawings were tables of text, so there was nothing to judge by looking. One page now draws every mark beside its rule, and a rule drawn nowhere is a listed gap.",
+  "problem": "About 130 visual rules sat in separate rule sets, for diagrams, engineering drawings, blueprints, page layout, the design system and figures. Each kind defined its own marks, all in words. A rule such as how far a line keeps from a box could be read but not seen.",
+  "cause": "A rule in words is checked by reading it and picturing the result, and two readers can picture it differently. A published visual grammar I admired gives every mark a meaning, a note on when to leave it out, and a drawing. Beside it, the gap in mine was plain.",
+  "steps": [
+    "Write one grammar of marks as data: what each means, when to use or leave it out, what gets it rejected, and the constants it draws with.",
+    "Generate one page from that data, with a plate per mark and, where useful, a plate of the wrong way.",
+    "Map every rule to the mark or step that shows it, and list any rule with none.",
+    "Fail the check when the page is older than the data."
+  ],
+  "solution": "The first page drew 23 marks and mapped all 87 rules of the six rule sets it covered. Reading it, I found more to change: arrows should turn only at right angles, a dimension should sit on its gap, and the clear gap between lines and boxes was too small.",
+  "verification": "The source reports two more review rounds after it. Raising the clear gap made an existing diagram's route a finding, so the rule caught its own knock-on.",
+  "limitations": "The page shows what a rule means, not that every drawing follows it. Each kind still needs its own checks.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "docs"
+  ]
+}

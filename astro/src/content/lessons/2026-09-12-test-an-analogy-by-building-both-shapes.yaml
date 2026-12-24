@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-12",
+  "tag": "Thinking",
+  "title": "Test an analogy by building both shapes it suggests.",
+  "why": "From chip design I expected 277 requirements to give thousands of graph nodes. Two generated test graphs showed the hierarchy, not the requirement count, set the size.",
+  "problem": "I wanted a traceability graph, from requirement through design, verification and CI, as big and connected as a chip-design flow. I described the goal with that analogy and expected 277 requirements to become thousands of nodes. The live graph had 15.",
+  "cause": "In that graph a node is one distinct object at one stage, so requirements that share an object merge. Hierarchy decides how many objects there are. My analogy carried over the size I was used to, without the rule that produces it.",
+  "steps": [
+    "State the analogy and the number it predicts.",
+    "Build each shape the analogy could mean, even as a generated sample, and count its nodes.",
+    "Count, and see where the numbers part from the prediction.",
+    "Say where the analogy holds and where it breaks."
+  ],
+  "solution": "Two generated test graphs settled it. One, with sections as objects, gave 40 nodes. The other, one object per requirement, gave 1,375 nodes in 275 disconnected islands of five. Neither matched the picture. That pointed at the missing piece: the hierarchy that joins them.",
+  "verification": "The source reports the two generated graphs and their counts, and the later design that joined two levels of hierarchy into one connected graph.",
+  "limitations": "Analogies still help me explain and test a design. They mislead when the number or shape is carried over without its cause.",
+  "category": "personal-learning",
+  "tags": [
+    "learning",
+    "thoughts",
+    "measurement"
+  ]
+}

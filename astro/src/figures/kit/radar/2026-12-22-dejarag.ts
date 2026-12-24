@@ -1,15 +1,18 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** DejaRAG (radar, 22 December 2026): a runtime that treats a revised question like a build. An index of
- *  cached retrieval results is kept, and when the question changes only what changed is searched again. A
- *  reuse is allowed through a barrier that rechecks access first, and a pallet carries the revised question. The orange card is the cached result that is drawn out and reused.
+ *  cached retrieval results is kept, and when the question changes only what changed is searched again. The
+ *  revised question waits on its pallet, and the locked cabinet is a source whose access was withdrawn.
+ *
+ *  The beats: the barrier rechecks access first and lifts (a reuse fails closed without it); then the drawer
+ *  of the index slides out; then the cached card rises out of it to be reused (the orange card, the one
+ *  working part). On the way back the card is set down, the drawer is shut, and the barrier falls.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const CYCLE = 9;
+const DRAWER = thenBack([[0.2, 0], [0.7, 0.2], [2.6, 0.3]], 5.4, 1.0); // prettier-ignore
 
 const spec: Spec = {
   id: '2026-12-22-dejarag',
@@ -33,13 +36,13 @@ const spec: Spec = {
   signature: { part: 'cache', noun: 'retrieval' },
   motion: {
     cycle: CYCLE,
-    says: 'the barrier boom lifts as the access check passes, and the drawer slides out so the cached card rises to be reused', // prettier-ignore
+    says: 'the barrier lifts as access is rechecked, then the drawer slides out and the cached card rises to be reused', // prettier-ignore
     lead: 'slide',
     tracks: [
-      { mover: 'gate.boom', action: 'open', keys: there([[0, 0], [0.8, -0.5], [2.4, -1.2]]) }, // prettier-ignore
-      { mover: 'cache.drawer', action: 'slide', keys: there([[0, 0], [0.4, 0.2], [2, 0.3]]) }, // prettier-ignore
-      { mover: 'cache.card', action: 'slide', keys: there([[0, 0], [0.4, 0.2], [2, 0.3]]) }, // prettier-ignore
-      { mover: 'cache.card', action: 'lift', keys: there([[0.2, 0], [0.8, 0.06], [2.4, 0.14]]) }, // prettier-ignore
+      { mover: 'gate.boom', action: 'open', keys: thenBack([[0, 0], [0.45, -1.2]], 6.8, 1.0) }, // prettier-ignore
+      { mover: 'cache.drawer', action: 'slide', keys: DRAWER },
+      { mover: 'cache.card', action: 'slide', keys: DRAWER },
+      { mover: 'cache.card', action: 'lift', keys: thenBack([[0.5, 0], [0.8, 0.07], [2.6, 0.14]], 4.4, 0.8) }, // prettier-ignore
     ],
   },
 };

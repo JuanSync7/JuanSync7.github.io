@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "tag": "LLMs",
+  "title": "Accept a model's answer only for what you asked it, and check it covers all of it.",
+  "why": "A model was asked whether offered pairs of topic names meant the same thing, and the code merged any two known names it answered about, even pairs never offered. A second step let a merge reply leave out or repeat input items. Both now check the reply against the request.",
+  "problem": "A docs pipeline used a model in two places. One step offered pairs of topic names and asked which were the same topic, then merged them. Another gave it numbered note fragments to group into one summary, each item citing its fragments.",
+  "cause": "The first step checked only that both names in an answer were known topics. A model can answer about a pair it was never shown, and the step merged that pair too. The second step trusted the grouping, so a reply that left a fragment out or cited one twice was accepted as it stood. A reply can fit the schema and still not answer the request.",
+  "steps": [
+    "Keep the exact set of questions you sent, such as each offered pair, sorted so that order does not matter.",
+    "Apply an answer only if its question is in that set.",
+    "Where a reply must account for every input, count the ids it cites and require each input exactly once.",
+    "Treat a reply that fails as no reply, and keep the last good result."
+  ],
+  "solution": "The pairs step now applies only offered pairs, in either order. The merge step refuses a reply unless the cited fragment ids match the input ids, once each.",
+  "verification": "The source reports tests that an answer for a pair not offered is ignored, an offered pair in either order is kept, and a merge with a missing or repeated id is refused.",
+  "limitations": "This checks the shape of the answer against the question, not whether the model judged well.",
+  "category": "ai-and-agents",
+  "tags": [
+    "llm",
+    "validation"
+  ]
+}

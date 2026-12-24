@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Reviews",
+  "title": "Rules buy the reviewer the name, not the catch.",
+  "why": "A fresh reviewer found every planted break with or without 33 rules. With the rules it named the broken rule in 22 of 24 findings, which is what lets a fixer or a person check the finding.",
+  "problem": "I wanted to know whether a reviewer agent needs the rule deck to find mistakes. Twelve copies of a small package each held one planted break, and two held none. Each copy was reviewed twice with no rules and twice with the 33 rules.",
+  "cause": "These breaks contradicted the code's own docstring or README, so a careful reader finds them without any rule. What the rules add is a shared name for the problem.",
+  "steps": [
+    "Give the reviewer the rules the code was written to.",
+    "Ask it to cite the rule with each finding.",
+    "Check a finding against the rule it cites before acting on it."
+  ],
+  "solution": "Both arms found 24 of 24 breaks within three lines of the change. With the rules, 22 of 24 findings named the rule. Without them, none did.",
+  "verification": "The source reports that the key saying which copy held which break was kept outside every copy.",
+  "limitations": "The breaks were easy. A break that only a rule makes wrong, or one inside a much larger change, could change the result. One model and two reviews per copy.",
+  "category": "ai-and-agents",
+  "tags": [
+    "review",
+    "agents",
+    "evals"
+  ]
+}

@@ -4,9 +4,7 @@ These rules apply to all code in this repo. They are enforced where possible by 
 
 ## Architecture
 
-- **Active stack:** Astro + React + TypeScript, in `astro/`. Static output, deployed to GitHub Pages at https://juansync7.github.io.
-- **Legacy stack:** Root-level `index.html` + `*.jsx` files using browser-side babel-standalone. Kept temporarily during migration. Do **not** add new features to the legacy files. Port to the Astro app instead.
-- **Conflicting Next.js app** in `src/`: deprecated. Do not touch except to delete once the Astro port is complete.
+- **The only stack:** Astro + React + TypeScript, in `astro/`. Static output, deployed to GitHub Pages and served at https://juansync.dev (the custom domain; `site` in `astro.config.mjs`). The earlier browser-Babel prototype and the Next.js scaffold have been removed; do not bring either back.
 
 ## TypeScript rules
 
@@ -64,6 +62,15 @@ The design-system page contains the live component specimens and starting recipe
 9. **A figure never holds the page.** Figures build one at a time, the one nearest the middle of the window first, with a painted frame between builds (`hooks/figureQueue.ts`). Work whose answer never changes is done at the site's build, not in a visitor's browser: a hidden-line scene's geometry is baked by the drawing kernel's `bake` in `pages/baked/[scene].json.ts`, through `shipScene` (rule 10). Unlike a plate (rule 7), such a figure still draws live, and only its numbers are made ahead. The figure module exports `ready`, which the registry awaits before mounting, so the first frame draws the baked numbers (`drawBaked`). A big scene ships its lines only and the page merges its plates from the sketch (`kit/bakedplates.ts`, the lab hero). A heavy figure draws itself in when the reader reaches it, part by part, so its arrival is part of its look (`kit/drawin.ts`: a hero 1.0 s, a card 0.6 s with a 0.08 s stagger, every draw-in done inside `REST_T`, so a still is whole); a figure below the fold builds ahead of the reader (`ahead` with `client:idle`) so only the pen is left when it scrolls in. The draw-in hides the arrival, not the work: bake and queue first. The rules and budgets are the web design playbook's performance rules in the experience vault.
 
 10. **A hidden-line scene follows the hidden-line playbook** (`.claude/skills/hidden-line/SKILL.md`, the owner's request of 1 December 2026: every hidden line hidden, no clipping, proper build mechanics and checks for all of it). Every scene is registered in `HIDDEN` (`figures/kit/hiddenline.ts`); the build bakes each through `shipScene` (`kit/hiddenship.ts`), which removes every stretch of still line a still plate hides (`kit/hiddencull.ts`) and fails on a clash, a cable off its route, a part outside its frame at rest or in motion, a line that would show through a plate, or a sunk detail. `npm run hidden-line:check` and `hidden-line:selftest` are in `npm run check`. The pen itself is the drawing kernel's and is not edited here.
+
+11. **A flip-book is a strip of whole pages** (Juan, 17 December 2026). A drawing that moves as a flip-book is a
+    strip in `figures/kit/flipstrips.ts`: a rule from a page number to that page's marks, in the look its subject
+    already has (`pencil` or `brush` today). The kernel (`kit/flipbook.ts`, `kit/flippad.ts`) pages it at 12 a
+    second, adds the hand's seeded boil and draws the booklet (a stapled block, the pages to come lifted as one bent stack, one falling); the `flip-book` figure throws on a strip that fails
+    `stripIssues` (a jump, a repeated page, a registered mark that moves, a loop that does not close).
+    `npm run figures:flipbook:selftest` is in `npm run check`. The rules are R-FIG-35 to 38 and the playbook is
+    the experience vault's `Playbooks/flip_book` (a draft card, so no copy is synced here yet). Its page is
+    `/lab/flip-book/`.
 
 ## Links to a part of a page
 
@@ -226,7 +233,7 @@ not a free-text category in one file. `npm run lessons:check` checks the whole c
 
 ## Commits
 
-- Branch off `develop` for migration work; merge to `main` only when a milestone is shippable.
+- Branch off `main` and merge back through a pull request when the work is shippable.
 - Conventional-commit-ish prefixes (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`) keep history scannable.
 
 ## Doing the work
@@ -235,7 +242,6 @@ not a free-text category in one file. `npm run lessons:check` checks the whole c
 - **Design pages to Juan's taste.** Before designing or changing a page, section, component or page motion, read the `site-taste` skill (`.claude/skills/site-taste/SKILL.md`): what he has said, what is built, what he rejected, and what is still open. Drawings use the `figure` skill.
 - Don't introduce abstractions for hypothetical futures. Three repetitions is the bar for extraction.
 - Don't write comments that restate the code. Comments are for *why*, not *what*.
-- Don't add backwards-compat shims to legacy `*.jsx` files — they're being replaced wholesale.
 
 
 ## Seeded tabletop-room work

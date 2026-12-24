@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-11",
+  "tag": "Docs",
+  "title": "Compact a growing page by moving detail down, never by cutting it.",
+  "why": "When a rule file or a note grows too big, shortening it loses cases and quotes nobody can get back. Move the detail one level down, leave a line and a link, and commit the move on its own.",
+  "problem": "My rule files and notes kept growing as projects sent in feedback. A page past a few hundred lines is slow to read, and the obvious fix is to tidy it by summarising. A summary drops the case that proved the rule, the exact quote and the number.",
+  "cause": "A summary replaces detail with a shorter claim about it. The reader can no longer check the claim, and the detail is gone from the only page that held it.",
+  "steps": [
+    "Pick what moves down a level: old cases of a rule to a cases file, a settled section to its own note, finished items to an archive.",
+    "Leave a line where it was that says it exists and links to it.",
+    "Make the compaction one commit with nothing else in it, so the diff shows only moves.",
+    "Before committing, check that every id still exists in one place, every link resolves, and every quote and number is in its new place word for word."
+  ],
+  "solution": "If one of those checks can't be shown, leave the page big. A big page is a nuisance. A lost case can't be got back from a summary.",
+  "verification": "The procedure was later used to split a long delivery note, in two move-only commits.",
+  "limitations": "Apart from a report that lists pages over their size limit, the checks are done by hand. More moves mean more links to follow, so stop at the level a reader really needs.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "docs",
+    "knowledge",
+    "git"
+  ]
+}

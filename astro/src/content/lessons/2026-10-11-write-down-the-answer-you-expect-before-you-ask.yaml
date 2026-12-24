@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-11",
+  "tag": "Agents",
+  "title": "Write down the answer you expect before you ask.",
+  "why": "An agent that writes its predicted answer and the signal behind it before asking me turns my reply into right or wrong, and each miss shows something it did not know about me.",
+  "problem": "An agent that works for me asks me questions, and each one costs my time. Many it could have answered itself from what it already knew about how I decide. It had no way to tell which, and no way to learn from my answers.",
+  "cause": "A bare question hides the agent's guess. Without the guess, my reply can't show whether its picture of me was right, and nothing improves.",
+  "steps": [
+    "Before asking, write the answer you expect and the signal it comes from, such as a principle I stated or something I said before. No signal means no prediction.",
+    "Show the prediction beside the question.",
+    "Score each reply as a hit, a miss, partly right, or a bad question.",
+    "For each miss, name the missing signal and propose it as a line for my notes."
+  ],
+  "solution": "A kind of question that keeps hitting can be asked less. One that keeps missing is asked every time.",
+  "verification": "By mid-December the running record showed 65 answered questions: 57 hits, 3 partly right, 3 misses, 1 bad question and 1 unclear.",
+  "limitations": "A high hit rate on easy questions proves little about hard ones. A proposed line enters my notes only on my word, not on the agent's guess.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "measurement",
+    "process"
+  ]
+}

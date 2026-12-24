@@ -2,7 +2,7 @@
 // server and on the built site served by `astro preview`).
 //   npm run blueprint:check                every spec against its component or page, every view
 //   npm run blueprint:selftest             breaks specs and code on purpose; each must be caught
-//   npm run blueprint -- <id> [--store]    the A3 sheets: figures-out/blueprint-<id>[-phone].png, or
+//   npm run blueprint -- <id> [--store]    the A3 sheets, day and night: figures-out/blueprint-<id>[-phone][-night].png, or
 //                                          with --store public/blueprints/ (the design system's copy)
 //   npm run blueprint -- all --store       every sheet
 // Options: --url=<server> (default http://127.0.0.1:4321). Needs Playwright's Chromium.
@@ -38,11 +38,13 @@ if (args.includes('--selftest')) {
     'a literal that equals the token',
     'a template part that is not there',
     'a fixed column marked fill',
+    'tables under the drawing while the foot has room',
   ];
   let missed = 0;
   for (const name of names) {
     const only = name.includes('template') || name.includes('column') ? 'blog-post' : 'paper-action';
-    const r = await results(`only=${only}&break=${encodeURIComponent(name)}`);
+    const sheets = name.startsWith('tables') ? '&sheets' : ''; // a sheet's fault shows only when sheets are drawn
+    const r = await results(`only=${only}&break=${encodeURIComponent(name)}${sheets}`);
     const found = r.some((x) => x.problems.length > 0);
     if (!found) missed++;
     console.log(`blueprint selftest: ${found ? 'ok' : 'MISSED'} - ${name}`);
@@ -70,7 +72,14 @@ const dir = args.includes('--store') ? 'public/blueprints' : 'figures-out';
 mkdirSync(dir, { recursive: true });
 for (const x of r) {
   if (!x.sheet) continue;
-  const name = `${args.includes('--store') ? '' : 'blueprint-'}${x.id}${x.view === 'desktop' ? '' : `-${x.view}`}.png`;
-  writeFileSync(`${dir}/${name}`, Buffer.from(x.sheet.split(',')[1], 'base64'));
-  console.log(`wrote ${dir}/${name}${x.problems.length ? ` (with ${x.problems.length} problem(s))` : ''}`);
+  const stem = `${args.includes('--store') ? '' : 'blueprint-'}${x.id}${x.view === 'desktop' ? '' : `-${x.view}`}`;
+  // the day sheet as <stem>.png, the night sheet as <stem>-night.png
+  for (const [name, data] of [
+    [`${stem}.png`, x.sheet],
+    [`${stem}-night.png`, x.sheetNight],
+  ]) {
+    if (!data) continue;
+    writeFileSync(`${dir}/${name}`, Buffer.from(data.split(',')[1], 'base64'));
+    console.log(`wrote ${dir}/${name}${x.problems.length ? ` (with ${x.problems.length} problem(s))` : ''}`);
+  }
 }

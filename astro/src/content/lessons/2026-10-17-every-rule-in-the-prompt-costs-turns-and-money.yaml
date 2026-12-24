@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Agents",
+  "title": "A rule deck in the prompt costs turns and money.",
+  "why": "On a small task, 13 rules took 27% more turns and 82% more spend than none. Rules change the output, but each one should earn its place.",
+  "problem": "A rule deck in the system prompt looks free once it is written. Measuring it against the same task with no rules showed it is not.",
+  "cause": "The rule text rides along on every turn, so each turn costs more. Following the rules also adds turns: the rule runs wrote config files and error messages that the runs without rules never wrote.",
+  "steps": [
+    "Record turns and cost for each arm when you test a rule set, not only the score.",
+    "Compare the gain in checks with the extra cost.",
+    "Move rules a tool can decide out of the prompt, so the prompt keeps only rules that need judgement."
+  ],
+  "solution": "On a small script, 13 rules took 27% more turns and 82% more spend than no rules, and 30 rules a further 10% and 15%. On a harder task, 33 rules cost 32% more than 13 for a gain of a fifth of a check on average.",
+  "verification": "The source reports the costs from both graded runs.",
+  "limitations": "The spend is notional, on a subscription, and each run is one task and one model (Claude Opus). The extra spend also bought real changes, such as config files and clear error messages, so cost alone does not show that a rule is wasted.",
+  "category": "ai-and-agents",
+  "tags": [
+    "llm",
+    "cost-control",
+    "measurement"
+  ]
+}

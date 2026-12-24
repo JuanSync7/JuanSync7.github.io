@@ -1,4 +1,5 @@
-// Proves the two layout kernels the game page stands on. Seat tags: every seat's tag faces out of
+// Proves the layout kernels the game page stands on, and that every rule drawing stands on its
+// ground line (no foot ring or mark reaching it). Seat tags: every seat's tag faces out of
 // the table (over a back seat, under a front one, beside a seat at either end) on the plants the
 // game draws. Pop-ups: a bubble opens under its anchor when it fits, over it when it does not,
 // and is pushed in from every edge of the window. Usage: npx tsx scripts/games/layout-selftest.ts
@@ -6,6 +7,10 @@ import { bakePlant } from '../../src/figures/kit/cards/plantbake';
 import { LIMITS } from '../../src/lib/games/pits/types';
 import { placePop } from '../../src/lib/ui/place-pop';
 import { seatTags, sideOf } from '../../src/lib/games/seat-tag';
+import { TUTORIAL } from '../../src/figures/kit/cards/tutorial';
+import { SETTING_ART } from '../../src/figures/kit/cards/settingart';
+import { ground } from '../../src/figures/kit/cards/tutorialparts';
+import type { Drawing } from '../../src/figures/kit/cards/tutorialparts';
 import { expect, failures } from './rig';
 
 // 1. Seat tags, on the squashed circle of an isometric table.
@@ -48,7 +53,33 @@ for (let players = LIMITS.players[0]; players <= LIMITS.players[1]; players++) {
   );
 }
 
-// 2. Pop-ups.
+// 2. Rule drawings stand on their ground line: no mark over the line's span reaches it (R-GAME-63).
+const nums = (d: string) => (d.match(/-?\d*\.?\d+/g) ?? []).map(Number);
+function touchesGround(drawing: Drawing): string[] {
+  const out: string[] = [];
+  for (const g of drawing.art.filter((m) => m.role === 'hatch')) {
+    const [x0 = 0, y = 0, x1 = 0, y1] = nums(g.d);
+    if (nums(g.d).length !== 4 || y !== y1) continue;
+    for (const m of drawing.art) {
+      if (m === g) continue;
+      const n = nums(m.d);
+      for (let i = 0; i + 1 < n.length; i += 2)
+        if ((n[i] ?? 0) >= x0 && (n[i] ?? 0) <= x1 && (n[i + 1] ?? 0) > y - 0.6) {
+          out.push(m.role);
+          break;
+        }
+    }
+  }
+  return out;
+}
+for (const [id, drawing] of Object.entries({ ...TUTORIAL, ...SETTING_ART }))
+  expect(`the ${id} drawing: nothing reaches its ground line`, touchesGround(drawing).length === 0);
+expect(
+  'the ground check finds a foot ring on the line',
+  touchesGround({ ...TUTORIAL.play, art: [...TUTORIAL.play.art, ground(40)] }).length > 0,
+);
+
+// 3. Pop-ups.
 const view = { w: 390, h: 844 };
 const pop = { w: 300, h: 260 };
 const below = placePop({ x: 40, y: 100, w: 18, h: 18 }, pop, view, 8, 12);

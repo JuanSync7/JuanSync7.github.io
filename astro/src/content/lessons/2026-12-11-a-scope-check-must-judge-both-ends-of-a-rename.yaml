@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Security",
+  "title": "A check on which files a change may touch must judge both ends of a rename.",
+  "why": "Two scope checks refused any change outside the folders a task was allowed to touch, but for a rename they looked only at the new path. A file moved from outside the scope into it passed. They now judge the old path too.",
+  "problem": "Two review playbooks each had a scope check. A task could change only some folders, such as a work folder for its own notes, and the check refused a diff that touched anything else. Each diff entry had a status and a path, and a rename could carry its old path too.",
+  "cause": "The checks read only the new path. A rename also removes the file at its old path, so moving a source file into the work folder changes the source tree while every new path stays in scope. The same review found that the runner passed when its list of checks was empty, because no check ran, and it never checked the list's shape.",
+  "steps": [
+    "For every rename, judge the old path and the new path against the scope.",
+    "Refuse a rename entry whose old path is empty or not text.",
+    "Test four cases: out of scope to in, in to out, in to in, and a plain change.",
+    "Check the list of checks before any runs, and refuse an empty or malformed one."
+  ],
+  "solution": "Both checks now judge both paths of a rename. The runner refuses a broken list of checks before it starts.",
+  "verification": "The source reports tests over those four cases for both checks, and that a broken list is refused before any check starts.",
+  "limitations": "This needs the diff to carry the old path. Without rename detection a diff shows a delete and an add, which the check already judges as two paths.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "git",
+    "review"
+  ]
+}

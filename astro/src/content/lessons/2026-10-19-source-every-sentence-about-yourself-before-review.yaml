@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-19",
+  "tag": "Writing",
+  "title": "Source every sentence about yourself before anyone reviews the draft.",
+  "why": "Drafts written in my name gave me actions, feelings and plans the record didn't hold, and a blind reader couldn't catch them because it never sees the record. The writer lists each sentence about me with its source first.",
+  "problem": "An agent drafting posts in my name had me writing software tests by hand. I don't hand-write code. In the next round the drafts again made up a scene, and also gave me feelings and plans, such as \"I liked them a lot\" and \"the next road I want to fix\". Most were cut before review, and two lines went out in published posts.",
+  "cause": "A line about me fits the paragraph and sounds right, so reading can't tell it from a true one. The blind reader saw only the drafts, not my notes, so it judged reading, not truth.",
+  "steps": [
+    "Before the blind read, list every sentence about me, including feelings and plans.",
+    "Give each one its source, a note, a repository or my own words.",
+    "Cut or flag any line without one."
+  ],
+  "solution": "Truth gets its own step, done by the writer, who is the only one holding the record.",
+  "verification": "The source reports that the writer's own pass caught a made-up opening scene and unstated feelings before review, and that pass is now the step. The two lines that went out are left for me to confirm or cut.",
+  "limitations": "It needs a record to check against. A script could list the first-person sentences, but a person still has to judge each one.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "provenance",
+    "review"
+  ]
+}

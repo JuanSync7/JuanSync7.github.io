@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-18",
+  "tag": "Review",
+  "title": "Review a clean copy to learn what a reviewer says when nothing is wrong.",
+  "why": "An agent reviewer gave a clean copy of the code as many findings as a broken one, 13 a review. Without that baseline, a count of findings looks like signal.",
+  "problem": "I tested agent code reviewers on copies of one change, each with one planted fault, and ran the same reviewer on a clean copy too. A single reviewer raised 13 findings a review on a broken copy, and 13 on the clean one.",
+  "cause": "Most findings on any copy were plausible style and hardening notes, not the planted fault. A reviewer asked for findings will find some. So the number of findings measures the reviewer's habit, not the code.",
+  "steps": [
+    "Include an unbroken copy in every review test, under a neutral name the reviewer can't decode.",
+    "Score a fault as found only when a finding names that fault, not when a finding lands near its lines. Read the candidates by hand.",
+    "Compare each review with the clean copy's, and judge by what it names, not how much it says."
+  ],
+  "solution": "Treat the clean copy's findings as the noise floor. Here they also turned up real defects in the reference code.",
+  "verification": "The source reports that of 211 findings within three lines of a planted fault, 120 named them, and one real catch sat four lines away.",
+  "limitations": "One change, one model, and the hand audit had one rater and no second. A clean copy shows the noise, it doesn't reduce it.",
+  "category": "ai-and-agents",
+  "tags": [
+    "review",
+    "evals",
+    "agents"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Testing",
+  "title": "Do not read a test report from a run that a signal ended.",
+  "why": "A check judged tests from the JUnit report a test command wrote, even when a signal had killed the command, so the report could be one it never finished. It now refuses before reading. A related check let a later pass of a repeated case hide its failure.",
+  "problem": "A check ran a project's test command, then parsed the JUnit XML file it wrote to see which tests failed. It handled a timeout and a normal red or green exit, but still read the report when a signal had killed the process.",
+  "cause": "Python's subprocess gives a process ended by a signal a negative return code, such as -9 for SIGKILL. That is neither a pass nor a test failure. The run never finished, so a report on disk says nothing reliable about it. It may be an older run's file, or stop part way. A second check kept each case by name, so a later pass overwrote an earlier failure.",
+  "steps": [
+    "Read the exit status before the report. A negative code means a signal ended the run.",
+    "Refuse the run as incomplete, and say which signal ended it.",
+    "When the same case appears twice in a report and any failing run should count, as when deciding whether a planted fault was caught, let a failure or error win.",
+    "Test the refusal with a faked negative exit, so no real process has to be killed."
+  ],
+  "solution": "The check now refuses with an input error before opening the report when the exit code is negative. The second check keeps a failure when a case repeats.",
+  "verification": "The source reports a test that fakes a negative exit and expects the refusal, and tests of the repeated case.",
+  "limitations": "A shell wrapper can turn a signal into an ordinary code, such as 137 for SIGKILL, which looks like a test failure.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "python",
+    "error-handling"
+  ]
+}

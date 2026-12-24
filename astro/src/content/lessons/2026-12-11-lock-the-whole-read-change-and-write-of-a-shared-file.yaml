@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Concurrency",
+  "title": "Lock the whole read, change and write of a shared file, on a file of its own.",
+  "why": "Two tools read a shared record file, added an entry and wrote it back with an atomic rename. Two runs at once could both read the old file, and the later write dropped the other's entry. Each now locks a separate lock file for the whole cycle.",
+  "problem": "One tool recorded the exact bytes of a reviewed note in a shared config file. Another added review findings to a shared record. Each read the file, merged its change, and replaced the file through a temporary file and a rename.",
+  "cause": "An atomic rename prevents a torn file, not a lost update. Two overlapping runs both read the same old version, each writes it back with its own change, and the later rename wins. A lock on the data file itself would not hold either, because the rename puts a new file at that path while a waiting run holds a lock on the old one.",
+  "steps": [
+    "Open a separate lock file beside the data, such as config.json.lock, and take an exclusive flock on it.",
+    "Read, merge and replace the data while holding it, and close the lock file in a finally block.",
+    "Keep the lock file out of version control.",
+    "Tell any cleanup tool that the lock file is disposable."
+  ],
+  "solution": "Both tools now take this lock around the cycle, and the lock files are ignored by git.",
+  "verification": "The source reports tests where overlapping adds keep every finding. Five days later a review found that a cleanup tool counted the new lock files as unsaved work, so a working copy that had run either tool could never be removed. The lock names were added to its disposable files.",
+  "limitations": "flock works between processes on one machine. On a network file system, or across hosts, it may not hold.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "integrity",
+    "linux"
+  ]
+}

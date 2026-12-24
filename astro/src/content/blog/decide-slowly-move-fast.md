@@ -3,7 +3,7 @@ title: "Decide slowly, then move fast"
 excerpt: "Before you build is the cheapest window a project will ever have, and it's the one we rush."
 category: thoughts
 date: 2026-10-18
-cover: scene-2026-12-21-decide-slowly-move-fast
+cover: scene-2026-12-22-decide-slowly-move-fast
 readTime: "6 min"
 tags: ["Planning", "Chip design", "Agents", "Process"]
 ---

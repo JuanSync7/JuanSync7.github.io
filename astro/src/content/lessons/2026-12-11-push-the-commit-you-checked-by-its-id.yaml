@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Git",
+  "title": "Push the commit you checked, by its id, not whatever HEAD is by then.",
+  "why": "A sync script ran its outgoing check and then pushed HEAD. A commit made while the check ran went out unchecked. It now reads the commit id first, checks that commit, refuses if HEAD moved, and pushes the id.",
+  "problem": "Before a sync pushed to the shared branch, it ran a check over what it was about to send. The check can take a while. The push then named HEAD, the checkout's current commit at the moment of the push.",
+  "cause": "HEAD is read when the push runs, not when the check started. Another process on the same checkout, such as a session committing its own work, could add a commit while the check ran. The push then sent that commit, which no check had read.",
+  "steps": [
+    "Read the commit id once, before the check, with git rev-parse --verify HEAD.",
+    "Run the check on that commit.",
+    "Before pushing, read HEAD again and refuse if it moved, so the person runs the sync again.",
+    "Push the id itself, as git push origin <id>:refs/heads/<branch>."
+  ],
+  "solution": "The sync now freezes the id, runs the check on it every time, refuses when HEAD moved during the check, and pushes that id.",
+  "verification": "The source reports a test that adds a commit at the moment of the push and finds that the checked commit, not the new one, was pushed.",
+  "limitations": "This guards one checkout. A commit someone else pushes to the remote in the meantime is a separate case, handled by merging and checking again.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "integrity",
+    "ci"
+  ]
+}

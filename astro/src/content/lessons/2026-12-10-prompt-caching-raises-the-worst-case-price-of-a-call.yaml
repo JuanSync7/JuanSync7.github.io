@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "tag": "Cost",
+  "title": "Turning on prompt caching raises the worst-case price of a call.",
+  "why": "A run held back a fixed reserve under its spending cap before each model call. Marking the prompt for caching made the largest call dearer than that reserve, because writing to the cache costs more than plain input. Pricing only the cached block at the write rate, under its own size limit, kept the reserve.",
+  "problem": "A nightly job sent long prompts to a model API. Before each call it held back a reserve sized for the largest prompt it allowed, so no call could push spend past the cap. The work then marked the system prompt for prompt caching, so later calls that start the same way read it more cheaply.",
+  "cause": "The worst-case check priced the whole largest prompt at the cache-write rate and came to about $1.07, above the $1.00 reserve. Raising the reserve to $1.10 left two smaller caps no room for even one call. Shrinking the largest prompt instead cut what every call could send.",
+  "steps": [
+    "Find which part of the request is marked for caching. Only that part pays the write rate.",
+    "Give that part its own size limit, and refuse a larger one rather than cut it.",
+    "Price the worst case as that limit at the write rate plus the rest of the prompt at the input rate, and test that it fits the reserve."
+  ],
+  "solution": "Only the system block is now priced at the write rate, under a limit of 150,000 bytes, well above the largest system prompt then sent, about 50 KB. The prompt limit went back to 300,000 bytes and the reserve stayed at $1.00.",
+  "verification": "The source reports the shipped worst case at about $0.995, inside the reserve. A test had caught the raised reserve starving the smaller caps.",
+  "limitations": "This covers one cached block. Several cache points, or a longer cache lifetime with its own price, need their own sum.",
+  "category": "ai-and-agents",
+  "tags": [
+    "cost-control",
+    "llm",
+    "caching"
+  ]
+}

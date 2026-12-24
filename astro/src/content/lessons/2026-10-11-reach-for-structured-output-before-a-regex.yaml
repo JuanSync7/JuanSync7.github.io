@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Code",
+  "title": "Reach for structured output before a regex.",
+  "why": "Matching a tool's text breaks silently when its wording or spacing changes. Use the tool's structured output, its exit code or a parser first, and keep a pattern for when nothing else works.",
+  "problem": "Coding agents like to get facts out of text with regular expressions, substring tests and splitting lines on spaces. It works on the output in front of them. When the wording, spacing, order or language of that output changes, the match still runs and quietly returns the wrong thing.",
+  "cause": "A text pattern encodes a guess about how something prints, not what it means. A tool that offers a structured form makes no promise about its readable text.",
+  "steps": [
+    "Go down a list before writing a pattern: the tool's JSON or porcelain output, its exit code, a real parser, a library type, an enum.",
+    "In tests, assert on an exit code or a field, and on text only where the text is itself a contract, such as a key name.",
+    "When a pattern really is the only way, put it in one named function, keep it in config, anchor it, and test it on text that must match and text that must not."
+  ],
+  "solution": "Make a fragile match rare, named and loud when it fails, instead of common and silent.",
+  "verification": "The expected check is a lint that lists each new pattern, substring test or split on tool output for a reviewer to justify.",
+  "limitations": "Some outputs have no structured form, such as older tools or free-form logs. Then the pattern rules apply.",
+  "category": "software-engineering",
+  "tags": [
+    "code",
+    "maintainability",
+    "testing"
+  ]
+}

@@ -168,12 +168,12 @@ export const EXPERIENCE = {
  *  REPOS item; null when the evidence is private work with no repo). The full text of each area stays
  *  in profile.json and is read on /about. `tag` matches a profile point. */
 export const EXPERIENCE_TILES = [
-  { kind: 'adoption', repo: 'claude-code-linux-setup', tag: 'adoption & governance', stat: '~100', title: 'Claude Code, company-wide', caption: 'engineers using it daily, under a policy IT owns and users cannot override.' },
-  { kind: 'knowledge', repo: 'doc2md', tag: 'knowledge', stat: '1 RAG', title: 'Company knowledge', caption: 'one company-wide base on AWS Bedrock, plus a private one per customer project.' },
-  { kind: 'measurement', repo: 'doc2md', tag: 'measurement', stat: '−39%', title: 'Measured first', caption: 'the nDCG a reranker was costing, found before anyone shipped it.' },
-  { kind: 'agents', repo: 'project-keel', tag: 'agents', stat: '1 graph', title: 'Agentic delivery', caption: 'owned tasks with typed inputs and outputs, traced to the customer requirement.' },
-  { kind: 'platform', repo: 'bedrock-platform', tag: 'platform', stat: '1 API', title: 'One gateway', caption: 'every team reaches any model, Bedrock or self-hosted, through LiteLLM.' },
-  { kind: 'visibility', repo: null, tag: 'visibility', stat: '3.3M', title: 'Licence analytics', caption: 'Slurm jobs analysed to forecast licence use and cut memory waste.' },
+  { kind: 'adoption', repo: 'claude-code-linux-setup', tag: 'adoption & governance', title: 'Claude Code, company-wide', caption: 'About 100 engineers use it daily, under a policy IT owns and users cannot override.' },
+  { kind: 'knowledge', repo: 'doc2md', tag: 'knowledge', title: 'Company knowledge', caption: 'One company-wide base on AWS Bedrock, plus a private one per customer project.' },
+  { kind: 'measurement', repo: 'doc2md', tag: 'measurement', title: 'Measured first', caption: 'Found a reranker cutting nDCG by 39%, before anyone shipped it.' },
+  { kind: 'agents', repo: 'project-keel', tag: 'agents', title: 'Agentic delivery', caption: 'Owned tasks with typed inputs and outputs, traced to the customer requirement.' },
+  { kind: 'platform', repo: 'bedrock-platform', tag: 'platform', title: 'One gateway', caption: 'Every team reaches any model, Bedrock or self-hosted, through one LiteLLM API.' },
+  { kind: 'visibility', repo: null, tag: 'visibility', title: 'Compute & licence dashboard', caption: '3.3M Slurm jobs and 1,300+ licence features in one view, so management can see memory waste and judge licence use.' },
 ] as const;
 
 
@@ -185,7 +185,7 @@ export const OFF_HOURS = {
 export const CONTACT_SECTION = {
   title: 'Let’s build',
   accent: 'something.',
-  body: 'Happy to talk agentic systems, LLM platforms, or getting AI past an IT security review.',
+  body: 'Open to senior AI-platform roles, founding-engineer and co-founder conversations, and forward-deployed work. Happy to talk agentic systems, LLM platforms, or getting AI past an IT security review.',
 } as const;
 
 /** One row of a header menu: where it goes and a plain line on what is there. */

@@ -1,0 +1,23 @@
+{
+  "date": "2026-08-21",
+  "tag": "Data",
+  "title": "Across two files, write the one with no other copy first.",
+  "why": "Two files written one after the other aren't a transaction. If the run dies between them, data that exists nowhere else can be lost, so that file now goes to disk first.",
+  "problem": "A converter split each document's metadata in two: small descriptors stayed in the main document file, and a sidecar file took the large extracted knowledge. A build wrote both files.",
+  "cause": "Two separate writes can be interrupted between them. If the file that is easy to rebuild is written first and the run dies, the other file is lost or stale. The source records that a crash between the writes lost authored data.",
+  "steps": [
+    "For each file, ask whether its contents can be rebuilt from something else.",
+    "Write the irreplaceable one first and make it durable, for example by writing a temporary file, flushing it and renaming it into place.",
+    "Write the rebuildable one second.",
+    "Report a field that appears in both files as an error, so the two can't silently disagree."
+  ],
+  "solution": "The order changes what a crash costs. A crash after the first write leaves the irreplaceable file safe and the other one to regenerate.",
+  "verification": "The source reports round-trip fuzzing of 8,000 cases, three bundles built three times with byte-identical output, and a reviewed set of findings all fixed. A direct check is to kill the process between the two writes and confirm no authored data is gone.",
+  "limitations": "Ordering protects one file, not consistency. Readers can still see the new sidecar with the old main file until the second write lands. Where both must change together, use a real transaction or a single file.",
+  "category": "software-engineering",
+  "tags": [
+    "data",
+    "integrity",
+    "error-handling"
+  ]
+}

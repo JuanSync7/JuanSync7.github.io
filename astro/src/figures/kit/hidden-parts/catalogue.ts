@@ -43,6 +43,8 @@ import { flapBoard } from './parts/airport.ts';
 import { andonStation } from './parts/factory.ts';
 import { toolChest } from './parts/workshop.ts';
 import { cardReader } from './parts/punchcards.ts';
+import { cordSwitchboard } from './parts/exchange.ts';
+import { highJump } from './parts/athletics.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -127,6 +129,8 @@ export const PARTS: readonly Part[] = [
   copyStand,
   uprightPiano,
   typewriter,
+  cordSwitchboard,
+  highJump,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);
