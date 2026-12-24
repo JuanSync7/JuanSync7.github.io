@@ -52,16 +52,17 @@ export function ball(at: Pt, r: number, accent: boolean): Mark {
 }
 
 /** A turned piece: its outline, the front edge of every collar, and pen strokes that bend round
- *  its shaded side. A dark piece is shaded close and far round, a light one sparsely. `rims` are
+ *  its shaded side. A profile may start above the table, for a part standing on a collar. A dark piece is shaded close and far round, a light one sparsely. `rims` are
  *  heights already at the card's size. */
 export function turned(profile: Profile, rims: readonly number[], accent: boolean): Mark[] {
   const top = profile[profile.length - 1] ?? [0, 0];
+  const foot = profile[0]?.[0] ?? 0;
   const right: Pt[] = profile.map(([h, r]) => [CX + r, BASE - h] as const);
   const left: Pt[] = profile.map(([h, r]) => [CX - r, BASE - h] as const).reverse();
-  const outline: Poly = [...right, ...left, ...arc(0, profile[0]?.[1] ?? 0, 180, 0)];
+  const outline: Poly = [...right, ...left, ...arc(foot, profile[0]?.[1] ?? 0, 180, 0)];
   const marks: Mark[] = [{ d: pathOf(outline), role: 'line', accent }];
   const [step, reach] = accent ? [2.6, 62] : [1.25, 118];
-  for (let h = 0.8; h < top[0]; h += step)
+  for (let h = foot + 0.8; h < top[0]; h += step)
     marks.push({ d: pathOf(arc(h, radiusAt(profile, h), 8, reach, 8), false), role: 'hatch', accent });
   for (const h of rims) marks.push({ d: pathOf(arc(h, radiusAt(profile, h), 0, 180), false), role: 'frame', accent });
   marks.push({ d: pathOf(arc(top[0], top[1], 0, 360, 28)), role: 'line', accent });
