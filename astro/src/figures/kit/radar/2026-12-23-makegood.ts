@@ -1,5 +1,5 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** makegood (radar, 23 December 2026): a server between an AI agent and the systems it changes. Each call is
  *  written in a ledger before it leaves, and a lost reply ends in a lookup or a person, never a blind retry.
@@ -8,9 +8,9 @@ import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
+/** The story is told, held, then put back by hand (R-SC-35): the shutters are pushed shut, the cord is pulled
+ *  and the ledger line is cleared, each by its own action, all at rest before the loop starts again. */
 const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
   id: '2026-12-23-makegood',
@@ -35,9 +35,9 @@ const spec: Spec = {
     says: 'the line is written in the ledger, the cord is plugged up to the jack to place the call, and the drop shutters fall open to ask for an answer', // prettier-ignore
     lead: 'connect',
     tracks: [
-      { mover: 'record.entry', action: 'scribble', keys: there([[0, 0], [1, 1]]) }, // prettier-ignore
-      { mover: 'exchange.cord', action: 'connect', keys: there([[0, 0], [0.8, 0.65], [2.2, 1]]) }, // prettier-ignore
-      { mover: 'exchange.drops', action: 'open', keys: there([[0, 0], [1, 0], [2.6, 1.5]]) }, // prettier-ignore
+      { mover: 'record.entry', action: 'scribble', keys: thenBack([[0, 0], [1, 1]], 5.3, 0.4) }, // prettier-ignore
+      { mover: 'exchange.cord', action: 'connect', keys: thenBack([[0, 0], [0.8, 0.65], [2.2, 1]], 4.8, 0.4) }, // prettier-ignore
+      { mover: 'exchange.drops', action: 'open', keys: thenBack([[0, 0], [1, 0], [2.6, 1.5]], 4.1, 0.6) }, // prettier-ignore
     ],
   },
 };
