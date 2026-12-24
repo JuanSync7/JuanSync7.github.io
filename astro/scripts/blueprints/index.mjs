@@ -59,6 +59,7 @@ const WITHOUT = {
   'HardwareIcon.tsx': 'a static icon; its geometry is in figures/kit/hardware and the icon playbook',
   'SlideIcon.tsx': 'a static icon; its geometry is in figures/kit/slides and the slide-icons playbook',
   'Monogram.astro': 'an SVG mark: its geometry is the drawing',
+  'MonogramBlock.astro': 'an SVG mark: its geometry is the drawing (lib/mark/sj.ts)',
   'MarginNote.astro': 'drawn only in the gutter of a 2000 px page; not measured at 1280 or 390',
   'NightNav.astro': 'wraps PaperNav (paper-nav)',
   'NightFooter.astro': 'wraps PaperFooter (paper-footer)',
