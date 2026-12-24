@@ -3,7 +3,7 @@ title: "What the number leaves out"
 excerpt: "Seven tools on my repo radar this week turn a worry into a number, and the ones worth trusting print, beside it, what the number cannot see."
 category: thoughts
 date: 2026-12-20
-cover: layer-stack~9
+cover: scene-2026-12-20-what-the-number-leaves-out
 readTime: "6 min"
 tags: ["Agents", "Radar", "Verification", "Tools"]
 ---
