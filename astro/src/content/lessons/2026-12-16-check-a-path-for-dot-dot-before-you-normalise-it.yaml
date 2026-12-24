@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-16",
+  "tag": "Security",
+  "title": "Check a path for .. before you normalise it, or a symlink can hide.",
+  "why": "A guard refused any output path that ran through a symlink, but it walked the path after os.path.abspath had tidied it. abspath removes link/.. as text, while the system follows the link first, so the guard checked a different path from the one used. It now refuses .. before normalising.",
+  "problem": "A set of generators wrote, replaced and deleted files under one folder. A guard made sure no part of an output path was a symbolic link, so a linked folder could not send a write or a delete outside the tree. It walked the path one part at a time.",
+  "cause": "os.path.abspath and os.path.normpath work on text. They turn out/link/../file into out/file without asking what link is. The operating system resolves a path left to right, so it follows link first, and .. then leads to the parent of the link's target, which can be anywhere. A guard that walks the tidied path never meets the link.",
+  "steps": [
+    "Refuse a .. part in the path as given, before any normalising.",
+    "Walk the path as given, and check each part with os.path.islink.",
+    "Allow .. only in a root the caller chose on purpose, such as a relative root of .., and refuse it below that root.",
+    "Run the guard on every output folder, file and deletion before the first write."
+  ],
+  "solution": "The guard now refuses .. below the tree's root before it normalises and walks the path as written. Every builder checks all its outputs before it writes or deletes anything.",
+  "verification": "The source reports tests with a linked folder hidden behind .., cleanup refused before listing, and a relative root of .. still accepted.",
+  "limitations": "Checking the parts and then opening the file leaves a short gap in which a folder could be swapped for a link. Opening each folder relative to its parent closes that gap.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "python",
+    "linux"
+  ]
+}

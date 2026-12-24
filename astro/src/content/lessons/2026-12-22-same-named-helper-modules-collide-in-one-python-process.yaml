@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-22",
+  "tag": "Python",
+  "title": "Two helper modules with the same name collide when tests share one Python process.",
+  "why": "Each tool folder kept its helper in a module with the same name (here _common) and imported it by putting its folder on the search path. In the full suite a script got the helper another test had loaded first, and failed or gave wrong verdicts.",
+  "problem": "A self-test put its own folder at the front of the module search path and imported its helper by name. Alone it passed. In the full test suite it failed, saying the helper had no function it was sure to have.",
+  "cause": "Python keeps every imported module in one table by name, sys.modules, and an import looks there first. Once any test has loaded a module of that name, every later import of it gets that module, whatever the search path says now. The self-test also removed the name from the table when it finished, which took away a module another test still owned.",
+  "steps": [
+    "Load a helper from its file path under a name of its own, with importlib's spec_from_file_location.",
+    "Where sibling modules import the helper by its short name, bind your helper to that name only while they load, then put back what was there.",
+    "Never remove a module from sys.modules that your code did not add.",
+    "Test it by planting a stand-in under the shared name, then check that the script works and the stand-in is still there."
+  ],
+  "solution": "The self-test and the other scripts that found the helper by the search path now load it by path, or bind it to the shared name only while their sibling modules load. Each has a test that plants a stand-in first.",
+  "verification": "The source reports that each new stand-in test failed before the fix.",
+  "limitations": "A script that only ever runs as a fresh process cannot meet another's module, so those were left alone.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "testing",
+    "isolation"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Agents",
+  "title": "A word from an agent's own vocabulary is jargon to the person it asks.",
+  "why": "An agent asked me whether a rule file stays approved once it gains clauses, and I could only reply 'when you say adopt what do you mean?'. Ask in plain words, with the example inside the question.",
+  "problem": "An agent working for me kept its own labels for things, and one of them, 'adopt', was a tag in its rule files. It used that word in a question to me, and I could not answer. Earlier, another session had said 'fanout' where a plain explanation would do. My notes for agents already asked for no jargon, and it still slipped in.",
+  "cause": "A word the agent has used many times feels plain to it. To the reader it is a term with no definition. A question built on it costs a round trip, or gets a guessed answer.",
+  "steps": [
+    "Before asking, read the question as someone who never saw the agent's files.",
+    "Replace each internal label with what it means, or define it once in the sentence.",
+    "Put a concrete example inside the question, so the answer can be a choice."
+  ],
+  "solution": "Asked again in plain words, whether agents should follow a clause I had not read at once or wait for me, the question got a real answer straight away.",
+  "verification": "In the record of the agent's questions, which I score, the first one is marked a bad question. The plain-words version got a reply with a reason.",
+  "limitations": "A line in my notes alone did not stop it, so this needs a reader to notice. A list of the agent's own labels could catch some cases before the question is sent.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "llm",
+    "writing"
+  ]
+}

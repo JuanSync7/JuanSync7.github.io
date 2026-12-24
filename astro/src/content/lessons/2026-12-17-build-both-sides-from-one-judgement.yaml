@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-17",
+  "tag": "Privacy",
+  "title": "When two pieces of code each handle the special cases, build both from one judgement.",
+  "why": "A privacy scan built the text it sent to a model in one place and the push gate's verdict in another, each handling the same special cases in its own way. A fix on one side opened a hole on the other, so both now come from one reading of each document.",
+  "problem": "Before text was pushed, a scan sent each line to a model to find private terms, with known secrets and names masked out first. A gate then decided which files could go, clearing a line only once it had been read. Both had to handle the same awkward cases in how text can be written.",
+  "cause": "The masked copy and the verdict were built by separate code, line by line, so each special case was handled twice, and the two did not always agree. The source records the result: a fix on one side could let a secret or a name reach the model, or let the gate clear a line the model never read as written.",
+  "steps": [
+    "Read each document once into the views both sides need, each mapped back to the original text.",
+    "Run one matcher pass over those views to find every term.",
+    "Build the masked copy and the verdict from that one list of findings.",
+    "Refuse a document that cannot be read this way, rather than guess.",
+    "Test over generated documents that no copy holds anything the verdict flags."
+  ],
+  "solution": "One function now gives each line's masked copy and the gate's findings together, and every gate that judged text calls it.",
+  "verification": "The source reports a test over generated documents that every copy holds none of what its findings flag, and a final review whose open gaps are written down as known limits.",
+  "limitations": "One judgement removes the disagreement, not every gap. Where the matcher itself misses something, both sides now miss it together.",
+  "category": "security-and-networking",
+  "tags": [
+    "privacy",
+    "llm",
+    "maintainability"
+  ]
+}

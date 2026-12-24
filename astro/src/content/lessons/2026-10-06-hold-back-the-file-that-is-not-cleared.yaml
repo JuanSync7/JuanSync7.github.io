@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-06",
+  "tag": "Git",
+  "title": "Hold back the file a check has not cleared, and push the rest.",
+  "why": "A privacy scan before each push stopped everything when any one file failed, so clean pages waited with it. Take only the uncleared files out of the commit, with a reason, and check what git will really send.",
+  "problem": "A notes repository is scanned for personal data before every push. Any single problem stopped the whole push: one failed scan batch, one word waiting for an answer, one listed name in one note. Pages that were already clean waited too. The scan would not run until its own evaluation passed, so one failed evaluation ended the sync before anything went out.",
+  "cause": "The gate answered one question for the whole push. So the push was as slow as its worst file, and a fault in the scanner looked the same as a leak.",
+  "steps": [
+    "Give each file a reason it is not cleared: a line the scanner has not read yet, a listed name, an unknown pattern match, a secret.",
+    "After staging, take those files back out of the commit and record why. Leave everything else staged.",
+    "Run the gate on what the push will carry, read from git: every commit since the upstream and the index, not the disk.",
+    "Treat a failed scan batch as unread lines, so only its files wait for the next run."
+  ],
+  "solution": "Clean files go now, and a held file goes once a later run clears it or someone answers for it.",
+  "verification": "The source lists a test for each rule, such as a failed batch holding only the files it covered.",
+  "limitations": "A file already inside an unpushed commit cannot be taken out without rewriting that commit, so the gate fails and names it. A held page can leave a pushed page linking to nothing, so links into held pages need handling too.",
+  "category": "security-and-networking",
+  "tags": [
+    "privacy",
+    "git",
+    "validation"
+  ]
+}

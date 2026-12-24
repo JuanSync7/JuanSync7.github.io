@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Agents",
+  "title": "Keep a rule in the prompt where the model breaks it unaided.",
+  "why": "A check catches a broken rule after the fact, and then a fix round repairs code written the wrong way. Where the model breaks a rule on its own, holding the rule in the prompt was cheaper.",
+  "problem": "Once a rule has a check, it is tempting to drop it from the prompt. On a package task with no rules, the model typed tuning numbers into the code in 5 of 5 runs, and passed rows around as raw dictionaries in 5 of 5. With the rules, 10 of 10 runs did neither.",
+  "cause": "A check only says no. If the writer never had the rule, nearly every run fails the check and needs a fix round, and the fix reworks code already shaped the wrong way.",
+  "steps": [
+    "Run the task without the rule and see whether the model breaks it.",
+    "If it does, keep the rule in the prompt and add the check as the backstop.",
+    "If it does not, let the check hold the rule and take it out of the prompt."
+  ],
+  "solution": "On these runs one review and fix round cost about $1.08 a run, while holding the 13 rules added about $0.16 a run ($0.81 across five runs). So holding the rule was the cheaper way to get the same code.",
+  "verification": "The source reports the counts and costs from graded runs. The cost comparison is its estimate, not a run where the rules were dropped in favour of checks.",
+  "limitations": "One task, one model (Claude Opus) and notional cost. A rule the model already follows unaided takes prompt space for nothing.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "lint",
+    "cost-control"
+  ]
+}

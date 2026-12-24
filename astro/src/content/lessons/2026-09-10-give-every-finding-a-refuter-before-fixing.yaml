@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-10",
+  "tag": "Agents",
+  "title": "Give every audit finding a refuter before anyone fixes it.",
+  "why": "A 14-agent audit of 28 scripts confirmed 67 findings and refuted 9. Fixing the raw list would have spent work on false findings, so each one now has to survive an attempt to knock it down first.",
+  "problem": "Agents auditing a set of admin scripts produce many findings quickly, and each reads like a real bug.",
+  "cause": "An agent asked to find problems reports ones that look plausible, and some are wrong. Fixing a false finding costs a slice of work and can add code that guards nothing.",
+  "steps": [
+    "Keep the agents that verify separate from the agents that author findings.",
+    "Give each finding one refuter whose job is to disprove it.",
+    "Reproduce the finding, ideally as a failing test, before fixing.",
+    "Fix only what survives, one slice at a time, with the failing test first."
+  ],
+  "solution": "Refuting is not only about cutting. The same audit confirmed four controls the scripts were believed to enforce and did not, including a check that could never pass.",
+  "verification": "The source reports 67 confirmed and 9 refuted findings, and that the fixes were made test-first.",
+  "limitations": "A refuter can be wrong in the other direction and dismiss a real bug. An unfinished refutation is not a refutation, so keep it open.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "review",
+    "evidence"
+  ]
+}

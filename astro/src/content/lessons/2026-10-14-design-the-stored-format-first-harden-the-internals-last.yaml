@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-14",
+  "tag": "Design",
+  "title": "Design the stored format first. Harden the internals last.",
+  "why": "Data already written in a format is what makes a change expensive. Settle the formats that will outlive the code first, and freeze hardening of parts that are going to be replaced.",
+  "problem": "A project was due to move its records from a database store to a new store that would replace it. Effort went into hardening the database store, the part due to go, while the store that would stay did not exist yet.",
+  "cause": "Code can be rewritten cheaply. Records already written cannot, because each one has to be migrated or read in its old shape for as long as it is kept. Hardening a part that will be replaced is paid for twice: once now, and again when it goes.",
+  "steps": [
+    "List the formats that will hold data: on-disk layouts, record schemas, hash formats, chains of records.",
+    "Design and review those before polishing the code around them.",
+    "For each queued hardening item, ask whether it unblocks a capability. If not, freeze it until its part is the one that stays."
+  ],
+  "solution": "Order the work by what is expensive to change later, not by what looks weak today. One exception holds: a defect that already loses or corrupts data is fixed now.",
+  "verification": "No measured outcome is reported. A reviewer can check the queue: every open hardening item should name the capability it unblocks or the data loss it stops.",
+  "limitations": "This is a planning rule from one project, kept as a trial. A later report from the same project, where a temporary record kept too little to be moved without losing history, points the same way. Where the current store is the one that stays, harden it.",
+  "category": "software-engineering",
+  "tags": [
+    "planning",
+    "data",
+    "migration"
+  ]
+}

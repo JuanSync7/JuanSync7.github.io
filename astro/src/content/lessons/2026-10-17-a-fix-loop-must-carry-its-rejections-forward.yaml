@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Reviews",
+  "title": "A fix loop must carry its rejections forward.",
+  "why": "When each reviewer starts fresh, it raises again what the fixer already rejected, and the loop ends only at its cap. Pass the last round's rejections and reasons to the next reviewer.",
+  "problem": "Five review and fix loops were capped at three rounds. All five stopped at the cap, and none reached zero findings. Of the 20 findings the fixer rejected, 14 were the same two findings, raised again every round.",
+  "cause": "Each round used a fresh reviewer. That keeps it independent, but it never sees what was already rejected or why, so it finds the same thing and asks again. A reviewer that always finds something also means a rule like 'stop at zero findings' never fires.",
+  "steps": [
+    "Give the next reviewer the rejected findings with the fixer's reasons.",
+    "Let it raise one again only with new evidence.",
+    "Stop when a round has no high or medium findings, and keep the round cap as the backstop."
+  ],
+  "solution": "The cap is what ended these loops, so keep it. Carrying rejections forward stops repeats from using up the rounds.",
+  "verification": "The source reports the findings per round across the five loops: 37, 31 and 23, falling about a fifth a round. Carrying the rejections forward is a proposal and was not run here.",
+  "limitations": "Five loops, one task, one model. On these runs a stop on severity would still have reached round three, because medium findings kept appearing.",
+  "category": "ai-and-agents",
+  "tags": [
+    "review",
+    "agents",
+    "process"
+  ]
+}

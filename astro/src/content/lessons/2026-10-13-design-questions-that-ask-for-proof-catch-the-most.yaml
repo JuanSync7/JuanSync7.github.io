@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-13",
+  "tag": "Design",
+  "title": "Design questions that ask for proof catch the most mistakes.",
+  "why": "In a backtest on a frozen first design, questions like 'which test proves it?' caught more later mistakes than lessons from similar projects. Ask for evidence first.",
+  "problem": "The hypothesis going in was that an outside view, a pre-mortem built from comparable projects' history, would be the stronger way to challenge a new design. To test it, a project template's first design documents were frozen. Two fresh agents each asked 30 questions of them, one from my checklist of lenses (the angles I review a design from) and one from the outside view.",
+  "cause": "Many of that project's later mistakes were claims nobody checked: a re-run that was never proven safe, practices declared but not enforced, docs never tested against the code. Questions that demand proof go straight at that kind of mistake. The outside view found what a template's lifecycle breaks, such as how a fix reaches projects already generated from it.",
+  "steps": [
+    "Ask of every claim in the design what fails when it is broken, and which test shows it.",
+    "Then ask the outside-view questions for what your own lenses miss: ownership, upgrades, what ships by mistake.",
+    "Keep both lists, because they catch different mistakes."
+  ],
+  "solution": "The lens checklist caught 13 of 47 later mistakes and the outside view 9. Together they caught 15, more than either. They still missed about two thirds, so the review is held again as features are added.",
+  "verification": "A third agent scored both sets blind, labelled X and Y. On your own project, freeze an early design, list its later mistakes from the history, and score each question set against them.",
+  "limitations": "One project and one scorer, so this is a first number, not proof. The blinding was by instruction only, and the outside view drew on sources published after day one. A company with few projects of its own may gain more from the outside view.",
+  "category": "software-engineering",
+  "tags": [
+    "design",
+    "review",
+    "evidence"
+  ]
+}

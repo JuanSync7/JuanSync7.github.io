@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-09",
+  "tag": "Agents",
+  "title": "Make the gate fail when no file an agent loads links to a policy.",
+  "why": "A gate now fails when a docs policy isn't linked within one hop of the file agents always load. It found one real miss. Its comment says it proves an agent was pointed at the policy, not that it understood it.",
+  "problem": "A project's documentation style policy existed, but nothing an agent reads at the start linked to it, so nothing pointed agents writing docs at it.",
+  "cause": "An agent reads the root instruction file every session and follows links from it. A policy that no such file names is invisible, however good it is. Nothing checked that link, so the gap stayed silent.",
+  "steps": [
+    "List every practice whose only mechanism is a document.",
+    "Fail the gate when such a document isn't linked from the root agent file or one hop from it.",
+    "Write the check's limit in its comment and design record: it proves the pointer exists."
+  ],
+  "solution": "The stated limit stops a green gate from being read as more than it is. Whether agents follow the policy needs a different check, such as reviewing their output against it.",
+  "verification": "The source reports the new check found exactly one violation on the real tree, the style policy, which was then linked from the root file and three other docs.",
+  "limitations": "One hop is a choice. A deeper link might still be read, and a one-hop link can still be skipped. That a rule must reach the agent is an earlier lesson. This one makes the check automatic.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "docs",
+    "lint"
+  ]
+}

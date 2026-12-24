@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-18",
+  "tag": "Writing",
+  "title": "The fix for too many headings is a few at the turns.",
+  "why": "The first drafts had a heading every few paragraphs, and the rewrite with none was hard to skim. Three to five headings at the story's turns, worded as beats, beat both.",
+  "problem": "A blog post draft had seven or eight headings, one per idea, as bare labels such as \"The cheap window\". It read like a set of boxes. The rewrite removed every heading, and a blind reader then found it hard to skim and to come back to.",
+  "cause": "A heading per idea cuts the thread that carries the argument, while no headings leave nothing to grab on a screen. Swinging to the opposite extreme traded one fault for the other.",
+  "steps": [
+    "Write the prose first, as one stream.",
+    "Then add three to five headings at the act breaks.",
+    "Word each as a story beat, such as \"Where I broke my own rule\", not as a topic label or the section's conclusion.",
+    "Let the opening run about 100 words before the first heading."
+  ],
+  "solution": "The final version of one post had four headings, at its act breaks, and kept the stream's opening.",
+  "verification": "The source reports that a post check now fails fewer than three or more than five headings, and the wording is left to a reviewer.",
+  "limitations": "This is for a post read start to end. A reference page, or an article read again as a reference, may need more.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing"
+  ]
+}

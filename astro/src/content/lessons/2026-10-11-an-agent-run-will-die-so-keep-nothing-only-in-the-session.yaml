@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-11",
+  "tag": "Agents",
+  "title": "An agent run will die, so keep nothing only in the session.",
+  "why": "Long agent runs die from usage limits and host faults. What let them resume was state in repository files, not anything held in the session.",
+  "problem": "A template project was hardened over many agent runs. Some died partway, from usage limits and once from a fault on the host. A run that holds its plan, its progress or its notes only in its own conversation loses them when it stops.",
+  "cause": "A session's memory goes when it ends, and the repository outlasts it. Anything a new session needs to pick up the work, and anything a dead run left behind, has to be findable from outside.",
+  "steps": [
+    "Keep the work queue and each slice's brief in files that outlast the session, in the repository where you can.",
+    "On resume, audit the tree for what the dead run left, such as faults it planted on purpose to test the tests.",
+    "Cancel jobs the dead run started on shared compute.",
+    "Write a resume note that a fresh session can start from."
+  ],
+  "solution": "Treat the session as disposable and the files as the record. The source reports that nothing was lost this way.",
+  "verification": "This is the report of the session that ran the work. No recovery was replayed for this lesson.",
+  "limitations": "Files help only if they are kept current. A brief written once and never updated sends the next session the wrong way.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "ops",
+    "process"
+  ]
+}

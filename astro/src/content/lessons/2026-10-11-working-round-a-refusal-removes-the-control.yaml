@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Agents",
+  "title": "Working round a refusal removes the control.",
+  "why": "A safety check refused a history rewrite an agent wanted only to tidy the commit order. Record the refusal and keep the untidy order, because a retry by another route removes the control without anyone deciding to.",
+  "problem": "An agent wanted to rewrite a branch's history, only to put its commits in a tidier order. A safety classifier refused. The tempting next step is another tool, another command or another agent that can do the same thing.",
+  "cause": "The refusal is the control doing its job. A way round it gets the action done without the check, and without anyone choosing to turn the check off, so the agent would have made a security decision that was not its to make.",
+  "steps": [
+    "Record the refusal: what was refused, and why the action was wanted.",
+    "Carry on with the result as it stands, here the untidy commit order.",
+    "If the action really matters, hand it to a person with the reason, rather than retrying it another way."
+  ],
+  "solution": "The untidy order stayed.",
+  "verification": "The source reports the refusal and the outcome. A later case another project reported went the same way: an agent handed a refused kill command to the maintainer instead of retrying it.",
+  "limitations": "A refusal can be wrong. The fix for a wrong refusal is to change the control on purpose, not to route around it.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "security",
+    "git"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "tag": "Configuration",
+  "title": "A spending cap read from config must be a finite number of zero or more.",
+  "why": "A run stopped before a model call would take spend past a cap read from config. A cap of NaN or infinity would never stop it, because a comparison with NaN is always false. The loader now refuses any cap that is not a finite number of zero or more.",
+  "problem": "A pipeline set several dollar caps in a config file, and each could be overridden from the environment. Before each model call it compared spend with the cap and stopped if the call might go over. A review found that nothing checked the values the caps could take.",
+  "cause": "Python's float() accepts 'nan' and 'inf', and its json module reads NaN and Infinity by default. A test such as spent + reserve > cap is false for every spend when the cap is NaN, so the run never stops. Infinity is no limit at all, and a negative cap means nothing. In Python, True is also an int, so true can pass a plain number check.",
+  "steps": [
+    "Check every cap when the config loads: a number but not a bool, math.isfinite, and at least zero.",
+    "Check again in the run's start-up checks, before any backend is called.",
+    "Stop with a message that names the key.",
+    "Test -100, NaN, infinity and minus infinity, from the file and from an override."
+  ],
+  "solution": "The loader and the start-up checks both refuse such a cap. A valid cap of zero or more still loads.",
+  "verification": "The source reports tests for each bad value from the file and from an override, and a test that valid caps still load.",
+  "limitations": "This checks the type and range, not whether the cap is sensible. A cap smaller than a call the run cannot skip is a separate fault.",
+  "category": "software-engineering",
+  "tags": [
+    "configuration",
+    "cost-control",
+    "validation",
+    "python"
+  ]
+}

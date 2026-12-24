@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Python",
+  "title": "A folder walk that cannot read a folder skips it without a word.",
+  "why": "Three checks treated a read error as nothing there. Python's os.walk ignores errors unless given a handler, and a helper returned no lines on any failure, so each check passed over files it never read.",
+  "problem": "A review found the same fault in three checks on one day. A lint gate walked its source folders. A documentation check read the changed documents. A third check scanned a tree for files a test run had left behind. Given a folder or file it could not read, each one passed, having judged less than it was asked to.",
+  "cause": "By default os.walk calls no handler when it cannot list a folder, so that folder and everything below it simply do not appear. The documentation helper caught every OSError and returned an empty list, meant for a base file that did not exist yet. An unreadable document then looked like one with no lines, and no lines means no findings.",
+  "steps": [
+    "Pass os.walk an onerror function that raises, so a folder it cannot list stops the walk and is named.",
+    "Catch only the error you expect, such as FileNotFoundError, and only where the caller said that absence is allowed.",
+    "Turn any other read error into the check's own could-not-check result, never a pass.",
+    "Test it with a folder or file whose read permission you remove."
+  ],
+  "solution": "The three checks now refuse with a result that names the folder or file. Only an absent base file that the caller marked optional still reads as empty.",
+  "verification": "The source reports a new test for each check. A later review found a document the change adds but the tree lacks, and the check now refuses that too.",
+  "limitations": "A test run as root may not show the fault, since root can read almost anything. Try a missing file as well.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "error-handling",
+    "testing"
+  ]
+}

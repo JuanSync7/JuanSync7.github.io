@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Agents",
+  "title": "Thirty rules did no worse than thirteen.",
+  "why": "A guide capped a rule list at about twelve on an assumption. Measured on two tasks, 30 or 33 rules scored about the same as 13, so the count was not the limit yet.",
+  "problem": "My guide for agents said a rule list should hold about twelve rules. The code rules had grown past that, and the plan was to split them to fit. The cap had come from another project's practice, not from a measurement.",
+  "cause": "A cap like that feels safe, but nobody had checked whether a model loses rules past it. Splitting or cutting rules to meet an untested number can drop rules that were working.",
+  "steps": [
+    "Run the same task with no rules, the short list and the long list, scored by a grader written in code.",
+    "Repeat on a harder task that touches more kinds of rule.",
+    "Change the guide to match what was measured, and say what was not."
+  ],
+  "solution": "On a small script the mean was 7.8, 9.1 and 9.0 of 10 checks for 0, 13 and 30 rules. On a harder package task it was 26.6, 28.6 and 28.8 of 29 for 0, 13 and 33 rules. Five days later the guide stopped setting a rule count. It moves rules a tool can decide into checks instead.",
+  "verification": "The source reports both runs, with graders proven on planted breaks first.",
+  "limitations": "Both tasks are small and use one model (Claude Opus), with ten and five runs per arm. Most checks passed in every arm, so a loss could hide there. Whether a harder task, rather than more rules, lowers the score is untested.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "llm",
+    "measurement"
+  ]
+}

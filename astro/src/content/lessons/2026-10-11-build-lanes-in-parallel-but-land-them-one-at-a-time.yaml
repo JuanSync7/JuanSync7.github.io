@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-11",
+  "tag": "Git",
+  "title": "Build lanes in parallel, but land them one at a time.",
+  "why": "Two branches can each pass every check and still break each other once both are merged. Land one, rebase the next onto the new main, and run the full gate again before main moves.",
+  "problem": "To go faster, up to four agent lanes built at once, each a branch with one slice of work, and each ran its checks and went green. But green apart is not green together: two changes can each be fine and clash once both are in.",
+  "cause": "A gate result belongs to the tree it ran on. A lane's green was for that lane on top of an older main. Once another lane lands, main is a different tree, and the earlier result says nothing about the merge.",
+  "steps": [
+    "Let lanes build at the same time, each on its own branch.",
+    "Land one lane at a time.",
+    "Before landing the next, rebase it onto the new main and run the full gate again on that tree.",
+    "Move main only by fast-forward, so it only ever points at a tree that was gated as it is."
+  ],
+  "solution": "Building stays parallel and cheap. Only the landing is serial.",
+  "verification": "The source reports the method. It also reports a later case where the full check was skipped after a merge and the integration branch went red although each lane was green.",
+  "limitations": "Serial landing costs a full gate per lane, so a slow gate limits how many lanes land in a day. A lane that is already pushed and shared should merge main in rather than be rebased.",
+  "category": "software-engineering",
+  "tags": [
+    "git",
+    "ci",
+    "delivery"
+  ]
+}

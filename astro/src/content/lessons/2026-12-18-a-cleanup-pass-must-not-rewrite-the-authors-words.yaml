@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-18",
+  "tag": "Writing",
+  "title": "A cleanup pass may add a labelled note, but it must not rewrite the author's words.",
+  "why": "An agent sweep for wrong text rewrote lesson notes kept in my first-person voice into cautious third-person text, and reworded two published articles. The fix put the earlier words back and kept each correction beside them, labelled as the agent's unconfirmed reading.",
+  "problem": "A sweep read every note for stale, unlinked or wrong text, and agents edited each area on its own branch. Where a note said more than its sources showed, they rewrote it. Lesson bodies in my voice became hedged third-person text, headings that recorded my rulings were renamed, and a sentence in each of two published articles was reworded.",
+  "cause": "The sweep read every sentence as text it could correct. But some text is a record of who said it. Once rewritten, a sentence in my voice and an agent's guess read the same, and a later reader cannot tell which one is my stance. Changing a published sentence also changes what readers were told, without the author deciding.",
+  "steps": [
+    "Before editing, sort the text by whose it is: the author's own words or text kept in the author's voice, a ruling, published text, or machine-written notes.",
+    "Correct machine-written notes in place.",
+    "Leave the rest as written and add the correction below it, marked as the agent's unconfirmed reading.",
+    "For published text, put the correction where only the author sees it, and let the author change the public sentence."
+  ],
+  "solution": "Before the branches landed, the lesson bodies and ruling headings came back, with the corrections as labelled notes below them. Each article's correction moved below its private marker for me to decide.",
+  "verification": "The source changes show each restored passage next to its labelled note, across lessons, protocols, research, backlog, examples and two articles.",
+  "limitations": "A labelled note can still be wrong. It only keeps the guess apart from my words until I read it.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "provenance",
+    "review"
+  ]
+}

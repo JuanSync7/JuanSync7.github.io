@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-17",
+  "tag": "Agents",
+  "title": "Sort a rule by when it is decided, not when it is checked.",
+  "why": "Rules sent to the reviewer because a reviewer can check them reach the writer only as findings. If the code's shape depends on the rule, each finding means a rebuild.",
+  "problem": "The code rules had been split between a writer and a reviewer, and the test for the split was whether a reviewer could check the rule. That sent rules like 'parse input into typed records at the edge' and 'pass the clock and the environment down from the entry point' to the reviewer.",
+  "cause": "Those rules decide every function signature. Code written without them is the wrong shape, so a review finding cannot be fixed with an edit, and the code has to be restructured. Being checkable after the fact says nothing about when the decision is made.",
+  "steps": [
+    "For each rule, ask when its decision is made.",
+    "Give the writer every rule the code's shape depends on.",
+    "Give a tool every rule it can decide, and leave the reviewer the judgement that comes after the code exists.",
+    "Keep a rule with the writer as well when its tool catches only part of it."
+  ],
+  "solution": "Three rules that shape the code moved from the reviewer to the writer: two decide signatures, one how input is read. Until a rule's tool exists, the rule stays where it was, so nothing is dropped on the way.",
+  "verification": "The change is recorded in the rule deck. No run compared rebuild work before and after the move.",
+  "limitations": "This is a design argument, approved and applied, not a measured result. The first split began from a rule-count limit that later measurement did not support, but where each rule's decision is made still decides where it belongs.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "review",
+    "code"
+  ]
+}

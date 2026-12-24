@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-05",
+  "tag": "Docs",
+  "title": "Decisions kept in an assistant's memory need a reviewed doc.",
+  "why": "Design decisions pinned in an assistant's memory sit outside the repository, so nobody reviews them and other people and tools never see them. Writing them into a doc and reviewing it found two that contradicted an accepted decision record.",
+  "problem": "Early design decisions for a project lived only in the AI assistant's pinned memory. When I asked whether those items were also in the repository's docs, they were not.",
+  "cause": "Memory sits outside the repository. It is not versioned with the code, no review reads it, and another person, machine or tool working on the repository does not load it. A contradiction between a remembered point and a written decision record stays hidden, because the two are never read side by side.",
+  "steps": [
+    "Ask which decisions exist only in the assistant's memory.",
+    "Write them into a versioned doc in the repository.",
+    "Review that doc against the accepted decision records, and fix contradictions before committing."
+  ],
+  "solution": "Keep the doc as the source and let memory point at it.",
+  "verification": "The source reports that a review of the new doc found 11 issues, two of them places where it contradicted an accepted decision record. They were fixed before the doc was committed with the gate green.",
+  "limitations": "Memory still helps an assistant start quickly. The risk is when it is the only copy. It was the review, not the writing alone, that found the contradictions.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "docs",
+    "agents",
+    "review"
+  ]
+}

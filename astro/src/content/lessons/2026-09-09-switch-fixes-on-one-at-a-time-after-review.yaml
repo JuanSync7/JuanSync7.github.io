@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-09",
+  "tag": "Ops",
+  "title": "Review each drafted fix before you switch it on, then switch fixes on one at a time.",
+  "why": "Agents drafted five urgent fixes. Reviews came back incomplete for four, and planted faults showed some of their tests missed a broken fix, so none were switched on. Each will go live alone, with a way back.",
+  "problem": "After a full review of a monitoring system ranked its problems, agents drafted fixes for the most urgent tier, including supervision for a background collector and a daylight-saving parsing fix. Two other fixes in the tier had already been proven.",
+  "cause": "A drafted fix with green tests can still be incomplete, because its tests may not fail when the fix is wrong. Switching several on at once also makes it hard to tell which one broke something.",
+  "steps": [
+    "Let agents write unit files and patches, but not enable services or run destructive actions.",
+    "Give each fix to a reviewer who plants a fault in it and checks that its tests fail.",
+    "Hold any fix the reviewer marks incomplete.",
+    "Switch passing fixes on one at a time, each with a rollback ready."
+  ],
+  "solution": "Separate writing a fix from activating it.",
+  "verification": "The source reports that four of the five reviews came back incomplete, one with two critical findings, and that reviewer mutation showed several fix tests missed a deliberately broken fix. Activation was held.",
+  "limitations": "This is slower when a fix is urgent. It also trusts the reviewer's planted faults, which cover only the faults someone thought of.",
+  "category": "systems-and-operations",
+  "tags": [
+    "review",
+    "testing",
+    "ops"
+  ]
+}

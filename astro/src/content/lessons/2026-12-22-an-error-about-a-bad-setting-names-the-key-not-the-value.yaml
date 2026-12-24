@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-22",
+  "tag": "Security",
+  "title": "An error about a bad setting should name the key, never the value.",
+  "why": "Python's int() error repeats the text it could not read, so a bad override that held a secret would print it, and a startup test expected exactly those words. The loader now raises its own error that carries the key and not the value, and the tests check that a planted value never appears.",
+  "problem": "Settings could be overridden from environment variables, each converted to the type of its default. A startup test checked that a bad override stopped the run with Python's own message, invalid literal for int(), which carries the rejected text. A health tool also reported such a failure on one general settings line, so the reader could not see which key to fix.",
+  "cause": "A conversion error is written for a programmer, so it quotes the input to help with debugging. In a settings loader that input may be a token or a private path. A test that matches the parser's words locks the echo in.",
+  "steps": [
+    "Catch the conversion error and raise your own, naming the variable and the key it overrides, not the value.",
+    "Raise it from None, so a caller that prints the traceback does not show the original error and its text.",
+    "Carry the key on the error, so a report can put the problem on that key's line.",
+    "Test with a planted sentinel value: the key is named, the sentinel is in no output, and no traceback is printed."
+  ],
+  "solution": "A refused override now raises an error that carries its key, and the health tool reports it on that key's line.",
+  "verification": "The source reports new tests that plant a sentinel in two overrides and find it in no output, and a rerun of the tests on the host after review, which passed.",
+  "limitations": "This guards the loader's own message. Any later code that prints a setting's value needs the same care.",
+  "category": "security-and-networking",
+  "tags": [
+    "security",
+    "configuration",
+    "testing"
+  ]
+}

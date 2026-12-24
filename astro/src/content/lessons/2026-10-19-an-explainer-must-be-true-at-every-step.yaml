@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-19",
+  "tag": "Writing",
+  "title": "An explainer must be true at every step, not only read well.",
+  "why": "Two articles read well, and a reviewer still found a technical claim in each that would mislead a careful reader. An explainer built from the bottom up passes one wrong step on to every later one.",
+  "problem": "Two learning articles, one on where GPU memory goes when a server runs a model and one on how a clock target is shared out across a chip, both read well. A fresh reviewer checking the arithmetic and the model found two claims wrong. One said context length is reserved in memory before the first request. In fact the server sets aside its whole share of memory, and context length only sets the smallest pool it will start with. The other had the direction of a timing derate wrong for setup.",
+  "cause": "An explainer builds the reader's model step by step. Each later step leans on the earlier ones, so a wrong step near the base breaks the rest, and good prose makes the error easier to believe.",
+  "steps": [
+    "Before the prose review, have a reviewer check each claim and number against the system, step by step.",
+    "Fix the claim everywhere it appears, including the hook and the recap.",
+    "Explain each field word, such as derate, where it first appears."
+  ],
+  "solution": "Here the memory claim was rewritten in the body, the hook and the recap, and the derate now says the launching clock and the data run slower and the capturing clock faster.",
+  "verification": "The source keeps each finding beside the change made.",
+  "limitations": "A reviewer can share the writer's wrong model. For a claim that matters, check it against the tool's documentation or a measurement.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "review"
+  ]
+}

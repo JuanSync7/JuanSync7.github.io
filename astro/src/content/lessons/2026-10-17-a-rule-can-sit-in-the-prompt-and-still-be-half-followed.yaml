@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Agents",
+  "title": "A rule can sit in the prompt and still be half followed.",
+  "why": "With a config rule loaded, 19 of 20 runs wrote a config file and still kept the setting typed into the code as a fallback. The longer rule list did not change that, so give that half to a check that can fail on it.",
+  "problem": "A rule said settings belong in config, not in code. The model followed the first half: it wrote a config file in every run that had the rule. But in 19 of those 20 runs it also left the default value written in the code, ready to be used if the config said nothing.",
+  "cause": "The rule was in context in every run, so the model did have it. The model had the rule and room for it, and it fell back on a habit anyway. A fallback default is a familiar, safe-looking habit, and the rule did not stop it. Adding more words to the prompt only asks the same thing again.",
+  "steps": [
+    "Find the half the model keeps breaking, and write it as something a tool can decide, here a literal setting beside a config read.",
+    "Hold it with a lint, or with a config loader that refuses a missing key instead of falling back.",
+    "Plant a break and prove the check fails on it before trusting the check."
+  ],
+  "solution": "Leave the rule in the prompt for the half it does hold, and give the other half to code.",
+  "verification": "The source reports the 19 of 20 count from the same graded runs. The lint and the loader are the proposed holders and were not measured here.",
+  "limitations": "One small task and one model. Why the model kept the fallback is an inference from the runs, not something they measured.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "configuration",
+    "lint"
+  ]
+}
