@@ -1,16 +1,19 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** makegood (radar, 23 December 2026): a server between an AI agent and the systems it changes. Each call is
  *  written in a ledger before it leaves, and a lost reply ends in a lookup or a person, never a blind retry.
  *  Here it is a hand-worked telephone exchange: the line is written down, the orange cord places the call and
  *  the drop shutters fall to ask for an answer, with the operator's chair waiting beside it.
  *
+ *  The beats, in the server's order: the line is written in the ledger first; then the cord is plugged up to
+ *  the jack and the call leaves (the orange cord, the one working part); then no reply comes and the drop
+ *  shutters fall open to ask. On the way back the shutters are pushed shut, the cord is pulled and the ledger's
+ *  page is turned.
+ *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const CYCLE = 9;
 
 const spec: Spec = {
   id: '2026-12-23-makegood',
@@ -32,12 +35,12 @@ const spec: Spec = {
   signature: { part: 'exchange', noun: 'call' },
   motion: {
     cycle: CYCLE,
-    says: 'the line is written in the ledger, the cord is plugged up to the jack to place the call, and the drop shutters fall open to ask for an answer', // prettier-ignore
+    says: 'the line is written in the ledger, then the cord is plugged up to the jack to place the call, then the drop shutters fall open to ask for an answer', // prettier-ignore
     lead: 'connect',
     tracks: [
-      { mover: 'record.entry', action: 'scribble', keys: there([[0, 0], [1, 1]]) }, // prettier-ignore
-      { mover: 'exchange.cord', action: 'connect', keys: there([[0, 0], [0.8, 0.65], [2.2, 1]]) }, // prettier-ignore
-      { mover: 'exchange.drops', action: 'open', keys: there([[0, 0], [1, 0], [2.6, 1.5]]) }, // prettier-ignore
+      { mover: 'record.entry', action: 'scribble', keys: thenBack([[0, 0], [0.6, 1]], 7.8, 0.4) }, // prettier-ignore
+      { mover: 'exchange.cord', action: 'connect', keys: thenBack([[0.5, 0], [0.8, 0.15], [2.4, 1]], 7.2, 0.4) }, // prettier-ignore
+      { mover: 'exchange.drops', action: 'open', keys: thenBack([[2.3, 0], [3.8, 1.5]], 5.9, 1.0) }, // prettier-ignore
     ],
   },
 };

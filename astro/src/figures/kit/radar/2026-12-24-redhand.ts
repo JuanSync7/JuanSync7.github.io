@@ -1,16 +1,19 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** redhand (radar, 24 December 2026): a local check that reads what a coding agent changed and objects, before
  *  the agent may finish, when a test got easier to pass. Here the test is a high jump on a field: the bar has
  *  been let down, and it is carried back up to the pegs at the set height, its orange card with it. The lectern
  *  holds the height written down before the first attempt, and the lane is the run of changes up to the bar.
  *
+ *  One beat, the check's objection: the bar is lifted back to the set height, the card on it (one thing, the
+ *  one working part). The lectern and the lane stand still: they are what the change is judged against, not
+ *  steps of it. On the way back the bar is let down again, which is the cheat the check is there to catch.
+ *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The story is told in the cycle's first half and rewound in its second, so the loop has no seam. */
-const CYCLE = 6;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
+const CYCLE = 7;
+const LIFT = thenBack([[0.3, 0], [0.8, 0.14], [2.7, 0.45]], 5.0, 1.0); // prettier-ignore
 
 const spec: Spec = {
   id: '2026-12-24-redhand',
@@ -34,8 +37,8 @@ const spec: Spec = {
     says: 'the let-down bar is lifted back up to the pegs at the set height, its card going up with it',
     lead: 'lift',
     tracks: [
-      { mover: 'jump.bar', action: 'lift', keys: there([[0, 0], [0.8, 0.18], [2.4, 0.45]]) }, // prettier-ignore
-      { mover: 'jump.tag', action: 'lift', keys: there([[0, 0], [0.8, 0.18], [2.4, 0.45]]) }, // prettier-ignore
+      { mover: 'jump.bar', action: 'lift', keys: LIFT },
+      { mover: 'jump.tag', action: 'lift', keys: LIFT },
     ],
   },
 };
