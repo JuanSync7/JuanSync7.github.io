@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-18",
+  "tag": "LLMs",
+  "title": "Send a miss on its own before you tune the prompt.",
+  "why": "A name detector missed lower-case project names, which looked like a prompt problem. Sent alone, the model found all seven. The cause was the size of the batch, and a prompt edit changed nothing.",
+  "problem": "A model scanned text for confidential names. Its accuracy test passed narrowly, and project names were the weak part, found 0.73 of the time. Every missed project name was a lower-case word (7 of 7), while all 19 capitalised ones were found. That looked like the prompt failing to say a lower-case word can be a name.",
+  "cause": "The test ran as one call of about 30,000 characters. Sent on their own, all seven misses were found. The model lost names in a long batch, so the question was batch size, not wording.",
+  "steps": [
+    "Take the misses and send each one alone. If they are found, the instructions are not the cause.",
+    "Vary the size of the batch and measure recall at each size.",
+    "Pick the size, and make it part of whatever key decides when past results must be redone, since it changes what the detector finds."
+  ],
+  "solution": "At 20,000 characters project recall rose to 0.96 and 0.92 in two runs. At 10,000 precision fell below its minimum. The prompt edit that said lower case counts left recall at 0.73.",
+  "verification": "The source reports each run's recall and precision. A later run under the new size passed its test on a larger set.",
+  "limitations": "One sample at most sizes, so small precision changes are within the spread seen. A smaller batch costs more calls.",
+  "category": "ai-and-agents",
+  "tags": [
+    "llm",
+    "debugging",
+    "measurement"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Agents",
+  "title": "Rules in the prompt change what gets written.",
+  "why": "The same small script, written ten times each with no rules, 13 rules or 30, showed the rules moving the output. With none, no run met a missing input with a message or used a config file. With 13, all ten did both.",
+  "problem": "A strong model already writes working code, so a rule deck in its prompt can look like decoration. I wanted to know whether the rules change anything on a small task.",
+  "cause": "Left alone, the model made its own choices: a crash trace when the input is missing, and a setting typed into the code. Those choices work, so nothing fails until someone reads the code. A rule names the choice the owner wants.",
+  "steps": [
+    "Pick one task and write a grader in code, not a model. Prove it first: a good solution passes every check, and a planted break for each rule fails its own check.",
+    "Run fresh sessions in arms that differ only in the rule text, interleaved, ten per arm.",
+    "Compare each check across the arms, not only the totals."
+  ],
+  "solution": "Fresh sessions wrote a script that counts log lines per level over a time window. With no rules, 0 of 10 runs gave a message instead of a traceback for a missing input, and 0 of 10 wrote a config file. With 13 rules, 10 of 10 did both. The counts were right in every run.",
+  "verification": "The source reports the grader proven on a good and a broken solution before the runs, and two checks corrected for false failures before the results were counted.",
+  "limitations": "One small task, one model (Claude Opus) and ten runs per arm, with the rules in the system prompt. A real session loads a rule only when its trigger matches, which was not measured. Most checks passed in every arm, so this shows where rules helped, not every place they would.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "llm",
+    "evals"
+  ]
+}

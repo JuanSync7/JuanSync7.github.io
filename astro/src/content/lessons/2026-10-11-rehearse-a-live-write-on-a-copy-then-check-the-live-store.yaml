@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-11",
+  "tag": "Ops",
+  "title": "Rehearse a live write on a copy, then check the live store.",
+  "why": "A change to a live store goes first on a copy, then live, and then gets checked against the live store itself. The copy shows the effect safely, and the last check proves the live run matched it.",
+  "problem": "Some changes have to write to a store people rely on. Writing straight to it risks a mistake nobody can take back. Testing on a copy alone doesn't prove the live run did the same thing, because the live store may differ, or the live run may stop halfway.",
+  "cause": "A rehearsal and a live run are two separate runs. The rehearsal says what should happen. Only a read of the live store after the write says what did.",
+  "steps": [
+    "Script the write as one kit, so the rehearsal and the live run use the same steps.",
+    "Apply it to a fresh copy of the store and inspect the result.",
+    "Apply it live.",
+    "Check the live store against what the rehearsal produced."
+  ],
+  "solution": "Rehearse, write, then read the live store. The last read is the proof.",
+  "verification": "The source reports the method. The kit is still written by hand for each landing, and a general apply-live command was deferred.",
+  "limitations": "A copy that is old or partial can hide a difference, so take it just before the live run. In the source, going live still rests on discipline rather than a check, and this does not replace a backup.",
+  "category": "systems-and-operations",
+  "tags": [
+    "ops",
+    "data",
+    "testing"
+  ]
+}

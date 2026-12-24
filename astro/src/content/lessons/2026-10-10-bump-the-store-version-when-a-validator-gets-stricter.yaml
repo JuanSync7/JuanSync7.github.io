@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-10",
+  "tag": "Data",
+  "title": "When a validator gets stricter, bump the store's version.",
+  "why": "Tightening an ingest check guards only new rows. Rows accepted under the old rule are still in the store, so the store needs a new version that says which rule it was written under.",
+  "problem": "An ingest step tightened how it checked timestamps. A later review found that the change had not bumped the format version the store records, so a store written before it would look the same as a new one.",
+  "cause": "A validator runs at the door. It says nothing about what came in before it changed. With the format version unchanged, the program had no way to tell that an old store's rows had not met the new rule.",
+  "steps": [
+    "Treat a stricter validator as a change to what the store promises about its rows.",
+    "Bump the store's format version in the same change.",
+    "Decide what an older store gets: refused with a message, or rechecked by a separate migrate step run on purpose."
+  ],
+  "solution": "Bump the version with the stricter check, so the code can tell an old store from a new one. That is the fix the project made.",
+  "verification": "The source reports the reviewer's finding. The expected check is a test that opens a store written at the old version and expects the program to notice it.",
+  "limitations": "This matters only where old rows are read again as trusted. If the store is rebuilt from its sources on every run, a version bump buys little.",
+  "category": "data-and-databases",
+  "tags": [
+    "validation",
+    "migration",
+    "data"
+  ]
+}

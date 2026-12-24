@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-03",
+  "tag": "Agents",
+  "title": "Check an agent's reasoning on the real path and in the other direction.",
+  "why": "While building a tool that decides which doc changes to apply on its own, five of the coding agent's stated reasons for its choices turned out false. Each had been checked only against a mock backend, a fixed clock, or one direction.",
+  "problem": "During a feature built in small test-first slices, the coding agent kept giving reasons for its choices. Five of those reasons proved false. Separately, it had claimed in ten places that a new mode was a subset of an existing one, when the design said the opposite.",
+  "cause": "Each reason had been checked against a convenient stand-in: a mock backend that always answers the same way, a clock fixed at one time, or a test of one direction only. The check passed, so the reason looked confirmed, but the stand-in could not produce the case that broke it.",
+  "steps": [
+    "When an agent says a path is safe or behaves a certain way, ask what it checked that against.",
+    "Re-run the check against the real backend, a moving clock, and the reverse direction.",
+    "Pin both outcomes in a test, so the claim can't drift back."
+  ],
+  "solution": "Treat an agent's reason as a hypothesis until it survives the counter-direction check.",
+  "verification": "The source reports that the five false reasons were recorded, the subset claim was corrected, and a test now pins both verdicts of that mode.",
+  "limitations": "Not every claim needs a real backend. The extra check is worth it where the reason decides whether code can write, delete or skip a gate.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "testing",
+    "evidence"
+  ]
+}

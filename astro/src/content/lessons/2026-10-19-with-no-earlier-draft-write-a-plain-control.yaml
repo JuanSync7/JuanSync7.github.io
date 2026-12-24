@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-19",
+  "tag": "Writing",
+  "title": "With no earlier draft, have another agent write a plain control.",
+  "why": "New posts had nothing to compare against, so a separate agent wrote a plain version of each from the same facts. The blind read against it found a template shared by all four.",
+  "problem": "A blind read compares two versions of a post. For four new posts there was no earlier draft, so there was nothing to put beside them.",
+  "cause": "A reader asked about one draft alone has nothing to measure it against, so its verdict says more about its habits than the draft. A plain version with the same facts gives it that measure.",
+  "steps": [
+    "Have a separate agent write a plain version of each post, with the same facts, numbers and length, label headings, bullet lists and no analogy.",
+    "Change any line that would only make sense in the original, such as one that refers to the post's own shape, so it doesn't give the control away.",
+    "Shuffle the labels by script, and give the reader only the pair."
+  ],
+  "solution": "The story versions won all four reads, and the reader also found a shared opening template, headings that gave the turn away and catalogues written as prose.",
+  "verification": "The source keeps each verdict with its quotes, and the post rule now says how to make the control.",
+  "limitations": "A plain control tests the shape, not the facts, since both share them. It can't catch a false claim.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "review",
+    "evals"
+  ]
+}

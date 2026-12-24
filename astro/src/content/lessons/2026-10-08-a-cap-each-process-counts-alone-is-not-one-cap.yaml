@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-08",
+  "tag": "Cost",
+  "title": "A spending cap that each process counts alone is not one cap.",
+  "why": "One cap setting was read as the run's limit, but four scripts each kept their own count, so each could spend all of it. Give each script a named budget, and check the budgets add up to a stated night total.",
+  "problem": "A nightly job called a model from four scripts: a summariser and three privacy tools. One config key held a $15 cap, read as the cap for the run. One night spent at least $31: the summariser $16.00, the privacy scan $15.06, plus the other two. It could have spent about $60.",
+  "cause": "Each script runs as its own process and counts from zero, so each one treats the whole $15 as its own. The name made it worse: it suggested a shared budget, and that misled a diagnosis that one script had starved another.",
+  "steps": [
+    "Make each script name its budget when it starts, with no default, so a new script cannot quietly spend under another's cap.",
+    "State the night's total in config. Before any call, every script checks that the nightly caps add up to no more than it, and refuses to start when they add up to more.",
+    "Fail loudly on the old shared setting, so an operator's override is not silently ignored.",
+    "Add a test that no two nightly scripts name the same budget."
+  ],
+  "solution": "Separate caps were chosen over a ledger shared across processes. No state crosses processes, and the privacy scan always gets its share however much the summariser needs.",
+  "verification": "The source lists a test for each rule, such as a total above the night's limit stopping every script before its first call.",
+  "limitations": "Separate caps cannot lend unused budget from one script to another. A shared ledger could, at the cost of shared state.",
+  "category": "systems-and-operations",
+  "tags": [
+    "cost-control",
+    "configuration",
+    "llm"
+  ]
+}

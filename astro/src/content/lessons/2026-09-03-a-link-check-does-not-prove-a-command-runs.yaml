@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-03",
+  "tag": "Ops",
+  "title": "A docs check that follows links can't tell you a command runs.",
+  "why": "A setup's CI checked that its docs' links resolved, yet a documented `sudo` command failed because sudo's secure_path left out the directory the script lived in.",
+  "problem": "I asked whether a setup I built for a coding tool was finished: one-button install, clear command docs, a repo-aware agent and reporting. A candid scorecard said no. Install was verified on one host only, docs checks covered links but not whether commands ran, and five of six agent skills had been written but never run.",
+  "cause": "A link checker proves a page exists. It doesn't run the command on the page. Here the documented command failed under sudo because sudo replaces PATH with its secure_path, which on that system did not include the directory holding the script. A skill that was never run has the same gap: it is a design, not a tested tool.",
+  "steps": [
+    "List each documented command and each skill, and mark whether it has ever been run.",
+    "Run each one the way a reader would, including through sudo.",
+    "Spell absolute paths in commands that must run as root.",
+    "Count a skill as working only after a real run."
+  ],
+  "solution": "Separate 'written' from 'ran' in the status.",
+  "verification": "The source reports the scorecard and the sudo failure. The expected check is a CI or smoke step that runs each documented command, so a broken one fails.",
+  "limitations": "Some commands can't run in CI because they need root or a live host. Those need a recorded manual run, with its date, rather than a pass by default.",
+  "category": "systems-and-operations",
+  "tags": [
+    "docs",
+    "testing",
+    "linux"
+  ]
+}

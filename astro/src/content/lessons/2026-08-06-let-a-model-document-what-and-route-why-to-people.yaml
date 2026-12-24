@@ -1,0 +1,23 @@
+{
+  "date": "2026-08-06",
+  "tag": "Agents",
+  "title": "Let a model write what the code does. Route the why to a person.",
+  "why": "A model documents what code does reliably, because the code shows it. Why a function exists isn't in the code, so a docs tool should send only those parts to a person.",
+  "problem": "I wanted a docs tool to keep a large, debt-heavy code base fully documented, and nobody can review every generated page. An earlier version also had a bug. Applying a mechanical fix refreshed a document's fingerprint, a hash of the code it describes, so the drift check went green while a human-written explanation of why stayed stale.",
+  "cause": "Descriptions of what a function does can be derived from the code and checked against it. Purpose and intent can't. A check that marks a whole document fresh after a mechanical fix treats the why as if it were derived too.",
+  "steps": [
+    "Tag each part of a document by where its truth comes from: derived from code, or needing intent.",
+    "Let the tool apply fixes to derived parts without a person.",
+    "Send parts that carry intent to a person, and refuse by default when the tag is unclear.",
+    "Decide per document, so a fix to one part can't clear the staleness flag of another."
+  ],
+  "solution": "Aim human review at purpose, where it adds what the model can't.",
+  "verification": "The source reports the router was built in tested slices, with mutation runs that killed every planted mutant. Its code-derived path closes with no model call, so the build tests the routing, not how reliable a model is at the what.",
+  "limitations": "This rests on a model being reliable for what, which still depends on what the extractor feeds it. The source notes errors from lossy extraction before the model sees the code. Letting a model write prose unattended was left as a decision for a person, not built.",
+  "category": "ai-and-agents",
+  "tags": [
+    "docs",
+    "llm",
+    "review"
+  ]
+}

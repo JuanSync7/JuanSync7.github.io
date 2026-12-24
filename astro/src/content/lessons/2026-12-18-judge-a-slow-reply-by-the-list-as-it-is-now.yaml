@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "tag": "Privacy",
+  "title": "Judge a model's findings by the list as it stands when the reply comes back.",
+  "why": "A privacy scan judged a model's findings by a shared list of hidden and allowed terms, read before the call. Other writers could change the list meanwhile, so the fix reads it again after each reply and judges every finding again by that read.",
+  "problem": "A scan sent text to a model in batches to find names and other private terms before a push. It checked each finding against a list shared with other writers: names to hide, terms someone allowed. A line recorded as read was not sent again. A line cleared because a term was allowed was recorded together with the allowances, so changing them made it new. A review found lines wrongly recorded as clean.",
+  "cause": "A model call takes time, and the list can change while it is out. If the scan listed a found term and another writer then allowed it, the line was recorded without the allowances, and removing the allowance later would not bring it back. A finding that ran over a line break was also searched line by line, so neither line held it and both were recorded as read.",
+  "steps": [
+    "After each reply, read the list again and judge every finding by it.",
+    "Record a line without the allowances only when its term is listed and hidden.",
+    "Record a line with an allowed term together with the allowances.",
+    "Leave every other line unrecorded, so its file is not pushed.",
+    "Search each finding in the joined request, and hold every line it covers."
+  ],
+  "solution": "Every finding is now judged by the list as just read.",
+  "verification": "The source reports new tests for a finding across two lines of one request and for a term the scan listed that another writer then allowed.",
+  "limitations": "A change after that read is seen only by the next one. The source lists other gaps left for later.",
+  "category": "security-and-networking",
+  "tags": [
+    "privacy",
+    "llm",
+    "integrity"
+  ]
+}

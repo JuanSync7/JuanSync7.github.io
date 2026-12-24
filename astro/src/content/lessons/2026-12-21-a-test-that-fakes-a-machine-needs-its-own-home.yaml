@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-21",
+  "tag": "Testing",
+  "title": "A test that fakes a machine must fake its home folder too.",
+  "why": "A test built a made-up machine that should have no copy of a certain file and expected a health check to pass. The check also looked for the file under HOME, and the test used the real HOME, so it failed on any real machine that kept the file there.",
+  "problem": "A health check stops when a machine set up to have no copy of a certain file still has one. A test built such a machine in a temporary folder, with settings that said the file was absent, and expected the check to pass. It passed where nothing sat at the default path, but the nightly run had failed at its test step ever since the feature landed.",
+  "cause": "The check had two ways to find the file: the path the settings name, and a default path under the user's home folder. The test replaced the settings but ran with the real HOME. On a machine that keeps the file at that default path, the made-up machine found the real one, and the check stopped, which is what it should do.",
+  "steps": [
+    "List every place the code under test looks for a file, including defaults under HOME.",
+    "Give the made-up machine its own HOME inside the test's temporary folder.",
+    "In another test, plant the file at that HOME's default path and check the code still finds it."
+  ],
+  "solution": "The test now sets HOME to a folder of its own, so files on the real machine cannot reach it.",
+  "verification": "The source reports that a file planted at that folder's default path still makes the check fail with exit 1.",
+  "limitations": "Setting HOME covers paths built from it. Code that finds home another way, or reads a fixed system path, needs that faked too. The planted-file result is reported, and no test for it was added here.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "isolation",
+    "configuration"
+  ]
+}

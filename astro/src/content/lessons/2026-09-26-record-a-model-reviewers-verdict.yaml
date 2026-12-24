@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-26",
+  "tag": "Agents",
+  "title": "Record a model reviewer's verdict instead of asking again.",
+  "why": "A loop asked a model reviewer about unchanged work on every run, and some rejected items came back accepted. Key each verdict to what was judged, and ask again only for a new question or a person's rejudge.",
+  "problem": "An automated loop used a model as a reviewer, for example to judge whether a generated record answered its requirement. It kept no verdict between runs, so every run asked again. The source reports a record rejected and later accepted with no change, and three held items that turned green over unchanged inputs.",
+  "cause": "A model can answer the same question differently. If a rejection is simply asked again, the item passes as soon as one sample says yes. Asking until it agrees, or switching models until one does, turns the review into a retry loop.",
+  "steps": [
+    "Name the question: a digest of what the reviewer judges (the item, the inputs that moved, the evidence and the prompt) plus the reviewer's identity and version. Leave out which model answers, but record it, so switching models cannot re-roll a verdict.",
+    "Before calling the model, look the question up in an append-only record. If a verdict is there, use it and make no call.",
+    "A changed input makes a new question. The same question is asked again only when a person asks for a rejudge, and that answer is appended beside the old one.",
+    "If two runs race, the first recorded verdict wins."
+  ],
+  "solution": "One question keeps one answer, and any repeat is visible in the record.",
+  "verification": "The source records this as the design for the loop's reviewers. A check to expect: a second run on unchanged inputs makes no reviewer call.",
+  "limitations": "A stored verdict is still one sample, so a wrong first answer stays wrong until a person rejudges it. If the digest leaves out something the reviewer saw, a real change will not ask again.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "evals",
+    "reproducibility"
+  ]
+}

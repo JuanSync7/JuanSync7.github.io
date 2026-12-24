@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-22",
+  "tag": "Testing",
+  "title": "A test that hands the code the repository's own paths can write into the repository.",
+  "why": "Twice a test wrote files into the working tree it was testing, because it gave the code real paths: one started a tool that writes a cache there, and one called a function that had just learned to copy a file into the repository. Both times the landing gate refused the run.",
+  "problem": "One test ran a setup tool as a child process, with an option that also started a session freeze, and the freeze writes a cache inside the repository. Another asked for a cache file's name, but that function now copied an old cache to its new name on first use, into the repository's own cache folder.",
+  "cause": "Neither test pointed the code away from the real tree. The child process ran from it, and the function used its module's real cache folder, so the writes landed there. On the nightly machine one test put frozen records into the live cache. The suite's check for leftover files caught it.",
+  "steps": [
+    "Point every path the code can write to at the test's temporary folder, including folders a module sets when it loads.",
+    "Run a child process with options that start nothing the test does not check.",
+    "Keep a check that the tree is unchanged after the tests. One caught each of these."
+  ],
+  "solution": "The first test now runs the tool as the other kind of machine, which starts no freeze, since the setting it checks does not depend on that. The second points the cache folder at its temporary folder.",
+  "verification": "The source reports both refusals and both changes. The freeze stays covered by tests that run in the same process with a stand-in.",
+  "limitations": "Pointing paths away covers only the paths you know. A new write in shared code can reach any older test, so keep the clean-tree check.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "isolation",
+    "ci"
+  ]
+}

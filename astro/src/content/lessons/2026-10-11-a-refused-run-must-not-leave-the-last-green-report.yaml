@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Testing",
+  "title": "A refused run must not leave the last green report standing.",
+  "why": "A run that was refused before it wrote anything left the last passing report in place, where it read as today's result. Write a failing placeholder first and replace it only at the end.",
+  "problem": "A test run wrote its report when it finished. One run was refused before it got that far. The report on disk was still the last green one, and anyone who looked at it saw a pass for a run that never happened.",
+  "cause": "The report changed only when a run reached the step that wrote it. Every way a run can stop early, refused, capped by a budget or killed, left the old file alone. The file was being read as the result of the latest run.",
+  "steps": [
+    "At the start of a run, overwrite the report with a failing placeholder that says the run started and has not finished.",
+    "Replace it with the real result only as the last step.",
+    "Test it by killing a run partway and checking that the report reads red."
+  ],
+  "solution": "Make the report's default state 'not passed', so only a run that reaches its end can turn it green.",
+  "verification": "The source, the project session's own report, records the refused run and the rule drawn from it. It does not say the placeholder was built or tried. The expected check is to stop a run midway and expect a red report.",
+  "limitations": "Anything that caches or copies the report needs the same care, or the old green comes back from there.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "reporting",
+    "ci"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-18",
+  "tag": "Testing",
+  "title": "A check that nothing was written needs a folder nothing else writes to.",
+  "why": "A test listed its temporary folder to prove that a refused export wrote nothing. Fixtures that run for every test made folders there too, so the strict listing failed although the export had written nothing.",
+  "problem": "An export function must refuse a bad name, such as an empty one or one with a slash, before it writes anything. Its tests put a source file in the test's temporary folder, called the export with a bad name, then listed the folder and expected to find only the source file.",
+  "cause": "In pytest each test gets its own temporary folder, but the test is not its only user. An autouse fixture, one that runs for every test without being asked for, can take the same folder and make its own subfolders in it. With such fixtures in place, the listing held their folders as well, so an exact check of the listing could not pass.",
+  "steps": [
+    "Make a work subfolder inside the temporary folder, and put the input and the output path there.",
+    "List only that subfolder when checking that nothing new appeared.",
+    "Keep the check exact. Equality with the expected list still catches any stray file the code writes."
+  ],
+  "solution": "Both tests of refused names now make a work folder, put the source file and the output path in it, and list only that folder.",
+  "verification": "The source shows the change in both tests: each lists the work folder, still expects only the source file there, and still checks that no output exists.",
+  "limitations": "This keeps shared setup out of the check. It does not catch code that writes outside the folder it was given, which needs a check of its own.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "python",
+    "isolation"
+  ]
+}

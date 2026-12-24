@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-11",
+  "tag": "Agents",
+  "title": "Freeze the reviewer's inputs, not the whole host.",
+  "why": "During a rehearsal, another session on the same host updated its plugins and broke a pinned review verdict. Give the reviewer its own environment instead of trying to keep the host quiet.",
+  "problem": "A review step had its verdict pinned, so a rerun on the same code should give the same answer. During a rehearsal, another session on the shared host updated its plugins automatically, and the pinned verdict broke with no change to the code. It happened again in a later week.",
+  "cause": "The reviewer read things it did not own: plugins and tools installed for the whole user or host. Anything else on the machine could change them, so the reviewer's inputs were never fixed.",
+  "steps": [
+    "Give the reviewer its own environment.",
+    "Turn plugins off for it.",
+    "Pin the binary it runs.",
+    "Rerun the review on unchanged code and expect the same verdict."
+  ],
+  "solution": "Make the reviewer immune to the host, rather than trying to stop everything else on a shared machine from changing.",
+  "verification": "The source reports the broken pin, the repeat and the change. The rerun on unchanged code is the expected check.",
+  "limitations": "This fixes the inputs, not the model. A model can still answer differently on a rerun, so a pinned verdict also needs a deterministic step or a recorded answer.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "reproducibility",
+    "review"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Build",
+  "title": "A rule that vanishes from a build should stop it.",
+  "why": "When rules are built into a versioned package, a rule that quietly drops out between releases looks like nothing changed. Keep a manifest of every rule id and stop the build when one disappears without being retired.",
+  "problem": "I keep the rules my coding agents follow in a few rule files and build them into a versioned package the agents load. An id can drop out by accident, from a row deleted while editing or a header typo that stops a table reading as rules. The build would still succeed, and the agents would simply stop getting that rule.",
+  "cause": "A build that reads only what is there has no memory of what was there before. Nothing compared this release with the last one.",
+  "steps": [
+    "Write a manifest of every rule id in each build, and keep it as the record of the last release.",
+    "On the next build, compare. If an id is missing and is not on a retired list with a reason, stop and leave the package as it was.",
+    "Make retiring a rule a major version, keep the retired id listed for good, and never reuse it."
+  ],
+  "solution": "Removing a rule becomes a decision someone writes down, not a side effect of an edit.",
+  "verification": "The package's requirements include this case, and its suite has a test that a rule which disappears stops the build and leaves the package unchanged.",
+  "limitations": "This guards ids, not meaning. A rule reworded into something else keeps its id, so a change of meaning still needs a person to call it a major version.",
+  "category": "ai-and-agents",
+  "tags": [
+    "build",
+    "agents",
+    "integrity"
+  ]
+}

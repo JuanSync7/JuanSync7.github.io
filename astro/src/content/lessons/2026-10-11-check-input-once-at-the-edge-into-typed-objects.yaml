@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Python",
+  "title": "Check input once, at the edge, into typed objects.",
+  "why": "Two programs that each parsed the same list file by their own rules disagreed about which inputs were valid. Give a file with a schema one reader, and have everything else ask it.",
+  "problem": "In one repository two programs read the same list file, each with its own small parser. That project's review found inputs that one accepted and the other refused, so the same file meant two things depending on which tool read it.",
+  "cause": "Each reader carried its own copy of the rules for that file, and copies drift. Code that passes raw dictionaries or strings around also re-checks them wherever they are used, which is where small differences creep in.",
+  "steps": [
+    "Parse config, files, arguments and replies into typed objects where they enter the program.",
+    "Give each file format that has a schema one reader. Other programs call it instead of parsing the file again.",
+    "Inside the program, trust the typed object and don't re-check it."
+  ],
+  "solution": "A wrong input then fails in one place with one message, and every program agrees on what the file means.",
+  "verification": "In a later trial, a coding model adding a CSV import without this rule passed raw dictionaries in 5 of 5 runs. With the rule in its prompt, it parsed rows into a typed record in 5 of 5.",
+  "limitations": "It holds for inputs whose shape you own. A reply from an outside service that changes shape still needs its own check at the edge.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "validation",
+    "contracts"
+  ]
+}

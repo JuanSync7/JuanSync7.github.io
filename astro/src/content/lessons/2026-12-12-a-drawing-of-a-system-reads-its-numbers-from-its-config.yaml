@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "tag": "Design",
+  "title": "A drawing of a system should read its numbers from the system's own config.",
+  "why": "A diagram kernel typed its own colours and sizes, and they had drifted from the site whose look it shares: five colours copied by hand, and a corner radius of 14 where the site's token is 10. Now each number a drawing uses names the key its code reads, and a check lists any still typed.",
+  "problem": "I keep diagrams, blueprints and engineering drawings of my systems, each made by code. While building one set of rules for them all, I made a page listing every constant the drawings use and where it comes from. It showed the drawings and the code disagreed.",
+  "cause": "A number typed into a drawing is a second copy. When the real value changes, the drawing still shows the old one, and nothing fails. Code has the same fault: a value typed into two files ages at two speeds.",
+  "steps": [
+    "Give each shared value one owner: a design token, a config key, or an expression of other keys.",
+    "Make the drawing read that key, as the code does.",
+    "For each number still typed by hand, have a check read it, compare it with the key it should read, and require it to name the task that will fix it.",
+    "Show those numbers on the page, so the debt stays in sight."
+  ],
+  "solution": "This became a coding rule for any project: a value more than one file uses is one config key, and a drawing of the system reads that key too. Fifteen typed or copied constants were filed to be moved.",
+  "verification": "The source reports the page showing the typed 14 beside the token's 10. The fixes were left for a later change, so the drift is listed, not yet removed.",
+  "limitations": "Where one repository cannot read another's files, a number is typed again and should say so, as a set of motion timings here does.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "configuration",
+    "maintainability"
+  ]
+}

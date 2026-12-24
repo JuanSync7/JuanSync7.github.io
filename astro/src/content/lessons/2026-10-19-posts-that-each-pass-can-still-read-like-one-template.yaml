@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-19",
+  "tag": "Writing",
+  "title": "Posts that each pass the rules can still read like one template.",
+  "why": "Four new posts each met every rule, and read in a row all four opened with the same three moves. Judge posts together, not only one at a time.",
+  "problem": "Four new blog posts each followed every writing rule and each beat a plain version in a blind read. Read in a row, all four opened the same way, with a \"So...?\" question, an analogy brought in as \"X worked this out long ago\", then a two-line motto. One line appeared in three of them.",
+  "cause": "Each post was written and checked against the rules alone, so a rule that every post met could still produce the same shape every time. The repetition only shows to someone reading several posts, which is how a blog is read.",
+  "steps": [
+    "Give the reader several posts at once and ask about patterns across them.",
+    "Vary the opening's shape from post to post.",
+    "Search new posts for sentences that repeat across posts."
+  ],
+  "solution": "The rule now says to vary the opening shape from post to post, and to repeat no line across posts.",
+  "verification": "A reviewer checks it across posts. The source says a script could flag the same opening moves or a repeated sentence, and no such check is named yet.",
+  "limitations": "Varying the opening does not stop a shared shape later in the post. The reader still has to read them together.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "review"
+  ]
+}

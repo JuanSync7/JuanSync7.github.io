@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-10",
+  "tag": "CI",
+  "title": "A hook that checks only staged files lets the rest of the tree rot.",
+  "why": "A validator wired only to a pre-commit hook on staged files let untouched files drift until the whole tree failed it. Run the same check over the whole tree in CI.",
+  "problem": "I audited a framework for writing agent skills. Its rules were good, and it had a structural validator, a script that checks required fields, names and links. Run over the whole tree, that validator exited 1 with 114 errors, and all ten symbolic links in the framework pointed at an older layout.",
+  "cause": "The pre-commit hook checked only the files staged in a commit, and exited early when none were staged. No CI job ran the validator. A file that broke a rule, or broke later when something it pointed at moved, stayed broken until someone happened to edit it again.",
+  "steps": [
+    "Run the structural validator over the whole tree in CI, and fail the build on any error.",
+    "Keep the staged-file hook for fast feedback, but don't count it as enforcement.",
+    "Fix the existing errors in the same change that turns the whole-tree check on, so it starts green."
+  ],
+  "solution": "Count a structural rule as enforced only when CI checks it over the whole tree. Until then it is a convention, and label it as one.",
+  "verification": "The audit reports the validator's exit code and error counts from a read-only run. The expected check is that a planted error in a file no commit touches turns CI red.",
+  "limitations": "A whole-tree check catches structure, not whether the content is good. A slow validator may need to run nightly rather than on every push.",
+  "category": "software-engineering",
+  "tags": [
+    "ci",
+    "lint",
+    "validation"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-09-01",
+  "tag": "Data",
+  "title": "A warning that content was dropped is a receipt, not a backup.",
+  "why": "A converter warned when it dropped headers and footers and counted the characters. The warning says what was lost, but only a pointer to the original can get it back.",
+  "problem": "A document converter dropped page headers and footers and recorded a warning in its output bundle. I asked what 'deleted but counted' meant and how to recover the text.",
+  "cause": "The warning records which part was dropped and how many characters it held, not the text itself. It is evidence of a loss. Recovery needs the original file, so it depends on whether the bundle says exactly which file and which version it came from.",
+  "steps": [
+    "Record in every output the source's path and a content hash of the exact file converted.",
+    "When a warning reports dropped content, find the original by that path and confirm the hash matches.",
+    "Re-extract the missing part from the original."
+  ],
+  "solution": "Read a loss warning as a receipt that says where to look, and keep the source pointer and hash that let you look.",
+  "verification": "The source reports that the bundles carry the source's relative path and SHA-256, and that recovery goes through them. A check is to pick one bundle with a drop warning, follow its recorded path, and confirm the hash before re-extracting.",
+  "limitations": "This fails if the original was moved, edited or deleted after conversion. The hash then shows the mismatch but can't restore the text. If the dropped content matters, store it, not only its count.",
+  "category": "data-and-databases",
+  "tags": [
+    "data",
+    "provenance"
+  ]
+}
