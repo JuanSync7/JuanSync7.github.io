@@ -2,15 +2,14 @@ export interface SnapMeta { date: string; summary: string; }
 export interface PostMeta { date: string; slug: string; title: string; summary: string; }
 export interface Edition {
   date: string;
-  version: number; // 0 for note-only editions (no snapshot)
+  version: number;
   summary: string;
   href: string;
   isNote: boolean;
 }
 
-/** Build the left version timeline. Only dated SNAPSHOTS are numbered versions
- *  (v1 = oldest snapshot). Release posts on dates without a snapshot appear as
- *  un-numbered "note" editions. Returned newest-first. */
+/** Builds the version timeline, newest first. Every dated edition is a version (v1 = the oldest),
+ *  whether it has a snapshot or only a release note; one without a snapshot opens its note. */
 export function buildEditions(tracker: string, snaps: SnapMeta[], posts: PostMeta[]): Edition[] {
   const snapDates = new Set(snaps.map((s) => s.date));
   const summaryByDate = new Map<string, string>();
@@ -18,9 +17,7 @@ export function buildEditions(tracker: string, snaps: SnapMeta[], posts: PostMet
   const postByDate = new Map<string, PostMeta>();
   posts.forEach((p) => { if (!postByDate.has(p.date)) postByDate.set(p.date, p); });
 
-  // Every weekly edition is a version (v1 = oldest). Editions whose dashboard
-  // data predates the snapshot system have no snapshot, so they open their
-  // changelog writeup instead (isNote = true).
+  // An edition whose dashboard data predates the snapshot system has no snapshot (isNote).
   const dates = Array.from(new Set([...snaps.map((s) => s.date), ...posts.map((p) => p.date)])).sort();
   return dates
     .map((date, i) => {
@@ -31,19 +28,4 @@ export function buildEditions(tracker: string, snaps: SnapMeta[], posts: PostMet
       return { date, version: i + 1, summary, href, isNote: !hasDash };
     })
     .reverse();
-}
-
-export interface TrackerMeta { lastUpdated?: string; cadence?: string; summary?: string; }
-export interface TrackerData {
-  meta: TrackerMeta;
-  engines?: unknown[];
-  models?: unknown[];
-  chips?: unknown[];
-  [key: string]: unknown;
-}
-export interface Snapshot { date: string; data: TrackerData; }
-
-export function dateFromPath(p: string): string {
-  const m = p.match(/(\d{4}-\d{2}-\d{2})/);
-  return m ? m[1] : '';
 }

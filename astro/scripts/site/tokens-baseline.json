@@ -2,9 +2,6 @@
   "src/components/effects/GlobalStarfield.tsx": {
     "colour": 4
   },
-  "src/components/home/PaperCases.astro": {
-    "px": 2
-  },
   "src/components/home/PaperContact.astro": {
     "px": 2
   },
@@ -14,10 +11,6 @@
   "src/components/home/PaperHero.astro": {
     "gradient": 3,
     "time": 2
-  },
-  "src/components/home/PaperThinking.astro": {
-    "px": 1,
-    "small": 3
   },
   "src/components/home/Repos.astro": {
     "time": 1
@@ -53,7 +46,7 @@
     "small": 2
   },
   "src/components/trackers/tracker-skin.css": {
-    "colour": 45,
+    "colour": 42,
     "px": 133,
     "small": 38,
     "gradient": 8
@@ -97,9 +90,6 @@
   },
   "src/components/writing/post-grid.css": {
     "time": 5
-  },
-  "src/pages/about/index.astro": {
-    "px": 1
   },
   "src/pages/learn/art-gallery.astro": {
     "px": 35,
