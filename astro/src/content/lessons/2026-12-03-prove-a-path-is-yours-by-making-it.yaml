@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "tag": "Linux",
+  "title": "Prove a path is yours by making it, not by its time stamp.",
+  "why": "A cleanup that removed what a script listed if it was newer than the run could be tricked into deleting an old folder. Make each path yourself, record its identity, and remove only what still matches.",
+  "problem": "A heavy script can leave files outside its own run folder. The first design for cleaning them up removed any path the script listed if it was made after the run started. A reviewer showed how a script could list its own week-old results folder, write one file into it, and lose the whole folder.",
+  "cause": "On Linux a folder's change time moves whenever a file is added, removed or renamed in it, so writing one new file makes an old folder look new. The true creation time is not available everywhere, and the target here had Python 3.6, which cannot read it. A time stamp cannot prove who made a path.",
+  "steps": [
+    "Have the tool make the path itself, refusing one that already exists.",
+    "At once record its device, inode and owner, and mark it with a random token kept in an extended attribute.",
+    "At cleanup, remove only a path that still has that device, inode, token and owner, is not a link and sits inside the allowed roots.",
+    "List everything else with a reason instead of deleting it."
+  ],
+  "solution": "Ownership for a delete comes from having made the thing, checked again just before removal.",
+  "verification": "The source reports eleven planted faults in the cleanup, all caught, and a later review round that added the token because an inode can be reused.",
+  "limitations": "This guards against mistakes and leftovers, not against the user who owns the files, who could forge the record. Extended attributes need a filesystem that keeps them.",
+  "category": "systems-and-operations",
+  "tags": [
+    "linux",
+    "security"
+  ]
+}

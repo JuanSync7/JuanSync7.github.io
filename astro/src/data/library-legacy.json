@@ -14,20 +14,8 @@
       "to": "/library/chip-habits-in-software/"
     },
     {
-      "from": "/blog/coffee-ranking/",
-      "to": "/library/coffee-ranking/"
-    },
-    {
-      "from": "/blog/cyberpunk-web/",
-      "to": "/library/cyberpunk-web/"
-    },
-    {
       "from": "/blog/decide-slowly-move-fast/",
       "to": "/library/decide-slowly-move-fast/"
-    },
-    {
-      "from": "/blog/fpga-neural/",
-      "to": "/library/fpga-neural/"
     },
     {
       "from": "/blog/how-i-draw-figures/",
@@ -38,32 +26,12 @@
       "to": "/library/lessons/"
     },
     {
-      "from": "/blog/python-eda/",
-      "to": "/library/python-eda/"
-    },
-    {
-      "from": "/blog/react-terminal/",
-      "to": "/library/react-terminal/"
-    },
-    {
-      "from": "/blog/risc-v-core/",
-      "to": "/library/risc-v-core/"
-    },
-    {
-      "from": "/blog/rtl-to-gds/",
-      "to": "/library/rtl-to-gds/"
-    },
-    {
       "from": "/blog/second-brain-from-my-chats/",
       "to": "/library/second-brain-from-my-chats/"
     },
     {
       "from": "/blog/silicon-vs-software/",
       "to": "/library/silicon-vs-software/"
-    },
-    {
-      "from": "/blog/starfield-canvas/",
-      "to": "/library/starfield-canvas/"
     },
     {
       "from": "/blog/teaching-an-ai-my-voice/",
@@ -78,16 +46,8 @@
       "to": "/library/the-software-stays/"
     },
     {
-      "from": "/blog/timing-closure/",
-      "to": "/library/timing-closure/"
-    },
-    {
       "from": "/blog/unknown-is-not-zero/",
       "to": "/library/unknown-is-not-zero/"
-    },
-    {
-      "from": "/blog/vim-asic/",
-      "to": "/library/vim-asic/"
     },
     {
       "from": "/blog/what-a-hash-proves/",
@@ -139,17 +99,7 @@
     "how-i-draw-figures": "https://juansync7.github.io/blog/how-i-draw-figures/",
     "inference-end-to-end": "https://juansync7.github.io/learn/inference-end-to-end/",
     "how-inference-chips-are-built": "https://juansync7.github.io/learn/how-inference-chips-are-built/",
-    "rtl-to-gds": "https://juansync7.github.io/blog/rtl-to-gds/",
-    "cyberpunk-web": "https://juansync7.github.io/blog/cyberpunk-web/",
-    "fpga-neural": "https://juansync7.github.io/blog/fpga-neural/",
-    "vim-asic": "https://juansync7.github.io/blog/vim-asic/",
-    "timing-closure": "https://juansync7.github.io/blog/timing-closure/",
-    "react-terminal": "https://juansync7.github.io/blog/react-terminal/",
     "silicon-vs-software": "https://juansync7.github.io/blog/silicon-vs-software/",
-    "starfield-canvas": "https://juansync7.github.io/blog/starfield-canvas/",
-    "aion-chip": "https://juansync7.github.io/blog/aion-chip/",
-    "risc-v-core": "https://juansync7.github.io/blog/risc-v-core/",
-    "python-eda": "https://juansync7.github.io/blog/python-eda/",
-    "coffee-ranking": "https://juansync7.github.io/blog/coffee-ranking/"
+    "aion-chip": "https://juansync7.github.io/blog/aion-chip/"
   }
 }

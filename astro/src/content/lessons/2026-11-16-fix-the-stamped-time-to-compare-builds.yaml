@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-16",
+  "tag": "Build",
+  "title": "A build that stamps the time can't be compared byte for byte.",
+  "why": "Two builds of the same font differed because the font library wrote the build time into it. Fix the stamped dates and checksums, and the shipped font can be checked against its source.",
+  "problem": "I drew my own lettering and built it into a font file. I wanted a check that the font shipped with the site is exactly what its source builds. Two builds from the same source gave different bytes, so a byte comparison could never pass.",
+  "cause": "The font library, opentype.js, writes the build time into the font's header as its created and modified dates, and the checksums are computed over those bytes. So every build differs, even when every glyph is the same.",
+  "steps": [
+    "Find the fields that hold the time or anything else that changes between runs. In a font, that is the header's dates and the checksums computed over them.",
+    "Set them to fixed values in the build.",
+    "Build twice and compare the bytes. They should now match.",
+    "Then add the check that compares the shipped file with a fresh build."
+  ],
+  "solution": "Take the clock out of the output before you ask a check to compare outputs.",
+  "verification": "The source reports the font became byte-for-byte reproducible after the head dates and checksums were fixed, which let a check compare the shipped font with its source.",
+  "limitations": "Dates are the usual cause, not the only one. File order, random ids and tool versions can also vary between builds. A fixed date also means the file no longer records when it was built.",
+  "category": "software-engineering",
+  "tags": [
+    "build",
+    "reproducibility",
+    "testing"
+  ]
+}

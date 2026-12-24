@@ -1,5 +1,5 @@
 // The build mechanics of the hidden-line playbook, read from the source: every hidden-line figure
-// is in the registry, loads its baked numbers before it mounts and frames its camera the one way;
+// is in the registry, nothing bakes with the pen but shipScene, loads its baked numbers before it mounts and frames its camera the one way;
 // the build bakes the registry; and no scene file draws with a light, a translucent line or a pen
 // of its own. Used by check.ts on the site and by selftest.ts on planted fixtures.
 
@@ -46,9 +46,20 @@ function reach(files: Files, start: string[]): string[] {
 
 const PEN = /import \{[^}]*\b(Sketch|monodraw|drawBaked)\b[^}]*\} from '\.\/kit\/draft'|\bpaintSmall\b/;
 
+/** Bakes with the pen: takes `bake` from the drawing kernel or its re-export. Only shipScene may, so
+ *  a drawing cannot reach a page without the checks (the Meltdown plant once did: its own bake and
+ *  cull, no registry entry, none of the checks, December 2026). */
+const BAKES = /import\s*\{[^}]*\bbake\b[^}]*\}\s*from\s*'[^']*\/(monodraw|draft)'/;
+const SHIP = 'figures/kit/hiddenship.ts';
+
 /** What is wrong with the mechanics, given the figures the registry names. */
 export function sourceIssues(files: Files, registered: Set<string>): string[] {
   const out: string[] = [];
+  for (const [path, text] of files)
+    if (path !== SHIP && !path.includes('/kit/drawing/') && BAKES.test(text))
+      out.push(
+        `${path} bakes with the hidden-line pen outside shipScene: build the drawing as a HiddenScene and ship it through shipScene (kit/hiddenship.ts), so every check runs on it`,
+      );
   for (const [path, text] of files) {
     const m = /^figures\/([^/]+)\.ts$/.exec(path);
     if (!m || !PEN.test(text)) continue;

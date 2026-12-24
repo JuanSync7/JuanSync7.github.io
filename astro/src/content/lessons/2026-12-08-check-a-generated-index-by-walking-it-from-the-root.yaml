@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "tag": "Docs",
+  "title": "Check a generated index by walking it from the root.",
+  "why": "A build wrote one index page per folder, and each page looked right on its own. Walking the links from the top page showed that 62 of the 132 index pages could not be reached at all.",
+  "problem": "A notes repository gained generated index pages, one per folder, so a reader or an agent could start at one page and hop links down to anything. Each page listed its folder's pages and its direct subfolders.",
+  "cause": "Some folders already had a hand-written index, and the generator linked that page instead of writing its own. The hand-written page did not know about the generated indexes further down, so the chain broke there. Every page was correct, but whole branches hung below a page that never linked them.",
+  "steps": [
+    "Start at the root page and follow links breadth-first, the way a reader would.",
+    "Count which generated pages the walk reaches, and list the ones it misses.",
+    "Fix the gap in the generator, not by hand. Here a parent index now lists, under a hand-written page's line, the generated indexes below it.",
+    "Keep the walk as a check after every build."
+  ],
+  "solution": "Measure reachability from the entry page, not only the correctness of each page. A check of one page at a time cannot see a missing link between pages.",
+  "verification": "The source reports 70 of 132 pages reached before the fix, and all 132 reached from the root on a sandboxed copy after it.",
+  "limitations": "Reachable is not the same as easy to find. A page ten hops down is still hard to use, so depth and summaries matter too.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "knowledge",
+    "docs",
+    "testing"
+  ]
+}

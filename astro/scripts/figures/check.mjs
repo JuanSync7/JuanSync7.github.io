@@ -20,7 +20,7 @@
  *   imports  only the kit, the define helpers, the types and three
  *   length   at most 200 lines that aren't blank; a three.js scene (one per page) at most 350.
  *            Lines are counted after Prettier (120 columns), so they cannot be packed to fit
- *   covers   every post names a cover figure; no two posts share one; date neighbours differ in style
+ *   covers   every post and article names its own hidden-line scene as its cover; no two share one
  *
  * --list prints every figure's id, group, style and motion, grouped, and exits: read it
  * before choosing a style, so a new figure differs from its neighbours.
@@ -238,10 +238,15 @@ function readPosts() {
 /** The post covers: every post names a cover, either
  *  a figure in group 'cover' or an instance `<template>~<seed>` of a template; no two posts
  *  share one; posts next to each other by date differ in style. */
-function crossChecks(results, posts) {
+function crossChecks(results, posts, scenesOnly = false) {
   const out = [];
   const byId = new Map(results.map((r) => [r.id, r]));
   const resolve = (cover) => {
+    // A piece's own hidden-line scene (kit/pieces/<day>-<slug>.ts, shown by the piece-scene figure). Each is
+    // its own composed drawing, held apart from the others by hidden-line:check's variety rule, so it counts
+    // as a style of its own here rather than sharing piece-scene's.
+    const scene = /^scene-(\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(cover ?? '');
+    if (scene) return existsSync(new URL(`../../src/figures/kit/pieces/${scene[1]}.ts`, import.meta.url)) ? { style: cover, ok: true } : null; // prettier-ignore
     const m = /^([a-z0-9]+(?:-[a-z0-9]+)*)~(0|[1-9]\d{0,8})$/.exec(cover ?? '');
     if (m) {
       const t = byId.get(m[1]);
@@ -261,7 +266,15 @@ function crossChecks(results, posts) {
       out.push({
         id: p.slug,
         code: 'covers',
-        msg: `cover '${p.cover}' is neither a figure in group 'cover' nor <template>~<seed>`,
+        msg: `cover '${p.cover}' is neither a figure in group 'cover', <template>~<seed>, nor scene-<a kit/pieces scene>`,
+      });
+    // Every post and article is covered by its own hidden-line scene, composed from the parts library by the
+    // scene_compose playbook, and the same drawing is on its page (Juan, 21 December 2026).
+    else if (scenesOnly && !p.cover.startsWith('scene-'))
+      out.push({
+        id: p.slug,
+        code: 'covers',
+        msg: `cover '${p.cover}' is not the piece's own hidden-line scene (scene-<day>-<slug>, kit/pieces/)`,
       });
     if (p.cover && used.has(p.cover))
       out.push({ id: p.slug, code: 'covers', msg: `cover '${p.cover}' is already used by ${used.get(p.cover)}` });
@@ -289,7 +302,7 @@ const results = [
 ];
 const problems = [
   ...results.flatMap((r) => r.problems),
-  ...(fixtures || only.length ? [] : crossChecks(results, readPosts())),
+  ...(fixtures || only.length ? [] : crossChecks(results, readPosts(), true)),
 ];
 
 if (args.includes('--list')) {
@@ -368,6 +381,15 @@ if (selftest) {
       crossChecks(
         [fig('a', 'pixel'), fig('d', 'ink'), tpl('t', 'trace')],
         [post('p1', '2026-01-03', 'a'), post('p2', '2026-01-02', 'a'), post('p3', '2026-01-01', 'nope')],
+      ),
+      'covers',
+    ],
+    [
+      '(inline not a scene)',
+      crossChecks(
+        [fig('a', 'pixel'), tpl('t', 'trace')],
+        [post('p1', '2026-01-03', 'a'), post('p2', '2026-01-02', 't~3')],
+        true,
       ),
       'covers',
     ],

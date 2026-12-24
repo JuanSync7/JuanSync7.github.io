@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "tag": "Design",
+  "title": "Set a drawing's scale for the size it is shown, not its spacing by hand.",
+  "why": "Hatching tuned on a large drawing came out twice as sparse on a small panel, because its spacing was in world units drawn at one unit per pixel. Setting the scale for the panel's size fixed every spacing at once.",
+  "problem": "A pen-and-ink hatcher drew the bevels of a small game panel. The strokes were evenly laid and the tone was right, but they still read as \"too far apart to look like proper shading\".",
+  "cause": "The shading code measures spacing in world units, the units of the scene, not in pixels. The worked example it was tuned on, a card on another page, is drawn at half a pixel per unit. The panel was drawn at one pixel per unit, so every gap came out twice as wide on screen, and hatching that sparse reads as a row of lines, not as shade.",
+  "steps": [
+    "Find out what unit the drawing code's sizes are in.",
+    "Measure the stroke spacing on screen in the example you are matching. Here it was about 1.5 to 4 pixels.",
+    "Set the scene's pixels per unit so the new drawing lands in the same range at the size it is shown.",
+    "Leave the spacing values alone and change the scale, so every spacing, width and gap moves together."
+  ],
+  "solution": "The panel's hatcher now uses the card's density, half a pixel per unit, and the strokes read as shade.",
+  "verification": "The source reports the verdict on the sparse version and the change to the card's density. The deck gives a range for on-screen spacing that can be checked.",
+  "limitations": "Scale fixes density, not taste. A drawing shown at several sizes needs the scale set for each one.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "art"
+  ]
+}

@@ -10,9 +10,10 @@ const { text } = Astro.props;
 
 <style>
   /* A note in the empty left margin, beside the punched strip. It only exists where the page
-     is wide enough to leave a gutter; the parent must be position: relative. */
+     leaves a margin wide enough to hold it; the parent must be position: relative. */
   .margin-note {
     display: none;
+    max-inline-size: none;
     position: absolute;
     top: 0;
     right: calc(100% + var(--pp-pad) + var(--pp-note-gap));
@@ -26,7 +27,10 @@ const { text } = Astro.props;
     text-wrap: balance;
   }
 
-  @container (min-width: 2000px) {
+  /* The page column fills the window up to --pp-measure (2560px), so the margin is wide enough
+     for a note (--pp-note-w + --pp-note-gap + --pp-pad = 314px a side) only past
+     2560 + 2 × 314 px. A container query cannot read a token, so the sum is written out. */
+  @container (min-width: 3188px) {
     .margin-note {
       display: block;
     }

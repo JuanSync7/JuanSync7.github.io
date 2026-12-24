@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "tag": "Tooling",
+  "title": "Blender models headless as a Python module, but its Workbench render needs a GPU.",
+  "why": "A container with no Blender program could still build a 3D model through Blender's Python wheel, but its Workbench render failed without a GPU. Build with the library and check with the product's own renderer.",
+  "problem": "A site needed a recognisable 3D keyboard, and the first one, built from boxes in three.js, did not read as the real product. The container had no Blender program to model a better one.",
+  "cause": "Blender is also published as the `bpy` Python wheel, here version 5.3 for Python 3.13. It installs into a normal virtual environment and runs modelling and export code with no window. Rendering is where it broke here. The Workbench renderer needs a GPU, so it failed in this container. The CPU renderer, Cycles, was not tried.",
+  "steps": [
+    "Install the `bpy` wheel into a venv that matches its Python version.",
+    "Import `bpy` before `bmesh`.",
+    "Build the model in a script from real sizes and export glTF, so the asset can be rebuilt from the repository.",
+    "Check the result with the renderer the product uses. Here the site's drawing audit rendered the glTF with three.js in Chromium, and its sheets were read."
+  ],
+  "solution": "Use Blender as a library to build the asset, and the product's own renderer to check it.",
+  "verification": "The source reports a 235 KB glTF built by the script, and the audit sheets used as the visual check.",
+  "limitations": "The wheel tracks one Python version. Whether Cycles on the CPU would have served as the check was not tried.",
+  "category": "frontend-and-design",
+  "tags": [
+    "tooling",
+    "python",
+    "reproducibility"
+  ]
+}

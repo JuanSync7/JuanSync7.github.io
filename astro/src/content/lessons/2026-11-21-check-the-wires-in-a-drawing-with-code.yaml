@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-21",
+  "tag": "Figures",
+  "title": "Check the wires in a drawing with code, not by eye.",
+  "why": "Cables drawn as free lines dangled and cut through the air, and the scenes looked finished at card size until I traced them. Routed through one function with a build check, the same scenes gave up two more faults.",
+  "problem": "Six small isometric scenes on my site looked finished. Then I saw that a gateway's leads hung diagonally off a table and stopped in mid-air, and a thread ran through the air from a lectern to a belt. The cables had been drawn as free lines, so nothing knew they were meant to connect anything.",
+  "cause": "A connection is the first thing the eye follows, but at card size nobody traces each route. A free line has no rules. It can start anywhere, end anywhere and pass through a solid.",
+  "steps": [
+    "Draw every cable through one routing function that takes the two parts it joins.",
+    "Give the route rules: both ends land on a part, the run rests on a surface or hangs straight down, bends with a radius, and never crosses air on a diagonal or passes through a solid.",
+    "Fail the build on an end in the air, a run floating more than 6 cm, or a run through a solid, and keep a self-test of planted faults."
+  ],
+  "solution": "Make a connection a checked object, not a line.",
+  "verification": "The source reports that the check then caught two faults nobody had seen: a desk riser rising from bare floor, and a thread lying under the part it moves with.",
+  "limitations": "A cable drawn as a plain line still bypasses the check. Below about 3 px across, a cable is drawn as one line, because two lines would merge.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "testing",
+    "frontend"
+  ]
+}

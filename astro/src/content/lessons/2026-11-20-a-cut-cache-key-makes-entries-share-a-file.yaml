@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-20",
+  "tag": "Caching",
+  "title": "Cutting a long cache key to fit makes different entries share one file.",
+  "why": "A cache cut every key at 150 characters, so every document under one long folder wrote the same file. Keep short keys as they are, and end a long one with a digest of the whole key.",
+  "problem": "Two threads raced on one cache file because they held the same key, which two different documents never should. The failing key was exactly 150 characters long. Every document under one deep folder was cached in one file, so they raced on it, and even without the race they would have overwritten each other's answers every night.",
+  "cause": "File names have a length limit, so the cache path cut each key at 150 characters. Keys that share their first 150 characters, like long paths under one folder, map to the same name. Nothing reports the clash, and the cache keeps missing.",
+  "steps": [
+    "Keep a key up to the limit as it is, so existing files keep their names.",
+    "For a longer key, keep a prefix, an underscore and a short digest of the whole key, within the same limit. Bound the length in bytes as well as characters.",
+    "Count how many keys change name, since each is computed once more. Here it was 376 of 2,324.",
+    "Look for other ways two keys reach one name, such as characters that cleaning turns into the same `_`."
+  ],
+  "solution": "A file name made from a key must stay unique. Cut a key only together with a digest of the whole of it.",
+  "verification": "The source reports tests for long keys and the 376 renamed keys. It also counted 0 pairs that collide through cleaned characters, and left that fix until one is seen.",
+  "limitations": "A ten-character digest makes a clash very unlikely, not impossible.",
+  "category": "software-engineering",
+  "tags": [
+    "caching",
+    "data",
+    "python"
+  ]
+}

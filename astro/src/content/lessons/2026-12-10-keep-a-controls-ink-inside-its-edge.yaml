@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "tag": "Frontend",
+  "title": "Keep a small control's drawing inside its own edge, whatever the light says.",
+  "why": "Following the scene's light, each hatched button got a cast shadow below it. At button size the shadow read as a smudge and made the button look bigger than what could be pressed. Bound a control's drawing by its own box.",
+  "problem": "The buttons on a hand-drawn game panel were each drawn as a small raised key, lit by the same light as the panel. The agent added a hatched shadow under each key, as that light would cast, and odd hatching showed up under the buttons.",
+  "cause": "The light rule was right for a surface standing on the page. Applied to a small control, it put ink outside the control. A shadow a few pixels wide cannot carry detail, so it reads as a smudge, runs into the next key and the row's line, and makes the visible key larger than what takes a click. With the light elsewhere it would fall on another side, so the light cannot be the boundary.",
+  "steps": [
+    "Give a control its depth inside its own edge, with lit faces toward the light and dark faces away.",
+    "Cast shadows only for surfaces on the page, such as the panel, never for the controls on them.",
+    "Clip each control's drawing to its box.",
+    "Measure the ink against the box. Here the check still found tapered strokes half a pixel past the edge, which the clip ended."
+  ],
+  "solution": "Keys lost their cast shadows, their drawing is clipped to the key, and the panel still casts its shadow on the page.",
+  "verification": "The source reports a browser check that no key's ink falls outside it, and the half-pixel overshoot it found later.",
+  "limitations": "This is for small controls. A large panel has room for a cast shadow.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "design"
+  ]
+}

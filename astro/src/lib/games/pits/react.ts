@@ -31,7 +31,8 @@ export function land(s: GameState, rng: Rng): Outcome {
   if (pit) clearPit(s, pit);
   if (victim && by && !victim.out) {
     if (victim !== by) by.stats.hits += 1;
-    hurt(s, victim, by, r.pit);
+    // A chain reaction costs one life, or (if the host says so) one for every meltdown in it.
+    hurt(s, victim, by, r.pit, s.settings.chainCost === 'each' ? s.chain : 1);
   }
   const turn = s.players[s.turn];
   if (turn) endTurn(s, turn, rng);

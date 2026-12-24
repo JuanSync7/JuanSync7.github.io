@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "tag": "Testing",
+  "title": "A negative test must fail for the reason it names.",
+  "why": "A planted fault survived because the test's bad setting was bad in two ways, and the other one failed first. Change one thing per negative case.",
+  "problem": "A layout tool refuses a setting whose two themes name different colour tokens. Its test fed a bad setting and expected a refusal. When the refusal was deleted on purpose, as a planted fault, the test still passed.",
+  "cause": "The test's bad setting broke a second rule as well, and the tool refused it for that other reason first. The test only asked whether the setting was refused, not why, so it never reached the code it was meant to guard.",
+  "steps": [
+    "Build each negative case from a valid input with exactly one key changed.",
+    "Check the reason as well as the outcome, for example the message or exit code that names the broken rule.",
+    "Plant a fault in the code the test guards and watch the test go red.",
+    "If it stays green, look for another rule that fails first."
+  ],
+  "solution": "The test now changes only one key, and the planted fault turns it red.",
+  "verification": "The source reports nine planted faults in that round, one surviving at first for this reason and caught after the change.",
+  "limitations": "Some inputs cannot break only one rule. Then assert the specific reason the test cares about. The same gap shows when two guards both refuse the case. Give each guard a fixture where it alone stands in the way.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "validation"
+  ]
+}

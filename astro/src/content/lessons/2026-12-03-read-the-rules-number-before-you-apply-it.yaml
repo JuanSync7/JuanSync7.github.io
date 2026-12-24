@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "tag": "Diagrams",
+  "title": "Read the rule's number before you apply it.",
+  "why": "Boxes were spaced 80 apart and the arrows called long enough. The rule asked for 0.4 of the usual box width, which was 120 here. A rule remembered as arrows need room is not the rule.",
+  "problem": "While fixing a flow chart's arrows by hand, boxes were placed 80 units apart and the arrows were judged long enough. The drawing rule says every line runs at least 0.4 of the usual box's width. With 300-wide boxes that is 120.",
+  "cause": "The rule had been remembered by its sense, not its number. It was only read again when a layout tool's settings were written, and then the gap showed.",
+  "steps": [
+    "Before applying a rule by hand, open it and read the number.",
+    "Work the number out for the case in front of you, here 0.4 times 300.",
+    "Better, have the tool read the minimum from a setting tied to the rule, so nobody applies it from memory.",
+    "Plant the old number in the code and check that a test fails."
+  ],
+  "solution": "The layout tool takes the minimum line length as a setting tied to the rule, and a planted fault that fixed it at 80 was caught.",
+  "verification": "The source lists a planted fault with the minimum line fixed at 80 among those that turned a test red.",
+  "limitations": "The 0.4 ratio is itself a trial value for canvases other than the one it was first measured on.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "configuration"
+  ]
+}

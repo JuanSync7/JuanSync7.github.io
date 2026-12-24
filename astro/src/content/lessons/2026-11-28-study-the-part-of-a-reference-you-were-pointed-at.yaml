@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28",
+  "tag": "Agents",
+  "title": "Study the part of a reference you were pointed at.",
+  "why": "Shown three hatched drawings to learn from, an AI assistant first studied the whole screenshots, layout and type included, and missed the drawing. Point at the part that matters, and ask when it is unclear.",
+  "problem": "I shared three hatched drawings with an AI assistant to learn from. Its first study covered the whole screenshots: their layout, their type and the page around each drawing. I had to say that I meant the drawing itself.",
+  "cause": "A screenshot carries far more than the part that matters, and without a pointer the reader spreads its attention evenly. The round went on layout, and the lesson I wanted arrived late.",
+  "steps": [
+    "When sharing a reference, say which part to study and why.",
+    "When receiving one, study the part the person points at, and ask first if that is not clear.",
+    "Measure that part rather than describing it. Here that meant ink coverage and stroke colour for each region of the drawing."
+  ],
+  "solution": "Study what was pointed at, and ask when unsure.",
+  "verification": "The source reports that the second, focused study gave the two hatching rules that open the drawing guide.",
+  "limitations": "Sometimes the page around a drawing is the point. Asking costs one message and saves guessing either way.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "art"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "tag": "Design",
+  "title": "Share a standard across languages as one spec and one check, not a translator.",
+  "why": "To carry a logging standard in several languages, the first idea was one shell copy and a script to translate it. One spec as data, a small native kernel per language and one shared fixture did the job instead.",
+  "problem": "A logging standard had to work in bash, Python and more. The first plan was to keep one main shell copy and write a script that translates it into the other languages.",
+  "cause": "Shell semantics do not carry over to other languages, translated code is not idiomatic, and the translator would become the biggest program of the set. A shared check would be needed anyway to prove each translation, so the translator added work without removing any.",
+  "steps": [
+    "Put the standard's constants, such as field order and levels, in one machine-readable spec.",
+    "Generate each language's data file from it.",
+    "Write the logic by hand in each language, in its own idiom, with no constant typed in.",
+    "Prove every kernel with one conformance fixture it must pass byte for byte.",
+    "Call a copy current when it declares the spec version and passes the fixture, not when its hash matches."
+  ],
+  "solution": "The standard now ships as a spec, a bash and a Python kernel, a small record-writing command for other languages, and one fixture.",
+  "verification": "The source reports the fixture's 37 cases pass for bash and Python, 23 single-record cases pass for the command, and 17 planted faults are each caught.",
+  "limitations": "Each new language still costs a hand-written kernel. The pattern pays once there are two or more targets.",
+  "category": "software-engineering",
+  "tags": [
+    "contracts",
+    "maintainability",
+    "testing"
+  ]
+}

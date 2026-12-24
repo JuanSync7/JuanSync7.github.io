@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-05",
+  "tag": "Design",
+  "title": "A ground colour can look white once it fills a screen.",
+  "why": "A cream that worked behind a small code window read as white across a whole terminal. Judge a colour reused as a full-screen ground at full screen, beside its neighbours.",
+  "problem": "A terminal theme reused the site's code-window cream as its day background. On the site that cream sits in a small box on paper. Filling a whole terminal, it read as white, and so did the site's page paper.",
+  "cause": "How light a colour looks depends on its size and what surrounds it. A small patch is read against the paper around it. A full screen has nothing nearby to compare with, so a pale tone drifts toward white.",
+  "steps": [
+    "When a token moves to a much larger area, judge it at that size, not from a swatch.",
+    "Show the candidates side by side in the real place. Here four paper tones were shown in the real terminal.",
+    "Pick by eye there, and record the choice as its own role rather than stretching the old token.",
+    "Check text contrast again on the new ground."
+  ],
+  "solution": "The darker paper-strip tone read as paper at full screen and became the day ground for the terminals and the editor theme.",
+  "verification": "The source reports the owner chose the strip tone from a four-tone swatch shown in the real terminal.",
+  "limitations": "This is a judgement by eye on one screen. Brightness settings and the light in the room change it.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "frontend"
+  ]
+}

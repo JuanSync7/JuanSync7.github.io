@@ -20,7 +20,7 @@ export interface PlayedCard extends Card {
 }
 
 export interface Pit {
-  /** A player's id for a personal pit, `mid-0` or `mid-1` for the shared ones. */
+  /** A player's id for a personal pit, `mid-0` to `mid-3` for the shared ones. */
   id: string;
   owner: string | null;
   total: number;
@@ -46,6 +46,11 @@ export interface Player {
 
 export type EndMode = 'first-out' | 'last-standing';
 export type ShoeMode = 'empty' | 'cut';
+/** How well the bots at a table play (bot.ts). */
+export type BotLevel = 'easy' | 'medium' | 'hard' | 'impossible';
+export const BOT_LEVELS: readonly BotLevel[] = ['easy', 'medium', 'hard', 'impossible'];
+/** `one`: a chain reaction costs one life. `each`: it costs a life for every meltdown in it. */
+export type ChainCost = 'one' | 'each';
 
 export interface Settings {
   maxPlayers: number;
@@ -53,6 +58,11 @@ export interface Settings {
   decks: number;
   /** `empty`: reshuffle only when the draw pile runs out. `cut`: reshuffle at a hidden cut card. */
   shoe: ShoeMode;
+  /** Cut mode: how many cards are left to draw when the cut card comes up; 0 places it at random
+   *  in the last 15 to 30% of the pile. */
+  cutAt: number;
+  /** How many shared reactors stand in the middle of the plant. */
+  shared: number;
   end: EndMode;
   /** An ace may be played as 11 as well as 1. */
   aceHigh: boolean;
@@ -60,12 +70,21 @@ export interface Settings {
   turnSeconds: number;
   /** Seconds a player has to pass a meltdown on before it lands on them; 0 is no limit. */
   reactSeconds: number;
+  /** How well the bots play. */
+  botLevel: BotLevel;
+  /** What a chain reaction costs whoever it lands on: one life, or one for every meltdown in it. */
+  chainCost: ChainCost;
+  /** Whether the table shows what each player played. Off, the log keeps only meltdowns, blame and
+   *  reshuffles, and a player must remember the cards to count them. */
+  playByPlay: boolean;
 }
 
 export const LIMITS = {
   players: [2, 8],
   lives: [1, 10],
   decks: [1, 4],
+  /** Shared reactors in the middle of the plant. */
+  shared: [1, 4],
   /** One deck seats six; seven or more need two. */
   seatsPerDeck: 6,
   hand: 4,
@@ -74,9 +93,12 @@ export const LIMITS = {
   timers: [0, 15, 30, 60],
   /** The times to react a host may pick from; 0 waits for the player to pass it on or take it. */
   reactions: [0, 5, 8, 12],
+  /** Where a host may put the cut card, in cards left to draw; 0 is at random. */
+  cuts: [0, 10, 20, 30],
   /** The fewest and most seconds a custom turn timer, and a custom time to react, may run. */
   timerRange: [5, 300],
   reactRange: [3, 60],
+  cutRange: [4, 100],
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -84,10 +106,15 @@ export const DEFAULT_SETTINGS: Settings = {
   lives: 5,
   decks: 1,
   shoe: 'empty',
+  cutAt: 0,
+  shared: 2,
   end: 'first-out',
   aceHigh: true,
   turnSeconds: 0,
   reactSeconds: 8,
+  botLevel: 'medium',
+  chainCost: 'one',
+  playByPlay: true,
 };
 
 export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left' | 'timeout';
@@ -100,6 +127,8 @@ export interface LogEntry {
   pit?: string;
   card?: Card;
   total?: number;
+  /** A blame: how many lives it cost (more than one only for a chain reaction that costs each). */
+  lost?: number;
 }
 
 export type Phase = 'play' | 'choose' | 'react' | 'over';
@@ -132,6 +161,10 @@ export interface GameState {
   shuffles: number;
   /** Exact 21s on back-to-back turns: one meltdown tends to set off the next. */
   chain: number;
+  /** Discards nobody saw: the hand of a player who left the table, put face down on the pile.
+   *  Cleared at a reshuffle. A player counting cards (the impossible bot) knows how many there
+   *  are, never which. Absent in a round saved before it was kept. */
+  blind?: string[];
   log: LogEntry[];
   seq: number;
 }

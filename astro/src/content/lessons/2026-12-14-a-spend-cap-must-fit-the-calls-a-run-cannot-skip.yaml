@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "tag": "LLMs",
+  "title": "A spending cap must fit the calls a run cannot skip.",
+  "why": "A nightly model run had a $15 cap, but two of its required calls cost about $7.32 each. The second was refused three nights running, the run failed and nothing was published. Size a cap from the calls a run must make, then check the order they run in.",
+  "problem": "A nightly job summarises work with a language model under a spending cap. For three nights the last required step, a classification call, was refused by the cap. The run counted as failed, published nothing, and 829 items carried over.",
+  "cause": "The cap was $15. One merge call cost about $7.32 and the classification about the same. With what ran before them, $15 could not hold both, so the one that came second was refused.",
+  "steps": [
+    "List the calls a run cannot skip and their largest recent cost.",
+    "Set the cap above their sum plus what normally runs before them. Here about $8 ran first, so $30 left room.",
+    "Check the order. Here work that may wait still ran before the required calls, so it could spend the room first.",
+    "To protect the required calls fully, reserve their cost inside the cap, or run them first."
+  ],
+  "solution": "The cap went to $30. A review noted that this alone does not protect the required calls, because optional work still runs first.",
+  "verification": "The source reports the three refused nights and the costs behind them. It quotes no night under the new cap.",
+  "limitations": "Raising a cap moves the failure point. A night with heavy optional work could still crowd out the required call, and the reserve that would stop that was left as a separate change.",
+  "category": "ai-and-agents",
+  "tags": [
+    "llm",
+    "cost-control",
+    "ops"
+  ]
+}

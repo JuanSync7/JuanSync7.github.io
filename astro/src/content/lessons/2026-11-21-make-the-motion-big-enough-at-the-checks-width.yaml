@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-21",
+  "tag": "Testing",
+  "title": "Make the motion big enough at the width the check uses.",
+  "why": "A motion check at 640 px saw almost no change in a scene drawn for a wide hero: the growing colonies that carried its story were under a pixel there. Move the meaningful change into the frames the check compares, rather than adding motion or loosening the check.",
+  "problem": "A figure audit checks that an animated figure really moves. It renders the figure 640 px wide, takes frames at 0.8 s and 2.6 s, and wants their difference above 0.0012. A lab scene whose story was bacteria growing in a dish measured 0.00045. A bigger fan and larger colonies only reached 0.00097.",
+  "cause": "The room was drawn to fill a 1150 px hero. At 640 px that is about 70 px a metre, so a colony is smaller than one pixel. The thing that moved was real, but at the check's width it changed almost no pixels between the two frames.",
+  "steps": [
+    "Find the smallest width the check renders at, and the moments it compares.",
+    "Work out how big the moving subject is at that width.",
+    "Arrange the motion so the meaningful change falls between those moments. Here the run opens on a fully grown plate that clears about a second later, then grows again."
+  ],
+  "solution": "Plan an animated scene's change for the check's smallest view, without adding motion that means nothing.",
+  "verification": "The source reports the same scene passing once the grown plate cleared between the two frames, with the threshold unchanged.",
+  "limitations": "This changes when the story happens, not what it is. If the subject cannot be seen at the small width at all, the scene needs a bigger view of it. Here a monitor also shows the dish magnified.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "testing"
+  ]
+}

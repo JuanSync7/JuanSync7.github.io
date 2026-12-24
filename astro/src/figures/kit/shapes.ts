@@ -2,8 +2,8 @@ import { nearness, project, type Camera, type Vec3 } from './camera';
 import { ink } from './ink';
 
 /** Wire shapes: solids as lists of 3D line segments, built from a few primitives, moved
- *  with `place`, and stroked with depth fading. Wireframe objects, stacks, workflows and
- *  vector diagrams are all made of these. */
+ *  with `place`, and stroked with depth fading. Stacks and the other
+ *  wire drawings are made of these. */
 
 export type Seg = readonly [Vec3, Vec3];
 export type Axis = 'x' | 'y' | 'z';

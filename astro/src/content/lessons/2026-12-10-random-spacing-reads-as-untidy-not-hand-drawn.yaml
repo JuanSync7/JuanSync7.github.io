@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "tag": "Design",
+  "title": "Random spacing reads as untidy, not as hand drawn.",
+  "why": "A first pass at hatching added random gaps and tones to look hand made, and it read as scribble. Even strokes, where only the tone changes the spacing, looked like the careful drawing it was meant to match.",
+  "problem": "A pen-and-ink panel's bevels were first hatched with random spacing and random tone per stroke, on the idea that randomness looks human. It did not look neat and tidy like the reference drawing.",
+  "cause": "A careful illustrator lays strokes evenly. What changes from place to place is the shade, and the spacing follows the shade. Random variation adds change that means nothing, so the eye reads it as mess. The reference was neat because its strokes were evenly laid.",
+  "steps": [
+    "Lay the strokes of one face at an even step, all running the same way and stopping at the same bare strip.",
+    "Let only the tone change a stroke's spacing and ink.",
+    "If the drawing needs life, take it from the light and the form, not from noise.",
+    "Check the spread of spacings on a face of one tone. It should be close to zero."
+  ],
+  "solution": "The bevels were redrawn with even strokes, one tone per face at first, then graded by the key light.",
+  "verification": "The source reports the review of the random version and of the even one, and the rule written into the illustration deck with a check on the spread of spacings.",
+  "limitations": "A loose, sketchy style may want small, controlled variation on purpose. This is for drawing that should look carefully made.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "art"
+  ]
+}

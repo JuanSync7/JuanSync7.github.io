@@ -29,6 +29,7 @@ g = rigged({}, 3, ['5', 'K', '2', '3']);
 load(g, 'p1', ['K', '6']);
 play(g, 'p0', cardOf(g, '5').id, 'p1', 1, rng);
 expect("a meltdown on an opponent's core is aimed at them and waits", g.phase === 'react' && g.react?.victim === 'p1' && g.players[1]?.lives === 5 && auditShoe(g).length === 0);
+expect('the player who made it draws at once, so their hand is whole while it is in flight', g.players[0]?.hand.length === 4);
 expect('nobody plays a normal card while it is in flight', !play(g, 'p0', g.players[0]?.hand[0]?.id ?? '', 'mid-0', 1, rng).ok);
 actFor(g, rng);
 expect('when the clock runs out it lands on them', g.players[1]?.lives === 4 && g.players[0]?.lives === 5 && g.players[0]?.stats.hits === 1 && g.phase === 'play' && g.turn === 1);
@@ -41,7 +42,7 @@ expect('an overload costs the player who pushed it, whoever owns the core', g.pl
 g = rigged({}, 3, ['5', 'K', '2', '3']);
 load(g, 'mid-0', ['K', '6']);
 play(g, 'p0', cardOf(g, '5').id, 'mid-0', 1, rng);
-expect('a meltdown on a shared core waits for a choice', g.phase === 'choose' && g.chooser === 'p0' && auditShoe(g).length === 0);
+expect('a meltdown on a shared core waits for a choice', g.phase === 'choose' && g.chooser === 'p0' && auditShoe(g).length === 0 && g.players[0]?.hand.length === 4);
 expect('nobody else may choose', !choose(g, 'p1', 'p0', rng).ok);
 choose(g, 'p0', 'p2', rng);
 expect('the chosen player is given the chance to pass it on', g.phase === 'react' && g.react?.victim === 'p2');

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "tag": "Networking",
+  "title": "Prove an online room from another network, not a second tab.",
+  "why": "A game's rooms passed every test and then failed for the first friend on another PC. Every test had run on one machine, where two browsers can always reach each other.",
+  "problem": "A browser card game joined players directly, browser to browser, with a public broker to introduce them. Rooms worked in every test, and I could join my own room from my own machine. A friend on another PC saw Connecting and nothing else.",
+  "cause": "On one machine, two browsers always find a direct path to each other. Across the internet, home routers, office firewalls, VPNs and mobile networks often refuse a direct line between two browsers, while still letting each one connect out to a website. So every test ran in the one setting where the weak part could not fail.",
+  "steps": [
+    "Decide what proof means before testing. Here, players on different networks join through the deployed server.",
+    "Run a scripted check from machines in different places, for example hosted runners on different systems.",
+    "Then have a real guest join a room a person has open.",
+    "Treat two tabs on one machine as a test of the game, never of the network."
+  ],
+  "solution": "The rooms moved to a small relay that every browser connects out to, and a room now counts as working only after the cross-network check.",
+  "verification": "The source reports runners on Linux, macOS and Windows reached each other through the deployed relay, and then two outside guests were seated in an open room.",
+  "limitations": "A direct browser line still works on many networks and is kept as a development fallback. The relay only passes messages, so it does nothing for trust between players.",
+  "category": "security-and-networking",
+  "tags": [
+    "networking",
+    "testing",
+    "games"
+  ]
+}

@@ -103,6 +103,13 @@ function turn(vt: Turn, back: boolean, next: HTMLElement): void {
       run(flap, '::view-transition-image-pair(pp-curl)');
       run(lit, '::view-transition-new(pp-curl)');
       run(shade, '::view-transition-image-pair(pp-shade)');
+      // One start time for every layer. Left pending, each animation is handed to the compositor
+      // on its own, and while the arriving page keeps the main thread busy they started up to a
+      // few hundred ms apart: the cut and the counter-turn that holds the page inside it then read
+      // different moments, and the page swung and jumped, by more the wider the window (Juan's
+      // 27-inch screen, 5 December 2026). A start time set here is sent with every animation.
+      const start = document.timeline.currentTime;
+      if (start !== null) running.forEach((a) => (a.startTime = start));
     })
     .catch(() => undefined);
   // A filled animation outlives its pseudo-elements and would land on the next turn's; drop

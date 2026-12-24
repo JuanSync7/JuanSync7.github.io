@@ -1,4 +1,4 @@
-import { DEFAULT_SETTINGS, LIMITS, type Card, type LogEntry, type Phase, type Pit, type PlayerStats, type Reaction, type Settings } from './types';
+import { BOT_LEVELS, DEFAULT_SETTINGS, LIMITS, type Card, type LogEntry, type Phase, type Pit, type PlayerStats, type Reaction, type Settings } from './types';
 import { minDecks } from './deck';
 
 /** What one seat is allowed to know: its own hand, and only the size of everyone else's. */
@@ -99,7 +99,8 @@ export function cleanName(raw: string): string {
 const clamp = (v: unknown, [lo, hi]: readonly [number, number], fallback: number): number =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v))) : fallback;
 
-const seconds = (v: unknown, [lo, hi]: readonly [number, number], fallback: number): number =>
+/** A whole number inside its range, or the fallback. */
+const inRange = (v: unknown, [lo, hi]: readonly [number, number], fallback: number): number =>
   typeof v === 'number' && Number.isInteger(v) && v >= lo && v <= hi ? v : fallback;
 
 /** Host settings kept inside their limits, with enough decks for the seats. */
@@ -111,11 +112,17 @@ export function cleanSettings(u: unknown): Settings {
     lives: clamp(s.lives, LIMITS.lives, DEFAULT_SETTINGS.lives),
     decks: Math.max(minDecks(maxPlayers), clamp(s.decks, LIMITS.decks, DEFAULT_SETTINGS.decks)),
     shoe: s.shoe === 'cut' ? 'cut' : 'empty',
+    // The cut card is at random (0) or a whole number of cards in its range.
+    cutAt: s.cutAt === 0 ? 0 : inRange(s.cutAt, LIMITS.cutRange, DEFAULT_SETTINGS.cutAt),
+    shared: clamp(s.shared, LIMITS.shared, DEFAULT_SETTINGS.shared),
+    botLevel: BOT_LEVELS.find((l) => l === s.botLevel) ?? DEFAULT_SETTINGS.botLevel,
+    chainCost: s.chainCost === 'each' ? 'each' : 'one',
+    playByPlay: typeof s.playByPlay === 'boolean' ? s.playByPlay : DEFAULT_SETTINGS.playByPlay,
     end: s.end === 'last-standing' ? 'last-standing' : 'first-out',
     aceHigh: s.aceHigh !== false,
     // A clock is one of the usual lengths or any whole number of seconds in its range; 0 turns the turn timer off.
-    turnSeconds: s.turnSeconds === 0 ? 0 : seconds(s.turnSeconds, LIMITS.timerRange, DEFAULT_SETTINGS.turnSeconds),
-    reactSeconds: s.reactSeconds === 0 ? 0 : seconds(s.reactSeconds, LIMITS.reactRange, DEFAULT_SETTINGS.reactSeconds),
+    turnSeconds: s.turnSeconds === 0 ? 0 : inRange(s.turnSeconds, LIMITS.timerRange, DEFAULT_SETTINGS.turnSeconds),
+    reactSeconds: s.reactSeconds === 0 ? 0 : inRange(s.reactSeconds, LIMITS.reactRange, DEFAULT_SETTINGS.reactSeconds),
   };
 }
 

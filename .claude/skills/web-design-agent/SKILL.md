@@ -21,6 +21,10 @@ changes is done at the build; a page's figures build one at a time. Measure befo
 the probes in `checks/perf/`, and open the motion umbrella whenever a change adds motion, a figure
 or a heavy graphic, or something lags.
 
+**A link to a part of a page lands on it** (rules WEB-NAV-1 and 2 in `RULES.md`). Build a link to
+something published elsewhere from its data, give a part a reader is sent to a stable `id`, and let
+`npm run site:anchors` fail a link with no target. The landing after a page turn is held for every page.
+
 1. Record the user's correction, affected scenes, acceptance cases and current source.
 2. Reproduce the old result. Load references and extract the visual/physical constraints.
 3. Implement through the owning kernel and template. Keep mechanical limits in policy;

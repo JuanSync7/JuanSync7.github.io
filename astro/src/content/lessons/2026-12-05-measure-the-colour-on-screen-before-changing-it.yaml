@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-05",
+  "tag": "Terminal",
+  "title": "Measure the colour on screen before you change it.",
+  "why": "A day terminal theme looked pure white, and colours were changed on a guess. Asking the terminal for the background it draws showed the intended cream was there all along.",
+  "problem": "A terminal theme's day background was said to look pure white. Earlier rounds had changed the colour values on a guess, and it still looked wrong.",
+  "cause": "Two different things can be wrong when a colour looks off. The value on screen may differ from the one intended, or the value is right and reads differently than expected. Changing values on a guess mixes the two and cannot tell them apart.",
+  "steps": [
+    "Ask what the screen really draws. A terminal answers the OSC 11 query with its current background colour.",
+    "Compare that with the value you meant.",
+    "If they differ, fix the value or the setting that overrides it.",
+    "If they match, the problem is how the colour reads, which is a design question, not a bug."
+  ],
+  "solution": "The probe showed the terminal held the intended cream, so the question became which tone reads as paper. The theme's doctor command now carries the probe.",
+  "verification": "The source reports the probe settled it in one step, and the owner agreed.",
+  "limitations": "Not every terminal answers OSC 11. A screenshot colour picker is a fallback, though colour management can shift what it reads.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "debugging",
+    "measurement"
+  ]
+}

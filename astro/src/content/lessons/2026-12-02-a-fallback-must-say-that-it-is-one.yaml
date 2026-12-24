@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-02",
+  "tag": "Frontend",
+  "title": "A fallback must say that it is one.",
+  "why": "A game fell back to direct browser lines when no room server was set. A stale page and a working one then looked the same while a friend could not join. Make the page say which path it took.",
+  "problem": "A browser game used a room server when its address was set and fell back to direct browser-to-browser lines when it was not. The fallback kept development easy. In production, a page built without the address quietly used the fallback, and from the lobby a stale page and a broken server looked the same.",
+  "cause": "A silent fallback turns a configuration fault into behaviour that looks normal. The failure only shows later and somewhere else, here as a guest stuck on Connecting, far from its cause.",
+  "steps": [
+    "List each place the code can fall back to a second path.",
+    "Show the path in use where people look, here a line in the lobby that says room server or browser to browser.",
+    "Have a browser test read that line, so a build that falls back fails the check.",
+    "Keep the fallback for development if it is useful, but never as the only path in production."
+  ],
+  "solution": "The lobby now names the line a room is on.",
+  "verification": "The source reports the lobby line was added after nobody could tell which line a live room used. No check reads it yet. One would fail a production build whose lobby says browser to browser.",
+  "limitations": "A visible label helps people diagnose. It does not stop the fallback. Where a fallback must never run in production, refuse to start instead.",
+  "category": "software-engineering",
+  "tags": [
+    "error-handling",
+    "observability",
+    "frontend"
+  ]
+}

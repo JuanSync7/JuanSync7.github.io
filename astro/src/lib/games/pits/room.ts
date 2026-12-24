@@ -158,7 +158,8 @@ export function viewFor(room: Room, pid: string): RoomView {
     seats,
     round: room.round,
     table: g && {
-      pits: g.pits,
+      // Off, each core shows its total and only the card on top, as a real table would.
+      pits: g.settings.playByPlay ? g.pits : g.pits.map((p) => ({ ...p, cards: p.cards.slice(-1) })),
       hand: g.players.find((p) => p.id === pid)?.hand ?? [],
       deckCount: g.deck.length,
       discardCount: g.discard.length,
@@ -172,7 +173,9 @@ export function viewFor(room: Room, pid: string): RoomView {
       react: g.react && { ...g.react, yielded: g.react.yielded && g.react.victim === pid },
       loser: g.loser,
       winner: g.winner,
-      log: g.log,
+      // With the play-by-play off, a play is sent as who played on which core, not the card or the
+      // total it left, so nobody (or their browser) can read the cards back out of the log.
+      log: g.settings.playByPlay ? g.log : g.log.map((e) => (e.kind === 'play' ? { n: e.n, kind: e.kind, by: e.by, pit: e.pit } : e)),
     },
   };
 }

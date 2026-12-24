@@ -34,7 +34,9 @@ before a first scene.
    `EdgesGeometry` or a line material of your own (R-HL-2).
 5. **Register it.** Add the scene to `HIDDEN` in `figures/kit/hiddenline.ts`: its build, the frame its camera
    fills, the figure that shows it, and the fewest and most device pixels it is drawn at (R-HL-4). A small scene
-   is a `Small` in `kit/hiddenscenes.ts` and is registered from there.
+   is a `Small` in `kit/hiddenscenes.ts` and is registered from there. A scene deeper than the room gives its
+   camera `dist` (R-HL-14). A drawing a game or a page bakes for itself, one per setting, is shipped through
+   `shipScene` for every setting and registered once for the bench (R-HL-13): the Meltdown plant is the example.
 6. **Mount it from the baked numbers.** The figure exports `ready` that loads the baked file, draws it with
    `drawBaked` (or `paintSmall` for a card), and frames its camera with `frameCamera` on the same frame (R-HL-3,
    11). The page never works out lines.
@@ -68,4 +70,6 @@ verified.
 | "The part pokes out a little, the frame is close enough" | grow the frame or move the part | R-HL-8 |
 | "I'll work the lines out in the page, it is quick here" | register it; the build bakes, hides and checks | R-HL-4, 11 |
 | "I'll aim this camera by hand" | `frameCamera` on the scene's frame | R-HL-3 |
+| "It is drawn with the pen, so it is a hidden-line drawing" | ship it through `shipScene` and read its sheet: the pen alone checks nothing | R-HL-13 |
+| "The site is too deep for the camera, I'll widen `CAMERA`" | declare `dist` on the scene and pass it to `frameCamera` | R-HL-14 |
 | "The bedding can run under the hut, nobody sees it" | keep every part inside what holds it, clear of what stands on it | R-HL-5, 9 |

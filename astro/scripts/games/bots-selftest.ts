@@ -8,11 +8,16 @@ import { auditShoe, seededRng } from '../../src/lib/games/pits/deck';
 import { choose, newGame, play } from '../../src/lib/games/pits/engine';
 import { openRoom, start, viewFor } from '../../src/lib/games/pits/room';
 import { DEFAULT_SETTINGS } from '../../src/lib/games/pits/types';
+import { cleanSettings } from '../../src/lib/games/pits/protocol';
+import { lossRates } from './bots-tune';
 import { cardOf, expect, failures, load, rigged, seats } from './rig';
 
 const rng = seededRng(11);
 
-expect('a core on 11 is the easiest to finish, one on 9 cannot be', finishers(11, true) === 4 && finishers(9, true) === 0 && finishers(10, false) === 0 && finishers(10, true) === 1);
+expect(
+  'a core on 11 is the easiest to finish, one on 9 cannot be',
+  finishers(11, true) === 4 && finishers(9, true) === 0 && finishers(10, false) === 0 && finishers(10, true) === 1,
+);
 let g = rigged({}, 3, ['K', '5', '2', '3']);
 load(g, 'p1', ['K', 'K']);
 load(g, 'p2', ['K', '6']);
@@ -36,7 +41,10 @@ load(g, 'p2', ['K', '2']);
 play(g, 'p0', cardOf(g, '9').id, 'p1', 1, rng);
 const aimedAt = g.players[1];
 if (aimedAt) aimedAt.hand = aimedAt.hand.filter((c) => c.rank !== '9');
-expect('a bot with nothing to pass a meltdown on with takes it', g.phase === 'react' && toAct(g) === 'p1' && botMove(g, 'p1', rng)?.t === 'yield');
+expect(
+  'a bot with nothing to pass a meltdown on with takes it',
+  g.phase === 'react' && toAct(g) === 'p1' && botMove(g, 'p1', rng)?.t === 'yield',
+);
 const nine = g.deck.find((c) => c.rank === '9');
 if (aimedAt && nine) aimedAt.hand.push(nine);
 const passed = botMove(g, 'p1', rng);
@@ -52,7 +60,12 @@ function playOut(seed: number, first: 'bot' | 'random'): { loser: string | null;
     n += 1;
     const pid = toAct(t) ?? '';
     const move = first === 'random' && pid === 'p0' ? null : botMove(t, pid, r);
-    const done = move?.t === 'play' ? play(t, pid, move.card, move.pit, move.ace, r) : move?.t === 'choose' ? choose(t, pid, move.victim, r) : actFor(t, r);
+    const done =
+      move?.t === 'play'
+        ? play(t, pid, move.card, move.pit, move.ace, r)
+        : move?.t === 'choose'
+          ? choose(t, pid, move.victim, r)
+          : actFor(t, r);
     if (!done.ok || auditShoe(t).length) whole = false;
   }
   return { loser: t.loser, moves: n, whole };
@@ -69,7 +82,44 @@ for (let i = 0; i < TABLES; i++) {
   if (b.loser === 'p0') randomLost += 1;
 }
 expect(`${TABLES} tables of bots all end, every move legal, shoe whole`, botWhole);
-expect(`a bot loses less often than random play in the same seat (${botLost} against ${randomLost} of ${TABLES})`, botLost * 1.5 < randomLost);
+expect(
+  `a bot loses less often than random play in the same seat (${botLost} against ${randomLost} of ${TABLES})`,
+  botLost * 1.5 < randomLost,
+);
+
+// The levels, from the tournament (bots-tune.ts): one seat at each level against three medium bots,
+// every level dealt the same rounds. A fair seat at a table of four loses about a quarter of them.
+const rates = lossRates(3000, 2, 3, ['random', 'easy', 'medium', 'hard']);
+const pct = (n: number | undefined): string => `${((n ?? 1) * 100).toFixed(1)}%`;
+const at = (seat: keyof typeof rates): number => rates[seat] ?? 1;
+expect(
+  `the levels are ordered: random ${pct(rates.random)}, easy ${pct(rates.easy)}, medium ${pct(rates.medium)}, hard ${pct(rates.hard)} of rounds lost`,
+  at('random') > at('easy') + 0.15 && at('easy') > at('medium') + 0.08 && at('medium') > at('hard') + 0.02,
+);
+// The impossible bot against three hard bots, on fewer rounds (it searches every move).
+const top = lossRates(150, 2, 3, ['hard', 'impossible'], 'hard');
+expect(
+  `the impossible bot beats hard bots: it loses ${pct(top.impossible)} of rounds at a table of hard bots, a hard bot ${pct(top.hard)}`,
+  (top.impossible ?? 1) < 0.15 && (top.impossible ?? 1) + 0.08 < (top.hard ?? 0),
+);
+expect(
+  'a bot is held to its level: an easy one sometimes passes up a meltdown it holds',
+  (() => {
+    const t = rigged({ botLevel: 'easy' }, 3, ['K', '5', '2', '3']);
+    load(t, 'p2', ['K', '6']);
+    const moves = Array.from({ length: 60 }, (_, i) => botMove(t, 'p0', seededRng(i)));
+    const lands = moves.filter((m) => m?.t === 'play' && m.pit === 'p2' && m.card === cardOf(t, '5').id).length;
+    return lands > 0 && lands < 60;
+  })(),
+);
+
+expect(
+  'the bot level is one of the four, medium by default',
+  cleanSettings({ botLevel: 'impossible' }).botLevel === 'impossible' &&
+    cleanSettings({ botLevel: 'hard' }).botLevel === 'hard' &&
+    cleanSettings({ botLevel: 'expert' }).botLevel === 'medium' &&
+    cleanSettings({}).botLevel === 'medium',
+);
 
 const desk = openRoom('DESK', 'me', 'Me');
 addBot(desk);
@@ -81,7 +131,10 @@ while (desk.game && desk.game.phase !== 'over' && botTurns < 5000) {
   if (botMoment(desk)) moveBot(desk, rng);
   else if (!actFor(desk.game, rng).ok) break;
 }
-expect('a practice table with two bots plays to the end', desk.game?.phase === 'over' && desk.seats.filter((x) => x.bot).length === 2 && desk.seats[1]?.name === 'Bot 1');
+expect(
+  'a practice table with two bots plays to the end',
+  desk.game?.phase === 'over' && desk.seats.filter((x) => x.bot).length === 2 && desk.seats[1]?.name === 'Bot 1',
+);
 expect('a bot is marked in what a seat sees', viewFor(desk, 'me').seats.filter((x) => x.bot).length === 2);
 
 if (failures()) {

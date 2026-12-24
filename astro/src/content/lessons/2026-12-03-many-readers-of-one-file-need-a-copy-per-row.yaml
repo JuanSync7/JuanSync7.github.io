@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "tag": "Diagrams",
+  "title": "When many steps read one file, draw a copy on each row.",
+  "why": "A flow chart drew one box for a shared file and ran a line to it from every step that read it. The lines bent and crossed whatever the boxes did. A copy on each reading row made every line straight.",
+  "problem": "A flow chart of a script's steps had one box for each shared file, with a line from every step that opened it. The steps sat on different rows. The lines bent, ran on top of each other and crossed boxes, and three rounds of moving boxes by hand fixed some lines and broke others.",
+  "cause": "Many lines into one box from different rows cannot all be straight, wherever the box sits. The problem was in what was drawn, not where it was placed, so moving boxes could only trade one bad line for another.",
+  "steps": [
+    "Give lines kinds. Flow lines set the rows, while a line that only reads a shared file never moves a box.",
+    "Put a copy of the shared file on each row that reads it, or one tall box over a run of neighbouring rows.",
+    "Then draw each reads line straight across its row.",
+    "Score layouts by crossings, bends and length, and keep the cheapest with no rule broken."
+  ],
+  "solution": "A layout tool now places a copy per row and picks the lowest-cost arrangement. On this chart it found the arrangement that had been reached by hand.",
+  "verification": "The source reports the re-placed chart had no finding, with no crossings, 21 bends and three copies.",
+  "limitations": "Copies add boxes. When one file is read from only a few neighbouring rows, a single tall box reads better than copies. The drawing tool also kept old routes when boxes moved, which made hand fixes worse.",
+  "category": "frontend-and-design",
+  "tags": [
+    "design",
+    "docs"
+  ]
+}

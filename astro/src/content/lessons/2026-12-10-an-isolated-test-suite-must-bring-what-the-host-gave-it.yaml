@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "tag": "Testing",
+  "title": "When tests stop reading the host's config, give them what that config supplied.",
+  "why": "Tests were cut off from a host-only config file, because on a personal host that file stopped the suite from starting. On one host it had also supplied a word list's path, and 48 tests failed on a missing system dictionary.",
+  "problem": "A test suite was changed to ignore a host-only config file and strip the project's environment variables, because on a personal host that file stopped every import. One machine's next nightly run failed 48 tests.",
+  "cause": "On that host the file had named the word list. Without it, the code fell back to the system dictionary, which that host did not have. Isolation took a second thing the host supplied. A test set its home folder to a temporary one to fake a fresh user, and Python looks for user-installed packages under the home folder, so the child process could no longer find the test runner, which was installed for that user only.",
+  "steps": [
+    "When you cut tests off from a source of settings, list every value it supplied.",
+    "Ship a small fixture for each value the tests need, here a word list beside the tests, and point the setting at it.",
+    "Add a test that holds the setting on the fixture.",
+    "When a test fakes a new home folder, pass the parent's user base through so user-installed tools still run."
+  ],
+  "solution": "The suite now reads its own word list, and the fake-home test keeps the parent's user base.",
+  "verification": "The source reports the 48 failures, both fixes, and a test holding the word-list path.",
+  "limitations": "A fixture frees the tests from the host, but no longer tests the real fallback. If that fallback matters, test it on a host that has the system file.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "isolation",
+    "python"
+  ]
+}

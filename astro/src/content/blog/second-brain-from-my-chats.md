@@ -3,7 +3,7 @@ title: "A second brain built from my chats"
 excerpt: "I couldn't remember half of what I'd built, so I had my AI chats write it down, and the hard part was keeping the record honest."
 category: projects
 date: 2026-10-18
-cover: city-form~12
+cover: scene-2026-12-22-second-brain-from-my-chats
 readTime: "6 min"
 tags: ["Knowledge", "Obsidian", "Agents", "LLM"]
 ---

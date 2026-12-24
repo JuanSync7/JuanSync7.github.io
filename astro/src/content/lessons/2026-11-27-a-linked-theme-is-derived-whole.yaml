@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "tag": "Frontend",
+  "title": "A linked dark theme is derived whole, with no locks applied.",
+  "why": "With a light colour locked, switching a palette tool to dark showed an old default instead of the reader's colour, because the derivation laid light's locks over stale dark values. While dark follows light, compute it entirely from light.",
+  "problem": "In a palette tool, dark mode follows light mode until the reader edits it. With the light accent locked, switching to dark showed the site's old default accent instead of the reader's new one.",
+  "cause": "Deriving dark from light laid light's locks over dark's own stored values. Those dark values were stale defaults, so a locked slot kept the old colour. A lock is meant to guard a colour from the reader's other picks, not from its own counterpart in the other theme.",
+  "steps": [
+    "While dark is linked, compute it entirely from light: the same hues, ground and ink lightness swapped, and each accent lifted just enough to keep its contrast.",
+    "Apply no locks during that derivation.",
+    "Unlink dark only when the reader edits a dark colour by hand, and from then on keep dark's own locks.",
+    "Test the sequence that failed: lock a light colour, switch theme, read the dark value."
+  ],
+  "solution": "Linked means derived, nothing else.",
+  "verification": "The source reports the stale colour found by driving the page in a browser and fixed before the tool merged.",
+  "limitations": "This suits a theme that is a function of another. Two themes edited on their own need their own locks and their own checks.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "design",
+    "debugging"
+  ]
+}

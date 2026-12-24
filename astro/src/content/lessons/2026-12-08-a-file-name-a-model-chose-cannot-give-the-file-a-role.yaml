@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-08",
+  "tag": "Agents",
+  "title": "A file name a model chose cannot give the file a role.",
+  "why": "A build treated any file called README or Index as a folder's hand-written index. In folders where a model names the pages, one topic called README removed the real index and its 17 sub-pages in a sandboxed run, with exit 0.",
+  "problem": "An index generator skipped any folder that already had a hand-written index, which it knew by file name: README, Index, or a note named after the folder. Some folders are filled by a model that writes a page per topic and chooses each page's name.",
+  "cause": "The rule assumed only a person would ever name a file README. In a model-named folder that is not true. A topic the model called Index would pass for a hand-written index, so the build would drop the generated index and its category pages and link the topic page in its place. A review reproduced this on a sandboxed copy.",
+  "steps": [
+    "List in config the folders whose file names come from a model or another generator.",
+    "Under those folders, never let a name alone decide what a file is. Every page there is an ordinary page.",
+    "Keep the reserved-name rule only where a person controls the names.",
+    "Test with a model-named page called README and check that the index survives."
+  ],
+  "solution": "Give a file a role by its name only where people choose the names. In folders a model writes, the generator keeps its own index whatever the pages are called.",
+  "verification": "The source reports the failure reproduced on a sandboxed copy, then the folder list and the rule written into the slice and its tests.",
+  "limitations": "A role marked inside the file, such as a front-matter field, is stronger than a name, but only if the model cannot write that field.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "configuration",
+    "validation"
+  ]
+}

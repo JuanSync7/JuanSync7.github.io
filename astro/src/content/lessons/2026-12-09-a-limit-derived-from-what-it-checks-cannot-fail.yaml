@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-09",
+  "tag": "Testing",
+  "title": "A setting worked out from the thing it guards can make its check unable to fail.",
+  "why": "A deep 3D scene did not fit a camera set for a small room. Working the camera distance out from the scene would have fixed it, and would also have made the self-test's planted fault impossible to trip.",
+  "problem": "A drawing pipeline set its camera distance for a scene about 6 metres deep. A new scene was a site about 58 metres deep, and the checks flagged that the camera did not fit it.",
+  "cause": "The easy fix was to compute the distance from the scene's own frame, so any scene would fit. But the self-test plants a frame past the far plane to prove the check catches it. If the camera always grows to fit, that planted fault can never fail, and the check proves nothing from then on. A setting derived from what it guards moves out of the way of every input, the bad ones too.",
+  "steps": [
+    "When a fix would compute a limit from the data that limit checks, ask what the self-test plants and whether it could still fail.",
+    "Prefer a declared value. Here a deep scene states its own camera distance.",
+    "Keep the check comparing the scene with that declared value, so a mistake in either still shows."
+  ],
+  "solution": "The deep scene declares its camera distance, and the planted fault can still fail.",
+  "verification": "The source reports the derived distance tried and dropped for this reason. It quotes no self-test run after the change.",
+  "limitations": "Deriving a value is fine when nothing checks it against the same input. The question is only whether the derivation removes a failure you rely on.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "configuration",
+    "validation"
+  ]
+}

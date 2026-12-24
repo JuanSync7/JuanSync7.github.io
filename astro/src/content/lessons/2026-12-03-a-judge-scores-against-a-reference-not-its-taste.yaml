@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "tag": "Agents",
+  "title": "A judge scores against a reference, not its taste.",
+  "why": "A playbook used to write scripts and to review them had a rubric but no fixed point, so a score was the reviewer's opinion. Each language now has a table of what full, half and no marks look like, beside a golden example.",
+  "problem": "A playbook for heavy scripts is used two ways, to write a script and to review one. It had eight criteria scored 2, 1 or 0. With only the rubric, a reviewer could only say whether a script looked right to it, and the source records that scores drifted with whoever judged.",
+  "cause": "A rubric names what to judge but not where the marks fall. Each reviewer fills that gap with its own taste, so two reviewers can disagree.",
+  "steps": [
+    "For each language, write a reference with the same parts in the same order: how to think in it, the golden pattern, named bad patterns, and a table of what 2, 1 and 0 look like for every criterion.",
+    "Add a golden example that earns full marks, and have every example do the same job, so the differences are only the language's own.",
+    "The writer reads the reference as the pattern to copy. The reviewer reads it as the scale to compare against.",
+    "Test that every reference keeps the same order and every example compiles."
+  ],
+  "solution": "Writer and reviewer share one set of study material and read it two ways.",
+  "verification": "The source states the design and the tests that hold the reference order and compile the examples. No measure of agreement between reviewers is recorded.",
+  "limitations": "A reference only covers what it names. For anything else the reviewer falls back on judgement, and the playbook says so.",
+  "category": "ai-and-agents",
+  "tags": [
+    "evals",
+    "agents",
+    "review"
+  ]
+}

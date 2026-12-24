@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-28",
+  "tag": "Art",
+  "title": "A drawing kernel that refuses a wrong move finds what eyes missed.",
+  "why": "A drawing accepted after eight rounds of review by eye failed twice when rebuilt on a kernel that refuses floating parts and measures outlines. Put the craft into calls and checks first.",
+  "problem": "A pen-and-ink drawing of a graphics card was accepted after eight rounds of review by eye. Then it was rebuilt on a new drawing kernel, a small library of drawing calls with checks behind them, and it failed twice.",
+  "cause": "Two screws on the frame's near edge overhung it: the edge band was 8 units wide, and a 3.6-unit screw head with its clearance needed more. The heat pipes also kinked where each bend met a straight run, because a point was repeated at the join. Both faults were small and sat among other detail. The screws had overhung the edge in every earlier round, and every round had missed both.",
+  "steps": [
+    "Put the craft into the kernel as calls that refuse a wrong move. A screw must sit on a declared surface, clear of its edge, or the call raises an error.",
+    "Add checks that measure the output, not the code. Here one fails any tube outline that crosses itself.",
+    "Rebuild the accepted drawing on the kernel as its worked example, and fix what it refuses. Here the screws took a 2.8 head and repeated points were dropped."
+  ],
+  "solution": "Encode the rules as refusals and measurements, then let them judge.",
+  "verification": "The source reports the rebuilt card passing all nine checks, with thirteen tests that show each check failing on its fault.",
+  "limitations": "Checks catch what can be measured. Whether a drawing looks like its object is still read by eye.",
+  "category": "frontend-and-design",
+  "tags": [
+    "art",
+    "testing",
+    "validation"
+  ]
+}

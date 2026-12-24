@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-23",
+  "tag": "Python",
+  "title": "A package's public names should be readable without running it.",
+  "why": "Once a Python package's path became an id other tools point at, its export list mattered, but nothing required it to be written out. Require one literal `__all__` and check it from the syntax tree.",
+  "problem": "Each Python package had one entry point in its `__init__.py` with an explicit `__all__`. Then the package path became the id that tied a box on a design board to its doc section and its code, so the package's public names were something other tools pointed at. But `__all__` was only a habit: no rule asked for it and nothing checked it.",
+  "cause": "`__all__` can be built at runtime, by a loop, a concatenation or an import from elsewhere. Then the only way to know the public surface is to import the package and run its code, which a static checker or a doc generator should not have to do.",
+  "steps": [
+    "Require one literal `__all__` per package, a list of strings written out.",
+    "Check it from the syntax tree with Python's `ast` module, never by importing.",
+    "Fail a missing or computed `__all__`, a listed name that is never bound, an import that reaches into a private module from outside its package, and an import of a name the package does not export.",
+    "Agree one meaning of private, such as a leading underscore, so the check and other tools do not disagree."
+  ],
+  "solution": "Make the surface a literal, then hold it with a static check.",
+  "verification": "The source reports the check with one failing fixture per finding and 44 test cases.",
+  "limitations": "Tests were still allowed to reach inside a package, as a trial setting. A literal `__all__` says what is exported, not that those names are stable.",
+  "category": "software-engineering",
+  "tags": [
+    "python",
+    "interfaces",
+    "lint"
+  ]
+}

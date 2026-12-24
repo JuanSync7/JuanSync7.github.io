@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-30",
+  "tag": "Frontend",
+  "title": "An effect keyed on a list that grows in place never runs again.",
+  "why": "In a browser card game the host's own screen missed an animation. The effect behind it watched a list that the host's own code grew in place, so React never saw a change.",
+  "problem": "In a browser card game the host's browser runs the table, and guests get updates over the network. When the reaction clock ran out, the host's own screen showed no blast animation. The engine's tests passed, because the rules were right. A script that played a real round in the browser found it.",
+  "cause": "The animation ran from a React effect, code that runs after a render when one of its listed dependencies changes. Here the dependency was the event log, and React compares dependencies by reference. On the host the array was appended to in place, so its reference never changed and the effect never ran again.",
+  "steps": [
+    "Find what the effect really waits for. Here it was a new entry, not the list.",
+    "Key the effect on a value that changes when that happens, such as the newest entry's sequence number, alongside the list.",
+    "Or never grow shared state in place. Replace the array, so every reader sees a new reference.",
+    "Check the effect on the screen whose own code changed the state, not only on the screens that received it."
+  ],
+  "solution": "The fix keyed the effect on the newest entry's number as well as the log, so a new entry runs it again on every screen.",
+  "verification": "The source reports the browser run found the missing blast, and the fix came in the same change. A check is a browser test that plays the timed hit and looks for the blast on the host as well as on a guest.",
+  "limitations": "This is about React's reference comparison of effect dependencies. Other frameworks track changes differently. Keying on the newest number assumes entries carry a number that only grows.",
+  "category": "frontend-and-design",
+  "tags": [
+    "frontend",
+    "debugging",
+    "testing"
+  ]
+}

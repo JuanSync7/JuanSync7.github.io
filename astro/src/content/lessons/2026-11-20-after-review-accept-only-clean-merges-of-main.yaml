@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-20",
+  "tag": "Git",
+  "title": "After a review, accept only merges of main that add nothing.",
+  "why": "A review approves one commit, but the branch keeps moving. Let later commits through only if each is a merge of main whose tree is exactly what git makes from its parents.",
+  "problem": "Landing a change needs a recorded review of an exact commit. After the review, a branch usually merges main again to stay current, and refusing that would make every review stale. But a merge commit can carry its own edits, a so-called evil merge, and a check that waves merges through lands unreviewed code.",
+  "cause": "A merge commit is a commit with two parents and a tree. Git does not require that tree to be the automatic result of merging the parents. A hand-resolved conflict or an extra edit sits inside it and looks like routine upkeep.",
+  "steps": [
+    "Check that the reviewed commit is an ancestor of, or equal to, what is landing.",
+    "List the commits after it with `git rev-list --parents <tip> ^<reviewed> ^<main>`. Excluding main matters, or every commit other changes landed would count.",
+    "Require each to be a plain merge of main, with two parents and one of them in main's history.",
+    "Compare its tree with `git merge-tree --write-tree` of its parents. A different tree is refused."
+  ],
+  "solution": "Trust a merge after a review only when git can reproduce it exactly.",
+  "verification": "The source adds tests: a merge after the review that carries an extra edit, one that changes a file both main and the review touched, and a merge of a commit main does not hold are refused, and a clean merge of main lands.",
+  "limitations": "A merge with a real conflict cannot pass and needs a new review. The review record is written by the landing session, so it forces a review step rather than proving one.",
+  "category": "work-and-delivery",
+  "tags": [
+    "git",
+    "review",
+    "integrity"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-23",
+  "tag": "Testing",
+  "title": "Prove a code move by its output, not only by its checks.",
+  "why": "Moving code into a shared package passed every check, but a check only says a result is acceptable, not that it is the same. Save the output before the move and compare it byte for byte after.",
+  "problem": "Code that turns a site's CSS custom properties into W3C Design Tokens files and measures colour contrast was moved out of the site into a shared package, and the site kept a synced copy. After the move every check passed.",
+  "cause": "A check says a result is acceptable, not that it is the same as before. A move could change a rounding, an order or a list of skipped values and still pass every check, because each check only tests a bound.",
+  "steps": [
+    "Before moving, save everything the code produces. Here that was the four token files, the list of values left CSS-only with their reasons, and every colour pair's contrast ratio in both themes.",
+    "Move the code, and turn project names and settings into options with neutral defaults.",
+    "Run the moved code and compare its output with the saved copy byte for byte.",
+    "Treat any difference as a bug in the move until it is explained."
+  ],
+  "solution": "For code that is only moved, nothing it produces should change. The comparison is the proof, and the checks are the floor.",
+  "verification": "The source reports the four files, the CSS-only list and every pair's ratio in both themes byte for byte the same after the move.",
+  "limitations": "This proves a pure move. Once a move also changes behaviour, the comparison needs a written list of expected differences.",
+  "category": "software-engineering",
+  "tags": [
+    "testing",
+    "migration",
+    "evidence"
+  ]
+}

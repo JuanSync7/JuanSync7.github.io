@@ -234,7 +234,7 @@
   font-weight: var(--pp-w-title);
 }
 
-/* The drawing: keylines round the stage, the scene tabs and numbered notes under it. */
+/* A drawing: keylines round the stage and numbered notes under it. */
 .mk-figure {
   display: grid;
   gap: var(--hf-space-3);
@@ -260,28 +260,6 @@
 .mk-stage .figure-canvas canvas {
   filter: none;
   mix-blend-mode: normal;
-}
-
-.mk-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--hf-space-2);
-}
-
-.mk-tabs button {
-  min-height: var(--hf-space-10);
-  padding: 0 var(--hf-space-3);
-  border: 1px solid var(--mk-line);
-  border-radius: var(--hf-radius-pill);
-  background: transparent;
-  color: var(--mk-ink);
-  font-size: var(--pp-fs-caption);
-  cursor: pointer;
-}
-
-.mk-tabs button[aria-selected='true'] {
-  border-color: var(--mk-ink-strong);
-  color: var(--mk-ink-strong);
 }
 
 .mk-notes {

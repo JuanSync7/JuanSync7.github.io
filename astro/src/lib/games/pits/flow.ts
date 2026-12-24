@@ -13,12 +13,15 @@ export function note(s: GameState, entry: Omit<LogEntry, 'n'>): void {
 
 export const alive = (s: GameState): Player[] => s.players.filter((p) => !p.out);
 
-/** Cleared pit cards go back under the draw pile, shuffled with whatever is left of it. */
-function reshuffle(s: GameState, rng: Rng): void {
+/** Every cleared card goes back into the draw pile, and the whole pile (what was left of it and
+ *  what came back) is shuffled together. Cards still in a hand or a reactor stay where they are:
+ *  a reactor's cards are its total. */
+export function reshuffle(s: GameState, rng: Rng): void {
   s.deck = shuffle([...s.deck, ...s.discard], rng);
   s.discard = [];
+  s.blind = [];
   s.shuffles += 1;
-  s.cut = s.settings.shoe === 'cut' ? placeCut(s.deck.length, rng) : null;
+  s.cut = s.settings.shoe === 'cut' ? placeCut(s.deck.length, rng, s.settings.cutAt) : null;
   note(s, { kind: 'shuffle', total: s.deck.length });
 }
 
@@ -49,6 +52,8 @@ export function clearPit(s: GameState, pit: Pit): void {
 /** A player leaves the table for good: their hand and their pit go to the discards. */
 export function retire(s: GameState, p: Player): void {
   p.out = true;
+  // Face down: nobody at the table saw these cards.
+  s.blind = [...(s.blind ?? []), ...p.hand.map((c) => c.id)];
   s.discard.push(...p.hand);
   p.hand = [];
   const pit = s.pits.find((x) => x.owner === p.id);
@@ -64,10 +69,11 @@ export function settle(s: GameState): void {
 }
 
 /** A player loses a life to what happened at a pit. */
-export function hurt(s: GameState, victim: Player, by: Player, pit: string): void {
-  victim.lives -= 1;
+export function hurt(s: GameState, victim: Player, by: Player, pit: string, cost = 1): void {
+  const lost = Math.min(victim.lives, Math.max(1, cost));
+  victim.lives -= lost;
   victim.stats.taken += 1;
-  note(s, { kind: 'hit', by: by.id, target: victim.id, pit, total: victim.lives });
+  note(s, { kind: 'hit', by: by.id, target: victim.id, pit, total: victim.lives, lost });
   if (victim.lives > 0) return;
   note(s, { kind: 'out', target: victim.id });
   if (s.settings.end === 'first-out') {

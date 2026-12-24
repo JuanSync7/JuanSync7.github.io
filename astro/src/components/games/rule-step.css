@@ -102,3 +102,160 @@
   color: var(--pp-ink);
   line-height: var(--nt-lh-body);
 }
+
+/* A drawing plays its step on a loop: the card slides into its reactor, the fluid rises, the blast
+   pops and the words for what follows come in. Transform and opacity only; still under reduced
+   motion, when each drawing is the whole step at once. Distances are sheet units: a mark's are user
+   units of the drawing, a label's are widths of the figure (1cqw is one unit both ways). */
+@media (prefers-reduced-motion: no-preference) {
+  .rule-step-art [data-move] {
+    animation-duration: var(--pp-game-step-loop);
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    animation-delay: calc(var(--rs-beat, 0) * var(--pp-game-step-beat));
+    animation-fill-mode: both;
+  }
+
+  .rule-step-art path[data-move='slide'] {
+    animation-name: rs-slide-mark;
+  }
+
+  .rule-step-art .rs-label[data-move='slide'] {
+    animation-name: rs-slide-label;
+  }
+
+  .rule-step-art path[data-move='grow'] {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation-name: rs-grow;
+  }
+
+  .rule-step-art path[data-move='rise'] {
+    animation-name: rs-rise;
+  }
+
+  .rule-step-art path[data-move='pop'] {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation-name: rs-pop;
+  }
+
+  .rule-step-art [data-move='late'] {
+    animation-name: rs-late;
+  }
+}
+
+@keyframes rs-slide-mark {
+  0%,
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  34% {
+    opacity: 1;
+    transform: translate(calc(var(--rs-dx) * 1px), calc(var(--rs-dy) * 1px));
+  }
+  40%,
+  92% {
+    opacity: 0;
+    transform: translate(calc(var(--rs-dx) * 1px), calc(var(--rs-dy) * 1px));
+  }
+  93% {
+    opacity: 0;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rs-slide-label {
+  0%,
+  8% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--rs-dx) * 1cqw), calc(-50% + var(--rs-dy) * 1cqw));
+  }
+  40%,
+  92% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--rs-dx) * 1cqw), calc(-50% + var(--rs-dy) * 1cqw));
+  }
+  93% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes rs-grow {
+  0%,
+  36% {
+    transform: scaleY(var(--rs-from));
+  }
+  50%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: scaleY(var(--rs-from));
+  }
+}
+
+@keyframes rs-rise {
+  0%,
+  36% {
+    transform: translateY(calc(var(--rs-dy) * 1px));
+  }
+  50%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(calc(var(--rs-dy) * 1px));
+  }
+}
+
+@keyframes rs-pop {
+  0%,
+  50% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  56% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  62%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  97%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes rs-late {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  58%,
+  92% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
