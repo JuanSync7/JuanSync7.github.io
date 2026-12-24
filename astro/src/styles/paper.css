@@ -406,3 +406,27 @@ span.page-ink {
   display: inline-flex;
   flex-shrink: 0;
 }
+
+/* A drawing stored once per theme (a blueprint's A3 sheet, <id>.png and <id>-night.png, already in the
+   page's colours): the page shows the one for its theme, and no filter recolours it. */
+.pp-theme-night {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .pp-theme-day {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .pp-theme-night {
+    display: revert;
+  }
+}
+
+:root[data-theme='dark'] .pp-theme-day {
+  display: none;
+}
+
+:root[data-theme='dark'] .pp-theme-night {
+  display: revert;
+}

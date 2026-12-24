@@ -3,7 +3,7 @@ title: "Teaching an AI to write like me"
 excerpt: "I gave an AI a careful list of rules for how I write, and every draft followed them and still didn't sound like me."
 category: thoughts
 date: 2026-10-18
-cover: scene-2026-12-17-teaching-an-ai-my-voice
+cover: scene-2026-12-22-teaching-an-ai-my-voice
 readTime: "6 min"
 tags: ["Writing", "Agents", "LLM", "Process"]
 ---

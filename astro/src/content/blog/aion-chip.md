@@ -3,7 +3,7 @@ title: "The customer keeps the chip"
 excerpt: "At a chip design company the customer leaves with the chip, so most of my job now is keeping what we learned while making it."
 category: thoughts
 date: 2026-12-17
-cover: scene-2026-12-17-aion-chip
+cover: scene-2026-12-22-aion-chip
 readTime: "6 min"
 tags: ["Career", "Chip design", "AI", "RAG"]
 featured: false

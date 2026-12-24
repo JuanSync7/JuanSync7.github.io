@@ -1,22 +1,25 @@
 import { composed } from '../hiddencompose';
-import { thereAndBack, type Spec } from '../hidden-parts/index.ts';
+import { thenBack, type Spec } from '../hidden-parts/index.ts';
 
 /** Teaching an AI to write like me (post, 18 October 2026): a careful list of rules for how I write was
  *  followed in every draft, and none of the drafts sounded like me. You can't learn to play like a pianist from
- *  words about their playing; you learn it from the recordings. The rules stand on a music stand as sheet music,
- *  a page turning; the agent's draft types out on its screen; a reader sits apart to judge it blind; and the
- *  recordings play on the reel-to-reel, the tape winding on (the tape is the one working part).
+ *  words about their playing; you learn it from the recordings.
+ *
+ *  Beats, in the post's order of cause: the recordings play on the reel-to-reel (the voice the drafts lack; the
+ *  reels and their tape turn one steady turn a cycle, an endless action that needs no return); the agent goes
+ *  through its rules, a page of the sheet music turned (every rule was followed); then its draft types out on the
+ *  screen beside them. A reader sits apart to judge it blind. Back by real actions: the draft's screen clears at
+ *  once, then the page is turned back to the first for the next draft.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
 
-/** The reels turn steadily, one whole turn a cycle; the rest is told in the first half and rewound. */
-const CYCLE = 6;
+/** The reels turn steadily, one whole turn a cycle. */
+const CYCLE = 8;
 const TURN = 2 * Math.PI;
-const there = (keys: [number, number][]): [number, number][] => thereAndBack(keys, CYCLE);
 
 const spec: Spec = {
-  id: '2026-12-17-teaching-an-ai-my-voice',
-  day: '2026-12-17',
+  id: '2026-12-22-teaching-an-ai-my-voice',
+  day: '2026-12-22',
   source: 'post: rules for how I write are sheet music, followed in every draft and still not my voice; a voice is learned from the recordings, and a blind reader judges', // prettier-ignore
   concepts: [
     { concept: 'the rules', why: 'a description of my playing: every rule followed and the drafts still did not sound like me', parts: ['score'] }, // prettier-ignore
@@ -36,12 +39,12 @@ const spec: Spec = {
   signature: { part: 'score', noun: 'sheet music' },
   motion: {
     cycle: CYCLE,
-    says: 'the recordings play, their tape winding on, while a page of the sheet music turns and the draft types out beside it', // prettier-ignore
+    says: 'the recordings play, their tape winding on; the agent turns a page of its rules, the sheet music; then the draft types out beside them, every rule followed', // prettier-ignore
     lead: 'spin',
     tracks: [
       ...(['reel-a', 'tape-a', 'reel-b', 'tape-b'] as const).map((m) => ({ mover: `recordings.${m}`, action: 'spin' as const, ease: 'steady' as const, keys: [[0, 0], [CYCLE, TURN]] as [number, number][] })), // prettier-ignore
-      { mover: 'score.page', action: 'open', keys: there([[0.6, 0], [2.4, 2.7]]) }, // prettier-ignore
-      { mover: 'draft.screen', action: 'type', keys: there([[0.2, 0], [2.2, 1]]) }, // prettier-ignore
+      { mover: 'score.page', action: 'open', keys: thenBack([[0.5, 0], [1.8, 2.7]], 6.0, 1.0) }, // prettier-ignore
+      { mover: 'draft.screen', action: 'type', keys: thenBack([[1.5, 0], [3.4, 1]], 5.4, 0.4) }, // prettier-ignore
     ],
   },
 };

@@ -65,6 +65,15 @@ The design-system page contains the live component specimens and starting recipe
 
 10. **A hidden-line scene follows the hidden-line playbook** (`.claude/skills/hidden-line/SKILL.md`, the owner's request of 1 December 2026: every hidden line hidden, no clipping, proper build mechanics and checks for all of it). Every scene is registered in `HIDDEN` (`figures/kit/hiddenline.ts`); the build bakes each through `shipScene` (`kit/hiddenship.ts`), which removes every stretch of still line a still plate hides (`kit/hiddencull.ts`) and fails on a clash, a cable off its route, a part outside its frame at rest or in motion, a line that would show through a plate, or a sunk detail. `npm run hidden-line:check` and `hidden-line:selftest` are in `npm run check`. The pen itself is the drawing kernel's and is not edited here.
 
+11. **A flip-book is a strip of whole pages** (Juan, 17 December 2026). A drawing that moves as a flip-book is a
+    strip in `figures/kit/flipstrips.ts`: a rule from a page number to that page's marks, in the look its subject
+    already has (`pencil` or `brush` today). The kernel (`kit/flipbook.ts`, `kit/flippad.ts`) pages it at 12 a
+    second, adds the hand's seeded boil and draws the booklet (a stapled block, the pages to come lifted as one bent stack, one falling); the `flip-book` figure throws on a strip that fails
+    `stripIssues` (a jump, a repeated page, a registered mark that moves, a loop that does not close).
+    `npm run figures:flipbook:selftest` is in `npm run check`. The rules are R-FIG-35 to 38 and the playbook is
+    the experience vault's `Playbooks/flip_book` (a draft card, so no copy is synced here yet). Its page is
+    `/lab/flip-book/`.
+
 ## Links to a part of a page
 
 A link with `#name` lands on that part. `npm run site:anchors` (`scripts/site/anchor-check.mjs`, after
@@ -100,7 +109,8 @@ sources; every other file's counts only go down).
 
 1. **The rules live in the experience vault, not here.** Before writing or editing a post in `astro/src/content/blog/`, read from the `JuanSync7/experience-vault` repo: `Notes/Me/SOUL.md`, `Notes/Me/Knowledge/Writing voice.md`, then `Blog writing.md` (a post) or `Article writing.md` (a `/learn` explainer), and the deck `Notes/Decks/Writing posts and articles.md` (rules R-POST-*, R-ART-*). The worked examples are in `Notes/Examples/Writing/`. If the vault isn't reachable, say so before writing.
 2. **`npm run posts:check` holds the mechanical rules** for posts dated from `rulesFrom` in `scripts/posts/config.json`: a one-sentence hook as the excerpt, no table above the first heading, a real opening before it, 3 to 5 headings, no links to other posts before the ending, length and read time, ending on a paragraph. It runs inside `npm run check`; `npm run posts:selftest` proves each rule still catches a post that breaks it. Change `config.json` only with a reason in the commit message.
-3. **Done means the check passed and a fresh reader compared it.** Before merging a new post, a fresh agent reads it against the previous draft (or a plain alternative) blind, with shuffled labels, and says which reads better and why (R-POST-11).
+3. **Every post and article is covered by its own hidden-line scene** (Juan, 21 December 2026), the same drawing on the blog, the library and its own page. Compose it like a radar day's scene with the vault's `Playbooks/scene_compose` (pick 3 to 5 concepts from the piece, map each to a part of frontend-kit's `hidden-parts`, add a part there only when none fits, then `npm run hidden-parts:sync`): one file `src/figures/kit/pieces/<day>-<slug>.ts` and its line in `kit/pieces/list.ts`, named in the piece's front matter as `cover: scene-<day>-<slug>`. `npm run figures:check` fails any other cover; `npm run scene:probe -- <day>-<slug>` and `hidden-line:check` judge the scene.
+4. **Done means the check passed and a fresh reader compared it.** Before merging a new post, a fresh agent reads it against the previous draft (or a plain alternative) blind, with shuffled labels, and says which reads better and why (R-POST-11).
 
 ## The library
 

@@ -31,7 +31,10 @@ import { workstationTower } from './parts/tower.ts';
 import { weighbridge } from './parts/weighing.ts';
 import { baler } from './parts/baling.ts';
 import { gameConsole } from './parts/games.ts';
-import { tarePot } from './parts/kitchen.ts';
+import { prepBoard, tarePot } from './parts/kitchen.ts';
+import { copyStand } from './parts/photography.ts';
+import { uprightPiano } from './parts/piano.ts';
+import { typewriter } from './parts/typing.ts';
 import { speedHump } from './parts/roads.ts';
 import { musicStand } from './parts/music.ts';
 import { paperStack } from './parts/paper.ts';
@@ -40,6 +43,8 @@ import { flapBoard } from './parts/airport.ts';
 import { andonStation } from './parts/factory.ts';
 import { toolChest } from './parts/workshop.ts';
 import { cardReader } from './parts/punchcards.ts';
+import { cordSwitchboard } from './parts/exchange.ts';
+import { highJump } from './parts/athletics.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -120,6 +125,12 @@ export const PARTS: readonly Part[] = [
   toolChest,
   cardReader,
   baler,
+  prepBoard,
+  copyStand,
+  uprightPiano,
+  typewriter,
+  cordSwitchboard,
+  highJump,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);

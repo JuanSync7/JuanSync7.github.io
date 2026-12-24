@@ -27,8 +27,14 @@ const made = new WeakSet<object>();
 /** Was x made by `composed` (the hidden-line check reports each such scene's reuse)? */
 export const isComposed = (x: unknown): x is Composed => typeof x === 'object' && x !== null && made.has(x);
 
+/** False only in a visitor's browser on the built site. Every scene the site ships was held to `checkSpec` by its
+ *  build (the bake route imports it, `hidden-line:check` and the probe run under Node, where `import.meta.env` is
+ *  absent), so the browser only draws it: the check costs 0.2 to 0.9 s a scene, about 13 s of long tasks on a phone
+ *  for the blog's covers. Vite writes the constants in, so the built page drops the check's code too. */
+const checking = (): boolean => !(import.meta.env?.PROD === true && import.meta.env?.SSR === false);
+
 export function composed(spec: Spec): Composed {
-  const findings = checkSpec(spec);
+  const findings = checking() ? checkSpec(spec) : [];
   if (findings.length && !probing())
     throw new Error(`hidden-line scene ${spec.id} does not hold together:\n  ${findings.join('\n  ')}`);
   const scene: Composed = {
