@@ -121,7 +121,7 @@ The landing page: a hero of copy and a drawing side by side, then the notepad se
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
-| 2 Hero | opening, top section | padding down | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | writing-index, learn-index, lab, read in 50 files |
+| 2 Hero | opening, top section | padding down | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | writing-index, learn-index, lab, read in 51 files |
 | 3 Hero row | notepad sheet | gap | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, lab, read in 58 files |
 | 5 Stage | drawing, logo, picture | widest width | `--pp-stage-w` | src/styles/tokens/paper.css:151 | 540px | - |
 | 6 Lead | intro, paragraph | widest width | `--pp-lead-w` | src/styles/tokens/paper.css:173 | 600px | - |
@@ -171,7 +171,7 @@ The blog: a hero, then featured, lessons, posts and repo radar sections on the p
 |---|---|---|---|---|---|---|
 | 3 Posts section | posts, all posts | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, learn-index, lab, radar, read in 6 files |
 | 3 Posts section | posts, all posts | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, learn-index, presentation, read in 16 files |
-| 3 Posts section | posts, all posts | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, learn-index, lab, read in 50 files |
+| 3 Posts section | posts, all posts | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, learn-index, lab, read in 51 files |
 | 8 Radar card | write-up, day card, article card | least height | `--pp-radar-card-h` | src/styles/tokens/paper.css:389 | 236px | radar |
 | 9 Radar figure | figure slot, figure, drawing | width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:387 | 264px | radar |
 | 9 Radar figure | figure slot, figure, drawing | widest width | `--pp-radar-figure-w` | src/styles/tokens/paper.css:387 | 264px | radar |
@@ -185,7 +185,7 @@ The list of guides: a heading, then a grid of guide cards.
 |---|---|---|---|---|---|---|
 | 2 Guides section | section | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, lab, radar, read in 6 files |
 | 2 Guides section | section | padding down | `--hf-space-12` | src/styles/tokens/spacing.css:16 | 48px | paper-footer, writing-index, presentation, read in 16 files |
-| 2 Guides section | section | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, lab, read in 50 files |
+| 2 Guides section | section | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, lab, read in 51 files |
 
 ## Presentation page (`presentation`, JS-TP-0006 rev A)
 
@@ -243,11 +243,11 @@ The lab: a short head, the lab room drawing, then tools and templates as one car
 | 1 Page column | page, main | padding across | `--pp-pad` | src/styles/tokens/paper.css:123 | var(--hf-space-6) → 24px | paper-nav, paper-footer, blog-post, learn-article, writing-index, learn-index, radar, read in 6 files |
 | 2 Head | heading, intro | widest width | `--nt-measure` | src/styles/tokens/spacing.css:28 | 640px | section-head, presentation, game-page, read in 33 files |
 | 2 Head | heading, intro | gap | `--hf-space-3` | src/styles/tokens/spacing.css:10 | 12px | paper-nav, paper-footer, home, read in 72 files |
-| 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 50 files |
-| 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 50 files |
+| 4 Tools section | tools, kits, references | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 51 files |
+| 5 Card list | list, cards, rows | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 51 files |
 | 6 Card | row, entry, panel | padding across | `--hf-space-10` | src/styles/tokens/spacing.css:15 | 40px | blog-post, learn-article, read in 28 files |
 | 6 Card | row, entry, panel | padding across | `--hf-space-6` | src/styles/tokens/spacing.css:13 | 24px | paper-footer, home, read in 58 files |
-| 6 Card | row, entry, panel | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 50 files |
+| 6 Card | row, entry, panel | gap | `--hf-space-8` | src/styles/tokens/spacing.css:14 | 32px | home, writing-index, learn-index, read in 51 files |
 | 6 Card | row, entry, panel | corner radius | `--hf-radius-2xl` | src/styles/tokens/spacing.css:46 | 20px | blog-post, learn-article, read in 8 files |
 
 ## Repo radar page (`radar`, JS-TP-0010 rev A)
