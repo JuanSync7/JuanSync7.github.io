@@ -4,7 +4,7 @@ title: "How hatching draws depth"
 summary: "Hatching shows depth by how close its lines sit, and drawing one graphics card in code taught me what that asks of every face."
 eyebrow: "Drawing with code"
 date: "2026-12-01"
-cover: "facet-solid~7"
+cover: "scene-2026-12-24-hatching-for-depth"
 topic: "frontend-and-design"
 tags: ["art","design","frontend"]
 related: ["the-same-drawing-fifty-times","how-i-draw-figures"]
@@ -47,15 +47,15 @@ The light is set once for the whole drawing, and every face takes its tone from 
 
 ## The number decides the strokes
 
-Everything a stroke does follows from the tone. Below 0.15 a face stays bare paper. Above that, the gap between strokes shrinks in a straight line with the tone. The line runs from 8.5 pixels at a tone of 0 to 1.9 at a tone of 1, though nothing below 0.15 is hatched. The strokes also get darker, from a soft grey ink to a strong, near-black ink, and a little thicker. Only the darkest corners and gaps, above about 0.86, get a second set of strokes crossing the first.
+Everything a stroke does follows from the tone. Below 0.15 a face stays bare paper. Above that, the gap between strokes shrinks in a straight line with the tone. The line runs from 8.5 world units at a tone of 0 to 1.9 world units at a tone of 1, though nothing below 0.15 is hatched. World units measure distances in the drawing's own model; displayed pixel distances depend on the projection and scale. The strokes also get darker, from a soft grey ink to a strong, near-black ink, and a little thicker. Only the darkest corners and gaps, above about 0.86, get a second set of strokes crossing the first.
 
 | Face of the box | Tone | Gap between strokes | Stroke |
 |---|---|---|---|
 | Top | 0.03 | none, bare paper | none |
-| Right side | 0.53 | about 5.0 pixels | mid grey, thin |
-| Left side | 0.80 | about 3.2 pixels | dark grey, thicker |
+| Right side | 0.53 | about 5.0 world units | mid grey, thin |
+| Left side | 0.80 | about 3.2 world units | dark grey, thicker |
 
-![A box drawn by the same code under the same light, its top bare, its right side hatched 5 pixels apart and its left side 3.2 pixels apart](/library/hatching-for-depth/box-under-one-light.webp)
+![A box drawn by the same code under the same light, its top bare, its right side hatched 5 world units apart and its left side 3.2 world units apart](/library/hatching-for-depth/box-under-one-light.webp)
 
 The three reference drawings are where those numbers came from. None of their lines went into my card. What I took from them was measured. The lit top of a part was about 20% ink, a side band about 47%, the round hollow a fan sits in about 52%. The pale strokes were slightly warmer than the dark ones, where a single flat black would look printed, not drawn. Those measurements set how far apart the strokes run from the palest face to the darkest, and the warm inks. I made one change from them on purpose. The references put a light hatch even on tops that face the light. My card leaves a face lit almost full on as bare paper, for the strongest contrast, and a face a little off the light still gets its light hatch.
 
@@ -67,7 +67,7 @@ The easy alternative is a pattern fill, a ready-made texture of diagonal lines l
 
 ## More angles, not more lines
 
-After the strokes, the card still looked plain, and I asked for more geometry. The first answer added more shading and more line detail on the faces that were already there. The extra lines made the card busier and no deeper. What I meant was more angles in the solid itself. A bevel, an edge cut at a slant, is a new, narrow face turned halfway between the top and the side, so it gets a tone halfway between theirs. A raised frame round a sunken deck, the shallow tray the fans sit in, gives the top three levels instead of one: the frame, the cover it stands on, and the deck below. Each new plane is a new face, and each new face gets its own spacing from the light.
+After the strokes, the card still looked plain, and I asked for more geometry. The first answer added more shading and more line detail on the faces that were already there. The extra lines made the card busier and no deeper. What I meant was more angles in the solid itself. A bevel, an edge cut at a slant, is a new, narrow face between the top and the side. Its own surface normal, the direction perpendicular to that face, and the light determine its tone. A raised frame round a sunken deck, the shallow tray the fans sit in, gives the top three levels instead of one: the frame, the cover it stands on, and the deck below. Each new plane is a new face, and each new face gets its own spacing from the light.
 
 ![Round seven, a raised frame round a sunken fan deck, giving the top three levels](/library/hatching-for-depth/4-more-planes.webp)
 
@@ -105,20 +105,20 @@ s.recess(deck, top, floor)                                # the sunken deck for 
 s.add(s.fastener("frame", at, r=3.6))                    # a screw, refused if nothing is under it
 ```
 
-The first run refused two screws. The frame round the fan deck is about 8 pixels wide at its near edge. A screw head of radius 3.6 is 7.2 across, and with the room it needs around it, it takes more than 8. Those two screws had hung over the bevel in every round so far, and nobody had seen it. They were a different pair from the screw on the cut corner, which had been fixed by eye. The kernel stopped with a plain message saying the screw would float. They now take a 2.8 head. The kernel caught the pipes once more as well. Where a straight run met a bend, the same point was listed twice. Two points in the same place give the outline no direction there, so it folded into a small kink. The kernel now drops repeated points.
+The first run refused two screws. The frame round the fan deck is about 8 world units wide at its near edge. A screw head of radius 3.6 world units is 7.2 world units across, and with the room it needs around it, it takes more than 8 world units. Those two screws had hung over the bevel in every round so far, and nobody had seen it. They were a different pair from the screw on the cut corner, which had been fixed by eye. The kernel stopped with a plain message saying the screw would float. They now take a head of radius 2.8 world units. The kernel caught the pipes once more as well. Where a straight run met a bend, the same point was listed twice. Two points in the same place give the outline no direction there, so it folded into a small kink. The kernel now drops repeated points.
 
-Some faults only show in the finished picture, so a set of nine checks reads the drawing the kernel writes, never the code that wrote it. The card passes all nine.
+Some faults can be caught by reading the SVG, the drawing file the kernel writes, rather than the code that wrote it. The card passes all nine checks below. H3, H7 and H8 are structural SVG checks: they inspect elements and declarations, so passing them does not establish correct face orientation, visible depth or achieved detail. Those still need visual review.
 
-| The check | What it asks of the picture |
+| The check | What it checks in the SVG |
 |---|---|
 | Tone sets the ink | Does the ink on each face rise with its tone, and does a lit face stay bare? |
 | Inks | Does every colour come from the strong ink, the soft ink or a blend of the two? |
-| No pattern fills | Is every face hatched along itself, not with a ready-made texture? |
+| H3: No pattern fills | Are pattern elements absent? This does not check whether strokes follow each face. |
 | Seated screws | Does every screw sit on its surface, clear of the edge? |
 | Shared outlines | Does every layer of a part, such as the board under the cover, follow that part's outline? |
 | Declared edges | Does every edge say if it is bevelled, round or sharp? |
-| Openings with depth | Does every opening have walls and a dark back? |
-| Level reached | Did the drawing reach the level of detail asked for at the start, a sketch, an illustration or a showcase piece? |
+| H7: Opening annotations | Does each annotated opening contain elements marked as a back and an inner wall? This does not check whether depth is visible. |
+| H8: Required passes declared | Does the SVG declare the passes required by the brief's level, and does the brief list identity features and, where required, references? This does not check the detail achieved. |
 | No twisted pipes | Does any pipe's outline cross itself? |
 
 ![The final card, with layers carried round the cut corners, seated screws and sockets with walls](/library/hatching-for-depth/6-final.webp)
@@ -136,7 +136,7 @@ To draw your own object, change four things and keep the kernel and the checks a
 - **The inks.** A strong ink, a soft ink and the paper. The card here takes them from my site's colours, so the same drawing works in its dark mode.
 - **The shapes.** Build each part as a solid with its planes, and give every opening its walls before any stroke is drawn.
 
-The code for the card, the kernel and the checks is open in my site's repository. One thing is still unproven. This was one object, with one person judging it. The kernel and the checks should cut the next drawing of this kind from eight rounds to two or three, and I won't know until I draw the next one.
+The code for the card, the kernel and the checks is open in my site's repository. One thing is still unproven. The card experiment was one object, with one person judging it. The method has also been reused once for a raised panel lit by a key light, but the hoped-for reduction from eight rounds to two or three is still unmeasured.
 
 ## What to remember
 
