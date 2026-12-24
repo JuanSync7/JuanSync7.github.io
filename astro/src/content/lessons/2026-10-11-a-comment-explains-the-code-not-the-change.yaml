@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Code",
+  "title": "A comment explains the code, not the change.",
+  "why": "A comment like 'the fix is to make sure the value is calculated correctly' tells the next reader about a change they never saw. Say what the code does and why, and put the change in the commit message.",
+  "problem": "Coding agents often fix something and leave a comment about the fix: what used to be wrong, and what happens now instead. It reads fine on the day. For the next engineer, who never saw the old code, it explains nothing about the code in front of them.",
+  "cause": "The writer is thinking about the diff, so the comment describes the diff. But the comment stays with the code long after the diff is gone, and history already has a home in the commit message and the changelog.",
+  "steps": [
+    "Read the comment as if git history did not exist. If it only makes sense next to the old version, rewrite it.",
+    "Say what this part does and why it is done this way.",
+    "Move what changed, and why, into the commit message."
+  ],
+  "solution": "Keep two places for two kinds of text: the comment for the code as it is, the commit for how it got there.",
+  "verification": "In a later trial (2026-10-17), a word-list check flagged comments in 1 of 5 runs in every arm, with or without this rule, and all four flagged comments were false: they said 'changed' or 'fixed' about what the code does. So the rule is still unmeasured, and a word list can only point a reviewer at candidates.",
+  "limitations": "A reviewer still decides. A short note on why an odd choice was made is a fine comment, even if it mentions history.",
+  "category": "software-engineering",
+  "tags": [
+    "code",
+    "maintainability",
+    "review"
+  ]
+}

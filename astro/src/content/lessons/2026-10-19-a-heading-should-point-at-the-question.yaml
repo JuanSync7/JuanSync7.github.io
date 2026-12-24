@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-19",
+  "tag": "Writing",
+  "title": "A heading should point at the question, not the answer.",
+  "why": "A heading that states the section's conclusion spoils it before the section lands. Point it at the question the section answers.",
+  "problem": "In one draft a heading said \"Silence is not good news\" over the section whose job was to show that. In a second round, four headings in four new posts did the same, such as \"The rule that broke it was mine\" and \"Only as strong as what you declared\". A blind reader flagged each one.",
+  "cause": "In a story post the reveal is the reason to keep reading. A heading that gives the answer is read first, so the section only repeats what the reader already knows.",
+  "steps": [
+    "Read the headings alone, in order. If they tell the whole story, they give the turns away.",
+    "Rewrite each spoiling heading to point at the question or the moment, not the conclusion."
+  ],
+  "solution": "The one to copy was \"Then I looked at my own seal\". It turns the story toward the answer without saying it.",
+  "verification": "A reviewer checks this by reading the headings alone. The source names no script for it.",
+  "limitations": "This holds for story posts. In a reference page or a how-to, a heading that states the answer helps a reader find it.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing"
+  ]
+}

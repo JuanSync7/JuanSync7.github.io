@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-05",
+  "tag": "Agents",
+  "title": "Check a handoff's claims against the code before acting on it.",
+  "why": "A handoff said the server package had a clean seam, so the modules around a small core could be frozen. Its numbers were right, but its search did not recurse into subfolders, so it missed two modules that imported the server.",
+  "problem": "A handoff note proposed freezing the peripheral modules of a code base around a small core, on the claim that nothing outside the core imported the server package. Acting on it would have dropped test coverage below its gate and broken CI checks.",
+  "cause": "The claim rested on a search pattern that matched only files at the top level of the package. A pattern like `pkg/*.py` (illustrative) does not recurse, and the search also missed a relative import. Two modules did import the server. The handoff's counts were accurate, so the note looked careful, but its conclusion came from a search that could not see the counter-example.",
+  "steps": [
+    "List the claims a handoff's plan depends on, not only its statistics.",
+    "Re-run each claim's check yourself, with a search that recurses and matches relative imports too.",
+    "Compare the plan with the gates it would touch, such as coverage limits and required CI checks."
+  ],
+  "solution": "Treat a handoff as a list of claims, and verify the one the plan rests on before anything else.",
+  "verification": "The source reports that checking importers across the whole tree found two modules importing the server, and that the freeze would have conflicted with the coverage gate and CI gates. No code was changed.",
+  "limitations": "This adds a review step to every handoff. For a small, low-risk change, a spot check of the one claim the plan depends on may be enough.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "review",
+    "evidence"
+  ]
+}

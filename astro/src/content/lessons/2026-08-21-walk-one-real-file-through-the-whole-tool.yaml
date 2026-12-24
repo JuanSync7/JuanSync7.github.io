@@ -1,0 +1,22 @@
+{
+  "date": "2026-08-21",
+  "tag": "Learning",
+  "title": "To see what a tool really does, walk one concrete file through it.",
+  "why": "I asked, in simple terms, what a converter produced from one example file. One concrete input followed through every stage, with each output graded, showed what it did and became the quality plan.",
+  "problem": "I wanted a simple, end-to-end answer: what a document-conversion tool produced from one file, and how good each part was.",
+  "cause": "A definition describes the parts one at a time. It doesn't show what happens to my file at each step, or how good each result is. Without a concrete input, both of us can agree on words and still mean different things.",
+  "steps": [
+    "Pick one input that looks like the real use, such as a short runbook in Word format.",
+    "Run every real stage on it, with and without the optional model step.",
+    "Look at each output and grade it honestly, one dimension at a time.",
+    "Turn the weak grades into the plan."
+  ],
+  "solution": "In the walkthrough the main text got a C-, the report a B- and the tree structure a C-. Those grades, not a definition, said where the work was.",
+  "verification": "The source reports that the walkthrough on a synthetic runbook led to a written quality plan with a rubric a command can check, and that its first phase fixed list indents and a dropped-banner warning.",
+  "limitations": "One file shows one path. A synthetic input can also hide what real documents do, so the plan still needs a real corpus. Grades a tool gives itself need a second reader: a later grade of A, from an automated grader, was refuted by an adversarial regrade.",
+  "category": "personal-learning",
+  "tags": [
+    "learning",
+    "evals"
+  ]
+}

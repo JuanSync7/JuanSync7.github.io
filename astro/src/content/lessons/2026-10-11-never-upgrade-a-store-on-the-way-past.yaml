@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-11",
+  "tag": "Data",
+  "title": "Never upgrade a store on the way past.",
+  "why": "A queue command would have migrated an old-format store the first time it wrote to it. Refuse instead, say why, and offer a separate migrate step run on purpose.",
+  "problem": "A tool kept its data in a store whose format had changed. A new queue command, on its first write, would have rewritten an old-format store into the new format. Nobody who ran that command had asked for a migration.",
+  "cause": "A silent upgrade is a migration nobody planned. It can't be rehearsed on a copy first, and once the store is rewritten the old bytes are gone, so it can't be undone.",
+  "steps": [
+    "When an operation finds a store in an older format, stop before writing.",
+    "Say which format it found and which it needs.",
+    "Offer a separate migrate step that someone runs on purpose, on a copy first."
+  ],
+  "solution": "The project reports that the command now refuses an old-format store instead of migrating it.",
+  "verification": "The source reports the change. The expected test opens an old-format store, expects a refusal, and checks that the store's bytes are unchanged.",
+  "limitations": "A read-only command can often read an old format safely. The rule is about writes that would change the format as a side effect.",
+  "category": "data-and-databases",
+  "tags": [
+    "migration",
+    "data",
+    "error-handling"
+  ]
+}

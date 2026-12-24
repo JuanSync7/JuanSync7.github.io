@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-11",
+  "tag": "Git",
+  "title": "A revision taken from input can be read by git as an option.",
+  "why": "A tool passed a base revision from its command line to git diff, and a base of -- made the diff empty, so the tool checked zero pages and passed. Another took a tag prefix from a data file. Both now refuse a leading dash and resolve the name to a commit id first.",
+  "problem": "One tool listed the pages a branch had changed since a base revision the person named, then checked those pages. A second tool built a git tag name from a prefix written in a data file, and read files at that tag.",
+  "cause": "git reads an argument that starts with a dash as an option, wherever it came from. A base of -- ends the options, so the words after it were read as paths, and the diff listed nothing. The tool then checked no pages and passed. A tag prefix that starts with a dash could be read as an option in the same way.",
+  "steps": [
+    "Refuse a revision or prefix that starts with a dash before it reaches git.",
+    "Resolve it once with git rev-parse --verify --end-of-options <name>^{commit}, which fails unless it names a commit.",
+    "Pass the full commit id to every later git command.",
+    "When you print a command for a person to copy, quote each argument with shlex.quote."
+  ],
+  "solution": "The page tool now resolves the base to a commit and stops on a dash. The second tool refuses a dash prefix and reads from the resolved commit, and a printed push command quotes every argument.",
+  "verification": "The source reports tests for a dash prefix, for reading from the resolved commit, and for printed arguments with shell characters that still parse back to one word.",
+  "limitations": "Building a command as one string for a shell brings its own splitting problems. Pass arguments as a list where you can.",
+  "category": "security-and-networking",
+  "tags": [
+    "git",
+    "security",
+    "shell"
+  ]
+}

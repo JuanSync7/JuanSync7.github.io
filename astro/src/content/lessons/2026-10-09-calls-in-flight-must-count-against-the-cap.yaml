@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-09",
+  "tag": "Cost",
+  "title": "Calls still in flight must count against a spending cap.",
+  "why": "Parallel workers all passed the spend check at once and overshot it together. Reserve each call's worst case before it goes out, release it when it returns, and let a call wait for room instead of refusing it.",
+  "problem": "A job runs model calls on several workers and checks a spending cap before each one. A quick run with a $3 cap ended at $3.95, and another at $5.78. The $15 nightly ended at $16 to $17.",
+  "cause": "The check read only the money already spent. A call's cost is known when it returns, so while several calls were out, each worker saw room and sent another. They all passed together, then all booked their cost.",
+  "steps": [
+    "Before an attempt goes out, reserve its worst case: the larger of a set minimum and the dearest call seen so far. Calls range from cents to nearly a dollar, so counting calls in flight is not enough.",
+    "Refuse to send while spend plus reserves plus this reserve would pass the cap.",
+    "Reserve again for each retry, since every attempt is billed. Release the reserve when the attempt returns or crashes.",
+    "If only other calls' reserves block a call, make it wait for one to return, not refuse it."
+  ],
+  "solution": "The first version refused instead: with eight workers each reserving $1, it stopped a scan at $2.33 of its $10 and dropped 1,071 batches. Waiting cannot overshoot, because the call asks again after one in flight books its real cost.",
+  "verification": "The source lists tests for the reserve, the retry, the crash release and the wait.",
+  "limitations": "The reserve is an estimate, not a bound. A call dearer than its reserve can still pass the cap by the difference.",
+  "category": "systems-and-operations",
+  "tags": [
+    "cost-control",
+    "resource-limits",
+    "llm"
+  ]
+}

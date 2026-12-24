@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "tag": "Concurrency",
+  "title": "Hold a lock until the last step that uses what it guards.",
+  "why": "A landing script released its lock just before cleanup, so that it never held two locks at once. A second landing could then take the lock and reuse the shared working copy while cleanup was still removing it. The lock is now held through cleanup.",
+  "problem": "Landing a branch ran in one shared working copy, guarded by a lock so that only one landing ran at a time. After a landing pushed, a separate cleanup tool removed that branch's working copy and branch. The cleanup tool takes a lock of its own, on something else.",
+  "cause": "The landing released its lock just before calling cleanup, to avoid holding two locks together. But the lock's job was to guard the shared working copy, and cleanup still works on it. In that gap a second landing could take the free lock and start resetting the copy that cleanup was removing. The source notes the two locks are independent.",
+  "steps": [
+    "Write down what each lock guards, as a resource, not as a stretch of code.",
+    "Release it only after the last step that reads or changes that resource.",
+    "Where code must hold two locks, take them in the same order everywhere, which is what keeps them from deadlocking.",
+    "Test it by recording whether the lock is held at each step, cleanup included."
+  ],
+  "solution": "The landing lock is now held through cleanup and the leftover check after it. A manual clean holds it too, and refuses while another landing has it.",
+  "verification": "The source reports the lock test changed to expect the lock held while cleanup and the leftover check run.",
+  "limitations": "Holding a lock longer makes the next one wait longer. Cleanup is short here. A long step would want its own lock on a smaller resource.",
+  "category": "software-engineering",
+  "tags": [
+    "integrity",
+    "git"
+  ]
+}

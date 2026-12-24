@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-19",
+  "tag": "Writing",
+  "title": "An analogy that maps the wrong part teaches the wrong model.",
+  "why": "Reviews caught three analogies that read well and pointed at the wrong thing. Check every part of an analogy against the part it stands for.",
+  "problem": "Two explainer articles and a post each used an analogy. A car park for GPU memory mixed one space per token with a whole coach. A far gate for clock skew described a longer walk, which is logic delay, not skew. A seal checked by its own sender confused the reader, because a recipient checks a seal.",
+  "cause": "An analogy is judged by whether it reads well, and all three did. But a reader takes the mapping as the model. When one part maps to the wrong thing, the reader learns the wrong idea and has no reason to doubt it.",
+  "steps": [
+    "List each part of the analogy and the part of the real system it stands for.",
+    "Check each pair. A part with no match, or the wrong match, is cut or changed.",
+    "Ask a fresh reviewer whether any part had to be worked out."
+  ],
+  "solution": "The fixes made each part map once. Visitors park one car per token, so a long conversation fills a row. Skew became the clock at the next gate running fast, so boarding closes early. The seal line became one where the person who pressed the seal is the only one who checks it.",
+  "verification": "The source records each review finding with the change made.",
+  "limitations": "An analogy has limits even when every listed part maps. Say where it stops.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "review"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-18",
+  "tag": "Writing",
+  "title": "A writing rule meant for one kind of document leaks into every kind.",
+  "why": "A five-W header asked for code docs sat in one shared writing note, so the first blog drafts opened with a five-W table where the hook should be. Split the rules by kind of writing, and say which rules each kind takes.",
+  "problem": "I asked an agent for three blog posts from my notes. My one writing note asked for a five-W header (what, why, who, when, where), which I meant for code docs. The drafts came back like reference pages, with a table on top, a heading every few paragraphs and numbered lists. They were correct, and they didn't flow.",
+  "cause": "The note didn't say which kind of writing each rule was for, so the agent applied every rule to everything. A post is read once from start to end, like a song, and a form at the top takes the place of the hook.",
+  "steps": [
+    "Keep the voice (how I sound) in one note, and give each kind of writing (code docs, posts, articles) its own note for shape.",
+    "In each kind's note, say which shared rules it takes and which it doesn't.",
+    "Put the rules a script can check into a check for that kind only."
+  ],
+  "solution": "Here the five Ws moved to the code-docs note, and posts got a one-sentence hook under the title. A post check now flags a table above the first heading.",
+  "verification": "The source reports the post check run on the unchanged first drafts. It flagged the table above the first heading in two of the posts, and the final versions pass.",
+  "limitations": "Splitting by kind only helps if a writer reads the right note. A rule that truly holds everywhere still belongs in the shared voice note.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing",
+    "docs"
+  ]
+}

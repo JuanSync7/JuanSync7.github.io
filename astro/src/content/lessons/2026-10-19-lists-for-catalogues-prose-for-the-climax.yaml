@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-19",
+  "tag": "Writing",
+  "title": "Use lists for catalogues and prose for the climax.",
+  "why": "One draft turned its climax into a third bullet group, which flattened it. Later drafts made the opposite mistake and buried lists a reader comes back for in prose.",
+  "problem": "In a first round of blog posts, one draft put its turning point in a bullet group, and a blind reader said it flattened the climax. In the next round the drafts went the other way. Safeguards, audit findings, gaps and a list of what changed were each written as paragraphs, and the plain versions were easier to scan for them.",
+  "cause": "A list gives every point equal weight. That suits a catalogue a reader returns to, and it drains the weight from a climax, which needs to build. It looks as if a fix aimed at one mistake swung to the other.",
+  "steps": [
+    "Ask of each part whether a reader will come back to find it. If so, make it a list.",
+    "Keep the argument and the turning point as prose.",
+    "Check both ways round. A climax in bullets and a catalogue in paragraphs are the same mistake."
+  ],
+  "verification": "A reviewer checks it, and the source names no script for it.",
+  "limitations": "It was seen in two rounds of story posts. A reference page has other needs.",
+  "category": "writing-and-knowledge",
+  "tags": [
+    "writing"
+  ]
+}

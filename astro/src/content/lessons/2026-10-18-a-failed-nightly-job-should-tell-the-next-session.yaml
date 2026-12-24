@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-18",
+  "tag": "Operations",
+  "title": "A nightly job that fails should tell you in your next session.",
+  "why": "Three nights of a sync published nothing and nothing said so. Record how each run ended, and have the next session print the failed step, or nothing at all.",
+  "problem": "A nightly job rebuilt my notes and pushed them. Three nights in a row it published nothing, and nothing told me. It wrote a log, but a log only helps someone who already knows to look.",
+  "cause": "A quiet night and a broken night look the same from the outside, so silence reads as success.",
+  "steps": [
+    "Name each step before it runs, so a failure can say where it happened.",
+    "Use an exit trap to record how the run ended (the step, the exit code, the time) in a small status file outside the repository, where every machine that starts a session can read it.",
+    "At session start, print nothing after a good run. After a failed one, print the step, the exit code, how many runs in a row failed and when the last good run was.",
+    "Treat a run still marked as running whose process is gone as stopped, because a run killed outright never reaches its trap."
+  ],
+  "solution": "Put the news where you already look. A hook that is silent after a good run and speaks only after a failure does not train you to ignore it.",
+  "verification": "The source reports tests for each case, including nothing shown after a good run, a failed run shown with its step and exit code, a run that died without finishing, and a status file that cannot be read.",
+  "limitations": "It tells you the next time you open a session, not at the moment of failure. A run that never got its lock records nothing, and the run that holds the lock records its own.",
+  "category": "systems-and-operations",
+  "tags": [
+    "ops",
+    "observability",
+    "reporting"
+  ]
+}

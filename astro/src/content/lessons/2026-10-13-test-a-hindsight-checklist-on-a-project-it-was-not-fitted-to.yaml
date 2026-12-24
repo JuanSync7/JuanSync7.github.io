@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-13",
+  "tag": "Evals",
+  "title": "A checklist built from hindsight needs a project it wasn't fitted to.",
+  "why": "Questions drawn from one project's known mistakes will look good on that project. Fix the pass rule first, then score them blind on a project they never saw.",
+  "problem": "A backtest froze a project template's day-one design and scored question sets against the mistakes its later history recorded. Most mistakes were caught by neither set, so I grouped the questions that would have caught them into a new list of probes. That list was written by reading the answers, so a good score on that project would prove nothing.",
+  "cause": "A list fitted to known failures measures how well it was fitted, not how well it predicts. A fair test needs data the list was not shaped by, judged by a rule chosen before the result is known.",
+  "steps": [
+    "Write the pass rule down before reading the second project. Here it was that the probes must catch more later mistakes than the old checklist, with no more questions that match nothing.",
+    "Freeze that project's day-one design and build its list of later mistakes from its history.",
+    "Give a blind scorer both question sets under random labels, and open the mapping only after the totals are written."
+  ],
+  "solution": "Treat the fitted list as a hypothesis until it passes on a project it has not seen.",
+  "verification": "The source reports the second test, on a document converter. The probes caught 7 of 40 later mistakes against 5 for the checklist, with the same noise, so they passed the rule. The scorer named 8 borderline grades that could reverse the lead.",
+  "limitations": "One project, one run and one scorer. The result is 'not refuted', not 'shown', so the probes were kept as a trial rule beside the checklist, not in its place.",
+  "category": "work-and-delivery",
+  "tags": [
+    "review",
+    "evals",
+    "evidence"
+  ]
+}

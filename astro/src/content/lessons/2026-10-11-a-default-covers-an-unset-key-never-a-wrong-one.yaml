@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-11",
+  "tag": "Config",
+  "title": "A default covers an unset key, never a wrong one.",
+  "why": "When a value someone set cannot be used, falling back to the default hides their mistake. Use the default only when nothing was set, and say so.",
+  "problem": "A program reads a setting from a config file and has a sensible default. The easy code path uses the default whenever the given value doesn't work. Then a typo in the config runs quietly on the standard value, and the user believes their setting took effect.",
+  "cause": "That code joins two different cases: the user said nothing, and the user said something wrong. Only the first is a request for the default.",
+  "steps": [
+    "Keep defaults in one table in the code, each under the name of its config key.",
+    "Key not set: use the default and print one line that says so and names the config file.",
+    "Key set and valid: use it.",
+    "Key set and wrong: stop with a config error, and do not use the default."
+  ],
+  "solution": "Think of an installer. No location given means the standard one. A location given means that one. A location that can't be used is an error.",
+  "verification": "The expected check is three tests per key: unset expects the default line, valid expects no line, and invalid expects the config exit code.",
+  "limitations": "Some values should never have a default at all, such as a secret or a host. Those need a rule of their own.",
+  "category": "software-engineering",
+  "tags": [
+    "configuration",
+    "error-handling",
+    "validation"
+  ]
+}

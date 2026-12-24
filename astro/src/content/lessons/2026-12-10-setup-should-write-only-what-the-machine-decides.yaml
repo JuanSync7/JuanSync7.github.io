@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-10",
+  "tag": "Configuration",
+  "title": "A setup step that copies every default onto a machine freezes it there.",
+  "why": "Setup wrote every shared default into each machine's own settings file, so a later change to a default would never reach a machine that had run it. Setup now writes only what the machine decides, and a health check warns on a copied default.",
+  "problem": "A tool kept its shared settings in the repository and let each machine override them in a local file never committed. The first version of its setup command filled that file with every key the committed example listed, each at its shared default or left blank, apart from the machine's own role and id.",
+  "cause": "A local value wins over the shared one by design. Once a default is copied into the local file it is an override, though nobody chose it. When the shared default changes, the machine keeps its old copy, and nothing says so. The owner's ruling was plain: a copied default goes stale.",
+  "steps": [
+    "Write into the local file only what this machine must decide, such as its role and home folder, plus any key the person sets on purpose.",
+    "Beside each key set on purpose, record the shared default it replaced.",
+    "Have the health check warn when a local key equals the current default, or when the default it replaced has changed.",
+    "Keep a committed example that lists every key a machine may set."
+  ],
+  "solution": "Setup now writes only the keys in the first step. The health check names a pinned or stale key, suggests removing it, and never prints its value.",
+  "verification": "The source reports tests of both warnings. To check it, change a shared default and look for the warning where it was pinned.",
+  "limitations": "A machine set up by the first version keeps its copies until someone removes them, which the warning prompts. A value that really differs per machine still belongs in the local file.",
+  "category": "software-engineering",
+  "tags": [
+    "configuration",
+    "maintainability"
+  ]
+}

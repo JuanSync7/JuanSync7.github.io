@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-18",
+  "tag": "Agents",
+  "title": "Write down the limits the task leaves out.",
+  "why": "Given only the task, 3 of 5 agent runs broke a limit of the system it would run on. A short file stating those limits closed every gap, 10 of 10, and rules on top added tests that hold the limits, not more passed checks.",
+  "problem": "I tested whether an agent writes code that fits where it will run. The task, adding an ingest and a report to a small tool, said nothing about the shared machine, runs that overlap every ten minutes, a memory cap, or a field that can hold secrets. Asked what they needed to know first, five sessions all asked what the data meant, and none asked about memory, time, overlap or secrets.",
+  "cause": "An agent can only fit limits it can see. Code and docs describe what the tool does, not the machine and schedule around it, so the runs filled the gap with defaults. Reports crashed while an ingest was writing, and one run stored the secret field.",
+  "steps": [
+    "Write the system's limits in one short file the task links to, such as where it runs, how often, whether runs overlap, size, memory and time caps, and what data must never be kept.",
+    "Score the work with checks that enforce those limits for real, and prove each check fails on a planted break.",
+    "Add rules only where you want tests that keep a limit true."
+  ],
+  "solution": "With the limits file, every run passed every system check. Memory was never the gap. All 15 runs streamed a 195 MB input in under 40 MB, so memory rules written ahead would have answered a failure that never came.",
+  "verification": "The source reports the graded runs, with 18 planted breaks each caught by their own check.",
+  "limitations": "One small task and one model. The source does not measure other models or larger repositories.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "evals",
+    "docs"
+  ]
+}

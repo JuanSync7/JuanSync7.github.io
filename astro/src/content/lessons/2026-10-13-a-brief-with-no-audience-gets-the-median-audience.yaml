@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-13",
+  "tag": "Agents",
+  "title": "A brief with no audience gets the median audience.",
+  "why": "When a short ask leaves out who the work is for, the model picks a typical reader itself. Name the audience, the point and the time budget first.",
+  "problem": "I asked an agent for a demo of a tool with a short brief. It named no audience, no time budget and no single point to prove. The model chose executives as the audience on its own. Two demos were dropped, and one part was rebuilt later for managers or engineering leads. Each of those answers was mine to give, in a word, at the start.",
+  "cause": "A model fills an empty slot with the most likely value, so a brief with no reader gets a typical reader. The cost shows up late, because the work is built around the guess, and a wrong guess means rebuilding, not editing.",
+  "steps": [
+    "Before building, list what only the owner can decide: who the work is for, what it must prove, the moment that has to land, what it will not do and how you will know it is done.",
+    "Have the agent fill each one with its predicted answer, so the owner can confirm or correct it in a word.",
+    "Keep the confirmed answers with the project, and have the next handover read them first."
+  ],
+  "solution": "Make this a short form the agent shows on any rushed handover, with its guesses already filled in. A guess the owner can see is cheap to fix.",
+  "verification": "The source reports the dropped demos and the rebuilt part, not a later run of the form. On your next rushed handover, check that the agent asked about audience and purpose before it built anything.",
+  "limitations": "The form is a stated rule, and the record it would read from is a design not yet built. Whether it saves rework is not measured. Where the reader is obvious, the form is overhead.",
+  "category": "ai-and-agents",
+  "tags": [
+    "agents",
+    "planning"
+  ]
+}

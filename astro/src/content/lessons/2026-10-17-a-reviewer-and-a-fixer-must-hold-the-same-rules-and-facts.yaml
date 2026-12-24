@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-17",
+  "tag": "Reviews",
+  "title": "A reviewer and a fixer must hold the same rules and facts.",
+  "why": "In a review and fix loop, most rejected findings rested on a rule the fixer never had or a fact neither agent could see. Give both sides the rules and system facts the findings cite.",
+  "problem": "A loop ran review, then fix, then review again, with a fresh agent each time. The reviewer held 33 code rules and the fixer 13. One finding, about upgrading stored data, was raised 9 times and rejected each time. The fixer did not have that rule, said so, and argued there was no older format to migrate yet. Another, asking for a memory cap on long-running code, was raised 5 times and rejected, because the fixer read the program as a command that finishes.",
+  "cause": "A finding claims the code breaks a rule, given a fact about the system. A fixer without the rule cannot weigh the finding. If nothing in the repository says how the code runs, neither side can settle whether a rule for long-running code applies.",
+  "steps": [
+    "Give the fixer every rule the reviewer may cite, or limit the reviewer to the rules the writer was given.",
+    "Write down how the code runs and within what limits, where both agents read it.",
+    "Make each rejection name the rule or fact it rests on, so the next round can check it."
+  ],
+  "solution": "Share the inputs, so a disagreement is about the code, not about what each agent was told.",
+  "verification": "The source reports one later run with the system's limits written down for both sides, where the fixer rejected one finding in three rounds. New low findings still kept that loop going to its cap.",
+  "limitations": "Five loops on one task, with one model. Giving the fixer the cited rule was proposed, not tested.",
+  "category": "ai-and-agents",
+  "tags": [
+    "review",
+    "agents",
+    "contracts"
+  ]
+}

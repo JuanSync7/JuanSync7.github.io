@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-18",
+  "tag": "Review",
+  "title": "Splitting a review by concern cost more and caught nothing more.",
+  "why": "One reviewer holding 33 rules caught every planted fault, and four reviewers each holding one concern caught them too, at 2.7 times the cost and twice the findings to read. Faults between two concerns went to the wrong reviewer.",
+  "problem": "A reviewer holding many rules might miss things, and four narrow passes (data, state, exposure, operations) might do better. I measured both on ten copies of one change, each with one fault that the tests did not catch.",
+  "cause": "With the system's limits written down, the single reviewer was already at the ceiling, 40 of 40. The split only matched it because passes caught faults they did not own, 17 times. A half-written file being read looked like a scheduling fault, not a parsing one, so the data pass that owned it missed it both times.",
+  "steps": [
+    "Before splitting a review, measure one reviewer on planted faults. Split only if it misses.",
+    "If you do split, review the union of the passes, not each alone.",
+    "Count cost and findings to read, as well as catches."
+  ],
+  "solution": "Keep one reviewer here and put the effort into the noise it produces, not its recall.",
+  "verification": "The source reports 40 of 40 single reviews and 20 of 20 split reviews catching their fault, at an estimated $0.34 and $0.92 a review, priced at API rates while the runs used a subscription.",
+  "limitations": "Ten faults in one change, with one model. The source says a ceiling here says nothing about a change ten times larger.",
+  "category": "ai-and-agents",
+  "tags": [
+    "review",
+    "agents",
+    "cost-control"
+  ]
+}
