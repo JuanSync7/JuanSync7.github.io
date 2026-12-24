@@ -48,3 +48,12 @@
 .night .paper .prose figure.ig-fig figcaption {
   text-align: center;
 }
+
+/* A picture in an article (a render the text explains) fits the reading column at any width: an image
+   carries its file's own width, which on a phone is wider than the column. */
+.night .paper .prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: var(--hf-space-8) auto;
+}
