@@ -2,6 +2,7 @@
 // `export { default as p<id with _> } from './<day>-<slug>';`. A scene is known by its own `id`, which
 // hidden-line:check holds to its file's name (<day>-<the piece's slug>). A scene added here is baked and checked by
 // the build (kit/hiddenline.ts); a cover shows it as `scene-<day>-<slug>`.
+export { default as p2026_12_20_what_the_number_leaves_out } from './2026-12-20-what-the-number-leaves-out';
 export { default as p2026_12_22_a_clock_target_is_a_budget } from './2026-12-22-a-clock-target-is-a-budget';
 export { default as p2026_12_22_a_harness_the_size_of_a_project } from './2026-12-22-a-harness-the-size-of-a-project';
 export { default as p2026_12_22_agents_across_a_company } from './2026-12-22-agents-across-a-company';
