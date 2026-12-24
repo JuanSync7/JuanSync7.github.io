@@ -76,7 +76,7 @@ const sheetName = view === 'desktop' ? id : `${id}-${view}`;
       <div><dt>No.</dt><dd>{spec.number}</dd></div>
       <div><dt>Rev</dt><dd>{spec.revision}</dd></div>
       <div><dt>Issued</dt><dd>{spec.drawn}</dd></div>
-      {sheet ? <div><dt>Sheet</dt><dd><a href={`/blueprints/${sheetName}.png`}>A3 drawing</a></dd></div> : null}
+      {sheet ? <div><dt>Sheet</dt><dd><a href={`/blueprints/${sheetName}.png`}>A3 drawing</a> · <a href={`/blueprints/${sheetName}-night.png`}>at night</a></dd></div> : null}
     </dl>
     <p class="bp-status" data-status>Measuring…</p>
   </figcaption>

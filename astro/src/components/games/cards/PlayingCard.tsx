@@ -1,8 +1,8 @@
 import { backArt, MONOGRAM, MONOGRAM_PLACE } from '../../../figures/kit/cards/back';
 import { CARD_H, CARD_W, faceArt, suitGlyph, type RankId } from '../../../figures/kit/cards/faces';
-import type { Mark } from '../../../figures/kit/cards/geometry';
 import { slab } from '../../../figures/kit/cards/slab';
 import type { SuitId } from '../../../figures/kit/cards/suits';
+import Marks from './Marks';
 import './playing-card.css';
 
 interface Props {
@@ -18,9 +18,6 @@ const SUIT_NAMES: Record<SuitId, string> = { S: 'spades', H: 'hearts', D: 'diamo
 
 export const cardName = (rank: RankId, suit: SuitId): string => `${RANK_NAMES[rank] ?? rank} of ${SUIT_NAMES[suit]}`;
 
-const paths = (marks: readonly Mark[]) =>
-  marks.map((m, i) => <path key={i} d={m.d} className={`pc-${m.role}${m.accent ? ' pc-accent' : ''}`} />);
-
 function Index({ rank, suit }: { rank: RankId; suit: SuitId }) {
   const accent = suit === 'H' || suit === 'D';
   return (
@@ -28,7 +25,7 @@ function Index({ rank, suit }: { rank: RankId; suit: SuitId }) {
       <text className={`pc-rank${accent ? ' pc-accent' : ''}`} x={13} y={21} textAnchor="middle">
         {rank}
       </text>
-      {paths(suitGlyph(suit, 13, 31, 5))}
+      <Marks marks={suitGlyph(suit, 13, 31, 5)} />
     </>
   );
 }
@@ -40,7 +37,7 @@ export default function PlayingCard({ card, compact = false, className }: Props)
     return (
       <svg className={cls} viewBox={`0 0 ${CARD_W} ${CARD_H}`} role="img" aria-label="A card, face down">
         <rect className="pc-sheet" x={1} y={1} width={CARD_W - 2} height={CARD_H - 2} rx={7} />
-        {paths(backArt())}
+        <Marks marks={backArt()} />
         <g transform={MONOGRAM_PLACE} className="pc-mark">
           {MONOGRAM.ties.map((d) => (
             <path key={d} d={d} className="pc-mark-tie" />
@@ -63,11 +60,11 @@ export default function PlayingCard({ card, compact = false, className }: Props)
           <text className={`pc-rank pc-rank-big${accent ? ' pc-accent' : ''}`} x={50} y={62} textAnchor="middle">
             {rank}
           </text>
-          {paths(slab(suit, 50, 100, 19))}
+          <Marks marks={slab(suit, 50, 100, 19)} />
         </>
       ) : (
         <>
-          {paths(faceArt(rank, suit))}
+          <Marks marks={faceArt(rank, suit)} />
           <Index rank={rank} suit={suit} />
           <g transform={`rotate(180 ${CARD_W / 2} ${CARD_H / 2})`}>
             <Index rank={rank} suit={suit} />

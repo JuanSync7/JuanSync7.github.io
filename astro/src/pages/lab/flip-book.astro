@@ -1,0 +1,131 @@
+---
+import NightPage from '../../layouts/NightPage.astro';
+import NightNav from '../../components/layout/NightNav.astro';
+import NightFooter from '../../components/layout/NightFooter.astro';
+import FigureCanvas from '../../components/ui/FigureCanvas';
+import { LIMITS, RATE } from '../../figures/kit/flipbook';
+import { STRIPS } from '../../figures/kit/flipstrips';
+import { playbookHref } from '../../data/playbooks';
+import '../../styles/lab-style.css';
+
+const playbook = playbookHref('flip_book');
+
+const style = [
+  {
+    title: 'Every page is a whole drawing',
+    body: 'Nothing is moved or blended by the browser. Each page is drawn complete, and the motion exists only because one page replaces another.',
+  },
+  {
+    title: 'A little different each time',
+    body: `Between two pages no point moves further than ${LIMITS.stepMax} hundredths of the page, and no page repeats the one before. A jump or a stalled page fails the check before the book is shown.`,
+  },
+  {
+    title: 'What stays, stays put',
+    body: 'The ground line, the moon and the circuit board are drawn in the same place on every page, the way an animator pegs the paper. Only the subject moves.',
+  },
+  {
+    title: 'The hand shows',
+    body: 'Each page is drawn again, so its lines never land in quite the same place twice. That small shimmer is what makes it read as drawn, and it is seeded, so a page always looks the same.',
+  },
+  {
+    title: `${RATE} pages a second`,
+    body: 'The count of hand-drawn animation: every drawing held for two frames of film. Nothing in a book moves on any other clock.',
+  },
+  {
+    title: 'A thumb, not a slider',
+    body: 'Move across the book and it stops and follows you, one page at a time, with the two pages before showing through the paper.',
+  },
+];
+
+const books: Record<string, string> = {
+  ball: "An animator's first exercise, crossing the page. Three bounces, each lower and shorter; the ball stretches as it falls, squashes as it lands, and its drawings sit closest together at the top of each arc. This book does not loop: the ball comes to rest, then the book starts again.",
+  crane: 'The same book in another hand: wings and body are single strokes of an ink brush, the far wing beats a little behind the near one, and the red crown rides with the head.',
+  package: 'A chip package taken apart and put back. The lid lifts first and the die follows it up off the board, then both come down and the lid closes over the die. The board is drawn in the same place on every page.',
+};
+---
+
+<NightPage
+  title="Flip-book · Lab · Juan Kok"
+  description="Flip-book animation: a booklet of pages, each a slightly different drawing, let go one at a time so the drawing moves."
+>
+  <NightNav current="lab" />
+  <main class="nt-wrap nt-section ink-page">
+    <header class="ink-head">
+      <a href="/lab/">← the lab</a>
+      <span>// flip_book · a drawing on every page</span>
+      <h1>A drawing on every page.<br />Let them go, and it moves.</h1>
+      <p>
+        A flip-book is a small book with a slightly different drawing on each page. Bend the pages back, let them go one at a time, and
+        the drawing moves. Here the book is drawn live, and its pages can be in any of the site's drawing styles.
+      </p>
+      <div class="ink-meta">
+        <span>{RATE} pages a second</span><span>every page a whole drawing</span><span>checked before it is shown</span>
+      </div>
+    </header>
+
+    <figure class="ink-scene">
+      <FigureCanvas client:visible id="flip-book" />
+    </figure>
+    <p class="ink-caption">Move across the book to thumb through it, one page at a time.</p>
+
+    <section class="ink-section" aria-labelledby="flip-style">
+      <h2 id="flip-style">The style</h2>
+      <ul class="ink-grid">
+        {
+          style.map((s) => (
+            <li>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ink-section" aria-labelledby="flip-books">
+      <h2 id="flip-books">Three books</h2>
+      <p class="ink-lead">
+        A book is a strip: a rule that draws page one, page two, and so on to the last. The booklet, the count and the checks are the same for every
+        strip.
+      </p>
+      <ul class="ink-grid">
+        {
+          STRIPS.map((s) => (
+            <li>
+              <div class="ink-small">
+                <FigureCanvas id="flip-book" data={{ strip: s.id }} label={`A flip-book of a ${s.name}.`} ahead="150% 0px" client:idle />
+              </div>
+              <h3>
+                {s.name} · {s.pages} pages
+              </h3>
+              <p>{books[s.id]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ink-section" aria-labelledby="flip-any">
+      <h2 id="flip-any">Any drawing style</h2>
+      <p class="ink-lead">
+        The flip-book does not draw. A page is drawn in the style its subject already has, and the book only decides which page is
+        showing. Two of the books above are in pencil line and one in ink brush. A hidden-line scene or a set of baked pen-and-ink plates
+        is paged the same way, by handing the book one drawing for each page.
+      </p>
+    </section>
+
+    <p class="ink-links">
+      {
+        playbook ? (
+          <a href={playbook}>Read the flip-book playbook</a>
+        ) : (
+          <span>The flip-book playbook joins the register when the vault publishes its card</span>
+        )
+      }
+      <a href="/lab/hidden-line/">Hidden line</a>
+      <a href="/lab/pen-and-ink/">Pen and ink</a>
+      <a href="/lab/pen-and-wash/">Pen and wash</a>
+    </p>
+  </main>
+  <NightFooter />
+</NightPage>
