@@ -87,15 +87,13 @@ function kingDetail(accent: boolean): Mark[] {
   ];
 }
 
+export const queen = (accent: boolean): Mark[] => [...turned(QUEEN, QUEEN_RIMS, accent), ...queenDetail(accent)];
+export const king = (accent: boolean): Mark[] => [...turned(KING, KING_RIMS, accent), ...kingDetail(accent)];
+
+const COURT: Record<CourtId, (accent: boolean) => Mark[]> = { J: knight, Q: queen, K: king };
+
 /** A court card is a chess piece: a knight for the jack, a queen and a king, with the card's
  *  suit standing beside it. Spades and clubs are the dark pieces, hearts and diamonds the light. */
 export function courtArt(rank: CourtId, suit: SuitId): Mark[] {
-  const accent = isRed(suit);
-  const piece =
-    rank === 'J'
-      ? knight(accent)
-      : rank === 'Q'
-        ? [...turned(QUEEN, QUEEN_RIMS, accent), ...queenDetail(accent)]
-        : [...turned(KING, KING_RIMS, accent), ...kingDetail(accent)];
-  return [shadow(47, BASE + 3, 27), ...piece, ...slab(suit, 22, BASE - 1, 8)];
+  return [shadow(47, BASE + 3, 27), ...COURT[rank](isRed(suit)), ...slab(suit, 22, BASE - 1, 8)];
 }
