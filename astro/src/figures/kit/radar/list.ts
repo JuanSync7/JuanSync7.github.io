@@ -30,3 +30,4 @@ export { default as r2026_12_20_design_system_audit } from './2026-12-20-design-
 export { default as r2026_12_21_pdd_kit } from './2026-12-21-pdd-kit';
 export { default as r2026_12_22_dejarag } from './2026-12-22-dejarag';
 export { default as r2026_12_23_makegood } from './2026-12-23-makegood';
+export { default as r2026_12_24_redhand } from './2026-12-24-redhand';
