@@ -1,5 +1,5 @@
 import type { Mark } from './geometry';
-import { arrow, blast, card, clock, ground, moving, reactor, type Label } from './tutorialparts';
+import { arrow, blast, card, clock, ground, groundUnder, moving, reactor, type Label } from './tutorialparts';
 
 /** The rulebook's drawings, one a step: what is drawn, and the words set over it. Each is a sheet
  *  100 wide and 56 tall, drawn with the same reactor, card, arrow, clock and blast. A drawing plays
@@ -14,14 +14,14 @@ export interface Drawing {
 const BASE = 40;
 /** A gauge's boxed reading sits on the ground line (its box hides it); a plain word under a
  *  reactor sits below the line, clear of it; a name sits above the reactor, clear of a card coming in. */
-const GAUGE = BASE + 7.5;
-const UNDER = BASE + 10;
+const GAUGE = BASE + 7;
+const UNDER = BASE + 10.5;
 const NAME = BASE - 23;
 
 export const TUTORIAL = {
   plant: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(16, BASE, 0.3, true),
       ...reactor(39, BASE, 0.5),
       ...reactor(61, BASE, 0.15),
@@ -40,7 +40,7 @@ export const TUTORIAL = {
   },
   play: {
     art: [
-      ground(BASE + 5, 40, 96),
+      ground(groundUnder(BASE), 40, 96),
       ...arrow([24, 22], [58, 22], true, -0.2),
       ...reactor(68, BASE, 0.67, true, 0.43),
       ...moving(card(18, 24, true), { kind: 'slide', by: [50, 3] }),
@@ -54,7 +54,7 @@ export const TUTORIAL = {
   },
   meltdown: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...arrow([17, 22], [36, 22], true, -0.2),
       ...reactor(46, BASE, 1, true, 0.62),
       ...moving(arrow([55, 30], [74, 20], true, -0.2), { kind: 'late' }),
@@ -70,7 +70,7 @@ export const TUTORIAL = {
   },
   pass: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(16, BASE, 1, true),
       ...clock(40, 14, 6, 0.6, true),
       ...arrow([46, 34], [60, 34], true, 0),
@@ -89,7 +89,7 @@ export const TUTORIAL = {
   },
   overload: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...arrow([20, 22], [42, 22], true, -0.2),
       ...reactor(52, BASE, 1, true, 0.71),
       ...moving(blast(52, 14, 6), { kind: 'pop' }),
@@ -99,14 +99,14 @@ export const TUTORIAL = {
     labels: [
       { at: [14, 24], text: 'K', hot: true, on: true, move: { kind: 'slide', by: [38, 3] } },
       { at: [52, GAUGE], text: '15 → 25', boxed: true, hot: true },
-      { at: [52, UNDER + 2.5], text: 'anyone’s reactor' },
+      { at: [52, UNDER + 3], text: 'anyone’s reactor' },
       { at: [14, 6], text: 'you are blamed', hot: true, move: { kind: 'late' } },
       { at: [82, UNDER], text: 'past 21 = overload' },
     ],
   },
   chain: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(14, BASE, 1, true),
       ...arrow([22, 24], [36, 24], true, -0.2),
       ...reactor(46, BASE, 1, true),
@@ -137,7 +137,7 @@ export const TUTORIAL = {
   },
   wasted: {
     art: [
-      ground(BASE + 5),
+      ground(groundUnder(BASE)),
       ...reactor(20, BASE, 0.4),
       ...reactor(50, BASE, 0),
       ...reactor(80, BASE, 0.7),

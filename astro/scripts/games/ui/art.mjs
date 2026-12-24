@@ -58,7 +58,12 @@ export async function drawingProblems(fig, what, scale) {
     };
     for (const w of words) {
       if (count(w.x * scale, w.y * scale, (w.x + w.w) * scale, (w.y + w.h) * scale) > 3)
-        out.add(`${what}: a line runs under "${w.t}"`);
+        out.add(
+          `${what}: a line runs under "${w.t}"` +
+            (process.env.UI_DEBUG
+              ? ` at ${Math.round(w.x)},${Math.round(w.y)} ${Math.round(w.w)}x${Math.round(w.h)} t=${t}`
+              : ''),
+        );
     }
     const e = Math.max(2, Math.round(png.width * EDGE));
     // The outermost device pixels are the frame's own (clear) line and its neighbour's: skipped.
