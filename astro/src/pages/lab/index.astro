@@ -114,6 +114,15 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
     art: { figure: 'experience-icon', data: { kind: 'platform' } },
   },
   {
+    href: '/lab/flip-book/',
+    kind: 'flip-book',
+    title: 'Flip-book',
+    blurb: 'A pad with a slightly different drawing on every page. Let the pages go one at a time and the drawing moves, in whatever style the pages are drawn.',
+    cta: 'Flip the book',
+    notes: ['12 pages a second', 'every page a whole drawing'],
+    art: { figure: 'flip-book', data: { strip: 'crane' } },
+  },
+  {
     href: '/anatomy/chip-package/',
     kind: 'anatomy',
     title: 'Inside a chip package',
@@ -158,7 +167,8 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
                   </div>
                 ) : t.art === 'sheet' ? (
                   <div class="lab-sheet">
-                    <img class="page-ink" src="/blueprints/home.png" alt="" loading="lazy" decoding="async" />
+                    <img class="pp-theme-day" src="/blueprints/home.png" alt="" loading="lazy" decoding="async" />
+                    <img class="pp-theme-night" src="/blueprints/home-night.png" alt="" loading="lazy" decoding="async" />
                   </div>
                 ) : t.art === 'icons' ? (
                   <IconCycle />
@@ -280,8 +290,9 @@ const tools: { href: string; kind: string; title: string; blurb: string; cta: st
     height: 100%;
     overflow: hidden;
   }
+  /* No display here: the sheet's theme classes (.pp-theme-day, .pp-theme-night) decide which one shows. */
   .lab-sheet img {
-    display: block;
+    vertical-align: top;
     width: 160%;
     max-width: none;
   }
