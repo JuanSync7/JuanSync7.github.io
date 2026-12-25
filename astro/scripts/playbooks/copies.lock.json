@@ -14,7 +14,7 @@
       "astro/scripts/library-art/kernel/render.py": "321026d12b66a9d93d013741e12a5a5a485fed35ea984799485306233215d5ee"
     },
     "blueprint": {
-      "astro/scripts/blueprints/run.mjs": "54910f7fc7d924b5d11252d3a70a80e0c58955d88181acce97f916ccea6cb0ac",
+      "astro/scripts/blueprints/run.mjs": "ba87e2d221c5ab97d224f32489b636545cb39d4b3aa194098a2f5be26bd2bc5d",
       "astro/src/blueprints/catalogue.ts": "78ecf2bb251adbcdfee304e232cb2c8eaff8041ede84d6c33c8699c791f20623",
       "astro/src/blueprints/dom.ts": "116e56a6656b749602f6d08bbf11e2378ee62bf99fc1b230e8e5cdf4952f98d9",
       "astro/src/blueprints/drawing.ts": "7241fa46a7d3ce25ea86a12bd63af2c1e5e6dd2f5bf92176ac3b5c5d2ebbef5d",
@@ -172,14 +172,14 @@
       "astro/src/figures/kit/hidden-parts/words.ts": "ec3100000b485aa3c2b6acc26657a0989f80598e93c5321b5f03199918fb93f5"
     },
     "lego": {
-      ".claude/skills/lego/LOOK.md": "17cce3490b3fe9081e7ff4e5485114cf48592209308c4acf014e3a5356ce1251",
+      ".claude/skills/lego/LOOK.md": "a9cc4db54f27401d806ee124e18ef5b0a4ed620e8a7e27469828afc6fa784c92",
       ".claude/skills/lego/RULES.md": "483890772aac6ae3b4545074c7328f01e381545c246aae6b54f1f600ba5a0d27",
       ".claude/skills/lego/SKILL.md": "413cba964bcfcc031668c4a8e115534b80587bf6fb27a15ca158ef18fcd9af3b",
       ".claude/skills/lego/checks/README.md": "0ce68ab8e5dd8eeebc2f36c8f929a9cf2c24416a0cedcb4a6aea82886f710528",
       ".claude/skills/lego/drawing/LOOK.md": "fcec92f6c6264ecba97757830f7b5dc303ceccd1648a02ff5ddb155da3d53cea",
       ".claude/skills/lego/drawing/RULES.md": "2045592780830932fcd4832447fc47a91918767628fde2b6f91423c7657a44ec",
-      ".claude/skills/lego/drawing/SKILL.md": "9227cf27b5cb87552c94aaca1c0dacd553b025b1d8273bf3d75dadccc05f5c26",
-      ".claude/skills/lego/drawing/checks/README.md": "a2425a350c5531670014501bea9e5fd41e18a0965822477ed458d005953811f9",
+      ".claude/skills/lego/drawing/SKILL.md": "4b1620c84a0353dc2acaec77ce66d120d9ed3262ae0e33a33cdb3838aff5fb54",
+      ".claude/skills/lego/drawing/checks/README.md": "f150d45e6ae480b3dddbf355dc58327daba1579e396c7595dd670a38c104db9a",
       ".claude/skills/lego/drawing/examples/README.md": "b9520420065dc4ce1b9c4d9de90fe3d0d4893962c83de4a736fdd34523c1ec97",
       ".claude/skills/lego/drawing/kernel/INDEX.md": "bdea1203f0391d0a555c932dc53768edd19b73bc37dd1bb38f1c4bb74490440b",
       ".claude/skills/lego/kernel/INDEX.md": "c124f92cb1e10b311d215f1b64163923ff5dda0eff14ce633d7a507fde9ba604"
@@ -195,21 +195,21 @@
       "astro/src/lib/lettering/outline.ts": "1f3196468da08ffd110cff4206ac6aa1b523b5531ca2cd9aadf41a0f1cd71d21"
     },
     "pen-and-ink": {
-      ".claude/skills/pen-and-ink/SKILL.md": "5a088610ff923127737bbb9bc2cdc78059dd77e1aa62cb26ab7679091e620236",
-      ".claude/skills/pen-and-ink/references/kernel.md": "e1847ad7a46fb1ad787a09cec6c034fefb17c77165e3bcd469e7a96c7608b60d",
+      ".claude/skills/pen-and-ink/SKILL.md": "08909d9ce846156ed51f89a9d14034535026a6d7780c18d650c9674c640456dc",
+      ".claude/skills/pen-and-ink/references/kernel.md": "b89206f65ce3f7f7cae3f5baa23ca33226588aad884b20ea7169130af6f1a084",
       ".claude/skills/pen-and-ink/references/look.md": "cbc36f8456ea5da4e780d1dd50917d45b5612a3e65948e22ad6feb2b84fa177a",
-      ".claude/skills/pen-and-ink/references/rules.md": "d3bc8c07abd8fa35f54e0f1bd3416e15ff1b2547bcd8118caf94a4ba8a18cd35"
+      ".claude/skills/pen-and-ink/references/rules.md": "6979c4cc60fc89efaae2ac1efb70a44a7ed6245c9fe7a326032a2145c6121885"
     },
     "pen-and-ink code": {
-      "astro/scripts/pen-and-ink/checks/check_ink.py": "db3a763ab7996a0afa7abc25d99e092e81d77edbab572e2483c12a23a26934bd",
-      "astro/scripts/pen-and-ink/examples/gpu_card.py": "813d8daac7fdfa4dbd28fc3f9667835b21322674ed04d2dbc7318e95f7b42a61",
+      "astro/scripts/pen-and-ink/checks/check_ink.py": "f72a35adee2a6c666be612f62feba23ea364dc495ad8996d184aefc3c8446e79",
+      "astro/scripts/pen-and-ink/examples/gpu_card.py": "8501ac0c1f2aad97d3589c234e60ab5e7c431a9033c9ef6939fd8e25c6b3dc08",
       "astro/scripts/pen-and-ink/kernel/__init__.py": "c36f8aa006d0952249d9efb9a1a89de958b7893c05656ef2095c1a13eaa96230",
       "astro/scripts/pen-and-ink/kernel/detail.py": "f570029413809a9a340250f4d71f8cef23401f800ea894c93aab56d5235f871d",
       "astro/scripts/pen-and-ink/kernel/geom.py": "cf8f014e8d020f96c316b90194e83d6e6a4188daa7e4755f292d1455956761cc",
       "astro/scripts/pen-and-ink/kernel/iso.py": "ca696283047d37bd323d87fd538f69fdc3aeaa3fe2443c715ea1cb7f3693f693",
       "astro/scripts/pen-and-ink/kernel/palette.json": "2c8a05cf2c28a7b0ac2926bc9b4bf04468ae5c7d0ab2cc20e2156090ae1781ba",
-      "astro/scripts/pen-and-ink/kernel/scene.py": "946c6d56178f7a8bcd35291828945d5991d637a343c746a9965212e588a3af5d",
-      "astro/scripts/pen-and-ink/kernel/shade.py": "90e677f66a611daa25e088fee28c0e30f80a8f0967a3a7e4a5444b164427625a"
+      "astro/scripts/pen-and-ink/kernel/scene.py": "4de265da9a6686485c8e0f5e0f8324d192f0e90d94fa63ca950e55488bbe5468",
+      "astro/scripts/pen-and-ink/kernel/shade.py": "6df5b452db119cf0adf80bb217b8e2bb41d8d1cada8905b9cd5b505efbf82d89"
     },
     "pen-and-wash": {
       ".claude/skills/pen-and-wash/SKILL.md": "a97ecac73040a1b3911c10facec8022ad0cd1dc35351f8484aaf1a5e95fdff99",
@@ -278,20 +278,20 @@
       ".claude/skills/web-design-agent/SKILL.md": "4393162e941a08d39b73c271749779746566dbea9712f5f9a6124cc971f57e9a",
       ".claude/skills/web-design-agent/SYSTEM.md": "4376a5e27f6ead04627ef206af8ff9ad76848d5ec6df9978f0f9889031791224",
       ".claude/skills/web-design-agent/checks/README.md": "a93647fa7cebc4140b01bfc6487d18297296c099a2332f762ec700e62c8485d4",
-      ".claude/skills/web-design-agent/checks/perf/README.md": "5acd2078198b89bd9e2a1a642bd09d55a1f1b7dabfca455754394914a5d87106",
-      ".claude/skills/web-design-agent/checks/perf/block.mjs": "88b56896b97f58978eacf38f73c6758d495548b8edb7a357b1debb24f7612309",
+      ".claude/skills/web-design-agent/checks/perf/README.md": "1e07afd460333ecd11075e8c9160388cf236a088b0dbeff67298a95cb376437e",
+      ".claude/skills/web-design-agent/checks/perf/block.mjs": "312e60d5462449f0cef5d9cccf1b0258e1ec77bc727092d1cee975ca9151eb8a",
       ".claude/skills/web-design-agent/checks/perf/lag.mjs": "834748ca23dfef7b60b4dd06542fe38875075334232ef608120912ef0781012e",
       ".claude/skills/web-design-agent/checks/perf/lib.mjs": "897ffe10c5e2a2dec5a9d6a9c1c2a4de77ccd1b1b40107c794922a0b1c9a40c5",
       ".claude/skills/web-design-agent/checks/perf/smooth.mjs": "01ab0987cbc8335e3fb9c08e2ac54f1d8df819511e58fe827621853723f104af",
       ".claude/skills/web-design-agent/examples/README.md": "f3525c4c0ee7aeeb0298bb7850af290e5ed4b68d44985db6c427559e3b84866b",
       ".claude/skills/web-design-agent/examples/prompt.md": "50a3e655938947c90afb2d0ff1f8aeb2d1d49a52e2e249c9a96ca0fc9af56b0a",
       ".claude/skills/web-design-agent/kernel/INDEX.md": "e715fda8dc9e0dff36044818a981907ffafaddd5215c01026f38c97bec848198",
-      ".claude/skills/web-design-agent/playbooks/figures.md": "86536893310eddeef800c1ea196742424980d8903a4147f2443c1ee7efbecd5e",
+      ".claude/skills/web-design-agent/playbooks/figures.md": "e98fc1b9215e56f84dfcb9b1c79d80ad135eac86a0d544307cff6cc1999d581e",
       ".claude/skills/web-design-agent/playbooks/lighting.md": "dfb3c837b988622253b92bbe9bf62091f6f361c09ea49cff8ef04a7576bfd92e",
-      ".claude/skills/web-design-agent/playbooks/motion.md": "9e07f4008d06a36ef858d7ca3c339cf0069c505003bf00cb17eebe183d906c45",
+      ".claude/skills/web-design-agent/playbooks/motion.md": "6ff1b267eec561993b9042085dcf284f053c70fb8936640744f6f703247231d8",
       ".claude/skills/web-design-agent/playbooks/page-design.md": "1cca8df25e267e1bb362875c2bdeec6a0a33d4ea546905c0a8fbf144c95e7236",
       ".claude/skills/web-design-agent/playbooks/page-transitions/RULES.md": "1dd6ad9905cfc960dbfb92eddd14148167fec93b468226e542082594de9ebe1d",
-      ".claude/skills/web-design-agent/playbooks/page-transitions/SKILL.md": "44db54173dcde03e3561fa4b15a62befec48c5bfbf2247635b91df0ea74f8232",
+      ".claude/skills/web-design-agent/playbooks/page-transitions/SKILL.md": "86316d066c5c7bae52418f9e9c1cd68a16bea23354923b54fa27a19b86838944",
       ".claude/skills/web-design-agent/playbooks/page-transitions/checks/flap-colour.mjs": "47810e203f4efe2738c97b08d995ad9629cdd8d0ea0a5c31080058cd99a18a28",
       ".claude/skills/web-design-agent/playbooks/page-transitions/checks/shots.mjs": "69fcc807ff1fb16dae693f83236fe88e71b3dcec29247410f11acc77477afa0c",
       ".claude/skills/web-design-agent/playbooks/page-transitions/recipes/page-turn.md": "1cc60f5a35c10048cc72dbc0a11b298ea5cd9be3e4f728f6e811d65628970002",

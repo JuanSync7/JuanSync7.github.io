@@ -25,6 +25,20 @@ are paths in the site's `.claude/skills/`, where this agent runs.
 | A real object drawn as a hatched pen-and-ink illustration in isometric view (a graphics card, a device, a machine part), shaded only by hatching | [pen-and-ink](../../pen-and-ink/SKILL.md) |
 | A static SVG icon for a slide or a page | `slide-icons` (visible on its own: slides use it too) |
 
+## A drawing asked for in a few words
+
+When the ask is a sentence, a few keywords or an article, and no brief lists the drawing's contents ("make me
+a scene of X", "create me a GPU in black and white with details"), the creative agent goes first, as the owner
+asked on 11 December 2026: it "can come up with a prompt base off keywords or short details or descriptions
+into a proper prompt, adding creativity into it". It is the vault's `Playbooks/creative_agent` (`SKILL.md`),
+read in the vault: it has no copy on the site. It reads the owner's creative taste, turns his plain words
+into the terms of the table above, picks the playbook from them without being told, and returns a brief
+(`creative-brief/1`) with the idea, the setting, the layout and camera, every item, one accent, the motion and
+the hand-over in that playbook's own input fields. Then open the playbook the brief's `route` names, and draw
+from the brief: what the brief settles is not decided again. A rule of the drawing playbook still outranks the
+brief; where they disagree, follow the playbook and say so. An ask that already lists its contents, or a
+change to an existing drawing, skips this step.
+
 ## A drawing generated from a source
 
 When a drawing is generated from a source (a repo, a prompt, a text, an image) rather than drawn to a brief that
