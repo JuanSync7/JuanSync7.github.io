@@ -1,5 +1,6 @@
 import { botMove, toAct } from './bot';
 import { act, expire, type Room } from './room';
+import { beat } from './flow';
 import type { Rng } from './types';
 
 /** Bots at a table: seats the host's browser plays for. A room of bots and one person is the
@@ -21,15 +22,14 @@ export function addBot(room: Room): boolean {
 export function botMoment(room: Room): string | null {
   const g = room.game;
   const pid = g && g.phase !== 'over' ? toAct(g) : null;
-  return g && pid && isBot(room, pid) ? `${room.round}:${g.seq}:${g.phase}` : null;
+  return g && pid && isBot(room, pid) ? `${room.round}:${beat(g)}:${g.phase}` : null;
 }
 
-/** Make the move of the bot the table is waiting on. A bot that cannot pass a meltdown on takes
- *  it at once rather than running the clock down: nobody is fooled by a bot's poker face. */
+/** Make the move of the bot the table is waiting on. A bot that does not pass a meltdown on takes it. */
 export function moveBot(room: Room, rng: Rng): void {
   const g = room.game;
   const pid = g && toAct(g);
   if (!g || !pid || !isBot(room, pid)) return;
   const intent = botMove(g, pid, rng);
-  if (!intent || intent.t === 'yield' || !act(room, pid, intent, rng).ok) expire(room, rng);
+  if (!intent || !act(room, pid, intent, rng).ok) expire(room, rng);
 }

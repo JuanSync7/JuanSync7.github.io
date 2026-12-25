@@ -18,8 +18,14 @@ export interface Session {
   choose(victim: string): void;
   /** Take the meltdown aimed at you instead of passing it on. */
   yield(): void;
+  /** Ask everyone for a reshuffle now; answer the vote being taken; take back one's own. */
+  askShuffle(): void;
+  vote(n: number, yes: boolean): void;
+  withdraw(): void;
   /** Host only; a guest's do nothing. */
   setSettings(next: unknown): void;
+  /** Mid-round: ask everyone to agree to new rules. */
+  askRules(next: unknown): void;
   start(): void;
   toLobby(): void;
   kick(pid: string): void;
