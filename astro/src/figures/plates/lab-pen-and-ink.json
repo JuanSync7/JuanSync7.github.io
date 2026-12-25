@@ -18,14 +18,14 @@
     }
   },
   "bytes": {
-    "light-1x": 73706,
-    "light-2x": 199420,
-    "dark-1x": 68036,
-    "dark-2x": 184524
+    "light-1x": 76304,
+    "light-2x": 216958,
+    "dark-1x": 70076,
+    "dark-2x": 199468
   },
   "tokens": ["--pp-art-hatch-deep", "--pp-art-ink", "--pp-art-paper", "--pp-art-shade"],
   "palette": "6d2aa04dfe39bbd88c2e61607971e233bbe8624a556e2d856eeaa14918e49fbf",
   "anchors": {
-    "size": [720, 439]
+    "size": [720, 457]
   }
 }
