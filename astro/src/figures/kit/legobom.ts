@@ -12,9 +12,9 @@ import { notes, sheet, text, titleBlock } from './drawing/frame';
 
 const NAME: Record<Kind, string> = {
   brick: 'Brick', plate: 'Plate', tile: 'Tile', grille: 'Tile, grille', technic: 'Technic brick',
-  slope45: 'Slope 45', slope33: 'Slope 33', inv45: 'Slope 45, inverted', cheese: 'Slope 30, 1 x 1',
+  slope45: 'Slope 45', slope33: 'Slope 33', inv45: 'Slope 45, inverted', inv33: 'Slope 33, inverted', cheese: 'Slope 30',
   curve2: 'Slope, curved', curve3: 'Slope, curved', curve4: 'Slope, curved', wedge: 'Wedge plate',
-  quarter: 'Tile, quarter round', round: 'Round', roundtile: 'Tile, round', cone: 'Cone',
+  quarter: 'Tile, quarter round', halfround: 'Tile, half round', oval: 'Plate, round', ovaltile: 'Tile, round oval', pyramid: 'Slope 45, pyramid', round: 'Round', roundtile: 'Tile, round', cone: 'Cone',
   dome: 'Dome', bar: 'Bar',
   wheel: 'Wheel and tyre', axle: 'Technic axle', bracket: 'Bracket', hinge: 'Hinge plate', jumper: 'Jumper plate',
 }; // prettier-ignore
@@ -30,6 +30,7 @@ const detail = (p: Piece): string =>
 const DOCS: Record<string, { title: string; number: string }> = {
   f1: { title: 'LEGO Formula 1 car', number: 'JS-LEGO-0010' },
   city: { title: 'LEGO city', number: 'JS-LEGO-0011' },
+  eeyore: { title: 'LEGO Eeyore', number: 'JS-LEGO-0027' },
 };
 
 /** The rows, biggest count first: [description, size, plates high, colour, quantity, LDraw no.]. */

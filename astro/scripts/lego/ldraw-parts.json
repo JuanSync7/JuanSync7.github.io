@@ -62,6 +62,23 @@
     "wedge 2x2 h1 L": "24307",
     "dome 2x2 h3": "30367b",
     "bar 1x1 h10": "30374",
-    "curve3 1x3 h3": "50950"
+    "curve3 1x3 h3": "50950",
+    "round 2x2 h1": "4032",
+    "roundtile 2x2 h1": "14769",
+    "curve2 2x2 h2": "15068",
+    "cheese 1x2 h2": "85984",
+    "inv45 2x2 h3": "3660",
+    "inv33 1x3 h3": "4287",
+    "inv33 2x3 h3": "3747b",
+    "halfround 1x1 h1": "24246",
+    "oval 1x2 h1": "35480",
+    "ovaltile 1x2 h1": "1126",
+    "pyramid 1x1 h2": "22388",
+    "wedge 2x3 h1 R": "43723",
+    "wedge 2x3 h1 L": "43722",
+    "curve3 2x3 h3": "24309",
+    "curve4 2x4 h3": "93606",
+    "slope45 2x2 h3": "3039",
+    "slope33 2x3 h3": "3298"
   }
 }
