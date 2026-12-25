@@ -1,12 +1,12 @@
-import { hatch, ISO_LEFT, ISO_RIGHT, onWall, pathOf, shift, type Mark, type Poly } from './geometry';
+import { hatch, ISO_RIGHT, onWall, pathOf, shift, type Mark, type Poly } from './geometry';
 import { isRed, SUIT_SHAPES, type SuitId } from './suits';
 
 /** A slab's thickness, as a share of its size, unless a piece asks for another. */
-const DEPTH = 0.5;
+export const SLAB_DEPTH = 0.5;
 
 /** Where a flat shape lands as the front face of a slab centred on a point: detail drawn on a
  *  slab's face is placed with this. */
-export function frontFace(shape: Poly, cx: number, cy: number, size: number, thick = DEPTH): Poly {
+export function frontFace(shape: Poly, cx: number, cy: number, size: number, thick = SLAB_DEPTH): Poly {
   const depth = size * thick;
   return onWall(shape, cx - (depth * ISO_RIGHT[0]) / 2, cy - (depth * ISO_RIGHT[1]) / 2, size);
 }
@@ -20,7 +20,7 @@ export function extrude(
   size: number,
   accent: boolean,
   gap: number,
-  thick = DEPTH,
+  thick = SLAB_DEPTH,
   slope = 60,
 ): Mark[] {
   const depth = size * thick;
@@ -50,16 +50,4 @@ export function slab(suit: SuitId, cx: number, cy: number, size: number): Mark[]
     accent,
     accent ? Math.max(1.6, size * 0.2) : Math.max(0.9, size * 0.085),
   );
-}
-
-/** The shadow a standing piece throws on the sheet: a hatched lozenge on the ground plane. */
-export function shadow(cx: number, cy: number, half: number): Mark {
-  const a = half * ISO_LEFT[0];
-  const lozenge: Poly = [
-    [cx - a, cy],
-    [cx, cy - half * 0.5],
-    [cx + a * 1.2, cy + half * 0.25],
-    [cx + a * 0.5, cy + half * 0.75],
-  ];
-  return { d: hatch(lozenge, 0, 1.7), role: 'hatch' };
 }
