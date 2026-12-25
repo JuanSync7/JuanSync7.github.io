@@ -75,7 +75,7 @@ h1 em{font-style:italic;color: var(--teal)}
   cursor:pointer;transition:background .15s var(--ease);
   position:relative;text-align:left;width:100%;font:inherit;color:inherit}
 .card:hover{background:var(--hover)}
-.card h3{margin:0 0 8px;font-family:var(--display);font-weight:600;letter-spacing:-0.015em;font-size:23px;display:flex;align-items:center;gap:8px}
+.card h3,.grid .card h3{margin:0 0 8px;font-family:var(--display);font-weight:600;letter-spacing:-0.015em;font-size:23px;display:flex;align-items:center;gap:8px}
 .cat{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:inline-block}
 .tl{color:var(--muted);font-size:15.5px;line-height:1.55;margin:14px 0 18px;min-height:38px}
 .ver{display:flex;flex-wrap:wrap;gap:26px;font-family:var(--mono)}
@@ -91,15 +91,15 @@ h1 em{font-style:italic;color: var(--teal)}
   display:flex;align-items:flex-start;justify-content:center;padding:40px 18px;z-index:60;overflow-y:auto}
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;padding:30px 32px;
   position:relative;animation:riseIn .4s var(--ease) both}
-.sheet h2{margin:0 0 6px;font-family:var(--display);font-weight:600;letter-spacing:-0.015em;font-size:27px}
+.sheet h2,.modal .sheet h2{margin:0 0 6px;font-family:var(--display);font-weight:600;letter-spacing:-0.015em;font-size:27px}
 .x{position:absolute;top:20px;right:24px;font-size:28px;color:var(--muted);cursor:pointer;line-height:1;transition:color .2s;
   background:none;border:none}
 .x:hover{color:var(--txt)}
 .sect{margin-top:22px}
-.sect h4{margin:0 0 10px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+.sect h4,.modal .sect h4{margin:0 0 10px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
 .sect ul{margin:0;padding-left:18px}
-.sect li{margin:5px 0;color:#dfe6d8;font-size:16px}
-.perf{background:var(--panel2);border:1px solid var(--line);border-left:2px solid var(--line);border-radius:10px;padding:13px 16px;font-size:13.5px;color:#dfe6d8}
+.sect li{margin:5px 0;color:var(--txt2);font-size:16px}
+.perf{background:var(--panel2);border:1px solid var(--line);border-left:2px solid var(--line);border-radius:10px;padding:13px 16px;font-size:13.5px;color:var(--txt2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:7px;font-family:var(--mono);font-size:11px;color:var(--muted)}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -119,8 +119,18 @@ td b{color:var(--txt);font-weight:600}
 .rdate{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .pill{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:3px 9px;border-radius:6px;background:var(--chip);border:1px solid var(--line);color:var(--muted)}
 
+/* ---- what the dashboards place inside a sheet, a table and a watch card ---- */
+.modal .tl{margin-top:var(--hf-space-2)}
+.modal .ver{margin-bottom:var(--hf-space-4)}
+.modal .metric-line{margin:var(--hf-space-2) 0 var(--hf-space-4)}
+.sheet-tags{display:flex;flex-wrap:wrap;align-items:center;gap:var(--hf-space-3);margin:var(--hf-space-2) 0}
+.peak{font-family:var(--mono);font-size:var(--hf-fs-base)}
+.watch-link{font-family:var(--mono)}
+/* A heading here also names its container (.grid, .tracker-main, .modal), so it outranks the base sheets'
+   `.night h1..h4` and `.paper h1..h4` resets. At equal weight the winner was whichever stylesheet the
+   build happened to link last, and the section headings lost their spacing. */
 /* ---- section headings ---- */
-h2.section{font-family:var(--display);font-weight:600;font-size:29px;margin:74px 0 6px;letter-spacing:-.02em}
+h2.section,.tracker-main h2.section{font-family:var(--display);font-weight:600;font-size:29px;margin:74px 0 6px;letter-spacing:-.02em}
 h2.section em{font-style:italic;color:var(--txt)}
 .section-sub{color:var(--muted);font-size:16px;margin:0 0 22px}
 
@@ -134,6 +144,8 @@ h2.section em{font-style:italic;color:var(--txt)}
 .uccard .q{font-weight:500;font-size:16.5px;margin-bottom:13px;color:var(--txt)}
 .uccard .a{color:var(--muted);font-size:15.5px;line-height:1.65}
 .uccard .a b{color:var(--txt);font-weight:500}
+.uccard .why{margin-top:var(--hf-space-2)}
+.uccard .why b{color:var(--teal-text, var(--teal))}
 .uc-one .uccard{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:stretch;padding:26px 28px}
 .uc-one .uccard .q{margin-bottom:0;font-size:17px;line-height:1.45;border-right:1px solid var(--line);padding-right:28px}
 .uc-one .uccard .a{font-size:16px;line-height:1.65}
@@ -188,5 +200,4 @@ h2.section em{font-style:italic;color:var(--txt)}
 [data-theme="light"] .navlinks a.active{border-color:#e3b39c}
 [data-theme="light"] .tab:hover{border-color:#d3d3ce}
 [data-theme="light"] .modal{background:rgba(28,28,31,.42)}
-[data-theme="light"] .sect li,[data-theme="light"] .perf{color:#33343a}
 [data-theme="light"] .prose{color:#2a2b2f}
