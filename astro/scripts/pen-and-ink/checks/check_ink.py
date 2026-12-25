@@ -3,8 +3,9 @@
 python3 checks/check_ink.py DRAWING.svg --brief BRIEF.json
 
 H1 tone sets the ink: ink coverage per hatched face rises with its tone, and a lit face stays bare.
-H2 ink from the palette: every colour is a palette colour or a blend of its soft and strong inks, and stroke
-   contrast with the paper rises with tone (the default palette is warm ink on cream; a site passes its own).
+H2 ink from the palette: every colour a mark, a style sheet, a filter or an animation names is a palette colour or a blend of its soft
+   and strong inks, and stroke contrast with the paper rises with tone (the default palette is warm ink on cream; a site passes its own). A colour written
+   any way but #rrggbb, #rgb or rgb(r,g,b) is off the palette.
 H3 no pattern hatching: no <pattern> fills, which hatch across the screen instead of along each face.
 H4 fasteners seated: every fastener sits inside its host surface, clear of the edge.
 H5 layers share the outline: every layer of a body has the body's plan.
@@ -26,11 +27,45 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from kernel.detail import LEVELS  # noqa: E402  (the level table is data the brief is judged against)
+from kernel.shade import T_MIN  # noqa: E402  (the tone below which the hatcher leaves a face bare)
 
 NS = "{http://www.w3.org/2000/svg}"
-TRI = re.compile(r"M(-?[\d.]+),(-?[\d.]+) L(-?[\d.]+),(-?[\d.]+) L(-?[\d.]+),(-?[\d.]+) Z")
-RGB = re.compile(r"rgb\((\d+),(\d+),(\d+)\)")
-HEX = re.compile(r"#([0-9A-Fa-f]{6})\b")
+RGB = re.compile(r"rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)")
+HEX = re.compile(r"#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})")
+MIN_AREA = 300.0      # H1, H2: the smallest hatched face judged, in screen px2
+MIN_RHO = 0.6         # H1, H2: the rank correlation required
+MIN_FACES = 4         # H1, H2: the fewest faces that show a trend
+BARE_INK = 0.02       # H1: the ink coverage a face below T_MIN may still carry
+PLAN_SLACK = 0.5      # H5: how far a layer's corner may sit from its body's, in screen px
+
+PAINTS = ("fill", "stroke", "stop-color", "flood-color", "lighting-color")
+TIMED = ("animate", "animateColor", "set")  # here `fill` says what stays at the end, and the colours are the values
+NO_PAINT = ("", "none", "inherit", "transparent", "context-fill", "context-stroke")
+NOT_A_VALUE = re.compile(r"/\*.*?(?:\*/|\Z)|url\([^)]*(?:\)|\Z)|!\s*important", re.S | re.I)
+DROP_SHADOW = re.compile(r"drop-shadow\(((?:[^()]|\([^()]*\))*)\)", re.I)
+SHADOW_PART = re.compile(r"[^\s()]+\([^()]*\)|\S+")
+LENGTH = re.compile(r"[-+]?[\d.]+[a-z]*", re.I)
+
+
+def declared(css):
+    """-> [(property, value)] of CSS text, a style attribute or a style sheet; a url() is no part of a value."""
+    parts = [p.partition(":") for p in re.split("[{};]", NOT_A_VALUE.sub(" ", css))]
+    return [(name.strip().lower(), value.strip()) for name, _, value in parts]
+
+
+def paints(el):
+    """-> [(property, colour)] for every colour one element names, as written: its attributes, then its style, which
+    wins; a style sheet's rules; the values an animation gives a colour; the colour of a drop shadow."""
+    name = str(el.tag).split("}")[-1]
+    if name in TIMED:
+        found = [(el.get("attributeName"), v.strip()) for k in ("from", "to", "by", "values") for v in (el.get(k) or "").split(";")]
+    else:
+        found = [d for k in PAINTS + ("filter",) for d in declared("%s:%s" % (k, el.get(k) or ""))]
+        found += declared(el.get("style") or "") + declared(el.text or "" if name == "style" else "")
+    shadows = [SHADOW_PART.findall(s) for prop, value in found if prop == "filter" for s in DROP_SHADOW.findall(value)]
+    cast = [" ".join(p for p in parts if not LENGTH.fullmatch(p)) or "currentColor" for parts in shadows]
+    return [(p, v) for p, v in found if p in PAINTS and v.lower() not in NO_PAINT] + [("filter", c) for c in cast]
+# end of the colour reader
 
 
 def _rank(xs):
@@ -112,7 +147,22 @@ def _data(el, key):
 
 def _hex(h):
     h = h.lstrip("#")
+    if len(h) == 3:
+        h = "".join(2 * d for d in h)
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def _paint(el, prop):
+    """The colour of `fill` or `stroke` on an element: its style's, which wins, else its attribute's; "" when unset."""
+    return ([""] + [v for p, v in paints(el) if p == prop])[-1]
+
+
+def _colour(value):
+    """(r, g, b) of a colour written as hex or rgb(), else None."""
+    m = RGB.fullmatch(value)
+    if m:
+        return tuple(int(v) for v in m.groups())
+    return _hex(value) if HEX.fullmatch(value) else None
 
 
 def default_palette():
@@ -129,7 +179,7 @@ def _on_blend(c, a, b, tol=3.0):
     return all(abs(c[i] - (a[i] + d[i] * t)) <= tol for i in range(3))
 
 
-def run(svg_text, brief, min_area=300.0, min_rho=0.6, min_faces=4, palette=None):
+def run(svg_text, brief, min_area=MIN_AREA, min_rho=MIN_RHO, min_faces=MIN_FACES, palette=None):
     """Every check as (name, passed, detail)."""
     pal = dict(default_palette())
     pal.update(palette or {})
@@ -147,11 +197,15 @@ def run(svg_text, brief, min_area=300.0, min_rho=0.6, min_faces=4, palette=None)
             continue
         ink, shades = 0.0, []
         for p in g.iter(NS + "path"):
-            m = RGB.match(p.get("fill") or "")
-            for t in TRI.findall(p.get("d") or ""):
-                a = [float(v) for v in t]
-                ink += abs((a[2] - a[0]) * (a[5] - a[1]) - (a[3] - a[1]) * (a[4] - a[0])) / 2.0
-                c = tuple(int(v) for v in m.groups()) if m else (_hex(p.get("fill")) if HEX.match(p.get("fill") or "") else None)
+            c = _colour(_paint(p, "fill"))
+            op = float(p.get("fill-opacity") or 1.0)             # v2 fades a stroke by ink: count what is left
+            for poly in (p.get("d") or "").split("Z"):          # any closed stroke shape, triangle or quad
+                xy = [float(v) for v in re.findall(r"-?[\d.]+", poly)]
+                if len(xy) < 6:
+                    continue
+                q = list(zip(xy[0::2], xy[1::2]))
+                ink += op * abs(sum(q[i][0] * q[(i + 1) % len(q)][1] - q[(i + 1) % len(q)][0] * q[i][1]
+                                    for i in range(len(q)))) / 2.0
                 if c:
                     shades.append(abs(_lum(c) - _lum(paper)))
         rows.append((float(_data(g, "tone")), ink / area, sum(shades) / len(shades) if shades else None))
@@ -159,7 +213,7 @@ def run(svg_text, brief, min_area=300.0, min_rho=0.6, min_faces=4, palette=None)
         res.append(("H1 tone sets the ink", False, "only %d hatched face(s) over %.0f px2, need %d" % (len(rows), min_area, min_faces)))
     else:
         rho = spearman([r[0] for r in rows], [r[1] for r in rows])
-        lit_inked = [r for r in rows if r[0] < 0.15 and r[1] > 0.02]
+        lit_inked = [r for r in rows if r[0] < T_MIN and r[1] > BARE_INK]
         res.append(("H1 tone sets the ink", rho >= min_rho and not lit_inked,
                     "%d faces, rank correlation tone to ink %.2f (need %.2f), lit faces carrying ink: %d"
                     % (len(rows), rho, min_rho, len(lit_inked))))
@@ -168,16 +222,9 @@ def run(svg_text, brief, min_area=300.0, min_rho=0.6, min_faces=4, palette=None)
     soft, strong = _hex(pal["soft"]), _hex(pal["strong"])
     stray = set()
     for e in els:
-        for attr in ("fill", "stroke"):
-            v = e.get(attr) or ""
-            m = RGB.match(v)
-            if m:
-                c = tuple(int(x) for x in m.groups())
-            elif HEX.match(v):
-                c = _hex(v)
-            else:
-                continue
-            if c not in named and not _on_blend(c, soft, strong):
+        for _prop, v in paints(e):
+            c = _colour(v)
+            if c is None or (c not in named and not _on_blend(c, soft, strong)):
                 stray.add(v)
     shaded = [(r[0], r[2]) for r in rows if r[2] is not None]
     rho2 = spearman([s_[0] for s_ in shaded], [s_[1] for s_ in shaded]) if len(shaded) >= min_faces else 0.0
@@ -205,7 +252,7 @@ def run(svg_text, brief, min_area=300.0, min_rho=0.6, min_faces=4, palette=None)
     for e in layers:
         body = by_id.get(_data(e, "body"))
         a, b = _pts(_data(e, "plan")), _pts(_data(body, "plan")) if body is not None else []
-        if len(a) != len(b) or any(math.hypot(p[0] - q[0], p[1] - q[1]) > 0.5 for p, q in zip(a, b)):
+        if len(a) != len(b) or any(math.hypot(p[0] - q[0], p[1] - q[1]) > PLAN_SLACK for p, q in zip(a, b)):
             bad.append(_data(e, "body"))
     res.append(("H5 layers share the outline", not bad, "%d layer(s), off their body's plan: %s" % (len(layers), bad or "none")))
 
@@ -258,19 +305,31 @@ def run(svg_text, brief, min_area=300.0, min_rho=0.6, min_faces=4, palette=None)
     return res
 
 
+def _object(path):
+    """The JSON object in a file, or None when no file is given."""
+    if not path:
+        return None
+    with open(path, encoding="utf-8") as f:
+        value = json.load(f)
+    if not isinstance(value, dict):
+        raise ValueError("%s is not a JSON object" % path)
+    return value
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="pen-and-ink checks")
     ap.add_argument("svg")
     ap.add_argument("--brief")
-    ap.add_argument("--min-area", type=float, default=300.0, help="smallest hatched face H1 and H2 judge, in screen px2")
-    ap.add_argument("--min-rho", type=float, default=0.6, help="rank correlation H1 and H2 require")
+    ap.add_argument("--min-area", type=float, default=MIN_AREA, help="smallest hatched face H1 and H2 judge, in screen px2")
+    ap.add_argument("--min-rho", type=float, default=MIN_RHO, help="rank correlation H1 and H2 require")
     ap.add_argument("--palette", help="JSON of the palette the drawing was made in (default: kernel/palette.json)")
     a = ap.parse_args(argv)
     try:
-        text = open(a.svg).read()
-        brief = json.load(open(a.brief)) if a.brief else None
-        palette = json.load(open(a.palette)) if a.palette else None
-    except (IOError, ValueError) as e:
+        with open(a.svg, encoding="utf-8") as f:
+            text = f.read()
+        ET.fromstring(text)
+        brief, palette = [_object(p) for p in (a.brief, a.palette)]
+    except (OSError, ValueError, ET.ParseError) as e:
         print("check_ink: cannot read input: %s" % e)
         return 2
     res = run(text, brief, a.min_area, a.min_rho, palette=palette)
