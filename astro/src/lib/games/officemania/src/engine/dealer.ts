@@ -35,15 +35,19 @@ function partnersFor(g: Game, seat: SeatId, window: boolean, rng: Rng): Person[]
   return shuffled(rng, fair).sort((a, b) => (g.worked[pairKey(seat, a.seat)] ?? 0) - (g.worked[pairKey(seat, b.seat)] ?? 0));
 }
 
-/** The kinds this seat may be dealt now, each with its weight. */
-function candidates(g: Game, seat: SeatId): [Kind, number][] {
+/** The kinds this seat may be dealt now at this tier, each with its weight. */
+function candidates(g: Game, seat: SeatId, tier: Tier): [Kind, number][] {
   const q = g.quarter;
   if (!q) return [];
   const s = g.settings;
   const quiet = g.clock - q.started_at < CONFIG.selfish.quiet_seconds * 1000;
   const selfishHeld = trayOf(g, seat).filter((t) => t.pattern === "selfish").length;
+  const staff = connected(g).length;
   const allowed = KINDS.filter((kind) => {
     const game = GAMES[kind];
+    // A kind that asks for nobody is never dealt in a quarter (the first-day introduction, the chore a
+    // selfish task leaves). Left in, it would take a share of its pattern's weight and deal nothing for it.
+    if (game.people(tier, staff) < 1) return false;
     if (!s.patterns.includes(game.pattern)) return false;
     if (game.presence === "together" && s.place === "online") return false;
     if (game.surface === "window" && hasWindow(g, seat)) return false;
@@ -97,7 +101,7 @@ export function deal(g: Game, seat: SeatId, rng: Rng): Dealt | null {
   if (!me || !q) return null;
   const quarters = quartersOf(g.settings.length).quarters;
   const tier = pick(rng, tiersOf(q.index, quarters)) as Tier;
-  let pool = candidates(g, seat);
+  let pool = candidates(g, seat, tier);
   while (pool.length > 0) {
     const kind = weighted(rng, pool);
     if (kind === null) return null;
