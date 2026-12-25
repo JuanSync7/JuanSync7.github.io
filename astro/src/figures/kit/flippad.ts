@@ -7,7 +7,7 @@ import type { Noise2 } from './noise';
  *  edge. The pages still to come are lifted by their free edge as one stack: they bend in a single
  *  smooth curve, tightest at the staples and straight at the edge, and stay nested, so only their
  *  edges are staggered. The pages already let go lie flat in a block with the drawing on top, and
- *  one page falls between the two with its drawing on it. A sheet keeps its length when it bends,
+ *  one page falls between the two, drawn as its outline alone so the drawing under it stays whole. A sheet keeps its length when it bends,
  *  and every sheet is a plate in the ground colour, so it hides what is behind it. */
 
 /** How far a point across the page slides and climbs on the screen: the view from above. The slide is
@@ -16,16 +16,21 @@ import type { Noise2 } from './noise';
 const SHEAR = -0.12;
 const DEPTH = 0.6;
 const SPINE = 7;
+/** The binding margin: blank paper between the staples and the drawing. The lifted stack bends over
+ *  it, so the bend covers the margin and leaves the drawing in view. */
+const GUTTER = 30;
 /** How far round the lifted stack is bent, the angle between its free edge and the table. A page
  *  let go falls from here to flat. Each page above it in the stack is bent `NEST` further, which
  *  keeps the stack closed at the staples and staggers its edges. */
 const HELD = 1.0;
 const NEST = 0.012;
+/** How much further the stack is lifted while a thumb is on the book, to clear the page being read. */
+const LIFT = 0.18;
 const STEPS = 24;
 /** Room above the flat page for the standing pages, in page units. */
-const TOP = 78;
-/** How far the falling page has come in the still frame: nearly down, its drawing readable. */
-export const REST_TURN = 0.7;
+const TOP = 100;
+/** How far the falling page has come in the still frame: clear of the stack, well above the drawing. */
+export const REST_TURN = 0.3;
 
 export interface Pad {
   /** Canvas position of the page's near corner at the staples, and pixels per page unit. */
@@ -37,7 +42,7 @@ export interface Pad {
 export type Place = (u: number, v: number) => Pt;
 
 export function padFor(w: number, h: number): Pad {
-  const left = SPINE + 6;
+  const left = GUTTER + SPINE + 6;
   const tw = left + PAGE.w - SHEAR * PAGE.h + 8;
   const th = TOP + DEPTH * PAGE.h + 20;
   const s = Math.min(w / tw, h / th);
@@ -53,9 +58,9 @@ export function flat(pad: Pad, drop = 0): Place {
  *  one end and pushed at the other does, most at the staples and not at all at the edge. Its profile
  *  is walked in equal steps, so the sheet is as long bent as it is flat. */
 function bent(pad: Pad, a: number): Place {
-  const xs = [0];
+  const xs = [-GUTTER];
   const zs = [0];
-  const ds = PAGE.w / STEPS;
+  const ds = (PAGE.w + GUTTER) / STEPS;
   for (let k = 0; k < STEPS; k++) {
     const t = (k + 0.5) / STEPS;
     const turn = a * t * (2 - t);
@@ -63,7 +68,7 @@ function bent(pad: Pad, a: number): Place {
     zs.push((zs[k] ?? 0) + Math.sin(turn) * ds);
   }
   return (u, v) => {
-    const f = Math.min(STEPS, Math.max(0, u / ds));
+    const f = Math.min(STEPS, Math.max(0, (u + GUTTER) / ds));
     const k = Math.min(STEPS - 1, Math.floor(f));
     const x = (xs[k] ?? 0) + ((xs[k + 1] ?? 0) - (xs[k] ?? 0)) * (f - k);
     const z = (zs[k] ?? 0) + ((zs[k + 1] ?? 0) - (zs[k] ?? 0)) * (f - k);
@@ -73,9 +78,17 @@ function bent(pad: Pad, a: number): Place {
 
 /** The page in the air, `p` of the way from standing (0) down onto the block (1). It leaves fast
  *  and settles slowly, so most of its fall is spent nearly flat, where its drawing can be read. */
-export const falling = (pad: Pad, p: number): Place => bent(pad, HELD * (1 - p) ** 2);
+export const falling = (pad: Pad, p: number, lift = 0): Place => bent(pad, (HELD + LIFT * lift) * (1 - p) ** 2);
 
-export function plate(ctx: CanvasRenderingContext2D, at: Place, edge: string, u0 = 0, u1: number = PAGE.w): void {
+/** A sheet as a plate that hides what is behind it, or with `solid` false as its outline alone. */
+export function plate(
+  ctx: CanvasRenderingContext2D,
+  at: Place,
+  edge: string,
+  solid = true,
+  u0 = -GUTTER,
+  u1: number = PAGE.w,
+): void {
   ctx.beginPath();
   for (let i = 0; i <= 10; i++) {
     const [x, y] = at(u0 + ((u1 - u0) * i) / 10, 0);
@@ -87,8 +100,10 @@ export function plate(ctx: CanvasRenderingContext2D, at: Place, edge: string, u0
     ctx.lineTo(x, y);
   }
   ctx.closePath();
-  ctx.fillStyle = ink.ground(1);
-  ctx.fill();
+  if (solid) {
+    ctx.fillStyle = ink.ground(1);
+    ctx.fill();
+  }
   ctx.strokeStyle = edge;
   ctx.stroke();
 }
@@ -99,11 +114,11 @@ export function drawPile(ctx: CanvasRenderingContext2D, pad: Pad, left: number):
   for (let k = 3 + Math.round((1 - left) * 7); k >= 1; k--) plate(ctx, flat(pad, k * 0.8), ink.line(0.3));
   const top = flat(pad);
   plate(ctx, top, ink.line(0.6));
-  plate(ctx, top, ink.line(0.6), -SPINE, 0);
+  plate(ctx, top, ink.line(0.6), true, -GUTTER - SPINE, -GUTTER);
   ctx.strokeStyle = ink.line(0.9);
   for (const v of [0.26, 0.74]) {
-    const a = top(-SPINE / 2, PAGE.h * v - 4);
-    const b = top(-SPINE / 2, PAGE.h * v + 4);
+    const a = top(-GUTTER - SPINE / 2, PAGE.h * v - 4);
+    const b = top(-GUTTER - SPINE / 2, PAGE.h * v + 4);
     ctx.beginPath();
     ctx.moveTo(a[0], a[1]);
     ctx.lineTo(b[0], b[1]);
@@ -111,9 +126,12 @@ export function drawPile(ctx: CanvasRenderingContext2D, pad: Pad, left: number):
   }
 }
 
-/** The stack of pages still to come, lifted and bent as one, the next page to fall underneath. */
-export function drawHeld(ctx: CanvasRenderingContext2D, pad: Pad, left: number): void {
-  for (let k = 3 + Math.round(left * 9); k >= 0; k--) plate(ctx, bent(pad, HELD + k * NEST), ink.line(k ? 0.4 : 0.7));
+/** The stack of pages still to come, lifted and bent as one. It is seen from above, so its outer
+ *  page is the face that shows and the rest lie under it, their edges stepping out below; the next
+ *  page to fall is the lowest. */
+export function drawHeld(ctx: CanvasRenderingContext2D, pad: Pad, left: number, lift = 0): void {
+  const n = 3 + Math.round(left * 9);
+  for (let k = 0; k <= n; k++) plate(ctx, bent(pad, HELD + LIFT * lift + k * NEST), ink.line(k === n ? 0.7 : 0.4));
 }
 
 /** A line through `pts`, rounded at each point the way a hand draws it. */
@@ -133,7 +151,7 @@ function trace(ctx: CanvasRenderingContext2D, pts: readonly Pt[], closed: boolea
 }
 
 /** One page's marks, laid on a sheet by `at`, in the strip's look. `ghost` 0..1 draws it as a page
- *  seen through the paper: faint, and never in the signal. A closed mark hides what is drawn before it. A mark too small to see is left out. */
+ *  seen through the paper: faint, never in the signal, and without the marks that do not move. A closed mark hides what is drawn before it. A mark too small to see is left out. */
 export function drawMarks(
   ctx: CanvasRenderingContext2D,
   pad: Pad,
@@ -144,6 +162,7 @@ export function drawMarks(
   ghost = 0,
 ): void {
   marks.forEach((m, k) => {
+    if (ghost > 0 && m.fixed) return;
     const pts = m.pts.map(([px, py]) => at(px, PAGE.h - py));
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
