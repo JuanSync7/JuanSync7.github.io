@@ -16,6 +16,7 @@
     "officemania:sync": "node scripts/games/officemania-sync.mjs",
     "officemania:check": "npx tsx scripts/games/officemania-check.ts",
     "officemania:selftest": "npx tsx scripts/games/officemania-check.ts --selftest",
+    "officemania:page": "node scripts/games/officemania-page.mjs",
     "games:ui": "node scripts/games/ui-check.mjs",
     "games:ui:selftest": "node scripts/games/ui-check.mjs --selftest",
     "games:bots:tune": "npx tsx scripts/games/bots-tune.ts",

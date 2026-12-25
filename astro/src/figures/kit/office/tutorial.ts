@@ -3,7 +3,7 @@ import { arrow, clock, moving } from '../cards/tutorialparts';
 import { cross, jobAt, meter, phone, screen } from './parts';
 
 /** Officemania's rulebook drawings, one a step, on the rulebook's sheet (100 wide, 56 tall) and in
- *  its hand: a phone and its tray of jobs, the office screen, the CEO meter, an arrow, a clock.
+ *  its hand: a phone and its tray of tasks, the office screen, the CEO meter, an arrow, a clock.
  *  Each plays its step on the rulebook's loop (rule-step.css) and is the whole step when still. */
 
 const MID = 27;
@@ -29,7 +29,7 @@ export const OFFICE_TUTORIAL = {
     art: [...phone(28, MID, 3, true), ...arrow([62, jobAt(28, MID, 1)[1]], [40, jobAt(28, MID, 1)[1]], false, 0)],
     labels: [
       { at: [28, OVER], text: 'your desk', hot: true },
-      { at: [76, jobAt(28, MID, 1)[1]], text: 'three jobs' },
+      { at: [76, jobAt(28, MID, 1)[1]], text: 'three tasks' },
       { at: [28, UNDER], text: 'mail · chat · staff' },
     ],
   },
@@ -73,7 +73,7 @@ export const OFFICE_TUTORIAL = {
       ...moving(arrow([69, MID], [76, MID], true, 0), { kind: 'late' }),
     ],
     labels: [
-      { at: [26, OVER], text: 'a timed job' },
+      { at: [26, OVER], text: 'a timed task' },
       { at: [60, 42], text: 'runs out' },
       { at: [89, MID], text: 'meter falls', hot: true, move: { kind: 'late' } },
     ],
@@ -87,7 +87,7 @@ export const OFFICE_TUTORIAL = {
     labels: [
       { at: [20, UNDER], text: 'credit for you', hot: true },
       { at: [80, UNDER], text: 'a chore for them', move: { kind: 'late' } },
-      { at: [50, OVER], text: 'a selfish job' },
+      { at: [50, OVER], text: 'a selfish task' },
     ],
   },
   fold: {

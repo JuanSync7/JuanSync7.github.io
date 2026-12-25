@@ -1,10 +1,12 @@
 // Holds Officemania's place on the games shelf to the game: the synced facts are the copy the sync
 // wrote (not edited here), they have the shape the site reads, and every mini-game the game lists has
-// its line in the rulebook, with no line left for a mini-game that is gone.
+// its line in the rulebook, with no line left for a mini-game that is gone. The game's own source
+// under src/lib/games/officemania/ is held the same way: every file is the one the sync recorded,
+// none is missing and none was added here.
 //   npx tsx scripts/games/officemania-check.ts             check the site
 //   npx tsx scripts/games/officemania-check.ts --selftest  plant each breakage and prove it is caught
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { JOB_KINDS } from '../../src/data/officemania';
 
 const here = (p: string): string => new URL(`../../${p}`, import.meta.url).pathname;
@@ -43,8 +45,38 @@ export function problems(text: string, recorded: unknown, lines: readonly string
   return out;
 }
 
+const ENGINE = 'src/lib/games/officemania';
+const hash = (t: string): string => createHash('sha256').update(t).digest('hex');
+
+/** Everything wrong with the game's source as it stands here (`files`: path under ENGINE to text), against what the sync recorded. */
+export function engineProblems(files: ReadonlyMap<string, string>, recorded: unknown): string[] {
+  const engine = isRecord(recorded) ? recorded.engine : null;
+  const want = isRecord(engine) && isRecord(engine.files) ? engine.files : null;
+  if (!want || Object.keys(want).length === 0) return [`${LOCK} records no copy of the game: run officemania:sync`];
+  const out: string[] = [];
+  const fix = 'change the game, then run officemania:sync';
+  for (const [path, sha] of Object.entries(want)) {
+    const found = files.get(path);
+    if (found === undefined) out.push(`${ENGINE}/${path} is missing: ${fix}`);
+    else if (hash(found) !== sha) out.push(`${ENGINE}/${path} was edited here: ${fix}`);
+  }
+  for (const path of files.keys()) if (!(path in want)) out.push(`${ENGINE}/${path} is not the game's: the folder holds only what the sync wrote`);
+  return out;
+}
+
+function engineFiles(dir = ''): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const entry of readdirSync(here(`${ENGINE}/${dir}`), { withFileTypes: true })) {
+    const path = dir ? `${dir}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) for (const [k, v] of engineFiles(path)) out.set(k, v);
+    else out.set(path, readFileSync(here(`${ENGINE}/${path}`), 'utf8'));
+  }
+  return out;
+}
+
 const text = readFileSync(here(COPY), 'utf8');
 const lock: unknown = JSON.parse(readFileSync(here(LOCK), 'utf8'));
+const engine = engineFiles();
 
 if (process.argv.includes('--selftest')) {
   const facts: Record<string, unknown> = JSON.parse(text);
@@ -71,16 +103,34 @@ if (process.argv.includes('--selftest')) {
     if (!ok) missed++;
     console.log(`${ok ? 'caught' : 'MISSED'}: ${name}`);
   }
-  const clean = problems(text, lock, JOB_KINDS);
+  const RULES = 'src/engine/game.ts';
+  const changed = (change: (m: Map<string, string>) => void): Map<string, string> => {
+    const m = new Map(engine);
+    change(m);
+    return m;
+  };
+  const engineCases: [string, Map<string, string>, unknown, string][] = [
+    ['a rule of the game edited here', changed((m) => void m.set(RULES, `${m.get(RULES) ?? ''}\n// a local fix\n`)), lock, `${RULES} was edited here`],
+    ['a number of the game edited here', changed((m) => void m.set('config/game.json', (m.get('config/game.json') ?? '').replace('"tray_size": ', '"tray_size": 1'))), lock, 'config/game.json was edited here'],
+    ['a file of the game removed here', changed((m) => void m.delete(RULES)), lock, `${RULES} is missing`],
+    ['a file added to the game\'s folder here', changed((m) => void m.set('src/engine/local.ts', 'export {};\n')), lock, 'src/engine/local.ts is not the game\'s'],
+    ['a lock that records no copy of the game', engine, { sha256: '' }, 'records no copy of the game'],
+  ];
+  for (const [name, files, recorded, want] of engineCases) {
+    const ok = engineProblems(files, recorded).some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}`);
+  }
+  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock)];
   if (clean.length) console.log(`MISSED: the site as it stands should pass, but: ${clean.join('; ')}`);
   if (missed || clean.length) {
     console.error('officemania:selftest: exit 1: a breakage was not caught');
     process.exit(1);
   }
-  console.log(`officemania:selftest: exit 0 OK: ${cases.length} breakages caught, and the site as it stands passes`);
+  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length} breakages caught, and the site as it stands passes`);
 } else {
-  const found = problems(text, lock, JOB_KINDS);
+  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock)];
   for (const p of found) console.error(`officemania: ${p}`);
   if (found.length) process.exit(1);
-  console.log(`officemania: exit 0 OK: the shelf copy is the one synced, and all ${JOB_KINDS.length} mini-games have their line`);
+  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, and all ${JOB_KINDS.length} mini-games have their line`);
 }

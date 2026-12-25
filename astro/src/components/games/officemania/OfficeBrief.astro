@@ -4,8 +4,10 @@ import { OFFICE_TUTORIAL } from '../../../figures/kit/office/tutorial';
 import { OFFICEMANIA, OFFICE_JOBS } from '../../../data/officemania';
 import './office-brief.css';
 
-/** Officemania's page while its rooms are not open: the game in one drawing, what a table needs and
- *  where the game stands. The board takes this place once a room can be opened from the site. */
+/** Under Officemania's board: the game in one drawing, what a table needs, where the game stands and
+ *  every job in a line. Whether offices for phones are open is read from the build, as the board reads it. */
+const rooms: unknown = import.meta.env.PUBLIC_OFFICEMANIA_ROOMS;
+const open = typeof rooms === 'string' && rooms.length > 0;
 ---
 
 <div class="office-brief">
@@ -23,15 +25,25 @@ import './office-brief.css';
     </section>
     <section>
       <p class="office-brief-label">// where it stands</p>
-      <p>
-        <strong>The rooms are not open yet.</strong> The game is built and plays whole years with bots at the desks
-        (version {OFFICEMANIA.version}). It has not been played by people, and its room server is not on the internet.
-        Until it is, the rulebook is here: press How to play.
-      </p>
+      {
+        open ? (
+          <p>
+            <strong>Offices are open.</strong> Open one on a screen everyone can see, and join from each phone with its
+            code. The practice office needs nobody else: bots sit at the other desks (version {OFFICEMANIA.version}).
+            The game has not been played by a table of people yet.
+          </p>
+        ) : (
+          <p>
+            <strong>Practice is open, the rooms are not yet.</strong> The practice office above plays a whole year in
+            this page, with bots at the other desks (version {OFFICEMANIA.version}). An office for real phones needs a
+            room server, which is not on the internet yet. The game has not been played by a table of people yet.
+          </p>
+        )
+      }
     </section>
   </div>
-  <section class="office-jobs" aria-label="The jobs">
-    <p class="office-brief-label">// the jobs, {OFFICE_JOBS.length} so far</p>
+  <section class="office-jobs" aria-label="The tasks">
+    <p class="office-brief-label">// the tasks, {OFFICE_JOBS.length} so far</p>
     <dl>
       {
         OFFICE_JOBS.map((j) => (

@@ -59,6 +59,13 @@ export default tseslint.config(
     rules: { 'max-lines': ['error', { max: 350, skipBlankLines: true, skipComments: true }] },
   },
 
+  // Officemania's own source, a synced copy of its repository that is never edited here
+  // (officemania:check holds each file to its recorded hash). Its length is the game's to keep.
+  {
+    files: ['src/lib/games/officemania/**/*.ts'],
+    rules: { 'max-lines': 'off' },
+  },
+
   // The structural fixture breaks the length rule on purpose, so the figure audit's own
   // `length` check has something to catch; it is never imported by the site.
   {

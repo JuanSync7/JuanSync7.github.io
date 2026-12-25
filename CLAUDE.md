@@ -204,8 +204,18 @@ repository, `JuanSync7/officemania`, which owns its engine, rules and numbers. T
 rulebook words (`src/data/officemania.ts`) and drawings (`figures/kit/office/`), and never types one of the
 game's numbers: they are read from `src/data/games/officemania-shelf.json`, a copy of the facts file the game
 writes (`npm run officemania:sync -- <officemania checkout>`, `--check` compares; never edit the copy).
-`officemania:check` (the copy is the one synced, and every mini-game the game lists has its line) and
-`officemania:selftest` are in `npm run check`; `npm run games:ui` measures its drawings with Meltdown's.
+The same sync copies the game itself, unchanged, into `src/lib/games/officemania/` (its `src/engine`, `src/room`,
+`src/bots`, its config, and the three files of its page that hold no screen: `web/src/sessions.ts`, `lines.ts`,
+`read.ts`) and records every file's hash in `scripts/games/officemania.lock.json`. That folder is the game's alone:
+never edit, add or remove a file in it (ESLint's length rule is off for it and nothing else is). The screens are the
+site's, in `src/components/games/officemania/` (`OfficeGame` is the island; the office screen, the phone, each job's
+controls), drawn with the site's tokens; they show a view and send intents, and hold no rule. The practice office runs
+with no server. An office for phones needs the game's room server: its address is read from
+`PUBLIC_OFFICEMANIA_ROOMS` (`edge.ts`), and without it the page offers practice only and says the rooms are not open.
+`officemania:check` (every copy is the one synced, none added or missing, and every mini-game the game lists has its
+line) and `officemania:selftest` are in `npm run check`; `npm run games:ui` measures its drawings with Meltdown's, and
+`npm run officemania:page` (after a build, or with `--url=`) plays a whole practice game on the page 390 px wide and
+fails on a console error or anything wider than the screen.
 
 ## Repo radar
 

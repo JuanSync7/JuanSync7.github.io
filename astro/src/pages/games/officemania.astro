@@ -1,6 +1,7 @@
 ---
 import GameLayout from '../../layouts/GameLayout.astro';
 import RuleStep from '../../components/games/RuleStep.astro';
+import OfficeGame from '../../components/games/officemania/OfficeGame.tsx';
 import OfficeBrief from '../../components/games/officemania/OfficeBrief.astro';
 import { OFFICE_TUTORIAL } from '../../figures/kit/office/tutorial';
 import { OFFICEMANIA, OFFICE_RULES, OFFICE_STEPS } from '../../data/officemania';
@@ -8,6 +9,7 @@ import '../../components/games/officemania/rulebook.css';
 ---
 
 <GameLayout title="Officemania · Games · Juan Kok" description={OFFICEMANIA.description} name={OFFICEMANIA.title} lead={OFFICEMANIA.lead}>
+  <OfficeGame client:only="react" />
   <OfficeBrief />
   <Fragment slot="rules">
     <ol class="game-steps">

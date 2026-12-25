@@ -1,0 +1,562 @@
+/* Officemania on the site: the door, the office screen and what both it and the phone share.
+   Hairline panels on the page ground, mono labels, and the one signal for what is live: the thing
+   to press next, a warning, a meter that is ahead. The phone and its jobs are in officemania-phone.css. */
+.om-game {
+  container: om-game / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-6);
+  color: var(--pp-ink);
+  font-size: var(--pp-fs-body);
+  line-height: var(--pp-lh-body);
+}
+
+.om-game p,
+.om-game h2,
+.om-game h3,
+.om-game h4,
+.om-game ul,
+.om-game ol {
+  margin: 0;
+}
+
+.om-game strong {
+  color: var(--pp-ink-strong);
+}
+
+.om-game button:focus-visible,
+.om-game input:focus-visible,
+.om-game select:focus-visible {
+  outline: var(--pp-game-ring) solid var(--pp-signal);
+  outline-offset: var(--pp-game-ring);
+}
+
+.om-game .game-button {
+  align-self: flex-start;
+}
+
+/* The door: each way in under its own rule line. */
+.om-start {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--hf-space-8);
+}
+
+.om-way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hf-space-3);
+  padding-top: var(--hf-space-4);
+  border-top: 1px solid var(--pp-rule);
+}
+
+.om-way .om-row {
+  width: 100%;
+}
+
+.om-game .om-kicker,
+.om-tag {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  font-weight: var(--pp-w-label);
+  color: var(--pp-signal-text);
+}
+
+.om-tag,
+.om-about {
+  color: var(--pp-ink-muted);
+}
+
+.om-about {
+  font-size: var(--pp-fs-small);
+}
+
+.om-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-space-4);
+  padding-top: var(--hf-space-4);
+  border-top: 1px solid var(--pp-rule);
+}
+
+.om-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-3);
+  padding: var(--hf-space-5);
+  border: 1px solid var(--pp-rule);
+  border-radius: var(--pp-radius-lg);
+}
+
+/* A warning, or something the office refused: the signal round it. */
+.om-note {
+  padding: var(--hf-space-2) var(--hf-space-3);
+  border: 1px solid var(--pp-signal);
+  border-radius: var(--pp-radius-md);
+  color: var(--pp-ink-strong);
+}
+
+/* Something this screen knows and must say, or good news: a slip of paper in the typewriter's hand. */
+.om-memo {
+  padding: var(--hf-space-2) var(--hf-space-3);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-art-paper);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-small);
+}
+
+.om-game .om-plain {
+  padding-left: var(--hf-space-3);
+  list-style: none;
+}
+
+/* Advice is not a warning: quiet ink, marked down its side. */
+.om-advice {
+  padding-left: var(--hf-space-3);
+  border-left: var(--pp-game-ring) solid var(--pp-outline);
+  color: var(--pp-ink-muted);
+  font-size: var(--pp-fs-small);
+}
+
+.om-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-space-2) var(--hf-space-3);
+}
+
+.om-picks,
+.om-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-space-2);
+}
+
+.om-actions {
+  gap: var(--hf-space-4);
+}
+
+/* A small key: everything pressed that is not the one thing to do next. */
+.om-key {
+  min-width: var(--nt-hit);
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-3);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  background: transparent;
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  cursor: pointer;
+}
+
+.om-key:hover:not(:disabled) {
+  border-color: var(--pp-signal);
+}
+
+/* Off, but still read: quiet ink and a dashed edge. */
+.om-key:disabled {
+  border-style: dashed;
+  color: var(--pp-ink-muted);
+  cursor: default;
+}
+
+.om-key[data-on],
+.om-key[data-on]:disabled {
+  border-style: solid;
+  border-color: var(--pp-ink-strong);
+  background: var(--pp-ink-strong);
+  color: var(--pp-ground);
+}
+
+.om-link {
+  min-height: var(--hf-space-8);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pp-signal-text);
+  font: inherit;
+  font-size: var(--pp-fs-small);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.om-link:disabled {
+  color: var(--pp-ink-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.om-input,
+.om-field select {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-3);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-sans);
+  font-size: var(--pp-fs-body);
+}
+
+.om-code,
+.om-code-input {
+  font-family: var(--pp-mono);
+  letter-spacing: var(--pp-tracking-micro);
+  color: var(--pp-ink-strong);
+}
+
+.om-code-input {
+  text-transform: uppercase;
+}
+
+.om-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-1);
+}
+
+.om-field > span,
+.om-set legend {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+.om-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hf-space-5);
+}
+
+.om-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hf-space-2);
+  min-height: var(--nt-hit);
+  cursor: pointer;
+}
+
+.om-checks input {
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0;
+  accent-color: var(--pp-signal);
+}
+
+/* Tabs: mono words on a rule line, the one on show underlined in the signal. */
+.om-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--pp-rule);
+}
+
+.om-tabs button {
+  flex: 1;
+  min-height: var(--nt-hit);
+  padding: 0 var(--hf-space-1);
+  border: 0;
+  border-bottom: var(--pp-game-ring) solid transparent;
+  white-space: nowrap;
+  background: none;
+  color: var(--pp-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  cursor: pointer;
+}
+
+.om-tabs button[aria-pressed='true'] {
+  border-bottom-color: var(--pp-signal);
+  color: var(--pp-ink-strong);
+}
+
+.om-tabs-small button {
+  flex: 0 1 auto;
+  padding: 0 var(--hf-space-3);
+}
+
+/* The CEO meter: a ruled track, filled in ink while the office is behind and in the signal once it is ahead. */
+.om-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+}
+
+.om-meter-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--hf-space-4);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink);
+}
+
+.om-meter-count {
+  color: var(--pp-ink-strong);
+  font-weight: var(--pp-w-title);
+}
+
+.om-bar {
+  position: relative;
+  height: var(--hf-space-3);
+  overflow: hidden;
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--pp-radius-sm);
+}
+
+.om-fill {
+  height: 100%;
+  background: var(--pp-ink-strong);
+}
+
+.om-fill[data-pace='ahead'] {
+  background: var(--pp-signal);
+}
+
+.om-pace {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--pp-game-ring);
+  background: var(--pp-ink-strong);
+}
+
+.om-meter[data-big] .om-meter-words {
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: var(--pp-fs-label);
+}
+
+.om-meter[data-big] .om-meter-count {
+  flex-basis: 100%;
+  font-size: var(--pp-fs-h2);
+  line-height: var(--pp-lh-h2);
+}
+
+.om-meter[data-big] .om-bar {
+  height: var(--hf-space-8);
+}
+
+/* The office screen. */
+.om-office {
+  container: om-office / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-5);
+  min-width: 0;
+}
+
+.om-office-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--hf-space-3);
+}
+
+.om-office-head h2 {
+  font-size: var(--pp-fs-h2);
+  line-height: var(--pp-lh-h2);
+  color: var(--pp-ink-strong);
+}
+
+.om-join {
+  overflow-wrap: anywhere;
+}
+
+.om-join .om-code,
+.om-screen .om-office-head .om-code {
+  display: block;
+  font-size: var(--pp-game-code);
+  line-height: var(--nt-lh-tight);
+}
+
+.om-game .om-desks,
+.om-game .om-topics,
+.om-game .om-quarters,
+.om-game .om-ticker,
+.om-game .om-credit,
+.om-game .om-work,
+.om-game .om-awards {
+  padding: 0;
+  list-style: none;
+}
+
+.om-desks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0 var(--hf-space-6);
+}
+
+.om-desks li,
+.om-topics li,
+.om-quarters > li,
+.om-credit li,
+.om-work li,
+.om-awards li {
+  padding-block: var(--hf-space-2);
+  border-bottom: 1px solid var(--pp-rule);
+}
+
+.om-desks [data-away] {
+  color: var(--pp-ink-muted);
+}
+
+.om-desk-no {
+  margin-right: var(--hf-space-2);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+.om-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--hf-space-3);
+}
+
+.om-set {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--hf-space-2) 0 0;
+  border: 0;
+  border-top: 1px solid var(--pp-rule);
+}
+
+.om-set legend {
+  padding: 0 var(--hf-space-2) 0 0;
+}
+
+.om-topics li,
+.om-credit li,
+.om-work li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-space-3);
+}
+
+.om-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hf-space-3);
+}
+
+.om-year {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-5);
+}
+
+.om-verdict {
+  font-size: var(--pp-fs-lead);
+  font-weight: var(--pp-w-heading);
+}
+
+.om-game .om-by-kind {
+  padding: 0;
+  columns: 2;
+  list-style: none;
+  color: var(--pp-ink-muted);
+  font-size: var(--pp-fs-small);
+}
+
+.om-ticker {
+  max-height: 14em;
+  overflow: auto;
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-small);
+}
+
+.om-ticker li {
+  padding-block: var(--hf-space-1);
+}
+
+.om-ticker li:first-child {
+  color: var(--pp-ink-strong);
+}
+
+.om-outcome {
+  font-size: var(--pp-fs-h2);
+  line-height: var(--pp-lh-h2);
+  color: var(--pp-ink-strong);
+}
+
+.om-credit {
+  counter-reset: om-place;
+}
+
+.om-credit li > :first-child::before {
+  margin-right: var(--hf-space-2);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+  content: counter(om-place) '.';
+  counter-increment: om-place;
+}
+
+.om-credit li > :last-child,
+.om-work li > :last-child {
+  font-family: var(--pp-mono);
+  color: var(--pp-ink-strong);
+}
+
+/* A wide office screen sets the quarters beside the news, under the meter. */
+@container om-office (min-width: 760px) {
+  .om-year {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .om-year-top {
+    grid-column: 1 / -1;
+  }
+
+  .om-screen .om-ticker {
+    max-height: none;
+  }
+}
+
+/* The practice office: the office screen and your phone side by side when there is room; on a
+   narrow screen one at a time, chosen on the row above. */
+.om-practice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-5);
+}
+
+.om-practice[data-side='office'] > .om-phone,
+.om-practice[data-side='phone'] > .om-office {
+  display: none;
+}
+
+@container om-game (min-width: 900px) {
+  .om-practice {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--hf-space-8);
+  }
+
+  .om-practice > .om-sides {
+    display: none;
+  }
+
+  .om-practice[data-side] > .om-phone,
+  .om-practice[data-side] > .om-office {
+    display: flex;
+  }
+}

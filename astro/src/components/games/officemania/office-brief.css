@@ -1,6 +1,9 @@
-/* Officemania's page before its rooms are open: what the game is in one drawing, what a table
-   needs, and where it stands. Hairlines on the page's ground, the signal only on what is live. */
+/* Under Officemania's board: what the game is in one drawing, what a table needs, and where it
+   stands. Hairlines on the page's ground, the signal only on what is live. */
 .office-brief {
+  margin-top: var(--pp-game-page-gap);
+  padding-top: var(--hf-space-8);
+  border-top: 1px solid var(--nt-line);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: var(--hf-space-8);

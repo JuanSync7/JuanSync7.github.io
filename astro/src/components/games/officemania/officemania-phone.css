@@ -1,0 +1,288 @@
+/* Officemania's phone: one player's desk. A hairline case, the tabs, and each job a ruled card
+   with its own controls. On the practice page it stands beside the office screen. */
+.om-phone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-3);
+  width: 100%;
+  max-width: var(--pp-game-panel-w);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.om-practice > .om-phone {
+  padding: var(--hf-space-4);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-2xl);
+}
+
+.om-phone-head {
+  display: flex;
+  flex-direction: column;
+  color: var(--pp-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  overflow-wrap: anywhere;
+}
+
+.om-phone-head strong {
+  font-family: var(--pp-sans);
+  font-size: var(--pp-fs-lead);
+}
+
+.om-task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-3);
+  padding: var(--hf-space-4);
+  border: 1px solid var(--pp-rule);
+  border-radius: var(--pp-radius-lg);
+}
+
+.om-task[data-timed] {
+  border-color: var(--pp-outline);
+}
+
+/* A timed job in its last seconds. */
+.om-task[data-late] {
+  border-color: var(--pp-signal);
+}
+
+.om-task > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hf-space-1) var(--hf-space-3);
+  color: var(--pp-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.om-task > header h3 {
+  width: 100%;
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-sans);
+  font-size: var(--pp-fs-title);
+  font-weight: var(--pp-w-title);
+}
+
+.om-move {
+  padding: 0 var(--hf-space-1);
+  border: 1px solid var(--pp-signal);
+  border-radius: var(--pp-radius-sm);
+  color: var(--pp-signal-text);
+}
+
+.om-timer {
+  color: var(--pp-signal-text);
+  font-weight: var(--pp-w-title);
+}
+
+.om-task[data-late] .om-timer {
+  padding: 0 var(--hf-space-1);
+  border-radius: var(--pp-radius-sm);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+}
+
+.om-say {
+  align-self: flex-start;
+}
+
+.om-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-space-2);
+}
+
+.om-stepper output {
+  min-width: 2ch;
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  text-align: center;
+}
+
+.om-lanes {
+  display: flex;
+  gap: var(--hf-space-2);
+}
+
+.om-lane {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.om-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hf-space-1);
+}
+
+.om-route span {
+  min-width: 1.6em;
+  border-radius: var(--pp-radius-sm);
+  text-align: center;
+}
+
+.om-route [data-at='on'] {
+  background: var(--pp-ink-strong);
+  color: var(--pp-ground);
+}
+
+.om-route [data-at='past'] {
+  color: var(--pp-ink-muted);
+}
+
+/* The places things go. A cabinet is a stack of drawers; ports and chart boxes sit side by side.
+   An empty place is a dashed outline, a held one a solid box. */
+.om-game .om-places {
+  display: grid;
+  gap: var(--hf-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.om-places[data-kind='wires'],
+.om-places[data-kind='org_chart'] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+}
+
+.om-place {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--hf-space-3);
+  padding: var(--hf-space-2) var(--hf-space-3);
+  border: 1px dashed var(--pp-outline);
+  border-radius: var(--pp-radius-md);
+  color: var(--pp-ink-muted);
+  font-size: var(--pp-fs-small);
+}
+
+.om-place[data-held] {
+  border: 1px solid var(--pp-ink-strong);
+  background: var(--pp-art-paper);
+  color: var(--pp-ink-strong);
+}
+
+.om-places[data-kind='wires'] .om-place,
+.om-places[data-kind='org_chart'] .om-place {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.om-place-no {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  font-weight: var(--pp-w-title);
+  white-space: nowrap;
+}
+
+.om-places[data-kind='filing'] .om-place-held {
+  text-align: right;
+}
+
+.om-junction {
+  width: min(100%, 14rem);
+  margin-inline: auto;
+}
+
+/* The printer: a box, the page coming out of it, and its little screen in reversed ink. */
+.om-printer {
+  padding: var(--hf-space-2) var(--hf-space-3) var(--hf-space-3);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--pp-radius-md);
+}
+
+.om-printer-paper {
+  display: block;
+  width: 50%;
+  height: var(--hf-space-3);
+  margin: 0 auto var(--hf-space-2);
+  border: 1px solid var(--pp-outline);
+  border-bottom: 0;
+  background: var(--pp-art-paper);
+}
+
+.om-game .om-printer-screen {
+  margin-bottom: var(--hf-space-2);
+  padding: var(--hf-space-2) var(--hf-space-3);
+  border-radius: var(--pp-radius-sm);
+  background: var(--pp-ink-strong);
+  color: var(--pp-ground);
+  font-family: var(--pp-mono);
+}
+
+.om-printer-tray {
+  display: block;
+  border-top: 1px solid var(--pp-outline);
+}
+
+.om-game .om-mails,
+.om-game .om-posts,
+.om-game .om-staff {
+  padding: 0;
+  list-style: none;
+}
+
+.om-mails li,
+.om-posts > li,
+.om-staff li {
+  padding-block: var(--hf-space-2);
+  border-bottom: 1px solid var(--pp-rule);
+  font-size: var(--pp-fs-small);
+  overflow-wrap: anywhere;
+}
+
+.om-mails button {
+  width: 100%;
+  min-height: var(--nt-hit);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.om-mails [data-unread] button {
+  color: var(--pp-ink-strong);
+  font-weight: var(--pp-w-title);
+}
+
+.om-game .om-posts ul {
+  padding-left: var(--hf-space-3);
+  border-left: 1px solid var(--pp-rule);
+  list-style: none;
+}
+
+/* A line that names this phone's owner: the notepad's margin line down its side. */
+.om-posts > [data-for-me] {
+  padding-left: var(--hf-space-3);
+  border-left: var(--pp-margin-line-w) solid var(--pp-signal);
+}
+
+.om-compose {
+  gap: var(--hf-space-2);
+}
+
+.om-compose .om-input {
+  flex: none;
+}
+
+.om-compose .om-key {
+  align-self: flex-start;
+}
+
+/* How the last job closed, and a lost line: stuck to the bottom of the window, over the page ground. */
+.om-told {
+  position: sticky;
+  bottom: var(--hf-space-3);
+  font-weight: var(--pp-w-heading);
+}
+
+.om-note.om-told {
+  background: var(--pp-ground);
+}
