@@ -21,8 +21,11 @@ export function addressOf(file: string): string {
   return file.endsWith('/index.html') ? file.slice(0, -'index.html'.length) : file;
 }
 
+/** A page Astro writes as a bare file, not a folder (the not-found page, `/404.html`), is routed without `.html`. */
+const routed = (address: string) => (address.endsWith('.html') ? address.slice(0, -'.html'.length) : address);
+
 const matches = (route: RouteInfo, address: string) =>
-  route.pattern.test(address) || (address.endsWith('/') && route.pattern.test(address.slice(0, -1)));
+  route.pattern.test(address) || route.pattern.test(routed(address)) || (address.endsWith('/') && route.pattern.test(address.slice(0, -1)));
 
 /**
  * The index of everything the build made, read from the build itself, so a new page, a new folder of

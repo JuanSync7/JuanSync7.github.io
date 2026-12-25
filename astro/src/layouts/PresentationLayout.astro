@@ -12,14 +12,9 @@ interface Props {
   current?: string;
 }
 const { title, description, kind, current = 'vault' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://juansync.dev').href;
 ---
 
 <NightPage title={title} description={description}>
-  <meta slot="head" property="og:title" content={title} />
-  <meta slot="head" property="og:description" content={description} />
-  <meta slot="head" property="og:type" content="website" />
-  <meta slot="head" property="og:url" content={canonical} />
   <slot name="head" slot="head" />
   <NightNav current={current} />
   <a class="pr-skip" href="#presentation-content">Skip to the content</a>

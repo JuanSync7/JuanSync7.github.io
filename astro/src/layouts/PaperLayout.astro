@@ -37,6 +37,19 @@ const nightWorld = worldContrast(1);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     {noindex ? null : <link rel="canonical" href={canonical} />}
+    {/* What a link to this page shows where it is pasted (Open Graph; X reads the same tags). */}
+    {
+      noindex ? null : (
+        <>
+          <meta property="og:site_name" content="Juan Kok" />
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta name="twitter:card" content="summary" />
+        </>
+      )
+    }
     <slot name="head" />
     <script is:inline set:html={THEME} />
     <ViewTransitions />
