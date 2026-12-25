@@ -1,6 +1,7 @@
 // One source: JuanSync7/frontend-kit, bricks/src (@juansync7/bricks). A project's copy is synced from it, never edited.
-import { compose, hingeRow, PLATE_Y, type Pose } from './legopose.ts';
-import { PLATE, type Kind, type Piece, type Tone } from './legoset.ts';
+import { orderPieces } from './legoorder.ts';
+import { compose, hingeRow, type Pose } from './legopose.ts';
+import { type Kind, type Piece, type Tone } from './legoset.ts';
 
 /** The swap: a model is designed as shapes (the isometric model, drawn with the angles LEGO
  *  pieces have), and each shape turns into the catalogue pieces that make that shape. A block
@@ -33,6 +34,7 @@ export const PROFILE = {
   slope45: { run: 2, h: 3 },
   slope33: { run: 3, h: 3 },
   inv45: { run: 2, h: 3 },
+  inv33: { run: 3, h: 3 },
   curve3: { run: 3, h: 3 },
   cheese: { run: 1, h: 2 },
   curve2: { run: 2, h: 2 },
@@ -170,27 +172,12 @@ export function swap(s: Shape): Piece[] {
   }
 }
 
-/** A whole model: every shape swapped, the build order set course by course from the bottom
- *  (in shape order within a course), axles and wheels last, as a builder fits them; a sub-assembly
- *  goes on no lower than where its pose fixes it (its bracket or hinge), never before. With `queue`,
- *  pieces go to builders working side by side, each through its own pieces in that order; a piece
- *  whose queue is null is the base, there before anyone starts (order 0). */
-export function build(shapes: Shape[], queue?: (p: Piece) => string | null): Piece[] {
-  const pieces = shapes.flatMap((s, i) => swap(s).map((p) => ({ p, i })));
-  const level = (p: Piece): number => (p.kind === 'axle' ? 1e3 : p.kind === 'wheel' ? 1e3 + 1 : Math.max(PLATE_Y(p), (p.pose?.o[1] ?? -1e3) / PLATE)); // prettier-ignore
-  const groups = new Map<string, { p: Piece; i: number }[]>();
-  for (const e of pieces) {
-    const q = queue ? queue(e.p) : '';
-    if (q === null) e.p.order = 0;
-    else groups.set(q, [...(groups.get(q) ?? []), e]);
-  }
-  for (const list of groups.values()) {
-    list.sort((a, b) => level(a.p) - level(b.p) || a.i - b.i);
-    const [from, span] = queue ? [0.02, 0.96] : [0, 1];
-    list.forEach(({ p }, k) => (p.order = from + (span * k) / Math.max(1, list.length - 1)));
-  }
-  return pieces.map(({ p }) => p);
-}
+/** A whole model: every shape swapped into causal build order (see `legoorder.ts`). */
+export const build = (shapes: Shape[], queue?: (p: Piece) => string | null): Piece[] =>
+  orderPieces(
+    shapes.flatMap((s, i) => swap(s).map((p) => ({ p, i }))),
+    queue,
+  );
 
 /** The piece one single-piece shape (a part) becomes: for a bracket or hinge a sub-assembly hangs on. */
 export const piece = (s: Shape): Piece => {

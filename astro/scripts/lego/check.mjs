@@ -52,6 +52,11 @@ if (process.argv.includes('--selftest')) {
     console.log(`${caught ? 'ok  ' : 'FAIL'}  ${f.expect} catches ${f.name}`);
     if (!caught) failed++;
   }
+  const built = build(base);
+  const earlySub = built.map((p) => (p.sub === 'front-endplate' ? { ...p, order: 0.005, dock: [0.008, 0.01] } : p));
+  const caughtSub = check(earlySub).dangling.length > 0;
+  console.log(`${caughtSub ? 'ok  ' : 'FAIL'}  dangling catches an endplate docked before its bracket`);
+  if (!caughtSub) failed++;
 } else {
   for (const [id, shapes] of Object.entries(LEGO_MODELS)) {
     const pieces = build(shapes, LEGO_QUEUES[id]);
@@ -60,6 +65,7 @@ if (process.argv.includes('--selftest')) {
       ...r.offGrid.map((s) => `off grid  ${s}`),
       ...r.clipping.map((s) => `clipping  ${s}`),
       ...r.floating.map((s) => `floating  ${s}`),
+      ...r.dangling.map((s) => `dangling  ${s}`),
       ...[...new Set(r.catalogue)].map((k) => `not a catalogue shape  ${k}`),
     ];
     const kinds = {};

@@ -17,6 +17,7 @@ export function detail(p: Piece, o: BodyOpts): Part[] {
     case 'slope33':
       return one([profile([[g, 0], [w - g, 0], [w - g, LIP], [1, top], [g, top]], d, g), ...studs()]); // prettier-ignore
     case 'inv45':
+    case 'inv33':
       // A studded flat top; underneath, one stud row of bottom and then the face rising away.
       return one([profile([[g, 0], [1, 0], [w - g, top - LIP], [w - g, top], [g, top]], d, g), ...studs()]); // prettier-ignore
     case 'curve3':
@@ -29,6 +30,38 @@ export function detail(p: Piece, o: BodyOpts): Part[] {
         return [r * Math.cos(a), r * Math.sin(a)];
       });
       return one([plan([[0, 0], ...arc], top)]);
+    }
+    case 'halfround': {
+      // Straight back from u = g to 0.5, semicircular front arc centred at (0.5, 0.5) (24246).
+      const r = 0.5 - g;
+      const arc = Array.from({ length: SEG + 1 }, (_, k): [number, number] => {
+        const a = -Math.PI / 2 + (k / SEG) * Math.PI;
+        return [0.5 + r * Math.cos(a), 0.5 + r * Math.sin(a)];
+      });
+      return one([plan([[g, g], ...arc, [g, 1 - g]], top)]);
+    }
+    case 'oval':
+    case 'ovaltile': {
+      // Stadium footprint with semicircular ends of radius 0.5 - g (35480 studded, 1126 smooth).
+      const r = 0.5 - g;
+      const long = w >= d;
+      const span = Math.max(w, d);
+      const pt = (u: number, v: number): [number, number] => (long ? [u, v] : [v, u]);
+      const left = Array.from({ length: SEG + 1 }, (_, k) => {
+        const a = Math.PI / 2 + (k / SEG) * Math.PI;
+        return pt(0.5 + r * Math.cos(a), 0.5 + r * Math.sin(a));
+      });
+      const right = Array.from({ length: SEG + 1 }, (_, k) => {
+        const a = -Math.PI / 2 + (k / SEG) * Math.PI;
+        return pt(span - 0.5 + r * Math.cos(a), 0.5 + r * Math.sin(a));
+      });
+      return one([plan([...left, ...right], top), ...(p.kind === 'oval' ? studs() : [])]);
+    }
+    case 'pyramid': {
+      // Quadruple convex 1 x 1 x 2/3 pyramid slope (22388): short base lip rising to a central apex.
+      const r = (0.5 - g) * Math.SQRT2;
+      const apex = new CylinderGeometry(0, r, top - LIP, 4).rotateY(Math.PI / 4).translate(0.5, LIP + (top - LIP) / 2, 0.5); // prettier-ignore
+      return one([box(g, 0, g, w - g, LIP, d - g), apex]);
     }
     case 'roundtile':
       return one([new CylinderGeometry(w / 2 - g, w / 2 - g, top, 24).translate(w / 2, top / 2, d / 2)]);

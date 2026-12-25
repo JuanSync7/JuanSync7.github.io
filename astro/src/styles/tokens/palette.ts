@@ -73,6 +73,15 @@ export const night = {
   worldWater: '#36576f',
   worldIce: '#819ebc',
   worldEmber: '#d78c69',
+  worldDusk: '#455678',
+  worldBlue: '#5b6f96',
+  worldMist: '#7386ab',
+  worldHaze: '#827c99',
+  worldIris: '#9e97b0',
+  worldBark: '#9c837c',
+  worldFawn: '#bda39b',
+  worldPlum: '#af7899',
+  worldRose: '#c96b98',
 } as const;
 
 export type NightKey = keyof typeof night;

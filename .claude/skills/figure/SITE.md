@@ -19,6 +19,15 @@ for this scoped treatment. Keep emission attached to actual scene sources, the e
 night palette, and the unchanged generic audit limits. The generic no-glow restraint
 continues to govern other figures; this is not a site-wide bloom or palette exception.
 
+## Requested character colour diffusion (`lego-eeyore`)
+
+For `lego-eeyore` on `/lab/lego/`, the user explicitly requested authentic Winnie-the-Pooh colour
+diffusion and anatomical differentiation (three-tier periwinkle coat, lavender-grey stitched belly,
+rosy-fawn bulbous muzzle, dusty-orchid inner ears, and storybook pink tail bow) on 25 December 2026.
+Like `dev-desk`, `[data-figure='lego-eeyore']` is excluded from `--pp-figure-filter` in
+`src/components/ui/figure-canvas.css` so its true character colours are not inverted on paper pages,
+while its tokens remain inside `night` (`--nt-world-*`) and pass the unchanged global look audit.
+
 ## Small hidden-line scenes that repeat on a page
 
 The home page's six experience cards (`experience-icon`) are hidden-line scenes (R-FIG-28), drawn

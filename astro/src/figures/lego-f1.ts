@@ -7,7 +7,7 @@ import { F1 } from './kit/legoformula';
 import { mustHold } from './kit/legocheck';
 import { LEGO_STANDS } from './kit/legomodels';
 import type { Piece } from './kit/legoset';
-import { finishedAt, liftAt, loopOf, type Timeline } from './kit/legoplay';
+import { dockAt, finishedAt, liftAt, loopOf, type Timeline } from './kit/legoplay';
 import { legoLight, legoModel, type LegoModel } from './kit/legoscene';
 import { build } from './kit/legoswap';
 
@@ -82,7 +82,7 @@ export default defineThreeFigure<State>({
     const loop = loopOf(s.time);
     const u = finished ? finishedAt(s.time) : (f.t + OPEN) % loop;
     s.turn.rotation.y = FACE + (finished ? 0 : (u / loop) * Math.PI * 2);
-    s.pieces.forEach((p, i) => s.model.place(i, liftAt(p.order ?? 0, u, s.time)));
+    s.pieces.forEach((p, i) => s.model.place(i, liftAt(p.order ?? 0, u, s.time), dockAt(p.dock, u, s.time)));
     s.model.commit();
   },
   fallback: ({ ctx, w, h }) => {
