@@ -1,12 +1,12 @@
 {
   "copy": "src/data/games/officemania-shelf.json",
   "from": "JuanSync7/officemania shelf/officemania.json",
-  "version": "0.23.0",
-  "sha256": "3daceb9351d7cf4306ee2c04ef6ee4b65fa9538981598901a9b6cc7c6a0f4ef3",
+  "version": "0.24.0",
+  "sha256": "c68d0560f2a4ba4161db06f913275002b0fab16206167c61b7446346d53f7ecf",
   "engine": {
     "folder": "src/lib/games/officemania",
     "from": "JuanSync7/officemania",
-    "commit": "6c6bc767a93a7cec198b42a13c469b62e23ab4d4",
+    "commit": "cce35326b2f497bf70b1138354f41232d571f846",
     "files": {
       "src/engine/awards.ts": "4dc293bc34d53854300f8f8f77c7e463458339dd7334a9fddbb4367ef021cf02",
       "src/engine/config.ts": "4eef53644c27139fd96f34be83c4274e0923fe37f46400163445eb32e45181f3",
@@ -34,7 +34,7 @@
       "src/engine/value.ts": "36623d5a2e70126628e1eb2720c290b79701f3943eac3b05595402171edf5380",
       "src/engine/views.ts": "ccfe054c433cf90532f0862db0530961a0f06b40b903845616749e8ff97376ba",
       "src/room/code.ts": "2ce0f5507c75b3603a465e6348e31087912ada15558f99e19f1738d40c9f26e1",
-      "src/room/guest_session.ts": "8e0dbdadc20f1db2a42cc0d18b4db16d5d7e267b380b3d7c9fed9fee59966a20",
+      "src/room/guest_session.ts": "ca59ea5f8eb8e56b828b1a8f690d20401cd9a6f988720a743c83bcc732f5d858",
       "src/room/host_session.ts": "42a059fa3e56d9e21c99e9ddccbd39113ffa9bc42c838b6f3f370848aa2161bc",
       "src/room/link.ts": "cf4858e8d78348da7b7eb75543db51783b70b1ca7563b299e930234886c60919",
       "src/room/memory_link.ts": "ed4ecf4cc898cc3dad458d52075e40e455b38e64186899b592878c304ea92adb",

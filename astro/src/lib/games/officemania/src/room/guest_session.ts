@@ -40,6 +40,8 @@ export function openGuest(o: GuestOptions): GuestSession {
   let closed = false;
   /** True while the room server says the office screen is not there. */
   let away = false;
+  /** True once this phone has been sent a view: the office was there, so its code is right. */
+  let was_in = false;
   let n = 0;
 
   async function connect(): Promise<void> {
@@ -55,9 +57,12 @@ export function openGuest(o: GuestOptions): GuestSession {
         return;
       } catch (e) {
         const why = isFailure(e) ? e : "network";
-        // Only a line that could not be reached is worth another try. The rest are answers.
+        // Only a line that could not be reached is worth another try. The rest are answers. One more is not
+        // an answer: a phone that was in the office and is told no office has its code. After the room server
+        // comes back, a phone can return before the office screen has opened the office again.
+        const again = why === "network" || (why === "missing" && was_in);
         const seconds = retryWait(attempt);
-        if (why !== "network" || seconds === undefined) return o.on_status({ s: "ended", why: FAILURE_WORDS[why] });
+        if (!again || seconds === undefined) return o.on_status({ s: "ended", why: FAILURE_WORDS[why] });
         o.on_status({ s: "waiting", why: retryWords(seconds) });
         await o.wait(seconds * 1000);
       }
@@ -78,6 +83,7 @@ export function openGuest(o: GuestOptions): GuestSession {
       if (m === null) return;
       if (m.t === "view") {
         away = false;
+        was_in = true;
         o.on_status({ s: "joined" });
         o.on_view(m.view);
       } else if (m.t === "refused") o.on_refused(m.n, m.why);
