@@ -1,0 +1,181 @@
+---
+# Written by scripts/library/sync.mjs from its source note: change the note, not this file.
+title: "The 60/30/10 palette, measured"
+summary: "The rule says how much of the page each colour covers, and a contrast ratio says whether the words on it can be read."
+eyebrow: "Colour on the web"
+date: "2026-12-25"
+cover: "scene-2026-12-25-the-60-30-10-palette-measured"
+topic: "frontend-and-design"
+tags: ["design","accessibility","css","frontend"]
+related: ["hatching-for-depth"]
+---
+
+Most advice about choosing colours for a website starts with a picker and a mood. The 60/30/10 rule starts with area
+instead. About 60 per cent of the page is the ground, the paper everything sits on. About 30 per cent is ink, the
+text and the thin lines. About 10 per cent is the accent, the one colour that says "here". The split comes from
+decorating rooms, where it is walls, furniture and cushions, and it carries over to a screen well. But it only says
+how much of each colour to use. It says nothing about whether anyone can read the page, and a palette that obeys the
+split can still put grey words on a grey ground.
+
+So this article measures each share. The worked example throughout is the palette of this site, a cream paper with
+dark ink and an orange accent. Each colour is written as a hex code such as `#f04a0e`, the six-digit form a web page
+uses (two digits each for red, green and blue). The palette studio is a tool in this site's lab where you pick
+colours and it measures every pair for you, and it is linked at the end. The parts, in the order they are built:
+
+- Measuring two colours gives one number, from 1 to 21, for how far apart they are.
+- The ground and the ink, the 60 and the 30, are measured against each other, and the target is a band rather than
+  the top.
+- The ground sets the ceiling for every ink, and on some grounds no ink reads comfortably.
+- The accent, the 10, does two jobs that need two shades of the same orange.
+- A second accent sits across the colour wheel and takes the same checks.
+- The dark theme measures every pair again on a new ground.
+
+## Measuring two colours
+
+The measure is the contrast ratio from WCAG 2.2, the web's accessibility standard. It compares how much light two
+colours give off, which the standard calls relative luminance. Luminance runs from 0 for black to 1 for white, and
+it weighs green far above blue, because that is how our eyes weigh them. A pure yellow, `#ffff00`, has a luminance
+of 0.93. A pure blue, `#0000ff`, looks just as saturated and has 0.07.
+
+The ratio puts the lighter colour over the darker one, with a small 0.05 added to each. It stands for the stray
+light on any screen, and it keeps pure black from dividing by zero:
+
+```
+ratio = (lighter + 0.05) / (darker + 0.05)
+
+black on white   (1.000 + 0.05) / (0.000 + 0.05) = 21.0
+site ink on the cream ground
+  cream #f3ecdf has luminance 0.844, ink #33383f has 0.039
+                 (0.844 + 0.05) / (0.039 + 0.05) = 10.0
+```
+
+Identical colours score 1, and nothing scores above 21. A ratio always names two colours. Asking whether an orange
+"has good contrast" has no answer until you say what it sits on. Each check below is one pair, a colour and the
+colour behind it.
+
+## Ground and ink, the 60 and the 30
+
+The ground is chosen first, because it is the colour the eye rests on, and every other check is measured against it.
+This site's ground is a cream, `#f3ecdf`, with a luminance of 0.844. It is warm and light, and it is not white.
+
+The ink is measured against it. WCAG sets a floor, the lowest score that passes, at 4.5 for normal text and 3 for
+large text, which it defines as about 24 pixels on screen, or 19 pixels in bold. Meeting those floors is WCAG's
+level AA, the one most sites aim for. A ratio of 7 meets its stricter level, AAA. Those are floors. The studio also
+gives each pair a band that reads best, its own guide rather than WCAG's, and for body text the band is 7 to 15.
+
+Why stop at 15? A piano piece is a fair picture of it. The left hand holds the chords and the right hand plays the
+tune. If the tune is too quiet, nobody hears it. If the right hand plays every note as hard as it can, the tune
+carries, but the ear tires within a page. Body text is the tune, and the ratio is how far it stands out from the
+chords under it. Pure black on this cream scores 17.9, which passes and is loud. Many designers soften it for long
+reading, and the studio marks anything above 15 as harsh. The site's ink is a soft charcoal, `#33383f`, which scores
+10.0 and sits in the middle of the band.
+
+The 30 per cent holds more than one ink. Headings take the darkest, `#16191e`, at 15.0. Captions take a muted grey,
+`#555a62`, at 5.9, quieter than body text and still above the floor. The thin lines between parts, `#d9cfbb`, score
+only 1.3, and that is allowed, because a line that only separates is decoration and WCAG sets it no floor. The
+studio shows each of these pairs with its floor, its band, and a verdict of fail, pass, ideal or harsh.
+
+## The ground sets the ceiling
+
+The ground does not only sit behind the ink. It decides how high any ink can reach.
+
+The strongest inks are pure black and pure white, so the best any text can do on a ground is whichever of those
+stands further from it. On the cream, black reaches 17.9. On a mid-grey such as `#767676`, with a luminance of
+0.181, black reaches 4.6 and white reaches 4.5:
+
+```
+black on #767676   (0.181 + 0.05) / (0.000 + 0.05) = 4.6
+white on #767676   (1.000 + 0.05) / (0.181 + 0.05) = 4.5
+```
+
+No colour in between can beat the better of the two, so on that grey no body text can reach the 7 the band asks for,
+and the best you can do only just clears the floor. Give the studio that grey and it offers black, and marks the
+pair as a pass rather than ideal.
+
+The practical rule is to keep the 60 near one end of the scale. A light ground leaves the dark half for ink, and a
+dark ground leaves the light half.
+
+## The accent's two jobs, the 10
+
+This site's accent is an orange, `#f04a0e`. It does two different jobs, and WCAG holds them to two different floors.
+
+As a fill, it colours a button, an icon, the outline that shows which control the keyboard is on, or a mark in a
+drawing. These are not text, so WCAG asks for 3, enough to be seen. The orange on the cream scores 3.1. It passes
+with 0.1 to spare.
+
+Its other job is to colour words, such as links, labels and small headings. Words need 4.5, and the same orange
+fails. So the site keeps a second shade of it for words, a deeper and duller orange, `#a8340c`, which scores 5.7.
+When I asked for the studio I called it "my dull orange", and the studio now works out that shade for any accent you
+pick.
+
+A filled button adds a third pair, the label against the fill. White on the orange scores 3.7 and fails as text. A
+near-black brown, `#1a0800`, scores 5.3, so the site's buttons carry dark labels on orange.
+
+| Pair | Ratio | Floor | Verdict |
+|---|---|---|---|
+| Orange fill on the cream | 3.1 | 3 | passes |
+| Orange as text on the cream | 3.1 | 4.5 | fails |
+| Deep orange as text on the cream | 5.7 | 4.5 | passes |
+| White label on the orange | 3.7 | 4.5 | fails |
+| Dark label on the orange | 5.3 | 4.5 | passes |
+
+The other side of the 10 is the area. On this site, a script measures the first screen of every page and flags it
+when the orange covers more than a tenth, because the eye goes to the orange first, and the more places it is, the
+less it points anywhere.
+
+## A second accent
+
+Some pages need a second signal, for a second kind of link or a second line in a chart. The colour wheel lays every
+hue, the family a colour belongs to (red, orange, blue), round a circle of 360 degrees. The usual place to look for
+a second accent is straight across the wheel from the first. When I asked for one, I wrote that "180 of the wheel
+would be something blue-ish with a very little purple". Straight across from this orange, at 196 degrees, is a cyan
+blue with no purple in it, so the studio turns further, past the opposite point towards violet:
+
+```
+orange  #f04a0e   hue  16
+across            hue 196   cyan blue
+second  #5980ec   hue 224   blue with a little violet, 208 degrees from the orange
+```
+
+It takes the same two checks as the first. As a fill it scores 3.1 on the cream. As text it needs its own deeper
+shade, `#3f62cc`, which scores 4.7. The two accents share the one 10 per cent between them, so the first accent
+stays the colour the eye finds first.
+
+## The dark theme, every pair again
+
+The dark theme starts again from the ground, a gunmetal, `#16191e`, with a luminance of 0.010. The quick way to make
+it would be to invert every colour of the light theme, turning each of red, green and blue to its opposite. That
+fails in a way that is easy to miss. Inverting a colour flips its hue to the other side of the wheel as well as its
+lightness, so the inverted orange comes out as the cyan blue, `#0fb5f1`. The page is still readable, but it is no
+longer orange.
+
+So the two accents keep their hues, and it is the ground and the ink that trade places. The dark ground is the same
+`#16191e` that sets the headings in the light theme, and the dark ink is a dimmed cream. The accents only get
+lighter. Then every pair is measured on the new ground:
+
+| Pair | Light, on cream | Dark, on gunmetal |
+|---|---|---|
+| Body ink | 10.0 (#33383f) | 11.7 (#d9d2c3) |
+| Headings | 15.0 (#16191e) | 16.5 (#fbf7ee) |
+| Captions | 5.9 (#555a62) | 7.8 (#a8adb5) |
+| Orange fill | 3.1 (#f04a0e) | 5.7 (#ff5a1f) |
+| Orange for words | 5.7 (#a8340c) | 5.7 (#ff5a1f) |
+| Second accent for words | 4.7 (#3f62cc) | 6.4 (#7498ff) |
+
+Look at the two orange rows. In the dark theme the orange is a little brighter, `#ff5a1f`, and on the gunmetal it
+scores 5.7, enough for words as well as a fill. Its fill and its word shade become the same colour, so the dark
+theme needs one orange where the light theme needed two. The second accent does the same with `#7498ff`.
+
+## What to remember
+
+- A contrast ratio always names two colours, from 1 to 21. Pick the ground first and near one end of the scale,
+  because it sets the ceiling for every ink, then aim body text at 7 to 15, above the floor of 4.5 and short of pure
+  black.
+- The accent, a tenth of the page, does two jobs. A fill needs 3 and a word needs 4.5, so an accent often needs a
+  deeper shade for words, and a second accent shares the same tenth and takes the same checks.
+- A dark theme trades the ground for the ink, keeps the hue of each accent, and measures every pair again. Some
+  pairs come out stronger, and one shade can do two jobs.
+
+To try each step on your own colours, open the [palette studio](/lab/palette/) in the lab. Pick any one of the three
+colours, and it suggests the other two, shows every pair with its floor and band, and paints the result over a
+sample page.
