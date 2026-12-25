@@ -1,0 +1,94 @@
+/* Officemania's page before its rooms are open: what the game is in one drawing, what a table
+   needs, and where it stands. Hairlines on the page's ground, the signal only on what is live. */
+.office-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--hf-space-8);
+  align-items: start;
+}
+
+.office-brief-art {
+  --pp-ground: var(--nt-panel);
+  --pp-rule: var(--nt-line);
+  --pp-ink-strong: var(--nt-ink);
+  --pp-signal: var(--nt-signal);
+  --pp-signal-text: var(--nt-signal-text);
+  background: var(--nt-panel);
+  border-radius: var(--hf-radius-2xl);
+}
+
+.office-brief-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-5);
+}
+
+.office-brief-label {
+  margin-bottom: var(--hf-space-2);
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-meta);
+  color: var(--nt-signal-text);
+}
+
+.office-brief-words ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  margin: 0;
+  padding-left: var(--hf-space-4);
+  color: var(--nt-ink-soft);
+  line-height: var(--nt-lh-body);
+}
+
+.office-brief-words p:not(.office-brief-label) {
+  color: var(--nt-ink-soft);
+  line-height: var(--nt-lh-body);
+}
+
+/* Every job in a line, under the brief: two columns of hairline rows. */
+.office-jobs {
+  grid-column: 1 / -1;
+}
+
+.office-jobs dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--hf-space-8);
+  margin: 0;
+}
+
+.office-jobs dl > div {
+  padding: var(--hf-space-3) 0;
+  border-top: 1px solid var(--nt-line);
+}
+
+.office-jobs dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hf-space-2);
+  color: var(--nt-ink);
+}
+
+.office-jobs dt span {
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-caption);
+  color: var(--nt-signal-text);
+}
+
+.office-jobs dd {
+  margin: var(--hf-space-1) 0 0;
+  color: var(--nt-ink-soft);
+  line-height: var(--nt-lh-body);
+}
+
+.office-brief-words strong {
+  color: var(--nt-ink);
+}
+
+@media (max-width: 760px) {
+  .office-brief,
+  .office-jobs dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

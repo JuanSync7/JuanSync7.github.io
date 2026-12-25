@@ -1,0 +1,144 @@
+{
+  "schema": "game-shelf/1",
+  "id": "officemania",
+  "title": "Officemania",
+  "version": "0.21.1",
+  "repository": "JuanSync7/officemania",
+  "players": {
+    "min": 3,
+    "max": 12
+  },
+  "lengths": [
+    {
+      "minutes": 10,
+      "quarters": 3,
+      "quarter_seconds": 170
+    },
+    {
+      "minutes": 15,
+      "quarters": 4,
+      "quarter_seconds": 195
+    },
+    {
+      "minutes": 20,
+      "quarters": 5,
+      "quarter_seconds": 210
+    },
+    {
+      "minutes": 30,
+      "quarters": 5,
+      "quarter_seconds": 330
+    }
+  ],
+  "default_minutes": 15,
+  "difficulties": [
+    "chill",
+    "normal",
+    "hard"
+  ],
+  "missed_quarters_to_fold": 2,
+  "carry_over_share": 0.5,
+  "timed_fail_cost_share": 0.5,
+  "tray_size": 3,
+  "review_seconds": 30,
+  "first_day_seconds": 75,
+  "drop_wait_seconds": 10,
+  "minigames": [
+    {
+      "kind": "approve",
+      "title": "Approve a profile change",
+      "pattern": "chore",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "biscuit_jar",
+      "title": "Catch the biscuits",
+      "pattern": "halves",
+      "presence": "together"
+    },
+    {
+      "kind": "coffee_order",
+      "title": "Take the coffee order",
+      "pattern": "knower_doer",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "coffee_run",
+      "title": "Drive to the coffee shop",
+      "pattern": "eyes_hands",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "door_code",
+      "title": "Get through the door",
+      "pattern": "carry",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "expense_claim",
+      "title": "Sign off an expense claim",
+      "pattern": "chain",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "filing",
+      "title": "File the folders",
+      "pattern": "knower_doer",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "introduce",
+      "title": "Meet a colleague",
+      "pattern": "same_answer",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "org_chart",
+      "title": "Fill in the org chart",
+      "pattern": "halves",
+      "presence": "together"
+    },
+    {
+      "kind": "polish_profile",
+      "title": "Polish your profile",
+      "pattern": "selfish",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "printer",
+      "title": "Fix the printer",
+      "pattern": "chore",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "same_answer",
+      "title": "Get to know a colleague",
+      "pattern": "same_answer",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "send_file",
+      "title": "Send a file",
+      "pattern": "message",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "start_group",
+      "title": "Start a group chat",
+      "pattern": "message",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "timesheet",
+      "title": "Fill in the timesheet",
+      "pattern": "chore",
+      "presence": "anywhere"
+    },
+    {
+      "kind": "wires",
+      "title": "Plug in the monitor",
+      "pattern": "knower_doer",
+      "presence": "anywhere"
+    }
+  ]
+}

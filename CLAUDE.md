@@ -195,6 +195,18 @@ time, and refuses (never repairs) a field it does not know, markup, or an empty 
 `playbooks:selftest` (in `npm run check`) proves each refusal. CI never reads the vault. The page's search
 filters on the words a card shows (`src/components/playbooks/match.ts`); `playbooks:search:selftest` holds it.
 
+## Games
+
+Each game on the shelf (`/games/`) is a card in `src/data/games.ts` and a page under `src/pages/games/` on
+`GameLayout`. Its rulebook teaches with drawings first (`RuleStep`, drawings on the 100 by 56 sheet from the
+parts in `figures/kit/cards/tutorialparts.ts`), then every rule in words. Officemania is made in its own
+repository, `JuanSync7/officemania`, which owns its engine, rules and numbers. The site owns its card, page and
+rulebook words (`src/data/officemania.ts`) and drawings (`figures/kit/office/`), and never types one of the
+game's numbers: they are read from `src/data/games/officemania-shelf.json`, a copy of the facts file the game
+writes (`npm run officemania:sync -- <officemania checkout>`, `--check` compares; never edit the copy).
+`officemania:check` (the copy is the one synced, and every mini-game the game lists has its line) and
+`officemania:selftest` are in `npm run check`; `npm run games:ui` measures its drawings with Meltdown's.
+
 ## Repo radar
 
 The daily repo write-ups are owned by the experience vault, not here: its `_scripts/repo_radar.py` kernel,

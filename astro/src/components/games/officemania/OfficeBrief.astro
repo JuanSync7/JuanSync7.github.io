@@ -1,0 +1,49 @@
+---
+import RuleArt from '../RuleArt.tsx';
+import { OFFICE_TUTORIAL } from '../../../figures/kit/office/tutorial';
+import { OFFICEMANIA, OFFICE_JOBS } from '../../../data/officemania';
+import './office-brief.css';
+
+/** Officemania's page while its rooms are not open: the game in one drawing, what a table needs and
+ *  where the game stands. The board takes this place once a room can be opened from the site. */
+---
+
+<div class="office-brief">
+  <div class="office-brief-art">
+    <RuleArt drawing={OFFICE_TUTORIAL.join} label="Drawing: the office screen with its code, and a phone for each player" />
+  </div>
+  <div class="office-brief-words">
+    <section>
+      <p class="office-brief-label">// what a table needs</p>
+      <ul>
+        <li>{OFFICEMANIA.notes[0]}, in one room or on a call.</li>
+        <li>One screen everyone can see: a television or a laptop.</li>
+        <li>A phone each. Nothing to install and nobody signs up.</li>
+      </ul>
+    </section>
+    <section>
+      <p class="office-brief-label">// where it stands</p>
+      <p>
+        <strong>The rooms are not open yet.</strong> The game is built and plays whole years with bots at the desks
+        (version {OFFICEMANIA.version}). It has not been played by people, and its room server is not on the internet.
+        Until it is, the rulebook is here: press How to play.
+      </p>
+    </section>
+  </div>
+  <section class="office-jobs" aria-label="The jobs">
+    <p class="office-brief-label">// the jobs, {OFFICE_JOBS.length} so far</p>
+    <dl>
+      {
+        OFFICE_JOBS.map((j) => (
+          <div>
+            <dt>
+              {j.title}
+              {j.together && <span>side by side</span>}
+            </dt>
+            <dd>{j.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</div>
