@@ -2,7 +2,7 @@
   "schema": "game-shelf/1",
   "id": "officemania",
   "title": "Officemania",
-  "version": "0.21.1",
+  "version": "0.21.2",
   "repository": "JuanSync7/officemania",
   "players": {
     "min": 3,

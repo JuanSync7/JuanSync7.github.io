@@ -1,6 +1,6 @@
 {
   "copy": "src/data/games/officemania-shelf.json",
   "from": "JuanSync7/officemania shelf/officemania.json",
-  "version": "0.21.1",
-  "sha256": "465f29a7bc2fff303b3c83f832038937992fa1d54f6f67f21d4ee153e38290e6"
+  "version": "0.21.2",
+  "sha256": "1ad7969bfef1ec02b3e1681a5b711e04e0e3cc2d7c9f8e1cec004aaa7a5a5470"
 }
