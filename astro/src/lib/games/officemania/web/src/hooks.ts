@@ -20,7 +20,7 @@ export const HOOK = {
   try_again: "try-again",
   // Carries `data-retry-seconds`: how long until the screen tries again.
   host_lost: "host-lost",
-  // The office screen.
+  // The office screen. It carries `data-phase`, the engine's name for where the year is.
   office: "office",
   // Carries `data-code`.
   office_code: "office-code",
@@ -50,10 +50,11 @@ export const HOOK = {
   again: "again",
   open_new: "open-new",
   // The CEO meter, on the office screen and on a phone. It carries `data-quarter`, `data-delivered`,
-  // `data-target` and `data-ms-left`.
+  // `data-target` and `data-ms-left`, and `data-ahead` (`true` or `false`): whether it is at or past where the
+  // office should be by now.
   meter: "meter",
   time_left: "time-left",
-  // A phone.
+  // A phone. Once it has a view it carries `data-phase`, as the office screen does.
   phone: "phone",
   // Carries `data-name`.
   phone_name: "phone-name",
@@ -65,10 +66,16 @@ export const HOOK = {
   tab_mail: "tab-mail",
   tab_chat: "tab-chat",
   tab_staff: "tab-staff",
+  // What a screen reader is told as it happens: a task landing on the desk, the year moving on. It carries
+  // `data-said` (a count that goes up each time it says something new), `data-tasks` (a JSON list of the ids of
+  // the tasks it last said) and `data-phase` (the phase it last said, with the quarter's number in a quarter:
+  // `quarter 2`, `ended`).
+  heard: "heard",
   welcome: "welcome",
   told: "told",
   waiting: "waiting",
-  // Mail.
+  // Mail. The two mailboxes are a group of tabs.
+  mail_boxes: "mail-boxes",
   mail_inbox: "mail-inbox",
   mail_sent: "mail-sent",
   mail_unread: "mail-unread",
@@ -77,7 +84,8 @@ export const HOOK = {
   mail_subject: "mail-subject",
   mail_file: "mail-file",
   mail_send: "mail-send",
-  // Chat. A group's tab carries `data-group` (its id) and `data-name`.
+  // Chat. The groups are a group of tabs. A group's tab carries `data-group` (its id) and `data-name`.
+  group_tabs: "group-tabs",
   group_tab: "group-tab",
   show_earlier: "show-earlier",
   // A line in chat. It carries `data-post` (its id), `data-by` and, when the line has one, `data-fact`: what

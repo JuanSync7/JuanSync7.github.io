@@ -5,7 +5,7 @@ import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
 import * as W from '../../../lib/games/officemania/web/src/words/phone';
 import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import NewGroup from './NewGroup';
-import { HEARD, unreadIn, type Seen } from './words';
+import { unreadIn, type Seen } from './words';
 
 interface Props {
   view: SeatView;
@@ -41,7 +41,7 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
   }, [at, unreadHere, newest, read]);
   return (
     <>
-      <div className="om-tabs om-tabs-small" role="group" aria-label={HEARD.groups}>
+      <div className="om-tabs om-tabs-small" role="group" data-om={H.group_tabs} aria-label={W.HEARD.groups}>
         {view.groups.map((x) => (
           <button
             type="button"

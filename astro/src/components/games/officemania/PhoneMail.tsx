@@ -5,7 +5,7 @@ import { strs } from '../../../lib/games/officemania/web/src/read';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
 import * as W from '../../../lib/games/officemania/web/src/words/phone';
 import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
-import { HEARD, mailOrder } from './words';
+import { mailOrder } from './words';
 
 /** The phone's mail: the inbox and what was sent, and a new mail with a file from the tray. */
 export default function PhoneMail({ view, send }: { view: SeatView; send: Phone['send'] }) {
@@ -19,7 +19,7 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
   const unread = view.inbox.filter((m) => !m.opened).length;
   return (
     <>
-      <div className="om-tabs om-tabs-small" role="group" aria-label={HEARD.mailbox}>
+      <div className="om-tabs om-tabs-small" role="group" data-om={H.mail_boxes} aria-label={W.HEARD.mailboxes}>
         <button type="button" data-om={H.mail_inbox} aria-pressed={box === 'inbox'} onClick={() => setBox('inbox')}>
           {W.inboxTab(unread)}
         </button>

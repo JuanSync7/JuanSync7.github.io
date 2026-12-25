@@ -32,6 +32,12 @@ export const notDone = (why: string): string => `Not done: ${why}.`;
 /** "Quarter 2": the quarter being played, counted from 1. */
 export const quarterNo = (n: number): string => `Quarter ${n}`;
 export const meterSoFar = (delivered: number, target: number): string => `CEO meter ${delivered} / ${target}`;
+/**
+ * The CEO meter's value for a screen reader, heard and never shown. It holds no clock: it changes when the value
+ * does, and when the office falls behind or catches up.
+ */
+export const heardMeter = (delivered: number, target: number, ahead: boolean): string =>
+  `${delivered} of ${target}, ${ahead ? "ahead of" : "behind"} where the office should be by now`;
 /** `clock` is the time already written as m:ss. */
 export const timeLeft = (clock: string): string => `${clock} left`;
 export const missedQuarters = (n: number): string => `Missed quarters: ${n}`;

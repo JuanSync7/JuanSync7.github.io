@@ -211,7 +211,7 @@ never edit, add or remove a file in it (ESLint's length rule is off for it and n
 site's, in `src/components/games/officemania/` (`OfficeGame` is the island; the office screen, the phone, each job's
 controls), drawn with the site's tokens; they show a view and send intents, and hold no rule. They type none of the game's sentences: each is
 imported from the synced words modules at the place the game's own screen uses it, and only what the game does not say
-(the foot's tags, the two-sides switch, the offices-not-open paragraph, what only a screen reader hears) is in the
+(the foot's tags, the two-sides switch, the offices-not-open paragraph) is in the
 site's `words.ts`, kept to the game's glossary (`config/glossary.json`) as the rulebook words are. The practice office runs
 with no server, and so does the table of phones (`modes.ts`: one page holds the office screen and three phones, all yours).
 Every control and region carries the game's own `data-om` hook (the synced `web/src/hooks.ts`) with the same `data-*` facts beside it as the game's screens draw, and "Say it in chat" sends the card's `fact` with the post; the site's `hooks.ts` keeps only names the game does not have (the two-sides switch).

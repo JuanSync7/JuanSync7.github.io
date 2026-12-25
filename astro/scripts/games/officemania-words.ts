@@ -57,6 +57,8 @@ export function gameWords(modules: ReadonlyMap<string, string>, terms: readonly 
   for (const [file, source] of modules)
     for (const said of typed(file, source)) {
       if (!/\p{L}/u.test(said.text)) continue;
+      // The engine's name for a phase or a kind (`first_day`), compared in a words function: code, not a sentence.
+      if (/^[a-z0-9]+(_[a-z0-9]+)+$/.test(said.text)) continue;
       if (!said.piece) whole.add(said.text);
       if (words(said.text) >= 2 && !term.has(said.text.toLowerCase())) long.add(said.text);
     }

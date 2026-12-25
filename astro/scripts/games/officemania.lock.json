@@ -1,12 +1,12 @@
 {
   "copy": "src/data/games/officemania-shelf.json",
   "from": "JuanSync7/officemania shelf/officemania.json",
-  "version": "0.25.0",
-  "sha256": "6fc36bee6b275f29fab48ba64ca3fa7bfdb8f38697e3349f644fc9715f4e192c",
+  "version": "0.26.0",
+  "sha256": "f6fa8105cd7f5018891559466052f25fcb9a4f31807d8f1c8842e46e257ed11b",
   "engine": {
     "folder": "src/lib/games/officemania",
     "from": "JuanSync7/officemania",
-    "commit": "ea4173916950f57d589c07d035c5aa53aa40bb88",
+    "commit": "8eb8499a5400d6dde4863e15d474a8bd7f9d7207",
     "files": {
       "src/engine/awards.ts": "4dc293bc34d53854300f8f8f77c7e463458339dd7334a9fddbb4367ef021cf02",
       "src/engine/config.ts": "4eef53644c27139fd96f34be83c4274e0923fe37f46400163445eb32e45181f3",
@@ -43,9 +43,9 @@
       "src/room/ws_link.ts": "607ee909ea1533d18e384270c4dd1048d1e81c665c900d3c727302bbbeb36867",
       "src/bots/seat_bot.ts": "1633fa55f87d2dd2f8027083739368a03a8d874d2017f8c6a9755e53d6502583",
       "src/bots/typed.ts": "2e331d625b1d301c06e36862b05280a5f1ceafb171df085e307a3653c9449a91",
-      "web/src/words/common.ts": "7e094e454d0cc0234614b6a7288d9fe5e3c3c845dcd28294371182d53c09d8be",
+      "web/src/words/common.ts": "54dc5e589aa22b52514afb5a8426e5de67fb7b13cef4c84a3d55ccd06ce94761",
       "web/src/words/office.ts": "fc7f6167faa3904d5b7529d7d3c8f90e2aada1946f313b9cf3978952fe69de05",
-      "web/src/words/phone.ts": "c50167e465f88e82c5efc5a7ff5d9032d39722c6530626b89eed6d67422dfadc",
+      "web/src/words/phone.ts": "ad8fccebb45a4043f9f2cb48f1d9f4c7d80dbc6845950fbfea2931f86903b882",
       "web/src/words/start.ts": "88d5b9e3c954f167145cb63db59be01056deca03c0296a04740593c9c4afd1be",
       "web/src/words/tasks.ts": "5947dbff57a13083480bf50f46990f7abf42179fde2fa11cb1601bab3f1f7651",
       "config/game.json": "15d9af9b3ebb47cd88dea10d29476964394fc18b4e4c8d5520d4da7d2fc36643",
@@ -54,7 +54,7 @@
       "web/src/sessions.ts": "4b1e58f0e6a9fb600d0ad90093c26080ab568c34eaeb1b8302cd820a096242c1",
       "web/src/lines.ts": "c1d4108d5f5a38b026275afc3635bb7d77b77a7a9598ec003e59091330956b4d",
       "web/src/read.ts": "afd4d0503f13c83944dc816e5842e58532a84911f9373f62df5d87afb740bb68",
-      "web/src/hooks.ts": "e4be9c438c88fbfdfdc7dbae09f1f2ceca4a669026211391505f93b233cdd315"
+      "web/src/hooks.ts": "f2af83cc449441b58533e5f1fc95e067198f4030d9edb99b8cbe2fe74e33f23b"
     }
   }
 }

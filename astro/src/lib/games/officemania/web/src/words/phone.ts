@@ -1,4 +1,5 @@
 /** The phone: its tabs, mail, chat, staff list and ending. Grouped as `common.ts` says. */
+import { outcome, quarterNo } from "./common.ts";
 
 export const HEAD = {
   new_mail: "New mail",
@@ -41,6 +42,27 @@ export const PART = {
   file: " (file)",
   you: " (you)",
 } as const;
+
+/** The names of the groups of tabs. Heard by a screen reader, never shown. */
+export const HEARD = {
+  phone: "Your phone",
+  mailboxes: "Mailboxes",
+  groups: "Chat groups",
+} as const;
+
+/** Heard, never shown: the tasks that have just landed on the desk, by their titles. */
+export const heardTray = (titles: string[]): string => `New on your desk: ${titles.join(", ")}.`;
+/**
+ * Heard, never shown: the year moving to its next phase. `phase` is the engine's name for it, `quarter` the
+ * quarter being played, counted from 1. It names no time: a clock is never read out.
+ */
+export function heardPhase(phase: string, quarter: number | null, lasted: boolean): string {
+  if (phase === "first_day") return "Your first day is open.";
+  if (phase === "quarter") return quarter === null ? "A quarter is open." : `${quarterNo(quarter)} is open.`;
+  if (phase === "review") return "Quarterly review.";
+  if (phase === "ended") return `${outcome(lasted)}.`;
+  return "A new year. The office opens when the host says so.";
+}
 
 export const deskTab = (tasks: number): string => `Desk (${tasks})`;
 export const mailTab = (unread: number): string => `Mail (${unread})`;

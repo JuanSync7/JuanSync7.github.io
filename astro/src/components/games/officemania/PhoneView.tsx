@@ -11,7 +11,7 @@ import PhoneEnding from './PhoneEnding';
 import PhoneMail from './PhoneMail';
 import Task from './tasks/Task';
 import { useAnnounce } from './useAnnounce';
-import { HEARD, unreadIn, type Seen } from './words';
+import { unreadIn, type Seen } from './words';
 
 type Tab = 'desk' | 'mail' | 'chat' | 'staff';
 const TABS: readonly [Tab, string][] = [
@@ -78,15 +78,15 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
       </header>
       {view.meter && <Meter meter={view.meter} strikes={view.strikes} />}
       {/* Always here, so what it comes to say is heard: a new task, the year moving on. */}
-      <p className="nt-sr" role="status">
-        {heard}
+      <p className="nt-sr" role="status" data-om={H.heard} data-said={heard.said} data-tasks={JSON.stringify(heard.tasks)} data-phase={heard.phase}>
+        {heard.line}
       </p>
       {phone.refusal && (
         <p className="om-note" role="status" data-om={H.refusal} data-why={phone.refusal}>
           {C.notDone(phone.refusal)}
         </p>
       )}
-      <nav className="om-tabs" data-om={H.tabs} aria-label={name ?? HEARD.phone}>
+      <nav className="om-tabs" data-om={H.tabs} aria-label={name ?? W.HEARD.phone}>
         {TABS.map(([t, hook]) => (
           <button type="button" key={t} data-om={hook} aria-pressed={tab === t} onClick={() => open(t)}>
             {counts[t]}

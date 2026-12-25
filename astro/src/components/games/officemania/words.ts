@@ -1,5 +1,5 @@
 import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
-import * as C from '../../../lib/games/officemania/web/src/words/common';
+import { HEARD } from '../../../lib/games/officemania/web/src/words/phone';
 
 /** The site's own words for Officemania's screens: only what the game's page does not say. Every
  *  sentence the game has is imported from its words modules (lib/games/officemania/web/src/words),
@@ -14,19 +14,13 @@ export const TAG = {
 } as const;
 
 /** The two sides of a practice office, where the page is too narrow to show both. */
-export const SIDE = { group: 'Which screen to show', office: 'Office screen', phone: 'Your phone', seat: (n: number): string => `Phone ${n}` } as const;
+export const SIDE = { group: 'Which screen to show', office: 'Office screen', phone: HEARD.phone, seat: (n: number): string => `Phone ${n}` } as const;
 
 /** Why the page offers practice only, when the site has no server for offices. */
 export const NOT_OPEN = {
   lead: 'Offices for phones are not open yet.',
   rest: 'A real office needs a server to pass messages between the office screen and the phones, and the site does not have one yet. Until it does, only the practice office works.',
 } as const;
-
-/** Names of groups of controls, said to a screen reader and never shown. */
-export const HEARD = { phone: 'Your phone', groups: 'Chat groups', mailbox: 'Mailbox' } as const;
-
-/** Said to a screen reader for the CEO meter's value, never shown. */
-export const heardMeter = (delivered: number, target: number, ahead: boolean): string => `${delivered} of ${target}, ${ahead ? 'ahead of' : 'behind'} where the office should be by now`;
 
 /** A row the game writes as "name: value", cut at its first or last colon so the page can set the two apart. */
 export function cut(text: string, last = false): [string, string] {
@@ -49,15 +43,4 @@ export function unreadIn(g: Group, seen: Seen, me: string): number {
 export function mailOrder<M extends { id: number; opened: boolean }>(mails: M[], inbox: boolean, reading: number | null = null): M[] {
   const read = (m: M): number => Number(inbox && m.opened && m.id !== reading);
   return [...mails].sort((a, b) => read(a) - read(b) || b.id - a.id);
-}
-
-/** Said to a screen reader, never shown: the tasks that have just landed on the desk. */
-export const heardTray = (titles: string[]): string => `New on your desk: ${titles.join(', ')}.`;
-
-/** Said to a screen reader, never shown: the year moving on. */
-export function heardPhase(view: SeatView): string {
-  if (view.phase === 'review') return 'Quarterly review.';
-  if (view.phase === 'ended') return `${C.outcome(view.outcome === 'lasted')}.`;
-  if (view.phase === 'quarter' && view.meter) return `${C.quarterNo(view.meter.quarter)} is open.`;
-  return '';
 }
