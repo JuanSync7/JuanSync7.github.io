@@ -1,4 +1,5 @@
 import { CONFIG, NAMES } from "./config.ts";
+import { readFact } from "./facts.ts";
 import { deal, dealIntro, dealMess, type Dealt } from "./dealer.ts";
 import { bound, GAMES, type Kind, type TaskData } from "./minigames/index.ts";
 import { pick, shuffled, type Rng } from "./rng.ts";
@@ -42,6 +43,19 @@ export interface Review {
   by_pattern: Partial<Record<Pattern, number>>;
 }
 
+/**
+ * What one line of the office news says, as data. `quarter` is counted from 1, as the line says it. `value` is
+ * what a delivery added to the CEO meter and `cost` what a task that ran out of time took off it.
+ */
+export type News =
+  | { kind: "first_day" }
+  | { kind: "met"; seats: SeatId[] }
+  | { kind: "delivered"; task: Kind; seats: SeatId[]; value: number }
+  | { kind: "out_of_time"; task: Kind; seats: SeatId[]; cost: number }
+  | { kind: "quarter"; quarter: number; met: boolean }
+  /** A line from a room stored before the news carried its facts: only its words are known. */
+  | { kind: "earlier" };
+
 export interface Game {
   phase: "lobby" | "first_day" | "quarter" | "review" | "ended";
   /** When the first day ends whether or not everyone has met, and how many introductions it began with. */
@@ -79,6 +93,8 @@ export interface Game {
   reviews: Review[];
   /** The last few things that happened, in plain words, for the office screen. */
   ticker: string[];
+  /** What each line of `ticker` says, as data: the same length and the same order. */
+  news: News[];
   next_id: number;
 }
 
@@ -129,6 +145,7 @@ export function newGame(rng: Rng): Game {
     posts: [],
     reviews: [],
     ticker: [],
+    news: [],
     next_id: 1,
   };
 }
@@ -149,9 +166,14 @@ export function trayOf(g: Game, seat: SeatId): Task[] {
   return g.tasks.filter((t) => t.seats.includes(seat));
 }
 
-function say(g: Game, line: string): void {
+/** Adds a line to the office news, with what it says as data beside it. */
+function say(g: Game, line: string, news: News): void {
   g.ticker.push(line);
-  if (g.ticker.length > CONFIG.ticker_length) g.ticker.shift();
+  g.news.push(news);
+  if (g.ticker.length > CONFIG.ticker_length) {
+    g.ticker.shift();
+    g.news.shift();
+  }
 }
 
 /** "A", "A and B", "A, B and C". */
@@ -219,7 +241,8 @@ function finish(g: Game, task: Task, rng: Rng): void {
     }
     return;
   }
-  say(g, task.kind === "introduce" ? `${names(g, task)} have met.` : `${GAMES[task.kind].title}: ${names(g, task)}, +${task.value}.`);
+  if (task.kind === "introduce") say(g, `${names(g, task)} have met.`, { kind: "met", seats: [...task.seats] });
+  else say(g, `${GAMES[task.kind].title}: ${names(g, task)}, +${task.value}.`, { kind: "delivered", task: task.kind, seats: [...task.seats], value: task.value });
 }
 
 /** Tells every open task about something that happened, and finishes the ones it completes. */
@@ -286,7 +309,7 @@ function endQuarter(g: Game): void {
   }
   g.tasks = [];
   if (!met) g.strikes += 1;
-  say(g, met ? `Quarter ${q.index + 1}: target met.` : `Quarter ${q.index + 1}: target missed. A warning from the board.`);
+  say(g, met ? `Quarter ${q.index + 1}: target met.` : `Quarter ${q.index + 1}: target missed. A warning from the board.`, { kind: "quarter", quarter: q.index + 1, met });
   const folded = !g.settings.icebreaker && g.strikes >= CONFIG.strikes_to_fold;
   const last = q.index + 1 >= quartersOf(g.settings.length).quarters;
   if (folded || last) {
@@ -309,7 +332,7 @@ function beginFirstDay(g: Game, rng: Rng): void {
     if (a && b && a !== b) place(g, dealIntro(g, a, b, rng));
   }
   g.introductions = g.tasks.length;
-  say(g, "First day. Find the colleague your phone names.");
+  say(g, "First day. Find the colleague your phone names.", { kind: "first_day" });
 }
 
 function tick(g: Game, now: number, rng: Rng): void {
@@ -340,7 +363,7 @@ function tick(g: Game, now: number, rng: Rng): void {
       closeTask(g, task);
     } else if (task.deadline !== null && now >= task.deadline) {
       q.delivered = Math.max(0, q.delivered - failCost(task.value));
-      say(g, `${GAMES[task.kind].title}: ${names(g, task)} ran out of time, -${failCost(task.value)}.`);
+      say(g, `${GAMES[task.kind].title}: ${names(g, task)} ran out of time, -${failCost(task.value)}.`, { kind: "out_of_time", task: task.kind, seats: [...task.seats], cost: failCost(task.value) });
       tell(g, task, `Out of time: ${GAMES[task.kind].title}, -${failCost(task.value)}.`, false);
       closeTask(g, task);
     }
@@ -408,7 +431,9 @@ function applyIntent(g: Game, seat: SeatId, intent: Intent, rng: Rng): string | 
       if (inGroup.length >= lim.max_posts_per_group) return "the group is full";
       // A reply hangs under a first message, never under another reply.
       if (intent.parent !== null && !inGroup.some((p) => p.id === intent.parent && p.parent === null)) return "no such message to reply to";
-      const post: Post = { id: g.next_id++, group: group.id, seat, text, parent: intent.parent, at: g.clock };
+      // A fact is kept only when it is one: this is the rules' own reading, for an intent that came past the room's parser.
+      const fact = intent.fact === undefined ? null : readFact(intent.fact);
+      const post: Post = { id: g.next_id++, group: group.id, seat, text, parent: intent.parent, at: g.clock, ...(fact ? { fact } : {}) };
       g.posts.push(post);
       notify(g, { t: "chat.posted", post, group }, rng);
       return null;

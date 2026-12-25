@@ -1,8 +1,9 @@
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
 import { clock } from '../../../lib/games/officemania/web/src/read';
 import * as W from '../../../lib/games/officemania/web/src/words/office';
-import { HOOK } from './hooks';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import Meter from './Meter';
+import NewsLine from './NewsLine';
 
 /** The year in play on the office screen: the CEO meter, the quarters so far and the office news. */
 export default function OfficeYear({ view }: { view: OfficeView }) {
@@ -14,7 +15,7 @@ export default function OfficeYear({ view }: { view: OfficeView }) {
         {view.first_day && (
           <p>
             {W.PART.first_day}
-            <strong data-om={HOOK.toMeet}>{view.first_day.open}</strong>
+            <strong>{view.first_day.open}</strong>
             {W.firstDayRest(view.first_day.of, clock(view.first_day.ms_left))}
           </p>
         )}
@@ -49,9 +50,9 @@ export default function OfficeYear({ view }: { view: OfficeView }) {
       </section>
       <section className="om-panel">
         <h3 className="om-kicker">{W.HEAD.news}</h3>
-        <ul className="om-ticker" data-om={HOOK.news} tabIndex={0} aria-label={W.HEAD.news}>
-          {[...view.ticker].reverse().map((line, i) => (
-            <li key={i}>{line}</li>
+        <ul className="om-ticker" data-om={H.news} tabIndex={0} aria-label={W.HEAD.news}>
+          {[...view.news].reverse().map((n, i) => (
+            <NewsLine key={i} news={n} />
           ))}
         </ul>
       </section>

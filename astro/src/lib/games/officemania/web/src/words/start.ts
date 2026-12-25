@@ -33,7 +33,7 @@ export const SAY = {
 } as const;
 
 export const tableAbout = (phones: number): string =>
-  `One page holds the office screen and ${phones} phones side by side, so you can try a task from both ends. Add bots in the company setup if you want more desks filled.`;
+  `One page holds the office screen and ${phones} phones, so you can try a task from both ends. Add bots in the company setup if you want more desks filled.`;
 
 /** The rules a new player needs before the first quarter, in the order they meet them. */
 export const howToPlay = (strikes_to_fold: number): string[] => [

@@ -42,6 +42,7 @@ export const introduce: MiniGame<Introduce> = {
       typed: data.typed[role] === true,
       tries: data.tries,
       say: `my staff number is ${data.numbers[role] ?? ""}.`,
+      fact: { f: "staff_no", to: other ? fullName(other) : "", number: data.numbers[role] ?? "" },
     };
   },
   hidden: (data) => [

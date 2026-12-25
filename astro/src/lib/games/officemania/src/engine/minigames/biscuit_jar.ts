@@ -65,6 +65,7 @@ export const biscuitJar: MiniGame<BiscuitJar> = {
         teach: `Pour the biscuits. ${catcher ? fullName(catcher) : "Your colleague"} holds the jar and cannot see your tin.`,
         tin: lane,
         say: `jar to lane ${lane + 1}.`,
+        fact: { f: "lane", to: catcher ? fullName(catcher) : "", lane },
         ...progress,
       };
     }

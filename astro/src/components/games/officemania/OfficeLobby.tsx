@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import { notDone } from '../../../lib/games/officemania/web/src/words/common';
 import * as W from '../../../lib/games/officemania/web/src/words/office';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import GameButton from '../GameButton';
-import { HOOK } from './hooks';
 import OfficeSettings from './OfficeSettings';
 import type { OfficeProps } from './office-props';
 import { cut } from './words';
@@ -31,7 +31,7 @@ export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) 
           {view.desks.map((d) => {
             const [desk, who] = cut(W.deskHired(d.desk, d.first, d.last, d.title));
             return (
-              <li key={d.desk} data-om={HOOK.desk} data-away={!d.connected || undefined}>
+              <li key={d.desk} data-om={H.desk} data-desk={d.desk} data-name={`${d.first} ${d.last}`} data-away={d.connected ? undefined : ''}>
                 <span className="om-desk-no">{desk}</span> {who}
               </li>
             );
@@ -40,10 +40,10 @@ export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) 
         <div className="om-row">
           <span>{W.botsAtDesks(host.bots())}</span>
           <span className="om-picks">
-            <button type="button" className="om-key" data-om={HOOK.addBot} onClick={() => setSaid(host.add_bot())}>
+            <button type="button" className="om-key" data-om={H.add_bot} onClick={() => setSaid(host.add_bot())}>
               {W.BUTTON.add_bot}
             </button>
-            <button type="button" className="om-key" data-om={HOOK.removeBot} disabled={host.bots() === 0} onClick={() => setSaid(host.remove_bot())}>
+            <button type="button" className="om-key" data-om={H.remove_bot} disabled={host.bots() === 0} onClick={() => setSaid(host.remove_bot())}>
               {W.BUTTON.remove_bot}
             </button>
           </span>
@@ -51,7 +51,7 @@ export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) 
       </section>
       <OfficeSettings view={view} host={host} said={setSaid} />
       <div className="om-open">
-        <GameButton hook={HOOK.openOffice} disabled={staff < CONFIG.players.min} onClick={() => setSaid(host.start())}>
+        <GameButton hook={H.open_office} disabled={staff < CONFIG.players.min} onClick={() => setSaid(host.start())}>
           {W.BUTTON.open}
         </GameButton>
         {staff < CONFIG.players.min && <p className="om-note">{W.officeNeeds(CONFIG.players.min)}</p>}

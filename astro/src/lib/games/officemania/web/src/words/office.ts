@@ -35,7 +35,7 @@ export const LABEL = {
 } as const;
 
 export const SAY = {
-  practice: "A practice office. Your phone is on the right.",
+  practice: "A practice office. It is held in this page, and no other phone can join it.",
   made_up: "Everyone is given a made-up name. Talk to find out who is who.",
   none_finished: "None finished yet.",
 } as const;

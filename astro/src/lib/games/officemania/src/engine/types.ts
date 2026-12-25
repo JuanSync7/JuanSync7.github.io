@@ -1,4 +1,5 @@
 import type { Difficulty, Length, NameList } from "./config.ts";
+import type { Fact } from "./facts.ts";
 
 export const PATTERNS = [
   "knower_doer",
@@ -71,6 +72,8 @@ export interface Post {
   text: string;
   parent: number | null;
   at: number;
+  /** What the line says, as data, when a card's "say" control or a bot posted it. A typed line has none. */
+  fact?: Fact;
 }
 
 /** What a player does inside a task. */
@@ -98,7 +101,8 @@ export type Intent =
   | { t: "mail.send"; to: string; subject: string; body: string; attachment: string | null }
   | { t: "mail.open"; mail: number }
   | { t: "chat.create"; name: string; members: string[] }
-  | { t: "chat.post"; group: number; text: string; parent: number | null };
+  /** `fact` is what the line says, as data. It is kept beside the post for readers; no rule reads it. */
+  | { t: "chat.post"; group: number; text: string; parent: number | null; fact?: Fact };
 
 /** What a task is told about: its own actions, and mail and chat that might complete it. */
 export type TaskEvent =

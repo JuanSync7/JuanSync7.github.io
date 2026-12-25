@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { memoryRooms } from '../../../lib/games/officemania/src/room/memory_link';
 import { useHost } from '../../../lib/games/officemania/web/src/sessions';
 import { SAY } from '../../../lib/games/officemania/web/src/words/common';
-import { HOOK } from './hooks';
+import { OWN } from './hooks';
 import type { Mode } from './modes';
 import Office from './Office';
 import Seat from './Seat';
@@ -36,11 +36,11 @@ export default function PracticeOffice({ code, mode, onNew, onLeave }: Props) {
   return (
     <div className="om-practice" data-side={side === 0 ? 'office' : 'phone'} data-table={many || undefined}>
       <div className="om-tabs om-sides" role="group" aria-label={SIDE.group}>
-        <button type="button" data-om={HOOK.sideOffice} aria-pressed={side === 0} onClick={() => setSide(0)}>
+        <button type="button" data-om={OWN.side_office} aria-pressed={side === 0} onClick={() => setSide(0)}>
           {SIDE.office}
         </button>
         {seats.map((n) => (
-          <button type="button" key={n} data-om={HOOK.sidePhone} data-seat={n} aria-pressed={side === n} onClick={() => setSide(n)}>
+          <button type="button" key={n} data-om={OWN.side_phone} data-seat={n} aria-pressed={side === n} onClick={() => setSide(n)}>
             {many ? SIDE.seat(n) : SIDE.phone}
           </button>
         ))}

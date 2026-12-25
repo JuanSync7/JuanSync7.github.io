@@ -12,7 +12,7 @@ export interface CoffeeRun {
   crashes: number;
 }
 
-/** The route as the passenger would call it. A bot driver reads the same sentence back. */
+/** The route as the passenger would call it. The card carries the same route as a fact, for whoever reads the line. */
 export function sayRoute(route: string[]): string {
   return `Route: ${route.join(" ")}`;
 }
@@ -47,6 +47,7 @@ export const coffeeRun: MiniGame<CoffeeRun> = {
         teach: `You can see the road. Call the turns to ${driver ? fullName(driver) : "your driver"}.`,
         route: data.route,
         say: sayRoute(data.route),
+        fact: { f: "route", to: driver ? fullName(driver) : "", route: data.route },
         ...progress,
       };
     }

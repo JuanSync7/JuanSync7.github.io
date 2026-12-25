@@ -1,7 +1,7 @@
 import { CONFIG } from '../../../../lib/games/officemania/src/engine/config';
 import { clock, str } from '../../../../lib/games/officemania/web/src/read';
 import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
-import { HOOK } from '../hooks';
+import { HOOK as H } from '../../../../lib/games/officemania/web/src/hooks';
 import TaskBody from './TaskBody';
 import type { TaskProps } from './task-props';
 
@@ -11,9 +11,9 @@ export default function Task(p: TaskProps) {
   const say = str(item.view.say);
   const late = item.ms_left !== null && item.ms_left <= CONFIG.page.late_seconds * 1000;
   return (
-    <article className="om-task" data-om={HOOK.task} data-end={item.role === 0 ? 'first' : 'second'} data-with={item.with.join('|')} data-says={say ? '' : undefined} data-move={item.your_move || undefined} data-timed={item.ms_left !== null || undefined} data-late={late || undefined} data-kind={item.kind} data-task={item.id}>
+    <article className="om-task" data-om={H.task} data-kind={item.kind} data-task={item.id} data-role={item.role} data-with={item.with[0] ?? undefined} data-move={item.your_move || undefined} data-timed={item.ms_left !== null || undefined} data-late={late || undefined}>
       <header>
-        <h3>{item.title}</h3>
+        <h3 data-om={H.task_title}>{item.title}</h3>
         <span>{item.with.length ? W.withNames(item.with) : W.LABEL.alone}</span>
         {item.your_move && <span className="om-move">{W.LABEL.your_move}</span>}
         {item.ms_left !== null && <span className="om-timer">{clock(item.ms_left)}</span>}
@@ -23,7 +23,7 @@ export default function Task(p: TaskProps) {
       {item.presence === 'together' && item.with.length > 0 && <p className="om-advice">{W.sitWith(item.with)}</p>}
       <TaskBody {...p} />
       {say && (
-        <button type="button" className="om-key om-say" data-om={HOOK.say} onClick={() => p.say(W.sayTo(item.with[0] ?? '', say))}>
+        <button type="button" className="om-key om-say" data-om={H.say} data-fact={item.view.fact ? JSON.stringify(item.view.fact) : undefined} onClick={() => p.say(W.sayTo(item.with[0] ?? '', say), item.view.fact)}>
           {W.BUTTON.say}
         </button>
       )}

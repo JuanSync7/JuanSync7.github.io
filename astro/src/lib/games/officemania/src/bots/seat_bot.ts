@@ -1,8 +1,9 @@
 import { CONFIG } from "../engine/config.ts";
-import { PRINTER } from "../engine/minigames/printer.ts";
 import { between, pick, type Rng } from "../engine/rng.ts";
+import type { Fact } from "../engine/facts.ts";
 import type { Intent } from "../engine/types.ts";
 import type { SeatView } from "../engine/views.ts";
+import * as typed from "./typed.ts";
 
 /** What a bot remembers between looks at its view. Plain data, so the host can store it. */
 export interface BotMemory {
@@ -32,65 +33,80 @@ const str = (v: unknown): string | null => (typeof v === "string" ? v : null);
 const num = (v: unknown): number | null => (typeof v === "number" ? v : null);
 const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 
+type Line = SeatView["groups"][number]["posts"][number];
+
 /** Everything a named colleague has posted since a task was dealt, oldest first, in any group the bot is in. */
-function saidBy(view: SeatView, name: string, since: number): string[] {
+function saidBy(view: SeatView, name: string, since: number): Line[] {
   return view.groups
     .flatMap((g) => g.posts)
     .filter((p) => p.by === name && p.at >= since)
-    .sort((a, b) => a.at - b.at || a.id - b.id)
-    .map((p) => p.text);
-}
-
-/** The newest of a colleague's lines that is about this job. They may have said other things since. */
-function lastAbout(lines: string[], word: string): string | null {
-  return [...lines].reverse().find((l) => l.toLowerCase().includes(word.toLowerCase())) ?? null;
+    .sort((a, b) => a.at - b.at || a.id - b.id);
 }
 
 /**
- * Finds a door code in what a colleague typed: a run of exactly `digits` digits. A person says it in a
- * sentence, so this is the one place the bot reads text for a fact. It returns null when none is there.
+ * How a bot learns from a colleague's line. A line with a fact is read by its fact, and its words are never
+ * taken apart. A line with none is one a person typed by hand, and `typed.ts` reads it as a sentence.
  */
-export function codeIn(text: string, digits: number): string | null {
-  return new RegExp(`(?<!\\d)\\d{${digits}}(?!\\d)`).exec(text)?.[0] ?? null;
+const byHand = (l: Line): string | null => (l.fact === undefined ? l.text : null);
+
+/** The newest of a colleague's lines that is about this job. They may have said other things since. */
+function newest(lines: Line[], is: (l: Line) => boolean): Line | null {
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const line = lines[i];
+    if (line && is(line)) return line;
+  }
+  return null;
 }
 
-/** The answer in a colleague's post: what follows the last colon, or the whole post when it has none. */
-export function answerIn(text: string): string {
-  return text.slice(text.lastIndexOf(":") + 1).trim();
-}
-
-/** The number a colleague gave an item: the first number after the item's name. "Red folder > drawer 2" gives 2. */
-export function numberFor(text: string, item: string): number | null {
-  const at = text.toLowerCase().lastIndexOf(item.toLowerCase());
-  const found = at < 0 ? null : /\d+/.exec(text.slice(at + item.length).split(",")[0] ?? "");
-  return found ? Number(found[0]) : null;
-}
-
-const TURNS: Record<string, string> = { l: "L", left: "L", s: "S", straight: "S", r: "R", right: "R" };
-
-/** The turns a colleague called, as letters or as words. */
-export function routeIn(text: string): string[] {
-  return text.toLowerCase().split(/[^a-z]+/).flatMap((w) => TURNS[w] ?? []);
+/**
+ * The number a colleague gave a thing: the one in the newest line that names it. A plan names each thing it
+ * gives a number, and every line names whom it is said to. A newer line that only speaks to someone of that
+ * name (a colleague on the chart) gives no number, and the bot waits, as it did when it read the words.
+ * A line typed by hand names a thing by its words, and the number is the first after the name.
+ */
+function numberFor(lines: Line[], name: string): number | null {
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const line = lines[i];
+    if (!line) continue;
+    const text = byHand(line);
+    if (text !== null) {
+      if (typed.about(text, name)) return typed.numberFor(text, name);
+      continue;
+    }
+    const fact = line.fact;
+    if (!fact) continue;
+    const n = fact.f === "plan" ? fact.plan[fact.items.indexOf(name)] : undefined;
+    if (n) return n;
+    if (fact.to === name) return null;
+  }
+  return null;
 }
 
 /** What the bot says aloud when a task is dealt: in a room it would say it, here it posts it to everyone. */
-function opening(item: Item, mem: BotMemory, rng: Rng): { text: string; answer?: string } | null {
+function opening(item: Item, mem: BotMemory, rng: Rng): { text: string; fact?: Fact; answer?: string } | null {
   const partner = item.with[0];
   const v = item.view;
   if (!partner) return null;
   if (item.kind === "door_code") {
     const code = str(v.code);
-    return { text: code ? `${partner}, the ${str(v.room)} code is ${code}.` : `${partner}, what is the ${str(v.room)} code?` };
+    const room = str(v.room) ?? "";
+    return code ? { text: `${partner}, the ${room} code is ${code}.`, fact: v.fact } : { text: `${partner}, what is the ${room} code?`, fact: { f: "want_code", to: partner, room } };
   }
   if (item.kind === "same_answer") {
-    if (item.role === 0) return { text: `${partner}, tell me about ${str(v.topic)}.` };
+    const topic = str(v.topic) ?? "";
+    if (item.role === 0) return { text: `${partner}, tell me about ${topic}.`, fact: { f: "ask", to: partner, topic } };
     const answer = mem.answers[item.id] ?? pick(rng, CONFIG.bots.answers);
-    return { text: `${partner}, about ${str(v.topic)}: ${answer}`, answer };
+    return { text: `${partner}, about ${topic}: ${answer}`, fact: { f: "answer", to: partner, topic, text: answer }, answer };
   }
   // The one with the plan or the view reads it out. The jar's lane is called as it moves, not here.
   const say = str(v.say);
-  if (say && (item.role === 0 || item.kind === "introduce") && item.kind !== "biscuit_jar") return { text: `${partner}, ${say}` };
+  if (say && (item.role === 0 || item.kind === "introduce") && item.kind !== "biscuit_jar") return { text: `${partner}, ${say}`, fact: v.fact };
   return null;
+}
+
+/** A line for the group everyone is in, with what it says as data beside it. */
+function post(group: number, text: string, fact: Fact | undefined): Intent {
+  return { t: "chat.post", group, text, parent: null, ...(fact ? { fact } : {}) };
 }
 
 /** The next intent that moves one task on, from what this seat alone can see. Null when it must wait. */
@@ -116,9 +132,13 @@ function intentFor(item: Item, view: SeatView, mem: BotMemory): Intent | null {
     case "door_code": {
       if (item.role === 0) return null;
       const digits = num(v.digits) ?? 0;
-      // The colleague may hold other codes too: only a line about this room counts.
-      const about = `the ${str(v.room) ?? ""} code`;
-      const heard = saidBy(view, partner, item.opened_at).filter((t) => t.includes(about)).flatMap((t) => codeIn(t, digits) ?? []);
+      // The colleague may hold other codes too: only a code for this room, of this keypad's length, counts.
+      const room = str(v.room) ?? "";
+      const heard = saidBy(view, partner, item.opened_at).flatMap((l) => {
+        const text = byHand(l);
+        if (text !== null) return typed.doorCodeIn(text, room, digits) ?? [];
+        return l.fact?.f === "code" && l.fact.room === room && l.fact.code.length === digits ? [l.fact.code] : [];
+      });
       const code = heard[heard.length - 1];
       return code === undefined || mem.tried[item.id] === code ? null : act({ a: "keypad", code });
     }
@@ -129,10 +149,20 @@ function intentFor(item: Item, view: SeatView, mem: BotMemory): Intent | null {
         return mine === undefined ? null : act({ a: "answer", text: mine });
       }
       // After a mismatch the one it is about is right: take what they typed.
-      const typed = list(v.mismatch)[1];
+      const given = list(v.mismatch)[1];
       const heard = saidBy(view, partner, item.opened_at);
-      const said = lastAbout(heard, str(v.topic) ?? "") ?? heard[heard.length - 1];
-      const text = str(typed) ?? (said === undefined ? null : answerIn(said));
+      const topic = str(v.topic) ?? "";
+      // The colleague's newest line on this topic, or their newest line when none is on it.
+      const said =
+        newest(heard, (l) => {
+          const text = byHand(l);
+          return text !== null ? typed.about(text, topic) : (l.fact?.f === "answer" || l.fact?.f === "ask") && l.fact.topic === topic;
+        }) ?? heard[heard.length - 1];
+      // A line that gives an answer as a fact gives that, and any other line with a fact is typed as it stands
+      // (so, to this bot, a colleague's question on the topic is an answer). A line a person typed by hand is
+      // their answer: what follows its last colon, or all of it.
+      const by_hand = said === undefined ? null : byHand(said);
+      const text = str(given) ?? (said === undefined ? null : by_hand !== null ? typed.answerIn(by_hand) : said.fact?.f === "answer" ? said.fact.text : said.text);
       return text ? act({ a: "answer", text }) : null;
     }
     case "start_group": {
@@ -156,20 +186,23 @@ function intentFor(item: Item, view: SeatView, mem: BotMemory): Intent | null {
     }
     case "introduce": {
       if (v.typed === true) return null;
-      const told = lastAbout(saidBy(view, partner, item.opened_at), "staff number");
-      const code = told === null ? null : codeIn(told, num(v.digits) ?? 0);
+      const digits = num(v.digits) ?? 0;
+      const told = newest(saidBy(view, partner, item.opened_at), (l) => ((text) => (text !== null ? typed.aboutStaffNumber(text) : l.fact?.f === "staff_no"))(byHand(l)));
+      const by_hand = told === null ? null : byHand(told);
+      const code = told === null ? null : by_hand !== null ? typed.codeIn(by_hand, digits) : told.fact?.f === "staff_no" && told.fact.number.length === digits ? told.fact.number : null;
       return code === null || mem.tried[item.id] === code ? null : act({ a: "keypad", code });
     }
     case "printer": {
-      const key = Object.keys(PRINTER).find((k) => PRINTER[k] === str(v.message));
-      return key === undefined ? null : act({ a: "press", key });
+      // The card names what the printer's screen shows by the control that clears it.
+      const key = str(v.state);
+      return key === null ? null : act({ a: "press", key });
     }
     case "coffee_order":
     case "filing":
     case "org_chart":
     case "wires": {
       if (item.role === 0) return null;
-      const heard = saidBy(view, partner, item.opened_at).join(", ");
+      const heard = saidBy(view, partner, item.opened_at);
       const items = list(v.items).flatMap((i) => str(i) ?? []);
       if (v.tray === true) {
         if (!items.some((i) => numberFor(heard, i) !== null)) return null;
@@ -185,13 +218,17 @@ function intentFor(item: Item, view: SeatView, mem: BotMemory): Intent | null {
     }
     case "biscuit_jar": {
       if (item.role === 0) return mem.called[item.id] === num(v.tin) ? act({ a: "pour" }) : null;
-      const lane = numberFor(lastAbout(saidBy(view, partner, item.opened_at), "lane") ?? "", "lane");
-      return lane === null || lane - 1 === num(v.jar) ? null : act({ a: "jar", lane: lane - 1 });
+      const called = newest(saidBy(view, partner, item.opened_at), (l) => ((text) => (text !== null ? typed.aboutLane(text) : l.fact?.f === "lane"))(byHand(l)));
+      const by_hand = called === null ? null : byHand(called);
+      const lane = called === null ? null : by_hand !== null ? typed.laneIn(by_hand) : called.fact?.f === "lane" ? called.fact.lane : null;
+      return lane === null || lane === num(v.jar) ? null : act({ a: "jar", lane });
     }
     case "coffee_run": {
       if (item.role === 0) return null;
-      const called = lastAbout(saidBy(view, partner, item.opened_at), "route");
-      const move = called === null ? undefined : routeIn(called.replace(/^.*route/i, ""))[num(v.at) ?? 0];
+      const called = newest(saidBy(view, partner, item.opened_at), (l) => ((text) => (text !== null ? typed.aboutRoute(text) : l.fact?.f === "route"))(byHand(l)));
+      const by_hand = called === null ? null : byHand(called);
+      const route = called === null ? [] : by_hand !== null ? typed.routeAfter(by_hand) : called.fact?.f === "route" ? called.fact.route : [];
+      const move = route[num(v.at) ?? 0];
       return move === undefined ? null : act({ a: "drive", move });
     }
     case "polish_profile": {
@@ -228,7 +265,7 @@ export function botStep(view: SeatView, before: BotMemory, rng: Rng, slow = 1): 
     mem.said.push(item.id);
     const say = opening(item, mem, rng);
     if (say?.answer !== undefined) mem.answers[item.id] = say.answer;
-    if (say && everyone) intents.push({ t: "chat.post", group: everyone.id, text: say.text, parent: null });
+    if (say && everyone) intents.push(post(everyone.id, say.text, say.fact));
     if (item.kind === "polish_profile" && rng() > CONFIG.bots.selfish_rate) mem.declined.push(item.id);
   }
 
@@ -239,7 +276,7 @@ export function botStep(view: SeatView, before: BotMemory, rng: Rng, slow = 1): 
     if (item.role === 0 && tin !== null && mem.called[item.id] !== tin && everyone) {
       // The tin moved: call the new lane, then give the colleague time to move the jar before pouring.
       mem.called[item.id] = tin;
-      intents.push({ t: "chat.post", group: everyone.id, text: `${item.with[0] ?? ""}, ${str(item.view.say) ?? ""}`, parent: null });
+      intents.push(post(everyone.id, `${item.with[0] ?? ""}, ${str(item.view.say) ?? ""}`, item.view.fact));
       mem.busy_until = view.clock + between(rng, lo, hi) * 1000;
     }
     // The one holding the jar moves it as soon as a lane is called.

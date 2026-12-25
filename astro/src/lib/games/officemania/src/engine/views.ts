@@ -1,6 +1,6 @@
 import { awards } from "./awards.ts";
 import { CONFIG } from "./config.ts";
-import { employeeOfTheYear, peopleOf, person, trayOf, type Game } from "./game.ts";
+import { employeeOfTheYear, peopleOf, person, trayOf, type Game, type News } from "./game.ts";
 import { bound, GAMES, KINDS } from "./minigames/index.ts";
 import type { Person, SeatId } from "./types.ts";
 
@@ -11,6 +11,13 @@ function reviewLeft(g: Game): number | null {
 
 function staffCard(p: Person) {
   return { first: p.first, last: p.last, title: p.title, desk: p.desk, address: p.address };
+}
+
+/** One line of the office news as the office screen may carry it: the people by name. */
+function newsOf(g: Game, n: News) {
+  if (!("seats" in n)) return n;
+  const { seats, ...rest } = n;
+  return { ...rest, names: seats.flatMap((s) => ((p) => (p ? [`${p.first} ${p.last}`] : []))(person(g, s))) };
 }
 
 function meter(g: Game) {
@@ -85,7 +92,7 @@ export function seatView(g: Game, seat: SeatId) {
       id: x.id,
       name: x.name,
       members: x.members.map(nameOf),
-      posts: g.posts.filter((p) => p.group === x.id).map((p) => ({ id: p.id, by: nameOf(p.seat), text: p.text, parent: p.parent, at: p.at })),
+      posts: g.posts.filter((p) => p.group === x.id).map((p) => ({ id: p.id, by: nameOf(p.seat), text: p.text, parent: p.parent, at: p.at, ...(p.fact ? { fact: p.fact } : {}) })),
     })),
     reviews: g.reviews,
     /** How long the pause between quarters still has to run. */
@@ -105,6 +112,8 @@ export function officeView(g: Game) {
     meter: meter(g),
     strikes: g.strikes,
     ticker: g.ticker,
+    /** The same lines with what each says as data. A line names its people by their made-up names, never by seat. */
+    news: g.news.map((n, i) => ({ line: g.ticker[i] ?? "", ...newsOf(g, n) })),
     reviews: g.reviews,
     /** How long the pause between quarters still has to run. */
     review_ms_left: reviewLeft(g),

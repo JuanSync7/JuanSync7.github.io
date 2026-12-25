@@ -53,9 +53,22 @@ function isRecord(x: unknown): x is Record<string, unknown> {
   return typeof x === "object" && x !== null && !Array.isArray(x);
 }
 
-/** A stored room is this session's own writing, so its outline is checked and its inside is taken as written. */
+/**
+ * A stored room is this session's own writing, so its outline is checked and its inside is taken as written.
+ * A room stored before the office news carried its facts has no `news`: `withNews` gives each of its lines one.
+ */
 function isSaved(x: unknown): x is Saved {
-  return isRecord(x) && typeof x.clock === "number" && isRecord(x.bots) && isRecord(x.game) && typeof x.game.phase === "string" && Array.isArray(x.game.people);
+  return isRecord(x) && typeof x.clock === "number" && isRecord(x.bots) && isRecord(x.game) && typeof x.game.phase === "string" && Array.isArray(x.game.people) && Array.isArray(x.game.ticker);
+}
+
+/**
+ * A stored game with a fact for each line of its office news. A room stored before the news carried facts
+ * (0.24.0 and earlier) has the lines alone, and must open as it was left: each of its lines is given the
+ * one fact that can be known of it, that it is from earlier.
+ */
+function withNews(game: Game): Game {
+  const news: unknown = game.news;
+  return Array.isArray(news) && news.length === game.ticker.length ? game : { ...game, news: game.ticker.map(() => ({ kind: "earlier" })) };
 }
 
 /**
@@ -74,7 +87,7 @@ export function openHost(o: HostOptions): HostSession {
     try {
       const saved: unknown = JSON.parse(raw);
       if (isSaved(saved)) {
-        game = saved.game;
+        game = withNews(saved.game);
         origin = o.now() - saved.clock;
         bots = saved.bots;
         // Nobody is on the line yet after a reload. Each phone is marked back as it says hello. A bot

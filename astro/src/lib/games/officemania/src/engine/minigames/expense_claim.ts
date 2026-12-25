@@ -56,6 +56,8 @@ export const expenseClaim: MiniGame<ExpenseClaim> = {
     return {
       teach,
       turn,
+      /** Whose turn it is, by role. A card of a higher role has its part still to come, and one of a lower role is done. */
+      step: data.step,
       with: name(data.step),
       next: data.step + 1 < data.steps ? name(data.step + 1) : null,
       // The claim's contents are shown only to whoever holds it now.

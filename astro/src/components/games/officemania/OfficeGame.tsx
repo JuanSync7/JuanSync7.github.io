@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { BUTTON } from '../../../lib/games/officemania/web/src/words/phone';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import GameButton from '../GameButton';
 import { clearAddress, codeInAddress, keepScreen, keptScreen, putInAddress, roomsBase, type Screen } from './edge';
-import { HOOK } from './hooks';
 import HostScreen from './HostScreen';
 import JoinedPhone from './JoinedPhone';
 import { SOLO, table } from './modes';
@@ -37,7 +37,7 @@ export default function OfficeGame() {
         <JoinedPhone code={joined} base={base} onLeave={leave} />
         <div className="om-foot">
           <span className="om-tag">{TAG.joined(joined)}</span>
-          <GameButton hook={HOOK.back} variant="outline" onClick={leave}>
+          <GameButton hook={H.back} variant="outline" onClick={leave}>
             {BUTTON.back}
           </GameButton>
         </div>
@@ -54,7 +54,7 @@ export default function OfficeGame() {
       {screen === 'host' && base ? <HostScreen base={base} /> : <Practice key={screen} mode={screen === 'table' ? table() : SOLO} onLeave={leave} />}
       <div className="om-foot">
         <span className="om-tag">{TAG[screen]}</span>
-        <GameButton hook={HOOK.back} variant="outline" onClick={leave}>
+        <GameButton hook={H.back} variant="outline" onClick={leave}>
           {BUTTON.back}
         </GameButton>
       </div>

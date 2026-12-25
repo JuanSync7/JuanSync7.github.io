@@ -1,7 +1,7 @@
 import { CONFIG } from "../config.ts";
 import { same, type MiniGame } from "./kit.ts";
 
-/** What the printer says, and the control that clears it. A bot reads the same table. */
+/** What the printer says, by the control that clears it. The card names the entry it shows as `state`. */
 export const PRINTER: Record<string, string> = {
   pull_jam: "Paper jam",
   swap_toner: "Toner empty",
@@ -50,6 +50,8 @@ export const printer: MiniGame<Printer> = {
   view: (data) => ({
     teach: "The printer has stopped. Read what it says, clear it, and print the page.",
     message: PRINTER[data.steps[data.at] ?? "print"] ?? "",
+    /** Which entry of `PRINTER` the screen shows: the message as data, for a reader that does not read words. */
+    state: data.steps[data.at] ?? "print",
     controls: CONFIG.window.press_keys.map((key) => ({ key, label: LABELS[key] ?? key })),
     tries: data.tries,
   }),

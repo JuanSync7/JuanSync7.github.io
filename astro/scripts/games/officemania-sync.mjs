@@ -29,7 +29,7 @@ const ENGINE = 'src/lib/games/officemania';
 const LOCK = 'scripts/games/officemania.lock.json';
 /** What is copied: whole folders of source, and single files. Paths are the game's own, kept under ENGINE. */
 const FOLDERS = ['src/engine', 'src/room', 'src/bots', 'web/src/words'];
-const FILES = ['config/game.json', 'config/names.json', 'config/glossary.json', 'web/src/sessions.ts', 'web/src/lines.ts', 'web/src/read.ts'];
+const FILES = ['config/game.json', 'config/names.json', 'config/glossary.json', 'web/src/sessions.ts', 'web/src/lines.ts', 'web/src/read.ts', 'web/src/hooks.ts'];
 const NAME = /^[A-Za-z0-9._-]+$/;
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const fail = (why) => {

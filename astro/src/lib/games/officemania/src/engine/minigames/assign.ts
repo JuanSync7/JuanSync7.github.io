@@ -39,7 +39,7 @@ interface Spec<K extends string> {
   doer: (knower: string) => string;
 }
 
-/** The plan as a person would read it out. A bot reads the same sentence back. */
+/** The plan as a person would read it out. The card carries the same plan as a fact, for whoever reads the line. */
 export function sayPlan(label: string, join: string, items: string[], plan: number[]): string {
   return `${label}: ${items.flatMap((item, i) => (plan[i] ? `${item}${join}${plan[i]}` : [])).join(", ")}`;
 }
@@ -90,6 +90,7 @@ function assign<K extends string>(spec: Spec<K>): MiniGame<Assign<K>> {
           plan: data.plan,
           slots: data.slots,
           say: say(data),
+          fact: { f: "plan", to: doer ? fullName(doer) : "", items: data.items, plan: data.plan },
           placed: data.got.filter((g) => g !== null).length,
         };
       }

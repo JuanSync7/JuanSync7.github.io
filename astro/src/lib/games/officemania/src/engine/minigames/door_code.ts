@@ -42,6 +42,7 @@ export const doorCode: MiniGame<DoorCode> = {
         room: data.room,
         code: data.code,
         say: `the ${data.room} code is ${data.code}.`,
+        fact: { f: "code", to: doer ? fullName(doer) : "", room: data.room, code: data.code },
       };
     }
     return {

@@ -3,6 +3,7 @@ import { CONFIG, DIFFICULTIES, LENGTHS, NAME_LISTS } from '../../../lib/games/of
 import { PATTERNS } from '../../../lib/games/officemania/src/engine/types';
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
 import type { HostSession } from '../../../lib/games/officemania/src/room/host_session';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import * as W from '../../../lib/games/officemania/web/src/words/office';
 import Choice from './Choice';
 
@@ -23,12 +24,13 @@ export default function OfficeSettings({ view, host, said }: Props) {
     <section className="om-panel">
       <h3 className="om-kicker">{W.HEAD.settings}</h3>
       <div className="om-settings">
-        <Choice label={W.LABEL.minutes} value={s.length} options={LENGTHS} set={(v) => set({ length: v })} />
-        <Choice label={W.LABEL.difficulty} value={s.difficulty} options={DIFFICULTIES} set={(v) => set({ difficulty: v })} />
-        <Choice label={W.LABEL.where} value={s.place} options={W.PLACES} set={(v) => set({ place: v })} />
-        <Choice label={W.LABEL.names} value={s.names} options={NAME_LISTS} set={(v) => set({ names: v })} />
+        <Choice label={W.LABEL.minutes} setting="length" value={s.length} options={LENGTHS} set={(v) => set({ length: v })} />
+        <Choice label={W.LABEL.difficulty} setting="difficulty" value={s.difficulty} options={DIFFICULTIES} set={(v) => set({ difficulty: v })} />
+        <Choice label={W.LABEL.where} setting="place" value={s.place} options={W.PLACES} set={(v) => set({ place: v })} />
+        <Choice label={W.LABEL.names} setting="names" value={s.names} options={NAME_LISTS} set={(v) => set({ names: v })} />
         <Choice
           label={W.LABEL.bots_work}
+          setting="pace"
           value={pace}
           options={Object.keys(CONFIG.bots.pace)}
           set={(v) => {
@@ -39,13 +41,13 @@ export default function OfficeSettings({ view, host, said }: Props) {
       </div>
       <div className="om-checks">
         <label>
-          <input type="checkbox" checked={s.selfish} onChange={(e) => set({ selfish: e.target.checked })} /> {W.LABEL.selfish}
+          <input data-om={H.selfish} type="checkbox" checked={s.selfish} onChange={(e) => set({ selfish: e.target.checked })} /> {W.LABEL.selfish}
         </label>
         <label>
-          <input type="checkbox" checked={s.first_day} onChange={(e) => set({ first_day: e.target.checked })} /> {W.LABEL.first_day}
+          <input data-om={H.first_day} type="checkbox" checked={s.first_day} onChange={(e) => set({ first_day: e.target.checked })} /> {W.LABEL.first_day}
         </label>
         <label>
-          <input type="checkbox" checked={s.icebreaker} onChange={(e) => set({ icebreaker: e.target.checked })} /> {W.LABEL.icebreaker}
+          <input data-om={H.icebreaker} type="checkbox" checked={s.icebreaker} onChange={(e) => set({ icebreaker: e.target.checked })} /> {W.LABEL.icebreaker}
         </label>
       </div>
       <fieldset className="om-set">
@@ -53,7 +55,7 @@ export default function OfficeSettings({ view, host, said }: Props) {
         <div className="om-checks">
           {PATTERNS.filter((p) => p !== 'selfish').map((p) => (
             <label key={p}>
-              <input type="checkbox" checked={s.patterns.includes(p)} onChange={(e) => set({ patterns: e.target.checked ? [...s.patterns, p] : s.patterns.filter((x) => x !== p) })} />{' '}
+              <input data-om={H.kind} data-pattern={p} type="checkbox" checked={s.patterns.includes(p)} onChange={(e) => set({ patterns: e.target.checked ? [...s.patterns, p] : s.patterns.filter((x) => x !== p) })} />{' '}
               {W.KIND[p]}
             </label>
           ))}
@@ -65,7 +67,7 @@ export default function OfficeSettings({ view, host, said }: Props) {
           {s.topics.map((t) => (
             <li key={t}>
               <span>{t}</span>
-              <button type="button" className="om-link" disabled={s.topics.length === 1} onClick={() => set({ topics: s.topics.filter((x) => x !== t) })}>
+              <button type="button" className="om-link" data-om={H.topic_remove} data-topic={t} disabled={s.topics.length === 1} onClick={() => set({ topics: s.topics.filter((x) => x !== t) })}>
                 {W.BUTTON.remove}
               </button>
             </li>
@@ -79,8 +81,8 @@ export default function OfficeSettings({ view, host, said }: Props) {
             setTopic('');
           }}
         >
-          <input className="om-input" aria-label={W.LABEL.new_topic} placeholder={W.LABEL.topic_example} value={topic} maxLength={CONFIG.icebreaker.topic_length} onChange={(e) => setTopic(e.target.value)} />
-          <button type="submit" className="om-key" disabled={s.topics.length >= CONFIG.icebreaker.max_topics}>
+          <input className="om-input" data-om={H.topic_new} aria-label={W.LABEL.new_topic} placeholder={W.LABEL.topic_example} value={topic} maxLength={CONFIG.icebreaker.topic_length} onChange={(e) => setTopic(e.target.value)} />
+          <button type="submit" className="om-key" data-om={H.topic_add} disabled={s.topics.length >= CONFIG.icebreaker.max_topics}>
             {W.BUTTON.add}
           </button>
         </form>

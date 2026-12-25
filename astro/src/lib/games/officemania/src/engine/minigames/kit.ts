@@ -1,4 +1,5 @@
 import { pick, type Rng } from "../rng.ts";
+import type { Fact } from "../facts.ts";
 import type { Intent, Pattern, Person, Presence, Surface, TaskEvent, Tier } from "../types.ts";
 
 export interface CreateCtx {
@@ -31,8 +32,11 @@ export interface Step {
   intent: Intent;
 }
 
-/** What one role is shown. Plain data, sent to that seat only. `teach` is the task's one-line lesson. */
-export type RoleView = { teach: string } & Record<string, unknown>;
+/**
+ * What one role is shown. Plain data, sent to that seat only. `teach` is the task's one-line lesson. `fact` is
+ * what the role's `say` line says, as data: it is on the card of the one who may say it and on no other.
+ */
+export type RoleView = { teach: string; fact?: Fact } & Record<string, unknown>;
 
 /**
  * One mini-game. Everything the dealer, the scorer and the checks need is here, so a new mini-game is

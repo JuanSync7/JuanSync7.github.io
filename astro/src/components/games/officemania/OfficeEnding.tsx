@@ -1,9 +1,9 @@
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
 import * as C from '../../../lib/games/officemania/web/src/words/common';
 import * as W from '../../../lib/games/officemania/web/src/words/office';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import GameButton from '../GameButton';
 import Counted from './Counted';
-import { HOOK } from './hooks';
 
 interface Props {
   view: OfficeView;
@@ -14,8 +14,8 @@ interface Props {
 /** The year's end on the office screen: how the company did, the credit, the awards and the work finished. */
 export default function OfficeEnding({ view, onNew, onAgain }: Props) {
   return (
-    <section className="om-panel om-ending">
-      <h3 className="om-outcome" data-om={HOOK.outcome}>{C.outcome(view.outcome === 'lasted')}</h3>
+    <section className="om-panel om-ending" data-om={H.ending} data-outcome={view.outcome ?? undefined}>
+      <h3 className="om-outcome">{C.outcome(view.outcome === 'lasted')}</h3>
       {view.award && (
         <p>
           {W.PART.employee}
@@ -34,7 +34,7 @@ export default function OfficeEnding({ view, onNew, onAgain }: Props) {
           <h4 className="om-kicker">{W.HEAD.awards}</h4>
           <ul className="om-awards">
             {view.awards.map((a) => (
-              <li key={a.title}>
+              <li key={a.title} data-om={H.award}>
                 <strong>{a.title}</strong>: {W.awardNames(a.names)} <span className="om-about">({a.why})</span>
               </li>
             ))}
@@ -48,10 +48,10 @@ export default function OfficeEnding({ view, onNew, onAgain }: Props) {
         ))}
       </ul>
       <div className="om-actions">
-        <GameButton hook={HOOK.anotherYear} onClick={onAgain}>
+        <GameButton hook={H.again} onClick={onAgain}>
           {W.BUTTON.again}
         </GameButton>
-        <GameButton hook={HOOK.openNew} variant="outline" onClick={onNew}>
+        <GameButton hook={H.open_new} variant="outline" onClick={onNew}>
           {C.BUTTON.open_new}
         </GameButton>
       </div>

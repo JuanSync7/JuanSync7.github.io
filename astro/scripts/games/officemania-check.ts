@@ -5,11 +5,15 @@
 // none is missing and none was added here. Words are held too (officemania-words.ts): no screen
 // types a sentence the game has in its words modules, the site's own words keep to its glossary, and
 // the scripts that play the page find every control by its hook: none holds a label of the game.
+// Hooks and facts are held as well (officemania-facts.ts): the site's own hook table holds no name the
+// game's table has, no screen types a hook's name, every hook of the game is drawn by a screen here,
+// and the play-through reads a fact from the data beside a hook, never out of the page's words.
 //   npx tsx scripts/games/officemania-check.ts             check the site
 //   npx tsx scripts/games/officemania-check.ts --selftest  plant each breakage and prove it is caught
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { JOB_KINDS } from '../../src/data/officemania';
+import { factReads, hookClashes, hookTable, hookUse, type Allowed } from './officemania-facts';
 import { gameWords, glossaryTerms, labelled, labels, offGlossary, retyped } from './officemania-words';
 
 const here = (p: string): string => new URL(`../../${p}`, import.meta.url).pathname;
@@ -124,6 +128,29 @@ export function playerProblems(game: ReadonlyMap<string, string>, players: Reado
   return labelled(players, names);
 }
 
+const GAME_HOOKS = 'web/src/hooks.ts';
+const SITE_HOOKS = `${SCREENS}/hooks.ts`;
+
+/** Everything wrong with the hooks: a name held twice, a name typed into a screen, a hook of the game drawn nowhere. */
+export function hookProblems(game: ReadonlyMap<string, string>, screens: ReadonlyMap<string, string>): string[] {
+  const table = hookTable(GAME_HOOKS, game.get(GAME_HOOKS) ?? '');
+  if (table.size === 0) return [`${ENGINE}/${GAME_HOOKS} holds no hook: run officemania:sync`];
+  return [...hookClashes(table, hookTable(SITE_HOOKS, screens.get(SITE_HOOKS) ?? ''), SITE_HOOKS), ...hookUse(table, screens)];
+}
+
+/** The scripts that play by what the page says, held to reading it as data. access.mjs and keys.mjs read
+ *  words only to name what they report, and hooks.mjs reads the two hook tables, so they are not here. */
+const FACT_READERS = ['scripts/games/officemania-page.mjs', 'scripts/games/ui/office-table.mjs'];
+/** The reads of words those scripts keep, each with its reason and how often it stands. */
+const ALLOWED: Allowed[] = [
+  { file: 'scripts/games/officemania-page.mjs', what: 'textContent', times: 2, why: 'one writes a planted style sheet into the page (--plant); the other names an element wider than the screen in the report, by its first 30 characters' },
+];
+
+/** Everything wrong with how the play-through learns a fact. */
+export function factProblems(players: ReadonlyMap<string, string>): string[] {
+  return factReads(new Map([...players].filter(([path]) => FACT_READERS.includes(path))), ALLOWED);
+}
+
 const text = readFileSync(here(COPY), 'utf8');
 const lock: unknown = JSON.parse(readFileSync(here(LOCK), 'utf8'));
 const engine = engineFiles();
@@ -205,16 +232,45 @@ if (process.argv.includes('--selftest')) {
     if (!ok) missed++;
     console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
   }
-  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players)];
+  const TABLE = 'scripts/games/ui/office-table.mjs';
+  const hookCases: [string, Map<string, string>, Map<string, string>, string][] = [
+    ['a name of the game\'s hook table held again in the site\'s', engine, with_(screens, SITE_HOOKS, (t) => t.replace("side_office: 'side-office',", "side_office: 'side-office',\n  openOffice: 'open-office',")), 'holds "open-office", which the game\'s hook table already names (open_office)'],
+    ['a key of the game\'s hook table given another value in the site\'s', engine, with_(screens, SITE_HOOKS, (t) => t.replace("side_office: 'side-office',", "side_office: 'side-office',\n  office: 'office-screen',")), 'names a hook office, a name the game\'s hook table holds (as "office")'],
+    ['a hook\'s name typed into a screen', engine, with_(screens, `${SCREENS}/OfficeLobby.tsx`, (t) => t.replace('hook={H.open_office}', 'hook="open-office"')), 'types the hook "open-office"'],
+    ['a hook of the game no screen of the site draws', engine, with_(screens, `${SCREENS}/NewsLine.tsx`, (t) => t.replace('data-om={H.news_line}', '')), 'no screen of the site draws the game\'s hook "news-line" (news_line)'],
+    ['a copy of the game with no hook table', new Map([...engine].filter(([path]) => path !== GAME_HOOKS)), screens, 'holds no hook'],
+  ];
+  for (const [name, game, shown, want] of hookCases) {
+    const found = hookProblems(game, shown);
+    const ok = found.some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
+  }
+  const factCases: [string, Map<string, string>, string][] = [
+    ['a door code cut out of a chat line with a pattern', with_(players, PAGE, (t) => `${t}\nexport const code = async (post) => /\\d{3,}/.exec(await post.innerText())?.[0];\n`), 'writes the regular expression /\\d{3,}/'],
+    ['the printer\'s fault read off its screen', with_(players, PAGE, (t) => `${t}\nexport const says = async (card) => (await card.locator(om('printer-screen')).innerText()).trim();\n`), 'reads the page\'s words with innerText'],
+    ['a staff number read from the words of a card', with_(players, TABLE, (t) => `${t}\nexport const number = (card, own) => card.evaluate((e, sel) => e.querySelector(sel)?.textContent ?? '', own);\n`), 'reads the page\'s words with textContent'],
+    ['the newest line of the office news compared as words', with_(players, TABLE, (t) => `${t}\nexport const newest = (office) => office.locator(om('news-line')).allTextContents();\n`), 'reads the page\'s words with allTextContents'],
+    ['a chat group found by the words on its tab', with_(players, PAGE, (t) => `${t}\nexport const group = (name) => phone.locator(om('group-tab'), { hasText: name });\n`), 'reads the page\'s words with hasText'],
+    ['a fact read from a label', with_(players, PAGE, (t) => `${t}\nexport const label = (b) => b.getAttribute('aria-label');\n`), 'reads an attribute that is not a data- attribute written out'],
+    ['a pattern made from a string', with_(players, TABLE, (t) => `${t}\nexport const amount = (teach) => new RegExp('Claim (\\\\d+)').exec(teach);\n`), 'makes a regular expression'],
+  ];
+  for (const [name, scripts, want] of factCases) {
+    const found = factProblems(scripts);
+    const ok = found.some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
+  }
+  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players)];
   if (clean.length) console.log(`MISSED: the site as it stands should pass, but: ${clean.join('; ')}`);
   if (missed || clean.length) {
     console.error('officemania:selftest: exit 1: a breakage was not caught');
     process.exit(1);
   }
-  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length + playerCases.length} breakages caught, and the site as it stands passes`);
+  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length + playerCases.length + hookCases.length + factCases.length} breakages caught, and the site as it stands passes`);
 } else {
-  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players)];
+  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players)];
   for (const p of found) console.error(`officemania: ${p}`);
   if (found.length) process.exit(1);
-  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, the site's own words keep to its glossary, and the ${players.size} scripts that play the page hold no label of the game`);
+  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, the site's own words keep to its glossary, the ${players.size} scripts that play the page hold no label of the game, the site's hook table holds no name of the game's, every hook of the game is drawn by a screen, and the play-through reads every fact as data`);
 }

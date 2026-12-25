@@ -6,7 +6,7 @@
 //               (its test/words.test.ts): a banned word is matched whole, in any case, with its plural.
 //   labelled    a script that plays the page holds the words of one of the game's controls, headings
 //               or field names (a BUTTON, HEAD or LABEL constant of the words modules) instead of
-//               finding the thing by its hook (`data-om`, components/games/officemania/hooks.ts).
+//               finding the thing by its hook (`data-om`, named in the game's web/src/hooks.ts).
 // What they do not catch is said beside each.
 import ts from 'typescript';
 
@@ -171,7 +171,7 @@ export function labelled(scripts: ReadonlyMap<string, string>, names: ReadonlyMa
     visit(tree);
     for (const { text, line } of found) {
       const hit = names.has(text) ? text : long.find((n) => text.includes(n));
-      if (hit !== undefined) out.push(`${file}:${line} holds "${hit}", the game's ${names.get(hit) ?? ''}: find it by its hook instead (data-om, named in components/games/officemania/hooks.ts)`);
+      if (hit !== undefined) out.push(`${file}:${line} holds "${hit}", the game's ${names.get(hit) ?? ''}: find it by its hook instead (data-om, named in the game's web/src/hooks.ts)`);
     }
   }
   return out;

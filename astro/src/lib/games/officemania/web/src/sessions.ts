@@ -4,7 +4,7 @@ import type { Intent } from "../../src/engine/types.ts";
 import type { OfficeView, SeatView } from "../../src/engine/views.ts";
 import { openGuest, type GuestSession, type GuestStatus } from "../../src/room/guest_session.ts";
 import { openHost, type HostSession } from "../../src/room/host_session.ts";
-import { FAILURE_WORDS, retryIn, retryWait, type HostLink, type Link, type LinkFailure } from "../../src/room/link.ts";
+import { FAILURE_WORDS, retryWait, type HostLink, type Link, type LinkFailure } from "../../src/room/link.ts";
 import { CONFIG } from "../../src/engine/config.ts";
 import { wait } from "./lines.ts";
 import * as W from "./words/start.ts";
@@ -15,8 +15,8 @@ const isFailure = (x: unknown): x is LinkFailure => typeof x === "string" && x i
 export function useHost(code: string, open: () => HostLink | Promise<HostLink>, ready?: (host: HostSession) => void) {
   const [view, setView] = useState<OfficeView | null>(null);
   const [error, setError] = useState<string | null>(null);
-  /** Set while the office screen has lost its line and is about to try again. */
-  const [lost, setLost] = useState<string | null>(null);
+  /** Set while the office screen has lost its line and is about to try again: the seconds it waits first. */
+  const [lost, setLost] = useState<number | null>(null);
   /** Each new try opens the office afresh from what it saved, as a reload would. */
   const [attempt, setAttempt] = useState(0);
   const fails = useRef(0);
@@ -30,7 +30,7 @@ export function useHost(code: string, open: () => HostLink | Promise<HostLink>, 
       const seconds = retryWait(fails.current);
       if (gone || seconds === undefined) return false;
       fails.current += 1;
-      setLost(retryIn(seconds));
+      setLost(seconds);
       again = setTimeout(() => setAttempt((n) => n + 1), seconds * 1000);
       return true;
     };

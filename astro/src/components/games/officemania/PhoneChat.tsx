@@ -3,7 +3,7 @@ import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
 import * as W from '../../../lib/games/officemania/web/src/words/phone';
-import { HOOK } from './hooks';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import NewGroup from './NewGroup';
 import { HEARD, unreadIn, type Seen } from './words';
 
@@ -46,7 +46,9 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
           <button
             type="button"
             key={x.id}
-            data-om={HOOK.chatGroup}
+            data-om={H.group_tab}
+            data-group={x.id}
+            data-name={x.name}
             aria-pressed={x.id === g?.id}
             onClick={() => {
               setGroup(x.id);
@@ -62,15 +64,15 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
         <>
           <p className="om-about">{W.inGroup(g.members)}</p>
           {earlier > 0 && (
-            <button type="button" className="om-link" onClick={() => setAll(true)}>
+            <button type="button" className="om-link" data-om={H.show_earlier} onClick={() => setAll(true)}>
               {W.showEarlier(earlier)}
             </button>
           )}
           <ul className="om-posts">
             {shown.map((p) => (
-              <li key={p.id} data-om={HOOK.chatLine} data-by={p.by} data-for-me={(forMe(p.text) && p.by !== me) || undefined}>
-                <strong>{p.by}</strong> {p.text}{' '}
-                <button type="button" className="om-link" data-om={HOOK.chatReply} onClick={() => setReply(p.id)}>
+              <li key={p.id} data-om={H.post} data-post={p.id} data-by={p.by} data-fact={p.fact ? JSON.stringify(p.fact) : undefined} data-for-me={(forMe(p.text) && p.by !== me) || undefined}>
+                <strong data-om={H.post_by}>{p.by}</strong> {p.text}{' '}
+                <button type="button" className="om-link" data-om={H.post_reply} onClick={() => setReply(p.id)}>
                   {W.BUTTON.reply}
                 </button>
                 <ul>
@@ -94,8 +96,8 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
               setReply(null);
             }}
           >
-            <input className="om-input" data-om={HOOK.chatMessage} aria-label={W.LABEL.message} placeholder={reply === null ? W.LABEL.message : W.LABEL.reply_under} value={text} maxLength={CONFIG.chat.text_length} onChange={(e) => setText(e.target.value)} />
-            <button type="submit" className="om-key" data-om={HOOK.chatPost}>
+            <input className="om-input" data-om={H.chat_message} aria-label={W.LABEL.message} placeholder={reply === null ? W.LABEL.message : W.LABEL.reply_under} value={text} maxLength={CONFIG.chat.text_length} onChange={(e) => setText(e.target.value)} />
+            <button type="submit" className="om-key" data-om={H.chat_send}>
               {reply === null ? W.BUTTON.post : W.BUTTON.reply}
             </button>
           </form>

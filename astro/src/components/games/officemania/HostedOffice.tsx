@@ -1,4 +1,5 @@
-import { FAILURE_WORDS } from '../../../lib/games/officemania/src/room/link';
+import { FAILURE_WORDS, retryIn } from '../../../lib/games/officemania/src/room/link';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import { hostOver, keptKey } from '../../../lib/games/officemania/web/src/lines';
 import { useHost } from '../../../lib/games/officemania/web/src/sessions';
 import * as C from '../../../lib/games/officemania/web/src/words/common';
@@ -23,18 +24,20 @@ export default function HostedOffice({ code, base, onNew }: Props) {
       <div className="om-panel om-stopped" role="status">
         <p className="om-note">{error}</p>
         <div className="om-actions">
-          <GameButton onClick={() => window.location.reload()}>{error === FAILURE_WORDS.replaced ? W.BUTTON.take_back : W.BUTTON.try_again}</GameButton>
-          <GameButton variant="outline" onClick={onNew}>
+          <GameButton hook={error === FAILURE_WORDS.replaced ? H.take_back : H.try_again} onClick={() => window.location.reload()}>
+            {error === FAILURE_WORDS.replaced ? W.BUTTON.take_back : W.BUTTON.try_again}
+          </GameButton>
+          <GameButton hook={H.open_new} variant="outline" onClick={onNew}>
             {C.BUTTON.open_new}
           </GameButton>
         </div>
       </div>
     );
   // The office and its staff are kept on this screen, so a lost line costs the room a pause and nothing else.
-  if (lost)
+  if (lost !== null)
     return (
-      <p className="om-note" role="status">
-        {W.hostLost(lost)}
+      <p className="om-note" role="status" data-om={H.host_lost} data-retry-seconds={lost}>
+        {W.hostLost(retryIn(lost))}
       </p>
     );
   if (!view || !host.current) return <p role="status">{C.SAY.opening}</p>;

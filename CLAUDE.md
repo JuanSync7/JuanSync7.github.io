@@ -205,8 +205,8 @@ rulebook words (`src/data/officemania.ts`) and drawings (`figures/kit/office/`),
 game's numbers: they are read from `src/data/games/officemania-shelf.json`, a copy of the facts file the game
 writes (`npm run officemania:sync -- <officemania checkout>`, `--check` compares; never edit the copy).
 The same sync copies the game itself, unchanged, into `src/lib/games/officemania/` (its `src/engine`, `src/room`,
-`src/bots`, its config and glossary, the three files of its page that hold no screen: `web/src/sessions.ts`, `lines.ts`,
-`read.ts`, and every word its page shows, `web/src/words/`) and records every file's hash in `scripts/games/officemania.lock.json`. That folder is the game's alone:
+`src/bots`, its config and glossary, the four files of its page that hold no screen: `web/src/sessions.ts`, `lines.ts`,
+`read.ts`, `hooks.ts`, and every word its page shows, `web/src/words/`) and records every file's hash in `scripts/games/officemania.lock.json`. That folder is the game's alone:
 never edit, add or remove a file in it (ESLint's length rule is off for it and nothing else is). The screens are the
 site's, in `src/components/games/officemania/` (`OfficeGame` is the island; the office screen, the phone, each job's
 controls), drawn with the site's tokens; they show a view and send intents, and hold no rule. They type none of the game's sentences: each is
@@ -214,8 +214,8 @@ imported from the synced words modules at the place the game's own screen uses i
 (the foot's tags, the two-sides switch, the offices-not-open paragraph, what only a screen reader hears) is in the
 site's `words.ts`, kept to the game's glossary (`config/glossary.json`) as the rulebook words are. The practice office runs
 with no server, and so does the table of phones (`modes.ts`: one page holds the office screen and three phones, all yours).
-Every control a check presses carries a `data-om` hook named in `hooks.ts`; the page's checks find controls by hook
-(`scripts/games/ui/hooks.mjs`), never by the words on them, and `officemania:check` fails a label typed into one. An office for phones needs the game's room server: its address is read from
+Every control and region carries the game's own `data-om` hook (the synced `web/src/hooks.ts`) with the same `data-*` facts beside it as the game's screens draw, and "Say it in chat" sends the card's `fact` with the post; the site's `hooks.ts` keeps only names the game does not have (the two-sides switch).
+The play-through finds controls by hook and reads every fact as data (`scripts/games/ui/hooks.mjs`), never out of a sentence: `officemania:check` fails a label typed into it, a regular expression or a read of the page's words in it, a site hook the game's table also holds, and a game hook no screen draws (`scripts/games/officemania-facts.ts` says what each misses). An office for phones needs the game's room server: its address is read from
 `PUBLIC_OFFICEMANIA_ROOMS` (`edge.ts`), and without it the page offers practice only and says offices for phones are not open.
 `officemania:check` (every copy is the one synced, none added or missing, every mini-game the game lists has its
 line, no screen types a sentence the words modules hold, and no string of `words.ts` or the rulebook holds a word the
@@ -224,7 +224,7 @@ glossary bans: `scripts/games/officemania-words.ts` says what each misses) and `
 fails on a console error or anything wider than the screen. On every screen it stops at it also reads both themes
 (`scripts/games/ui/access.mjs`: each text against its ground at WCAG 2.2 AA, everything pressed at `--nt-hit`, the
 order of the headings, words on a meter) and walks the door, the lobby and a quarter with Tab alone
-(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip|mute` proves each (`mute`: the table, a phone whose answers are lost). A colour pair the game adds goes in its group
+(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip|mute|bare` proves each (`mute`: the table, a phone whose answers are lost; `bare`: chat lines with no fact). A colour pair the game adds goes in its group
 of `src/data/contrast-pairs.ts`. An office for phones (`.om-screen`) is set for a television: sizes there come from
 the type tokens, in `officemania.css`.
 

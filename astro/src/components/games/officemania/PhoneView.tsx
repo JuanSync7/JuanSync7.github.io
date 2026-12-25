@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
+import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import { clock } from '../../../lib/games/officemania/web/src/read';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
 import * as C from '../../../lib/games/officemania/web/src/words/common';
 import * as W from '../../../lib/games/officemania/web/src/words/phone';
 import GameButton from '../GameButton';
-import { HOOK } from './hooks';
 import Meter from './Meter';
 import PhoneChat from './PhoneChat';
 import PhoneEnding from './PhoneEnding';
@@ -15,10 +15,10 @@ import { HEARD, unreadIn, type Seen } from './words';
 
 type Tab = 'desk' | 'mail' | 'chat' | 'staff';
 const TABS: readonly [Tab, string][] = [
-  ['desk', HOOK.tabDesk],
-  ['mail', HOOK.tabMail],
-  ['chat', HOOK.tabChat],
-  ['staff', HOOK.tabStaff],
+  ['desk', H.tab_desk],
+  ['mail', H.tab_mail],
+  ['chat', H.tab_chat],
+  ['staff', H.tab_staff],
 ];
 
 interface Props {
@@ -41,14 +41,16 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
   // A phone that cannot get in is told why and given the way back, where it can type another code.
   if (status.s === 'ended')
     return (
-      <div className="om-phone" data-om={HOOK.phone} data-seat={seat}>
+      <div className="om-phone" data-om={H.phone} data-seat={seat}>
         <p className="om-note">{status.why}</p>
-        <GameButton onClick={onLeave}>{W.BUTTON.back}</GameButton>
+        <GameButton hook={H.back} onClick={onLeave}>
+          {W.BUTTON.back}
+        </GameButton>
       </div>
     );
   if (!view)
     return (
-      <div className="om-phone" data-om={HOOK.phone} data-seat={seat}>
+      <div className="om-phone" data-om={H.phone} data-seat={seat}>
         <p role="status">{status.s === 'waiting' ? status.why : W.SAY.joining}</p>
       </div>
     );
@@ -65,10 +67,12 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
     setTab(next);
   };
   return (
-    <div className="om-phone" data-om={HOOK.phone} data-seat={seat}>
+    <div className="om-phone" data-om={H.phone} data-seat={seat}>
       <header className="om-phone-head">
         {name && <span className="om-tag">{name}</span>}
-        <h2 data-om={HOOK.phoneName}>{me}</h2>
+        <h2 data-om={H.phone_name} data-name={me}>
+          {me}
+        </h2>
         <span>{C.titleAtDesk(view.me.title, view.me.desk)}</span>
         <span>{view.me.address}</span>
       </header>
@@ -78,11 +82,11 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
         {heard}
       </p>
       {phone.refusal && (
-        <p className="om-note" role="status">
+        <p className="om-note" role="status" data-om={H.refusal} data-why={phone.refusal}>
           {C.notDone(phone.refusal)}
         </p>
       )}
-      <nav className="om-tabs" aria-label={name ?? HEARD.phone}>
+      <nav className="om-tabs" data-om={H.tabs} aria-label={name ?? HEARD.phone}>
         {TABS.map(([t, hook]) => (
           <button type="button" key={t} data-om={hook} aria-pressed={tab === t} onClick={() => open(t)}>
             {counts[t]}
@@ -91,7 +95,7 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
       </nav>
       {tab === 'desk' && (
         <>
-          {view.phase === 'lobby' && <p>{W.welcome(view.company)}</p>}
+          {view.phase === 'lobby' && <p data-om={H.welcome}>{W.welcome(view.company)}</p>}
           {view.phase === 'first_day' && view.tray.length === 0 && <p>{W.SAY.met}</p>}
           {view.phase === 'review' && <p>{W.review(view.review_ms_left === null ? null : clock(view.review_ms_left))}</p>}
           {view.phase === 'ended' && <PhoneEnding view={view} />}
@@ -103,8 +107,8 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
               now={view.clock}
               act={(action) => send({ t: 'act', task: item.id, action })}
               go={open}
-              say={(text) => {
-                if (everyone) send({ t: 'chat.post', group: everyone.id, text, parent: null });
+              say={(text, fact) => {
+                if (everyone) send({ t: 'chat.post', group: everyone.id, text, parent: null, ...(fact ? { fact } : {}) });
               }}
             />
           ))}
@@ -128,13 +132,13 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
       )}
       {/* Last in the phone and stuck to the bottom of the window, so it moves nothing when it comes and goes. */}
       {view.told && (
-        <p className={view.told.good ? 'om-memo om-told' : 'om-note om-told'} role="status">
+        <p className={view.told.good ? 'om-memo om-told' : 'om-note om-told'} role="status" data-om={H.told}>
           {view.told.line}
         </p>
       )}
       {/* A lost line is said where the thumb is, on every tab, for as long as it lasts. */}
       {status.s === 'waiting' && (
-        <p className="om-note om-told" role="status">
+        <p className="om-note om-told" role="status" data-om={H.waiting}>
           {status.why}
         </p>
       )}

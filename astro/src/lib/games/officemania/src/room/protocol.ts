@@ -1,4 +1,5 @@
 import { CONFIG } from "../engine/config.ts";
+import { readFact } from "../engine/facts.ts";
 import type { Action, Intent } from "../engine/types.ts";
 import { isKey } from "./code.ts";
 
@@ -99,7 +100,10 @@ export function parseIntent(raw: unknown): Intent | null {
     case "chat.post": {
       const parent = raw.parent;
       if (!count(raw.group) || !text(raw.text, chat.text_length) || (parent !== null && !count(parent))) return null;
-      return { t: "chat.post", group: raw.group, text: raw.text, parent };
+      // A fact that does not fit drops the whole message, as any other field does. With none, the post has none.
+      const fact = raw.fact === undefined ? undefined : readFact(raw.fact);
+      if (fact === null) return null;
+      return { t: "chat.post", group: raw.group, text: raw.text, parent, ...(fact ? { fact } : {}) };
     }
     default:
       return null;
