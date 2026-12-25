@@ -1,4 +1,5 @@
 import { clock, list, num, nums, str, strs, type Fields } from '../../../../lib/games/officemania/web/src/read';
+import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
 import GameButton from '../../GameButton';
 import Numbers from './Numbers';
 import PlacingBody from './PlacingBody';
@@ -7,68 +8,70 @@ import Typed from './Typed';
 import WindowBody from './WindowBody';
 import { field, type TaskProps } from './task-props';
 
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-
-/** A job's own controls, by its kind and by which end of it this phone holds. It shows the task's view and sends actions; it holds no rule. */
+/** A task's own controls, by its kind and by which end of it this phone holds. It shows the task's view and sends actions; it holds no rule. */
 export default function TaskBody(p: TaskProps) {
   const { item, now, act, go } = p;
   const v: Fields = item.view;
   const lead = item.role === 0;
   const main = (word: string, on: () => void) => <GameButton onClick={on}>{word}</GameButton>;
-  const tries = (words: (n: number) => string) => (num(v.tries) ? <p className="om-note">{words(num(v.tries) ?? 0)}</p> : null);
+  const tries = (words: (n: number | null) => string) => (num(v.tries) ? <p className="om-note">{words(num(v.tries))}</p> : null);
   switch (item.kind) {
     case 'timesheet': {
       const hours = nums(v.hours);
-      const labels = hours.map((_h, i) => `${hours.length > DAYS.length ? `Project ${Math.floor(i / DAYS.length) + 1} ` : ''}${DAYS[i % DAYS.length]}`);
+      const days = W.DAYS;
+      const labels = hours.map((_h, i) => W.dayLabel(hours.length > days.length ? Math.floor(i / days.length) + 1 : null, days[i % days.length] ?? ''));
       return (
         <>
-          <p className="om-memo">Your notes: {labels.map((l, i) => `${l} ${hours[i]}`).join(', ')}</p>
-          {list(v.wrong).length ? <p className="om-note">{list(v.wrong).length} of the days did not match your notes.</p> : null}
-          <Numbers labels={labels} most={24} start={hours.map(() => 0)} word="Submit timesheet" done={(n) => act({ a: 'timesheet', hours: n })} />
+          <p className="om-memo">{W.yourNotes(labels, hours)}</p>
+          {list(v.wrong).length ? <p className="om-note">{W.daysWrong(list(v.wrong).length)}</p> : null}
+          <Numbers labels={labels} most={24} start={hours.map(() => 0)} word={W.BUTTON.submit_timesheet} done={(n) => act({ a: 'timesheet', hours: n })} />
         </>
       );
     }
     case 'approve':
-      return main('Approve', () => act({ a: 'approve' }));
+      return main(W.BUTTON.approve, () => act({ a: 'approve' }));
     case 'send_file':
-      if (lead) return v.sent === true ? <p>Sent. Waiting for it to be opened.</p> : main('Write the mail', () => go('mail'));
-      return num(v.arrived) === null ? <p>Nothing has arrived yet.</p> : main('It is in your inbox', () => go('mail'));
+      if (lead) return v.sent === true ? <p>{W.SAY.sent}</p> : main(W.BUTTON.write_mail, () => go('mail'));
+      return num(v.arrived) === null ? <p>{W.SAY.nothing_arrived}</p> : main(W.BUTTON.in_inbox, () => go('mail'));
     case 'introduce':
-      if (v.typed === true) return <p>Typed. Waiting for your colleague to type yours.</p>;
+      if (v.typed === true) return <p>{W.SAY.typed_yours}</p>;
       return (
         <>
           <p className="om-memo">
-            Your staff number: <strong>{str(v.yours)}</strong>
+            {W.PART.staff_number}
+            <strong>{str(v.yours)}</strong>
           </p>
-          {tries((n) => `Not their number. Tries so far: ${n}.`)}
-          <Typed word="Enter their number" digits={num(v.digits) ?? 4} done={(code) => act({ a: 'keypad', code })} />
+          {tries(W.notTheirNumber)}
+          <Typed word={W.LABEL.their_number} digits={num(v.digits) ?? 4} done={(code) => act({ a: 'keypad', code })} />
         </>
       );
     case 'door_code':
       if (lead)
         return (
           <p className="om-memo">
-            {str(v.room)} code: <strong>{str(v.code)}</strong>
+            {str(v.room)}
+            {W.PART.code}
+            <strong>{str(v.code)}</strong>
           </p>
         );
       return (
         <>
-          {tries((n) => `Not the code. Tries so far: ${n}.`)}
-          <Typed word="Enter code" digits={num(v.digits) ?? 4} done={(code) => act({ a: 'keypad', code })} />
+          {tries(W.notTheCode)}
+          <Typed word={W.LABEL.code} digits={num(v.digits) ?? 4} done={(code) => act({ a: 'keypad', code })} />
         </>
       );
     case 'same_answer':
-      if (v.typed === true) return <p>Typed. Waiting for your colleague.</p>;
+      if (v.typed === true) return <p>{W.SAY.typed}</p>;
       return (
         <>
-          {list(v.mismatch).length ? <p className="om-note">Your answers were different: {strs(v.mismatch).join(' and ')}. Agree and type again.</p> : null}
-          <Typed word="Answer" done={(text) => act({ a: 'answer', text })} />
+          {list(v.mismatch).length ? <p className="om-note">{W.answersDiffered(strs(v.mismatch))}</p> : null}
+          <Typed word={W.LABEL.answer} done={(text) => act({ a: 'answer', text })} />
         </>
       );
     case 'start_group':
-      if (lead && v.started !== true) return main('Start the group in chat', () => go('chat'));
-      if (lead) return <p>Waiting for a reply from {strs(v.waiting).join(' and ')}. Post a first message if you have not.</p>;
-      return v.replied === true ? <p>Replied.</p> : main('Reply in chat', () => go('chat', num(v.group)));
+      if (lead && v.started !== true) return main(W.BUTTON.start_group, () => go('chat'));
+      if (lead) return <p>{W.waitingReply(strs(v.waiting))}</p>;
+      return v.replied === true ? <p>{W.SAY.replied}</p> : main(W.BUTTON.reply_in_chat, () => go('chat', num(v.group)));
     case 'expense_claim': {
       if (v.turn !== true) return null;
       const receipts = nums(v.receipts);
@@ -77,12 +80,12 @@ export default function TaskBody(p: TaskProps) {
           <div className="om-picks">
             {receipts.map((r, i) => (
               <button type="button" className="om-key" key={i} onClick={() => act({ a: 'claim', receipt: i })}>
-                Receipt {r}
+                {W.receipt(r)}
               </button>
             ))}
           </div>
         );
-      return main(v.next === null ? 'Pay' : 'Sign', () => act({ a: 'sign' }));
+      return main(v.next === null ? W.BUTTON.pay : W.BUTTON.sign, () => act({ a: 'sign' }));
     }
     case 'polish_profile': {
       const wait = (num(v.ready_at) ?? 0) - now;
@@ -93,7 +96,7 @@ export default function TaskBody(p: TaskProps) {
         <>
           <p>
             {name}
-            {wait > 0 ? ` (ready in ${clock(wait)})` : ''}
+            {wait > 0 ? W.readyIn(clock(wait)) : ''}
           </p>
           <div className="om-picks">
             {Array.from({ length: num(v.choices) ?? 0 }, (_x, i) => (
@@ -109,7 +112,7 @@ export default function TaskBody(p: TaskProps) {
       return (
         <>
           <PrinterBox message={str(v.message) ?? ''} />
-          {tries((n) => `That did nothing. Tries so far: ${n}.`)}
+          {tries(W.didNothing)}
           <div className="om-picks">
             {list(v.controls).map((c) => {
               const key = str(field(c, 'key'));

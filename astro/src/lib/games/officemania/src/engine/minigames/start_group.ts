@@ -19,7 +19,8 @@ export const startGroup: MiniGame<StartGroup> = {
   pattern: "message",
   presence: "anywhere",
   surface: "chat",
-  people: (tier, staff) => Math.min(staff, tier === 3 ? 4 : 3),
+  // A group is at least two people: with nobody else on the line it cannot be dealt.
+  people: (tier, staff) => (staff < 2 ? 0 : Math.min(staff, tier === 3 ? 4 : 3)),
   seconds: (_tier, people) => 15 * people,
   create: ({ people, taken_names, rng }) => ({
     data: {

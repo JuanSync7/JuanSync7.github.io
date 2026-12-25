@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
+import * as W from '../../../lib/games/officemania/web/src/words/phone';
 
 /** Starts a chat group: a name, and the colleagues in it. */
 export default function NewGroup({ view, send }: { view: SeatView; send: Phone['send'] }) {
@@ -17,8 +18,8 @@ export default function NewGroup({ view, send }: { view: SeatView; send: Phone['
         setMembers([]);
       }}
     >
-      <h3 className="om-kicker">// new group</h3>
-      <input className="om-input" aria-label="Group name" placeholder="Group name" value={name} maxLength={CONFIG.chat.name_length} onChange={(e) => setName(e.target.value)} />
+      <h3 className="om-kicker">{W.HEAD.new_group}</h3>
+      <input className="om-input" aria-label={W.LABEL.group_name} placeholder={W.LABEL.group_name} value={name} maxLength={CONFIG.chat.name_length} onChange={(e) => setName(e.target.value)} />
       <div className="om-checks">
         {view.staff
           .filter((s) => s.address !== view.me.address)
@@ -29,7 +30,7 @@ export default function NewGroup({ view, send }: { view: SeatView; send: Phone['
           ))}
       </div>
       <button type="submit" className="om-key" disabled={!name.trim()}>
-        Start group
+        {W.BUTTON.start_group}
       </button>
     </form>
   );

@@ -1,14 +1,14 @@
 import { useState } from 'react';
+import { BUTTON } from '../../../lib/games/officemania/web/src/words/phone';
 import GameButton from '../GameButton';
 import { clearAddress, codeInAddress, keepScreen, keptScreen, putInAddress, roomsBase, type Screen } from './edge';
 import HostScreen from './HostScreen';
 import JoinedPhone from './JoinedPhone';
 import Practice from './Practice';
 import Start from './Start';
+import { TAG } from './words';
 import './officemania.css';
 import './officemania-phone.css';
-
-const TAGS: Record<Exclude<Screen, 'start'>, string> = { practice: 'practice office', host: 'this screen is the office' };
 
 /** Officemania on the site: the door, then a practice office, an office for phones, or a phone joined
  *  by its code. The game's own rules and room run underneath, unchanged (lib/games/officemania). */
@@ -34,9 +34,9 @@ export default function OfficeGame() {
       <div className="om-game">
         <JoinedPhone code={joined} base={base} onLeave={leave} />
         <div className="om-foot">
-          <span className="om-tag">office {joined}</span>
+          <span className="om-tag">{TAG.joined(joined)}</span>
           <GameButton variant="outline" onClick={leave}>
-            Back to the start
+            {BUTTON.back}
           </GameButton>
         </div>
       </div>
@@ -50,9 +50,9 @@ export default function OfficeGame() {
     <div className="om-game">
       {screen === 'host' && base ? <HostScreen base={base} /> : <Practice onLeave={leave} />}
       <div className="om-foot">
-        <span className="om-tag">{TAGS[screen]}</span>
+        <span className="om-tag">{TAG[screen]}</span>
         <GameButton variant="outline" onClick={leave}>
-          Back to the start
+          {BUTTON.back}
         </GameButton>
       </div>
     </div>

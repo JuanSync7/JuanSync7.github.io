@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
+import { notDone } from '../../../lib/games/officemania/web/src/words/common';
+import * as W from '../../../lib/games/officemania/web/src/words/office';
 import GameButton from '../GameButton';
 import OfficeSettings from './OfficeSettings';
 import type { OfficeProps } from './office-props';
+import { cut } from './words';
 
 /** Company setup: who is at which desk, the bots, the settings, and the button that opens the office. */
 export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) {
@@ -11,30 +14,36 @@ export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) 
   return (
     <>
       <section className="om-panel">
-        <h3 className="om-kicker">// company setup</h3>
+        <h3 className="om-kicker">{W.HEAD.setup}</h3>
         {joinUrl ? (
           <p className="om-join">
-            Join from a phone at <strong>{joinUrl}</strong> with this code: <strong className="om-code">{code}</strong>
+            {W.PART.join_at}
+            <strong>{joinUrl}</strong>
+            {W.PART.join_code}
+            <strong className="om-code">{code}</strong>
           </p>
         ) : (
-          <p>A practice office. Your phone is beside this screen.</p>
+          <p>{W.SAY.practice}</p>
         )}
-        <p className="om-about">Everyone is given a made-up name. Talk to find out who is who.</p>
+        <p className="om-about">{W.SAY.made_up}</p>
         <ul className="om-desks">
-          {view.desks.map((d) => (
-            <li key={d.desk} data-away={!d.connected || undefined}>
-              <span className="om-desk-no">Desk {d.desk}</span> {d.first} {d.last}, {d.title}
-            </li>
-          ))}
+          {view.desks.map((d) => {
+            const [desk, who] = cut(W.deskHired(d.desk, d.first, d.last, d.title));
+            return (
+              <li key={d.desk} data-away={!d.connected || undefined}>
+                <span className="om-desk-no">{desk}</span> {who}
+              </li>
+            );
+          })}
         </ul>
         <div className="om-row">
-          <span>Bots at desks: {host.bots()}</span>
+          <span>{W.botsAtDesks(host.bots())}</span>
           <span className="om-picks">
             <button type="button" className="om-key" onClick={() => setSaid(host.add_bot())}>
-              Add a bot
+              {W.BUTTON.add_bot}
             </button>
             <button type="button" className="om-key" disabled={host.bots() === 0} onClick={() => setSaid(host.remove_bot())}>
-              Send one home
+              {W.BUTTON.remove_bot}
             </button>
           </span>
         </div>
@@ -42,12 +51,12 @@ export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) 
       <OfficeSettings view={view} host={host} said={setSaid} />
       <div className="om-open">
         <GameButton disabled={staff < CONFIG.players.min} onClick={() => setSaid(host.start())}>
-          Open the office
+          {W.BUTTON.open}
         </GameButton>
-        {staff < CONFIG.players.min && <p className="om-note">An office needs {CONFIG.players.min} people. Add a bot.</p>}
+        {staff < CONFIG.players.min && <p className="om-note">{W.officeNeeds(CONFIG.players.min)}</p>}
         {said && (
           <p className="om-note" role="status">
-            Not done: {said}.
+            {notDone(said)}
           </p>
         )}
       </div>

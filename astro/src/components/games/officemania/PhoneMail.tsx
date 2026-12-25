@@ -3,7 +3,8 @@ import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
 import { strs } from '../../../lib/games/officemania/web/src/read';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
-import { mailOrder } from './words';
+import * as W from '../../../lib/games/officemania/web/src/words/phone';
+import { HEARD, mailOrder } from './words';
 
 /** The phone's mail: the inbox and what was sent, and a new mail with a file from the tray. */
 export default function PhoneMail({ view, send }: { view: SeatView; send: Phone['send'] }) {
@@ -17,12 +18,12 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
   const unread = view.inbox.filter((m) => !m.opened).length;
   return (
     <>
-      <div className="om-tabs om-tabs-small" role="group" aria-label="Mailbox">
+      <div className="om-tabs om-tabs-small" role="group" aria-label={HEARD.mailbox}>
         <button type="button" aria-pressed={box === 'inbox'} onClick={() => setBox('inbox')}>
-          Inbox{unread > 0 ? ` (${unread} unread)` : ''}
+          {W.inboxTab(unread)}
         </button>
         <button type="button" aria-pressed={box === 'sent'} onClick={() => setBox('sent')}>
-          Sent
+          {W.BUTTON.sent}
         </button>
       </div>
       <ul className="om-mails">
@@ -36,30 +37,30 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
               }}
             >
               <strong>{box === 'inbox' ? m.from : m.to}</strong> {m.subject}
-              {m.attachment ? <span className="om-about"> (file)</span> : null}
+              {m.attachment ? <span className="om-about">{W.PART.file}</span> : null}
             </button>
             {open === m.id && (
               <p>
                 {m.body}
-                {m.attachment ? ` [attached: ${m.attachment}]` : ''}
+                {m.attachment ? W.attached(m.attachment) : ''}
               </p>
             )}
           </li>
         ))}
-        {mails.length === 0 && <li className="om-about">Nothing here.</li>}
+        {mails.length === 0 && <li className="om-about">{W.SAY.nothing_here}</li>}
       </ul>
       <form
         className="om-panel om-compose"
         onSubmit={(e) => {
           e.preventDefault();
-          if (to) send({ t: 'mail.send', to, subject: subject || file || 'Hello', body: '', attachment: file || null });
+          if (to) send({ t: 'mail.send', to, subject: subject || file || W.LABEL.hello, body: '', attachment: file || null });
           setSubject('');
           setFile('');
         }}
       >
-        <h3 className="om-kicker">// new mail</h3>
-        <select className="om-input" aria-label="To" value={to} onChange={(e) => setTo(e.target.value)}>
-          <option value="">To</option>
+        <h3 className="om-kicker">{W.HEAD.new_mail}</h3>
+        <select className="om-input" aria-label={W.LABEL.to} value={to} onChange={(e) => setTo(e.target.value)}>
+          <option value="">{W.LABEL.to}</option>
           {view.staff
             .filter((s) => s.address !== view.me.address)
             .map((s) => (
@@ -68,15 +69,15 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
               </option>
             ))}
         </select>
-        <input className="om-input" aria-label="Subject" placeholder="Subject" value={subject} maxLength={CONFIG.mail.subject_length} onChange={(e) => setSubject(e.target.value)} />
-        <select className="om-input" aria-label="Attachment" value={file} onChange={(e) => setFile(e.target.value)}>
-          <option value="">No attachment</option>
+        <input className="om-input" aria-label={W.LABEL.subject} placeholder={W.LABEL.subject} value={subject} maxLength={CONFIG.mail.subject_length} onChange={(e) => setSubject(e.target.value)} />
+        <select className="om-input" aria-label={W.LABEL.attachment} value={file} onChange={(e) => setFile(e.target.value)}>
+          <option value="">{W.LABEL.no_attachment}</option>
           {files.map((f) => (
             <option key={f}>{f}</option>
           ))}
         </select>
         <button type="submit" className="om-key" disabled={!to}>
-          Send
+          {W.BUTTON.send}
         </button>
       </form>
     </>

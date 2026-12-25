@@ -4,9 +4,11 @@
 //      there), into src/data/games/officemania-shelf.json. The site writes its card and rulebook
 //      around those facts (src/data/officemania.ts) and never types one of its numbers.
 //   2. The game itself, unchanged, into src/lib/games/officemania/: its rules (src/engine), its room
-//      (src/room), its bots (src/bots), its config, and the three files of its page that hold no
-//      screen (web/src/sessions.ts, lines.ts, read.ts). The site's page draws its own screens around
-//      them (src/components/games/officemania/) and holds no rule.
+//      (src/room), its bots (src/bots), its config and glossary, the three files of its page that
+//      hold no screen (web/src/sessions.ts, lines.ts, read.ts) and every word its page shows
+//      (web/src/words/, beside sessions.ts, which imports ./words/start.ts). The site's page draws
+//      its own screens around them (src/components/games/officemania/), holds no rule, and types
+//      none of the game's sentences: it imports them.
 // Every copy's hash is recorded in officemania.lock.json, so officemania:check fails when a copy was
 // edited, added or removed here. A rule or a word changes in the game, then is synced.
 //   npm run officemania:sync -- <officemania checkout>          copy, record, then run officemania:check
@@ -26,8 +28,8 @@ const COPY = 'src/data/games/officemania-shelf.json';
 const ENGINE = 'src/lib/games/officemania';
 const LOCK = 'scripts/games/officemania.lock.json';
 /** What is copied: whole folders of source, and single files. Paths are the game's own, kept under ENGINE. */
-const FOLDERS = ['src/engine', 'src/room', 'src/bots'];
-const FILES = ['config/game.json', 'config/names.json', 'web/src/sessions.ts', 'web/src/lines.ts', 'web/src/read.ts'];
+const FOLDERS = ['src/engine', 'src/room', 'src/bots', 'web/src/words'];
+const FILES = ['config/game.json', 'config/names.json', 'config/glossary.json', 'web/src/sessions.ts', 'web/src/lines.ts', 'web/src/read.ts'];
 const NAME = /^[A-Za-z0-9._-]+$/;
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const fail = (why) => {

@@ -108,7 +108,8 @@ export function parseIntent(raw: unknown): Intent | null {
 
 export function parseGuestMessage(raw: unknown): GuestMessage | null {
   if (!isRecord(raw)) return null;
-  if (raw.t === "hello") return isKey(raw.seat) ? { t: "hello", seat: raw.seat } : null;
+  // A key that is also the name of something every object has is dropped: the game keeps its records by seat.
+  if (raw.t === "hello") return isKey(raw.seat) && !(raw.seat in {}) ? { t: "hello", seat: raw.seat } : null;
   if (raw.t === "intent") {
     const intent = parseIntent(raw.intent);
     return count(raw.n) && intent ? { t: "intent", n: raw.n, intent } : null;

@@ -313,7 +313,8 @@ function beginFirstDay(g: Game, rng: Rng): void {
 }
 
 function tick(g: Game, now: number, rng: Rng): void {
-  if (now <= g.clock) return;
+  // A time that is no time (not a number, or endless) is passed over like one that runs back.
+  if (!Number.isFinite(now) || now <= g.clock) return;
   g.clock = now;
   if (g.phase === "first_day") {
     // The year starts when everyone has met, or when the first day runs out. Nobody is charged for a miss.
@@ -425,7 +426,10 @@ export function step(before: Game, ev: GameEvent, rng: Rng): Stepped {
   switch (ev.t) {
     case "join": {
       if (person(g, ev.seat)) break;
-      if (g.phase !== "lobby") refused = "the office is already open";
+      // Scores are kept by seat in plain records. A seat called after something every record already has
+      // (such as "propertyIsEnumerable") would read that instead of a number, so it is given no desk.
+      if (ev.seat in {}) refused = "no such desk";
+      else if (g.phase !== "lobby") refused = "the office is already open";
       else if (g.people.length >= CONFIG.players.max) refused = "the office is full";
       else g.people.push(hire(ev.seat, g.people, g.settings.names, g.company, rng));
       break;

@@ -1,5 +1,7 @@
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
 import { clock } from '../../../lib/games/officemania/web/src/read';
+import * as C from '../../../lib/games/officemania/web/src/words/common';
+import { heardMeter } from './words';
 
 interface Props {
   meter: NonNullable<OfficeView['meter']>;
@@ -14,16 +16,14 @@ export default function Meter({ meter, strikes, big = false }: Props) {
   return (
     <div className="om-meter" data-big={big || undefined}>
       <div className="om-meter-words">
-        <span>Quarter {meter.quarter}</span>
-        <span className="om-meter-count">
-          CEO meter {Math.round(meter.delivered)} / {Math.round(meter.target)}
-        </span>
-        <span className="om-meter-clock">{clock(meter.ms_left)} left</span>
-        <span className="om-strikes">Missed quarters: {strikes}</span>
+        <span>{C.quarterNo(meter.quarter)}</span>
+        <span className="om-meter-count">{C.meterSoFar(Math.round(meter.delivered), Math.round(meter.target))}</span>
+        <span className="om-meter-clock">{C.timeLeft(clock(meter.ms_left))}</span>
+        <span className="om-strikes">{C.missedQuarters(strikes)}</span>
       </div>
-      <div className="om-bar" role="meter" aria-valuemin={0} aria-valuemax={Math.round(meter.target)} aria-valuenow={Math.round(meter.delivered)} aria-label="CEO meter" aria-valuetext={`${Math.round(meter.delivered)} of ${Math.round(meter.target)}, ${ahead ? 'ahead of' : 'behind'} where the office should be by now`}>
+      <div className="om-bar" role="meter" aria-valuemin={0} aria-valuemax={Math.round(meter.target)} aria-valuenow={Math.round(meter.delivered)} aria-label={C.LABEL.ceo_meter} aria-valuetext={heardMeter(Math.round(meter.delivered), Math.round(meter.target), ahead)}>
         <div className="om-fill" data-pace={ahead ? 'ahead' : 'behind'} style={{ width: share(meter.delivered) }} />
-        <div className="om-pace" style={{ left: share(meter.pace) }} title="Where the office should be by now" />
+        <div className="om-pace" style={{ left: share(meter.pace) }} title={C.LABEL.pace} />
       </div>
     </div>
   );

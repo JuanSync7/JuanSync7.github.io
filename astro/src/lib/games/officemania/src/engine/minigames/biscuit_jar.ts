@@ -45,7 +45,8 @@ export const biscuitJar: MiniGame<BiscuitJar> = {
     if (ev.t !== "act") return same(data);
     const a = ev.action;
     if (ev.role === 1 && a.a === "jar") {
-      return a.lane < CONFIG.window.jar_lanes && a.lane !== data.jar ? { data: { ...data, jar: a.lane }, done: false } : same(data);
+      // A lane is one of the lanes: a whole number from 0. The parser holds a phone to that, and so does the jar.
+      return Number.isInteger(a.lane) && a.lane >= 0 && a.lane < CONFIG.window.jar_lanes && a.lane !== data.jar ? { data: { ...data, jar: a.lane }, done: false } : same(data);
     }
     if (ev.role === 0 && a.a === "pour") {
       const lane = data.tin[data.pours % data.tin.length];

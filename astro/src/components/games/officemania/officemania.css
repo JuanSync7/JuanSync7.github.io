@@ -64,6 +64,16 @@
   color: var(--pp-signal-text);
 }
 
+/* A heading is the game's own word, as its page writes it. The site's kicker (the two strokes, the
+   small letters) is drawn here, so the word itself is never retyped. */
+.om-game .om-kicker {
+  text-transform: lowercase;
+}
+
+.om-game .om-kicker::before {
+  content: '// ' / '';
+}
+
 .om-tag,
 .om-about {
   color: var(--pp-ink-muted);

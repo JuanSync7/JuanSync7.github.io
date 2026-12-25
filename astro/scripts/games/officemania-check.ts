@@ -2,12 +2,14 @@
 // wrote (not edited here), they have the shape the site reads, and every mini-game the game lists has
 // its line in the rulebook, with no line left for a mini-game that is gone. The game's own source
 // under src/lib/games/officemania/ is held the same way: every file is the one the sync recorded,
-// none is missing and none was added here.
+// none is missing and none was added here. Words are held too (officemania-words.ts): no screen
+// types a sentence the game has in its words modules, and the site's own words keep to its glossary.
 //   npx tsx scripts/games/officemania-check.ts             check the site
 //   npx tsx scripts/games/officemania-check.ts --selftest  plant each breakage and prove it is caught
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { JOB_KINDS } from '../../src/data/officemania';
+import { gameWords, glossaryTerms, offGlossary, retyped } from './officemania-words';
 
 const here = (p: string): string => new URL(`../../${p}`, import.meta.url).pathname;
 const COPY = 'src/data/games/officemania-shelf.json';
@@ -74,9 +76,48 @@ function engineFiles(dir = ''): Map<string, string> {
   return out;
 }
 
+const SCREENS = 'src/components/games/officemania';
+/** The site's own words: what its screens say that the game does not, and the rulebook. */
+const OWN = [`${SCREENS}/words.ts`, 'src/data/officemania.ts'];
+
+function screenFiles(dir = SCREENS): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const entry of readdirSync(here(dir), { withFileTypes: true })) {
+    const path = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) for (const [k, v] of screenFiles(path)) out.set(k, v);
+    else if (/\.tsx?$/.test(entry.name)) out.set(path, readFileSync(here(path), 'utf8'));
+  }
+  return out;
+}
+
+/** Everything wrong with the words: a game's sentence typed into a screen, a banned word in the site's own. */
+export function wordProblems(game: ReadonlyMap<string, string>, screens: ReadonlyMap<string, string>, own: ReadonlyMap<string, string>): string[] {
+  const modules = new Map([...game].filter(([path]) => path.startsWith('web/src/words/')));
+  let glossary: unknown = null;
+  try {
+    glossary = JSON.parse(game.get('config/glossary.json') ?? '');
+  } catch {
+    glossary = null;
+  }
+  const terms = glossaryTerms(glossary);
+  if (modules.size === 0 || !terms) return [`${ENGINE} holds no words modules or no glossary: run officemania:sync`];
+  return [
+    ...retyped(
+      screens,
+      gameWords(
+        modules,
+        terms.map((t) => t.use),
+      ),
+    ),
+    ...offGlossary(own, terms),
+  ];
+}
+
 const text = readFileSync(here(COPY), 'utf8');
 const lock: unknown = JSON.parse(readFileSync(here(LOCK), 'utf8'));
 const engine = engineFiles();
+const screens = screenFiles();
+const own = new Map(OWN.map((path) => [path, readFileSync(here(path), 'utf8')]));
 
 if (process.argv.includes('--selftest')) {
   const facts: Record<string, unknown> = JSON.parse(text);
@@ -121,16 +162,33 @@ if (process.argv.includes('--selftest')) {
     if (!ok) missed++;
     console.log(`${ok ? 'caught' : 'MISSED'}: ${name}`);
   }
-  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock)];
+  const START = `${SCREENS}/Start.tsx`;
+  const WORDS = `${SCREENS}/words.ts`;
+  const with_ = (files: Map<string, string>, path: string, change: (t: string) => string): Map<string, string> => new Map(files).set(path, change(files.get(path) ?? ''));
+  const wordCases: [string, Map<string, string>, Map<string, string>, Map<string, string>, string][] = [
+    ['a button of the game typed into a screen', engine, with_(screens, START, (t) => t.replace('{W.BUTTON.solo}', 'Open a practice office')), own, 'types "Open a practice office"'],
+    ['a sentence with a value typed into a screen', engine, with_(screens, `${SCREENS}/OfficeLobby.tsx`, (t) => `${t}\nexport const said = (why: string): string => \`Not done: \${why}.\`;\n`), own, 'types "Not done:"'],
+    ['a one-word label of the game typed into an attribute', engine, with_(screens, `${SCREENS}/PhoneMail.tsx`, (t) => t.replace('aria-label={W.LABEL.subject}', 'aria-label="Subject"')), own, 'types "Subject"'],
+    ['a banned word in the site\'s own words', engine, screens, with_(own, WORDS, (t) => t.replace("'practice office'", "'practice lobby'")), 'holds the banned word "lobby" (the word is "office")'],
+    ['a banned word in the rulebook', engine, screens, with_(own, 'src/data/officemania.ts', (t) => t.replace('Fill the CEO meter', 'Fill the meter')), 'holds the banned word "meter" (the word is "CEO meter")'],
+    ['a copy of the game with no words modules', new Map([...engine].filter(([path]) => !path.startsWith('web/src/words/'))), screens, own, 'holds no words modules or no glossary'],
+  ];
+  for (const [name, game, shown, mine, want] of wordCases) {
+    const found = wordProblems(game, shown, mine);
+    const ok = found.some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
+  }
+  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own)];
   if (clean.length) console.log(`MISSED: the site as it stands should pass, but: ${clean.join('; ')}`);
   if (missed || clean.length) {
     console.error('officemania:selftest: exit 1: a breakage was not caught');
     process.exit(1);
   }
-  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length} breakages caught, and the site as it stands passes`);
+  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length} breakages caught, and the site as it stands passes`);
 } else {
-  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock)];
+  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own)];
   for (const p of found) console.error(`officemania: ${p}`);
   if (found.length) process.exit(1);
-  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, and all ${JOB_KINDS.length} mini-games have their line`);
+  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, and the site's own words keep to its glossary`);
 }

@@ -1,14 +1,15 @@
 import { list, num, nums, strs, type Fields } from '../../../../lib/games/officemania/web/src/read';
+import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
 import Numbers from './Numbers';
 import Places from './Places';
 import type { TaskProps } from './task-props';
 
-/** The jobs where one colleague holds a plan and the other puts things in places: a coffee order, a
+/** The tasks where one colleague holds a plan and the other puts things in places: a coffee order, a
  *  filing cabinet, a torn chart, a monitor's cables. */
 export default function PlacingBody({ item, act }: TaskProps) {
   const v: Fields = item.view;
   const lead = item.role === 0;
-  const tries = num(v.tries) ? <p className="om-note">Not right. Tries so far: {num(v.tries)}.</p> : null;
+  const tries = num(v.tries) ? <p className="om-note">{W.notRight(num(v.tries))}</p> : null;
   const items = strs(v.items);
   const slots = num(v.slots) ?? 0;
   if (lead) {
@@ -30,7 +31,7 @@ export default function PlacingBody({ item, act }: TaskProps) {
     return (
       <>
         {tries}
-        <Numbers labels={items} most={slots} start={items.map(() => 0)} word="Serve the tray" done={(counts) => act({ a: 'serve', counts })} />
+        <Numbers labels={items} most={slots} start={items.map(() => 0)} word={W.BUTTON.serve} done={(counts) => act({ a: 'serve', counts })} />
       </>
     );
   const got = list(v.got);
@@ -42,11 +43,11 @@ export default function PlacingBody({ item, act }: TaskProps) {
         <div className="om-row" key={it}>
           <span>{it}</span>
           {got[i] !== null ? (
-            <span>in {num(got[i])}</span>
+            <span>{W.inPlace(num(got[i]))}</span>
           ) : (
             <span className="om-picks">
               {Array.from({ length: slots }, (_x, s) => (
-                <button type="button" className="om-key" key={s} aria-label={`${it} to ${s + 1}`} onClick={() => act({ a: 'place', item: i, slot: s + 1 })}>
+                <button type="button" className="om-key" key={s} aria-label={W.itemTo(it, s + 1)} onClick={() => act({ a: 'place', item: i, slot: s + 1 })}>
                   {s + 1}
                 </button>
               ))}

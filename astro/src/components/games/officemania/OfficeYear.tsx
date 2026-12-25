@@ -1,7 +1,7 @@
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
 import { clock } from '../../../lib/games/officemania/web/src/read';
+import * as W from '../../../lib/games/officemania/web/src/words/office';
 import Meter from './Meter';
-import { PATTERN_WORDS } from './words';
 
 /** The year in play on the office screen: the CEO meter, the quarters so far and the office news. */
 export default function OfficeYear({ view }: { view: OfficeView }) {
@@ -12,33 +12,33 @@ export default function OfficeYear({ view }: { view: OfficeView }) {
         {view.meter && <Meter meter={view.meter} strikes={view.strikes} big />}
         {view.first_day && (
           <p>
-            First day. Introductions still to make: <strong>{view.first_day.open}</strong> of {view.first_day.of}. The first quarter opens in {clock(view.first_day.ms_left)} at the latest.
+            {W.PART.first_day}
+            <strong>{view.first_day.open}</strong>
+            {W.firstDayRest(view.first_day.of, clock(view.first_day.ms_left))}
           </p>
         )}
         {/* The pause between quarters: what the board made of the last one. A met target is good news, not a warning. */}
         {view.phase === 'review' && last && (
           <p className={last.met ? 'om-memo om-verdict' : 'om-note om-verdict'}>
-            Quarterly review: target {last.met ? 'met' : 'missed'}. The next quarter opens {view.review_ms_left === null ? 'by itself' : `in ${clock(view.review_ms_left)}`}.
+            {W.review(last.met, view.review_ms_left === null ? null : clock(view.review_ms_left))}
           </p>
         )}
       </section>
       <section className="om-panel">
-        <h3 className="om-kicker">// quarters</h3>
+        <h3 className="om-kicker">{W.HEAD.quarters}</h3>
         {view.reviews.length === 0 ? (
-          <p className="om-about">None finished yet.</p>
+          <p className="om-about">{W.SAY.none_finished}</p>
         ) : (
           <ul className="om-quarters">
             {view.reviews.map((r) => (
               <li key={r.quarter}>
-                Quarter {r.quarter + 1}: {Math.round(r.delivered)} of {Math.round(r.target)}, {r.met ? 'target met' : 'target missed'}
+                {W.quarterDone(r.quarter + 1, Math.round(r.delivered), Math.round(r.target), r.met)}
                 <ul className="om-by-kind">
                   {Object.entries(r.by_pattern)
                     .filter(([, n]) => n > 0)
                     .sort((a, b) => b[1] - a[1])
                     .map(([p, n]) => (
-                      <li key={p}>
-                        {PATTERN_WORDS[p] ?? p}: {Math.round(n)}
-                      </li>
+                      <li key={p}>{W.counted(W.KIND[p] ?? p, Math.round(n))}</li>
                     ))}
                 </ul>
               </li>
@@ -47,8 +47,8 @@ export default function OfficeYear({ view }: { view: OfficeView }) {
         )}
       </section>
       <section className="om-panel">
-        <h3 className="om-kicker">// office news</h3>
-        <ul className="om-ticker" tabIndex={0} aria-label="Office news">
+        <h3 className="om-kicker">{W.HEAD.news}</h3>
+        <ul className="om-ticker" tabIndex={0} aria-label={W.HEAD.news}>
           {[...view.ticker].reverse().map((line, i) => (
             <li key={i}>{line}</li>
           ))}

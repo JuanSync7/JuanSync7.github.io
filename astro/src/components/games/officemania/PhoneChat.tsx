@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
+import * as W from '../../../lib/games/officemania/web/src/words/phone';
 import NewGroup from './NewGroup';
-import { unreadIn, type Seen } from './words';
+import { HEARD, unreadIn, type Seen } from './words';
 
 interface Props {
   view: SeatView;
@@ -39,7 +40,7 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
   }, [at, unreadHere, newest, read]);
   return (
     <>
-      <div className="om-tabs om-tabs-small" role="group" aria-label="Chat groups">
+      <div className="om-tabs om-tabs-small" role="group" aria-label={HEARD.groups}>
         {view.groups.map((x) => (
           <button
             type="button"
@@ -57,10 +58,10 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
       </div>
       {g && (
         <>
-          <p className="om-about">In this group: {g.members.join(', ')}</p>
+          <p className="om-about">{W.inGroup(g.members)}</p>
           {earlier > 0 && (
             <button type="button" className="om-link" onClick={() => setAll(true)}>
-              Show {earlier} earlier
+              {W.showEarlier(earlier)}
             </button>
           )}
           <ul className="om-posts">
@@ -68,7 +69,7 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
               <li key={p.id} data-for-me={(forMe(p.text) && p.by !== me) || undefined}>
                 <strong>{p.by}</strong> {p.text}{' '}
                 <button type="button" className="om-link" onClick={() => setReply(p.id)}>
-                  Reply
+                  {W.BUTTON.reply}
                 </button>
                 <ul>
                   {g.posts
@@ -91,9 +92,9 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
               setReply(null);
             }}
           >
-            <input className="om-input" aria-label="Message" placeholder={reply === null ? 'Message' : 'Reply under that message'} value={text} maxLength={CONFIG.chat.text_length} onChange={(e) => setText(e.target.value)} />
+            <input className="om-input" aria-label={W.LABEL.message} placeholder={reply === null ? W.LABEL.message : W.LABEL.reply_under} value={text} maxLength={CONFIG.chat.text_length} onChange={(e) => setText(e.target.value)} />
             <button type="submit" className="om-key">
-              {reply === null ? 'Post' : 'Reply'}
+              {reply === null ? W.BUTTON.post : W.BUTTON.reply}
             </button>
           </form>
         </>

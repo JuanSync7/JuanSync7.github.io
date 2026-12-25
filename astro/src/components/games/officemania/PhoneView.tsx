@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react';
 import { clock } from '../../../lib/games/officemania/web/src/read';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
+import * as C from '../../../lib/games/officemania/web/src/words/common';
+import * as W from '../../../lib/games/officemania/web/src/words/phone';
 import GameButton from '../GameButton';
 import Meter from './Meter';
 import PhoneChat from './PhoneChat';
@@ -8,7 +10,7 @@ import PhoneEnding from './PhoneEnding';
 import PhoneMail from './PhoneMail';
 import Task from './tasks/Task';
 import { useAnnounce } from './useAnnounce';
-import { unreadIn, type Seen } from './words';
+import { HEARD, unreadIn, type Seen } from './words';
 
 type Tab = 'desk' | 'mail' | 'chat' | 'staff';
 const TABS: readonly Tab[] = ['desk', 'mail', 'chat', 'staff'];
@@ -26,22 +28,22 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
     return (
       <div className="om-phone">
         <p className="om-note">{status.why}</p>
-        <GameButton onClick={onLeave}>Back to the start</GameButton>
+        <GameButton onClick={onLeave}>{W.BUTTON.back}</GameButton>
       </div>
     );
   if (!view)
     return (
       <div className="om-phone">
-        <p role="status">{status.s === 'waiting' ? status.why : 'Joining the office.'}</p>
+        <p role="status">{status.s === 'waiting' ? status.why : W.SAY.joining}</p>
       </div>
     );
   const everyone = view.groups.find((g) => g.name === 'Everyone');
   const me = `${view.me.first} ${view.me.last}`;
   const counts: Record<Tab, string> = {
-    desk: `Desk (${view.tray.length})`,
-    mail: `Mail (${view.inbox.filter((m) => !m.opened).length})`,
-    chat: `Chat (${view.groups.reduce((n, g) => n + unreadIn(g, seen, me), 0)})`,
-    staff: 'Staff',
+    desk: W.deskTab(view.tray.length),
+    mail: W.mailTab(view.inbox.filter((m) => !m.opened).length),
+    chat: W.chatTab(view.groups.reduce((n, g) => n + unreadIn(g, seen, me), 0)),
+    staff: W.BUTTON.staff,
   };
   const open = (next: Tab, group: number | null = null): void => {
     setFirst(group);
@@ -51,22 +53,20 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
     <div className="om-phone">
       <header className="om-phone-head">
         <h2>{me}</h2>
-        <span>
-          {view.me.title}, desk {view.me.desk}
-        </span>
+        <span>{C.titleAtDesk(view.me.title, view.me.desk)}</span>
         <span>{view.me.address}</span>
       </header>
       {view.meter && <Meter meter={view.meter} strikes={view.strikes} />}
-      {/* Always here, so what it comes to say is heard: a new job, the year moving on. */}
+      {/* Always here, so what it comes to say is heard: a new task, the year moving on. */}
       <p className="nt-sr" role="status">
         {heard}
       </p>
       {phone.refusal && (
         <p className="om-note" role="status">
-          Not done: {phone.refusal}.
+          {C.notDone(phone.refusal)}
         </p>
       )}
-      <nav className="om-tabs" aria-label="Your phone">
+      <nav className="om-tabs" aria-label={HEARD.phone}>
         {TABS.map((t) => (
           <button type="button" key={t} aria-pressed={tab === t} onClick={() => open(t)}>
             {counts[t]}
@@ -75,11 +75,11 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
       </nav>
       {tab === 'desk' && (
         <>
-          {view.phase === 'lobby' && <p>Welcome to {view.company}. You are hired. The office opens when the host says so. Until then, find out who your colleagues are: the Staff tab lists them.</p>}
-          {view.phase === 'first_day' && view.tray.length === 0 && <p>You have met your colleague. The first quarter opens when everyone has.</p>}
-          {view.phase === 'review' && <p>Quarterly review. Look at the office screen.{view.review_ms_left === null ? '' : ` The next quarter opens in ${clock(view.review_ms_left)}.`}</p>}
+          {view.phase === 'lobby' && <p>{W.welcome(view.company)}</p>}
+          {view.phase === 'first_day' && view.tray.length === 0 && <p>{W.SAY.met}</p>}
+          {view.phase === 'review' && <p>{W.review(view.review_ms_left === null ? null : clock(view.review_ms_left))}</p>}
           {view.phase === 'ended' && <PhoneEnding view={view} />}
-          {view.phase === 'quarter' && view.tray.length === 0 && <p>Your tray is empty. More work is on its way.</p>}
+          {view.phase === 'quarter' && view.tray.length === 0 && <p>{W.SAY.tray_empty}</p>}
           {view.tray.map((item) => (
             <Task
               key={item.id}
@@ -103,7 +103,7 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
               <strong>
                 {s.first} {s.last}
               </strong>
-              {s.address === view.me.address ? ' (you)' : ''} {s.title}, desk {s.desk}
+              {s.address === view.me.address ? W.PART.you : ''} {C.titleAtDesk(s.title, s.desk)}
               <br />
               <span className="om-about">{s.address}</span>
             </li>

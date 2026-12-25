@@ -23,12 +23,15 @@ export function hire(seat: SeatId, staff: readonly Person[], list: NameList, com
   const numbers = staff.map((p) => p.staff_no);
   let staff_no = 1000 + int(rng, 9000);
   while (numbers.includes(staff_no)) staff_no = 1000 + int(rng, 9000);
+  // The lowest desk nobody sits at. After another year some desks in the middle may be free.
+  let desk = 1;
+  while (staff.some((p) => p.desk === desk)) desk += 1;
   return {
     seat,
     first,
     last,
     title: pick(rng, NAMES.titles),
-    desk: staff.length + 1,
+    desk,
     staff_no,
     address: `${first}.${last}@${domainOf(company)}`.toLowerCase(),
     connected: true,

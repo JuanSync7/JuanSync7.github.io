@@ -190,7 +190,8 @@ export function openHost(o: HostOptions): HostSession {
     },
     bots: () => Object.keys(bots).length,
     pace: (name) => {
-      const factor = paces[name];
+      // Only a pace the table itself names: "constructor" is on every record and is no number.
+      const factor = Object.hasOwn(paces, name) ? paces[name] : undefined;
       if (factor === undefined) return "no such pace";
       slow = factor;
       return null;

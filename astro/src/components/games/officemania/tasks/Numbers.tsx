@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { less, more } from '../../../../lib/games/officemania/web/src/words/tasks';
 import GameButton from '../../GameButton';
 
 interface Props {
@@ -19,11 +20,11 @@ export default function Numbers({ labels, most, start, done, word }: Props) {
         <div className="om-row" key={label}>
           <span>{label}</span>
           <span className="om-stepper">
-            <button type="button" className="om-key" aria-label={`Less ${label}`} onClick={() => change(i, -1)}>
+            <button type="button" className="om-key" aria-label={less(label)} onClick={() => change(i, -1)}>
               -
             </button>
             <output>{n[i] ?? 0}</output>
-            <button type="button" className="om-key" aria-label={`More ${label}`} onClick={() => change(i, 1)}>
+            <button type="button" className="om-key" aria-label={more(label)} onClick={() => change(i, 1)}>
               +
             </button>
           </span>

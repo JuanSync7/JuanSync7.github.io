@@ -2,13 +2,15 @@ import { useEffect, useState } from 'react';
 import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import { memoryRooms } from '../../../lib/games/officemania/src/room/memory_link';
 import { useHost } from '../../../lib/games/officemania/web/src/sessions';
+import { SAY } from '../../../lib/games/officemania/web/src/words/common';
 import Office from './Office';
 import Seat from './Seat';
+import { SIDE } from './words';
 
 type Side = 'office' | 'phone';
 const SIDES: readonly [Side, string][] = [
-  ['office', 'Office screen'],
-  ['phone', 'Your phone'],
+  ['office', SIDE.office],
+  ['phone', SIDE.phone],
 ];
 
 interface Props {
@@ -32,10 +34,10 @@ export default function PracticeOffice({ code, onNew, onLeave }: Props) {
   const setup = view === null || view.phase === 'lobby';
   useEffect(() => setSide(setup ? 'office' : 'phone'), [setup]);
   if (error) return <p className="om-note">{error}</p>;
-  if (!view || !host.current) return <p role="status">Opening the office.</p>;
+  if (!view || !host.current) return <p role="status">{SAY.opening}</p>;
   return (
     <div className="om-practice" data-side={side}>
-      <div className="om-tabs om-sides" role="group" aria-label="Which screen to show">
+      <div className="om-tabs om-sides" role="group" aria-label={SIDE.group}>
         {SIDES.map(([s, word]) => (
           <button type="button" key={s} aria-pressed={side === s} onClick={() => setSide(s)}>
             {word}

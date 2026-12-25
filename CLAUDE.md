@@ -205,15 +205,19 @@ rulebook words (`src/data/officemania.ts`) and drawings (`figures/kit/office/`),
 game's numbers: they are read from `src/data/games/officemania-shelf.json`, a copy of the facts file the game
 writes (`npm run officemania:sync -- <officemania checkout>`, `--check` compares; never edit the copy).
 The same sync copies the game itself, unchanged, into `src/lib/games/officemania/` (its `src/engine`, `src/room`,
-`src/bots`, its config, and the three files of its page that hold no screen: `web/src/sessions.ts`, `lines.ts`,
-`read.ts`) and records every file's hash in `scripts/games/officemania.lock.json`. That folder is the game's alone:
+`src/bots`, its config and glossary, the three files of its page that hold no screen: `web/src/sessions.ts`, `lines.ts`,
+`read.ts`, and every word its page shows, `web/src/words/`) and records every file's hash in `scripts/games/officemania.lock.json`. That folder is the game's alone:
 never edit, add or remove a file in it (ESLint's length rule is off for it and nothing else is). The screens are the
 site's, in `src/components/games/officemania/` (`OfficeGame` is the island; the office screen, the phone, each job's
-controls), drawn with the site's tokens; they show a view and send intents, and hold no rule. The practice office runs
+controls), drawn with the site's tokens; they show a view and send intents, and hold no rule. They type none of the game's sentences: each is
+imported from the synced words modules at the place the game's own screen uses it, and only what the game does not say
+(the foot's tags, the two-sides switch, the offices-not-open paragraph, what only a screen reader hears) is in the
+site's `words.ts`, kept to the game's glossary (`config/glossary.json`) as the rulebook words are. The practice office runs
 with no server. An office for phones needs the game's room server: its address is read from
-`PUBLIC_OFFICEMANIA_ROOMS` (`edge.ts`), and without it the page offers practice only and says the rooms are not open.
-`officemania:check` (every copy is the one synced, none added or missing, and every mini-game the game lists has its
-line) and `officemania:selftest` are in `npm run check`; `npm run games:ui` measures its drawings with Meltdown's, and
+`PUBLIC_OFFICEMANIA_ROOMS` (`edge.ts`), and without it the page offers practice only and says offices for phones are not open.
+`officemania:check` (every copy is the one synced, none added or missing, every mini-game the game lists has its
+line, no screen types a sentence the words modules hold, and no string of `words.ts` or the rulebook holds a word the
+glossary bans: `scripts/games/officemania-words.ts` says what each misses) and `officemania:selftest` are in `npm run check`; `npm run games:ui` measures its drawings with Meltdown's, and
 `npm run officemania:page` (after a build, or with `--url=`) plays a whole practice game on the page 390 px wide and
 fails on a console error or anything wider than the screen. On every screen it stops at it also reads both themes
 (`scripts/games/ui/access.mjs`: each text against its ground at WCAG 2.2 AA, everything pressed at `--nt-hit`, the

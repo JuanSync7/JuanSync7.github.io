@@ -1,5 +1,8 @@
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
+import * as C from '../../../lib/games/officemania/web/src/words/common';
+import * as W from '../../../lib/games/officemania/web/src/words/office';
 import GameButton from '../GameButton';
+import Counted from './Counted';
 
 interface Props {
   view: OfficeView;
@@ -11,47 +14,42 @@ interface Props {
 export default function OfficeEnding({ view, onNew, onAgain }: Props) {
   return (
     <section className="om-panel om-ending">
-      <h3 className="om-outcome">{view.outcome === 'lasted' ? 'The company lasted the year' : 'The company folded'}</h3>
+      <h3 className="om-outcome">{C.outcome(view.outcome === 'lasted')}</h3>
       {view.award && (
         <p>
-          Employee of the year: <strong>{view.award}</strong>
+          {W.PART.employee}
+          <strong>{view.award}</strong>
         </p>
       )}
       {view.credit && (
         <ol className="om-credit">
           {view.credit.map((c) => (
-            <li key={c.name}>
-              <span>{c.name}</span>
-              <span>{Math.round(c.credit)}</span>
-            </li>
+            <Counted key={c.name} name={c.name} n={Math.round(c.credit)} />
           ))}
         </ol>
       )}
       {view.awards.length > 0 && (
         <>
-          <h4 className="om-kicker">// awards</h4>
+          <h4 className="om-kicker">{W.HEAD.awards}</h4>
           <ul className="om-awards">
             {view.awards.map((a) => (
               <li key={a.title}>
-                <strong>{a.title}</strong>: {a.names.join(a.names.length === 2 ? ' and ' : ', ')} <span className="om-about">({a.why})</span>
+                <strong>{a.title}</strong>: {W.awardNames(a.names)} <span className="om-about">({a.why})</span>
               </li>
             ))}
           </ul>
         </>
       )}
-      <h4 className="om-kicker">// work finished</h4>
+      <h4 className="om-kicker">{W.HEAD.work}</h4>
       <ul className="om-work">
         {view.work.map((w) => (
-          <li key={w.title}>
-            <span>{w.title}</span>
-            <span>{w.n}</span>
-          </li>
+          <Counted key={w.title} name={w.title} n={w.n} />
         ))}
       </ul>
       <div className="om-actions">
-        <GameButton onClick={onAgain}>Another year with the same staff</GameButton>
+        <GameButton onClick={onAgain}>{W.BUTTON.again}</GameButton>
         <GameButton variant="outline" onClick={onNew}>
-          Open a new office
+          {C.BUTTON.open_new}
         </GameButton>
       </div>
     </section>

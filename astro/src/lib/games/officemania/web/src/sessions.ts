@@ -7,6 +7,7 @@ import { openHost, type HostSession } from "../../src/room/host_session.ts";
 import { FAILURE_WORDS, retryIn, retryWait, type HostLink, type Link, type LinkFailure } from "../../src/room/link.ts";
 import { CONFIG } from "../../src/engine/config.ts";
 import { wait } from "./lines.ts";
+import * as W from "./words/start.ts";
 
 const isFailure = (x: unknown): x is LinkFailure => typeof x === "string" && x in FAILURE_WORDS;
 
@@ -66,7 +67,7 @@ export function useHost(code: string, open: () => HostLink | Promise<HostLink>, 
       .catch((e: unknown) => {
         // Only a server that could not be reached is worth another try. The rest are answers.
         if (e === "network" && retry()) return;
-        setError(isFailure(e) ? FAILURE_WORDS[e] : "The office could not be opened.");
+        setError(isFailure(e) ? FAILURE_WORDS[e] : W.SAY.not_opened);
       });
     return () => {
       gone = true;
