@@ -17,7 +17,7 @@ Read each sheet; answer each question with what the sheet shows (the view and wh
 - Does every slanted or curved surface use a slope, curve, wedge or round, not stepped bricks?
 - Do the studs, tiles and grilles fall where a builder would put them?
 
-## Figure (stage 6)
+## Figure (stage 7)
 
 - From the first frame, is everything LEGO pieces on a LEGO base?
 - Does each piece arrive by dropping onto studs, in an order a builder would follow?
