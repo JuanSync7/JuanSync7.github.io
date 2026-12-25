@@ -23,3 +23,4 @@ export { default as p2026_12_22_unknown_is_not_zero } from './2026-12-22-unknown
 export { default as p2026_12_22_what_a_hash_proves } from './2026-12-22-what-a-hash-proves';
 export { default as p2026_12_22_where_the_gpu_memory_goes } from './2026-12-22-where-the-gpu-memory-goes';
 export { default as p2026_12_24_hatching_for_depth } from './2026-12-24-hatching-for-depth';
+export { default as p2026_12_25_the_60_30_10_palette_measured } from './2026-12-25-the-60-30-10-palette-measured';
