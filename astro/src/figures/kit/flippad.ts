@@ -111,7 +111,8 @@ export function plate(
 /** The block of pages already let go, its top page blank, and the stapled edge. `left` is the share
  *  of the book still to come (1 at page one): the block thickens as the standing pages thin. */
 export function drawPile(ctx: CanvasRenderingContext2D, pad: Pad, left: number): void {
-  for (let k = 3 + Math.round((1 - left) * 7); k >= 1; k--) plate(ctx, flat(pad, k * 0.8), ink.line(0.3));
+  for (let k = 3 + Math.round((1 - left) * 7); k >= 1; k--)
+    plate(ctx, flat(pad, k * 0.8), ink.line(0.3), true, -GUTTER - SPINE);
   const top = flat(pad);
   plate(ctx, top, ink.line(0.6));
   plate(ctx, top, ink.line(0.6), true, -GUTTER - SPINE, -GUTTER);
