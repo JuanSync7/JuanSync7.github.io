@@ -1,5 +1,7 @@
 # Kernel index: read this, not the code under it
 
+What each call of the art render kernel does, and what to watch for.
+
 | Call | What it does | Gotcha |
 |---|---|---|
 | `render.export(src, out_dir, name, tile_width, background)` | writes `name@1x/2x/4x.webp`, the baked pictures and `name-print.svg` | 4x is rendered, 2x and 1x are Lanczos downsamples; with no `background` the WebP keeps its alpha (a sprite) |

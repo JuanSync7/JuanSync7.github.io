@@ -3,22 +3,29 @@ import os
 import re
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image
 
 
+def judge(main, refuse):
+    """Run a check; a file, a value in it or the renderer that cannot be used is a refusal, not a finding."""
+    try:
+        main()
+    except (OSError, ValueError, ET.ParseError, subprocess.CalledProcessError) as e:
+        refuse(f"cannot judge the drawing: {e}")
+
+
 def render(svg_path, scale=1.0, background=None):
     """Render an SVG file at a zoom factor and return an RGB numpy array (float 0..1)."""
-    fd, png = tempfile.mkstemp(suffix=".png")
-    os.close(fd)
-    cmd = ["rsvg-convert", "-z", str(scale), svg_path, "-o", png]
-    if background:
-        cmd[1:1] = ["-b", background]
-    subprocess.run(cmd, check=True)
-    arr = np.asarray(Image.open(png).convert("RGB"), dtype=np.float32) / 255.0
-    os.remove(png)
-    return arr
+    with tempfile.TemporaryDirectory() as td:
+        png = os.path.join(td, "r.png")
+        cmd = ["rsvg-convert", "-z", str(scale), svg_path, "-o", png]
+        if background:
+            cmd[1:1] = ["-b", background]
+        subprocess.run(cmd, check=True)
+        return np.asarray(Image.open(png).convert("RGB"), dtype=np.float32) / 255.0
 
 
 def luminance(rgb):

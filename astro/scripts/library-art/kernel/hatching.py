@@ -3,7 +3,8 @@
 Tone comes from how close and how fine the lines are, never from grey: a light shadow is a few
 lines far apart, a deep one is many fine lines close together, and the deepest crosses them.
 Every hatch group is explicit lines clipped to its shape by geometry (so no line leaves its
-shadow, R-BAKE-2), drawn over a soft wash of the same shape (R-BAKE-1), in one of two hands:
+shadow, R-BAKE-2), with no wash under it unless asked: a shade is hatched or washed, never both
+(R-BAKE-1). The lines are drawn in one of two hands:
 
   ruled  straight lines at one angle, even spacing: architecture, furniture, anything built
   free   each line bows a little, starts and stops a little early, its angle drifts: a painting,
@@ -28,7 +29,7 @@ TONES = {
     5: (1.8, 0.5, True),
 }
 CROSS = 90                      # the second set of a crossed tier runs square to the first
-WASH = {1: 0.05, 2: 0.08, 3: 0.11, 4: 0.15, 5: 0.19}   # the soft tone laid under each tier
+WASH = {1: 0.05, 2: 0.08, 3: 0.11, 4: 0.15, 5: 0.19}   # the soft tone under each tier, when a wash is asked for
 HANDS = ("ruled", "free")
 _N = [0]
 
@@ -95,7 +96,9 @@ def _stroke(x0, y0, x1, y1, hand, rg, curve=0.0):
 def tile_safe(sp, tile, ang=45):
     """The spacing nearest sp whose lines at ang meet themselves across a tile of this width, so a
     ruled set anchored to the plate (not the shape) runs on unbroken into the next tile."""
-    k = abs(math.sin(math.radians(ang))) or 1.0
+    k = abs(math.sin(math.radians(ang)))
+    if k < 1e-9:          # level lines never cross the tile's edge at an angle, so any spacing meets itself
+        return sp
     n = max(1, round(tile * k / sp))
     return tile * k / n
 
@@ -157,9 +160,9 @@ def _dashes(line, rg, dash):
     return out
 
 
-def hatch(d, shape, tone, ang=45, hand="ruled", seed=0, grade=None, colour="hatch", wash=True, dash=None, scale=1.0,
+def hatch(d, shape, tone, ang=45, hand="ruled", seed=0, grade=None, colour="hatch", wash=False, dash=None, scale=1.0,
           feather=None, curve=0.0, clean=False, tile=0):
-    """Shade a polygon with explicit hatching over a soft wash.
+    """Shade a polygon with explicit hatching.
 
     tone  1 (light, far apart) to 5 (deepest, close and crossed): TONES
     ang   the first set's angle in degrees; 45 runs down to the right, the light's way
@@ -167,7 +170,7 @@ def hatch(d, shape, tone, ang=45, hand="ruled", seed=0, grade=None, colour="hatc
     grade None, or (dense_k, sparse_k, side): spacing runs from dense_k to sparse_k times the
           tier's across the shape, from its low side (side 1) or high side (side -1), so the
           shadow is darkest at its edge and opens towards the light
-    wash  True, False, or a factor on the tier's wash (a picture keeps its paper lighter)
+    wash  False; True, or a factor on the tier's wash, lays one under the lines, which P9 fails (R-BAKE-1)
     dash  None, or (shortest, longest, gap): free lines broken into strokes (sky, water, earth)
     scale the tier spacing for a drawing at a smaller size (a framed picture): every tier
           scales together, so their order and their line widths are kept

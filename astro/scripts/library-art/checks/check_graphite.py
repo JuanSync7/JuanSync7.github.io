@@ -3,22 +3,58 @@
 python3 checks/check_graphite.py DRAWING.svg [--background HEX, default: the light ground token]
 
 G1 no vector-crisp marks: every stroke inside a picture sits under a graphite filter.
-G2 no hard lines: at 3x zoom, very sharp luminance steps cover under 1.2% of the picture.
-G3 full value range: the picture spans light to dark (p2..p98 luminance span >= 0.45).
+G2 no hard lines: at 3x zoom, luminance steps over HARD_STEP cover under HARD_MAX of the picture.
+G3 full value range: the picture spans light to dark (p2..p98 luminance span >= SPAN_MIN).
 G4 paper grain present: fine texture is measurable in the mid tones.
 G5 depth by value: the distant band sits closer to the paper than the near band (atmospheric
    perspective; on light paper the distance is lighter, on dark paper with chalk it is darker).
+
+Exit 0 when every line passes, 1 when any fails, 2 when the drawing, the tokens or the renderer is missing or unreadable.
 """
 import argparse
 import os
 import re
 import sys
+import types
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from checks.common import Report, read, render, luminance, picture_rects   # noqa: E402
-from kernel.tokens import palette
+
+def assemble():
+    """`kernel` and `checks` are one package each, spread over three playbook folders here and copied into one folder on
+    the site: this folder's files come first, then those of the other two beside it."""
+    own = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    roots = [own] + [os.path.join(os.path.dirname(own), p) for p in ("art_render", "pen_and_wash", "graphite_pencil")]
+    for name in ("kernel", "checks"):
+        package = types.ModuleType(name)
+        package.__path__ = [os.path.join(r, name) for r in roots if os.path.isdir(os.path.join(r, name))]
+        sys.modules[name] = package
+
+
+def refuse(why):
+    print(f"check_graphite: {why}", file=sys.stderr)
+    sys.exit(2)
+
+
+assemble()
+try:
+    from checks.common import Report, read, render, luminance, picture_rects, judge
+    from kernel.tokens import palette
+    GROUND = palette("light")["ground"]
+except ModuleNotFoundError as e:
+    if (e.name or "").split(".")[0] not in ("kernel", "checks"):
+        raise
+    refuse(f"{e.name} is missing; keep the playbooks art_render, pen_and_wash and graphite_pencil side by side")
+except (OSError, KeyError, ValueError) as e:
+    refuse(f"the colour tokens cannot be read ({e}); set PLATE_TOKENS to the site's tokens CSS file")
+
+HARD_STEP = 0.22           # G2: a luminance step per rendered pixel that reads as a hard line
+HARD_MAX = 0.012           # G2: the share of a picture such steps may cover
+SPAN_MIN = 0.45            # G3: the narrowest p2..p98 luminance span
+GRAIN_MIN = 0.008          # G4: the least mid-tone texture
+MID_TONES = (0.35, 0.75)   # G4: the luminances counted as mid tones
+FAR_BAND = (0.28, 0.38)    # G5: where the distance sits, as shares of the picture's height
+NEAR_BAND = (0.85, 0.95)   # G5: where the foreground sits
 
 
 def picture_block(svg, pid):
@@ -49,7 +85,7 @@ def unfiltered_strokes(block):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("svg")
-    ap.add_argument("--background", default=palette("light")["ground"])
+    ap.add_argument("--background", default=GROUND)
     a = ap.parse_args()
     svg = read(a.svg)
     pics = picture_rects(svg)
@@ -71,23 +107,24 @@ def main():
         p = img[y0:y1, x0:x1]
         gy, gx = np.gradient(p)
         mag = np.hypot(gx, gy)
-        hard = float((mag > 0.22).mean())
+        hard = float((mag > HARD_STEP).mean())
         worst_hard = max(worst_hard, hard)
         lo, hi = np.percentile(p, [2, 98])
         worst_span = min(worst_span, hi - lo)
-        mid = p[(p > 0.35) & (p < 0.75)]
-        grain = float(np.std(np.diff(p, axis=1)[(p[:, 1:] > 0.35) & (p[:, 1:] < 0.75)])) if mid.size > 500 else 0.0
+        lo_mid, hi_mid = MID_TONES
+        mid = p[(p > lo_mid) & (p < hi_mid)]
+        grain = float(np.std(np.diff(p, axis=1)[(p[:, 1:] > lo_mid) & (p[:, 1:] < hi_mid)])) if mid.size > 500 else 0.0
         worst_grain = min(worst_grain, grain)
         hh = p.shape[0]
-        far = p[int(hh * 0.28):int(hh * 0.38)].mean()
-        near = p[int(hh * 0.85):int(hh * 0.95)].mean()
+        far = p[int(hh * FAR_BAND[0]):int(hh * FAR_BAND[1])].mean()
+        near = p[int(hh * NEAR_BAND[0]):int(hh * NEAR_BAND[1])].mean()
         depth_ok &= abs(far - paper) < abs(near - paper)
-    rep.add("G2 no hard lines", worst_hard < 0.012, f"sharp-step coverage {worst_hard * 100:.2f}% (limit 1.2%)")
-    rep.add("G3 full value range", worst_span >= 0.45, f"narrowest p2..p98 span {worst_span:.2f}")
-    rep.add("G4 paper grain present", worst_grain > 0.008, f"mid-tone grain {worst_grain:.4f}")
+    rep.add("G2 no hard lines", worst_hard < HARD_MAX, f"sharp-step coverage {worst_hard * 100:.2f}% (limit {HARD_MAX * 100:g}%)")
+    rep.add("G3 full value range", worst_span >= SPAN_MIN, f"narrowest p2..p98 span {worst_span:.2f}")
+    rep.add("G4 paper grain present", worst_grain > GRAIN_MIN, f"mid-tone grain {worst_grain:.4f}")
     rep.add("G5 depth by value", depth_ok, "distance closer to the paper than the foreground in every picture" if depth_ok else "the distance is not closer to the paper than the foreground")
     sys.exit(1 if rep.print() else 0)
 
 
 if __name__ == "__main__":
-    main()
+    judge(main, refuse)

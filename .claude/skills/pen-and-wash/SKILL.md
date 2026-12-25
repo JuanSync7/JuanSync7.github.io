@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Pen-and-wash elevation, pen-and-ink pictures
 
-You draw a front-on elevation (no perspective) in monoline ink with a soft wash under clean hatching, as code
+You draw a front-on elevation (no perspective) in monoline ink, each shade cleanly hatched or softly washed, as code
 that writes SVG. A framed picture in it is the same pen without the wash (pen and ink), drawn by a free hand,
 because it is a painting of a place and not a built thing (R-BAKE-15). The dark theme draws both as chalk on the
 board (R-BAKE-13). The drawing becomes a baked figure: `art_render` bakes it, and the site registers and audits it
@@ -34,9 +34,10 @@ green: a kernel change is its own reviewed change, made here and synced to the s
 5. **Shade with hatching only, in tiers** (R-BAKE-16): the pattern fills (`url(#hatch)`, `url(#hatch2)` deep,
    `url(#xhatch)` deepest), which `wrap()` turns into clean ruled hatching on the plate's grid, or
    `hatching.hatch(d, shape, tone, hand="ruled", wash=False, clean=True, tile=W)` for a shadow you shape
-   yourself. A shade is hatched or washed, never both (R-BAKE-1).
+   yourself. A shade is hatched or washed, never both (R-BAKE-1); a curved path filled with a pattern is the one
+   shape `wrap()` still gives both, so shape its shadow with `hatching.hatch` instead.
    Lighter is fewer lines, never far apart; darker is closer and finer; only tone 5 crosses. A shadow is a gradient
-   (`grade`, `feather`), and lines on a round surface bend (`curve`). No words in the drawing (R-BAKE-8).
+   (`grade`, `feather`), and in a picture the lines on a round surface bend (`curve`). No words in the drawing (R-BAKE-8).
 5b. **A picture** is `penpicture.pen_picture(d, x, y, w, h, scene, seed)`: a few real objects with their parts,
    three-quarter, each shaped then shaded at the one picture angle, free hand, no wash (R-BAKE-15 to 17). A new
    scene is a function in `penpicture.SCENES` with its far and near boxes in `BANDS`.

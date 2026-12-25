@@ -9,6 +9,8 @@ R4 far view: @1x matches a Lanczos downsample of @4x (hatching averages to tone,
 R5 no live effects: the print vector holds no feTurbulence / feDisplacementMap.
 R6 print parity: the print vector looks like the @2x raster.
 R7 picture sharpness: every baked picture in the print vector holds PICTURE_SCALE px per drawn px.
+
+Exit 0 when every line passes, 1 when any fails, 2 when a file, the tokens or the renderer is missing or unreadable.
 """
 import argparse
 import gzip
@@ -17,14 +19,42 @@ import re
 import subprocess
 import sys
 import tempfile
+import types
 
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from checks.common import Report, read                         # noqa: E402
-from kernel import render as R                                 # noqa: E402
-from kernel.tokens import palette
+
+def assemble():
+    """`kernel` and `checks` are one package each, spread over three playbook folders here and copied into one folder on
+    the site: this folder's files come first, then those of the other two beside it."""
+    own = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    roots = [own] + [os.path.join(os.path.dirname(own), p) for p in ("art_render", "pen_and_wash", "graphite_pencil")]
+    for name in ("kernel", "checks"):
+        package = types.ModuleType(name)
+        package.__path__ = [os.path.join(r, name) for r in roots if os.path.isdir(os.path.join(r, name))]
+        sys.modules[name] = package
+
+
+def refuse(why):
+    print(f"check_render: {why}", file=sys.stderr)
+    sys.exit(2)
+
+
+assemble()
+try:
+    from checks.common import Report, read, judge
+    from kernel import render as R
+    from kernel.tokens import palette
+    GROUND = palette("light")["ground"]
+except ModuleNotFoundError as e:
+    if (e.name or "").split(".")[0] not in ("kernel", "checks"):
+        raise
+    refuse(f"{e.name} is missing; keep the playbooks art_render, pen_and_wash and graphite_pencil side by side")
+except (OSError, KeyError, ValueError) as e:
+    refuse(f"the colour tokens cannot be read ({e}); set PLATE_TOKENS to the site's tokens CSS file")
+
+SHARPER = 1.08  # R3: how many times the edge energy of the @2x upscaled the @4x must have
 
 
 def gray(path, background=None):
@@ -42,11 +72,14 @@ def main():
     ap.add_argument("out_dir")
     ap.add_argument("name")
     ap.add_argument("--tile-width", type=float, required=True)
-    ap.add_argument("--background", default=palette("light")["ground"])
+    ap.add_argument("--background", default=GROUND)
     ap.add_argument("--export", action="store_true")
     a = ap.parse_args()
     if a.export:
-        R.export(a.src, a.out_dir, a.name, a.tile_width, a.background)
+        try:
+            R.export(a.src, a.out_dir, a.name, a.tile_width, a.background)
+        except ValueError as e:
+            refuse(e)
     B = R.BUDGET
     p = {s: os.path.join(a.out_dir, f"{a.name}@{s}x.webp") for s in R.RASTER_SCALES}
     rep = Report(f"render checks: {a.name}")
@@ -58,7 +91,7 @@ def main():
     four = Image.open(p[4]).convert("L")
     two_up = Image.open(p[2]).convert("L").resize(four.size, Image.BICUBIC)
     hf = lambda im: float(np.percentile(np.abs(np.diff(np.asarray(im, dtype=np.float32), axis=1)), 99.5))   # sharpness of the strongest edges
-    rep.add("R3 near detail", hf(four) > hf(two_up) * 1.08, f"@4x edge energy {hf(four):.2f} vs @2x upscaled {hf(two_up):.2f}")
+    rep.add("R3 near detail", hf(four) > hf(two_up) * SHARPER, f"@4x edge energy {hf(four):.2f} vs @2x upscaled {hf(two_up):.2f}")
     one = gray(p[1]) * 255
     lan = np.asarray(four.resize((four.width // 4, four.height // 4), Image.LANCZOS), dtype=np.float32)
     nea = np.asarray(four.resize((four.width // 4, four.height // 4), Image.NEAREST), dtype=np.float32)
@@ -87,4 +120,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    judge(main, refuse)
