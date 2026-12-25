@@ -4920,6 +4920,172 @@
           "note": "2026-12-24 follow-up: 1 star and the last push on 23 December."
         }
       ]
+    },
+    {
+      "day": "2026-12-25",
+      "focus": "chip design",
+      "main": "2026-12-25-verilog2lean",
+      "search": "2026-12-25-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 249,
+          "picks": 7
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "ANRGUSC/verilog2lean",
+          "url": "https://github.com/ANRGUSC/verilog2lean",
+          "what": "A tool that turns synthesizable Verilog into a model in Lean, a proof checker, then proves facts that hold for every input and every clock cycle, or shows a run that breaks them.",
+          "language": "Python",
+          "license": "BSD-3-Clause",
+          "stars": 6,
+          "lastActivity": "2026-12-24",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "The profile asks for chip verification and for checks a machine can replay. Here the proof checker accepts or refuses each claim, and the limits are written out.",
+          "verdict": "study",
+          "caution": "Eight days old with 6 stars. The step from source to circuit is trusted and not proved, and a discovered fact says what the design does and not what it should do. The figures are the authors' own. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "hahnyuan/MetaEDA-Bench",
+          "url": "https://github.com/hahnyuan/MetaEDA-Bench",
+          "what": "A benchmark that asks coding agents to write their own chip design tools for 15 circuits, from register code to routed layout, and checks the results with separate commercial tools.",
+          "language": "Tcl",
+          "license": "MIT",
+          "stars": 13,
+          "lastActivity": "2026-12-23",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "The profile cares about evaluation of agents and about flow automation. The builder does not grade its own work here.",
+          "verdict": "study",
+          "caution": "Four days old with 13 stars. The results are the authors' own, one scored attempt for each system and task, and the public checks cannot reproduce an official score. Scoring relies on licensed tools. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "gchen19/MandalaThread",
+          "url": "https://github.com/gchen19/MandalaThread",
+          "what": "A tool that reads the folder left by a failed open-source chip flow run and says which step failed, why, and what change may fix it, without calling a model.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 0,
+          "lastActivity": "2026-12-23",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile prefers plain rules over prompts and low upkeep. Each suggested fix states how it is known, and an unmatched failure is not guessed at.",
+          "verdict": "study",
+          "caution": "Two days old with no stars. It covers one open flow and says it has not seen a failed run on one of the services it lists. It can run the flow and ships an agent server, so it needs a security review first. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "zhanghongce/verilog-diff",
+          "url": "https://github.com/zhanghongce/verilog-diff",
+          "what": "A set of 110 small probes showing where three open tools for simulating and synthesising Verilog read the same code differently, with a checker for the risky patterns.",
+          "language": "Python",
+          "license": "unconfirmed",
+          "stars": 1,
+          "lastActivity": "2026-12-11",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile lists lint and verification. A mismatch between simulation and hardware is a class of bug a rule can flag early.",
+          "verdict": "study",
+          "caution": "No licence file was found, so reuse rights are unconfirmed. All commits seen are from one day, the tool versions tested are old ones, and the project describes the work as done by agents. Only the README, report summary and checker notes were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Vivek0712/proof-chip",
+          "url": "https://github.com/Vivek0712/proof-chip",
+          "what": "A small RISC-V processor written by a model and checked with open formal tools against the instruction set, published with its proofs and a list of what they miss.",
+          "language": "Verilog",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-24",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile lists RISC-V and verification. The list of gaps shows what a passing proof run does and does not cover.",
+          "verdict": "study",
+          "caution": "Four days old with 1 star. The main checks are bounded to 20 to 30 cycles from reset and leave some instructions unchecked, as the project says. Nothing was rerun. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "dz3ai/verif-template",
+          "url": "https://github.com/dz3ai/verif-template",
+          "what": "A verification starter kit that takes one example queue through four open routes and injects bugs to show that its formal properties can fail.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-19",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The profile lists verification. Proving that a property set can catch a planted bug answers the risk of an empty check.",
+          "verdict": "study",
+          "caution": "One star and no push since 19 December. The example is a small queue and the planted bugs are two. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "lamda-bbo/Agentic-EDA",
+          "url": "https://github.com/lamda-bbo/Agentic-EDA",
+          "what": "Code, a paper and routed layouts from a study of agents writing a tool that places and wires a chip.",
+          "language": "C++",
+          "license": "MIT",
+          "stars": 67,
+          "lastActivity": "2026-12-22",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The profile lists flow automation. The released layouts give a reader something concrete to inspect.",
+          "verdict": "watch",
+          "caution": "The comparison with commercial tools in the project's headline is the authors' own claim and was not checked. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "hkust-zhiyao/LeanHardware",
+          "note": "2026-12-25 follow-up: 36 stars and the last push on 23 December."
+        },
+        {
+          "repo": "AmaLS367/AmaFloat",
+          "note": "2026-12-25 follow-up: 70 stars and the last push on 25 December."
+        },
+        {
+          "repo": "c4milo/hairball",
+          "note": "2026-12-25 follow-up: 1 star and the last push on 23 December."
+        }
+      ]
     }
   ],
   "catalogue": [
@@ -5690,6 +5856,54 @@
       "area": "Coding-agent ecosystem",
       "verdict": "study",
       "firstSeen": "2026-12-24"
+    },
+    {
+      "repo": "ANRGUSC/verilog2lean",
+      "url": "https://github.com/ANRGUSC/verilog2lean",
+      "what": "A tool that turns synthesizable Verilog into a model in Lean, a proof checker, then proves facts that hold for every input and every clock cycle, or shows a run that breaks them.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-25"
+    },
+    {
+      "repo": "hahnyuan/MetaEDA-Bench",
+      "url": "https://github.com/hahnyuan/MetaEDA-Bench",
+      "what": "A benchmark that asks coding agents to write their own chip design tools for 15 circuits, from register code to routed layout, and checks the results with separate commercial tools.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-25"
+    },
+    {
+      "repo": "gchen19/MandalaThread",
+      "url": "https://github.com/gchen19/MandalaThread",
+      "what": "A tool that reads the folder left by a failed open-source chip flow run and says which step failed, why, and what change may fix it, without calling a model.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-25"
+    },
+    {
+      "repo": "zhanghongce/verilog-diff",
+      "url": "https://github.com/zhanghongce/verilog-diff",
+      "what": "A set of 110 small probes showing where three open tools for simulating and synthesising Verilog read the same code differently, with a checker for the risky patterns.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-25"
+    },
+    {
+      "repo": "Vivek0712/proof-chip",
+      "url": "https://github.com/Vivek0712/proof-chip",
+      "what": "A small RISC-V processor written by a model and checked with open formal tools against the instruction set, published with its proofs and a list of what they miss.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-25"
+    },
+    {
+      "repo": "dz3ai/verif-template",
+      "url": "https://github.com/dz3ai/verif-template",
+      "what": "A verification starter kit that takes one example queue through four open routes and injects bugs to show that its formal properties can fail.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-25"
     }
   ],
   "seen": [
@@ -6552,6 +6766,34 @@
     {
       "repo": "PathGuided/modulator",
       "day": "2026-12-24"
+    },
+    {
+      "repo": "ANRGUSC/verilog2lean",
+      "day": "2026-12-25"
+    },
+    {
+      "repo": "hahnyuan/MetaEDA-Bench",
+      "day": "2026-12-25"
+    },
+    {
+      "repo": "gchen19/MandalaThread",
+      "day": "2026-12-25"
+    },
+    {
+      "repo": "zhanghongce/verilog-diff",
+      "day": "2026-12-25"
+    },
+    {
+      "repo": "Vivek0712/proof-chip",
+      "day": "2026-12-25"
+    },
+    {
+      "repo": "dz3ai/verif-template",
+      "day": "2026-12-25"
+    },
+    {
+      "repo": "lamda-bbo/Agentic-EDA",
+      "day": "2026-12-25"
     }
   ],
   "featured": [
@@ -6704,6 +6946,11 @@
       "repo": "crocs/redhand",
       "day": "2026-12-24",
       "id": "2026-12-24-redhand"
+    },
+    {
+      "repo": "ANRGUSC/verilog2lean",
+      "day": "2026-12-25",
+      "id": "2026-12-25-verilog2lean"
     }
   ]
 }

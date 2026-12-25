@@ -24,6 +24,7 @@ import { pageForme } from './parts/printing.ts';
 import { figureProofDesk } from './parts/proofing.ts';
 import { stampPress } from './parts/stamping.ts';
 import { witnessBoard } from './parts/witness.ts';
+import { proofBoard } from './parts/lecture.ts';
 import { budgetColumn, ledgerBook, lectern, pigeonholeSorter } from './parts/records.ts';
 import { drawerStore, filingCabinet, lockedCabinet, policyCabinet } from './parts/storage.ts';
 import { officeChair, table, trolley, workbench } from './parts/furniture.ts';
@@ -57,6 +58,7 @@ export const PARTS: readonly Part[] = [
   boundaryFence,
   bellBoard,
   witnessBoard,
+  proofBoard,
   figureProofDesk,
   conveyor,
   taskStation,
