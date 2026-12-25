@@ -26,7 +26,8 @@
 
 .om-game button:focus-visible,
 .om-game input:focus-visible,
-.om-game select:focus-visible {
+.om-game select:focus-visible,
+.om-ticker:focus-visible {
   outline: var(--pp-game-ring) solid var(--pp-signal);
   outline-offset: var(--pp-game-ring);
 }
@@ -176,7 +177,8 @@
 }
 
 .om-link {
-  min-height: var(--hf-space-8);
+  min-width: var(--nt-hit);
+  min-height: var(--nt-hit);
   padding: 0;
   border: 0;
   background: none;
@@ -199,12 +201,18 @@
   min-width: 0;
   min-height: var(--nt-hit);
   padding: 0 var(--hf-space-3);
-  border: 1px solid var(--pp-outline);
+  border: 1px solid var(--pp-face-line);
   border-radius: var(--pp-radius-md);
   background: var(--pp-ground);
   color: var(--pp-ink-strong);
   font-family: var(--pp-sans);
   font-size: var(--pp-fs-body);
+}
+
+/* A field's edge is all that marks it, so it takes the line that is seen; its hint is read like a caption. */
+.om-input::placeholder {
+  color: var(--pp-ink-muted);
+  opacity: 1;
 }
 
 .om-code,
@@ -308,7 +316,7 @@
   position: relative;
   height: var(--hf-space-3);
   overflow: hidden;
-  border: 1px solid var(--pp-outline);
+  border: 1px solid var(--pp-face-line);
   border-radius: var(--pp-radius-sm);
 }
 
@@ -527,6 +535,53 @@
 
   .om-screen .om-ticker {
     max-height: none;
+  }
+}
+
+/* An office for phones is read from across a room, on a television: the code, the meter and the clock
+   in the page's largest figures, and every line the room reads (the news, the desks, the quarters, where
+   to join) a size up. The host's own settings stay the size of a hand. */
+@container om-game (min-width: 960px) {
+  .om-screen .om-office-head h2 {
+    font-size: var(--pp-fs-hero);
+    line-height: var(--nt-lh-tight);
+  }
+
+  .om-screen .om-meter[data-big] .om-meter-words,
+  .om-screen .om-join,
+  .om-screen .om-verdict {
+    font-size: var(--pp-fs-h2);
+    line-height: var(--pp-lh-h2);
+  }
+
+  .om-screen .om-meter[data-big] .om-meter-count {
+    font-size: var(--pp-game-code);
+    line-height: var(--nt-lh-tight);
+  }
+
+  .om-screen .om-meter[data-big] .om-meter-clock {
+    color: var(--pp-ink-strong);
+    font-size: var(--pp-fs-stat);
+    font-weight: var(--pp-w-title);
+    line-height: var(--nt-lh-tight);
+  }
+
+  .om-screen .om-desks,
+  .om-screen .om-quarters,
+  .om-screen .om-ticker,
+  .om-screen .om-ending {
+    font-size: var(--pp-fs-mark);
+  }
+
+  .om-screen .om-by-kind,
+  .om-screen .om-about,
+  .om-screen .om-kicker,
+  .om-screen .om-desk-no {
+    font-size: var(--pp-fs-lead);
+  }
+
+  .om-screen .om-desks {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   }
 }
 

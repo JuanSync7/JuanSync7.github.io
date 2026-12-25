@@ -39,7 +39,7 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
   }, [at, unreadHere, newest, read]);
   return (
     <>
-      <div className="om-tabs om-tabs-small">
+      <div className="om-tabs om-tabs-small" role="group" aria-label="Chat groups">
         {view.groups.map((x) => (
           <button
             type="button"

@@ -9,7 +9,7 @@ export default function Task(p: TaskProps) {
   const say = str(item.view.say);
   const late = item.ms_left !== null && item.ms_left <= CONFIG.page.late_seconds * 1000;
   return (
-    <article className="om-task" data-timed={item.ms_left !== null || undefined} data-late={late || undefined} data-kind={item.kind} data-task={item.id}>
+    <article className="om-task" data-move={item.your_move || undefined} data-timed={item.ms_left !== null || undefined} data-late={late || undefined} data-kind={item.kind} data-task={item.id}>
       <header>
         <h3>{item.title}</h3>
         <span>{item.with.length ? `with ${item.with.join(', ')}` : 'alone'}</span>

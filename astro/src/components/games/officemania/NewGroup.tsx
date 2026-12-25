@@ -17,7 +17,7 @@ export default function NewGroup({ view, send }: { view: SeatView; send: Phone['
         setMembers([]);
       }}
     >
-      <h4 className="om-kicker">// new group</h4>
+      <h3 className="om-kicker">// new group</h3>
       <input className="om-input" aria-label="Group name" placeholder="Group name" value={name} maxLength={CONFIG.chat.name_length} onChange={(e) => setName(e.target.value)} />
       <div className="om-checks">
         {view.staff

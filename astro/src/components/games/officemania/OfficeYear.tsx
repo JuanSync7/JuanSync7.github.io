@@ -48,7 +48,7 @@ export default function OfficeYear({ view }: { view: OfficeView }) {
       </section>
       <section className="om-panel">
         <h3 className="om-kicker">// office news</h3>
-        <ul className="om-ticker">
+        <ul className="om-ticker" tabIndex={0} aria-label="Office news">
           {[...view.ticker].reverse().map((line, i) => (
             <li key={i}>{line}</li>
           ))}

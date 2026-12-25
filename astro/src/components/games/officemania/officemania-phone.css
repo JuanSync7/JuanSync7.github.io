@@ -25,9 +25,11 @@
   overflow-wrap: anywhere;
 }
 
-.om-phone-head strong {
+.om-phone-head h2 {
+  color: var(--pp-ink-strong);
   font-family: var(--pp-sans);
   font-size: var(--pp-fs-lead);
+  font-weight: var(--pp-w-title);
 }
 
 .om-task {
@@ -41,6 +43,11 @@
 
 .om-task[data-timed] {
   border-color: var(--pp-outline);
+}
+
+/* The jobs waiting on this phone's owner: the notepad's margin line down the card's side. */
+.om-task[data-move] {
+  border-left: var(--pp-margin-line-w) solid var(--pp-signal);
 }
 
 /* A timed job in its last seconds. */
@@ -256,6 +263,13 @@
   padding-left: var(--hf-space-3);
   border-left: 1px solid var(--pp-rule);
   list-style: none;
+}
+
+/* A word pressed inside a running line: as tall as a thumb needs, without pushing the lines apart. */
+.om-posts .om-link {
+  min-height: 0;
+  padding-block: var(--hf-space-3);
+  margin-block: calc(-1 * var(--hf-space-3));
 }
 
 /* A line that names this phone's owner: the notepad's margin line down its side. */

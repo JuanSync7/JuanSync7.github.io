@@ -77,6 +77,24 @@ export const CONTRAST: ContrastGroup[] = [
     ],
   },
   {
+    title: 'Officemania · /games/officemania/',
+    pairs: [
+      { role: 'Slip of paper: what a phone knows', fg: '--pp-ink-strong', ground: '--pp-art-paper', need: 'text' },
+      { role: 'Slip of paper: the reason beside an award', fg: '--pp-ink-muted', ground: '--pp-art-paper', need: 'text' },
+      { role: 'Reversed key, the printer screen', fg: '--pp-ground', ground: '--pp-ink-strong', need: 'text' },
+      { role: 'The clock on a late job', fg: '--pp-on-signal', ground: '--pp-signal', need: 'text' },
+      {
+        role: 'Field and meter edge',
+        fg: '--pp-face-line',
+        ground: '--pp-ground',
+        need: 'large',
+        note: 'a field has no other mark, and the track is where the target stands',
+      },
+      { role: 'Meter fill, behind', fg: '--pp-ink-strong', ground: '--pp-ground', need: 'large' },
+      { role: 'Meter fill ahead, focus ring, your-move line', fg: '--pp-signal', ground: '--pp-ground', need: 'large' },
+    ],
+  },
+  {
     title: 'Night system · the figure bench',
     pairs: [
       { role: 'Headings', fg: '--nt-ink-strong', ground: '--nt-ground', need: 'text' },

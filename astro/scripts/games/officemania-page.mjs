@@ -4,13 +4,18 @@
 // ending and into another year. It fails on a console error, on anything wider than the screen (the
 // door, the lobby, each tab of the phone, the office screen, the ending), when the game does not end,
 // when the person never heard a colleague, or when a kind of job done alone could not be played.
+// Every screen it stops on is also read in both themes for contrast (WCAG 2.2 AA), for the size of what
+// is pressed, the order of the headings and a meter's words (ui/access.mjs), and the door, the lobby and
+// a quarter are walked with Tab alone (ui/keys.mjs). The door and the office are opened from the keyboard.
 // The page's clock is driven from here, so a ten-minute game takes about a minute. It follows the
 // game's own scripts/solo_browser.cjs, with this site's names for the parts.
-// --plant=wide or --plant=error plants a fault first, to prove the run fails on it.
-// Usage: node scripts/games/officemania-page.mjs [--url=http://127.0.0.1:4400] [--width=390] [--dark] [--shots=<folder>] [--plant=wide|error]
+// --plant=wide, error, dim, small, ring or skip plants a fault first, to prove the run fails on it.
+// Usage: node scripts/games/officemania-page.mjs [--url=http://127.0.0.1:4400] [--width=390] [--dark] [--shots=<folder>] [--plant=wide|error|dim|small|ring|skip]
 // With no --url it serves the built site (npm run build first).
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
+import { access } from './ui/access.mjs';
+import { keys } from './ui/keys.mjs';
 import { serve } from './ui/serve.mjs';
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
@@ -19,14 +24,31 @@ const shots = arg('shots');
 const server = await serve(fileURLToPath(new URL('../..', import.meta.url)), arg('url'));
 const browser = await chromium.launch(process.env.PITS_CHROME ? { executablePath: process.env.PITS_CHROME } : {});
 const page = await browser.newPage({ viewport: { width: WIDTH, height: WIDTH < 600 ? 844 : 900 }, colorScheme: process.argv.includes('--dark') ? 'dark' : 'light' });
+/** Presses a button as a keyboard does: the focus is put on it, then Enter. */
+const enter = async (name) => {
+  await page.getByRole('button', { name, exact: true }).focus();
+  await page.keyboard.press('Enter');
+};
 const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('pageerror', (e) => errors.push(String(e)));
-const PLANTS = {
-  wide: () => document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: '.om-way { min-width: 600px; }' }))),
-  error: () => console.error('a planted console error'),
+const DARK = process.argv.includes('--dark');
+const STYLES = {
+  wide: '.om-way { min-width: 600px; }',
+  // Text too faint for its ground by night only, a key too small for a thumb, a button with no ring.
+  dim: '@media (prefers-color-scheme: dark) { .om-game .om-about { color: #555a62; } }',
+  small: '.om-game .om-key { min-height: 30px; }',
+  ring: '.om-game .om-key:focus-visible { outline: none; }',
 };
-if (arg('plant')) await page.addInitScript(PLANTS[arg('plant')]);
+const PLANTS = {
+  error: () => console.error('a planted console error'),
+  // A control the keyboard cannot reach: every key leaves the Tab order as it is drawn.
+  skip: () => new MutationObserver(() => document.querySelectorAll('.om-key:not([tabindex])').forEach((b) => b.setAttribute('tabindex', '-1'))).observe(document, { childList: true, subtree: true }),
+};
+const plant = arg('plant');
+if (plant && !STYLES[plant] && !PLANTS[plant]) throw new Error(`no such plant: ${plant}`);
+if (plant && STYLES[plant]) await page.addInitScript((css) => document.addEventListener('DOMContentLoaded', () => document.head.append(Object.assign(document.createElement('style'), { textContent: css }))), STYLES[plant]);
+else if (plant) await page.addInitScript(PLANTS[plant]);
 // The page's clock is driven by hand, so a press that cannot land must give up quickly in real time.
 page.setDefaultTimeout(3000);
 
@@ -45,6 +67,7 @@ const side = async (word) => {
   if ((await b.count()) && (await b.isVisible())) await b.click();
 };
 const wide = [];
+const hard = [];
 /** Everything in the game that reaches past the screen's edge, and a picture when asked. */
 async function measure(where) {
   const found = await page.evaluate((w) => {
@@ -57,6 +80,12 @@ async function measure(where) {
     return { out: out.slice(0, 4), scroll: document.documentElement.scrollWidth };
   }, WIDTH);
   if (found.out.length || found.scroll > WIDTH) wide.push(`${where}: page ${found.scroll}px wide; ${found.out.join('; ')}`);
+  // Both themes are read on every screen, whichever one the pictures are taken in.
+  for (const night of [DARK, !DARK]) {
+    await page.emulateMedia({ colorScheme: night ? 'dark' : 'light' });
+    hard.push(...(await access(page, `${where}, ${night ? 'night' : 'day'}`)));
+  }
+  await page.emulateMedia({ colorScheme: DARK ? 'dark' : 'light' });
   if (shots) {
     const top = await page.evaluate(() => (document.querySelector('.game-board')?.getBoundingClientRect().top ?? 0) + scrollY);
     const height = await page.evaluate(() => document.querySelector('.game-board .om-game')?.getBoundingClientRect().height ?? 600);
@@ -267,11 +296,13 @@ try {
   // The board is an island: it arrives over the network, in real time.
   await page.locator('.om-start').waitFor({ timeout: 30000 });
   await measure('start');
-  await page.getByRole('button', { name: 'Open a practice office', exact: true }).click();
-  for (let i = 0; i < 40 && !(await phone.locator('.om-phone-head strong').count()); i++) await tick(200);
+  hard.push(...(await keys(page, 'start')));
+  await enter('Open a practice office');
+  for (let i = 0; i < 40 && !(await phone.locator('.om-phone-head h2').count()); i++) await tick(200);
   await side('Office screen');
   await measure('lobby');
-  await page.getByRole('button', { name: 'Open the office', exact: true }).click();
+  hard.push(...(await keys(page, 'lobby')));
+  await enter('Open the office');
   await tick(200);
 
   const seen = new Set();
@@ -286,6 +317,10 @@ try {
         await tick(200);
         await measure(`phone-${name.toLowerCase()}`);
       }
+      await tab('Desk');
+      hard.push(...(await keys(page, 'a quarter, the desk')));
+      await tab('Chat');
+      hard.push(...(await keys(page, 'a quarter, chat')));
       await tab('Desk');
       await side('Office screen');
       await measure('office-quarter');
@@ -351,6 +386,7 @@ if (ended && heardLines === 0) problems.push('the person never heard a colleague
 for (const k of stuck) problems.push(`a ${k} job sat on the desk and could not be played`);
 for (const e of errors) problems.push(`console error: ${e}`);
 for (const w of wide) problems.push(`wider than ${WIDTH}px, ${w}`);
+for (const h of new Set(hard)) problems.push(`access, ${h}`);
 for (const p of problems) console.error(`officemania:page: ${p}`);
-console.log(problems.length ? `officemania:page: exit 1: ${problems.length} problem(s)` : `officemania:page: exit 0 OK: a whole practice game was played on the page at ${WIDTH}px, with no console error and nothing wider than the screen`);
+console.log(problems.length ? `officemania:page: exit 1: ${problems.length} problem(s)` : `officemania:page: exit 0 OK: a whole practice game was played on the page at ${WIDTH}px, with no console error, nothing wider than the screen, every screen read in both themes and the door, the lobby and a quarter walked with Tab alone`);
 process.exit(problems.length ? 1 : 0);

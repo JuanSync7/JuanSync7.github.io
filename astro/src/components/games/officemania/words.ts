@@ -29,3 +29,14 @@ export function mailOrder<M extends { id: number; opened: boolean }>(mails: M[],
   const read = (m: M): number => Number(inbox && m.opened && m.id !== reading);
   return [...mails].sort((a, b) => read(a) - read(b) || b.id - a.id);
 }
+
+/** Said to a screen reader, never shown: the jobs that have just landed on the desk. */
+export const heardTray = (titles: string[]): string => `New on your desk: ${titles.join(', ')}.`;
+
+/** Said to a screen reader, never shown: the year moving on. */
+export function heardPhase(view: SeatView): string {
+  if (view.phase === 'review') return 'Quarterly review.';
+  if (view.phase === 'ended') return view.outcome === 'lasted' ? 'The company lasted the year.' : 'The company folded.';
+  if (view.phase === 'quarter' && view.meter) return `Quarter ${view.meter.quarter} is open.`;
+  return '';
+}

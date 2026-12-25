@@ -7,6 +7,7 @@ import PhoneChat from './PhoneChat';
 import PhoneEnding from './PhoneEnding';
 import PhoneMail from './PhoneMail';
 import Task from './tasks/Task';
+import { useAnnounce } from './useAnnounce';
 import { unreadIn, type Seen } from './words';
 
 type Tab = 'desk' | 'mail' | 'chat' | 'staff';
@@ -19,6 +20,7 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
   const [first, setFirst] = useState<number | null>(null);
   const read = useCallback((group: number, post: number) => setSeen((s) => ({ ...s, [group]: post })), []);
   const { view, status, send } = phone;
+  const heard = useAnnounce(view);
   // A phone that cannot get in is told why and given the way back, where it can type another code.
   if (status.s === 'ended')
     return (
@@ -48,13 +50,17 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
   return (
     <div className="om-phone">
       <header className="om-phone-head">
-        <strong>{me}</strong>
+        <h2>{me}</h2>
         <span>
           {view.me.title}, desk {view.me.desk}
         </span>
         <span>{view.me.address}</span>
       </header>
       {view.meter && <Meter meter={view.meter} strikes={view.strikes} />}
+      {/* Always here, so what it comes to say is heard: a new job, the year moving on. */}
+      <p className="nt-sr" role="status">
+        {heard}
+      </p>
       {phone.refusal && (
         <p className="om-note" role="status">
           Not done: {phone.refusal}.

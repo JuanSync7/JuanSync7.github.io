@@ -17,7 +17,7 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
   const unread = view.inbox.filter((m) => !m.opened).length;
   return (
     <>
-      <div className="om-tabs om-tabs-small">
+      <div className="om-tabs om-tabs-small" role="group" aria-label="Mailbox">
         <button type="button" aria-pressed={box === 'inbox'} onClick={() => setBox('inbox')}>
           Inbox{unread > 0 ? ` (${unread} unread)` : ''}
         </button>
@@ -57,7 +57,7 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
           setFile('');
         }}
       >
-        <h4 className="om-kicker">// new mail</h4>
+        <h3 className="om-kicker">// new mail</h3>
         <select className="om-input" aria-label="To" value={to} onChange={(e) => setTo(e.target.value)}>
           <option value="">To</option>
           {view.staff

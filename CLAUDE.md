@@ -215,7 +215,12 @@ with no server. An office for phones needs the game's room server: its address i
 `officemania:check` (every copy is the one synced, none added or missing, and every mini-game the game lists has its
 line) and `officemania:selftest` are in `npm run check`; `npm run games:ui` measures its drawings with Meltdown's, and
 `npm run officemania:page` (after a build, or with `--url=`) plays a whole practice game on the page 390 px wide and
-fails on a console error or anything wider than the screen.
+fails on a console error or anything wider than the screen. On every screen it stops at it also reads both themes
+(`scripts/games/ui/access.mjs`: each text against its ground at WCAG 2.2 AA, everything pressed at `--nt-hit`, the
+order of the headings, words on a meter) and walks the door, the lobby and a quarter with Tab alone
+(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip` proves each. A colour pair the game adds goes in its group
+of `src/data/contrast-pairs.ts`. An office for phones (`.om-screen`) is set for a television: sizes there come from
+the type tokens, in `officemania.css`.
 
 ## Repo radar
 
