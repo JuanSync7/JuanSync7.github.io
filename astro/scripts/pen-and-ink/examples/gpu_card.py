@@ -41,7 +41,7 @@ def draw(palette=None):
     s.host("frame", "z", ZF, IN, holes=[DECK])
 
     # ground shadow, darkest at the card
-    s.ground_shadow((30, H + 4, 0), (L - 40, 0, 0), (-6, 40, 0), near=0.95, far=0.29)
+    s.ground_shadow((30, H + 0.5, 0), (L - 40, 0, 0), (-6, 40, 0))   # lighter than the face that casts it (R-INK-22)
 
     # the slot edge (y = H): backplate and board, fins, heat pipes, shroud
     S = lambda pts, y=H: [P(x, y, z) for x, z in pts]          # noqa: E731
