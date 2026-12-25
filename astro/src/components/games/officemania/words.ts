@@ -8,12 +8,13 @@ import * as C from '../../../lib/games/officemania/web/src/words/common';
 /** What the foot of the page says about the screen above it. */
 export const TAG = {
   practice: 'practice office',
+  table: 'every phone is yours',
   host: 'this screen is the office',
   joined: (code: string): string => `office ${code}`,
 } as const;
 
 /** The two sides of a practice office, where the page is too narrow to show both. */
-export const SIDE = { group: 'Which screen to show', office: 'Office screen', phone: 'Your phone' } as const;
+export const SIDE = { group: 'Which screen to show', office: 'Office screen', phone: 'Your phone', seat: (n: number): string => `Phone ${n}` } as const;
 
 /** Why the page offers practice only, when the site has no server for offices. */
 export const NOT_OPEN = {

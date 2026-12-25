@@ -1,51 +1,58 @@
 import { useEffect, useState } from 'react';
-import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import { memoryRooms } from '../../../lib/games/officemania/src/room/memory_link';
 import { useHost } from '../../../lib/games/officemania/web/src/sessions';
 import { SAY } from '../../../lib/games/officemania/web/src/words/common';
+import { HOOK } from './hooks';
+import type { Mode } from './modes';
 import Office from './Office';
 import Seat from './Seat';
 import { SIDE } from './words';
 
-type Side = 'office' | 'phone';
-const SIDES: readonly [Side, string][] = [
-  ['office', SIDE.office],
-  ['phone', SIDE.phone],
-];
-
 interface Props {
   code: string;
+  mode: Mode;
   onNew: () => void;
   onLeave: () => void;
 }
 
-/** An office and one phone in one page, joined with no network. Bots take the other desks. */
-export default function PracticeOffice({ code, onNew, onLeave }: Props) {
+/** An office and its phones in one page, joined with no network. Bots take the desks no phone has. */
+export default function PracticeOffice({ code, mode, onNew, onLeave }: Props) {
   const [rooms] = useState(memoryRooms);
   const { view, host, error } = useHost(
     code,
     () => rooms.host(code),
     (h) => {
-      if (h.game().phase === 'lobby') while (h.bots() < CONFIG.bots.solo_bots) if (h.add_bot() !== null) break;
+      if (h.game().phase === 'lobby') while (h.bots() < mode.bots) if (h.add_bot() !== null) break;
     },
   );
-  // On a narrow screen one side shows at a time: the office screen while it is set up, the phone once it opens.
-  const [side, setSide] = useState<Side>('office');
+  // On a narrow screen one side shows at a time: the office screen (0) while it is set up, the first phone once it opens.
+  const [side, setSide] = useState(0);
   const setup = view === null || view.phase === 'lobby';
-  useEffect(() => setSide(setup ? 'office' : 'phone'), [setup]);
+  useEffect(() => setSide(setup ? 0 : 1), [setup]);
   if (error) return <p className="om-note">{error}</p>;
   if (!view || !host.current) return <p role="status">{SAY.opening}</p>;
+  const seats = Array.from({ length: mode.phones }, (_x, i) => i + 1);
+  const many = mode.phones > 1;
   return (
-    <div className="om-practice" data-side={side}>
+    <div className="om-practice" data-side={side === 0 ? 'office' : 'phone'} data-table={many || undefined}>
       <div className="om-tabs om-sides" role="group" aria-label={SIDE.group}>
-        {SIDES.map(([s, word]) => (
-          <button type="button" key={s} aria-pressed={side === s} onClick={() => setSide(s)}>
-            {word}
+        <button type="button" data-om={HOOK.sideOffice} aria-pressed={side === 0} onClick={() => setSide(0)}>
+          {SIDE.office}
+        </button>
+        {seats.map((n) => (
+          <button type="button" key={n} data-om={HOOK.sidePhone} data-seat={n} aria-pressed={side === n} onClick={() => setSide(n)}>
+            {many ? SIDE.seat(n) : SIDE.phone}
           </button>
         ))}
       </div>
       <Office view={view} code={code} host={host.current} joinUrl={null} onNew={onNew} />
-      <Seat kept="officemania:solo-seat" join={() => rooms.join(code)} onLeave={onLeave} />
+      <div className="om-seats">
+        {seats.map((n) => (
+          <div className="om-seat" key={n} data-shown={side === n || undefined}>
+            <Seat kept={`${mode.kept}-seat${n === 1 ? '' : `-${n}`}`} seat={n} named={many} join={() => rooms.join(code)} onLeave={onLeave} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

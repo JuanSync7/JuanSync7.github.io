@@ -1,5 +1,5 @@
 /* Officemania's phone: one player's desk. A hairline case, the tabs, and each job a ruled card
-   with its own controls. On the practice page it stands beside the office screen. */
+   with its own controls. On the practice page it stands beside the office screen, and a table holds several in a row. */
 .om-phone {
   display: flex;
   flex-direction: column;
@@ -10,7 +10,7 @@
   margin-inline: auto;
 }
 
-.om-practice > .om-phone {
+.om-seat > .om-phone {
   padding: var(--hf-space-4);
   border: 1px solid var(--pp-ink-strong);
   border-radius: var(--hf-radius-2xl);

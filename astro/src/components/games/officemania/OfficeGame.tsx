@@ -2,16 +2,18 @@ import { useState } from 'react';
 import { BUTTON } from '../../../lib/games/officemania/web/src/words/phone';
 import GameButton from '../GameButton';
 import { clearAddress, codeInAddress, keepScreen, keptScreen, putInAddress, roomsBase, type Screen } from './edge';
+import { HOOK } from './hooks';
 import HostScreen from './HostScreen';
 import JoinedPhone from './JoinedPhone';
+import { SOLO, table } from './modes';
 import Practice from './Practice';
 import Start from './Start';
 import { TAG } from './words';
 import './officemania.css';
 import './officemania-phone.css';
 
-/** Officemania on the site: the door, then a practice office, an office for phones, or a phone joined
- *  by its code. The game's own rules and room run underneath, unchanged (lib/games/officemania). */
+/** Officemania on the site: the door, then a practice office, a table of phones, an office for phones,
+ *  or a phone joined by its code. The game's own rules and room run underneath, unchanged (lib/games/officemania). */
 export default function OfficeGame() {
   const base = roomsBase();
   const [joined, setJoined] = useState(() => (base ? codeInAddress() : null));
@@ -35,23 +37,24 @@ export default function OfficeGame() {
         <JoinedPhone code={joined} base={base} onLeave={leave} />
         <div className="om-foot">
           <span className="om-tag">{TAG.joined(joined)}</span>
-          <GameButton variant="outline" onClick={leave}>
+          <GameButton hook={HOOK.back} variant="outline" onClick={leave}>
             {BUTTON.back}
           </GameButton>
         </div>
       </div>
     );
-  if (screen === 'start') return (
+  if (screen === 'start')
+    return (
       <div className="om-game">
-        <Start rooms={base !== null} onJoin={join} onPractice={() => go('practice')} onHost={() => go('host')} />
+        <Start rooms={base !== null} onJoin={join} onPractice={() => go('practice')} onTable={() => go('table')} onHost={() => go('host')} />
       </div>
     );
   return (
     <div className="om-game">
-      {screen === 'host' && base ? <HostScreen base={base} /> : <Practice onLeave={leave} />}
+      {screen === 'host' && base ? <HostScreen base={base} /> : <Practice key={screen} mode={screen === 'table' ? table() : SOLO} onLeave={leave} />}
       <div className="om-foot">
         <span className="om-tag">{TAG[screen]}</span>
-        <GameButton variant="outline" onClick={leave}>
+        <GameButton hook={HOOK.back} variant="outline" onClick={leave}>
           {BUTTON.back}
         </GameButton>
       </div>

@@ -48,13 +48,13 @@ export function officeCode(key: string, fresh = false): string {
   return next;
 }
 
-export type Screen = 'start' | 'practice' | 'host';
+export type Screen = 'start' | 'practice' | 'table' | 'host';
 const SCREEN = 'officemania:screen';
 
 /** The screen this browser was on, so a reload keeps the office it was in. */
 export function keptScreen(): Screen {
   const found = localStorage.getItem(SCREEN);
-  return found === 'practice' || (found === 'host' && roomsBase() !== null) ? found : 'start';
+  return found === 'practice' || found === 'table' || (found === 'host' && roomsBase() !== null) ? found : 'start';
 }
 
 export const keepScreen = (screen: Screen): void => localStorage.setItem(SCREEN, screen);

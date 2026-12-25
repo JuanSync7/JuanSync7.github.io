@@ -3,6 +3,7 @@ import * as C from '../../../lib/games/officemania/web/src/words/common';
 import * as W from '../../../lib/games/officemania/web/src/words/office';
 import GameButton from '../GameButton';
 import Counted from './Counted';
+import { HOOK } from './hooks';
 
 interface Props {
   view: OfficeView;
@@ -14,7 +15,7 @@ interface Props {
 export default function OfficeEnding({ view, onNew, onAgain }: Props) {
   return (
     <section className="om-panel om-ending">
-      <h3 className="om-outcome">{C.outcome(view.outcome === 'lasted')}</h3>
+      <h3 className="om-outcome" data-om={HOOK.outcome}>{C.outcome(view.outcome === 'lasted')}</h3>
       {view.award && (
         <p>
           {W.PART.employee}
@@ -47,8 +48,10 @@ export default function OfficeEnding({ view, onNew, onAgain }: Props) {
         ))}
       </ul>
       <div className="om-actions">
-        <GameButton onClick={onAgain}>{W.BUTTON.again}</GameButton>
-        <GameButton variant="outline" onClick={onNew}>
+        <GameButton hook={HOOK.anotherYear} onClick={onAgain}>
+          {W.BUTTON.again}
+        </GameButton>
+        <GameButton hook={HOOK.openNew} variant="outline" onClick={onNew}>
           {C.BUTTON.open_new}
         </GameButton>
       </div>

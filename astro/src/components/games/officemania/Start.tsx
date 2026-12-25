@@ -3,6 +3,7 @@ import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import { isRoomCode } from '../../../lib/games/officemania/src/room/code';
 import * as W from '../../../lib/games/officemania/web/src/words/start';
 import GameButton from '../GameButton';
+import { HOOK } from './hooks';
 import { NOT_OPEN } from './words';
 
 interface Props {
@@ -10,19 +11,29 @@ interface Props {
   rooms: boolean;
   onJoin: (code: string) => void;
   onPractice: () => void;
+  onTable: () => void;
   onHost: () => void;
 }
 
-/** The door: join an office with its code, play alone with bots, or make this screen the office. */
-export default function Start({ rooms, onJoin, onPractice, onHost }: Props) {
+/** The door: play alone with bots, play every desk yourself, join an office with its code, or make this screen the office. */
+export default function Start({ rooms, onJoin, onPractice, onTable, onHost }: Props) {
   const [code, setCode] = useState('');
   const typed = code.trim().toUpperCase();
   return (
-    <div className="om-start">
+    <div className="om-start" data-om={HOOK.door}>
       <section className="om-way">
         <h2 className="om-kicker">{W.HEAD.solo}</h2>
         <p>{W.SAY.solo}</p>
-        <GameButton onClick={onPractice}>{W.BUTTON.solo}</GameButton>
+        <GameButton hook={HOOK.openPractice} onClick={onPractice}>
+          {W.BUTTON.solo}
+        </GameButton>
+      </section>
+      <section className="om-way">
+        <h2 className="om-kicker">{W.HEAD.table}</h2>
+        <p>{W.tableAbout(CONFIG.page.table_phones)}</p>
+        <GameButton hook={HOOK.openTable} variant="outline" onClick={onTable}>
+          {W.BUTTON.table}
+        </GameButton>
       </section>
       {rooms ? (
         <>
@@ -37,8 +48,8 @@ export default function Start({ rooms, onJoin, onPractice, onHost }: Props) {
                 if (isRoomCode(typed)) onJoin(typed);
               }}
             >
-              <input className="om-input om-code-input" aria-label={W.LABEL.code} value={code} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} maxLength={CONFIG.room.code_length} placeholder={W.LABEL.code} onChange={(e) => setCode(e.target.value)} />
-              <GameButton type="submit" variant="outline" disabled={!isRoomCode(typed)}>
+              <input className="om-input om-code-input" data-om={HOOK.joinCode} aria-label={W.LABEL.code} value={code} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} maxLength={CONFIG.room.code_length} placeholder={W.LABEL.code} onChange={(e) => setCode(e.target.value)} />
+              <GameButton hook={HOOK.join} type="submit" variant="outline" disabled={!isRoomCode(typed)}>
                 {W.BUTTON.join}
               </GameButton>
             </form>
@@ -46,7 +57,7 @@ export default function Start({ rooms, onJoin, onPractice, onHost }: Props) {
           <section className="om-way">
             <h2 className="om-kicker">{W.HEAD.host}</h2>
             <p>{W.SAY.host}</p>
-            <GameButton variant="outline" onClick={onHost}>
+            <GameButton hook={HOOK.openHost} variant="outline" onClick={onHost}>
               {W.BUTTON.host}
             </GameButton>
           </section>

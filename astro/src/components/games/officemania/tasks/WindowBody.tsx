@@ -1,6 +1,7 @@
 import { num, strs, type Fields } from '../../../../lib/games/officemania/web/src/read';
 import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
 import GameButton from '../../GameButton';
+import { HOOK } from '../hooks';
 import Junction from './Junction';
 import Lanes from './Lanes';
 import type { TaskProps } from './task-props';
@@ -17,7 +18,9 @@ export default function WindowBody({ item, act }: TaskProps) {
         <>
           {score}
           <Lanes lanes={lanes} at={num(v.tin)} mark={W.LABEL.tin} />
-          <GameButton onClick={() => act({ a: 'pour' })}>{W.BUTTON.pour}</GameButton>
+          <GameButton hook={HOOK.pour} onClick={() => act({ a: 'pour' })}>
+            {W.BUTTON.pour}
+          </GameButton>
         </>
       );
     return (
@@ -49,7 +52,7 @@ export default function WindowBody({ item, act }: TaskProps) {
       <Junction turn={null} words={W.SAY.junction} />
       <div className="om-picks">
         {strs(v.moves).map((m) => (
-          <button type="button" className="om-key" key={m} onClick={() => act({ a: 'drive', move: m })}>
+          <button type="button" className="om-key" key={m} data-om={HOOK.drive} data-move={m} onClick={() => act({ a: 'drive', move: m })}>
             {W.MOVE[m] ?? m}
           </button>
         ))}

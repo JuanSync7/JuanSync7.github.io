@@ -4,6 +4,7 @@ import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
 import * as C from '../../../lib/games/officemania/web/src/words/common';
 import * as W from '../../../lib/games/officemania/web/src/words/phone';
 import GameButton from '../GameButton';
+import { HOOK } from './hooks';
 import Meter from './Meter';
 import PhoneChat from './PhoneChat';
 import PhoneEnding from './PhoneEnding';
@@ -13,10 +14,24 @@ import { useAnnounce } from './useAnnounce';
 import { HEARD, unreadIn, type Seen } from './words';
 
 type Tab = 'desk' | 'mail' | 'chat' | 'staff';
-const TABS: readonly Tab[] = ['desk', 'mail', 'chat', 'staff'];
+const TABS: readonly [Tab, string][] = [
+  ['desk', HOOK.tabDesk],
+  ['mail', HOOK.tabMail],
+  ['chat', HOOK.tabChat],
+  ['staff', HOOK.tabStaff],
+];
+
+interface Props {
+  phone: Phone;
+  /** Which phone of the page this is, from 1, where the page holds its own phones. */
+  seat?: number;
+  /** What this phone is called among several on one page. */
+  name?: string;
+  onLeave: () => void;
+}
 
 /** One player's phone: who they are, the CEO meter, and the desk, mail, chat and staff tabs. */
-export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: () => void }) {
+export default function PhoneView({ phone, seat, name, onLeave }: Props) {
   const [tab, setTab] = useState<Tab>('desk');
   const [seen, setSeen] = useState<Seen>({});
   const [first, setFirst] = useState<number | null>(null);
@@ -26,14 +41,14 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
   // A phone that cannot get in is told why and given the way back, where it can type another code.
   if (status.s === 'ended')
     return (
-      <div className="om-phone">
+      <div className="om-phone" data-om={HOOK.phone} data-seat={seat}>
         <p className="om-note">{status.why}</p>
         <GameButton onClick={onLeave}>{W.BUTTON.back}</GameButton>
       </div>
     );
   if (!view)
     return (
-      <div className="om-phone">
+      <div className="om-phone" data-om={HOOK.phone} data-seat={seat}>
         <p role="status">{status.s === 'waiting' ? status.why : W.SAY.joining}</p>
       </div>
     );
@@ -50,9 +65,10 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
     setTab(next);
   };
   return (
-    <div className="om-phone">
+    <div className="om-phone" data-om={HOOK.phone} data-seat={seat}>
       <header className="om-phone-head">
-        <h2>{me}</h2>
+        {name && <span className="om-tag">{name}</span>}
+        <h2 data-om={HOOK.phoneName}>{me}</h2>
         <span>{C.titleAtDesk(view.me.title, view.me.desk)}</span>
         <span>{view.me.address}</span>
       </header>
@@ -66,9 +82,9 @@ export default function PhoneView({ phone, onLeave }: { phone: Phone; onLeave: (
           {C.notDone(phone.refusal)}
         </p>
       )}
-      <nav className="om-tabs" aria-label={HEARD.phone}>
-        {TABS.map((t) => (
-          <button type="button" key={t} aria-pressed={tab === t} onClick={() => open(t)}>
+      <nav className="om-tabs" aria-label={name ?? HEARD.phone}>
+        {TABS.map(([t, hook]) => (
+          <button type="button" key={t} data-om={hook} aria-pressed={tab === t} onClick={() => open(t)}>
             {counts[t]}
           </button>
         ))}

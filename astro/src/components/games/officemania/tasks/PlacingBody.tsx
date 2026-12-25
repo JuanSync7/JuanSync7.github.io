@@ -1,5 +1,6 @@
 import { list, num, nums, strs, type Fields } from '../../../../lib/games/officemania/web/src/read';
 import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
+import { HOOK } from '../hooks';
 import Numbers from './Numbers';
 import Places from './Places';
 import type { TaskProps } from './task-props';
@@ -31,7 +32,7 @@ export default function PlacingBody({ item, act }: TaskProps) {
     return (
       <>
         {tries}
-        <Numbers labels={items} most={slots} start={items.map(() => 0)} word={W.BUTTON.serve} done={(counts) => act({ a: 'serve', counts })} />
+        <Numbers labels={items} most={slots} start={items.map(() => 0)} word={W.BUTTON.serve} hook={HOOK.serve} done={(counts) => act({ a: 'serve', counts })} />
       </>
     );
   const got = list(v.got);
@@ -41,13 +42,13 @@ export default function PlacingBody({ item, act }: TaskProps) {
       <Places kind={item.kind} slots={slots} items={items} where={got.map((g) => num(g))} />
       {items.map((it, i) => (
         <div className="om-row" key={it}>
-          <span>{it}</span>
+          <span data-om={HOOK.itemLabel}>{it}</span>
           {got[i] !== null ? (
             <span>{W.inPlace(num(got[i]))}</span>
           ) : (
             <span className="om-picks">
               {Array.from({ length: slots }, (_x, s) => (
-                <button type="button" className="om-key" key={s} aria-label={W.itemTo(it, s + 1)} onClick={() => act({ a: 'place', item: i, slot: s + 1 })}>
+                <button type="button" className="om-key" key={s} data-om={HOOK.placeItem} data-item={i} data-slot={s + 1} aria-label={W.itemTo(it, s + 1)} onClick={() => act({ a: 'place', item: i, slot: s + 1 })}>
                   {s + 1}
                 </button>
               ))}

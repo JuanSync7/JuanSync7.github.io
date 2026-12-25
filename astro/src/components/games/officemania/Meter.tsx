@@ -1,6 +1,7 @@
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
 import { clock } from '../../../lib/games/officemania/web/src/read';
 import * as C from '../../../lib/games/officemania/web/src/words/common';
+import { HOOK } from './hooks';
 import { heardMeter } from './words';
 
 interface Props {
@@ -14,7 +15,7 @@ export default function Meter({ meter, strikes, big = false }: Props) {
   const share = (n: number): string => `${Math.min(100, (100 * n) / meter.target)}%`;
   const ahead = meter.delivered >= meter.pace;
   return (
-    <div className="om-meter" data-big={big || undefined}>
+    <div className="om-meter" data-om={HOOK.ceoMeter} data-big={big || undefined}>
       <div className="om-meter-words">
         <span>{C.quarterNo(meter.quarter)}</span>
         <span className="om-meter-count">{C.meterSoFar(Math.round(meter.delivered), Math.round(meter.target))}</span>

@@ -3,6 +3,7 @@ import { CONFIG } from '../../../lib/games/officemania/src/engine/config';
 import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
 import * as W from '../../../lib/games/officemania/web/src/words/phone';
+import { HOOK } from './hooks';
 import NewGroup from './NewGroup';
 import { HEARD, unreadIn, type Seen } from './words';
 
@@ -45,6 +46,7 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
           <button
             type="button"
             key={x.id}
+            data-om={HOOK.chatGroup}
             aria-pressed={x.id === g?.id}
             onClick={() => {
               setGroup(x.id);
@@ -66,9 +68,9 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
           )}
           <ul className="om-posts">
             {shown.map((p) => (
-              <li key={p.id} data-for-me={(forMe(p.text) && p.by !== me) || undefined}>
+              <li key={p.id} data-om={HOOK.chatLine} data-by={p.by} data-for-me={(forMe(p.text) && p.by !== me) || undefined}>
                 <strong>{p.by}</strong> {p.text}{' '}
-                <button type="button" className="om-link" onClick={() => setReply(p.id)}>
+                <button type="button" className="om-link" data-om={HOOK.chatReply} onClick={() => setReply(p.id)}>
                   {W.BUTTON.reply}
                 </button>
                 <ul>
@@ -92,8 +94,8 @@ export default function PhoneChat({ view, send, first, seen, read }: Props) {
               setReply(null);
             }}
           >
-            <input className="om-input" aria-label={W.LABEL.message} placeholder={reply === null ? W.LABEL.message : W.LABEL.reply_under} value={text} maxLength={CONFIG.chat.text_length} onChange={(e) => setText(e.target.value)} />
-            <button type="submit" className="om-key">
+            <input className="om-input" data-om={HOOK.chatMessage} aria-label={W.LABEL.message} placeholder={reply === null ? W.LABEL.message : W.LABEL.reply_under} value={text} maxLength={CONFIG.chat.text_length} onChange={(e) => setText(e.target.value)} />
+            <button type="submit" className="om-key" data-om={HOOK.chatPost}>
               {reply === null ? W.BUTTON.post : W.BUTTON.reply}
             </button>
           </form>

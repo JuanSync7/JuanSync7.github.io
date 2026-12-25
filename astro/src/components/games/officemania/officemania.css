@@ -596,15 +596,30 @@
 }
 
 /* The practice office: the office screen and your phone side by side when there is room; on a
-   narrow screen one at a time, chosen on the row above. */
+   narrow screen one at a time, chosen on the row above. A table of phones is the same page with a
+   phone for every desk: one at a time on a narrow screen, and in a row under the office screen
+   when there is room, so a task can be read from both of its ends at once. */
 .om-practice {
   display: flex;
   flex-direction: column;
   gap: var(--hf-space-5);
 }
 
-.om-practice[data-side='office'] > .om-phone,
-.om-practice[data-side='phone'] > .om-office {
+.om-seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  align-items: start;
+  gap: var(--hf-space-5);
+  min-width: 0;
+}
+
+.om-seat {
+  min-width: 0;
+}
+
+.om-practice[data-side='office'] > .om-seats,
+.om-practice[data-side='phone'] > .om-office,
+.om-seat:not([data-shown]) {
   display: none;
 }
 
@@ -616,12 +631,23 @@
     gap: var(--hf-space-8);
   }
 
+  .om-practice[data-table] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .om-practice > .om-sides {
     display: none;
   }
 
-  .om-practice[data-side] > .om-phone,
   .om-practice[data-side] > .om-office {
     display: flex;
+  }
+
+  .om-practice[data-side] > .om-seats {
+    display: grid;
+  }
+
+  .om-practice .om-seat {
+    display: block;
   }
 }

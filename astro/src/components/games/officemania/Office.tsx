@@ -1,4 +1,5 @@
 import { HEAD, deskLine } from '../../../lib/games/officemania/web/src/words/office';
+import { HOOK } from './hooks';
 import OfficeEnding from './OfficeEnding';
 import OfficeLobby from './OfficeLobby';
 import OfficeYear from './OfficeYear';
@@ -9,7 +10,7 @@ import { cut } from './words';
 export default function Office(p: OfficeProps) {
   const { view } = p;
   return (
-    <div className="om-office">
+    <div className="om-office" data-om={HOOK.office}>
       <header className="om-office-head">
         <h2>{view.company}</h2>
         {p.joinUrl && <span className="om-code">{p.code}</span>}
@@ -22,7 +23,7 @@ export default function Office(p: OfficeProps) {
             {view.desks.map((d) => {
               const [desk, who] = cut(deskLine(d.desk, d.first, d.last, d.connected));
               return (
-                <li key={d.desk} data-away={!d.connected || undefined}>
+                <li key={d.desk} data-om={HOOK.desk} data-away={!d.connected || undefined}>
                   <span className="om-desk-no">{desk}</span> {who}
                 </li>
               );

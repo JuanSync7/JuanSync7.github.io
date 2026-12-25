@@ -213,7 +213,9 @@ controls), drawn with the site's tokens; they show a view and send intents, and 
 imported from the synced words modules at the place the game's own screen uses it, and only what the game does not say
 (the foot's tags, the two-sides switch, the offices-not-open paragraph, what only a screen reader hears) is in the
 site's `words.ts`, kept to the game's glossary (`config/glossary.json`) as the rulebook words are. The practice office runs
-with no server. An office for phones needs the game's room server: its address is read from
+with no server, and so does the table of phones (`modes.ts`: one page holds the office screen and three phones, all yours).
+Every control a check presses carries a `data-om` hook named in `hooks.ts`; the page's checks find controls by hook
+(`scripts/games/ui/hooks.mjs`), never by the words on them, and `officemania:check` fails a label typed into one. An office for phones needs the game's room server: its address is read from
 `PUBLIC_OFFICEMANIA_ROOMS` (`edge.ts`), and without it the page offers practice only and says offices for phones are not open.
 `officemania:check` (every copy is the one synced, none added or missing, every mini-game the game lists has its
 line, no screen types a sentence the words modules hold, and no string of `words.ts` or the rulebook holds a word the
@@ -222,7 +224,7 @@ glossary bans: `scripts/games/officemania-words.ts` says what each misses) and `
 fails on a console error or anything wider than the screen. On every screen it stops at it also reads both themes
 (`scripts/games/ui/access.mjs`: each text against its ground at WCAG 2.2 AA, everything pressed at `--nt-hit`, the
 order of the headings, words on a meter) and walks the door, the lobby and a quarter with Tab alone
-(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip` proves each. A colour pair the game adds goes in its group
+(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip|mute` proves each (`mute`: the table, a phone whose answers are lost). A colour pair the game adds goes in its group
 of `src/data/contrast-pairs.ts`. An office for phones (`.om-screen`) is set for a television: sizes there come from
 the type tokens, in `officemania.css`.
 

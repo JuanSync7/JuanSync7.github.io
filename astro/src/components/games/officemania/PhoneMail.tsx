@@ -4,6 +4,7 @@ import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
 import { strs } from '../../../lib/games/officemania/web/src/read';
 import type { Phone } from '../../../lib/games/officemania/web/src/sessions';
 import * as W from '../../../lib/games/officemania/web/src/words/phone';
+import { HOOK } from './hooks';
 import { HEARD, mailOrder } from './words';
 
 /** The phone's mail: the inbox and what was sent, and a new mail with a file from the tray. */
@@ -28,9 +29,10 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
       </div>
       <ul className="om-mails">
         {mails.map((m) => (
-          <li key={m.id} data-unread={!(m.opened || box === 'sent') || undefined}>
+          <li key={m.id} data-om={HOOK.mailItem} data-unread={!(m.opened || box === 'sent') || undefined}>
             <button
               type="button"
+              data-om={HOOK.mailOpen}
               onClick={() => {
                 setOpen(m.id);
                 if (box === 'inbox' && !m.opened) send({ t: 'mail.open', mail: m.id });
@@ -59,7 +61,7 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
         }}
       >
         <h3 className="om-kicker">{W.HEAD.new_mail}</h3>
-        <select className="om-input" aria-label={W.LABEL.to} value={to} onChange={(e) => setTo(e.target.value)}>
+        <select className="om-input" data-om={HOOK.mailTo} aria-label={W.LABEL.to} value={to} onChange={(e) => setTo(e.target.value)}>
           <option value="">{W.LABEL.to}</option>
           {view.staff
             .filter((s) => s.address !== view.me.address)
@@ -69,14 +71,14 @@ export default function PhoneMail({ view, send }: { view: SeatView; send: Phone[
               </option>
             ))}
         </select>
-        <input className="om-input" aria-label={W.LABEL.subject} placeholder={W.LABEL.subject} value={subject} maxLength={CONFIG.mail.subject_length} onChange={(e) => setSubject(e.target.value)} />
-        <select className="om-input" aria-label={W.LABEL.attachment} value={file} onChange={(e) => setFile(e.target.value)}>
+        <input className="om-input" data-om={HOOK.mailSubject} aria-label={W.LABEL.subject} placeholder={W.LABEL.subject} value={subject} maxLength={CONFIG.mail.subject_length} onChange={(e) => setSubject(e.target.value)} />
+        <select className="om-input" data-om={HOOK.mailAttachment} aria-label={W.LABEL.attachment} value={file} onChange={(e) => setFile(e.target.value)}>
           <option value="">{W.LABEL.no_attachment}</option>
           {files.map((f) => (
             <option key={f}>{f}</option>
           ))}
         </select>
-        <button type="submit" className="om-key" disabled={!to}>
+        <button type="submit" className="om-key" data-om={HOOK.mailSend} disabled={!to}>
           {W.BUTTON.send}
         </button>
       </form>

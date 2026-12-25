@@ -3,13 +3,14 @@
 // its line in the rulebook, with no line left for a mini-game that is gone. The game's own source
 // under src/lib/games/officemania/ is held the same way: every file is the one the sync recorded,
 // none is missing and none was added here. Words are held too (officemania-words.ts): no screen
-// types a sentence the game has in its words modules, and the site's own words keep to its glossary.
+// types a sentence the game has in its words modules, the site's own words keep to its glossary, and
+// the scripts that play the page find every control by its hook: none holds a label of the game.
 //   npx tsx scripts/games/officemania-check.ts             check the site
 //   npx tsx scripts/games/officemania-check.ts --selftest  plant each breakage and prove it is caught
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { JOB_KINDS } from '../../src/data/officemania';
-import { gameWords, glossaryTerms, offGlossary, retyped } from './officemania-words';
+import { gameWords, glossaryTerms, labelled, labels, offGlossary, retyped } from './officemania-words';
 
 const here = (p: string): string => new URL(`../../${p}`, import.meta.url).pathname;
 const COPY = 'src/data/games/officemania-shelf.json';
@@ -113,11 +114,22 @@ export function wordProblems(game: ReadonlyMap<string, string>, screens: Readonl
   ];
 }
 
+/** The scripts that play the page in a browser. They find a control by its hook, never by its words. */
+const PLAYERS = ['scripts/games/officemania-page.mjs', 'scripts/games/ui/office-table.mjs', 'scripts/games/ui/hooks.mjs', 'scripts/games/ui/access.mjs', 'scripts/games/ui/keys.mjs'];
+
+/** Everything wrong with the scripts that play the page: a label of the game held in one of them. */
+export function playerProblems(game: ReadonlyMap<string, string>, players: ReadonlyMap<string, string>): string[] {
+  const names = labels(new Map([...game].filter(([path]) => path.startsWith('web/src/words/'))));
+  if (names.size === 0) return [`${ENGINE} holds no BUTTON, HEAD or LABEL words: run officemania:sync`];
+  return labelled(players, names);
+}
+
 const text = readFileSync(here(COPY), 'utf8');
 const lock: unknown = JSON.parse(readFileSync(here(LOCK), 'utf8'));
 const engine = engineFiles();
 const screens = screenFiles();
 const own = new Map(OWN.map((path) => [path, readFileSync(here(path), 'utf8')]));
+const players = new Map(PLAYERS.map((path) => [path, readFileSync(here(path), 'utf8')]));
 
 if (process.argv.includes('--selftest')) {
   const facts: Record<string, unknown> = JSON.parse(text);
@@ -179,16 +191,30 @@ if (process.argv.includes('--selftest')) {
     if (!ok) missed++;
     console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
   }
-  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own)];
+  const PAGE = 'scripts/games/officemania-page.mjs';
+  const playerCases: [string, Map<string, string>, Map<string, string>, string][] = [
+    ['a button of the game found by its words in the play-through', engine, with_(players, PAGE, (t) => `${t}\nawait page.getByRole('button', { name: 'Post', exact: true }).click();\n`), 'holds "Post", the game\'s phone.ts BUTTON.post'],
+    ['a field of the game found by its label in the table\'s play', engine, with_(players, 'scripts/games/ui/office-table.mjs', (t) => `${t}\nexport const pad = (card) => card.getByLabel('Enter code');\n`), 'holds "Enter code", the game\'s tasks.ts LABEL.code'],
+    ['a heading of the game inside a longer string', engine, with_(players, PAGE, (t) => `${t}\nconst news = page.locator('section:has-text("Office news") li');\n`), 'holds "Office news", the game\'s office.ts HEAD.news'],
+    ['a button of the game inside a pattern', engine, with_(players, 'scripts/games/ui/keys.mjs', (t) => `${t}\nexport const OPEN = /^Open the office$/;\n`), 'holds "Open the office", the game\'s office.ts BUTTON.open'],
+    ['a copy of the game with no words to name a control', new Map([...engine].filter(([path]) => !path.startsWith('web/src/words/'))), players, 'holds no BUTTON, HEAD or LABEL words'],
+  ];
+  for (const [name, game, scripts, want] of playerCases) {
+    const found = playerProblems(game, scripts);
+    const ok = found.some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
+  }
+  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players)];
   if (clean.length) console.log(`MISSED: the site as it stands should pass, but: ${clean.join('; ')}`);
   if (missed || clean.length) {
     console.error('officemania:selftest: exit 1: a breakage was not caught');
     process.exit(1);
   }
-  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length} breakages caught, and the site as it stands passes`);
+  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length + playerCases.length} breakages caught, and the site as it stands passes`);
 } else {
-  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own)];
+  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players)];
   for (const p of found) console.error(`officemania: ${p}`);
   if (found.length) process.exit(1);
-  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, and the site's own words keep to its glossary`);
+  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, the site's own words keep to its glossary, and the ${players.size} scripts that play the page hold no label of the game`);
 }

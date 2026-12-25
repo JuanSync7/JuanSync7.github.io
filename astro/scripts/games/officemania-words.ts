@@ -4,6 +4,9 @@
 //   offGlossary a sentence of the site's own holds a word the game's glossary bans (the synced
 //               config/glossary.json), outside the phrases it allows. The reading is the game's own
 //               (its test/words.test.ts): a banned word is matched whole, in any case, with its plural.
+//   labelled    a script that plays the page holds the words of one of the game's controls, headings
+//               or field names (a BUTTON, HEAD or LABEL constant of the words modules) instead of
+//               finding the thing by its hook (`data-om`, components/games/officemania/hooks.ts).
 // What they do not catch is said beside each.
 import ts from 'typescript';
 
@@ -124,5 +127,52 @@ export function offGlossary(own: ReadonlyMap<string, string>, terms: readonly Te
   for (const [file, source] of own)
     for (const said of typed(file, source).filter((x) => !x.name))
       for (const b of banned(said.text.replace(/\u2019/g, "'"), terms)) out.push(`${file}:${said.line} "${said.text.slice(0, 60)}" holds the banned word ${b}: reword it, or have the game add an allow entry to its glossary`);
+  return out;
+}
+
+/** The groups of the words modules that name something on the screen: what is pressed, a heading, a field. */
+const NAMING = ['BUTTON', 'HEAD', 'LABEL'];
+
+/** Every word a BUTTON, HEAD or LABEL constant of the words modules holds, with where it is from ("phone.ts BUTTON.post"). */
+export function labels(modules: ReadonlyMap<string, string>): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [file, source] of modules) {
+    const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+    for (const statement of tree.statements) {
+      if (!ts.isVariableStatement(statement)) continue;
+      for (const d of statement.declarationList.declarations) {
+        if (!ts.isIdentifier(d.name) || !NAMING.includes(d.name.text) || !d.initializer) continue;
+        const object = ts.isAsExpression(d.initializer) ? d.initializer.expression : d.initializer;
+        if (!ts.isObjectLiteralExpression(object)) continue;
+        for (const prop of object.properties)
+          if (ts.isPropertyAssignment(prop) && ts.isStringLiteralLike(prop.initializer) && !out.has(flat(prop.initializer.text))) out.set(flat(prop.initializer.text), `${file.split('/').pop() ?? file} ${d.name.text}.${prop.name.getText(tree)}`);
+      }
+    }
+  }
+  return out;
+}
+
+/** Each place a script that plays the page holds a label of the game: a string that is one, or a string
+ *  or a pattern that holds one of two words or more.
+ *  Not caught: a one-word label inside a longer string or a pattern ("Sign" in a sentence), a label
+ *  put together from pieces or written in another case, a label a function of the words modules
+ *  makes ("Desk (2)"), and the words a script reads off the screen to play by (a card's own sentence,
+ *  what a colleague said in chat): those are what a person reads, not what a script presses. */
+export function labelled(scripts: ReadonlyMap<string, string>, names: ReadonlyMap<string, string>): string[] {
+  const out: string[] = [];
+  const long = [...names.keys()].filter((n) => words(n) >= 2);
+  for (const [file, source] of scripts) {
+    const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    const found: { text: string; line: number }[] = typed(file, source).map((said) => ({ text: said.text, line: said.line }));
+    const visit = (node: ts.Node): void => {
+      if (ts.isRegularExpressionLiteral(node)) found.push({ text: node.text, line: tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1 });
+      ts.forEachChild(node, visit);
+    };
+    visit(tree);
+    for (const { text, line } of found) {
+      const hit = names.has(text) ? text : long.find((n) => text.includes(n));
+      if (hit !== undefined) out.push(`${file}:${line} holds "${hit}", the game's ${names.get(hit) ?? ''}: find it by its hook instead (data-om, named in components/games/officemania/hooks.ts)`);
+    }
+  }
   return out;
 }
