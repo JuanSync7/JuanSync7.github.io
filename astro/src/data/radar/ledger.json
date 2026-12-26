@@ -5086,6 +5086,172 @@
           "note": "2026-12-25 follow-up: 1 star and the last push on 23 December."
         }
       ]
+    },
+    {
+      "day": "2026-12-26",
+      "focus": "inference and site tooling",
+      "main": "2026-12-26-hoelder-budget-kernels",
+      "search": "2026-12-26-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 379,
+          "picks": 7
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 1,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "Leejinhoe/hoelder-budget-kernels",
+          "url": "https://github.com/Leejinhoe/hoelder-budget-kernels",
+          "what": "GPU code for a language model that scales the inputs of each matrix product onto a whole-number grid, so the same input gives the same output bits whatever the batch or the graphics card tested.",
+          "language": "Cuda",
+          "license": "source available, all rights reserved",
+          "stars": 0,
+          "lastActivity": "2026-12-25",
+          "area": "Inference engines and inference silicon",
+          "fit": 5,
+          "fitWhy": "The profile asks for inference engines and for checks a machine can replay. The repository ships published hashes and a script that passes or fails against them.",
+          "verdict": "study",
+          "caution": "Nine days old with no stars. One model family on the cards the authors tested. The licence allows reading, running and checking only, and grants no patent right. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "chi2liu/gguflash",
+          "url": "https://github.com/chi2liu/gguflash",
+          "what": "An engine that runs GGUF model files on NVIDIA cards and uses a small draft model to guess ahead, with output it reports as identical to plain decoding.",
+          "language": "Cuda",
+          "license": "Apache-2.0",
+          "stars": 62,
+          "lastActivity": "2026-12-25",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "The profile asks for inference engines. The claim of unchanged output is one a reader can test by comparing two runs.",
+          "verdict": "study",
+          "caution": "The speed and identical-output figures are the authors' own. It installs prebuilt GPU binaries and serves a network port, so it needs a security review first. Nothing was run. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "solomonriaz/llm-serving-scheduler",
+          "url": "https://github.com/solomonriaz/llm-serving-scheduler",
+          "what": "A study of which waiting request a model server should start next, with a simulator built on timings from one laptop.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-24",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "The profile asks for inference engines. It states what the faster average costs the slowest requests.",
+          "verdict": "study",
+          "caution": "No stars. The server is simulated from a fitted cost model of one small model, and the author says the absolute seconds do not carry over. Nothing was rerun. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "sernote/kv-handbook",
+          "url": "https://github.com/sernote/kv-handbook",
+          "what": "An interactive handbook on reusing the stored attention state of a language model server, with simulators and benchmarks.",
+          "language": "TypeScript",
+          "license": "MIT for code, CC BY 4.0 for text",
+          "stars": 16,
+          "lastActivity": "2026-12-25",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The profile asks for inference engines, and the handbook is built as a static Astro site with figures.",
+          "verdict": "study",
+          "caution": "A guide, not a tool. Its benchmarks are the author's own and were not checked. Only the README and licence were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ShazMoghaddam/bezel-diagram",
+          "url": "https://github.com/ShazMoghaddam/bezel-diagram",
+          "what": "A tool that draws one diagram of a repository from a small file and checks that the line of code quoted behind each arrow is really there.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-25",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "The profile lists diagrams and prefers checks over prompts. The drawing is made by plain code and each arrow carries evidence.",
+          "verdict": "study",
+          "caution": "Three days old with 1 star. The project says a found quote does not prove the arrow is right. The optional drafting step sends code to a model provider with your key, so it needs a security review first. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "qybaihe/grf",
+          "url": "https://github.com/qybaihe/grf",
+          "what": "A Rust program that draws Mermaid flowcharts without a browser and checks them for overlaps, crossings and weak contrast.",
+          "language": "Rust",
+          "license": "MIT or Apache-2.0",
+          "stars": 0,
+          "lastActivity": "2026-12-20",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "The profile lists diagrams and figures, and prefers deterministic checks. Layout faults are reported by rule.",
+          "verdict": "study",
+          "caution": "No stars. The speed figures are the authors' own. The offered installer pipes a script to a shell and can add a skill and a server to coding agents, so it needs a security review first. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "merfolk-js/mermaid-kit",
+          "url": "https://github.com/merfolk-js/mermaid-kit",
+          "what": "An Astro integration that turns Mermaid code blocks into themed, captioned figures that can be enlarged.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-12-26",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "The profile is about an Astro site with diagrams.",
+          "verdict": "watch",
+          "caution": "Twelve days old with 2 stars. It draws diagrams in the visitor's browser. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "Dao-AILab/sealkv-kv-quant-inference",
+          "note": "2026-12-26 follow-up: 39 stars and the last push on 18 December."
+        },
+        {
+          "repo": "latrixlabs/flash-hadamard",
+          "note": "2026-12-26 follow-up: 37 stars and the last push on 16 December."
+        },
+        {
+          "repo": "strongeron/design-system-audit",
+          "note": "2026-12-26 follow-up: 13 stars and the last push on 13 December."
+        }
+      ]
     }
   ],
   "catalogue": [
@@ -5904,6 +6070,54 @@
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2026-12-25"
+    },
+    {
+      "repo": "Leejinhoe/hoelder-budget-kernels",
+      "url": "https://github.com/Leejinhoe/hoelder-budget-kernels",
+      "what": "GPU code for a language model that scales the inputs of each matrix product onto a whole-number grid, so the same input gives the same output bits whatever the batch or the graphics card tested.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-26"
+    },
+    {
+      "repo": "chi2liu/gguflash",
+      "url": "https://github.com/chi2liu/gguflash",
+      "what": "An engine that runs GGUF model files on NVIDIA cards and uses a small draft model to guess ahead, with output it reports as identical to plain decoding.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-26"
+    },
+    {
+      "repo": "solomonriaz/llm-serving-scheduler",
+      "url": "https://github.com/solomonriaz/llm-serving-scheduler",
+      "what": "A study of which waiting request a model server should start next, with a simulator built on timings from one laptop.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-26"
+    },
+    {
+      "repo": "sernote/kv-handbook",
+      "url": "https://github.com/sernote/kv-handbook",
+      "what": "An interactive handbook on reusing the stored attention state of a language model server, with simulators and benchmarks.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-26"
+    },
+    {
+      "repo": "ShazMoghaddam/bezel-diagram",
+      "url": "https://github.com/ShazMoghaddam/bezel-diagram",
+      "what": "A tool that draws one diagram of a repository from a small file and checks that the line of code quoted behind each arrow is really there.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-26"
+    },
+    {
+      "repo": "qybaihe/grf",
+      "url": "https://github.com/qybaihe/grf",
+      "what": "A Rust program that draws Mermaid flowcharts without a browser and checks them for overlaps, crossings and weak contrast.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2026-12-26"
     }
   ],
   "seen": [
@@ -6794,6 +7008,34 @@
     {
       "repo": "lamda-bbo/Agentic-EDA",
       "day": "2026-12-25"
+    },
+    {
+      "repo": "Leejinhoe/hoelder-budget-kernels",
+      "day": "2026-12-26"
+    },
+    {
+      "repo": "chi2liu/gguflash",
+      "day": "2026-12-26"
+    },
+    {
+      "repo": "solomonriaz/llm-serving-scheduler",
+      "day": "2026-12-26"
+    },
+    {
+      "repo": "sernote/kv-handbook",
+      "day": "2026-12-26"
+    },
+    {
+      "repo": "ShazMoghaddam/bezel-diagram",
+      "day": "2026-12-26"
+    },
+    {
+      "repo": "qybaihe/grf",
+      "day": "2026-12-26"
+    },
+    {
+      "repo": "merfolk-js/mermaid-kit",
+      "day": "2026-12-26"
     }
   ],
   "featured": [
@@ -6951,6 +7193,11 @@
       "repo": "ANRGUSC/verilog2lean",
       "day": "2026-12-25",
       "id": "2026-12-25-verilog2lean"
+    },
+    {
+      "repo": "Leejinhoe/hoelder-budget-kernels",
+      "day": "2026-12-26",
+      "id": "2026-12-26-hoelder-budget-kernels"
     }
   ]
 }
