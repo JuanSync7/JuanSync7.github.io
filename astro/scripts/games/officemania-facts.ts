@@ -1,4 +1,4 @@
-// What officemania:check reads of hooks and of facts. Three rules, each exact about what it sees:
+// What officemania:check reads of hooks, of facts and of chance. Four rules, each exact about what it sees:
 //   hookClashes  the site's own hook table (components/games/officemania/hooks.ts) holds a name the
 //                game's table has (the synced web/src/hooks.ts), by its key or by its value, so there
 //                would be two names for one thing.
@@ -7,6 +7,9 @@
 //   factReads    a script that plays the page recovers a fact from the page's words instead of
 //                reading the data a screen draws beside a hook (`data-*`). The reading is the game's
 //                own (pageWordFaults of its test/facts.test.ts).
+//   steadyFaults a script of the play-through reads the time of day, throws dice, waits in real time,
+//                sets the page's clock or opens a page itself, anywhere but in ui/draw.mjs, the one
+//                place the draw is held; or the play-through opens its page before the draw is held.
 // What each does not catch is said beside it.
 import ts from 'typescript';
 
@@ -122,5 +125,66 @@ export function factReads(scripts: ReadonlyMap<string, string>, allowed: readonl
     visit(tree);
     for (const [what, n] of left) if (n > 0) found.push(`${file} is allowed ${what} ${n} more time(s) than it uses it: take the entry down in officemania-check.ts`);
   }
+  return found;
+}
+
+/** The page's clock set by hand. `runFor` and `fastForward` are not here: they give the game its seconds. */
+const CLOCK_SETTERS = ['install', 'pauseAt', 'resume', 'setFixedTime', 'setSystemTime'];
+const DICE = ['random', 'getRandomValues', 'randomUUID'];
+const REAL_WAITS = ['setTimeout', 'setInterval', 'waitForTimeout'];
+
+/** Where a script of the play-through lets the time of day, the machine's speed or the dice in, each with
+ *  its line. `entry` is the script that opens the page: it must hold the draw (`holdDraw(page, ...)`) and
+ *  only then open the page (`open(page, ...)`).
+ *  Caught, unless it is one of `allowed` (each with its reason and how often it may stand): any use of
+ *  `Date`, and `performance.now`; `Math.random`, `getRandomValues` and `randomUUID`, read or replaced;
+ *  `setTimeout`, `setInterval` and `waitForTimeout`; `<x>.clock.install`, `pauseAt`, `resume`,
+ *  `setFixedTime` and `setSystemTime`; and `goto`. An allowance used less often than it says is a fault
+ *  too, so the list cannot hold more than the scripts do.
+ *  Not caught: a name reached through `e[name]` or under another name (`const d = Date` is caught at
+ *  `Date`, a dice thrower handed in from another module is not); the real time Playwright itself waits
+ *  for a press or a `waitFor` (a bound on giving up, which a stopped clock makes the same on any machine
+ *  unless one press takes longer than the bound); time the page's own code reads, which is what the held
+ *  clock is for; chance that is neither the clock nor the dice (the order two network answers arrive in);
+ *  and the scripts not handed in. */
+export function steadyFaults(scripts: ReadonlyMap<string, string>, allowed: readonly Allowed[], entry: string): string[] {
+  const found: string[] = [];
+  for (const [file, source] of scripts) {
+    const left = new Map(allowed.filter((a) => a.file === file).map((a) => [a.what, a.times]));
+    const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    const at = (n: ts.Node): string => `${file}:${tree.getLineAndCharacterOfPosition(n.getStart(tree)).line + 1}`;
+    const say = (n: ts.Node, what: string, why: string): void => {
+      const times = left.get(what) ?? 0;
+      if (times > 0) left.set(what, times - 1);
+      else found.push(`${at(n)} ${why} (${what}): only ui/draw.mjs holds the draw`);
+    };
+    const held: number[] = [];
+    const opened: number[] = [];
+    const visit = (n: ts.Node): void => {
+      if (ts.isIdentifier(n)) {
+        const named = ts.isPropertyAccessExpression(n.parent) && n.parent.name === n;
+        const on = named && ts.isPropertyAccessExpression(n.parent) ? n.parent.expression : null;
+        if (n.text === 'Date' && !named) say(n, 'Date', 'reads the time of day');
+        if (n.text === 'now' && on && ts.isIdentifier(on) && on.text === 'performance') say(n, 'performance.now', 'reads the time of day');
+        if (DICE.includes(n.text) && (n.text !== 'random' || (on && ts.isIdentifier(on) && on.text === 'Math'))) say(n, n.text, 'throws dice of its own');
+        if (REAL_WAITS.includes(n.text)) say(n, n.text, 'waits in real time');
+        if (CLOCK_SETTERS.includes(n.text) && on && ts.isPropertyAccessExpression(on) && on.name.text === 'clock') say(n, n.text, "sets the page's clock itself");
+        if (n.text === 'goto' && named) say(n, 'goto', 'opens a page without waiting for it to draw');
+      }
+      if (file === entry && ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.arguments[0]?.getText(tree) === 'page') {
+        if (n.expression.text === 'holdDraw') held.push(n.getStart(tree));
+        if (n.expression.text === 'open') opened.push(n.getStart(tree));
+      }
+      ts.forEachChild(n, visit);
+    };
+    visit(tree);
+    for (const [what, n] of left) if (n > 0) found.push(`${file} is allowed ${what} ${n} more time(s) than it uses it: take the entry down in officemania-check.ts`);
+    if (file !== entry) continue;
+    const first = Math.min(...held);
+    if (held.length === 0) found.push(`${file} never holds its draw: call holdDraw(page, ...) of ui/draw.mjs before the page is opened`);
+    if (opened.length === 0) found.push(`${file} never opens its page with open(page, ...) of ui/draw.mjs`);
+    for (const o of opened) if (o < first) found.push(`${file}:${tree.getLineAndCharacterOfPosition(o).line + 1} opens a page before its draw is held`);
+  }
+  if (!scripts.has(entry)) found.push(`${entry} was not handed in: the play-through's own script must be read`);
   return found;
 }

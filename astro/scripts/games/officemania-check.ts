@@ -7,13 +7,15 @@
 // the scripts that play the page find every control by its hook: none holds a label of the game.
 // Hooks and facts are held as well (officemania-facts.ts): the site's own hook table holds no name the
 // game's table has, no screen types a hook's name, every hook of the game is drawn by a screen here,
-// and the play-through reads a fact from the data beside a hook, never out of the page's words.
+// and the play-through reads a fact from the data beside a hook, never out of the page's words. Its
+// scripts read no time of day, throw no dice, wait in no real time and set no clock of their own: the
+// draw is held in ui/draw.mjs alone, and the selftest also proves what that file does with a draw.
 //   npx tsx scripts/games/officemania-check.ts             check the site
 //   npx tsx scripts/games/officemania-check.ts --selftest  plant each breakage and prove it is caught
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { JOB_KINDS } from '../../src/data/officemania';
-import { factReads, hookClashes, hookTable, hookUse, type Allowed } from './officemania-facts';
+import { factReads, hookClashes, hookTable, hookUse, steadyFaults, type Allowed } from './officemania-facts';
 import { gameWords, glossaryTerms, labelled, labels, offGlossary, retyped } from './officemania-words';
 
 const here = (p: string): string => new URL(`../../${p}`, import.meta.url).pathname;
@@ -151,12 +153,100 @@ export function factProblems(players: ReadonlyMap<string, string>): string[] {
   return factReads(new Map([...players].filter(([path]) => FACT_READERS.includes(path))), ALLOWED);
 }
 
+const DRAW = 'scripts/games/ui/draw.mjs';
+const SERVE = 'scripts/games/ui/serve.mjs';
+/** The scripts the play-through is made of, held to the one place the draw is held. */
+const STEADY = [...PLAYERS, DRAW, SERVE];
+/** What those scripts keep of the clock, the dice and real time, each with its reason and how often it stands. */
+const HELD: Allowed[] = [
+  { file: DRAW, what: 'Date', times: 1, why: 'where a fresh draw starts: the time of day, read once' },
+  { file: DRAW, what: 'getRandomValues', times: 1, why: "the page's dice are replaced by ones that give the same numbers for one draw" },
+  { file: DRAW, what: 'random', times: 1, why: 'the same, for anything on the page that throws Math.random' },
+  { file: DRAW, what: 'install', times: 1, why: "the page's clock is put at the draw" },
+  { file: DRAW, what: 'pauseAt', times: 1, why: 'and stopped there' },
+  { file: DRAW, what: 'goto', times: 1, why: 'open: the page is opened and waited for until it has drawn' },
+  { file: SERVE, what: 'Date', times: 2, why: 'a bounded wait for the preview server it starts, before any page is opened' },
+  { file: SERVE, what: 'setTimeout', times: 1, why: 'the same wait' },
+  { file: SERVE, what: 'goto', times: 1, why: "lobby is Meltdown's, and this play-through never calls it" },
+];
+
+/** Everything wrong with how the play-through holds its draw. */
+export function steadyProblems(scripts: ReadonlyMap<string, string>): string[] {
+  return steadyFaults(scripts, HELD, 'scripts/games/officemania-page.mjs');
+}
+
+interface Draw {
+  FIXED: number;
+  startOf: (draw: string | undefined, wall?: number) => number;
+  holdDraw: (page: unknown, at: number) => Promise<void>;
+}
+const isDraw = (x: unknown): x is Draw => isRecord(x) && typeof x.FIXED === 'number' && typeof x.startOf === 'function' && typeof x.holdDraw === 'function';
+
+/** What ui/draw.mjs does with a draw, tried on a page that only writes down what is asked of it. Each line is a fault. */
+export async function drawProblems(d: Draw): Promise<string[]> {
+  const out: string[] = [];
+  const must = (ok: boolean, what: string): void => void (ok || out.push(`${DRAW}: ${what}`));
+  must(d.startOf(undefined, 1) === d.FIXED && d.startOf('', 2) === d.FIXED, 'a run that names no draw does not start at FIXED');
+  must(d.startOf('fresh', 1234) === 1234, 'a fresh draw does not start at the time of day');
+  must(d.startOf('1767603600123', 5) === 1767603600123, 'a number does not play that draw again');
+  for (const junk of ['soon', '-1', '1.5', '1e400']) {
+    let refused = false;
+    try {
+      d.startOf(junk, 5);
+    } catch {
+      refused = true;
+    }
+    must(refused, `the draw "${junk}" is not refused`);
+  }
+  const asked: string[] = [];
+  const dice: { fn: unknown; seed: unknown }[] = [];
+  const page = {
+    clock: { install: async (o?: { time?: number }) => void asked.push(`install ${o?.time}`), pauseAt: async (at: number) => void asked.push(`pauseAt ${at}`) },
+    addInitScript: async (fn: unknown, seed: unknown) => void (asked.push('dice'), dice.push({ fn, seed })),
+  };
+  const lines: string[] = [];
+  const log = console.log;
+  console.log = (...args: unknown[]) => void lines.push(args.map(String).join(' '));
+  try {
+    await d.holdDraw(page, 4242);
+  } finally {
+    console.log = log;
+  }
+  must(asked.join(', ') === 'install 4242, pauseAt 4242, dice', `the clock is not put at the draw, stopped, and the dice fixed, in that order (${asked.join(', ')})`);
+  must(lines.some((l) => l.includes('--draw=4242')), 'the run does not print the number that plays its game again');
+  // The dice: one draw gives one run of numbers, another draw another. This process's own dice are put back after.
+  const fix = dice[0]?.fn;
+  const seed = dice[0]?.seed;
+  if (typeof fix !== 'function' || typeof seed !== 'number') return [...out, `${DRAW}: the dice are not fixed from the draw`];
+  const bytes = Object.getOwnPropertyDescriptor(crypto, 'getRandomValues');
+  const random = Math.random;
+  const thrown = (from: number): string => {
+    fix(from);
+    return [...crypto.getRandomValues(new Uint8Array(16)), Math.random(), Math.random()].join(',');
+  };
+  try {
+    const a = thrown(seed);
+    must(thrown(seed) === a, 'one draw gives two runs of numbers');
+    must(thrown(seed + 1) !== a, 'another draw gives the same numbers');
+    must(new Set(a.split(',')).size > 8, 'the numbers are all alike');
+  } finally {
+    Math.random = random;
+    if (bytes) Object.defineProperty(crypto, 'getRandomValues', bytes);
+    else Reflect.deleteProperty(crypto, 'getRandomValues');
+  }
+  return out;
+}
+const loaded: unknown = await import(here(DRAW));
+if (!isDraw(loaded)) throw new Error(`${DRAW} does not export FIXED, startOf and holdDraw`);
+const draw = loaded;
+
 const text = readFileSync(here(COPY), 'utf8');
 const lock: unknown = JSON.parse(readFileSync(here(LOCK), 'utf8'));
 const engine = engineFiles();
 const screens = screenFiles();
 const own = new Map(OWN.map((path) => [path, readFileSync(here(path), 'utf8')]));
 const players = new Map(PLAYERS.map((path) => [path, readFileSync(here(path), 'utf8')]));
+const steady = new Map(STEADY.map((path) => [path, readFileSync(here(path), 'utf8')]));
 
 if (process.argv.includes('--selftest')) {
   const facts: Record<string, unknown> = JSON.parse(text);
@@ -261,16 +351,50 @@ if (process.argv.includes('--selftest')) {
     if (!ok) missed++;
     console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
   }
-  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players)];
+  const HOLD = 'await holdDraw(page, START);';
+  const steadyCases: [string, Map<string, string>, string][] = [
+    ['the play-through reads the time of day', with_(steady, PAGE, (t) => `${t}\nconst began = Date.now();\n`), `reads the time of day (Date)`],
+    ['a part measures how long a walk took', with_(steady, 'scripts/games/ui/keys.mjs', (t) => `${t}\nexport const took = () => performance.now();\n`), 'reads the time of day (performance.now)'],
+    ['the table throws dice for the word it types', with_(steady, TABLE, (t) => `${t}\nexport const word = () => ['tea', 'chess'][Math.floor(Math.random() * 2)];\n`), 'throws dice of its own (random)'],
+    ['the play-through makes a key from the dice', with_(steady, PAGE, (t) => `${t}\nconst key = crypto.randomUUID();\n`), 'throws dice of its own (randomUUID)'],
+    ['the table waits in real time for a card', with_(steady, TABLE, (t) => `${t}\nexport const settle = (page) => page.waitForTimeout(500);\n`), 'waits in real time (waitForTimeout)'],
+    ['the play-through installs a clock of its own', with_(steady, PAGE, (t) => t.replace(HOLD, 'await page.clock.install();')), "sets the page's clock itself (install)"],
+    ['the play-through never holds its draw', with_(steady, PAGE, (t) => t.replace(HOLD, '')), 'never holds its draw'],
+    ['the play-through lets its clock run again', with_(steady, PAGE, (t) => `${t}\nawait page.clock.resume();\n`), "sets the page's clock itself (resume)"],
+    ['the play-through opens the page itself', with_(steady, PAGE, (t) => `${t}\nawait page.goto(server.url);\n`), 'opens a page without waiting for it to draw (goto)'],
+    ['the page is opened before the draw is held', with_(steady, PAGE, (t) => t.replace(HOLD, "await open(page, server.url, om('home'));\n  await holdDraw(page, START);")), 'opens a page before its draw is held'],
+    ['the one place reads the time of day a second time', with_(steady, DRAW, (t) => `${t}\nexport const seed = () => Date.now() % 97;\n`), 'reads the time of day (Date)'],
+    ['an allowance the scripts no longer use', with_(steady, DRAW, (t) => t.replace('wall = Date.now()', 'wall = 0')), 'is allowed Date 1 more time(s) than it uses it'],
+    ["the play-through's own script not read", new Map([...steady].filter(([path]) => path !== PAGE)), 'was not handed in'],
+  ];
+  for (const [name, scripts, want] of steadyCases) {
+    const found = steadyProblems(scripts);
+    const ok = found.some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
+  }
+  const drawCases: [string, Draw, string][] = [
+    ['a draw that starts at the time of day when none is named', { ...draw, startOf: (d, wall) => (d === undefined || d === '' ? (wall ?? 0) : draw.startOf(d, wall)) }, 'does not start at FIXED'],
+    ['a draw that takes any word for a number', { ...draw, startOf: (d, wall) => (d === 'soon' ? 7 : draw.startOf(d, wall)) }, 'the draw "soon" is not refused'],
+    ['a clock put at the draw and left running', { ...draw, holdDraw: (page, at) => draw.holdDraw(isRecord(page) && isRecord(page.clock) ? { ...page, clock: { ...page.clock, pauseAt: async () => undefined } } : page, at) }, 'the clock is not put at the draw, stopped, and the dice fixed'],
+    ['dice left as the browser throws them', { ...draw, holdDraw: (page, at) => draw.holdDraw(isRecord(page) ? { ...page, addInitScript: async () => undefined } : page, at) }, 'the clock is not put at the draw, stopped, and the dice fixed'],
+  ];
+  for (const [name, broken, want] of drawCases) {
+    const found = await drawProblems(broken);
+    const ok = found.some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
+  }
+  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players), ...steadyProblems(steady), ...(await drawProblems(draw))];
   if (clean.length) console.log(`MISSED: the site as it stands should pass, but: ${clean.join('; ')}`);
   if (missed || clean.length) {
     console.error('officemania:selftest: exit 1: a breakage was not caught');
     process.exit(1);
   }
-  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length + playerCases.length + hookCases.length + factCases.length} breakages caught, and the site as it stands passes`);
+  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length + playerCases.length + hookCases.length + factCases.length + steadyCases.length + drawCases.length} breakages caught, and the site as it stands passes`);
 } else {
-  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players)];
+  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players), ...steadyProblems(steady), ...(await drawProblems(draw))];
   for (const p of found) console.error(`officemania: ${p}`);
   if (found.length) process.exit(1);
-  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, the site's own words keep to its glossary, the ${players.size} scripts that play the page hold no label of the game, the site's hook table holds no name of the game's, every hook of the game is drawn by a screen, and the play-through reads every fact as data`);
+  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, the site's own words keep to its glossary, the ${players.size} scripts that play the page hold no label of the game, the site's hook table holds no name of the game's, every hook of the game is drawn by a screen, the play-through reads every fact as data, and its ${steady.size} scripts hold the draw in ${DRAW} alone`);
 }
