@@ -11,6 +11,23 @@ import * as W from "./words/start.ts";
 
 const isFailure = (x: unknown): x is LinkFailure => typeof x === "string" && x in FAILURE_WORDS;
 
+/**
+ * Runs an office's clock for as long as its line holds, and returns how to stop it. The clock stops at the
+ * moment the line is known lost, whatever the page does next: time played with no phone on the line would be
+ * charged to the staff. A network that went is counted up to that moment by one last tick, so what is stored
+ * is the office as it stood when the line went, and its return goes on from there with no time skipped. A
+ * screen whose office another screen took ticks no more: the office is the other screen's, and a tick would
+ * save over it.
+ */
+export function keepClock(link: HostLink, session: Pick<HostSession, "tick">, every: (ms: number, fn: () => void) => () => void): () => void {
+  const stop = every(CONFIG.room.tick_ms, () => session.tick());
+  link.onClose((why) => {
+    stop();
+    if (why === "network") session.tick();
+  });
+  return stop;
+}
+
 /** Holds the office in this page for as long as the page shows it. */
 export function useHost(code: string, open: () => HostLink | Promise<HostLink>, ready?: (host: HostSession) => void) {
   const [view, setView] = useState<OfficeView | null>(null);
@@ -23,7 +40,7 @@ export function useHost(code: string, open: () => HostLink | Promise<HostLink>, 
   const host = useRef<HostSession | null>(null);
   useEffect(() => {
     let gone = false;
-    let timer: ReturnType<typeof setInterval> | undefined;
+    let stop = () => {};
     let again: ReturnType<typeof setTimeout> | undefined;
     /** The line was lost or could not be made: wait, then open the office again. False when the tries are used up. */
     const retry = (): boolean => {
@@ -42,16 +59,6 @@ export function useHost(code: string, open: () => HostLink | Promise<HostLink>, 
         if (gone) return link.close();
         fails.current = 0;
         setLost(null);
-        link.onClose((why) => {
-          // Only a network that went is tried again. Another screen that took the office keeps it, and
-          // this one stops: two screens running one office would each save over the other.
-          if (why === "network" && retry()) return;
-          clearInterval(timer);
-          host.current?.close();
-          host.current = null;
-          setLost(null);
-          setError(FAILURE_WORDS[why]);
-        });
         const session = openHost({
           code,
           link,
@@ -62,7 +69,20 @@ export function useHost(code: string, open: () => HostLink | Promise<HostLink>, 
         });
         host.current = session;
         ready?.(session);
-        timer = setInterval(() => session.tick(), CONFIG.room.tick_ms);
+        // The clock is told of a lost line first, so it has stopped before anything else is decided.
+        stop = keepClock(link, session, (ms, fn) => {
+          const id = setInterval(fn, ms);
+          return () => clearInterval(id);
+        });
+        link.onClose((why) => {
+          // Only a network that went is tried again. Another screen that took the office keeps it, and
+          // this one stops: two screens running one office would each save over the other.
+          if (why === "network" && retry()) return;
+          host.current?.close();
+          host.current = null;
+          setLost(null);
+          setError(FAILURE_WORDS[why]);
+        });
       })
       .catch((e: unknown) => {
         // Only a server that could not be reached is worth another try. The rest are answers.
@@ -71,7 +91,7 @@ export function useHost(code: string, open: () => HostLink | Promise<HostLink>, 
       });
     return () => {
       gone = true;
-      clearInterval(timer);
+      stop();
       clearTimeout(again);
       host.current?.close();
       host.current = null;

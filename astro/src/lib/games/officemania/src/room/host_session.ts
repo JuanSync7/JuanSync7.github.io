@@ -35,6 +35,8 @@ export interface HostSession {
   bots(): number;
   /** How quickly the bots work: a key of `bots.pace` in the config. */
   pace(name: string): string | null;
+  /** The pace the bots work at now, by its name. It is kept with the room. */
+  bot_pace(): string;
   /** Moves the game's clock on. The page calls it on a timer; the session owns no timer of its own. */
   tick(): void;
   game(): Game;
@@ -47,6 +49,8 @@ interface Saved {
   clock: number;
   /** Each bot's seat and what it remembers. */
   bots: Record<string, BotMemory>;
+  /** The bots' pace, by its name. A room stored by 0.30.0 or earlier has none and opens at the default pace. */
+  pace?: string;
 }
 
 function isRecord(x: unknown): x is Record<string, unknown> {
@@ -81,7 +85,7 @@ export function openHost(o: HostOptions): HostSession {
   let origin = o.now();
   let bots: Record<string, BotMemory> = {};
   const paces: Record<string, number> = CONFIG.bots.pace;
-  let slow = paces[CONFIG.bots.default_pace] ?? 1;
+  let pace: string = CONFIG.bots.default_pace;
   const raw = o.store.get(key);
   if (raw !== null) {
     try {
@@ -90,6 +94,9 @@ export function openHost(o: HostOptions): HostSession {
         game = withNews(saved.game);
         origin = o.now() - saved.clock;
         bots = saved.bots;
+        // Only a pace the table names. Anything else there, or nothing, is the default pace: the room still opens.
+        const kept: unknown = saved.pace;
+        if (typeof kept === "string" && Object.hasOwn(paces, kept)) pace = kept;
         // Nobody is on the line yet after a reload. Each phone is marked back as it says hello. A bot
         // sits in this browser, so it never left.
         for (const p of game.people) if (!(p.seat in bots)) game = step(game, { t: "drop", seat: p.seat }, o.rng).game;
@@ -106,7 +113,7 @@ export function openHost(o: HostOptions): HostSession {
   const tell = (link: Link, m: HostMessage) => link.send(m);
 
   function publish(): void {
-    o.store.set(key, JSON.stringify({ game, clock: game.clock, bots } satisfies Saved));
+    o.store.set(key, JSON.stringify({ game, clock: game.clock, bots, pace } satisfies Saved));
     for (const [seat, link] of links) {
       const view = seatView(game, seat);
       const body = JSON.stringify(view);
@@ -175,7 +182,7 @@ export function openHost(o: HostOptions): HostSession {
       const view = seatView(game, seat);
       if (view === null) continue;
       const seen: SeatView = JSON.parse(JSON.stringify(view));
-      const r = botStep(seen, bots[seat] ?? newBotMemory(), o.rng, slow);
+      const r = botStep(seen, bots[seat] ?? newBotMemory(), o.rng, paces[pace] ?? 1);
       bots[seat] = r.mem;
       for (const intent of r.intents) apply({ t: "intent", seat, intent });
     }
@@ -204,11 +211,13 @@ export function openHost(o: HostOptions): HostSession {
     bots: () => Object.keys(bots).length,
     pace: (name) => {
       // Only a pace the table itself names: "constructor" is on every record and is no number.
-      const factor = Object.hasOwn(paces, name) ? paces[name] : undefined;
-      if (factor === undefined) return "no such pace";
-      slow = factor;
+      if (!Object.hasOwn(paces, name)) return "no such pace";
+      pace = name;
+      // Stored at once, so a reload or a lost line a moment later still has it.
+      publish();
       return null;
     },
+    bot_pace: () => pace,
     settings: (rawSettings) => apply({ t: "settings", raw: rawSettings }),
     start: () => apply({ t: "start" }),
     // A bot's memory is keyed by task ids, which never repeat, so it needs no clearing for the new year.
@@ -216,6 +225,8 @@ export function openHost(o: HostOptions): HostSession {
     tick: () => {
       apply({ t: "tick", now: o.now() - origin });
       runBots();
+      // A bot may have changed what it remembers and sent nothing, so the room is stored once more.
+      publish();
     },
     game: () => game,
     close: () => o.link.close(),

@@ -16,7 +16,7 @@ interface Props {
 
 /** What the host sets before the office opens. Every change goes to the host session, which checks it. */
 export default function OfficeSettings({ view, host, said }: Props) {
-  const [pace, setPace] = useState<string>(CONFIG.bots.default_pace);
+  const [pace, setPace] = useState<string>(() => host.bot_pace());
   const [topic, setTopic] = useState('');
   const s = view.settings;
   const set = (change: Record<string, unknown>): void => said(host.settings(change));

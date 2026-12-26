@@ -1,12 +1,12 @@
 {
   "copy": "src/data/games/officemania-shelf.json",
   "from": "JuanSync7/officemania shelf/officemania.json",
-  "version": "0.30.0",
-  "sha256": "62f6030d2c9c402f1c8b95255fba8e07ddb81efd08a4dce75227ecc081bb6f83",
+  "version": "0.31.0",
+  "sha256": "be23d7160580ea44884f8c5af1ad5f741a5691ad1f6640df692e5f75d854682a",
   "engine": {
     "folder": "src/lib/games/officemania",
     "from": "JuanSync7/officemania",
-    "commit": "489c5ec6cf3796fc28d392f8e40f3b3924d915a1",
+    "commit": "064a91d978bdb59a11a2cd838d0799111437f8b2",
     "files": {
       "src/engine/awards.ts": "4dc293bc34d53854300f8f8f77c7e463458339dd7334a9fddbb4367ef021cf02",
       "src/engine/config.ts": "4eef53644c27139fd96f34be83c4274e0923fe37f46400163445eb32e45181f3",
@@ -36,7 +36,7 @@
       "src/engine/views.ts": "20face3ec46e69137ab04f4af9ef2dd4afac744642de82d503d78a7009734a50",
       "src/room/code.ts": "2ce0f5507c75b3603a465e6348e31087912ada15558f99e19f1738d40c9f26e1",
       "src/room/guest_session.ts": "ca59ea5f8eb8e56b828b1a8f690d20401cd9a6f988720a743c83bcc732f5d858",
-      "src/room/host_session.ts": "fa45c09836649f717a7ae082dba2d5d55aa9f3204d630bdd01ee2edbffcb78c8",
+      "src/room/host_session.ts": "c3c2af277e246554f05c84022af194f13ba1abb260015289ad997e4abd9439f2",
       "src/room/link.ts": "cf4858e8d78348da7b7eb75543db51783b70b1ca7563b299e930234886c60919",
       "src/room/memory_link.ts": "ed4ecf4cc898cc3dad458d52075e40e455b38e64186899b592878c304ea92adb",
       "src/room/protocol.ts": "e35e7fc150efa988dc8a2cfa6de218ada6a05db1873daaa5892f6a9cf4107c2d",
@@ -51,7 +51,7 @@
       "config/game.json": "15d9af9b3ebb47cd88dea10d29476964394fc18b4e4c8d5520d4da7d2fc36643",
       "config/names.json": "c3e851d4924d22832f5fe32c377a8407406a69a66af62740599ab22504662cc6",
       "config/glossary.json": "7ec0755f6edf3a7b3a878c869d9798c95473823b7566e4e61d45cb37dd3ba14a",
-      "web/src/sessions.ts": "4b1e58f0e6a9fb600d0ad90093c26080ab568c34eaeb1b8302cd820a096242c1",
+      "web/src/sessions.ts": "9b54d69a13c64b5aedecf7a9586fbc72f50fbaec026cd1d3c0bfc63d9b1c9138",
       "web/src/lines.ts": "c1d4108d5f5a38b026275afc3635bb7d77b77a7a9598ec003e59091330956b4d",
       "web/src/read.ts": "afd4d0503f13c83944dc816e5842e58532a84911f9373f62df5d87afb740bb68",
       "web/src/hooks.ts": "f2af83cc449441b58533e5f1fc95e067198f4030d9edb99b8cbe2fe74e33f23b"
