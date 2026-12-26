@@ -17,9 +17,10 @@
 // run prints where its clock started, and `--draw=<that number>` plays the same game again.
 //
 // What a fixed draw cannot find. One game is played, so only what it deals is pressed and measured:
-//   - the practice game deals the person 14 of the 16 kinds of task, never `approve` or `wires`. The
+//   - the practice game deals the person 13 of the 16 kinds of task (game 0.30.0), never `approve`, `biscuit_jar` or
+//     `coffee_order`. The
 //     company lasts the year, so the folded ending is not drawn;
-//   - the table finishes one `same_answer` from both of its phones, and never meets a `door_code`
+//   - the table finishes one `door_code` from both of its phones, and never meets a `same_answer`
 //     between two of them;
 //   - widths, contrast, sizes and the Tab walk are read on the cards the person holds 150 seconds into
 //     the first quarter, and on the table's cards after its two-ended task, and on no other card;
@@ -31,8 +32,9 @@
 /**
  * Where the clock starts unless the run says otherwise, in milliseconds since 1970. The number is one of
  * eight fresh draws, kept because it deals the person of the practice game the most kinds of task of the
- * eight: 14 of the 16, every kind but `approve` and `wires`, in a year the company lasts. It deals the
- * table's three phones a `same_answer` between two of them in the first quarter. The run prints the
+ * eight when it was chosen (game 0.28.0). Since the game's dealing and pairing fixes (0.30.0) it deals 13
+ * of the 16, every kind but `approve`, `biscuit_jar` and `coffee_order`, in a year the company lasts, and
+ * the table's three phones a `door_code` between two of them in the first quarter. The run prints the
  * kinds dealt, so a new copy of the game that deals this draw otherwise shows in the first line that differs.
  */
 export const FIXED = 1798243806412;
