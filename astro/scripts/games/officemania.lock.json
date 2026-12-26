@@ -1,12 +1,12 @@
 {
   "copy": "src/data/games/officemania-shelf.json",
   "from": "JuanSync7/officemania shelf/officemania.json",
-  "version": "0.31.0",
-  "sha256": "be23d7160580ea44884f8c5af1ad5f741a5691ad1f6640df692e5f75d854682a",
+  "version": "0.32.0",
+  "sha256": "5c738dfa693132daf617f4016fc6761106b53744f7c30ba25f94534a358417a7",
   "engine": {
     "folder": "src/lib/games/officemania",
     "from": "JuanSync7/officemania",
-    "commit": "064a91d978bdb59a11a2cd838d0799111437f8b2",
+    "commit": "6216e1be2b576d89eb5587ff954836c1f7956727",
     "files": {
       "src/engine/awards.ts": "4dc293bc34d53854300f8f8f77c7e463458339dd7334a9fddbb4367ef021cf02",
       "src/engine/config.ts": "4eef53644c27139fd96f34be83c4274e0923fe37f46400163445eb32e45181f3",
@@ -28,7 +28,7 @@
       "src/engine/minigames/send_file.ts": "7b9a3962677d471534dad60df619d8c824be562f79855682f8aec73e6ac7b578",
       "src/engine/minigames/start_group.ts": "96004f8a43d02680f2c821a745a6ccbc41f7bcdd330e80fc539716c4da0f7c99",
       "src/engine/minigames/timesheet.ts": "d163d2b3b7238a03e8fb90016bcbed439e249f9aa96a49b5fc442b0a810244cf",
-      "src/engine/rng.ts": "c2c2b62f0b86d49c1806c2a3d4be9e8ba3d51db3e32d1a6bf89479e31193bcd5",
+      "src/engine/rng.ts": "b51e3c7b7ab2ed128b8b48a32c8cc9813d50fe25fbe95eaef6f413b74d60fe61",
       "src/engine/settings.ts": "db7d43a00de0aed00fb2c6134be0cc8e8f4fd9bac524ff71e5c330ea1b4efb15",
       "src/engine/staff.ts": "deb9ce1a24f099be1960705f458584aac8a69e33a1a8a0554505a4dc780a6540",
       "src/engine/types.ts": "57aafa38b692f582660a3693aa13f288152f4bae294ab6a55027a0bfcf904476",
@@ -36,7 +36,7 @@
       "src/engine/views.ts": "20face3ec46e69137ab04f4af9ef2dd4afac744642de82d503d78a7009734a50",
       "src/room/code.ts": "2ce0f5507c75b3603a465e6348e31087912ada15558f99e19f1738d40c9f26e1",
       "src/room/guest_session.ts": "ca59ea5f8eb8e56b828b1a8f690d20401cd9a6f988720a743c83bcc732f5d858",
-      "src/room/host_session.ts": "c3c2af277e246554f05c84022af194f13ba1abb260015289ad997e4abd9439f2",
+      "src/room/host_session.ts": "4e048b6b754257e02fe62d1168aaebcd1be5575f625a0cea43bfa7e49b877532",
       "src/room/link.ts": "cf4858e8d78348da7b7eb75543db51783b70b1ca7563b299e930234886c60919",
       "src/room/memory_link.ts": "ed4ecf4cc898cc3dad458d52075e40e455b38e64186899b592878c304ea92adb",
       "src/room/protocol.ts": "e35e7fc150efa988dc8a2cfa6de218ada6a05db1873daaa5892f6a9cf4107c2d",

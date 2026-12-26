@@ -1,7 +1,7 @@
 import { botStep, newBotMemory, type BotMemory } from "../bots/seat_bot.ts";
 import { CONFIG } from "../engine/config.ts";
 import { newGame, person, step, type Game, type GameEvent } from "../engine/game.ts";
-import type { Rng } from "../engine/rng.ts";
+import { seeded, type Rng, type Seeded } from "../engine/rng.ts";
 import { officeView, seatView, type SeatView } from "../engine/views.ts";
 import type { HostLink, Link } from "./link.ts";
 import { parseGuestMessage, type HostMessage } from "./protocol.ts";
@@ -15,7 +15,8 @@ export interface Store {
 export interface HostOptions {
   code: string;
   link: HostLink;
-  rng: Rng;
+  /** The dice of a new room. A seeded source is stored with the room, so a reload throws on from where it stood. */
+  rng: Rng | Seeded;
   /** Milliseconds from any fixed point. The session only ever uses differences. */
   now: () => number;
   store: Store;
@@ -51,6 +52,11 @@ interface Saved {
   bots: Record<string, BotMemory>;
   /** The bots' pace, by its name. A room stored by 0.30.0 or earlier has none and opens at the default pace. */
   pace?: string;
+  /**
+   * Where the dice stand: the seed of every throw still to come. A reload throws on from here, so opening the
+   * office screen again deals nothing new. A room stored by 0.31.0 or earlier has none and takes the page's dice.
+   */
+  dice?: number;
 }
 
 function isRecord(x: unknown): x is Record<string, unknown> {
@@ -86,6 +92,7 @@ export function openHost(o: HostOptions): HostSession {
   let bots: Record<string, BotMemory> = {};
   const paces: Record<string, number> = CONFIG.bots.pace;
   let pace: string = CONFIG.bots.default_pace;
+  let rng: Rng | Seeded = o.rng;
   const raw = o.store.get(key);
   if (raw !== null) {
     try {
@@ -97,9 +104,12 @@ export function openHost(o: HostOptions): HostSession {
         // Only a pace the table names. Anything else there, or nothing, is the default pace: the room still opens.
         const kept: unknown = saved.pace;
         if (typeof kept === "string" && Object.hasOwn(paces, kept)) pace = kept;
+        // Only a seed: a whole number of 32 bits. Anything else there, or nothing, leaves the page's dice.
+        const stood: unknown = saved.dice;
+        if (typeof stood === "number" && Number.isInteger(stood) && stood >= 0 && stood <= 0xffffffff) rng = seeded(stood);
         // Nobody is on the line yet after a reload. Each phone is marked back as it says hello. A bot
         // sits in this browser, so it never left.
-        for (const p of game.people) if (!(p.seat in bots)) game = step(game, { t: "drop", seat: p.seat }, o.rng).game;
+        for (const p of game.people) if (!(p.seat in bots)) game = step(game, { t: "drop", seat: p.seat }, rng).game;
       }
     } catch {
       // A stored room that cannot be read is a room that is gone: start an empty office.
@@ -113,7 +123,7 @@ export function openHost(o: HostOptions): HostSession {
   const tell = (link: Link, m: HostMessage) => link.send(m);
 
   function publish(): void {
-    o.store.set(key, JSON.stringify({ game, clock: game.clock, bots, pace } satisfies Saved));
+    o.store.set(key, JSON.stringify({ game, clock: game.clock, bots, pace, ...("state" in rng ? { dice: rng.state() } : {}) } satisfies Saved));
     for (const [seat, link] of links) {
       const view = seatView(game, seat);
       const body = JSON.stringify(view);
@@ -131,7 +141,7 @@ export function openHost(o: HostOptions): HostSession {
   }
 
   function apply(ev: GameEvent): string | null {
-    const r = step(game, ev, o.rng);
+    const r = step(game, ev, rng);
     game = r.game;
     if (r.refused === null) publish();
     return r.refused;
@@ -182,7 +192,7 @@ export function openHost(o: HostOptions): HostSession {
       const view = seatView(game, seat);
       if (view === null) continue;
       const seen: SeatView = JSON.parse(JSON.stringify(view));
-      const r = botStep(seen, bots[seat] ?? newBotMemory(), o.rng, paces[pace] ?? 1);
+      const r = botStep(seen, bots[seat] ?? newBotMemory(), rng, paces[pace] ?? 1);
       bots[seat] = r.mem;
       for (const intent of r.intents) apply({ t: "intent", seat, intent });
     }

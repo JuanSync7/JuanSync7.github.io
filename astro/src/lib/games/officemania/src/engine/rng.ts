@@ -1,16 +1,23 @@
 /** The random source. Every function that needs chance takes one, so a game replays from its seed. */
 export type Rng = () => number;
 
-/** A seeded source (mulberry32) for tests and replays. A live host passes a secure source instead. */
-export function seeded(seed: number): Rng {
+/** A seeded source that can say where it stands, so a room can store its dice and throw on from there. */
+export type Seeded = Rng & { state(): number };
+
+/**
+ * A seeded source (mulberry32). `state()` is the seed that gives the rest of this source's throws:
+ * `seeded(r.state())` throws what `r` would throw next.
+ */
+export function seeded(seed: number): Seeded {
   let a = seed >>> 0;
-  return () => {
+  const next = () => {
     a = (a + 0x6d2b79f5) >>> 0;
     let t = a;
     t = Math.imul(t ^ (t >>> 15), t | 1);
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+  return Object.assign(next, { state: () => a });
 }
 
 export function int(rng: Rng, n: number): number {
