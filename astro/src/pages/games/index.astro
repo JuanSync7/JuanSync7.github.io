@@ -4,6 +4,8 @@ import NightNav from '../../components/layout/NightNav.astro';
 import NightFooter from '../../components/layout/NightFooter.astro';
 import LabCard from '../../components/lab/LabCard.astro';
 import PlayingCard from '../../components/games/cards/PlayingCard.tsx';
+import RuleArt from '../../components/games/RuleArt.tsx';
+import { OFFICE_TUTORIAL } from '../../figures/kit/office/tutorial';
 import { GAMES } from '../../data/games';
 
 const FAN = [
@@ -26,10 +28,16 @@ const FAN = [
         GAMES.map((g) => (
           <li>
             <LabCard href={g.href} meta={[g.kind]} title={g.title} blurb={g.blurb} cta={g.cta} notes={g.notes}>
-              <div class="games-fan">
-                <span><PlayingCard /></span>
-                {FAN.map((card) => <span><PlayingCard card={card} /></span>)}
-              </div>
+              {g.art === 'cards' ? (
+                <div class="games-fan">
+                  <span><PlayingCard /></span>
+                  {FAN.map((card) => <span><PlayingCard card={card} /></span>)}
+                </div>
+              ) : (
+                <div class="games-drawing">
+                  <RuleArt drawing={OFFICE_TUTORIAL.pair} label="Drawing: two phones, one colleague knows and the other does" />
+                </div>
+              )}
             </LabCard>
           </li>
         ))
@@ -67,6 +75,18 @@ const FAN = [
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+  /* A rulebook drawing as a card's art: whole inside the card's frame, which is wider than the
+     drawing's sheet, and without the frame a rulebook step gives it. */
+  .games-drawing {
+    display: grid;
+    place-items: center;
+    height: 100%;
+  }
+  .games-drawing :global(.rule-step-art) {
+    height: 100%;
+    aspect-ratio: 100 / 56;
+    border: 0;
   }
   .games-fan {
     display: grid;

@@ -1,7 +1,10 @@
+import { OFFICEMANIA } from './officemania';
+
 /** The games area (/games/): each game on the shelf, and the house rules of Meltdown. */
 
 export const GAMES = [
   {
+    art: 'cards',
     href: '/games/meltdown/',
     kind: 'card game',
     title: 'Meltdown',
@@ -9,6 +12,8 @@ export const GAMES = [
     cta: 'Open a room',
     notes: ['2 to 8 players', 'rooms by code, no sign-up'],
   },
+  // Officemania's card is written around facts synced from the game's own repository (officemania.ts).
+  { art: 'office', href: OFFICEMANIA.href, kind: OFFICEMANIA.kind, title: OFFICEMANIA.title, blurb: OFFICEMANIA.blurb, cta: OFFICEMANIA.cta, notes: OFFICEMANIA.notes },
 ] as const;
 
 /** How to play, a drawing a step (figures/kit/cards/tutorial.ts holds the drawings). */

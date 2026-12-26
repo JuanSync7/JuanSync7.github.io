@@ -1,0 +1,61 @@
+---
+import RuleArt from '../RuleArt.tsx';
+import { OFFICE_TUTORIAL } from '../../../figures/kit/office/tutorial';
+import { OFFICEMANIA, OFFICE_JOBS } from '../../../data/officemania';
+import './office-brief.css';
+
+/** Under Officemania's board: the game in one drawing, what a table needs, where the game stands and
+ *  every job in a line. Whether offices for phones are open is read from the build, as the board reads it. */
+const rooms: unknown = import.meta.env.PUBLIC_OFFICEMANIA_ROOMS;
+const open = typeof rooms === 'string' && rooms.length > 0;
+---
+
+<div class="office-brief">
+  <div class="office-brief-art">
+    <RuleArt drawing={OFFICE_TUTORIAL.join} label="Drawing: the office screen with its code, and a phone for each player" />
+  </div>
+  <div class="office-brief-words">
+    <section>
+      <p class="office-brief-label">// what a table needs</p>
+      <ul>
+        <li>{OFFICEMANIA.notes[0]}, together or on a call.</li>
+        <li>One screen everyone can see: a television or a laptop.</li>
+        <li>A phone each. Nothing to install and nobody signs up.</li>
+      </ul>
+    </section>
+    <section>
+      <p class="office-brief-label">// where it stands</p>
+      {
+        open ? (
+          <p>
+            <strong>Offices are open.</strong> Open one on a screen everyone can see, and join from each phone with its
+            code. The practice office needs nobody else: bots sit at the other desks (version {OFFICEMANIA.version}).
+            The game has not been played by a table of people yet.
+          </p>
+        ) : (
+          <p>
+            <strong>Practice is open, offices for phones are not yet.</strong> The practice office above plays a whole year in
+            this page, with bots at the other desks (version {OFFICEMANIA.version}). An office for real phones needs a
+            server, which is not on the internet yet. The game has not been played by a table of people yet.
+          </p>
+        )
+      }
+    </section>
+  </div>
+  <section class="office-jobs" aria-label="The tasks">
+    <p class="office-brief-label">// the tasks, {OFFICE_JOBS.length} so far</p>
+    <dl>
+      {
+        OFFICE_JOBS.map((j) => (
+          <div>
+            <dt>
+              {j.title}
+              {j.together && <span>side by side</span>}
+            </dt>
+            <dd>{j.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</div>
