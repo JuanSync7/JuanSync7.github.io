@@ -16,7 +16,7 @@ const CARDS = { short: ' left', long: 'cards left to draw', zero: 'Random' } as 
 
 /** The host's rules for the room: seats, lives, decks, shared reactors, how the shoe reshuffles and
  *  where its cut card sits, aces, the ending, how well the bots play, what a chain reaction costs,
- *  whether the table shows each card played, and the two clocks. Every setting has an "i". */
+ *  whether the table shows each card played, whether players may vote for a reshuffle, and the two clocks. Every setting has an "i". */
 export default function SettingsForm({ settings, seated, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
@@ -118,6 +118,16 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
           { value: 'off', label: 'Hidden' },
         ]}
         onChange={set && ((v) => set({ playByPlay: v === 'on' }))}
+      />
+      <Pick
+        label="Vote to reshuffle"
+        info="voteShuffle"
+        value={settings.voteShuffle ? 'on' : 'off'}
+        options={[
+          { value: 'on', label: 'Allowed' },
+          { value: 'off', label: 'Off' },
+        ]}
+        onChange={set && ((v) => set({ voteShuffle: v === 'on' }))}
       />
       <TimerSetting
         label="Turn timer"

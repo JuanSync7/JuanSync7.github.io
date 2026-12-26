@@ -1,7 +1,9 @@
 import { addBot, botMoment, moveBot } from './bots';
 import { secureRng } from './deck';
 import { parseIntent, type HostMessage, type Intent } from './protocol';
-import { act, expire, join, leave, setSettings, start, toLobby, viewFor, type Room } from './room';
+import { askRules } from './ballot';
+import { beat } from './flow';
+import { act, expire, join, leave, setSettings, start, tidy, toLobby, viewFor, type Room } from './room';
 import { Store, type Session, type SessionState } from './session';
 import { saveRoom } from './storage';
 import type { HostLink, Link } from './transport';
@@ -34,8 +36,8 @@ export class HostSession implements Session {
   /** Start the clock for whoever is to act now, if the host set a limit. */
   private clock(): void {
     const g = this.room.game;
-    const seconds = g?.phase === 'react' ? this.room.settings.reactSeconds : this.room.settings.turnSeconds;
-    const moment = g && g.phase !== 'over' && seconds > 0 ? `${this.room.round}:${g.seq}:${g.phase}` : null;
+    const seconds = g ? (g.phase === 'react' ? g.settings.reactSeconds : g.settings.turnSeconds) : 0;
+    const moment = g && g.phase !== 'over' && seconds > 0 ? `${this.room.round}:${beat(g)}:${g.phase}` : null;
     if (moment === this.armed) return;
     clearTimeout(this.timer);
     this.armed = moment;
@@ -95,6 +97,7 @@ export class HostSession implements Session {
       this.links.delete(pid);
       const seat = this.room.seats.find((s) => s.id === pid);
       if (seat) seat.connected = false;
+      tidy(this.room, secureRng);
       this.publish();
     });
   }
@@ -127,6 +130,24 @@ export class HostSession implements Session {
 
   yield(): void {
     this.mine({ t: 'yield' });
+  }
+
+  askShuffle(): void {
+    this.mine({ t: 'ask' });
+  }
+
+  vote(n: number, yes: boolean): void {
+    this.mine({ t: 'vote', n, yes });
+  }
+
+  withdraw(): void {
+    this.mine({ t: 'withdraw' });
+  }
+
+  askRules(next: unknown): void {
+    const result = askRules(this.room, next);
+    if (result.ok) tidy(this.room, secureRng);
+    this.publish(result.ok ? null : result.error);
   }
 
   setSettings(next: unknown): void {

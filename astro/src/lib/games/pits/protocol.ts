@@ -1,3 +1,4 @@
+import type { BallotView } from './ballot';
 import { BOT_LEVELS, DEFAULT_SETTINGS, LIMITS, type Card, type LogEntry, type Phase, type Pit, type PlayerStats, type Reaction, type Settings } from './types';
 import { minDecks } from './deck';
 
@@ -18,7 +19,12 @@ export interface SeatView {
   out: boolean;
   handCount: number;
   stats: PlayerStats;
+  /** Meltdowns since the room opened, this round's included. */
+  tally: Tally;
 }
+
+/** Who sets meltdowns off, who passes them on and who they are aimed at, over every round played. */
+export type Tally = Pick<PlayerStats, 'started' | 'passed' | 'aimed'>;
 
 export interface TableView {
   pits: Pit[];
@@ -31,10 +37,12 @@ export interface TableView {
   chain: number;
   /** Milliseconds the player to act had left when this view was sent, or null with no timer. */
   timeLeft: number | null;
+  /** Names the moment being timed: it changes with every move, and not with a vote. */
+  moment: string;
   turn: string | null;
   phase: Phase;
   chooser: string | null;
-  /** The meltdown in flight. `yielded` is only ever true in the view of the player it is aimed at. */
+  /** The meltdown in flight. */
   react: Reaction | null;
   loser: string | null;
   winner: string | null;
@@ -44,7 +52,14 @@ export interface TableView {
 export interface RoomView {
   code: string;
   you: string;
+  /** The rules in force: the round's while one is on the table, the room's in the waiting room. */
   settings: Settings;
+  /** Rules everyone agreed to, waiting for the turn to come back round. */
+  next: Settings | null;
+  /** The vote the table is taking, if any. */
+  ballot: BallotView | null;
+  /** This seat may ask for a reshuffle now. */
+  mayShuffle: boolean;
   seats: SeatView[];
   round: number;
   table: TableView | null;
@@ -55,6 +70,10 @@ export type Intent =
   | { t: 'play'; card: string; pit: string; ace: 1 | 11 }
   | { t: 'choose'; victim: string }
   | { t: 'yield' }
+  /** Ask the table for a reshuffle, answer the vote being taken, or take back one's own. */
+  | { t: 'ask' }
+  | { t: 'vote'; n: number; yes: boolean }
+  | { t: 'withdraw' }
   | { t: 'leave' };
 
 export type HostMessage = { t: 'view'; view: RoomView } | { t: 'reject'; reason: string } | { t: 'error'; message: string };
@@ -62,7 +81,7 @@ export type HostMessage = { t: 'view'; view: RoomView } | { t: 'reject'; reason:
 const isRecord = (u: unknown): u is Record<string, unknown> => typeof u === 'object' && u !== null;
 const shortText = (u: unknown, max: number): u is string => typeof u === 'string' && u.length > 0 && u.length <= max;
 
-/** A message from a guest is never trusted: it is one of the four intents or it is dropped. */
+/** A message from a guest is never trusted: it is one of the intents above or it is dropped. */
 export function parseIntent(u: unknown): Intent | null {
   if (!isRecord(u)) return null;
   if (u.t === 'hello' && shortText(u.pid, 40) && typeof u.name === 'string')
@@ -71,6 +90,9 @@ export function parseIntent(u: unknown): Intent | null {
     return { t: 'play', card: u.card, pit: u.pit, ace: u.ace === 11 ? 11 : 1 };
   if (u.t === 'choose' && shortText(u.victim, 40)) return { t: 'choose', victim: u.victim };
   if (u.t === 'yield') return { t: 'yield' };
+  if (u.t === 'ask') return { t: 'ask' };
+  if (u.t === 'vote' && typeof u.n === 'number' && typeof u.yes === 'boolean') return { t: 'vote', n: u.n, yes: u.yes };
+  if (u.t === 'withdraw') return { t: 'withdraw' };
   if (u.t === 'leave') return { t: 'leave' };
   return null;
 }
@@ -118,6 +140,7 @@ export function cleanSettings(u: unknown): Settings {
     botLevel: BOT_LEVELS.find((l) => l === s.botLevel) ?? DEFAULT_SETTINGS.botLevel,
     chainCost: s.chainCost === 'each' ? 'each' : 'one',
     playByPlay: typeof s.playByPlay === 'boolean' ? s.playByPlay : DEFAULT_SETTINGS.playByPlay,
+    voteShuffle: typeof s.voteShuffle === 'boolean' ? s.voteShuffle : DEFAULT_SETTINGS.voteShuffle,
     end: s.end === 'last-standing' ? 'last-standing' : 'first-out',
     aceHigh: s.aceHigh !== false,
     // A clock is one of the usual lengths or any whole number of seconds in its range; 0 turns the turn timer off.

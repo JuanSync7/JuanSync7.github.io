@@ -20,11 +20,30 @@ interface Props {
 
 const CLOCK = { short: 's', long: 'seconds', zero: 'Off' } as const;
 
-/** A number the host sets, a clock by default: a few usual values, or any whole number in the range. */
+/** A number the host sets, a clock by default: a few usual values, or any whole number in the range.
+ *  The custom field holds what is being typed, which may be nothing or a number not finished yet.
+ *  The setting changes only when that is a number in the range; until then it stays what it was. */
 export default function TimerSetting({ label, value, presets, range: [lo, hi], onChange, unit = CLOCK, info }: Props) {
-  const [custom, setCustom] = useState(!presets.includes(value));
-  const open = custom || !presets.includes(value);
-  const clamp = (n: number): number => Math.min(hi, Math.max(lo, Math.round(n)));
+  const [draft, setDraft] = useState<string | null>(null);
+  const own = !presets.includes(value);
+  const open = own || draft !== null;
+  const text = draft ?? (own ? String(value) : '');
+  const custom = own || (draft !== null && Number(draft) === value && draft !== '');
+  const fits = (t: string): boolean => t !== '' && Number(t) >= lo && Number(t) <= hi;
+
+  const type = (raw: string) => {
+    const digits = raw.replace(/\D/g, '').slice(0, String(hi).length);
+    setDraft(digits);
+    if (fits(digits)) onChange?.(Number(digits));
+  };
+  /** Leaving the field: a number outside the range goes to its nearest end; an empty field stays empty. */
+  const leave = () => {
+    if (!draft || fits(draft)) return;
+    const near = Math.min(hi, Math.max(lo, Number(draft)));
+    setDraft(String(near));
+    onChange?.(near);
+  };
+
   return (
     <div className="pits-setting">
       <span className="pits-setting-name">
@@ -35,37 +54,33 @@ export default function TimerSetting({ label, value, presets, range: [lo, hi], o
         {presets.map((t) => (
           <InkKey
             key={t}
-            aria-pressed={!open && t === value}
+            aria-pressed={!custom && t === value}
             disabled={!onChange}
             onClick={() => {
-              setCustom(false);
+              setDraft(null);
               onChange?.(t);
             }}
           >
             {t ? `${t}${unit.short}` : unit.zero}
           </InkKey>
         ))}
-        <InkKey
-          aria-pressed={open}
-          disabled={!onChange}
-          onClick={() => {
-            setCustom(true);
-            if (!value) onChange?.(clamp(lo));
-          }}
-        >
+        <InkKey aria-pressed={custom} aria-expanded={open} disabled={!onChange} onClick={() => setDraft((d) => d ?? text)}>
           Custom
         </InkKey>
         {open && (
           <label className="pits-custom">
             <input
-              type="number"
+              type="text"
               inputMode="numeric"
-              min={lo}
-              max={hi}
-              step={1}
-              value={value || lo}
+              autoComplete="off"
+              autoFocus={draft === ''}
+              value={text}
+              placeholder={`${lo}–${hi}`}
               disabled={!onChange}
-              onChange={(e) => Number.isFinite(e.target.valueAsNumber) && onChange?.(clamp(e.target.valueAsNumber))}
+              onChange={(e) => type(e.target.value)}
+              onFocus={(e) => e.target.select()}
+              onBlur={leave}
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
               aria-label={`${label}, in ${unit.long} (${lo} to ${hi})`}
             />
             <span>{unit.short}</span>

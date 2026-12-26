@@ -1,0 +1,7 @@
+Meltdown soundtrack (calm.mp3, alert.mp3, impact.mp3)
+
+The score, the stream, the wind and the alarm were made for this site
+(astro/scripts/games/music/render.py in the site's repository).
+
+The instruments are recordings from VSCO 2: Community Edition by Versilian Studios,
+in the public domain under CC0 1.0: https://github.com/sgossner/VSCO-2-CE

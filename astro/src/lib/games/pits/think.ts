@@ -86,7 +86,6 @@ function moves(s: GameState, me: string): Intent[] {
 /** The impossible bot's move, or null when the table is not waiting on it. */
 export function thinkMove(s: GameState, me: string, rng: Rng): Intent | null {
   if (toAct(s) !== me || s.phase === 'over') return null;
-  if (s.phase === 'react' && s.react?.yielded) return null;
   let options = moves(s, me);
   if (options.length <= 1) return options[0] ?? null;
   // On a turn, only the hard bot's best few are searched, and any 21 it could land.
