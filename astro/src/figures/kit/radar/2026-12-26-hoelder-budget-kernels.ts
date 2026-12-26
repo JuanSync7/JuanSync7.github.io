@@ -4,7 +4,7 @@ import { thenBack, type Spec } from '../hidden-parts/index.ts';
 /** Hölder-budget kernels (radar, 26 December 2026): GPU code that keeps every sum inside a budget so a language
  *  model returns the same bits however its requests are batched. A grain bin stands in a farmyard. Its window
  *  shows the running total, which rises a load at a time and stops short of the line at the brim, with the orange
- *  marker riding it. The gate under the spout then empties the bin. A skip wagon with the next load waits behind, and a fence
+ *  marker riding it. The gate under the spout then lets it drain back. A skip wagon with the next load waits behind, and a fence
  *  marks where what was tested ends.
  *
  *  A spec over the hidden-parts library (the scene_compose playbook): every thing drawn is a catalogue part. */
@@ -31,7 +31,7 @@ const spec: Spec = {
   signature: { part: 'bin', noun: 'sum' },
   motion: {
     cycle: 9,
-    says: 'the sum rises a load at a time and stops short of the brim line, then the gate draws out, the bin empties and the gate shuts',
+    says: 'the sum rises a load at a time and stops short of the brim line, then the gate draws out, the level drains back and the gate shuts',
     lead: 'fill',
     tracks: [
       { mover: 'bin.level', action: 'fill', keys: GRAIN },
