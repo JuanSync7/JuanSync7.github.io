@@ -229,7 +229,15 @@ The play-through is dealt the same game on every run, on a quick machine and a s
 (the page's clock starts at one fixed moment and moves only by the seconds the script gives it, the browser's dice are fixed from it, and
 the page is opened by its `open`), says what the fixed draw deals and what it cannot find, and `--draw=fresh` (or `DRAW=fresh`) plays a game
 nobody has seen and prints the number that plays it again (`--draw=<number>`). `officemania:check` fails a script of the play-through that
-reads the time of day, throws dice, waits in real time, sets the clock or opens a page itself (`steadyFaults` in `officemania-facts.ts`). A colour pair the game adds goes in its group
+reads the time of day, throws dice, waits in real time, sets the clock or opens a page itself (`steadyFaults` in `officemania-facts.ts`).
+One game deals few kinds of task, so the cards have a check of their own: `npm run officemania:cards -- --url=<served build> [--width=1280]`
+(`scripts/games/officemania-cards.mjs`, about ten minutes a width, not part of the play-through) opens offices with only some kinds of task
+left on (`ui/card-offices.mjs`: which offices, on which draws, and why), plays every phone (`ui/hand.mjs`, the play-through's own hands), and
+measures every kind of task's card from each of its ends, on a practice phone and on a phone of the table, in both themes: nothing wider
+than its phone, contrast and `--nt-hit` as above. It prints kind, end, width and where each was met, and fails for an end never met. Run it
+at 390 and at 1280 after a change to a card's screen or style, or to the game's copy. `--plant=lane|wide|back|dim|blind` proves each measure
+(`back`: the biscuit jar's lanes with their old gap, 43 px on a table phone at 1280). It holds its draw as the play-through does, and
+`officemania:check` holds its count of each kind's ends to the game's own rules (`endFaults`). A colour pair the game adds goes in its group
 of `src/data/contrast-pairs.ts`. An office for phones (`.om-screen`) is set for a television: sizes there come from
 the type tokens, in `officemania.css`.
 

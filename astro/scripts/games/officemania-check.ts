@@ -9,13 +9,17 @@
 // game's table has, no screen types a hook's name, every hook of the game is drawn by a screen here,
 // and the play-through reads a fact from the data beside a hook, never out of the page's words. Its
 // scripts read no time of day, throw no dice, wait in no real time and set no clock of their own: the
-// draw is held in ui/draw.mjs alone, and the selftest also proves what that file does with a draw.
+// draw is held in ui/draw.mjs alone, and the selftest also proves what that file does with a draw. The
+// check of the cards (officemania-cards.mjs) is held the same way, and its count of the ends of each
+// kind of task is held to the game's own rules.
 //   npx tsx scripts/games/officemania-check.ts             check the site
 //   npx tsx scripts/games/officemania-check.ts --selftest  plant each breakage and prove it is caught
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { JOB_KINDS } from '../../src/data/officemania';
-import { factReads, hookClashes, hookTable, hookUse, steadyFaults, type Allowed } from './officemania-facts';
+import { CONFIG } from '../../src/lib/games/officemania/src/engine/config';
+import { GAMES, KINDS } from '../../src/lib/games/officemania/src/engine/minigames/index';
+import { endFaults, factReads, hookClashes, hookTable, hookUse, steadyFaults, type Allowed, type CardPlan } from './officemania-facts';
 import { gameWords, glossaryTerms, labelled, labels, offGlossary, retyped } from './officemania-words';
 
 const here = (p: string): string => new URL(`../../${p}`, import.meta.url).pathname;
@@ -121,7 +125,7 @@ export function wordProblems(game: ReadonlyMap<string, string>, screens: Readonl
 }
 
 /** The scripts that play the page in a browser. They find a control by its hook, never by its words. */
-const PLAYERS = ['scripts/games/officemania-page.mjs', 'scripts/games/ui/office-table.mjs', 'scripts/games/ui/hooks.mjs', 'scripts/games/ui/access.mjs', 'scripts/games/ui/keys.mjs'];
+const PLAYERS = ['scripts/games/officemania-page.mjs', 'scripts/games/officemania-cards.mjs', 'scripts/games/ui/office-table.mjs', 'scripts/games/ui/hand.mjs', 'scripts/games/ui/card-offices.mjs', 'scripts/games/ui/hooks.mjs', 'scripts/games/ui/access.mjs', 'scripts/games/ui/keys.mjs'];
 
 /** Everything wrong with the scripts that play the page: a label of the game held in one of them. */
 export function playerProblems(game: ReadonlyMap<string, string>, players: ReadonlyMap<string, string>): string[] {
@@ -142,7 +146,7 @@ export function hookProblems(game: ReadonlyMap<string, string>, screens: Readonl
 
 /** The scripts that play by what the page says, held to reading it as data. access.mjs and keys.mjs read
  *  words only to name what they report, and hooks.mjs reads the two hook tables, so they are not here. */
-const FACT_READERS = ['scripts/games/officemania-page.mjs', 'scripts/games/ui/office-table.mjs'];
+const FACT_READERS = ['scripts/games/officemania-page.mjs', 'scripts/games/officemania-cards.mjs', 'scripts/games/ui/office-table.mjs', 'scripts/games/ui/hand.mjs'];
 /** The reads of words those scripts keep, each with its reason and how often it stands. */
 const ALLOWED: Allowed[] = [
   { file: 'scripts/games/officemania-page.mjs', what: 'textContent', times: 2, why: 'one writes a planted style sheet into the page (--plant); the other names an element wider than the screen in the report, by its first 30 characters' },
@@ -155,7 +159,7 @@ export function factProblems(players: ReadonlyMap<string, string>): string[] {
 
 const DRAW = 'scripts/games/ui/draw.mjs';
 const SERVE = 'scripts/games/ui/serve.mjs';
-/** The scripts the play-through is made of, held to the one place the draw is held. */
+/** The scripts the play-through and the check of the cards are made of, held to the one place the draw is held. */
 const STEADY = [...PLAYERS, DRAW, SERVE];
 /** What those scripts keep of the clock, the dice and real time, each with its reason and how often it stands. */
 const HELD: Allowed[] = [
@@ -172,7 +176,33 @@ const HELD: Allowed[] = [
 
 /** Everything wrong with how the play-through holds its draw. */
 export function steadyProblems(scripts: ReadonlyMap<string, string>): string[] {
-  return steadyFaults(scripts, HELD, 'scripts/games/officemania-page.mjs');
+  return steadyFaults(scripts, HELD, ['scripts/games/officemania-page.mjs', CARDS]);
+}
+
+const CARDS = 'scripts/games/officemania-cards.mjs';
+const CARD_OFFICES = 'scripts/games/ui/card-offices.mjs';
+/** The two kinds the dealer never picks in a quarter (they ask for nobody), and how many it seats at each
+ *  when it deals them itself: the chore a selfish task leaves goes to one colleague (`dealMess`), and a
+ *  first-day introduction to two (`dealIntro`). */
+const DEALT_APART: Readonly<Record<string, number>> = { approve: 1, introduce: 2 };
+
+/** The most people the game deals each kind of task to, over every tier and every size of office. */
+export function mostDealt(): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const kind of KINDS) {
+    let most = 0;
+    for (const tier of [1, 2, 3] as const) for (let staff = CONFIG.players.min; staff <= CONFIG.players.max; staff++) most = Math.max(most, GAMES[kind].people(tier, staff));
+    out.set(kind, most > 0 ? most : (DEALT_APART[kind] ?? 0));
+  }
+  return out;
+}
+
+const isCardPlan = (x: unknown): x is { ENDS: Record<string, number>; OFFICES: { wants: string[] }[] } =>
+  isRecord(x) && isRecord(x.ENDS) && Object.values(x.ENDS).every((n) => typeof n === 'number') && Array.isArray(x.OFFICES) && x.OFFICES.every((o) => isRecord(o) && Array.isArray(o.wants) && o.wants.every((w) => typeof w === 'string'));
+
+/** Everything wrong with how the check of the cards counts the game's kinds of task and their ends. */
+export function endProblems(plan: CardPlan): string[] {
+  return endFaults(mostDealt(), plan, CARD_OFFICES);
 }
 
 interface Draw {
@@ -239,6 +269,9 @@ export async function drawProblems(d: Draw): Promise<string[]> {
 const loaded: unknown = await import(here(DRAW));
 if (!isDraw(loaded)) throw new Error(`${DRAW} does not export FIXED, startOf and holdDraw`);
 const draw = loaded;
+const offices: unknown = await import(here(CARD_OFFICES));
+if (!isCardPlan(offices)) throw new Error(`${CARD_OFFICES} does not export ENDS and OFFICES`);
+const cardPlan: CardPlan = { ends: offices.ENDS, wants: offices.OFFICES.flatMap((o) => o.wants) };
 
 const text = readFileSync(here(COPY), 'utf8');
 const lock: unknown = JSON.parse(readFileSync(here(LOCK), 'utf8'));
@@ -366,9 +399,25 @@ if (process.argv.includes('--selftest')) {
     ['the one place reads the time of day a second time', with_(steady, DRAW, (t) => `${t}\nexport const seed = () => Date.now() % 97;\n`), 'reads the time of day (Date)'],
     ['an allowance the scripts no longer use', with_(steady, DRAW, (t) => t.replace('wall = Date.now()', 'wall = 0')), 'is allowed Date 1 more time(s) than it uses it'],
     ["the play-through's own script not read", new Map([...steady].filter(([path]) => path !== PAGE)), 'was not handed in'],
+    ['the check of the cards throws dice for the office it opens', with_(steady, CARDS, (t) => `${t}\nconst first = Math.floor(Math.random() * 4);\n`), `${CARDS}:`],
+    ['the check of the cards never holds its draw', with_(steady, CARDS, (t) => t.replace('await holdDraw(page, START + draw);', '')), `${CARDS} never holds its draw`],
+    ["a hand waits in real time for a colleague's line", with_(steady, 'scripts/games/ui/hand.mjs', (t) => `${t}\nexport const settle = (page) => page.waitForTimeout(500);\n`), 'scripts/games/ui/hand.mjs:'],
+    ['the check of the cards not read', new Map([...steady].filter(([path]) => path !== CARDS)), `${CARDS} was not handed in`],
   ];
   for (const [name, scripts, want] of steadyCases) {
     const found = steadyProblems(scripts);
+    const ok = found.some((p) => p.includes(want));
+    if (!ok) missed++;
+    console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
+  }
+  const endCases: [string, CardPlan, string][] = [
+    ['a claim counted with three ends', { ...cardPlan, ends: { ...cardPlan.ends, expense_claim: 3 } }, 'counts 3 end(s) for "expense_claim", and the game deals it to 4'],
+    ['a kind of task with no count of ends', { ...cardPlan, ends: Object.fromEntries(Object.entries(cardPlan.ends).filter(([k]) => k !== 'approve')) }, 'counts no ends for "approve"'],
+    ['a kind of task no office is opened for', { ...cardPlan, wants: cardPlan.wants.filter((k) => k !== 'biscuit_jar') }, 'opens no office for "biscuit_jar"'],
+    ['an office opened for a kind the game does not have', { ...cardPlan, wants: [...cardPlan.wants, 'fax'] }, 'names "fax"'],
+  ];
+  for (const [name, plan, want] of endCases) {
+    const found = endProblems(plan);
     const ok = found.some((p) => p.includes(want));
     if (!ok) missed++;
     console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
@@ -385,16 +434,16 @@ if (process.argv.includes('--selftest')) {
     if (!ok) missed++;
     console.log(`${ok ? 'caught' : 'MISSED'}: ${name}${ok ? ` (${found.find((p) => p.includes(want))})` : ''}`);
   }
-  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players), ...steadyProblems(steady), ...(await drawProblems(draw))];
+  const clean = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players), ...steadyProblems(steady), ...endProblems(cardPlan), ...(await drawProblems(draw))];
   if (clean.length) console.log(`MISSED: the site as it stands should pass, but: ${clean.join('; ')}`);
   if (missed || clean.length) {
     console.error('officemania:selftest: exit 1: a breakage was not caught');
     process.exit(1);
   }
-  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length + playerCases.length + hookCases.length + factCases.length + steadyCases.length + drawCases.length} breakages caught, and the site as it stands passes`);
+  console.log(`officemania:selftest: exit 0 OK: ${cases.length + engineCases.length + wordCases.length + playerCases.length + hookCases.length + factCases.length + steadyCases.length + endCases.length + drawCases.length} breakages caught, and the site as it stands passes`);
 } else {
-  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players), ...steadyProblems(steady), ...(await drawProblems(draw))];
+  const found = [...problems(text, lock, JOB_KINDS), ...engineProblems(engine, lock), ...wordProblems(engine, screens, own), ...playerProblems(engine, players), ...hookProblems(engine, screens), ...factProblems(players), ...steadyProblems(steady), ...endProblems(cardPlan), ...(await drawProblems(draw))];
   for (const p of found) console.error(`officemania: ${p}`);
   if (found.length) process.exit(1);
-  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, the site's own words keep to its glossary, the ${players.size} scripts that play the page hold no label of the game, the site's hook table holds no name of the game's, every hook of the game is drawn by a screen, the play-through reads every fact as data, and its ${steady.size} scripts hold the draw in ${DRAW} alone`);
+  console.log(`officemania: exit 0 OK: the shelf copy and the ${engine.size} files of the game are the ones synced, all ${JOB_KINDS.length} mini-games have their line, no screen types a sentence of the game's, the site's own words keep to its glossary, the ${players.size} scripts that play the page hold no label of the game, the site's hook table holds no name of the game's, every hook of the game is drawn by a screen, the play-through reads every fact as data, its ${steady.size} scripts and those of the check of the cards hold the draw in ${DRAW} alone, and that check counts the ends of all ${cardPlan.wants.length} kinds as the game deals them`);
 }

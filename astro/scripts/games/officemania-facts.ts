@@ -7,9 +7,12 @@
 //   factReads    a script that plays the page recovers a fact from the page's words instead of
 //                reading the data a screen draws beside a hook (`data-*`). The reading is the game's
 //                own (pageWordFaults of its test/facts.test.ts).
-//   steadyFaults a script of the play-through reads the time of day, throws dice, waits in real time,
-//                sets the page's clock or opens a page itself, anywhere but in ui/draw.mjs, the one
-//                place the draw is held; or the play-through opens its page before the draw is held.
+//   steadyFaults a script of the play-through or of the check of the cards reads the time of day, throws
+//                dice, waits in real time, sets the page's clock or opens a page itself, anywhere but in
+//                ui/draw.mjs, the one place the draw is held; or one of the two opens its page before
+//                the draw is held.
+//   endFaults    the check of the cards counts another number of ends for a kind of task than the game
+//                can deal, or opens no office for a kind the game lists.
 // What each does not catch is said beside it.
 import ts from 'typescript';
 
@@ -134,8 +137,8 @@ const DICE = ['random', 'getRandomValues', 'randomUUID'];
 const REAL_WAITS = ['setTimeout', 'setInterval', 'waitForTimeout'];
 
 /** Where a script of the play-through lets the time of day, the machine's speed or the dice in, each with
- *  its line. `entry` is the script that opens the page: it must hold the draw (`holdDraw(page, ...)`) and
- *  only then open the page (`open(page, ...)`).
+ *  its line. `entries` are the scripts that open the page: each must hold the draw (`holdDraw(page, ...)`)
+ *  and only then open the page (`open(page, ...)`).
  *  Caught, unless it is one of `allowed` (each with its reason and how often it may stand): any use of
  *  `Date`, and `performance.now`; `Math.random`, `getRandomValues` and `randomUUID`, read or replaced;
  *  `setTimeout`, `setInterval` and `waitForTimeout`; `<x>.clock.install`, `pauseAt`, `resume`,
@@ -147,7 +150,7 @@ const REAL_WAITS = ['setTimeout', 'setInterval', 'waitForTimeout'];
  *  unless one press takes longer than the bound); time the page's own code reads, which is what the held
  *  clock is for; chance that is neither the clock nor the dice (the order two network answers arrive in);
  *  and the scripts not handed in. */
-export function steadyFaults(scripts: ReadonlyMap<string, string>, allowed: readonly Allowed[], entry: string): string[] {
+export function steadyFaults(scripts: ReadonlyMap<string, string>, allowed: readonly Allowed[], entries: readonly string[]): string[] {
   const found: string[] = [];
   for (const [file, source] of scripts) {
     const left = new Map(allowed.filter((a) => a.file === file).map((a) => [a.what, a.times]));
@@ -171,7 +174,7 @@ export function steadyFaults(scripts: ReadonlyMap<string, string>, allowed: read
         if (CLOCK_SETTERS.includes(n.text) && on && ts.isPropertyAccessExpression(on) && on.name.text === 'clock') say(n, n.text, "sets the page's clock itself");
         if (n.text === 'goto' && named) say(n, 'goto', 'opens a page without waiting for it to draw');
       }
-      if (file === entry && ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.arguments[0]?.getText(tree) === 'page') {
+      if (entries.includes(file) && ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.arguments[0]?.getText(tree) === 'page') {
         if (n.expression.text === 'holdDraw') held.push(n.getStart(tree));
         if (n.expression.text === 'open') opened.push(n.getStart(tree));
       }
@@ -179,12 +182,36 @@ export function steadyFaults(scripts: ReadonlyMap<string, string>, allowed: read
     };
     visit(tree);
     for (const [what, n] of left) if (n > 0) found.push(`${file} is allowed ${what} ${n} more time(s) than it uses it: take the entry down in officemania-check.ts`);
-    if (file !== entry) continue;
+    if (!entries.includes(file)) continue;
     const first = Math.min(...held);
     if (held.length === 0) found.push(`${file} never holds its draw: call holdDraw(page, ...) of ui/draw.mjs before the page is opened`);
     if (opened.length === 0) found.push(`${file} never opens its page with open(page, ...) of ui/draw.mjs`);
     for (const o of opened) if (o < first) found.push(`${file}:${tree.getLineAndCharacterOfPosition(o).line + 1} opens a page before its draw is held`);
   }
-  if (!scripts.has(entry)) found.push(`${entry} was not handed in: the play-through's own script must be read`);
+  for (const entry of entries) if (!scripts.has(entry)) found.push(`${entry} was not handed in: a script that opens the page must be read`);
   return found;
+}
+
+/** What the check of the cards says of the game: how many ends each kind has, and what each office wants. */
+export interface CardPlan {
+  ends: Readonly<Record<string, number>>;
+  wants: readonly string[];
+}
+
+/** Where the check of the cards and the game disagree. `dealt` is the most people the game deals each
+ *  kind to, over every tier and every size of office, from the game's own rules.
+ *  Caught: a kind the game lists with no count of ends, a count that is not the game's, a kind no
+ *  office is opened for, and a kind the game does not list.
+ *  Not caught: an office whose settings cannot deal what it wants (too few staff for a fourth end, a
+ *  kind of task left off): that shows when the check runs, as an end never met. */
+export function endFaults(dealt: ReadonlyMap<string, number>, plan: CardPlan, file: string): string[] {
+  const out: string[] = [];
+  for (const [kind, most] of dealt) {
+    const said = plan.ends[kind];
+    if (said === undefined) out.push(`${file} counts no ends for "${kind}", which the game deals to ${most}`);
+    else if (said !== most) out.push(`${file} counts ${said} end(s) for "${kind}", and the game deals it to ${most}`);
+    if (!plan.wants.includes(kind)) out.push(`${file} opens no office for "${kind}"`);
+  }
+  for (const kind of [...Object.keys(plan.ends), ...plan.wants]) if (!dealt.has(kind)) out.push(`${file} names "${kind}", which is no kind of task of the game`);
+  return [...new Set(out)];
 }

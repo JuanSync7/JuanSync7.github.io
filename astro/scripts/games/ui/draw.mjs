@@ -25,6 +25,8 @@
 //   - widths, contrast, sizes and the Tab walk are read on the cards the person holds 150 seconds into
 //     the first quarter, and on the table's cards after its two-ended task, and on no other card;
 //   - a fault that needs another order of seat keys, or real time passing between two presses, is not met.
+// The cards that game never deals are met by officemania-cards.mjs, which opens offices with only some kinds
+// of task left on (ui/card-offices.mjs) and holds its draw here too.
 // A pass rule can fail on a fresh draw from what was dealt, with nothing wrong in the page: play the
 // printed number again, and read whether the page or the rule is at fault.
 // officemania:selftest holds the play-through's scripts to this file (steadyFaults of officemania-facts.ts).
