@@ -109,9 +109,10 @@
   text-align: center;
 }
 
+/* A narrow gap, so five lanes are each a thumb wide in the table's narrow phone column. */
 .om-lanes {
   display: flex;
-  gap: var(--hf-space-2);
+  gap: var(--hf-space-1);
 }
 
 .om-lane {

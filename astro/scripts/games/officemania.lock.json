@@ -1,12 +1,12 @@
 {
   "copy": "src/data/games/officemania-shelf.json",
   "from": "JuanSync7/officemania shelf/officemania.json",
-  "version": "0.29.0",
-  "sha256": "3e582e5c0a14624cd1c9850bdda9ed6528b50f682c25ba0e66966c4c0c6fb7b2",
+  "version": "0.30.0",
+  "sha256": "62f6030d2c9c402f1c8b95255fba8e07ddb81efd08a4dce75227ecc081bb6f83",
   "engine": {
     "folder": "src/lib/games/officemania",
     "from": "JuanSync7/officemania",
-    "commit": "2d7689f899745f89ddbc4e9bfb2e5e0206db3af7",
+    "commit": "489c5ec6cf3796fc28d392f8e40f3b3924d915a1",
     "files": {
       "src/engine/awards.ts": "4dc293bc34d53854300f8f8f77c7e463458339dd7334a9fddbb4367ef021cf02",
       "src/engine/config.ts": "4eef53644c27139fd96f34be83c4274e0923fe37f46400163445eb32e45181f3",
