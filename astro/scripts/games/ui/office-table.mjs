@@ -90,6 +90,8 @@ export async function playTable(t) {
   let seen = 0;
   let played = 0;
   let told = 0;
+  /** The kinds of task finished from both phones: what the draw dealt the table, for whoever reads the run. */
+  const kinds = [];
   const done = new Set();
   /** Whether the office news tells of a task of this kind delivered by these two. The news keeps its newest lines only, so it is asked at once. */
   const delivered = async (task, a, b) => (await news('delivered')).some((n) => n.task === task && n.names.includes(a) && n.names.includes(b));
@@ -111,6 +113,7 @@ export async function playTable(t) {
             await tick(300);
             if (!(await card.count())) {
               played += 1;
+              kinds.push('door_code');
               if (await delivered('door_code', seats[i].name, seats[j].name)) told += 1;
             }
           }
@@ -129,6 +132,7 @@ export async function playTable(t) {
             seen += 1;
             if (!(await page.locator(om('task', `[data-task="${id}"]`)).count())) {
               played += 1;
+              kinds.push('same_answer');
               if (await delivered('same_answer', seats[i].name, partner)) told += 1;
             }
           }
@@ -146,5 +150,5 @@ export async function playTable(t) {
   await read('table-quarter');
   await show(0);
   await measure('table-office');
-  return { problems, said: `the table: ${count} phones, numbers typed ${seats.map((s) => s.typed).join(', ')}; introductions in the office news: ${met}; tasks with two ends tried: ${seen}; finished from both phones: ${played}; presses given up on a closed card: ${closed}` };
+  return { problems, said: `the table: ${count} phones, numbers typed ${seats.map((s) => s.typed).join(', ')}; introductions in the office news: ${met}; tasks with two ends tried: ${seen}; finished from both phones: ${played} (${kinds.join(', ')}); presses given up on a closed card: ${closed}` };
 }

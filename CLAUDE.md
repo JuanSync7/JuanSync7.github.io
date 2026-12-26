@@ -224,7 +224,12 @@ glossary bans: `scripts/games/officemania-words.ts` says what each misses) and `
 fails on a console error or anything wider than the screen. On every screen it stops at it also reads both themes
 (`scripts/games/ui/access.mjs`: each text against its ground at WCAG 2.2 AA, everything pressed at `--nt-hit`, the
 order of the headings, words on a meter) and walks the door, the lobby and a quarter with Tab alone
-(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip|mute|bare` proves each (`mute`: the table, a phone whose answers are lost; `bare`: chat lines with no fact). A colour pair the game adds goes in its group
+(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip|mute|bare` proves each (`mute`: the table, a phone whose answers are lost; `bare`: chat lines with no fact).
+The play-through is dealt the same game on every run, on a quick machine and a slow one: `scripts/games/ui/draw.mjs` alone holds the draw
+(the page's clock starts at one fixed moment and moves only by the seconds the script gives it, the browser's dice are fixed from it, and
+the page is opened by its `open`), says what the fixed draw deals and what it cannot find, and `--draw=fresh` (or `DRAW=fresh`) plays a game
+nobody has seen and prints the number that plays it again (`--draw=<number>`). `officemania:check` fails a script of the play-through that
+reads the time of day, throws dice, waits in real time, sets the clock or opens a page itself (`steadyFaults` in `officemania-facts.ts`). A colour pair the game adds goes in its group
 of `src/data/contrast-pairs.ts`. An office for phones (`.om-screen`) is set for a television: sizes there come from
 the type tokens, in `officemania.css`.
 

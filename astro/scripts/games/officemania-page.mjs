@@ -10,7 +10,10 @@
 // a quarter are walked with Tab alone (ui/keys.mjs). The door and the office are opened from the keyboard.
 // Before it, the table of phones is played by one pair of hands (ui/office-table.mjs): every phone
 // through its first day, then one task finished from both of its ends, each screen read the same way.
-// The page's clock is driven from here, so a ten-minute game takes about a minute. It follows the
+// The page's clock is held and driven from here, and its dice are fixed, so every run is dealt the same
+// game on a quick machine and a slow one, and a ten-minute game takes about a minute (ui/draw.mjs: the
+// one place the draw is held, what it deals, and what a fixed draw cannot find). --draw=fresh plays a
+// game nobody has seen and prints the number that plays it again. It follows the
 // game's own scripts/solo_browser.cjs and table_browser.cjs. Every control and region is found by its
 // hook (`data-om`: the game's own names, and the site's few beside them, read by ui/hooks.mjs), never by
 // its words, and every fact it plays by (a code, a plan, a route, the claim, the printer's fault, who
@@ -18,12 +21,13 @@
 // officemania:check fails a label of the game typed here, a regular expression, and a read of the
 // page's words anywhere but inside a line that only prints them.
 // --plant=wide, error, dim, small, ring, skip, mute or bare plants a fault first, to prove the run fails on it.
-// Usage: node scripts/games/officemania-page.mjs [--url=http://127.0.0.1:4400] [--width=390] [--dark] [--shots=<folder>] [--plant=wide|error|dim|small|ring|skip|mute|bare]
+// Usage: node scripts/games/officemania-page.mjs [--url=http://127.0.0.1:4400] [--width=390] [--dark] [--shots=<folder>] [--draw=fresh|<number>] [--plant=wide|error|dim|small|ring|skip|mute|bare]
 // With no --url it serves the built site (npm run build first).
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { access } from './ui/access.mjs';
+import { holdDraw, open, startOf } from './ui/draw.mjs';
 import { attr, om } from './ui/hooks.mjs';
 import { keys } from './ui/keys.mjs';
 import { playTable } from './ui/office-table.mjs';
@@ -32,6 +36,8 @@ import { serve } from './ui/serve.mjs';
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
 const WIDTH = Number(arg('width') ?? 390);
 const shots = arg('shots');
+// Read before anything is started, so a draw that cannot be read stops the run with nothing left open.
+const START = startOf(arg('draw') ?? process.env.DRAW);
 const server = await serve(fileURLToPath(new URL('../..', import.meta.url)), arg('url'));
 const browser = await chromium.launch(process.env.PITS_CHROME ? { executablePath: process.env.PITS_CHROME } : {});
 const page = await browser.newPage({ viewport: { width: WIDTH, height: WIDTH < 600 ? 844 : 900 }, colorScheme: process.argv.includes('--dark') ? 'dark' : 'light' });
@@ -341,10 +347,9 @@ let again = false;
 let fault = null;
 let table = { problems: ['the table of phones was never reached'], said: '' };
 try {
-  await page.clock.install();
-  await page.goto(`${server.url}/games/officemania/`);
-  // The board is an island: it arrives over the network, in real time.
-  await page.locator(om('home')).waitFor({ timeout: 30000 });
+  await holdDraw(page, START);
+  // The board is an island: it arrives over the network, in real time, while the game's clock stands still.
+  await open(page, `${server.url}/games/officemania/`, om('home'));
   await measure('start');
   hard.push(...(await keys(page, 'start')));
   // First the table of phones, then back through the door to the practice office.
@@ -439,6 +444,7 @@ try {
 // Waiting on a colleague is part of the game, so only work done alone can be called stuck.
 const stuck = ['polish_profile', 'timesheet', 'printer', 'approve'].filter((k) => (waited[k] ?? 0) >= 10 && !acted[k]);
 console.log('the person heard a colleague\'s line:', heardLines, 'times; said from a card and found in chat with its fact:', saidWithFact, 'of', saidWithFact + saidBare, 'looked for; acted on:', JSON.stringify(acted));
+console.log('kinds of task dealt to the person:', Object.keys(waited).sort().join(', '));
 console.log('cards that closed while the person reached for them:', closedUnderHand);
 if (table.said) console.log(table.said);
 const problems = [];
