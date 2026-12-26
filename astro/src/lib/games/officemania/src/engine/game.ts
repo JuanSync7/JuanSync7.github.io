@@ -206,7 +206,7 @@ function place(g: Game, dealt: Dealt): void {
   const [lead, ...rest] = task.seats;
   // A first role is only a choice when the task is shared. Work done alone is not counted as one.
   if (lead !== undefined && rest.length > 0) g.led[lead] = (g.led[lead] ?? 0) + 1;
-  for (const a of task.seats) for (const b of rest) if (a < b) g.worked[pairKey(a, b)] = (g.worked[pairKey(a, b)] ?? 0) + 1;
+  for (const a of task.seats) for (const b of task.seats) if (a < b) g.worked[pairKey(a, b)] = (g.worked[pairKey(a, b)] ?? 0) + 1;
   for (const m of dealt.mails) addMail(g, { ...m, attachment: null });
 }
 

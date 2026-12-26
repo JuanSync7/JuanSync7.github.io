@@ -1,18 +1,18 @@
 {
   "copy": "src/data/games/officemania-shelf.json",
   "from": "JuanSync7/officemania shelf/officemania.json",
-  "version": "0.28.0",
-  "sha256": "8bb1ab150617a38418f267443f1060f02f1559ec6cae0bae6bb151bbc764ff74",
+  "version": "0.29.0",
+  "sha256": "3e582e5c0a14624cd1c9850bdda9ed6528b50f682c25ba0e66966c4c0c6fb7b2",
   "engine": {
     "folder": "src/lib/games/officemania",
     "from": "JuanSync7/officemania",
-    "commit": "2130f67d0d206149f137a603b459852870d0bc99",
+    "commit": "2d7689f899745f89ddbc4e9bfb2e5e0206db3af7",
     "files": {
       "src/engine/awards.ts": "4dc293bc34d53854300f8f8f77c7e463458339dd7334a9fddbb4367ef021cf02",
       "src/engine/config.ts": "4eef53644c27139fd96f34be83c4274e0923fe37f46400163445eb32e45181f3",
       "src/engine/dealer.ts": "28679a1aa05e298bc5ea4a2397c747c0525568bbb6910f022968ea59609089bf",
       "src/engine/facts.ts": "105e37b00f7c6696c2319b008395e4c8bee2f6f7b0c841fb9b048db6a76d7fa3",
-      "src/engine/game.ts": "681042a9e565df1a72c203292c63c304487f7e40eabd9dc68010dd65247fea4a",
+      "src/engine/game.ts": "c6079a60660eb5f4f7453e9d94870a6b7e55c0173de9c52fe03ad19ed9b38097",
       "src/engine/minigames/approve.ts": "dad9c9adb6f7bc4542bd999c80f0480c432136c6a01dbbd67b3e3b28a2d20a6b",
       "src/engine/minigames/assign.ts": "ec378093ab384bdebd772b0e9453e70aabb366fde8567dad8b443106737705b3",
       "src/engine/minigames/biscuit_jar.ts": "cca93484bda350b16e91e2c9d5089ab39bd66f3dc30d7573063e3f547d29d181",
