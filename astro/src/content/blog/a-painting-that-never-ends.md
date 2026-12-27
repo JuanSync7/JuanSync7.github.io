@@ -3,7 +3,7 @@ title: "A painting that never ends"
 excerpt: "An endless ink painting now scrolls on my site, and the hardest part of it was a man in a boat a few strokes tall."
 category: thoughts
 date: 2026-12-10
-cover: ink-mountain~42
+cover: scene-2026-12-27-a-painting-that-never-ends
 readTime: "6 min"
 tags: ["Design", "Agents", "Figures", "Taste"]
 ---

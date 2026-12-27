@@ -47,6 +47,8 @@ import { cardReader } from './parts/punchcards.ts';
 import { cordSwitchboard } from './parts/exchange.ts';
 import { highJump } from './parts/athletics.ts';
 import { grainBin } from './parts/farm.ts';
+import { handScroll } from './parts/painting.ts';
+import { diceTray } from './parts/dice.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -135,6 +137,8 @@ export const PARTS: readonly Part[] = [
   cordSwitchboard,
   highJump,
   grainBin,
+  handScroll,
+  diceTray,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);
