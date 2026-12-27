@@ -92,6 +92,19 @@ export class GuestSession implements Session {
     this.send({ t: 'yield' });
   }
 
+  askShuffle(): void {
+    this.send({ t: 'ask' });
+  }
+
+  vote(n: number, yes: boolean): void {
+    this.send({ t: 'vote', n, yes });
+  }
+
+  withdraw(): void {
+    this.send({ t: 'withdraw' });
+  }
+
+  askRules(): void {}
   setSettings(): void {}
   start(): void {}
   toLobby(): void {}

@@ -33,7 +33,15 @@ export interface PlayerStats {
   busts: number;
   /** Lives lost this round. */
   taken: number;
+  /** Meltdowns this player set off on their own turn. */
+  started: number;
+  /** Meltdowns aimed at this player that they passed on. */
+  passed: number;
+  /** Times someone else aimed a meltdown at this player. */
+  aimed: number;
 }
+
+export const NO_STATS: PlayerStats = { hits: 0, busts: 0, taken: 0, started: 0, passed: 0, aimed: 0 };
 
 export interface Player {
   id: string;
@@ -77,6 +85,8 @@ export interface Settings {
   /** Whether the table shows what each player played. Off, the log keeps only meltdowns, blame and
    *  reshuffles, and a player must remember the cards to count them. */
   playByPlay: boolean;
+  /** Whether players may ask for a reshuffle before the shoe calls for one. It needs every player's yes. */
+  voteShuffle: boolean;
 }
 
 export const LIMITS = {
@@ -115,9 +125,24 @@ export const DEFAULT_SETTINGS: Settings = {
   botLevel: 'medium',
   chainCost: 'one',
   playByPlay: true,
+  voteShuffle: true,
 };
 
-export type LogKind = 'play' | 'twentyone' | 'chain' | 'bust' | 'hit' | 'out' | 'shuffle' | 'reset' | 'left' | 'timeout';
+export type LogKind =
+  | 'play'
+  | 'twentyone'
+  | 'chain'
+  | 'bust'
+  | 'hit'
+  | 'out'
+  | 'shuffle'
+  | 'reset'
+  | 'left'
+  | 'timeout'
+  /** A vote: new rules agreed (they wait for the lap to end), new rules in force, a no. */
+  | 'agreed'
+  | 'rules'
+  | 'refused';
 
 export interface LogEntry {
   n: number;
@@ -129,6 +154,8 @@ export interface LogEntry {
   total?: number;
   /** A blame: how many lives it cost (more than one only for a chain reaction that costs each). */
   lost?: number;
+  /** A reshuffle the players voted for. */
+  voted?: boolean;
 }
 
 export type Phase = 'play' | 'choose' | 'react' | 'over';
@@ -138,8 +165,6 @@ export interface Reaction {
   victim: string;
   by: string;
   pit: string;
-  /** The victim has decided to take it. It still lands only when the clock runs out. */
-  yielded: boolean;
 }
 
 export interface GameState {
@@ -165,6 +190,12 @@ export interface GameState {
    *  Cleared at a reshuffle. A player counting cards (the impossible bot) knows how many there
    *  are, never which. Absent in a round saved before it was kept. */
   blind?: string[];
+  /** Whose turn opened the round (an index into players), and how many times the turn has come back
+   *  round to that place: a full turn of the table. Absent in a round saved before they were kept. */
+  opener?: number;
+  lap?: number;
+  /** How many log entries were not moves (votes), so a vote does not restart the clock. */
+  asides?: number;
   log: LogEntry[];
   seq: number;
 }

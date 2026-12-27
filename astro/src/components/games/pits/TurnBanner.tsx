@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export type TurnState = 'mine' | 'theirs' | 'alarm' | 'braced' | 'over';
+export type TurnState = 'mine' | 'theirs' | 'alarm' | 'over';
 
 interface Props {
   state: TurnState;

@@ -11,18 +11,28 @@ export function note(s: GameState, entry: Omit<LogEntry, 'n'>): void {
   if (s.log.length > LOG_KEEP) s.log.splice(0, s.log.length - LOG_KEEP);
 }
 
+/** A line in the history that is not a move: the clock on whoever is to act runs on through it. */
+export function aside(s: GameState, entry: Omit<LogEntry, 'n'>): void {
+  note(s, entry);
+  s.asides = (s.asides ?? 0) + 1;
+}
+
+/** The moves made so far, as a number that changes with every move and with nothing else. */
+export const beat = (s: GameState): number => s.seq - (s.asides ?? 0);
+
 export const alive = (s: GameState): Player[] => s.players.filter((p) => !p.out);
 
 /** Every cleared card goes back into the draw pile, and the whole pile (what was left of it and
  *  what came back) is shuffled together. Cards still in a hand or a reactor stay where they are:
  *  a reactor's cards are its total. */
-export function reshuffle(s: GameState, rng: Rng): void {
+export function reshuffle(s: GameState, rng: Rng, voted = false): void {
   s.deck = shuffle([...s.deck, ...s.discard], rng);
   s.discard = [];
   s.blind = [];
   s.shuffles += 1;
   s.cut = s.settings.shoe === 'cut' ? placeCut(s.deck.length, rng, s.settings.cutAt) : null;
-  note(s, { kind: 'shuffle', total: s.deck.length });
+  if (voted) aside(s, { kind: 'shuffle', total: s.deck.length, voted });
+  else note(s, { kind: 'shuffle', total: s.deck.length });
 }
 
 function drawOne(s: GameState, rng: Rng): Card | null {
@@ -94,6 +104,7 @@ export function advance(s: GameState, rng: Rng): void {
     for (let step = 1; step <= n; step++) {
       const i = (s.turn + step) % n;
       const p = s.players[i];
+      if (i === s.opener) s.lap = (s.lap ?? 0) + 1;
       if (!p || p.out) continue;
       refill(s, p, rng);
       if (p.hand.length === 0) continue;

@@ -12,6 +12,8 @@ export interface Mark {
   role: Role;
   /** Drawn in the signal colour (hearts and diamonds, and the J of the monogram). */
   accent?: boolean;
+  /** How much ink the pen leaves, 0 to 1, where a shadow fades; full without it. */
+  ink?: number;
   /** How it moves when a rulebook drawing plays (rule-step.css); still, it stands where it is drawn. */
   move?: Move;
 }

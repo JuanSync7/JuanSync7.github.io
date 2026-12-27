@@ -1,0 +1,195 @@
+---
+# Written by scripts/library/sync.mjs from its source note: change the note, not this file.
+title: "Drawing with dice and noise"
+summary: "An endless ink landscape can be drawn from one number, as long as dice decide what should differ from its neighbour and noise shapes what should resemble it."
+eyebrow: "Drawing with code"
+date: "2026-12-10"
+cover: "ridge-field~17"
+topic: "frontend-and-design"
+tags: ["art","design","frontend","testing"]
+related: ["the-same-drawing-fifty-times","how-i-draw-figures"]
+---
+
+There is an ink landscape on my site that scrolls sideways and never ends. No part of it is a stored picture. Mountains, temples, boats and a sun that sets behind the ridges are all drawn by code while you watch, from one starting number.
+
+I design chips by training and build AI systems now. I built this with an AI agent, a program that writes code when told what is wanted, over 5 days. The agent wrote the code, and I looked at each version and said what was wrong with it. The method is not hard, and the same method will draw a city, a coastline or a forest. What took the 5 days was finding out where randomness helps and where it makes a mess, and that is what this article teaches. Each part comes with the mistake that shaped it.
+
+The article has 9 parts.
+
+- What the original project does, and what this version changes.
+- One brush stroke.
+- A recipe for one thing, such as a pine or a boat.
+- Dice for every stretch of the scroll.
+- Why the mountains were all one height.
+- Building a thing before drawing it.
+- Layers, and a world that changes as it goes.
+- The loop that turned each correction into something lasting.
+- How to make your own.
+
+## What the original does
+
+The idea is not mine. It comes from shan-shui-inf, a project by Lingdong Huang that paints an endless Chinese landscape in the browser. *Shan shui* means mountain and water, the old name for this kind of painting.
+
+Two words come up all through this article, so here they are once. A **seed** is the one number everything starts from. The same seed always gives the same painting. **Noise** is a kind of smooth randomness. Ask it for a value at one spot and the spot next to it, and the two values are close, the way two neighbouring hills are close in height. It is the tool that makes a line look drawn by hand.
+
+The original takes its seed from the page address, or from the clock when none is given. It lays out the land in blocks as you scroll and puts a mountain wherever its noise has a peak. My version keeps the idea and changes how the choices are made.
+
+| | The original | This version |
+|---|---|---|
+| Where a mountain goes | Where the noise has a peak | A plain random roll for each numbered piece of the scroll |
+| Random numbers | One run of numbers, used in the order the land is made | A fresh run for each piece of the scroll, made from the seed and the piece's number |
+| The kind of place | Much the same along the scroll | Changes slowly, from calm lakes to gorges and back |
+| The sky | Empty paper | A sun and a moon that rise and set as you scroll |
+
+Each row is explained below, starting from the smallest part.
+
+## One stroke
+
+A brush stroke differs from a pen line in one way. Its width changes along its length. It starts thin, swells in the middle and tapers out.
+
+So a stroke in code is a path with a width at every point. This is the whole idea, with the width as a share of the brush size at 5 points along a stroke.
+
+```
+position along the stroke   0.0   0.25   0.5   0.75   1.0
+pen line                    1.0   1.0    1.0   1.0    1.0
+brush stroke                0.0   0.8    1.0   0.8    0.0
+```
+
+The brush row is one small formula, the sine of the position raised to the power 0.6. Any curve that is 0 at both ends and 1 in the middle will do.
+
+Noise then moves each point a little sideways, so the edge wobbles the way a hand does. That is all a stroke is. Everything in the painting, from a ridge to a fisherman's hat, is a handful of these.
+
+The first mistake hid here. A stroke with only 2 points has a start and an end and nothing between them. With the profile above, both ends have width 0, so the stroke draws nothing at all. A rest house stood on the bank with a roof and no columns, because its columns were 2-point strokes. The fix was one line that adds a middle point to any stroke that has only 2.
+
+## A recipe for one thing
+
+A **recipe** is a fixed way to draw one kind of thing, with a few numbers left open. A pine is a trunk stroke and some short branch strokes. How tall it is and how many branches it has are the open numbers. The recipe is where the taste lives, because it decides what a pine looks like in this painting.
+
+The hardest recipe in the whole landscape was the smallest thing in it, a fisherman sitting in a boat. He took 7 messages.
+
+| What I said | What changed |
+|---|---|
+| He is missing a proper figure | A body with arms and a hat |
+| The figure and the hat don't match | A solid hat on a solid body |
+| Simplify him | A robe, a head and a hat |
+| Make him look like the ink strokes around him | Brushed strokes, and a new hat shape |
+| The hat looks like it is floating | The hat lowered onto the head |
+| The earlier, more angular hat was better | The cone hat back, and a bowed body |
+| No bending, only softer shoulders | A straight body with rounded shoulders |
+
+Read the right-hand column again. More than once the agent fixed what I named and also changed something I had not asked about. The new hat shape in row 4 and the bowed body in row 6 each cost another round. The lesson for anyone driving a design this way is to say what must stay as well as what must change.
+
+## Dice for every stretch
+
+A recipe needs numbers, and something has to choose them. Something also has to choose whether this stretch of the scroll gets a temple, a pond or nothing.
+
+The scroll is cut into numbered stretches. Each stretch gets its own **dice**, a short run of random numbers made from two things, the seed and the stretch's number. The two are mixed into one starting value, and an ordinary random number generator, a small routine that turns one number into a long run of numbers with no pattern, is started from it.
+
+```
+start  = the seed, mixed with (stretch number x a large odd number)
+dice   = a random number generator started at that value
+```
+
+The large odd number is there so that stretch 8 and stretch 9 start far apart, not next to each other.
+ Here are the first 3 rolls for three neighbouring stretches under seed 42.
+
+```
+seed 42, stretch 7     0.67  0.75  0.54
+seed 42, stretch 8     0.59  0.05  0.82
+seed 42, stretch 9     0.86  0.57  0.77
+
+seed 42, stretch 8     0.59  0.05  0.82     asked a second time
+seed 43, stretch 8     0.20  0.68  0.93     another seed
+```
+
+Three things matter in that table. Stretch 8 rolls the same numbers every time it is asked, so scrolling away and back shows the same land. Its neighbours roll something unrelated. And a different seed gives a different stretch 8.
+
+This is the main change from the original, which draws all its numbers from one stream in the order the land is made. With one stream, what a stretch holds depends on the route you took to reach it. With dice per stretch, the land is the same whichever way you arrive.
+
+## Why the mountains were all one height
+
+The first version of my mountains did not use dice for their height. It asked the noise for a value at each mountain, since noise was already there. The mountains all came out about the same height, and I asked the agent to make sure the randomness was really random.
+
+Here are 2,000 mountain heights made each way, sorted into 5 bands from lowest to tallest.
+
+| | Lowest | Low | Middle | High | Tallest | How much one height predicts the next (0 not at all, 1 a copy) |
+|---|---|---|---|---|---|---|
+| From noise | 0 | 390 | 1,206 | 404 | 0 | 0.58 |
+| From dice | 383 | 405 | 416 | 407 | 389 | 0.03 |
+
+Noise put no mountain in the lowest or the tallest band, and more than half in the middle one. Each mountain was also a fair guess at the next.
+
+Think of weather and a lottery. Weather changes slowly across a country, so if it is raining in one town it is probably raining in the next. A lottery draw tells you nothing about the following draw. Noise is weather. It is right for anything that should resemble its neighbour, such as the next point on a ridge line. Dice are the lottery. They are right for anything that should differ from its neighbour, such as how tall this mountain is or whether this stretch has a temple.
+
+The agent wrote a test along the same lines, only finer. It makes 2,000 mountains and sorts their heights into 10 bands. It fails if any band is far from its fair share of 200, or if one height predicts the next. It also proves that the test catches the old way.
+
+## Build the thing before you draw it
+
+Dice and recipes can still draw nonsense. In the versions I looked at, a river ran down one mountain and carried on across the next. A bonsai pot floated above a rock. Water grass grew in the middle of a pond. Loose leaves hung in the air beside a tree.
+
+Each of those is the same mistake. The code drew a thing without first working out where it could stand. The fix is to build the structure, check it, and only then draw.
+
+| The fault | What is built first now | How it is tested |
+|---|---|---|
+| A river crossing to another mountain | The river's path, kept inside its own mountain | 400 rivers, none may leave |
+| Leaves hanging in the air | The tree's branches, with every leaf attached to one | 200 trees of each of 5 kinds |
+| A pot floating on a rock | A stone table on flat ground, with the pot on the table | The pot can only be drawn through the table |
+| A tree in front of a temple | A clear distance on each side of the building | Every tree must stand outside it |
+
+The tree test uses a brush that draws nothing and only records where each stroke went. Then a plain piece of arithmetic can ask whether any leaf is far from every branch.
+
+## Layers, and a world that drifts
+
+The painting is a stack of 9 layers, from far clouds at the back to the near bank at the front. Each layer slides sideways at its own speed as you scroll, and the far ones move slowest. That difference in speed is what gives the flat drawing its depth. Each stretch of each layer is drawn once, when it scrolls into view, and the brush marks are kept, so a frame only has to slide what is already drawn.
+
+<Diagram id="ink-mountain-pipeline" />
+
+At first the seed also picked one of 3 kinds of scene, a lake, a river or a gorge, and the whole scroll stayed that kind. I asked whether the seed needed to make that choice at all. Now the kind of place changes as you go. The kind of place should resemble the place next to it, so by the rule above this is a job for noise. A slow wave of noise, much longer than one mountain, says how tall and sharp the mountains are in this part of the journey. Other waves set how many temples there are and which trees grow.
+
+The wave sets the odds and the dice still roll. Where the temple wave is at its lowest, a mountain has 40 chances in 100 of holding a temple. Where it is at its highest, it has 85.
+
+One thing must not drift. Every layer has to agree on where the water starts, or the layers would tear apart where they meet. So the height of the waterline and of the near bank are two fixed numbers that no wave touches, and everything else is free to change.
+
+The sky follows the scroll too. The sun rises behind the mountains, crosses and sets, and then the moon does the same among a few small stars. I asked for the moon to go through its crescents. The agent built the real geometry of a moon's cycle, and the half moon came out as a straight-edged letter D. I asked for a plain round moon. A correct model is not always the right drawing, and the cheap way to find out is to draw every state of a new shape side by side before using it.
+
+## The loop that got it there
+
+Every correction in this article went round the same loop.
+
+<Diagram id="ink-correction-loop" />
+
+The step that matters is keeping the fix. Partway through I asked the agent to make sure every correction became one of three things. One of them needs a word of its own. A **kernel** is a piece of code that can only draw a thing the right way, so the fault cannot be drawn at all.
+
+| Kept as | What it is | An example from the landscape |
+|---|---|---|
+| A kernel | Code that can only draw the thing the right way | A river path that cannot leave its mountain |
+| A check | A small test that fails when the fault comes back | 2,000 mountains whose heights must not bunch up |
+| A written rule | A plain sentence for what only an eye can judge | The sun or moon is the only colour in the picture |
+
+Without that step, a later round quietly undoes an earlier one. With it, the next drawing starts with every old correction already in place.
+
+Looking back at the rounds, the fast ones had three things in common.
+
+- **One fault per message, with what stays.** The fisherman took 7 rounds because fixes kept changing things I liked.
+- **Choices on one sheet.** When I could not read the shading on the mountains, the agent drew 3 versions side by side and I picked one. That took a single round.
+- **The simplest shape first.** The moon went from a full cycle of crescents to a plain round. Starting from the round would have saved the trip.
+
+## Make your own
+
+To draw something else this way, keep the frame and swap the recipes.
+
+Keep the dice per stretch, the split between choosing and bending, the habit of building a thing before drawing it, and the loop. Those do not care what the picture is.
+
+Swap the recipes and the list of what must stay fixed. For a city skyline the recipes are a tower, a window grid, a crane and a bridge. The dice choose how tall each tower is and which stretch gets the bridge. Noise bends nothing, because buildings are straight, but a slow wave can still turn a business district into low houses and back. The line every layer must share is the street level, which plays the part of the waterline.
+
+Start with one recipe and one layer. Look at it, say one thing that is wrong, and keep the fix.
+
+## What to remember
+
+- A drawing is strokes, and a thing is a recipe with a few open numbers. The taste lives in the recipe.
+- Give each stretch its own dice, made from the seed and its number, so the land is the same from any direction. Keep the smooth kind of randomness for bending lines.
+- Build a thing and check it before drawing it, and the picture stops making physical mistakes.
+- Layers share only what they must, such as the waterline. Everything else can change as the scroll goes.
+- Turn every correction into a kernel, a check or a written rule, so it is never made twice.
+
+The painting itself is in the [Lab](/lab/ink-mountain/), and the story of how it came about is in [A painting that never ends](/library/a-painting-that-never-ends/).

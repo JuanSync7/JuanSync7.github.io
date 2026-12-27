@@ -162,6 +162,14 @@ export const SETTING_ART = {
       { at: [58, 40], text: 'Bot 1 played 3 on you', hot: true },
     ],
   },
+  voteShuffle: {
+    art: [...stack(20, 28, 3), ...arrow([36, 26], [60, 26], true, -0.2), ...stack(74, 28, 4, true)],
+    labels: [
+      { at: [23, 50], text: 'cards left' },
+      { at: [48, 8], text: 'yes · yes · yes', hot: true },
+      { at: [78, 50], text: 'reshuffled', hot: true },
+    ],
+  },
 } satisfies Record<string, Drawing>;
 
 export type SettingArt = keyof typeof SETTING_ART;

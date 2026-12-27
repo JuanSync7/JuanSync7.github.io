@@ -1,7 +1,7 @@
 import { buildShoe, cardValue, minDecks, placeCut, shuffle } from './deck';
 import { clearPit, endTurn, hurt, note, refill, retire, settle } from './flow';
 import { deflect, strike } from './react';
-import { LIMITS, type GameState, type Outcome, type Pit, type Player, type Rng, type Settings } from './types';
+import { LIMITS, NO_STATS, type GameState, type Outcome, type Pit, type Player, type Rng, type Settings } from './types';
 
 /** The id of each shared pit, in the order the plant stands them. */
 export const sharedIds = (n: number): string[] => Array.from({ length: n }, (_, i) => `mid-${i}`);
@@ -17,7 +17,7 @@ export function newGame(settings: Settings, seats: readonly { id: string; name: 
     lives: settings.lives,
     hand: [],
     out: false,
-    stats: { hits: 0, busts: 0, taken: 0 },
+    stats: { ...NO_STATS },
   }));
   for (let round = 0; round < LIMITS.hand; round++)
     for (const p of players) {
@@ -28,6 +28,7 @@ export function newGame(settings: Settings, seats: readonly { id: string; name: 
     ...players.map((p) => ({ id: p.id, owner: p.id, total: 0, cards: [] })),
     ...sharedIds(settings.shared).map((id) => ({ id, owner: null, total: 0, cards: [] })),
   ];
+  const opener = rng(players.length);
   return {
     settings: { ...settings, decks },
     players,
@@ -35,7 +36,9 @@ export function newGame(settings: Settings, seats: readonly { id: string; name: 
     deck,
     discard: [],
     cut: settings.shoe === 'cut' ? placeCut(deck.length, rng, settings.cutAt) : null,
-    turn: rng(players.length),
+    turn: opener,
+    opener,
+    lap: 0,
     phase: 'play',
     chooser: null,
     react: null,
@@ -70,6 +73,7 @@ export function play(s: GameState, pid: string, cardId: string, pitId: string, a
   if (pit.total === LIMITS.target) {
     // Draw now, not when the turn ends: if the blast comes back round, the hand is whole to pass it on.
     refill(s, p, rng);
+    p.stats.started += 1;
     if (pit.owner === null) {
       s.phase = 'choose';
       s.chooser = pid;

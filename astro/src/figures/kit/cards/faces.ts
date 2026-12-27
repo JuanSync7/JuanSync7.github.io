@@ -1,6 +1,7 @@
 import { courtArt, type CourtId } from './courts';
 import { pathOf, type Mark, type Pt } from './geometry';
-import { shadow, slab } from './slab';
+import { suitShadow } from './courts';
+import { slab } from './slab';
 import { isRed, SUIT_SHAPES, type SuitId } from './suits';
 
 /** A card is drawn on a 100 by 140 sheet. */
@@ -94,7 +95,7 @@ const PIPS: Record<string, readonly Pt[]> = {
 
 /** The middle of a card's face, without its corner indices. */
 export function faceArt(rank: RankId, suit: SuitId): Mark[] {
-  if (rank === 'A') return [shadow(46, 102, 24), ...slab(suit, 50, 68, 27)];
+  if (rank === 'A') return [...suitShadow(suit, 50, 68, 27), ...slab(suit, 50, 68, 27)];
   if (rank === 'J' || rank === 'Q' || rank === 'K') return courtArt(rank satisfies CourtId, suit);
   return (PIPS[rank] ?? []).flatMap(([x, y]) => slab(suit, x, y, 8.6));
 }
