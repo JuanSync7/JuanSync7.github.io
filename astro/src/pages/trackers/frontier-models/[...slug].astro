@@ -33,7 +33,7 @@ const count = data.models.length;
         </div>
         <div class="meta">Updated <b>{data.meta.lastUpdated}</b><br />Cadence <b>{data.meta.cadence}</b><br />Tracking <b>{count}</b> models</div>
       </header>
-      <Dashboard data={data} client:load />
+      <Dashboard data={data} client:idle />
     </div>
   </div>
 </TrackerLayout>

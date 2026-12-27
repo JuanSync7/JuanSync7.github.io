@@ -67,7 +67,6 @@ const WITHOUT = {
   'PaperLayout.astro': 'the page chrome; measured through every page template',
   'PageTurn.astro': 'two fixed, empty layers the page turn moves during a swap; they have no layout to measure',
   'NightLayout.astro': 'the figure bench only (/figures), not a public page',
-  'Layout.astro': 'legacy',
   'page-curl.ts': 'the page-swap motion script for every public page; it lays nothing out',
   'land-on-hash.ts': 'keeps a #name link on its target while the page settles; it lays nothing out',
   'island-unmount.ts': 'holds a React island\'s unmount until it has hydrated, for PaperLayout; it lays nothing out',

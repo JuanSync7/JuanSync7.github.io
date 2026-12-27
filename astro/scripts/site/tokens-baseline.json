@@ -1,7 +1,4 @@
 {
-  "src/components/effects/GlobalStarfield.tsx": {
-    "colour": 4
-  },
   "src/components/home/PaperContact.astro": {
     "px": 2
   },
@@ -97,13 +94,6 @@
   },
   "src/pages/trackers/index.astro": {
     "small": 1
-  },
-  "src/styles/cockpit.css": {
-    "colour": 24,
-    "px": 127,
-    "small": 75,
-    "gradient": 7,
-    "time": 21
   },
   "src/styles/design-system.css": {
     "small": 1

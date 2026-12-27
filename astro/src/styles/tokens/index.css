@@ -1,4 +1,4 @@
-/* Token entrypoint — import this once from Layout.astro.
+/* Token entrypoint — import this once from a layout.
    Order matters: typography first (loads webfonts), then colors,
    then gradients/spacing which may reference colors. */
 
