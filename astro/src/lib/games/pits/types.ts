@@ -20,9 +20,12 @@ export interface PlayedCard extends Card {
 }
 
 export interface Pit {
-  /** A player's id for a personal pit, `mid-0` to `mid-3` for the shared ones. */
+  /** A player's id for a personal pit, `mid-0` to `mid-3` for the shared ones, `heal-0` to `heal-3`
+   *  for the teams' health silos. */
   id: string;
   owner: string | null;
+  /** Set on a health silo: the team it belongs to. */
+  team?: number;
   total: number;
   cards: PlayedCard[];
 }
@@ -39,9 +42,11 @@ export interface PlayerStats {
   passed: number;
   /** Times someone else aimed a meltdown at this player. */
   aimed: number;
+  /** Lives this player gave with their team's health silo. */
+  healed: number;
 }
 
-export const NO_STATS: PlayerStats = { hits: 0, busts: 0, taken: 0, started: 0, passed: 0, aimed: 0 };
+export const NO_STATS: PlayerStats = { hits: 0, busts: 0, taken: 0, started: 0, passed: 0, aimed: 0, healed: 0 };
 
 export interface Player {
   id: string;
@@ -50,6 +55,8 @@ export interface Player {
   hand: Card[];
   out: boolean;
   stats: PlayerStats;
+  /** Which team they play for, from 0, in a team battle. */
+  team?: number;
 }
 
 export type EndMode = 'first-out' | 'last-standing';
@@ -60,7 +67,12 @@ export const BOT_LEVELS: readonly BotLevel[] = ['easy', 'medium', 'hard', 'impos
 /** `one`: a chain reaction costs one life. `each`: it costs a life for every meltdown in it. */
 export type ChainCost = 'one' | 'each';
 
+/** How many teams play each other; 0 is everyone for themselves. */
+export type TeamCount = 0 | 2 | 3 | 4;
+
 export interface Settings {
+  /** A team battle's number of teams, with `maxPlayers` seats shared evenly between them (teams.ts). */
+  teams: TeamCount;
   maxPlayers: number;
   lives: number;
   decks: number;
@@ -95,6 +107,9 @@ export const LIMITS = {
   decks: [1, 4],
   /** Shared reactors in the middle of the plant. */
   shared: [1, 4],
+  teams: [0, 2, 3, 4],
+  /** The fewest and most players on a team. */
+  teamSize: [2, 4],
   /** One deck seats six; seven or more need two. */
   seatsPerDeck: 6,
   hand: 4,
@@ -112,6 +127,7 @@ export const LIMITS = {
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
+  teams: 0,
   maxPlayers: 6,
   lives: 5,
   decks: 1,
@@ -134,6 +150,8 @@ export type LogKind =
   | 'chain'
   | 'bust'
   | 'hit'
+  /** A health silo at 21 gave a life. */
+  | 'heal'
   | 'out'
   | 'shuffle'
   | 'reset'
@@ -178,11 +196,13 @@ export interface GameState {
   /** Index into players of whose turn it is. */
   turn: number;
   phase: Phase;
-  /** The player choosing who pays for a 21 on a shared pit. */
+  /** The player choosing who a 21 on a shared pit or a health silo goes to. */
   chooser: string | null;
   react: Reaction | null;
   loser: string | null;
   winner: string | null;
+  /** The team left standing when a team battle ends. */
+  winTeam?: number | null;
   shuffles: number;
   /** Exact 21s on back-to-back turns: one meltdown tends to set off the next. */
   chain: number;

@@ -15,11 +15,10 @@ function load(key: string): Promise<PlantSheet> {
   return sheet;
 }
 
-/** The plant drawn for a number of players and of shared reactors: fetched once, null until it
+/** The plant drawn for a table (`key` is its page under /games/plant/, from seating.ts): fetched once, null until it
  *  arrives. With `keep`, the last plant stays up while the next one comes, so a waiting room that
  *  redraws never drops to an empty frame (the table itself never takes a plant for other seats). */
-export function usePlant(players: number, shared: number, keep = false): PlantSheet | null {
-  const key = `${players}-${shared}`;
+export function usePlant(key: string, keep = false): PlantSheet | null {
   const [got, setGot] = useState<{ key: string; sheet: PlantSheet } | null>(null);
   useEffect(() => {
     let live = true;

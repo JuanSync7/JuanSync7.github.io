@@ -1,4 +1,5 @@
 import { placeCut, shuffle } from './deck';
+import { teamsLeft } from './teams';
 import { LIMITS, type Card, type GameState, type LogEntry, type Pit, type Player, type Rng } from './types';
 
 /** How a round moves along: its history, the shoe, lives, and whose turn is next. */
@@ -69,10 +70,22 @@ export function retire(s: GameState, p: Player): void {
   const pit = s.pits.find((x) => x.owner === p.id);
   if (pit) clearPit(s, pit);
   s.pits = s.pits.filter((x) => x.owner !== p.id);
+  // A team with nobody left has no use for its health silo.
+  if (p.team === undefined || teamsLeft(s.players).includes(p.team)) return;
+  const health = s.pits.find((x) => x.team === p.team);
+  if (health) clearPit(s, health);
+  s.pits = s.pits.filter((x) => x !== health);
 }
 
 export function settle(s: GameState): void {
   const left = alive(s);
+  if (s.settings.teams) {
+    const teams = teamsLeft(s.players);
+    if (teams.length > 1) return;
+    s.phase = 'over';
+    s.winTeam = teams[0] ?? null;
+    return;
+  }
   if (left.length > 1) return;
   s.phase = 'over';
   s.winner = left[0]?.id ?? null;

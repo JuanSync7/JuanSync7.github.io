@@ -22,6 +22,8 @@ export interface Session {
   askShuffle(): void;
   vote(n: number, yes: boolean): void;
   withdraw(): void;
+  /** Between rounds, in a team battle: play for this team. The host may move anyone. */
+  setTeam(team: number, pid?: string): void;
   /** Host only; a guest's do nothing. */
   setSettings(next: unknown): void;
   /** Mid-round: ask everyone to agree to new rules. */

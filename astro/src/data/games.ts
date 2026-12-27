@@ -7,7 +7,7 @@ export const GAMES = [
     title: 'Meltdown',
     blurb: 'You each run a reactor at the same plant, and nobody wants the blame. Play a card into any reactor. One that hits exactly 21 melts down and its operator takes the blame, unless they can pass it on. Push one past 21 and the blame is yours.',
     cta: 'Open a room',
-    notes: ['2 to 8 players', 'rooms by code, no sign-up'],
+    notes: ['2 to 8 players, alone or in teams', 'rooms by code, no sign-up'],
   },
 ] as const;
 
@@ -21,6 +21,8 @@ export const STEPS = [
   { art: 'overload', title: 'Past 21 is an overload', text: 'Push any reactor past 21, yours or anyone else’s, and it overloads. The blame is yours, it cannot be passed on, and the reactor drains back to 0. You must play a card every turn: if every card you hold would overload every reactor, play one anyway and lose a life.' },
   { art: 'clocks', title: 'Two clocks', text: 'The host sets both. The turn timer is how long you have to play: when it runs out, the table plays a random card from your hand. The time to react is shorter, and it is how long you have to pass the blame. If you would rather take it, press Take the hit and you do not have to wait. The host can turn either clock off.' },
   { art: 'wasted', title: 'Out of lives, your reactor is wasted', text: 'Every blame costs a life and the reactor is drained back to 0. Run out of lives and your reactor is written off. By default the round ends when the first player is out. The host can play to the last one standing.' },
+  { art: 'teams', title: 'Team battles', text: 'The host can split the table into two, three or four teams of the same size. Your team’s reactors stand in a line along one edge of the plant, and you see your teammates’ cards. Teams take turns: the first player of each team, then the second of each. Everyone keeps their own lives, so a team that loses a player has one turn fewer. The last team standing wins.' },
+  { art: 'health', title: 'The health silo', text: 'Each team has a health silo at the end of its line, and anyone can play on it. Take your own team’s to exactly 21 and you give a life to a teammate, or to yourself. Take another team’s to 21 and it is a meltdown: you choose which of them it is aimed at.' },
 ] as const;
 
 export const RULES = [
@@ -38,6 +40,10 @@ export const RULES = [
   { title: 'Play-by-play', text: 'The table lists every card played unless the host turns the play-by-play off. Off, it lists only meltdowns, blame and reshuffles, and each core shows only its top card.' },
   { title: 'The clock', text: 'The host sets how long a player has to react to a meltdown, and may set a limit on a turn. If your turn runs out, the table plays a random card from your hand. If you run out while choosing who a shared core lands on, it lands on you.' },
   { title: 'Changing the rules', text: 'The host may ask to change the house rules in the middle of a round. Everyone at the table must agree. The new rules start with the next full turn, when the turn is back with whoever opened the round. If lives change, everyone gains or loses the same number, and nobody drops below one. Fewer decks wait for the next deal.' },
+  { title: 'Team battles', text: 'Two, three or four teams of equal size, eight players at most. Each team has an edge of the plant: a reactor for each player in a line, and its health silo. There is one shared reactor for each team. Teammates see each other’s cards. Lives are each player’s own. Teams can change only between rounds.' },
+  { title: 'Turns in a team battle', text: 'The turn goes round the teams: the first player of each, then the second of each, and so on. A player who is out is skipped, so their team has one turn fewer.' },
+  { title: 'The health silo', text: 'Anyone may play on any health silo. If you take your own team’s to exactly 21, someone on your team who is still in gains a life, and you choose who. There is no limit on lives, and a player who is out cannot come back. If you take another team’s to exactly 21, it is a meltdown aimed at whoever you choose on that team, and they may pass it on. Your own health silo cannot be used to pass a meltdown on. Push any health silo past 21 and you lose a life, as with any core. When a whole team is out, its health silo closes.' },
+  { title: 'Winning a team battle', text: 'A chain reaction always costs a life for every meltdown in it. The round goes on until one team is left, and everyone on it wins, those who are out included. If your time runs out while you choose, the life or the meltdown is yours.' },
   { title: 'Sound', text: 'The music is off until you turn it on, and each player has their own switch. It is calm while cards are played, and the plant’s alarm sounds while a meltdown is in flight. The instruments are public-domain recordings: VSCO 2 Community Edition by Versilian Studios.' },
   { title: 'Ending', text: 'By default the round ends when the first player runs out of lives: they lose and everyone else survives. The host can switch to last one standing.' },
 ] as const;
@@ -50,10 +56,13 @@ export const STRATEGY = [
   { title: 'Leave rivals on easy totals', text: 'A rival’s reactor on 11, or one card short of 21, is an open goal for whoever plays next.' },
   { title: 'Keep a way out', text: 'When your own reactor is easy to finish, build a shared one up to a total that a card in your hand would finish. If you are blamed, you can pass it on there and choose who takes it. It is open to everyone else too.' },
   { title: 'Sometimes take the hit', text: 'Passing a meltdown spends a good card and can start a chain that comes back around. If you have lives to spare, taking one can be the better move.' },
+  { title: 'In a team, set each other up', text: 'You can see your teammates’ cards. Leave a rival’s reactor, or your own health silo, on a total that a teammate can finish on their turn, but not one the players before them are likely to.' },
+  { title: 'In a team, go for the turn', text: 'A team that loses a player loses a turn every round. Aim at whoever has the fewest lives, and give a life from your health silo to the teammate closest to going out.' },
 ] as const;
 
 /** What each of the host's settings does, a line under its drawing (figures/kit/cards/settingart.ts). */
 export const SETTING_HELP = {
+  teams: 'Whether everyone plays alone or in teams of the same size. Each team has its reactors in a line, a health silo, and turns that alternate with the other teams. Teammates see each other’s cards.',
   players: 'How many seats the table has. Each seat runs its own reactor.',
   lives: 'How many times you can be blamed before your reactor is wasted.',
   decks: 'How many 52-card decks go in the shoe. Seven or more players need two.',

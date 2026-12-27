@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { cardValue } from '../../../lib/games/pits/deck';
 import type { RoomView, TableView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
+import { heals } from '../../../lib/games/pits/teams';
 import { LIMITS, type Pit } from '../../../lib/games/pits/types';
 import GameButton from '../GameButton';
 import AcePrompt from './AcePrompt';
 import { describe, namer } from './describe';
 import Hand from './Hand';
+import MateHands from './MateHands';
 import MeltdownTally from './MeltdownTally';
 import RulesAsk from './RulesAsk';
 import Scoreboard from './Scoreboard';
@@ -37,7 +39,7 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
   const [picked, setPicked] = useState<string | null>(null);
   const [ace, setAce] = useState<{ card: string; pit: string } | null>(null);
   const [asking, setAsking] = useState(false);
-  const { who, pit: pitName } = namer(view.seats, view.you);
+  const names = namer(view.seats, view.you);
   const [hintsOn, setHintsOn] = useHintsOn();
   const [hint, dismissHint] = useHints(table, view.you, hintsOn);
 
@@ -54,7 +56,7 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
     if (!c || !canPlay) return null;
     const flexible = c.rank === 'A' && view.settings.aceHigh;
     if (!underFire) return { after: pit.total + cardValue(c.rank), ace: 1, ask: flexible };
-    if (pit.id === fire?.pit || pit.owner === view.you) return null;
+    if (pit.id === fire?.pit || pit.owner === view.you || heals(pit, names.teamOf(view.you))) return null;
     const need = LIMITS.target - pit.total;
     if (flexible && need === 11) return { after: LIMITS.target, ace: 11, ask: false };
     return cardValue(c.rank) === need ? { after: LIMITS.target, ace: 1, ask: false } : null;
@@ -79,7 +81,7 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
 
   // Cards in a reactor stay there until it goes, so a reshuffle brings back only the cleared ones.
   const inCores = table.pits.reduce((n, p) => n + p.cards.length, 0);
-  const banner = bannerFor(table, view.you, Boolean(card), who);
+  const banner = bannerFor(table, view.you, Boolean(card), names);
   const rules = view.settings;
   const limit = (table.phase === 'react' ? rules.reactSeconds : rules.turnSeconds) * 1000;
   // With nobody else to ask, a vote is only this player's word.
@@ -117,8 +119,9 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
           )}
           {ace && acePit && (
             <AcePrompt
-              pit={pitName(acePit.id)}
+              pit={names.pit(acePit.id)}
               total={acePit.total}
+              healing={heals(acePit, names.teamOf(view.you))}
               onCancel={() => setAce(null)}
               onPlay={(as) => {
                 session.play(ace.card, ace.pit, as);
@@ -126,6 +129,7 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
               }}
             />
           )}
+          {table.phase !== 'over' && <MateHands view={view} />}
           {notice && <p className="pits-status">{notice}</p>}
           <div className="pits-actions">
             {underFire && (

@@ -1,6 +1,7 @@
 import type { BallotView } from './ballot';
 import { BOT_LEVELS, DEFAULT_SETTINGS, LIMITS, type Card, type LogEntry, type Phase, type Pit, type PlayerStats, type Reaction, type Settings } from './types';
 import { minDecks } from './deck';
+import { evenSeats } from './teams';
 
 /** What one seat is allowed to know: its own hand, and only the size of everyone else's. */
 export interface SeatView {
@@ -18,6 +19,9 @@ export interface SeatView {
   lives: number;
   out: boolean;
   handCount: number;
+  /** In a team battle: the seat's team, and its cards when it is a teammate's (or your own). */
+  team: number | null;
+  hand: Card[] | null;
   stats: PlayerStats;
   /** Meltdowns since the room opened, this round's included. */
   tally: Tally;
@@ -46,6 +50,7 @@ export interface TableView {
   react: Reaction | null;
   loser: string | null;
   winner: string | null;
+  winTeam: number | null;
   log: LogEntry[];
 }
 
@@ -74,6 +79,8 @@ export type Intent =
   | { t: 'ask' }
   | { t: 'vote'; n: number; yes: boolean }
   | { t: 'withdraw' }
+  /** Between rounds: play for this team. */
+  | { t: 'team'; team: number }
   | { t: 'leave' };
 
 export type HostMessage = { t: 'view'; view: RoomView } | { t: 'reject'; reason: string } | { t: 'error'; message: string };
@@ -93,6 +100,7 @@ export function parseIntent(u: unknown): Intent | null {
   if (u.t === 'ask') return { t: 'ask' };
   if (u.t === 'vote' && typeof u.n === 'number' && typeof u.yes === 'boolean') return { t: 'vote', n: u.n, yes: u.yes };
   if (u.t === 'withdraw') return { t: 'withdraw' };
+  if (u.t === 'team' && typeof u.team === 'number' && Number.isInteger(u.team)) return { t: 'team', team: u.team };
   if (u.t === 'leave') return { t: 'leave' };
   return null;
 }
@@ -128,8 +136,10 @@ const inRange = (v: unknown, [lo, hi]: readonly [number, number], fallback: numb
 /** Host settings kept inside their limits, with enough decks for the seats. */
 export function cleanSettings(u: unknown): Settings {
   const s = isRecord(u) ? u : {};
-  const maxPlayers = clamp(s.maxPlayers, LIMITS.players, DEFAULT_SETTINGS.maxPlayers);
+  const teams = LIMITS.teams.find((n) => n === s.teams) ?? DEFAULT_SETTINGS.teams;
+  const maxPlayers = evenSeats(teams, clamp(s.maxPlayers, LIMITS.players, DEFAULT_SETTINGS.maxPlayers));
   return {
+    teams,
     maxPlayers,
     lives: clamp(s.lives, LIMITS.lives, DEFAULT_SETTINGS.lives),
     decks: Math.max(minDecks(maxPlayers), clamp(s.decks, LIMITS.decks, DEFAULT_SETTINGS.decks)),

@@ -1,5 +1,6 @@
 import { buildShoe, placeCut, seededRng, shuffle } from './deck';
-import { LIMITS, type Card, type GameState, type Rng } from './types';
+import { sameTeam } from './teams';
+import { LIMITS, type Card, type GameState, type Player, type Rng } from './types';
 
 /** What a player who counts cards knows, and the tables they can imagine from it.
  *
@@ -7,18 +8,24 @@ import { LIMITS, type Card, type GameState, type Rng } from './types';
  *  reshuffle sends it back into the shoe. With the play-by-play off a core shows only its top
  *  card, but each card is on top the moment it lands (and a card that overloads a core shows in
  *  the total it reached), so a perfect memory misses nothing. What a counter can never see:
- *  another player's hand, the order of the draw pile, where a random cut card sits, and the hand
+ *  another player's hand (a teammate's is open to them), the order of the draw pile, where a random cut card sits, and the hand
  *  of a player who left, put face down on the pile.
  *
  *  So the cards nobody has shown are spread over the other hands, the draw pile and the face-down
  *  discards, and as far as the counter can tell, any arrangement of them is as likely as any
  *  other. `imagine` deals one such arrangement onto a copy of the table. */
 
+/** Whether this player sees another's cards: their own, and in a team battle their teammates'. */
+const sees = (s: GameState, me: string, p: Player): boolean => {
+  const mine = s.players.find((x) => x.id === me);
+  return p.id === me || (mine !== undefined && sameTeam(mine, p));
+};
+
 /** The ids of every card this player can see or remember. */
 function known(s: GameState, me: string): Set<string> {
   const blind = new Set(s.blind ?? []);
   const out = new Set<string>();
-  for (const c of s.players.find((p) => p.id === me)?.hand ?? []) out.add(c.id);
+  for (const p of s.players) if (sees(s, me, p)) for (const c of p.hand) out.add(c.id);
   for (const pit of s.pits) for (const c of pit.cards) out.add(c.id);
   for (const c of s.discard) if (!blind.has(c.id)) out.add(c.id);
   return out;
@@ -51,7 +58,7 @@ export function imagine(s: GameState, me: string, seed: number): GameState {
   const t = structuredClone(s);
   const pool = shuffle(unseen(s, me), rng);
   const take = (n: number): Card[] => pool.splice(0, n);
-  for (const p of t.players) if (p.id !== me) p.hand = take(p.hand.length);
+  for (const p of t.players) if (!sees(t, me, p)) p.hand = take(p.hand.length);
   const blind = new Set(s.blind ?? []);
   const faceDown = take(blind.size);
   t.discard = [...s.discard.filter((c) => !blind.has(c.id)), ...faceDown];

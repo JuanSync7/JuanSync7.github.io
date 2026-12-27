@@ -15,6 +15,24 @@ const stack = (x: number, y: number, n = 3, hot = false) =>
   Array.from({ length: n }, (_, i) => card(x + i * 1.6, y - i * 1.6, hot && i === n - 1)).flat();
 
 export const SETTING_ART = {
+  teams: {
+    art: [
+      ground(groundUnder(BASE)),
+      ...reactor(11, BASE, 0.3, true),
+      ...reactor(30, BASE, 0.5, true),
+      ...reactor(49, BASE, 0.7, true),
+      ...reactor(70, BASE, 0.2),
+      ...reactor(89, BASE, 0.4),
+    ],
+    labels: [
+      { at: [11, NAME], text: 'you' },
+      { at: [30, NAME], text: 'Ana' },
+      { at: [49, NAME], text: '+ health' },
+      { at: [70, NAME], text: 'shared' },
+      { at: [89, NAME], text: 'team 2' },
+      { at: [30, GAUGE], text: 'your team, in a line', hot: true },
+    ],
+  },
   players: {
     art: [
       ground(groundUnder(BASE)),

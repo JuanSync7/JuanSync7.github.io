@@ -9,6 +9,8 @@ import { placePop } from '../../src/lib/ui/place-pop';
 import { seatTags, sideOf } from '../../src/lib/games/seat-tag';
 import { TUTORIAL } from '../../src/figures/kit/cards/tutorial';
 import { SETTING_ART } from '../../src/figures/kit/cards/settingart';
+import { bakeTeams } from '../../src/figures/kit/cards/plantbake';
+import { lineTags } from '../../src/lib/games/seat-tag';
 import { ground } from '../../src/figures/kit/cards/tutorialparts';
 import type { Drawing } from '../../src/figures/kit/cards/tutorialparts';
 import { expect, failures } from './rig';
@@ -51,6 +53,40 @@ for (let players = LIMITS.players[0]; players <= LIMITS.players[1]; players++) {
         (t.side !== 'right' || t.at[0] > (sheet.seats[i]?.floor[0] ?? 0)),
     ),
   );
+}
+
+// A team battle's plant: a line of reactors and a health silo along each edge, its tags leaning out of the
+// table by the half step between neighbours, so that none meets the next.
+const LEANS = ['bottom-left', 'top-left', 'top-right', 'bottom-right'];
+for (const [teams, size] of [
+  [2, 2],
+  [2, 3],
+  [2, 4],
+  [3, 2],
+  [4, 2],
+] as const) {
+  const sheet = bakeTeams(teams, size);
+  const lines = Array.from({ length: teams }, (_, t) => {
+    const silo = sheet.health[t];
+    return [...sheet.seats.slice(t * size, (t + 1) * size), ...(silo ? [silo] : [])];
+  });
+  const want = teams === 2 ? ['bottom-left', 'top-right'] : LEANS.slice(0, teams);
+  const tags = lines.map((line, t) => lineTags(line, sheet.shared[t]?.floor ?? [50, 30], sheet.foot, sheet.foot * 0.35));
+  expect(
+    `${teams} teams of ${size}: every silo is drawn, and each line's tags lean out of the table, yours at the front left`,
+    sheet.seats.length === teams * size &&
+      sheet.health.length === teams &&
+      sheet.shared.length === teams &&
+      tags.every((line, t) => line.every((tag) => tag.side === want[t] && (tag.room ?? 0) > 6)),
+    JSON.stringify(tags.map((l) => l.map((t) => [t.side, Math.round(t.room ?? 0)]))),
+  );
+  const straight = lines.every((line) =>
+    line.every((p, i) => {
+      const q = line[i + 1];
+      return !q || Math.abs(Math.abs((q.floor[1] - p.floor[1]) / (q.floor[0] - p.floor[0])) - 0.5) < 0.12;
+    }),
+  );
+  expect(`${teams} teams of ${size}: each team stands in one straight line`, straight);
 }
 
 // 2. Rule drawings stand on their ground line: no mark over the line's span reaches it (R-GAME-63).

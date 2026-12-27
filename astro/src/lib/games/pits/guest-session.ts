@@ -104,6 +104,10 @@ export class GuestSession implements Session {
     this.send({ t: 'withdraw' });
   }
 
+  setTeam(team: number): void {
+    this.send({ t: 'team', team });
+  }
+
   askRules(): void {}
   setSettings(): void {}
   start(): void {}

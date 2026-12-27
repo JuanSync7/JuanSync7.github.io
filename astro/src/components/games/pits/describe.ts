@@ -11,15 +11,28 @@ export function sharedLetter(id?: string): string | null {
   return n === undefined ? null : ('ABCD'[Number(n)] ?? n);
 }
 
+/** The team a health silo belongs to (`heal-0` is the first team's), or null for any other pit. */
+export function healthTeam(id?: string): number | null {
+  const n = /^heal-(\d)$/.exec(id ?? '')?.[1];
+  return n === undefined ? null : Number(n);
+}
+
+/** A team by the number the table knows it by. */
+export const teamName = (team: number): string => `Team ${team + 1}`;
+
 /** Names for the people and pits in a log line, from one seat's point of view. */
 export function namer(seats: readonly SeatView[], you: string) {
+  const mine = seats.find((s) => s.id === you)?.team;
   const who = (id?: string): string => (id === you ? 'You' : (seats.find((s) => s.id === id)?.name ?? 'Someone'));
   const pit = (id?: string): string => {
     const letter = sharedLetter(id);
     if (letter) return `shared core ${letter}`;
+    const team = healthTeam(id);
+    if (team !== null) return `${team === mine ? 'your team' : teamName(team)}'s health silo`;
     return id === you ? 'your core' : `${who(id)}'s core`;
   };
-  return { who, pit };
+  const teamOf = (id?: string | null): number | undefined => seats.find((s) => s.id === id)?.team ?? undefined;
+  return { who, pit, teamOf };
 }
 
 /** One line of the table's history in plain words. */
@@ -36,6 +49,8 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
       return `${by} overloaded ${pit(e.pit)} with ${e.total} and takes the blame.`;
     case 'hit':
       return `${target} took the blame and lost ${(e.lost ?? 1) > 1 ? `${e.lost} lives` : 'a life'}: ${e.total} left.`;
+    case 'heal':
+      return `${by} gave ${e.target === e.by ? (e.by === you ? 'yourself' : 'themselves') : e.target === you ? 'you' : target} a life from ${pit(e.pit)}: ${e.total} now.`;
     case 'out':
       return `${target} ${e.target === you ? 'are' : 'is'} out of lives. ${e.target === you ? 'Your' : 'Their'} reactor is wasted.`;
     case 'shuffle':

@@ -1,12 +1,13 @@
 import { auditShoe, minDecks } from './deck';
 import { actFor } from './auto';
 import { choose, newGame, play, removePlayer } from './engine';
-import { beat } from './flow';
 import { yieldTo } from './react';
-import { answer, askShuffle, ballotFor, mayShuffle, settleVote, withdraw, type Ballot } from './ballot';
-import { cleanSettings, type Intent, type RoomView, type SeatView, type Tally } from './protocol';
+import { answer, askShuffle, settleVote, withdraw, type Ballot } from './ballot';
+import { cleanSettings, type Intent, type Tally } from './protocol';
+import { tallyOf } from './room-view';
 import { applyRules } from './rules-change';
-import { DEFAULT_SETTINGS, LIMITS, NO_STATS, type GameState, type Outcome, type Rng, type Settings } from './types';
+import { evenSeats, isWinner, notEven, seatTeams, turnOrder } from './teams';
+import { DEFAULT_SETTINGS, LIMITS, type GameState, type Outcome, type Rng, type Settings } from './types';
 
 export interface Seat {
   id: string;
@@ -14,6 +15,8 @@ export interface Seat {
   connected: boolean;
   /** Played by the host's browser (see bots.ts). */
   bot?: boolean;
+  /** The team it plays for in a team battle. */
+  team?: number;
   lost: number;
   won: number;
   /** Meltdowns over the rounds already scored. Absent in a room saved before it was kept. */
@@ -68,6 +71,7 @@ export function join(room: Room, pid: string, name: string): Outcome {
   }
   if (room.seats.length >= room.settings.maxPlayers) return { ok: false, error: 'This room is full.' };
   room.seats.push({ id: pid, name, connected: true, lost: 0, won: 0 });
+  seatTeams(room.seats, room.settings.teams);
   return { ok: true };
 }
 
@@ -84,20 +88,36 @@ export function leave(room: Room, pid: string, rng: Rng): void {
 /** Settings inside their limits, with a chair for everyone already sitting. */
 export function fitted(room: Room, next: unknown): Settings {
   const settings = cleanSettings(next);
-  settings.maxPlayers = Math.max(settings.maxPlayers, Math.min(room.seats.length, LIMITS.players[1]));
+  // Teams are set between rounds, and there is a chair for everyone sitting down.
+  if (playing(room) || evenSeats(settings.teams, LIMITS.players[1]) < room.seats.length) settings.teams = room.settings.teams;
+  settings.maxPlayers = evenSeats(settings.teams, Math.max(settings.maxPlayers, Math.min(room.seats.length, LIMITS.players[1])));
   settings.decks = Math.max(settings.decks, minDecks(settings.maxPlayers));
   return settings;
 }
 
 export function setSettings(room: Room, next: unknown): void {
-  if (!playing(room)) room.settings = fitted(room, next);
+  if (playing(room)) return;
+  const was = room.settings.teams;
+  room.settings = fitted(room, next);
+  seatTeams(room.seats, room.settings.teams, room.settings.teams !== was);
+}
+
+/** A seat changes team, between rounds. Teams may be uneven until the deal. */
+export function setTeam(room: Room, pid: string, team: number): Outcome {
+  const seat = room.seats.find((s) => s.id === pid);
+  if (playing(room)) return { ok: false, error: 'Teams cannot change during a round.' };
+  if (!seat || team < 0 || team >= room.settings.teams) return { ok: false, error: 'That team is not at the table.' };
+  seat.team = team;
+  return { ok: true };
 }
 
 export function start(room: Room, rng: Rng): Outcome {
   if (playing(room)) return { ok: false, error: 'A round is already being played.' };
   const seats = room.seats.filter((s) => s.connected).slice(0, room.settings.maxPlayers);
   if (seats.length < LIMITS.players[0]) return { ok: false, error: 'It takes at least two players.' };
-  room.game = newGame(room.settings, seats, rng);
+  const uneven = notEven(seats, room.settings.teams);
+  if (uneven) return { ok: false, error: uneven };
+  room.game = newGame(room.settings, turnOrder(seats, room.settings.teams), rng);
   room.round += 1;
   room.ballot = null;
   room.refused = null;
@@ -114,16 +134,11 @@ function closeRound(room: Room): void {
   if (!g || g.phase !== 'over' || room.scored === room.round) return;
   for (const seat of room.seats) {
     if (seat.id === g.loser) seat.lost += 1;
-    if (seat.id === g.winner) seat.won += 1;
-    seat.tally = tallyOf(seat, g.players.find((p) => p.id === seat.id)?.stats);
+    const player = g.players.find((p) => p.id === seat.id);
+    if (seat.id === g.winner || (player && isWinner(player, g.winTeam))) seat.won += 1;
+    seat.tally = tallyOf(seat, player?.stats);
   }
   room.scored = room.round;
-}
-
-/** A seat's meltdowns so far, with a round that is not scored yet added on. */
-function tallyOf(seat: Seat | undefined, now: Tally = NO_STATS): Tally {
-  const was = seat?.tally ?? NO_STATS;
-  return { started: was.started + now.started, passed: was.passed + now.passed, aimed: was.aimed + now.aimed };
 }
 
 /** What follows from any change at the table: the score of a round that ended, agreed rules that
@@ -140,6 +155,7 @@ export function tidy(room: Room, rng: Rng): void {
 
 /** Apply a seated player's move. The shoe is audited after every one. */
 export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome {
+  if (intent.t === 'team') return setTeam(room, pid, intent.team);
   const g = room.game;
   if (!g || intent.t === 'hello' || intent.t === 'leave') return { ok: false, error: 'No round is being played.' };
   const result = move(room, g, pid, intent, rng);
@@ -151,7 +167,7 @@ export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome 
   return result;
 }
 
-function move(room: Room, g: GameState, pid: string, intent: Exclude<Intent, { t: 'hello' | 'leave' }>, rng: Rng): Outcome {
+function move(room: Room, g: GameState, pid: string, intent: Exclude<Intent, { t: 'hello' | 'leave' | 'team' }>, rng: Rng): Outcome {
   switch (intent.t) {
     case 'play':
       return play(g, pid, intent.card, intent.pit, intent.ace, rng);
@@ -173,65 +189,4 @@ export function expire(room: Room, rng: Rng): void {
   if (!room.game || !playing(room)) return;
   actFor(room.game, rng);
   tidy(room, rng);
-}
-
-/** The room as one seat may see it. */
-export function viewFor(room: Room, pid: string): RoomView {
-  const g = room.game;
-  const seatOf = (id: string): Seat | undefined => room.seats.find((s) => s.id === id);
-  // Players come first, in turn order (one who left mid-round keeps a place until it ends), then
-  // whoever sat down since and is waiting for the next deal.
-  const seats: SeatView[] = (g?.players ?? []).map((p) => {
-    const seat = seatOf(p.id);
-    return {
-      id: p.id,
-      name: seat?.name ?? p.name,
-      connected: seat?.connected ?? false,
-      host: p.id === room.hostId,
-      bot: seat?.bot === true,
-      lost: seat?.lost ?? 0,
-      won: seat?.won ?? 0,
-      playing: true,
-      lives: p.lives,
-      out: p.out,
-      handCount: p.hand.length,
-      stats: p.stats,
-      tally: tallyOf(seat, room.scored === room.round ? undefined : p.stats),
-    };
-  });
-  for (const seat of room.seats) {
-    if (seats.some((s) => s.id === seat.id)) continue;
-    seats.push({ id: seat.id, name: seat.name, connected: seat.connected, host: seat.id === room.hostId, bot: seat.bot === true, lost: seat.lost, won: seat.won, playing: false, lives: 0, out: false, handCount: 0, stats: { ...NO_STATS }, tally: tallyOf(seat) });
-  }
-  return {
-    code: room.code,
-    you: pid,
-    settings: g?.settings ?? room.settings,
-    next: room.agreed?.settings ?? null,
-    ballot: ballotFor(room, pid),
-    mayShuffle: mayShuffle(room, pid),
-    seats,
-    round: room.round,
-    table: g && {
-      // Off, each core shows its total and only the card on top, as a real table would.
-      pits: g.settings.playByPlay ? g.pits : g.pits.map((p) => ({ ...p, cards: p.cards.slice(-1) })),
-      hand: g.players.find((p) => p.id === pid)?.hand ?? [],
-      deckCount: g.deck.length,
-      discardCount: g.discard.length,
-      shoeSize: g.settings.decks * 52,
-      shuffles: g.shuffles,
-      chain: g.chain,
-      timeLeft: room.deadline === null || g.phase === 'over' ? null : Math.max(0, room.deadline - Date.now()),
-      moment: `${room.round}:${beat(g)}:${g.phase}`,
-      turn: g.phase === 'over' ? null : (g.players[g.turn]?.id ?? null),
-      phase: g.phase,
-      chooser: g.chooser,
-      react: g.react,
-      loser: g.loser,
-      winner: g.winner,
-      // With the play-by-play off, a play is sent as who played on which core, not the card or the
-      // total it left, so nobody (or their browser) can read the cards back out of the log.
-      log: g.settings.playByPlay ? g.log : g.log.map((e) => (e.kind === 'play' ? { n: e.n, kind: e.kind, by: e.by, pit: e.pit } : e)),
-    },
-  };
 }

@@ -58,7 +58,7 @@ export const LEVELS: Record<RuleLevel, Level> = {
   hard: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 }, escape: 10, keep: 3 },
 };
 
-interface Option {
+export interface Option {
   card: Card;
   pit: Pit;
   ace: 1 | 11;
@@ -73,7 +73,7 @@ export function finishers(total: number, aceHigh: boolean): number {
   return need >= 2 && need <= 9 ? 1 : 0;
 }
 
-function options(s: GameState, me: Player): Option[] {
+export function options(s: GameState, me: Player): Option[] {
   const out: Option[] = [];
   for (const card of me.hand)
     for (const pit of s.pits) {
@@ -124,7 +124,7 @@ function score(s: GameState, me: Player, o: Option, level: Level): number {
   return extra + w.rival * easy * (1 + level.press * low(o.pit.owner));
 }
 
-const playOf = (o: Option): Intent => ({ t: 'play', card: o.card.id, pit: o.pit.id, ace: o.ace });
+export const playOf = (o: Option): Intent => ({ t: 'play', card: o.card.id, pit: o.pit.id, ace: o.ace });
 
 /** Every play open to this player on its turn, best first as a level judges them (no noise). */
 export function ranked(s: GameState, pid: string, at: RuleLevel): Intent[] {

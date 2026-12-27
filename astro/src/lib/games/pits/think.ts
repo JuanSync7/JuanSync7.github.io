@@ -5,6 +5,9 @@ import { cardValue, seededRng } from './deck';
 import { choose, play } from './engine';
 import type { Intent } from './protocol';
 import { land } from './react';
+import { ROLLOUT, TEAM_LEVELS, teamMove, teamRanked } from './team-bot';
+import { teamWorth } from './team-worth';
+import { heals, targets } from './teams';
 import { LIMITS, type GameState, type Rng } from './types';
 
 /** How the impossible bot decides. It counts cards (count.ts), so it knows which cards are still
@@ -28,6 +31,7 @@ export const THINK = { tables: 40, laps: 2, shortlist: 10 } as const;
  *  otherwise lives are turned into a chance, each life worth more the fewer a player has left. */
 export function worth(s: GameState, me: string): number {
   const first = s.settings.end === 'first-out';
+  if (s.settings.teams) return teamWorth(s, s.players.find((p) => p.id === me)?.team ?? 0);
   if (s.phase === 'over') return first ? (s.loser === me ? 0 : 1) : s.winner === me ? 1 : 0;
   const alive = s.players.filter((p) => !p.out);
   const mine = alive.find((p) => p.id === me);
@@ -57,7 +61,8 @@ function rollout(t: GameState, me: string, seed: number): number {
     const pid = toAct(t);
     if (!pid) break;
     if (t.phase === 'play') n += 1;
-    if (!apply(t, pid, ruleMove(t, pid, r, 'hard'), r)) break;
+    const move = t.settings.teams ? teamMove(t, pid, r, ROLLOUT) : ruleMove(t, pid, r, 'hard');
+    if (!apply(t, pid, move, r)) break;
   }
   return worth(t, me);
 }
@@ -67,7 +72,10 @@ function rollout(t: GameState, me: string, seed: number): number {
 function moves(s: GameState, me: string): Intent[] {
   const p = s.players.find((x) => x.id === me);
   if (!p) return [];
-  if (s.phase === 'choose') return s.players.filter((x) => !x.out).map((x) => ({ t: 'choose', victim: x.id }));
+  if (s.phase === 'choose') {
+    const pit = s.pits.find((x) => x.owner === null && x.total === LIMITS.target);
+    return pit ? targets(s.players, pit).map((x) => ({ t: 'choose', victim: x.id })) : [];
+  }
   const out = new Map<string, Intent>();
   const r = s.react;
   for (const card of p.hand)
@@ -75,7 +83,7 @@ function moves(s: GameState, me: string): Intent[] {
       for (const ace of card.rank === 'A' && s.settings.aceHigh ? ([1, 11] as const) : ([1] as const)) {
         const total = pit.total + cardValue(card.rank, ace);
         // While a meltdown is aimed at it, the only plays are the ones that pass it on.
-        if (r && (pit.id === r.pit || pit.owner === me || total !== LIMITS.target)) continue;
+        if (r && (pit.id === r.pit || pit.owner === me || heals(pit, p.team) || total !== LIMITS.target)) continue;
         const move: Intent = { t: 'play', card: card.id, pit: pit.id, ace };
         if (!out.has(key(move))) out.set(key(move), move);
       }
@@ -108,7 +116,8 @@ export function thinkMove(s: GameState, me: string, rng: Rng): Intent | null {
  *  order the hard bot ranks them, up to `THINK.shortlist`. */
 function shortlist(s: GameState, me: string, options: Intent[]): Intent[] {
   const keep = new Set(options.map(key));
-  const order = ranked(s, me, 'hard').filter((m) => keep.has(key(m)));
+  const all = s.settings.teams ? teamRanked(s, me, TEAM_LEVELS.hard) : ranked(s, me, 'hard');
+  const order = all.filter((m) => keep.has(key(m)));
   const hits = options.filter((m) => m.t === 'play' && landsOn(s, me, m) === LIMITS.target);
   const out = new Map<string, Intent>();
   for (const m of hits) out.set(key(m), m);

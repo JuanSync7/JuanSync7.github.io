@@ -2,10 +2,13 @@ import { roomsBase } from '../../../lib/games/pits/transport';
 import { useState } from 'react';
 import { SOLO_CODE, type RoomView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
+import { notEven } from '../../../lib/games/pits/teams';
 import { LIMITS } from '../../../lib/games/pits/types';
 import GameButton from '../GameButton';
 import PlantPreview from './PlantPreview';
+import RosterSeat from './RosterSeat';
 import SettingsForm from './SettingsForm';
+import TeamRoster from './TeamRoster';
 
 interface Props {
   view: RoomView;
@@ -22,7 +25,13 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
   const link = `${window.location.origin}${window.location.pathname}?room=${view.code}`;
   const solo = view.code === SOLO_CODE;
   const full = view.seats.length >= view.settings.maxPlayers;
-  const here = view.seats.filter((s) => s.connected).length;
+  const seated = view.seats.filter((s) => s.connected);
+  const here = seated.length;
+  const { teams } = view.settings;
+  const wait =
+    here < LIMITS.players[0]
+      ? 'Waiting for a second player'
+      : notEven(seated.map((s) => ({ team: s.team ?? undefined })), teams);
 
   const share = () => {
     const done = () => {
@@ -69,32 +78,20 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
             <span className="pits-kicker">
               // at the table · {view.seats.length} of {view.settings.maxPlayers}
             </span>
-            <ul className="pits-roster">
-              {view.seats.map((s) => (
-                <li key={s.id} data-away={!s.connected || undefined}>
-                  <span>
-                    {s.name}
-                    {s.id === view.you ? ' (you)' : ''}
-                  </span>
-                  <span className="pits-tag">{s.host ? 'host' : s.bot ? 'bot' : s.connected ? 'ready' : 'away'}</span>
-                  {host && !s.host && (
-                    <button
-                      type="button"
-                      className="pits-remove"
-                      onClick={() => session.kick(s.id)}
-                      aria-label={`Remove ${s.name}`}
-                    >
-                      ×
-                    </button>
-                  )}
-                </li>
-              ))}
-              {Array.from({ length: Math.max(0, view.settings.maxPlayers - view.seats.length) }, (_, i) => (
-                <li key={`open-${i}`} data-open="">
-                  <span>Open seat</span>
-                </li>
-              ))}
-            </ul>
+            {teams ? (
+              <TeamRoster view={view} session={session} host={host} />
+            ) : (
+              <ul className="pits-roster">
+                {view.seats.map((s) => (
+                  <RosterSeat key={s.id} seat={s} you={view.you} onKick={host ? (id) => session.kick(id) : undefined} />
+                ))}
+                {Array.from({ length: Math.max(0, view.settings.maxPlayers - view.seats.length) }, (_, i) => (
+                  <li key={`open-${i}`} data-open="">
+                    <span>Open seat</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {host && (
               <div className="pits-add">
                 <GameButton variant="outline" onClick={() => session.addBot()} disabled={full}>
@@ -115,10 +112,11 @@ export default function Lobby({ view, session, host, onLeave }: Props) {
         />
       </div>
 
+      {host && teams > 0 && wait && <p className="pits-note">{wait} Add bots, or move somebody, until the teams are level.</p>}
       <div className="pits-actions">
         {host ? (
-          <GameButton onClick={() => session.start()} disabled={here < LIMITS.players[0]}>
-            {here < LIMITS.players[0] ? 'Waiting for a second player' : `Deal for ${here} players`}
+          <GameButton onClick={() => session.start()} disabled={wait !== null}>
+            {wait ? (teams ? 'Waiting for even teams' : wait) : teams ? `Deal for ${teams} teams of ${here / teams}` : `Deal for ${here} players`}
           </GameButton>
         ) : (
           <p className="pits-status" role="status">

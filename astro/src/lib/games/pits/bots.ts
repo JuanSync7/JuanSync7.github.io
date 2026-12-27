@@ -1,6 +1,7 @@
 import { botMove, toAct } from './bot';
 import { act, expire, type Room } from './room';
 import { beat } from './flow';
+import { seatTeams } from './teams';
 import type { Rng } from './types';
 
 /** Bots at a table: seats the host's browser plays for. A room of bots and one person is the
@@ -15,6 +16,7 @@ export function addBot(room: Room): boolean {
   let n = 1;
   while (taken.has(`Bot ${n}`)) n += 1;
   room.seats.push({ id: `bot-${crypto.randomUUID()}`, name: `Bot ${n}`, connected: true, bot: true, lost: 0, won: 0 });
+  seatTeams(room.seats, room.settings.teams);
   return true;
 }
 

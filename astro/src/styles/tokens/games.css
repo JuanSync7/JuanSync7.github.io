@@ -31,6 +31,12 @@
   --pp-game-fluid-near: 0.85;
   --pp-game-fluid-full: 1;
   --pp-game-beacon: 1.4cqw;
+  /* A team battle: what is in a health silo is lives, so it is the site's blue, never the waste's
+     orange; a teammate's cards beside the plant, and the chip with a team's number. */
+  --pp-game-health: var(--pp-signal-2);
+  --pp-game-health-text: var(--pp-signal-2-text);
+  --pp-game-mate-card: 44px;
+  --pp-game-chip: 20px;
   --pp-game-tag-veil: 78%;
   /* A core goes: the cloud over it, the cooling towers' plumes and a wreck's wisp (a puff's size and
      how long it rises), the drained pipes, and the waste in the yard's tank. */

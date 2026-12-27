@@ -6,6 +6,7 @@ const onOff = (on: boolean): string => (on ? 'on' : 'off');
 
 /** Each house rule in a few words: its name, and what a value of it is called. */
 const WORDS: { [K in keyof Settings]: { name: string; say: (v: Settings[K]) => string } } = {
+  teams: { name: 'Teams', say: (v) => (v ? String(v) : 'none') },
   maxPlayers: { name: 'Players', say: String },
   lives: { name: 'Lives', say: String },
   decks: { name: 'Decks', say: String },
