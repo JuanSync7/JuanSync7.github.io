@@ -1,7 +1,9 @@
 import { defineThreeFigure } from './defineThree';
 import { loadBaked } from './kit/bakedio';
-import type { Baked } from './kit/draft';
-import { teamBlocks, teamScene } from './kit/meltdown';
+import { withPlates } from './kit/bakedplates';
+import { drawBaked, monodraw, type Baked } from './kit/draft';
+import { frameCamera, LOOK } from './kit/hiddenview';
+import { PLANT_DIST, PLANT_FRAME, teamBlocks, teamScene } from './kit/meltdown';
 import { buildPlant, plantBlocks, showPlant, type PlantState } from './kit/plantbench';
 
 /** Meltdown's team battle plant on the bench: four teams of two, one along each edge of a square
@@ -23,7 +25,12 @@ export default defineThreeFigure<PlantState>({
   group: 'feature',
   seed: 4,
   aspect: 6 / 5,
-  build: (env) => buildPlant(env, (k) => void teamScene(k, 4, 2), baked),
-  update: showPlant,
+  build: (env) =>
+    buildPlant(
+      env,
+      (k) => void teamScene(k, 4, 2),
+      (k, done) => (baked ? drawBaked(withPlates(baked, k), done) : monodraw(k, LOOK, done)),
+    ),
+  update: (f) => showPlant(f, (cam) => frameCamera(cam, PLANT_FRAME, f.w, f.h, 1.02, PLANT_DIST)),
   fallback: (f) => plantBlocks(f, teamBlocks(4, 2)),
 });

@@ -37,7 +37,7 @@
   --pp-game-health-text: var(--pp-signal-2-text);
   --pp-game-mate-card: 44px;
   --pp-game-chip: 20px;
-  --pp-game-tag-veil: 78%;
+  --pp-game-tag-veil: 92%;
   /* Power cards: yours beside its words, one in the rulebook's list and how wide a line of that list
      is, and how long the sign of one just played hangs over its reactor. */
   --pp-game-power-card: 96px;

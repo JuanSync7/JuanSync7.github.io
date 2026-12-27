@@ -162,9 +162,20 @@ async function look() {
       await pick(page, 'Teams', '2');
       await page.getByRole('button', { name: /^Deal for/ }).click();
       await page.locator('.pits-mate-cards[data-power]').waitFor({ timeout: 20000 });
+      await page.locator('.pits-stage .pits-plant').first().waitFor({ timeout: 20000 });
       must((await page.locator('.pits-mate-cards svg').count()) === 5, `${size}: a teammate’s four cards and power card show`);
       await page.waitForTimeout(1200);
       await shot(page, `w-team-${size}`);
+      if (size === 'wide') {
+        await page.locator('.pits-power').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+        await page.waitForTimeout(300);
+        const whole = await page.evaluate(() => ['.pits-stage', '.pits-power'].every((q) => {
+          const r = document.querySelector(q).getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= innerHeight;
+        }));
+        must(whole, 'on a desk the whole plant and the power card are on the screen together');
+        await page.screenshot({ path: `${OUT}/w-desk.png` });
+      }
     }),
   );
 }

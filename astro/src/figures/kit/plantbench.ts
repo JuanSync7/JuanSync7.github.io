@@ -1,17 +1,15 @@
 import { OrthographicCamera } from 'three';
 import type { ThreeEnv, ThreeFrame } from '../defineThree';
 import type { CanvasFrame } from '../types';
-import { withPlates } from './bakedplates';
 import { camera } from './camera';
-import { drawBaked, monodraw, Sketch, type Baked, type Drawing } from './draft';
+import { Sketch, type Drawing } from './draft';
 import { clear } from './draw';
 import { DRAW_IN, drawIn, drawnAt } from './drawin';
 import { solid } from './hairline';
-import { frameCamera, LOOK } from './hiddenview';
-import { PLANT_DIST, PLANT_FRAME } from './meltdown';
 
 /** How a Meltdown plant is shown on the bench: the whole site still, drawn in once by the pen. The
- *  round plant (meltdown-plant) and the team battle's square one (meltdown-teams) share it. */
+ *  round plant (meltdown-plant) and the team battle's square one (meltdown-teams) share it; each figure
+ *  draws its own baked numbers and frames its own camera, where the hidden-line check reads it. */
 
 export interface PlantState {
   draw: Drawing;
@@ -24,23 +22,23 @@ export interface PlantState {
 export function buildPlant(
   { scene, renderer, onDispose }: ThreeEnv,
   build: (k: Sketch) => void,
-  baked: Baked | null,
+  pen: (k: Sketch, onDispose: ThreeEnv['onDispose']) => Drawing,
 ): PlantState {
   const k = new Sketch();
   build(k);
-  const draw = baked ? drawBaked(withPlates(baked, k), onDispose) : monodraw(k, LOOK, onDispose);
+  const draw = pen(k, onDispose);
   scene.add(draw.root);
   return { draw, drawn: 0, fit: '', frame: -1, dpr: () => renderer.getPixelRatio() };
 }
 
-export function showPlant(f: ThreeFrame<PlantState>): string | void {
+export function showPlant(f: ThreeFrame<PlantState>, frameIt: (cam: OrthographicCamera) => void): string | void {
   const cam = f.selectCamera('orthographic');
   if (!(cam instanceof OrthographicCamera)) return;
   const s = f.state;
   const size = `${f.w}x${f.h}x${s.dpr()}`;
   if (size !== s.fit) {
     s.fit = size;
-    frameCamera(cam, PLANT_FRAME, f.w, f.h, 1.02, PLANT_DIST);
+    frameIt(cam);
     s.draw.fit(f.w, f.h, s.dpr());
   }
   const pen = drawnAt(f.t, DRAW_IN.hero);

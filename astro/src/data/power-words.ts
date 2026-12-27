@@ -6,7 +6,7 @@ import { powerPack, type PowerCard, type PowerKind } from '../lib/games/pits/pow
 const WORDS: Record<PowerKind, { name: string; does: string; rule: string }> = {
   minus: {
     name: 'Minus',
-    does: 'Takes this much off the reactor before your card lands.',
+    does: 'Comes off the reactor before your card lands.',
     rule: 'Takes 1, 2, 3, 4 or 5 off the reactor before your card lands. It never goes below 0.',
   },
   half: {
@@ -42,7 +42,8 @@ const WORDS: Record<PowerKind, { name: string; does: string; rule: string }> = {
 };
 
 export const powerName = (c: Pick<PowerCard, 'kind' | 'n'>): string => (c.kind === 'minus' ? `Minus ${c.n}` : WORDS[c.kind].name);
-export const powerDoes = (c: PowerCard): string => WORDS[c.kind].does;
+export const powerDoes = (c: PowerCard): string =>
+  c.kind === 'minus' ? `Takes ${c.n} off the reactor before your card lands.` : WORDS[c.kind].does;
 
 export interface PowerFace {
   card: PowerCard;
