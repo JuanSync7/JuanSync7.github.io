@@ -1,4 +1,5 @@
 import type { Mark } from './geometry';
+import { POWER_STEPS } from './powersteps';
 import { arrow, blast, card, clock, ground, groundUnder, moving, reactor, type Label } from './tutorialparts';
 
 /** The rulebook's drawings, one a step: what is drawn, and the words set over it. Each is a sheet
@@ -188,6 +189,7 @@ export const TUTORIAL = {
       { at: [88, 40], text: '−1 ♥', move: { kind: 'late' } },
     ],
   },
+  ...POWER_STEPS,
 } satisfies Record<string, Drawing>;
 
 export type TutorialStep = keyof typeof TUTORIAL;

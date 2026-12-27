@@ -18,7 +18,7 @@ interface Props {
 const CARDS = { short: ' left', long: 'cards left to draw', zero: 'Random' } as const;
 
 /** The host's rules for the room: teams, seats, lives, decks, shared reactors, how the shoe reshuffles and
- *  where its cut card sits, aces, the ending, how well the bots play, what a chain reaction costs,
+ *  where its cut card sits, aces, power cards, the ending, how well the bots play, what a chain reaction costs,
  *  whether the table shows each card played, whether players may vote for a reshuffle, and the two clocks. Every setting has an "i". */
 export default function SettingsForm({ settings, seated, midRound = false, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
@@ -73,6 +73,16 @@ export default function SettingsForm({ settings, seated, midRound = false, onCha
           { value: 'low', label: '1 only' },
         ]}
         onChange={set && ((v) => set({ aceHigh: v === 'high' }))}
+      />
+      <Pick
+        label="Power cards"
+        info="powers"
+        value={settings.powers ? 'on' : 'off'}
+        options={[
+          { value: 'off', label: 'Off' },
+          { value: 'on', label: 'One each' },
+        ]}
+        onChange={set && ((v) => set({ powers: v === 'on' }))}
       />
       {!settings.teams && <Pick<EndMode>
         label="Round ends"

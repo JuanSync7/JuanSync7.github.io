@@ -58,6 +58,7 @@ export function clearPit(s: GameState, pit: Pit): void {
   for (const c of pit.cards) s.discard.push({ id: c.id, suit: c.suit, rank: c.rank });
   pit.cards = [];
   pit.total = 0;
+  delete pit.shift;
 }
 
 /** A player leaves the table for good: their hand and their pit go to the discards. */
@@ -67,6 +68,8 @@ export function retire(s: GameState, p: Player): void {
   s.blind = [...(s.blind ?? []), ...p.hand.map((c) => c.id)];
   s.discard.push(...p.hand);
   p.hand = [];
+  if (p.power) s.powers?.used.push(p.power);
+  p.power = null;
   const pit = s.pits.find((x) => x.owner === p.id);
   if (pit) clearPit(s, pit);
   s.pits = s.pits.filter((x) => x.owner !== p.id);
@@ -121,7 +124,15 @@ export function advance(s: GameState, rng: Rng): void {
       if (!p || p.out) continue;
       refill(s, p, rng);
       if (p.hand.length === 0) continue;
+      // A skip card: the next player misses this one. It never comes back on whoever played it.
+      if (s.skip && i !== s.turn) {
+        s.skip = false;
+        note(s, { kind: 'skip', target: p.id });
+        continue;
+      }
       s.turn = i;
+      s.swapped = false;
+      s.skip = false;
       return;
     }
     for (const pit of s.pits) clearPit(s, pit);

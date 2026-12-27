@@ -23,6 +23,8 @@ export const STEPS = [
   { art: 'wasted', title: 'Out of lives, your reactor is wasted', text: 'Every blame costs a life and the reactor is drained back to 0. Run out of lives and your reactor is written off. By default the round ends when the first player is out. The host can play to the last one standing.' },
   { art: 'teams', title: 'Team battles', text: 'The host can split the table into two, three or four teams of the same size. Your team’s reactors stand in a line along one edge of the plant, and you see your teammates’ cards. Teams take turns: the first player of each team, then the second of each. Everyone keeps their own lives, so a team that loses a player has one turn fewer. The last team standing wins.' },
   { art: 'health', title: 'The health silo', text: 'Each team has a health silo at the end of its line, and anyone can play on it. Take your own team’s to exactly 21 and you give a life to a teammate, or to yourself. Take another team’s to 21 and it is a meltdown: you choose which of them it is aimed at.' },
+  { art: 'powers', title: 'Power cards', text: 'The host can give everyone a power card as well. On your turn you may tap it and play it with your card: it changes what the reactor reads, what your card counts for, or something else at the table. You never have to use it, and you draw a new one as soon as you do.' },
+  { art: 'swap', title: 'Swap a power card', text: 'If you do not like the one you hold, press Swap it on your turn. You get a new one from the power deck, and it is ready on your next turn. You still play a card this turn.' },
 ] as const;
 
 export const RULES = [
@@ -44,6 +46,9 @@ export const RULES = [
   { title: 'Turns in a team battle', text: 'The turn goes round the teams: the first player of each, then the second of each, and so on. A player who is out is skipped, so their team has one turn fewer.' },
   { title: 'The health silo', text: 'Anyone may play on any health silo. If you take your own team’s to exactly 21, someone on your team who is still in gains a life, and you choose who. There is no limit on lives, and a player who is out cannot come back. If you take another team’s to exactly 21, it is a meltdown aimed at whoever you choose on that team, and they may pass it on. Your own health silo cannot be used to pass a meltdown on. Push any health silo past 21 and you lose a life, as with any core. When a whole team is out, its health silo closes.' },
   { title: 'Winning a team battle', text: 'A chain reaction always costs a life for every meltdown in it. The round goes on until one team is left, and everyone on it wins, those who are out included. If your time runs out while you choose, the life or the meltdown is yours.' },
+  { title: 'Power cards', text: 'Off unless the host turns them on. Everyone holds one power card, from a deck of their own. On your turn you may play it with your card, keep it, or swap it. A played or swapped power card lies face up, and you draw another at once. When the power deck runs out, the used ones are shuffled back in. Rivals do not see the one you hold; teammates do.' },
+  { title: 'Playing a power card', text: 'It is only for your own turn: you cannot use one to pass a meltdown on. A minus or a half works on the reactor first, then your card lands. The reactor never goes below 0. After that every rule is the same: exactly 21 is a meltdown and past 21 is an overload. On your own team’s health silo, 21 still gives a life.' },
+  { title: 'Swapping a power card', text: 'You may swap once a turn, in place of playing the one you hold. The new one waits for your next turn. Swapping does not restart your clock, and you still play a card. If your turn runs out, the table plays a random card and leaves your power card alone.' },
   { title: 'Sound', text: 'The music is off until you turn it on, and each player has their own switch. It is calm while cards are played, and the plant’s alarm sounds while a meltdown is in flight. The instruments are public-domain recordings: VSCO 2 Community Edition by Versilian Studios.' },
   { title: 'Ending', text: 'By default the round ends when the first player runs out of lives: they lose and everyone else survives. The host can switch to last one standing.' },
 ] as const;
@@ -58,6 +63,8 @@ export const STRATEGY = [
   { title: 'Sometimes take the hit', text: 'Passing a meltdown spends a good card and can start a chain that comes back around. If you have lives to spare, taking one can be the better move.' },
   { title: 'In a team, set each other up', text: 'You can see your teammates’ cards. Leave a rival’s reactor, or your own health silo, on a total that a teammate can finish on their turn, but not one the players before them are likely to.' },
   { title: 'In a team, go for the turn', text: 'A team that loses a player loses a turn every round. Aim at whoever has the fewest lives, and give a life from your health silo to the teammate closest to going out.' },
+  { title: 'Use your power card', text: 'You draw a new one as soon as you use it, so saving one gains little. If it does not help this turn, swap a small minus or a skip for something better.' },
+  { title: 'Watch for power cards', text: 'With power cards on, a reactor on a low total is not always safe: a double, a blank or an instant 21 can finish it. A reactor on 20 can be finished too, once a minus has brought it down.' },
 ] as const;
 
 /** What each of the host's settings does, a line under its drawing (figures/kit/cards/settingart.ts). */
@@ -70,6 +77,7 @@ export const SETTING_HELP = {
   shoe: 'When the cleared cards go back in: once the draw pile runs out, or at a hidden cut card.',
   cut: 'How many cards are left to draw when the cut card comes up and the shoe is reshuffled. Random puts it in the last 15 to 30%.',
   aces: 'Whether an ace can count 11 as well as 1. You choose as you play it.',
+  powers: 'Whether everyone also holds a power card, to play with a card on their turn or swap for another. There are seven kinds: minus, half, double, skip, blank, instant 21 and extra life. The rulebook shows each.',
   end: 'Whether the round ends when the first player runs out of lives, or goes on until one is left.',
   bots: 'How well the bots play. Easy makes mistakes. Medium plays to keep its reactor safe and goes after players low on lives. Hard also keeps a way out: it builds up a shared or a rival’s reactor that a card in its hand can finish, so it can pass a meltdown on. Impossible counts every card played (never your hand or the deck), works out what everyone could be holding, and plays each move forward a few turns before it picks one: who to hit, when to pass a meltdown on, and which core is safe to leave.',
   turn: 'How long you have to play a card. When it runs out, the table plays a random card from your hand.',

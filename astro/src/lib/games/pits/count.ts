@@ -1,4 +1,5 @@
 import { buildShoe, placeCut, seededRng, shuffle } from './deck';
+import { powerPack, type PowerCard } from './power-cards';
 import { sameTeam } from './teams';
 import { LIMITS, type Card, type GameState, type Player, type Rng } from './types';
 
@@ -38,6 +39,14 @@ export function unseen(s: GameState, me: string): Card[] {
   return buildShoe(s.settings.decks).filter((c) => !seen.has(c.id));
 }
 
+/** The power cards this player has not seen: the ones to draw and the ones rivals hold. Used ones lie face up. */
+export function unseenPowers(s: GameState, me: string): PowerCard[] {
+  if (!s.powers) return [];
+  const seen = new Set(s.powers.used.map((c) => c.id));
+  for (const p of s.players) if (p.power && sees(s, me, p)) seen.add(p.power.id);
+  return powerPack().filter((c) => !seen.has(c.id));
+}
+
 /** How many of the unseen cards would take a core on `total` to exactly 21, as a share of them. */
 export function finishChance(pool: readonly Card[], total: number, aceHigh: boolean): number {
   const need = LIMITS.target - total;
@@ -64,6 +73,11 @@ export function imagine(s: GameState, me: string, seed: number): GameState {
   t.discard = [...s.discard.filter((c) => !blind.has(c.id)), ...faceDown];
   t.blind = faceDown.map((c) => c.id);
   t.deck = pool;
+  if (t.powers) {
+    const powers = shuffle(unseenPowers(s, me), rng);
+    for (const p of t.players) if (p.power && !sees(t, me, p)) p.power = powers.pop() ?? null;
+    t.powers.deck = powers;
+  }
   if (t.cut !== null && t.settings.cutAt === 0) {
     // Somewhere in the last part of the pile it was placed in, and not reached yet.
     const placed = placeCut(s.settings.decks * 52 - LIMITS.hand * s.players.length, rng);

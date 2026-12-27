@@ -1,5 +1,7 @@
-import { buildShoe, cardValue, minDecks, placeCut, shuffle } from './deck';
+import { buildShoe, minDecks, placeCut, shuffle } from './deck';
 import { clearPit, endTurn, hurt, note, refill, retire, settle } from './flow';
+import { landing } from './power-cards';
+import { asked as askedPower, dealPowers, drawPower, sideEffect, spend } from './powers';
 import { deflect, strike } from './react';
 import { healId, healthOf, heals, inForce, targets } from './teams';
 import { LIMITS, NO_STATS, type GameState, type Outcome, type Pit, type Player, type Rng, type Settings } from './types';
@@ -34,7 +36,7 @@ export function newGame(asked: Settings, seats: readonly { id: string; name: str
     ...Array.from({ length: settings.teams }, (_, team) => ({ id: healId(team), owner: null, team, total: 0, cards: [] })),
   ];
   const opener = rng(players.length);
-  return {
+  const game: GameState = {
     settings: { ...settings, decks },
     players,
     pits,
@@ -54,12 +56,18 @@ export function newGame(asked: Settings, seats: readonly { id: string; name: str
     log: [],
     seq: 0,
   };
+  if (settings.powers) dealPowers(game, rng);
+  return game;
 }
 
 /** Play one card from the hand onto any pit. While a meltdown is waiting on you, the only card
- *  you may play is one that passes it on (see react.ts). */
-export function play(s: GameState, pid: string, cardId: string, pitId: string, aceAs: 1 | 11, rng: Rng): Outcome {
-  if (s.phase === 'react') return deflect(s, pid, cardId, pitId, aceAs, rng);
+ *  you may play is one that passes it on (see react.ts). `boost` plays your power card with it: what a
+ *  blank counts for, and 0 with any other. */
+export function play(s: GameState, pid: string, cardId: string, pitId: string, aceAs: 1 | 11, rng: Rng, boost?: number): Outcome {
+  if (s.phase === 'react') {
+    if (boost !== undefined) return { ok: false, error: 'A power card is only for your own turn.' };
+    return deflect(s, pid, cardId, pitId, aceAs, rng);
+  }
   if (s.phase !== 'play') return { ok: false, error: 'No card can be played right now.' };
   const p = s.players[s.turn];
   if (!p || p.id !== pid) return { ok: false, error: 'It is not your turn.' };
@@ -68,11 +76,20 @@ export function play(s: GameState, pid: string, cardId: string, pitId: string, a
   const pit = s.pits.find((x) => x.id === pitId);
   if (!card) return { ok: false, error: 'That card is not in your hand.' };
   if (!pit) return { ok: false, error: 'That pit is not on the table.' };
-  const value = cardValue(card.rank, aceAs === 11 && s.settings.aceHigh ? 11 : 1);
+  const got = askedPower(s, p, boost);
+  if ('error' in got) return { ok: false, error: got.error };
+  const { power } = got;
+  const { value, shift, total } = landing(pit.total, card, aceAs === 11 && s.settings.aceHigh ? 11 : 1, power, boost);
   p.hand.splice(at, 1);
   pit.cards.push({ ...card, value, by: pid });
-  pit.total += value;
-  note(s, { kind: 'play', by: pid, pit: pit.id, card, total: pit.total });
+  pit.total = total;
+  if (shift) pit.shift = (pit.shift ?? 0) + shift;
+  note(s, { kind: 'play', by: pid, pit: pit.id, card, total, ...(power ? { power } : {}) });
+  if (power) {
+    spend(s, p);
+    sideEffect(s, p, power);
+    drawPower(s, p, rng);
+  }
   // A card played on a turn starts any chain afresh: only a card that passes a meltdown on adds to one.
   s.chain = 0;
   if (pit.total === LIMITS.target) {

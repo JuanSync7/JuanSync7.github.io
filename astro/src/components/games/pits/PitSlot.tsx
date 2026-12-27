@@ -10,8 +10,8 @@ interface Props {
   name: string;
   spot: CoreSpot;
   sheet: PlantSheet;
-  /** The total the picked card would make here, or null if no card may be played here now. */
-  after: number | null;
+  /** The total the picked card would make here ('ask' while a blank's number is not said), or null if no card may be played here now. */
+  after: number | 'ask' | null;
   onPlay: () => void;
   /** This player's own health silo: 21 here gives a life. */
   healing?: boolean;
@@ -63,8 +63,8 @@ export function Fluid({ total, spot, r, health = false }: { total: number; spot:
  *  in the log. Its owner's name tag stands under the gauge. With a card picked the gauge says what
  *  that card would make of the core. */
 export default function PitSlot({ pit, name, spot, sheet, after, onPlay, healing = false, plate }: Props) {
-  const fate = after === null ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
-  const label = `${name}: ${pit.total}${after === null ? '' : `. Your card would make ${after}${fate === 'hit' ? (healing ? ', a life for your team' : ', a meltdown') : fate === 'bust' ? ', an overload' : ''}`}`;
+  const fate = after === null || after === 'ask' ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
+  const label = `${name}: ${pit.total}${after === null ? '' : after === 'ask' ? '. Your blank makes what you choose' : `. Your card would make ${after}${fate === 'hit' ? (healing ? ', a life for your team' : ', a meltdown') : fate === 'bust' ? ', an overload' : ''}`}`;
   const [x, top, floor] = [spot.floor[0], spot.top[1], spot.floor[1]];
   return (
     <button
@@ -88,7 +88,7 @@ export default function PitSlot({ pit, name, spot, sheet, after, onPlay, healing
       <span className="pits-pit-ring" style={{ height: cqw(sheet.foot) }} />
       <span className="pits-readout">
         <span className="pits-gauge">
-          {after === null ? pit.total : <em>→ {after}</em>}
+          {after === null ? pit.total : <em>→ {after === 'ask' ? '?' : after}</em>}
           <small>{isShared(pit) ? ` shared ${sharedLetter(pit.id) ?? ''}` : pit.owner === null ? ' health' : `/${LIMITS.target}`}</small>
         </span>
         {plate}

@@ -2,7 +2,7 @@
 // chain costs, how a round ends, what each seat may see, where everyone stands on the plant, and that
 // every level of bot plays whole rounds with the shoe intact and beats the level below it.
 // Usage: npx tsx scripts/games/teams-selftest.ts
-import { actFor } from '../../src/lib/games/pits/auto';
+import { actFor, take } from '../../src/lib/games/pits/auto';
 import { botMove, toAct } from '../../src/lib/games/pits/bot';
 import { addBot, botMoment, moveBot } from '../../src/lib/games/pits/bots';
 import { auditShoe, seededRng } from '../../src/lib/games/pits/deck';
@@ -198,7 +198,7 @@ for (const [teams, size] of [[2, 2], [2, 3], [2, 4], [3, 2], [4, 2]] as const) {
       const pid = toAct(g) ?? '';
       const level = (['easy', 'medium', 'hard'] as const)[g.players.findIndex((p) => p.id === pid) % 3];
       const move = botMove(g, pid, r, level);
-      const done = move?.t === 'play' ? play(g, pid, move.card, move.pit, move.ace, r) : move?.t === 'choose' ? choose(g, pid, move.victim, r) : actFor(g, r);
+      const done = take(g, pid, move, r);
       sound &&= done.ok && auditShoe(g).length === 0;
     }
     over += g.phase === 'over' ? 1 : 0;

@@ -1,10 +1,9 @@
-import { actFor } from './auto';
+import { take } from './auto';
+import { playOf, powered, worthSwapping } from './bot-options';
 import { ranked, ruleMove, toAct } from './bot-rules';
 import { imagine } from './count';
 import { cardValue, seededRng } from './deck';
-import { choose, play } from './engine';
 import type { Intent } from './protocol';
-import { land } from './react';
 import { ROLLOUT, TEAM_LEVELS, teamMove, teamRanked } from './team-bot';
 import { teamWorth } from './team-worth';
 import { heals, targets } from './teams';
@@ -44,14 +43,6 @@ export function worth(s: GameState, me: string): number {
   return strength(mine.lives) / alive.reduce((a, p) => a + strength(p.lives), 0);
 }
 
-/** Make one move on a table (a bot's intent, or the clock running out). */
-function apply(t: GameState, pid: string, move: Intent | null, r: Rng): boolean {
-  if (move?.t === 'play') return play(t, pid, move.card, move.pit, move.ace, r).ok;
-  if (move?.t === 'choose') return choose(t, pid, move.victim, r).ok;
-  if (t.phase === 'react') return land(t, r).ok;
-  return actFor(t, r).ok;
-}
-
 /** Play an imagined table forward from just after a move, everyone as a hard bot, until the round
  *  ends or the table has gone round `laps` times. */
 function rollout(t: GameState, me: string, seed: number): number {
@@ -62,7 +53,7 @@ function rollout(t: GameState, me: string, seed: number): number {
     if (!pid) break;
     if (t.phase === 'play') n += 1;
     const move = t.settings.teams ? teamMove(t, pid, r, ROLLOUT) : ruleMove(t, pid, r, 'hard');
-    if (!apply(t, pid, move, r)) break;
+    if (!take(t, pid, move, r).ok) break;
   }
   return worth(t, me);
 }
@@ -87,6 +78,7 @@ function moves(s: GameState, me: string): Intent[] {
         const move: Intent = { t: 'play', card: card.id, pit: pit.id, ace };
         if (!out.has(key(move))) out.set(key(move), move);
       }
+  if (s.phase === 'play') for (const o of powered(s, p)) if (!out.has(key(playOf(o)))) out.set(key(playOf(o)), playOf(o));
   const list = [...out.values()];
   return r ? [...list, { t: 'yield' }] : list;
 }
@@ -99,26 +91,29 @@ export function thinkMove(s: GameState, me: string, rng: Rng): Intent | null {
   // On a turn, only the hard bot's best few are searched, and any 21 it could land.
   if (s.phase === 'play') options = shortlist(s, me, options);
   const base = rng(1 << 30);
+  const mine = s.players.find((p) => p.id === me);
   let best: Intent | null = null;
   let top = -Infinity;
   for (const move of options) {
     let sum = 0;
     for (let k = 0; k < THINK.tables; k++) {
       const t = imagine(s, me, base + k);
-      sum += apply(t, me, move, seededRng(base + k + 7919)) ? rollout(t, me, base + k + 104729) : 0;
+      sum += take(t, me, move, seededRng(base + k + 7919)).ok ? rollout(t, me, base + k + 104729) : 0;
     }
     if (sum > top) [top, best] = [sum, move];
   }
+  // A power card it is not going to play may be worth swapping first; then it thinks again.
+  if (s.phase === 'play' && best?.t === 'play' && best.boost === undefined && mine && worthSwapping(s, mine)) return { t: 'swap' };
   return best;
 }
 
-/** The moves worth searching on a turn: every one that lands a meltdown, then the rest in the
+/** The moves worth searching on a turn: every card that lands a meltdown by itself, then the rest in the
  *  order the hard bot ranks them, up to `THINK.shortlist`. */
 function shortlist(s: GameState, me: string, options: Intent[]): Intent[] {
   const keep = new Set(options.map(key));
   const all = s.settings.teams ? teamRanked(s, me, TEAM_LEVELS.hard) : ranked(s, me, 'hard');
   const order = all.filter((m) => keep.has(key(m)));
-  const hits = options.filter((m) => m.t === 'play' && landsOn(s, me, m) === LIMITS.target);
+  const hits = options.filter((m) => m.t === 'play' && m.boost === undefined && landsOn(s, me, m) === LIMITS.target);
   const out = new Map<string, Intent>();
   for (const m of hits) out.set(key(m), m);
   for (const m of order) if (out.size < Math.max(THINK.shortlist, hits.length)) out.set(key(m), m);
@@ -139,7 +134,7 @@ function key(m: Intent): string {
     return `${m.card
       .split('-')[1]
       ?.replace(/[SHDC]$/, '')
-      .replace(/^[JQK]$/, '10')}:${m.ace}@${m.pit}`;
+      .replace(/^[JQK]$/, '10')}:${m.ace}@${m.pit}${m.boost === undefined ? '' : `+${m.boost}`}`;
   if (m.t === 'choose') return `choose ${m.victim}`;
   return m.t;
 }

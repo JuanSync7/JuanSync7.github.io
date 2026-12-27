@@ -38,6 +38,12 @@
   --pp-game-mate-card: 44px;
   --pp-game-chip: 20px;
   --pp-game-tag-veil: 78%;
+  /* Power cards: yours beside its words, one in the rulebook's list and how wide a line of that list
+     is, and how long the sign of one just played hangs over its reactor. */
+  --pp-game-power-card: 96px;
+  --pp-game-legend-card: 64px;
+  --pp-game-legend-min: 260px;
+  --pp-game-fx-sign: 1.8s;
   /* A core goes: the cloud over it, the cooling towers' plumes and a wreck's wisp (a puff's size and
      how long it rises), the drained pipes, and the waste in the yard's tank. */
   --pp-game-cloud: 6cqw;

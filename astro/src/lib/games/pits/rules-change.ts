@@ -1,6 +1,7 @@
 import { buildShoe, placeCut, shuffle } from './deck';
 import { sharedIds } from './engine';
 import { alive, aside, clearPit } from './flow';
+import { dealPowers, dropPowers } from './powers';
 import { inForce, isShared } from './teams';
 import type { GameState, Rng, Settings } from './types';
 
@@ -21,6 +22,8 @@ export function applyRules(s: GameState, asked: Settings, rng: Rng): void {
   for (const pit of s.pits) if (isShared(pit) && !shared.includes(pit.id)) clearPit(s, pit);
   s.pits = s.pits.filter((p) => !isShared(p) || shared.includes(p.id));
   for (const id of shared) if (!s.pits.some((p) => p.id === id)) s.pits.push({ id, owner: null, total: 0, cards: [] });
+  if (next.powers && !was.powers) dealPowers(s, rng);
+  if (!next.powers && was.powers) dropPowers(s);
   const moved = decks !== was.decks || next.shoe !== was.shoe || next.cutAt !== was.cutAt;
   if (moved) s.cut = next.shoe === 'cut' ? placeCut(s.deck.length, rng, next.cutAt) : null;
   s.settings = { ...next, decks };

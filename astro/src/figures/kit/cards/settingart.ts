@@ -1,3 +1,4 @@
+import { POWER_SETTING } from './powersteps';
 import { arrow, blast, card, clock, ground, groundUnder, moving, reactor } from './tutorialparts';
 import type { Drawing } from './tutorial';
 
@@ -188,6 +189,7 @@ export const SETTING_ART = {
       { at: [78, 50], text: 'reshuffled', hot: true },
     ],
   },
+  powers: POWER_SETTING,
 } satisfies Record<string, Drawing>;
 
 export type SettingArt = keyof typeof SETTING_ART;

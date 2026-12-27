@@ -9,20 +9,15 @@ import Deck from './Deck';
 import { namer } from './describe';
 import HealthTag from './HealthTag';
 import PitSlot, { Fluid } from './PitSlot';
+import type { Plan } from './plan-card';
 import PlantLife from './PlantLife';
+import PowerPop from './PowerPop';
 import SeatPlate from './SeatPlate';
 import { stageTags } from './stage-tags';
 import StageFx from './StageFx';
 import { useBlast } from './useBlast';
 import { usePlant } from './usePlant';
 import Wreck from './Wreck';
-
-/** A card on a core: the total it makes, what an ace counts for, and whether to ask first. */
-export interface Plan {
-  after: number;
-  ace: 1 | 11;
-  ask: boolean;
-}
 
 interface Props {
   view: RoomView;
@@ -176,6 +171,7 @@ export default function Stage({ view, table, alarm, plan, onPlay }: Props) {
         const open = table.pits.some((p) => p.team === team);
         return tag ? <HealthTag key={team} team={team} mine={team === mine} tag={tag} out={!open} /> : null;
       })}
+      <PowerPop log={table.log} spotOf={(id) => cores.find((c) => c.pit.id === id)?.spot} />
       {blast && gone && (
         <StageFx
           key={blast.n}

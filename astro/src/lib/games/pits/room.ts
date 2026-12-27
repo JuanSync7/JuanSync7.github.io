@@ -1,6 +1,7 @@
 import { auditShoe, minDecks } from './deck';
 import { actFor } from './auto';
 import { choose, newGame, play, removePlayer } from './engine';
+import { auditPowers, swapPower } from './powers';
 import { yieldTo } from './react';
 import { answer, askShuffle, settleVote, withdraw, type Ballot } from './ballot';
 import { cleanSettings, type Intent, type Tally } from './protocol';
@@ -161,7 +162,7 @@ export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome 
   const result = move(room, g, pid, intent, rng);
   if (result.ok) {
     tidy(room, rng);
-    const problems = auditShoe(g);
+    const problems = [...auditShoe(g), ...auditPowers(g)];
     if (problems.length) console.error('Meltdown: the shoe failed its audit', problems);
   }
   return result;
@@ -170,7 +171,9 @@ export function act(room: Room, pid: string, intent: Intent, rng: Rng): Outcome 
 function move(room: Room, g: GameState, pid: string, intent: Exclude<Intent, { t: 'hello' | 'leave' | 'team' }>, rng: Rng): Outcome {
   switch (intent.t) {
     case 'play':
-      return play(g, pid, intent.card, intent.pit, intent.ace, rng);
+      return play(g, pid, intent.card, intent.pit, intent.ace, rng, intent.boost);
+    case 'swap':
+      return swapPower(g, pid, rng);
     case 'yield':
       return yieldTo(g, pid, rng);
     case 'choose':

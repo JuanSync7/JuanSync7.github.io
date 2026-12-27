@@ -121,8 +121,12 @@ export class HostSession implements Session {
     this.publish(result.ok ? null : result.error);
   }
 
-  play(card: string, pit: string, ace: 1 | 11): void {
-    this.mine({ t: 'play', card, pit, ace });
+  play(card: string, pit: string, ace: 1 | 11, boost?: number): void {
+    this.mine({ t: 'play', card, pit, ace, ...(boost === undefined ? {} : { boost }) });
+  }
+
+  swapPower(): void {
+    this.mine({ t: 'swap' });
   }
 
   choose(victim: string): void {

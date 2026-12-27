@@ -1,5 +1,7 @@
 import { choose, play } from './engine';
 import { note } from './flow';
+import { swapPower } from './powers';
+import type { Intent } from './protocol';
 import { land } from './react';
 import type { GameState, Outcome, Rng } from './types';
 
@@ -18,4 +20,13 @@ export function actFor(s: GameState, rng: Rng): Outcome {
   if (s.phase !== 'play' || !p || !card || !pit) return { ok: false, error: 'There is nothing to play.' };
   note(s, { kind: 'timeout', target: p.id });
   return play(s, p.id, card.id, pit.id, 1, rng);
+}
+
+/** Make a bot's move on a table with no room round it (an imagined one, a tournament's), or the clock's
+ *  when it has none. */
+export function take(s: GameState, pid: string, move: Intent | null, rng: Rng): Outcome {
+  if (move?.t === 'play') return play(s, pid, move.card, move.pit, move.ace, rng, move.boost);
+  if (move?.t === 'choose') return choose(s, pid, move.victim, rng);
+  if (move?.t === 'swap') return swapPower(s, pid, rng);
+  return s.phase === 'react' ? land(s, rng) : actFor(s, rng);
 }

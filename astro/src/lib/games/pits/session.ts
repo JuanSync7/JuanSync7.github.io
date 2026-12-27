@@ -14,7 +14,10 @@ export interface SessionState {
 export interface Session {
   get(): SessionState;
   subscribe(fn: () => void): () => void;
-  play(card: string, pit: string, ace: 1 | 11): void;
+  /** `boost` plays your power card with it (protocol.ts). */
+  play(card: string, pit: string, ace: 1 | 11, boost?: number): void;
+  /** Swap your power card for another; the new one waits for your next turn. */
+  swapPower(): void;
   choose(victim: string): void;
   /** Take the meltdown aimed at you instead of passing it on. */
   yield(): void;

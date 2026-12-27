@@ -11,7 +11,8 @@ interface Props {
   onCancel: () => void;
 }
 
-const fate = (n: number, healing: boolean): string => (n === LIMITS.target ? (healing ? ', a life' : ', a meltdown') : n > LIMITS.target ? ', an overload' : '');
+/** What a total means, to follow the words "makes 21". */
+export const fateOf = (n: number, healing: boolean): string => (n === LIMITS.target ? (healing ? ', a life' : ', a meltdown') : n > LIMITS.target ? ', an overload' : '');
 
 /** An ace was put on a pit: it counts 1 or 11, and the player says which before it lands. */
 export default function AcePrompt({ pit, total, healing, onPlay, onCancel }: Props) {
@@ -23,7 +24,7 @@ export default function AcePrompt({ pit, total, healing, onPlay, onCancel }: Pro
         {([1, 11] as const).map((as) => (
           <GameButton key={as} variant={as === 1 ? 'outline' : 'signal'} onClick={() => onPlay(as)}>
             {as}: makes {total + as}
-            {fate(total + as, healing)}
+            {fateOf(total + as, healing)}
           </GameButton>
         ))}
         <button type="button" className="pits-remove" onClick={onCancel} aria-label="Take the ace back">

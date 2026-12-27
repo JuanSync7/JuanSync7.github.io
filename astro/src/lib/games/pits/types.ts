@@ -1,5 +1,7 @@
 /** Meltdown: the shapes shared by the rules engine, the room and the table. */
 
+import type { PowerCard } from './power-cards';
+
 export type Suit = 'S' | 'H' | 'D' | 'C';
 export type Rank = 'A' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'J' | 'Q' | 'K';
 
@@ -28,6 +30,9 @@ export interface Pit {
   team?: number;
   total: number;
   cards: PlayedCard[];
+  /** What power cards have taken off it since it was last cleared (0 or less): the total is the cards'
+   *  values and this. */
+  shift?: number;
 }
 
 export interface PlayerStats {
@@ -57,6 +62,8 @@ export interface Player {
   stats: PlayerStats;
   /** Which team they play for, from 0, in a team battle. */
   team?: number;
+  /** The power card they hold, at a table that plays with them. */
+  power?: PowerCard | null;
 }
 
 export type EndMode = 'first-out' | 'last-standing';
@@ -99,6 +106,8 @@ export interface Settings {
   playByPlay: boolean;
   /** Whether players may ask for a reshuffle before the shoe calls for one. It needs every player's yes. */
   voteShuffle: boolean;
+  /** Whether everyone also holds a power card (power-cards.ts). */
+  powers: boolean;
 }
 
 export const LIMITS = {
@@ -142,6 +151,7 @@ export const DEFAULT_SETTINGS: Settings = {
   chainCost: 'one',
   playByPlay: true,
   voteShuffle: true,
+  powers: false,
 };
 
 export type LogKind =
@@ -152,6 +162,10 @@ export type LogKind =
   | 'hit'
   /** A health silo at 21 gave a life. */
   | 'heal'
+  /** A power card gave its player a life, was swapped for another, or cost a player their turn. */
+  | 'life'
+  | 'swap'
+  | 'skip'
   | 'out'
   | 'shuffle'
   | 'reset'
@@ -169,6 +183,8 @@ export interface LogEntry {
   target?: string;
   pit?: string;
   card?: Card;
+  /** The power card played with it, or swapped. */
+  power?: PowerCard;
   total?: number;
   /** A blame: how many lives it cost (more than one only for a chain reaction that costs each). */
   lost?: number;
@@ -216,6 +232,12 @@ export interface GameState {
   lap?: number;
   /** How many log entries were not moves (votes), so a vote does not restart the clock. */
   asides?: number;
+  /** The power cards nobody holds: still to draw, and used. Null or absent when the table plays without. */
+  powers?: { deck: PowerCard[]; used: PowerCard[] } | null;
+  /** The player whose turn it is has swapped their power card, so it waits for their next turn. */
+  swapped?: boolean;
+  /** The next player misses their turn. */
+  skip?: boolean;
   log: LogEntry[];
   seq: number;
 }

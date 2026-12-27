@@ -1,3 +1,4 @@
+import { powerName } from '../../../data/power-words';
 import type { SeatView } from '../../../lib/games/pits/protocol';
 import type { LogEntry } from '../../../lib/games/pits/types';
 
@@ -42,7 +43,7 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
   const target = who(e.target);
   switch (e.kind) {
     case 'play':
-      return e.card ? `${by} played ${cardText(e.card)} on ${pit(e.pit)}: ${e.total}.` : `${by} played on ${pit(e.pit)}.`;
+      return e.card ? `${by} played ${cardText(e.card)}${e.power ? ` with ${powerName(e.power).toLowerCase()}` : ''} on ${pit(e.pit)}: ${e.total}.` : `${by} played on ${pit(e.pit)}.`;
     case 'twentyone':
       return `Meltdown on ${pit(e.pit)}, aimed at ${e.target === you ? 'you' : target}.`;
     case 'bust':
@@ -51,6 +52,12 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
       return `${target} took the blame and lost ${(e.lost ?? 1) > 1 ? `${e.lost} lives` : 'a life'}: ${e.total} left.`;
     case 'heal':
       return `${by} gave ${e.target === e.by ? (e.by === you ? 'yourself' : 'themselves') : e.target === you ? 'you' : target} a life from ${pit(e.pit)}: ${e.total} now.`;
+    case 'life':
+      return `${by} gained a life from a power card: ${e.total} now.`;
+    case 'swap':
+      return `${by} swapped ${e.by === you ? 'your' : 'their'} power card${e.power ? ` (${powerName(e.power).toLowerCase()})` : ''}.`;
+    case 'skip':
+      return `${target} ${e.target === you ? 'miss your' : 'misses their'} turn.`;
     case 'out':
       return `${target} ${e.target === you ? 'are' : 'is'} out of lives. ${e.target === you ? 'Your' : 'Their'} reactor is wasted.`;
     case 'shuffle':
