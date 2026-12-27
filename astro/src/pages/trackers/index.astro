@@ -22,7 +22,7 @@ const cards = [
       <div class="sub">Three weekly-refreshed reads on the AI inference stack — the engines, the models, and the silicon underneath. Each version is snapshotted; step through the history down the left of any tracker.</div>
     </div>
   </header>
-  <div class="tracker-hub" style="margin-top:8px">
+  <div class="tracker-hub" style="margin-top:var(--hf-space-2)">
     {cards.map((c) => (
       <a class="card" href={c.href}>
         <h3>{c.title}</h3>

@@ -1,58 +1,9 @@
 {
-  "src/components/home/PaperContact.astro": {
-    "px": 2
-  },
-  "src/components/home/PaperHead.astro": {
-    "px": 1
-  },
   "src/components/home/PaperHero.astro": {
-    "gradient": 3,
-    "time": 2
-  },
-  "src/components/home/Repos.astro": {
-    "time": 1
-  },
-  "src/components/home/SystemMap.astro": {
-    "time": 2
-  },
-  "src/components/icon-kit/hardware-atlas.css": {
-    "small": 1
-  },
-  "src/components/lab/room-stage.css": {
-    "small": 1
-  },
-  "src/components/learn/diagram.css": {
-    "time": 1
-  },
-  "src/components/slide-icons/slide-icons.css": {
-    "small": 1
-  },
-  "src/components/trackers/ArticleArt.astro": {
-    "colour": 5
-  },
-  "src/components/trackers/_chrome.css": {
-    "px": 91,
-    "small": 20
-  },
-  "src/components/trackers/chips.css": {
-    "px": 13,
-    "small": 12
-  },
-  "src/components/trackers/models.css": {
-    "px": 16,
-    "small": 2
-  },
-  "src/components/trackers/tracker-skin.css": {
-    "colour": 42,
-    "px": 133,
-    "small": 38,
-    "gradient": 8
+    "gradient": 1
   },
   "src/components/ui/KineticWord.tsx": {
     "px": 1
-  },
-  "src/components/ui/Monogram.astro": {
-    "time": 16
   },
   "src/components/ui/Placeholder.tsx": {
     "colour": 2
@@ -72,37 +23,6 @@
     "px": 2,
     "small": 4,
     "time": 7
-  },
-  "src/components/writing/Trackers.astro": {
-    "time": 3
-  },
-  "src/components/writing/featured-book.css": {
-    "time": 13
-  },
-  "src/components/writing/lesson-browser.css": {
-    "small": 1
-  },
-  "src/components/writing/lesson-log.css": {
-    "time": 1
-  },
-  "src/components/writing/post-grid.css": {
-    "time": 5
-  },
-  "src/pages/learn/art-gallery.astro": {
-    "px": 35,
-    "small": 4
-  },
-  "src/pages/trackers/index.astro": {
-    "small": 1
-  },
-  "src/styles/design-system.css": {
-    "small": 1
-  },
-  "src/styles/night-prose.css": {
-    "small": 1
-  },
-  "src/styles/night.css": {
-    "time": 2
   },
   "src/styles/styles-core.css": {
     "colour": 48,

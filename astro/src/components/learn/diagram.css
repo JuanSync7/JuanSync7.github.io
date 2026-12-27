@@ -42,7 +42,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 4 4;
-  animation: dg-flow 1s linear infinite;
+  animation: dg-flow var(--nt-dur-flow) linear infinite;
 }
 
 .dg-halo {

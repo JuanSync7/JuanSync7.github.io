@@ -34,7 +34,7 @@ import '../styles/design-system.css';
 import '../styles/night-prose.css';
 import '../styles/learn-paper.css';
 
-const tokenFiles = [...foundationTokenFiles, 'presentation', 'buttons', 'blueprint'];
+const tokenFiles = [...foundationTokenFiles, 'presentation', 'buttons', 'trackers', 'blueprint'];
 const colors = tokens('colors');
 const roomTokenNames = [
   '--nt-room-ivory',
@@ -165,7 +165,7 @@ const postRecipe = `---\nimport PostGrid from '../components/writing/PostGrid';\
           <div class="ds-radii">{tokens('spacing').filter((t) => t.name.startsWith('--hf-radius')).map((t) => <button type="button" data-copy-token={`var(${t.name})`} style={`border-radius: var(${t.name})`}>{t.name.replace('--hf-radius-', '')}<small>{t.value}</small></button>)}</div>
           <div class="ds-callout"><span class="nt-label">Movement</span><p>Every public page uses Astro’s router and renders <code>PageTurn</code>, so every page swap turns the whole page like a notepad sheet, nav and covers included. The turn takes <code>--pp-dur-flip</code> (1100ms) and moves only transform and opacity, so the compositor plays it however busy the page is. Under reduced motion, pages swap without it. No scroll hijacking.</p></div>
           {tokenFiles.filter((file) => !['colors', 'typography'].includes(file)).map((file) => <CodeExample title={`${file}.css · all definitions`} code={source(`styles/tokens/${file}.css`)} />)}
-          <details class="ds-disclosure"><summary>Complete layout, effect & motion token index</summary><div class="ds-token-list">{['spacing', 'gradients', 'motion', 'presentation', 'buttons'].flatMap((file) => tokens(file)).map((t) => <button type="button" data-copy-token={`var(${t.name})`}><code>{t.name}</code><span>{t.value}</span></button>)}</div></details>
+          <details class="ds-disclosure"><summary>Complete layout, effect & motion token index</summary><div class="ds-token-list">{['spacing', 'gradients', 'motion', 'presentation', 'buttons', 'trackers'].flatMap((file) => tokens(file)).map((t) => <button type="button" data-copy-token={`var(${t.name})`}><code>{t.name}</code><span>{t.value}</span></button>)}</div></details>
         </section>
 
         <section id="patterns" data-ds-section class="ds-section">

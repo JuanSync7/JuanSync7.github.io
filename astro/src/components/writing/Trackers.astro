@@ -39,7 +39,7 @@ import { TRACKERS } from '../../data/writing';
     gap: var(--hf-space-2) var(--hf-space-8);
     padding: var(--hf-space-6) var(--hf-space-7);
     border-bottom: 1px solid var(--nt-line);
-    transition: background 0.3s ease;
+    transition: background var(--nt-dur-hover) ease;
   }
 
   .row:last-child {
@@ -76,7 +76,7 @@ import { TRACKERS } from '../../data/writing';
   .go {
     font-size: var(--nt-fs-small);
     color: var(--nt-ink-muted);
-    transition: color 0.3s ease, transform 0.3s ease;
+    transition: color var(--nt-dur-hover) ease, transform var(--nt-dur-hover) ease;
   }
 
   .row:hover .go {

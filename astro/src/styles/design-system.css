@@ -169,7 +169,7 @@
   font: var(--nt-fs-caption)/var(--nt-lh-body) var(--nt-mono);
 }
 .ds-callout {
-  border-left: 2px solid var(--nt-signal-line-2);
+  border-left: var(--nt-quote-rule-w) solid var(--nt-signal-line-2);
   padding: var(--hf-space-2) var(--hf-space-6);
   display: grid;
   gap: var(--hf-space-3);

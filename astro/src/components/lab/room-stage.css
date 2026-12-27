@@ -12,7 +12,7 @@
   cursor: grabbing;
 }
 .room-stage:focus-visible {
-  outline: 2px solid var(--nt-signal);
+  outline: var(--hf-focus-w) solid var(--nt-signal);
   outline-offset: var(--hf-space-1);
 }
 .room-toolbar {
