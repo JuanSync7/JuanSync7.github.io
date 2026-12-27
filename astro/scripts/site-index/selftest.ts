@@ -49,6 +49,14 @@ expect('a public file is left out', !base.index.entries.some((e) => e.path === '
 expect('the fixed route wins over the parameter route', base.index.entries.find((e) => e.path === '/library/lessons/')?.route === 'src/pages/library/lessons.astro');
 expect('entities are read', base.index.entries.find((e) => e.path === '/library/')?.description === 'Every piece & note');
 
+// 1b. The not-found page is written as a bare file, /404.html, and its route still claims it.
+const lost = collect(
+  [...FILES, { file: '/404.html', html: page('Page not found · Juan Kok', '<meta name="robots" content="noindex">') }],
+  [...ROUTES, route('src/pages/404.astro', '\\/404\\/?')],
+);
+expect('the not-found page is claimed by its route', lost.problems.length === 0, lost.problems.join('; '));
+expect('the not-found page is a tool, kept out of the search', lost.index.entries.find((e) => e.path === '/404.html')?.tool === true);
+
 // 2. A new folder of pages, from a route nobody listed anywhere else, is in the index and the search.
 const room = route('src/pages/workshop/[tool].astro', '\\/workshop\\/([^/]+?)\\/?');
 const grown = collect(

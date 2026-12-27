@@ -1,0 +1,35 @@
+---
+import NightPage from '../layouts/NightPage.astro';
+import NightNav from '../components/layout/NightNav.astro';
+import NightFooter from '../components/layout/NightFooter.astro';
+import SectionHead from '../components/ui/SectionHead.astro';
+import PaperAction from '../components/ui/PaperAction.astro';
+
+// GitHub Pages serves this file for any address the site does not have.
+const lead =
+  'Nothing lives at this address. It may have moved when the site was reorganised, or the link was mistyped. The site index lists every page there is.';
+---
+
+<NightPage title="Page not found · Juan Kok" description={lead} noindex>
+  <NightNav />
+  <main>
+    <section class="nt-wrap nt-section">
+      <SectionHead as="h1" label="// 404" title="Page not found" lead={lead} />
+      <div class="nf-actions">
+        <PaperAction href="/" variant="signal">Home</PaperAction>
+        <PaperAction href="/library/" variant="outline">Library</PaperAction>
+        <PaperAction href="/site-index/" variant="outline">Site index</PaperAction>
+      </div>
+    </section>
+  </main>
+  <NightFooter />
+</NightPage>
+
+<style>
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hf-space-3);
+    margin-top: var(--hf-space-8);
+  }
+</style>
