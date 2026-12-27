@@ -14,7 +14,11 @@ import { LIMITS, type BotLevel, type Card, type GameState, type Pit, type Player
  *     - going over 21, or 21 on its own core, costs it a life, so only when nothing else is left;
  *     - otherwise a core is judged by how easy it is to finish from where the card leaves it:
  *       its own core should be hard to finish, an opponent's easy, a shared one hard (anyone
- *       may aim a shared core at the bot).
+ *       may aim a shared core at the bot);
+ *     - a hard bot also plans its way out: it builds a core that is not its own, a shared one or
+ *       a rival's, up to a total a card it is still holding would finish. If a meltdown is then
+ *       aimed at it, it has somewhere to send it. It builds sooner the easier its own core is
+ *       to finish, and it plays its big cards first, because small ones finish cores.
  *
  *  The levels differ only by the knobs in LEVELS, so a level is tuned by changing a number and
  *  running the tournament (`npm run games:bots:tune`). */
@@ -31,21 +35,27 @@ export interface Level {
   /** How much more it likes setting up a player with few lives (0 is no more). */
   press: number;
   /** It judges a quiet move by what the move changes (how much easier or harder the core becomes
-   *  to finish) rather than by where the core is left. A medium bot never sees that taking its own
-   *  easy core to a hard total is a good move. */
+   *  to finish) rather than by where the core is left, so it sees that taking its own easy core to a
+   *  hard total is a good move. An easy bot does not. */
   change: boolean;
   /** How much it fears leaving its own core easy to finish, a shared one, and how much it likes
    *  leaving a rival's core easy to finish. */
   weights: { own: number; shared: number; rival: number };
+  /** How much it wants a way out: a card left in its hand that takes some other core, shared or
+   *  a rival's, to exactly 21, so that it can pass on a meltdown aimed at it. It wants one more the
+   *  easier its own core is to finish. */
+  escape: number;
+  /** How much it would rather play a big card than a small one: small cards finish cores. */
+  keep: number;
 }
 
 /** The levels played by rule. The impossible bot thinks instead (think.ts). */
 export type RuleLevel = Exclude<BotLevel, 'impossible'>;
 
 export const LEVELS: Record<RuleLevel, Level> = {
-  easy: { noise: 70, pass: 0.5, aim: 'random', press: 0, change: false, weights: { own: 6, shared: 2, rival: 3 } },
-  medium: { noise: 0, pass: 1, aim: 'weakest', press: 0, change: false, weights: { own: 6, shared: 2, rival: 3 } },
-  hard: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 } },
+  easy: { noise: 70, pass: 0.5, aim: 'random', press: 0, change: false, weights: { own: 6, shared: 2, rival: 3 }, escape: 0, keep: 0 },
+  medium: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 }, escape: 0, keep: 0 },
+  hard: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 }, escape: 10, keep: 3 },
 };
 
 interface Option {
@@ -83,6 +93,20 @@ function target(s: GameState, me: Player, level: Level, rng: Rng): Player | unde
   return pick[rng(pick.length)];
 }
 
+/** Whether a play leaves a way out: a card still in hand that takes a rival's core, or a shared one,
+ *  to exactly 21. It counts for more the easier the bot's own core is to finish. A second way out
+ *  is worth nothing: the tournament showed no difference. */
+function escape(s: GameState, me: Player, o: Option): number {
+  const { aceHigh } = s.settings;
+  const totalOf = (pit: Pit): number => (pit.id === o.pit.id ? o.total : pit.total);
+  const makes = (c: Card, need: number): boolean => cardValue(c.rank) === need || (c.rank === 'A' && aceHigh && need === 11);
+  const out = s.pits.some(
+    (pit) => pit.owner !== me.id && me.hand.some((c) => c.id !== o.card.id && makes(c, LIMITS.target - totalOf(pit))),
+  );
+  const own = s.pits.find((p) => p.owner === me.id);
+  return out ? 1 + finishers(own ? totalOf(own) : 0, aceHigh) : 0;
+}
+
 function score(s: GameState, me: Player, o: Option, level: Level): number {
   const mine = o.pit.owner === me.id;
   if (o.total > LIMITS.target) return -80;
@@ -94,9 +118,10 @@ function score(s: GameState, me: Player, o: Option, level: Level): number {
   const easy = finishers(o.total, s.settings.aceHigh) - (level.change ? finishers(o.pit.total, s.settings.aceHigh) : 0);
   const low = (id: string | null): number => 1 - livesOf(s, id) / Math.max(1, s.settings.lives);
   const w = level.weights;
-  if (mine) return -w.own * easy;
-  if (o.pit.owner === null) return -w.shared * easy;
-  return w.rival * easy * (1 + level.press * low(o.pit.owner));
+  const extra = (level.escape && level.escape * escape(s, me, o)) + (level.keep * cardValue(o.card.rank, o.ace)) / 10;
+  if (mine) return extra - w.own * easy;
+  if (o.pit.owner === null) return extra - w.shared * easy;
+  return extra + w.rival * easy * (1 + level.press * low(o.pit.owner));
 }
 
 const playOf = (o: Option): Intent => ({ t: 'play', card: o.card.id, pit: o.pit.id, ace: o.ace });
@@ -120,7 +145,7 @@ export function ruleMove(s: GameState, pid: string, rng: Rng, at: RuleLevel): In
   if (!me || me.out) return null;
   if (s.phase === 'react') {
     const r = s.react;
-    if (!r || r.victim !== pid || r.yielded) return null;
+    if (!r || r.victim !== pid) return null;
     const pass = options(s, me).filter((o) => o.total === LIMITS.target && o.pit.id !== r.pit && o.pit.owner !== pid);
     if (!pass.length || rng(1000) >= level.pass * 1000) return { t: 'yield' };
     // Passed on to the weakest player it can reach, or anyone, as the level aims.
@@ -147,7 +172,7 @@ export function ruleMove(s: GameState, pid: string, rng: Rng, at: RuleLevel): In
 
 /** Who the table is waiting on, or null between rounds. */
 export function toAct(s: GameState): string | null {
-  if (s.phase === 'react') return s.react && !s.react.yielded ? s.react.victim : null;
+  if (s.phase === 'react') return s.react?.victim ?? null;
   if (s.phase === 'choose') return s.chooser;
   return s.phase === 'play' ? (s.players[s.turn]?.id ?? null) : null;
 }

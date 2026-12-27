@@ -5,7 +5,8 @@ Read this index; do not read the code under it.
     palette(theme)        -> {key: hex}   the colours for "light" or "dark", by kernel key
     digest()              -> str          sha256 of the raw declarations this kernel reads
     TOKENS                                kernel key -> CSS token name (the only colour source)
-    css_path()            -> str          the token file: $PLATE_TOKENS, or the site's paper.css
+    css_path()            -> str          the token file: $PLATE_TOKENS, or the site's paper.css when these files
+                                          sit in the site; in the vault the variable must be set
 
 Gotchas: only declarations of the form `--name: light-dark(#light, #dark);` in the file's first
 :root block are read; a token written any other way is an error, never a guess. The digest is

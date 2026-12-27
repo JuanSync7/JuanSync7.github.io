@@ -213,10 +213,6 @@
   color: var(--pp-on-signal);
 }
 
-.pits-banner-turn[data-state='braced'] {
-  border-color: var(--pp-signal);
-}
-
 .pits-banner-turn[data-state='alarm'] {
   animation: pits-flash var(--pp-game-alarm-beat) steps(2, jump-none) infinite;
 }
@@ -277,7 +273,7 @@
 .pits-custom {
   display: inline-flex;
   align-items: center;
-  gap: var(--hf-space-1);
+  gap: var(--hf-space-2);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
 }
@@ -292,6 +288,10 @@
   color: var(--pp-ink-strong);
   font: inherit;
   text-align: right;
+}
+
+.pits-custom input::placeholder {
+  color: var(--pp-ink-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

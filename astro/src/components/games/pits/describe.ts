@@ -39,7 +39,7 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
     case 'out':
       return `${target} ${e.target === you ? 'are' : 'is'} out of lives. ${e.target === you ? 'Your' : 'Their'} reactor is wasted.`;
     case 'shuffle':
-      return `Reshuffle: every cleared card went back in with the rest of the pile, ${e.total} to draw.`;
+      return `${e.voted ? 'Everyone agreed to a reshuffle' : 'Reshuffle'}: every cleared card went back in with the rest of the pile, ${e.total} to draw.`;
     case 'reset':
       return 'Nobody held a card: every core was emptied into the deck and the hands were dealt again.';
     case 'chain':
@@ -48,5 +48,11 @@ export function describe(e: LogEntry, seats: readonly SeatView[], you: string): 
       return `${target} ran out of time. The table played for ${e.target === you ? 'you' : 'them'}.`;
     case 'left':
       return `${target} left the table.`;
+    case 'agreed':
+      return 'The new rules are agreed. They start with the next full turn of the table.';
+    case 'rules':
+      return 'The new rules are in force.';
+    case 'refused':
+      return `${by} disagreed. The vote is over.`;
   }
 }

@@ -4,8 +4,8 @@ import { LIMITS, type GameState, type Outcome, type Pit, type Player, type Rng }
 
 /** A meltdown in flight. A pit has reached exactly 21 and is aimed at a player, who has a short
  *  time to pass it on: a card that takes another pit to exactly 21 moves the blast to that pit's
- *  owner, who gets the same chance. Whoever does not pass it on takes it. The table cannot tell a
- *  player who could not from one who chose not to: it lands when the clock runs out either way. */
+ *  owner, who gets the same chance. Whoever does not pass it on takes it: at once if they say so,
+ *  or when the clock runs out. */
 
 const REFUSED = 'Only a card that takes another core to exactly 21 passes it on.';
 
@@ -14,7 +14,8 @@ export function strike(s: GameState, by: Player, pit: Pit, victim: Player, rng: 
   s.chain += 1;
   note(s, { kind: 'twentyone', by: by.id, pit: pit.id, target: victim.id });
   if (s.chain > 1) note(s, { kind: 'chain', total: s.chain });
-  s.react = { victim: victim.id, by: by.id, pit: pit.id, yielded: false };
+  s.react = { victim: victim.id, by: by.id, pit: pit.id };
+  if (victim !== by) victim.stats.aimed += 1;
   s.phase = 'react';
   if (victim === by) land(s, rng);
 }
@@ -39,18 +40,16 @@ export function land(s: GameState, rng: Rng): Outcome {
   return { ok: true };
 }
 
-/** The player in the blast decides to take it. Nothing shows until the clock runs out. */
-export function yieldTo(s: GameState, pid: string): Outcome {
+/** The player in the blast decides to take it: it lands now. */
+export function yieldTo(s: GameState, pid: string, rng: Rng): Outcome {
   if (s.phase !== 'react' || s.react?.victim !== pid) return { ok: false, error: 'Nothing is aimed at you.' };
-  s.react.yielded = true;
-  return { ok: true };
+  return land(s, rng);
 }
 
 /** Pass the blast on: play a card that takes another pit to exactly 21. */
 export function deflect(s: GameState, pid: string, cardId: string, pitId: string, aceAs: 1 | 11, rng: Rng): Outcome {
   const r = s.react;
   if (!r || r.victim !== pid) return { ok: false, error: 'It is not yours to pass on.' };
-  if (r.yielded) return { ok: false, error: 'You already chose to take it.' };
   const p = s.players.find((x) => x.id === pid);
   const at = p?.hand.findIndex((c) => c.id === cardId) ?? -1;
   const card = p?.hand[at];
@@ -66,6 +65,7 @@ export function deflect(s: GameState, pid: string, cardId: string, pitId: string
   if (spent) clearPit(s, spent);
   s.react = null;
   refill(s, p, rng);
+  p.stats.passed += 1;
   if (pit.owner === null) {
     s.phase = 'choose';
     s.chooser = pid;

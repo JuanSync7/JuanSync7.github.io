@@ -33,7 +33,7 @@ export function useHints(table: TableView, you: string, on: boolean): [string | 
   const mem = useRef<HintMemory>(freshMemory());
   const hand = useRef<Set<string>>(new Set(table.hand.map((c) => c.id)));
   const myTurn = table.phase === 'play' && table.turn === you;
-  const fire = table.phase === 'react' && table.react?.victim === you && !table.react.yielded;
+  const fire = table.phase === 'react' && table.react?.victim === you;
 
   const offer = (m: Parameters<typeof pickHint>[0]) => {
     const got = pickHint(m, mem.current, Math.random());
