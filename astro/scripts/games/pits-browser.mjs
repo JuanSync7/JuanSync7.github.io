@@ -115,7 +115,8 @@ while (moves < 400 && Date.now() - started < 240000) {
       const all = p.locator('.pits-pit');
       const target = all.nth((moves * 7) % (await all.count()));
       await target.scrollIntoViewIfNeeded();
-      const from = await pick.boundingBox();
+      // The turn can end between the count above and this line: then look at the table again.
+      const from = await pick.boundingBox({ timeout: 2000 }).catch(() => null);
       const to = await target.boundingBox();
       if (!from || !to) continue;
       await p.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
@@ -129,7 +130,7 @@ while (moves < 400 && Date.now() - started < 240000) {
       await p.mouse.up();
       drags += 1;
     } else {
-      await pick.click();
+      if (!(await pick.click({ timeout: 2000 }).then(() => true, () => false))) continue;
       if (moves === 4) await shot(p, '4-card-picked');
       const pits = p.locator('.pits-pit:not([disabled])');
       await pits.first().waitFor({ timeout: 3000 }).catch(() => {});

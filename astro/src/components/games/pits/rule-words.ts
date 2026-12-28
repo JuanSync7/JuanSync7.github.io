@@ -6,6 +6,7 @@ const onOff = (on: boolean): string => (on ? 'on' : 'off');
 
 /** Each house rule in a few words: its name, and what a value of it is called. */
 const WORDS: { [K in keyof Settings]: { name: string; say: (v: Settings[K]) => string } } = {
+  teams: { name: 'Teams', say: (v) => (v ? String(v) : 'none') },
   maxPlayers: { name: 'Players', say: String },
   lives: { name: 'Lives', say: String },
   decks: { name: 'Decks', say: String },
@@ -13,6 +14,7 @@ const WORDS: { [K in keyof Settings]: { name: string; say: (v: Settings[K]) => s
   shoe: { name: 'Reshuffle', say: (v) => (v === 'cut' ? 'at a cut card' : 'when the deck runs out') },
   cutAt: { name: 'Cut card', say: (v) => (v ? `${v} left` : 'random') },
   aceHigh: { name: 'Aces', say: (v) => (v ? '1 or 11' : '1 only') },
+  powers: { name: 'Power cards', say: onOff },
   end: { name: 'Round ends', say: (v) => (v === 'first-out' ? 'first player out' : 'last one standing') },
   botLevel: { name: 'Bots', say: String },
   chainCost: { name: 'Chain reaction', say: (v) => (v === 'one' ? 'one life' : 'a life per meltdown') },

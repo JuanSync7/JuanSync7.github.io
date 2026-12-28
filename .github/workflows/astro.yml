@@ -39,6 +39,8 @@ jobs:
         env:
           # Meltdown's room server (rooms/README.md). Empty when not set: rooms then run browser to browser.
           PUBLIC_MELTDOWN_ROOMS: ${{ vars.PUBLIC_MELTDOWN_ROOMS }}
+          # Officemania's room server. Empty when not set: the page then offers the practice office only.
+          PUBLIC_OFFICEMANIA_ROOMS: ${{ vars.PUBLIC_OFFICEMANIA_ROOMS }}
       - name: Public vault page and static data boundary
         run: npm run vault:page && npm run presentation:page && npm run library:pages && npm run radar:pages
       - name: Upload artifact

@@ -8,6 +8,8 @@ import { useSoundtrack } from './useSoundtrack';
 import './pits.css';
 import './pits-table.css';
 import './pits-fx.css';
+import './pits-teams.css';
+import './pits-powers.css';
 
 /** Meltdown, start to finish: the door, the waiting room, then the table. */
 export default function PitsGame() {

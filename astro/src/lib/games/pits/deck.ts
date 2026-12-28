@@ -84,7 +84,7 @@ export function auditShoe(s: GameState): string[] {
   }
   for (const id of seen.keys()) problems.push(`${id} does not belong to this shoe`);
   for (const p of s.pits) {
-    const sum = p.cards.reduce((a, c) => a + c.value, 0);
+    const sum = p.cards.reduce((a, c) => a + c.value, p.shift ?? 0);
     if (sum !== p.total) problems.push(`pit ${p.id} says ${p.total} but holds ${sum}`);
     const waiting = p.total === LIMITS.target && ((s.phase === 'choose' && p.owner === null) || (s.phase === 'react' && s.react?.pit === p.id));
     if (p.total >= LIMITS.target && !waiting) problems.push(`pit ${p.id} was left at ${p.total}`);

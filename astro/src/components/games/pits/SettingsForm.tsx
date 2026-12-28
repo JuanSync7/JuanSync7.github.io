@@ -1,6 +1,7 @@
 import { minDecks } from '../../../lib/games/pits/deck';
 import TimerSetting from './TimerSetting';
 import { LIMITS, type BotLevel, type ChainCost, type EndMode, type Settings, type ShoeMode } from '../../../lib/games/pits/types';
+import SeatRules from './SeatRules';
 import Stepper from './SettingStepper';
 import Pick from './SettingPick';
 import InkBevel from './InkBevel';
@@ -8,28 +9,24 @@ import InkBevel from './InkBevel';
 interface Props {
   settings: Settings;
   seated: number;
+  /** A round is on, so what was dealt with it (the teams) cannot change. */
+  midRound?: boolean;
   /** Absent for a guest, who reads the settings but cannot change them. */
   onChange?: (next: Settings) => void;
 }
 
 const CARDS = { short: ' left', long: 'cards left to draw', zero: 'Random' } as const;
 
-/** The host's rules for the room: seats, lives, decks, shared reactors, how the shoe reshuffles and
- *  where its cut card sits, aces, the ending, how well the bots play, what a chain reaction costs,
+/** The host's rules for the room: teams, seats, lives, decks, shared reactors, how the shoe reshuffles and
+ *  where its cut card sits, aces, power cards, the ending, how well the bots play, what a chain reaction costs,
  *  whether the table shows each card played, whether players may vote for a reshuffle, and the two clocks. Every setting has an "i". */
-export default function SettingsForm({ settings, seated, onChange }: Props) {
+export default function SettingsForm({ settings, seated, midRound = false, onChange }: Props) {
   const set = onChange ? (patch: Partial<Settings>) => onChange({ ...settings, ...patch }) : undefined;
   const floor = minDecks(settings.maxPlayers);
   return (
     <div className="pits-settings" data-ink-scene>
       <InkBevel />
-      <Stepper
-        label="Players"
-        info="players"
-        value={settings.maxPlayers}
-        range={[Math.max(LIMITS.players[0], seated), LIMITS.players[1]]}
-        onChange={set && ((v) => set({ maxPlayers: v }))}
-      />
+      <SeatRules settings={settings} seated={seated} midRound={midRound} onChange={set} />
       <Stepper label="Lives"
         info="lives" value={settings.lives} range={LIMITS.lives} onChange={set && ((v) => set({ lives: v }))} />
       <Stepper
@@ -39,13 +36,13 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         range={[floor, LIMITS.decks[1]]}
         onChange={set && ((v) => set({ decks: v }))}
       />
-      <Stepper
+      {!settings.teams && <Stepper
         label="Shared reactors"
         info="shared"
         value={settings.shared}
         range={LIMITS.shared}
         onChange={set && ((v) => set({ shared: v }))}
-      />
+      />}
       <Pick<ShoeMode>
         label="Reshuffle"
         info="shoe"
@@ -77,7 +74,17 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         ]}
         onChange={set && ((v) => set({ aceHigh: v === 'high' }))}
       />
-      <Pick<EndMode>
+      <Pick
+        label="Power cards"
+        info="powers"
+        value={settings.powers ? 'on' : 'off'}
+        options={[
+          { value: 'off', label: 'Off' },
+          { value: 'on', label: 'One each' },
+        ]}
+        onChange={set && ((v) => set({ powers: v === 'on' }))}
+      />
+      {!settings.teams && <Pick<EndMode>
         label="Round ends"
         info="end"
         value={settings.end}
@@ -86,7 +93,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
           { value: 'last-standing', label: 'Last one standing' },
         ]}
         onChange={set && ((v) => set({ end: v }))}
-      />
+      />}
       <Pick<BotLevel>
         label="Bots"
         info="bots"
@@ -99,7 +106,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         ]}
         onChange={set && ((v) => set({ botLevel: v }))}
       />
-      <Pick<ChainCost>
+      {!settings.teams && <Pick<ChainCost>
         label="Chain reaction"
         info="chain"
         value={settings.chainCost}
@@ -108,7 +115,7 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
           { value: 'each', label: 'A life per meltdown' },
         ]}
         onChange={set && ((v) => set({ chainCost: v }))}
-      />
+      />}
       <Pick
         label="Play-by-play"
         info="playByPlay"
@@ -146,6 +153,9 @@ export default function SettingsForm({ settings, seated, onChange }: Props) {
         onChange={set && ((v) => set({ reactSeconds: v }))}
       />
       <p className="pits-note">
+        {settings.teams
+          ? 'In a team battle there is one shared reactor for each team, a chain reaction costs a life for every meltdown in it, and the round goes on until one team is left. '
+          : ''}
         {settings.decks * 52} cards in the shoe. {floor > 1 ? 'Seven or more players need two decks. ' : ''}
         {settings.shoe !== 'cut'
           ? 'Cleared cards only come back when the draw pile is empty.'

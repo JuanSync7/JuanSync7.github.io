@@ -441,8 +441,15 @@
   .pits-board {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--pp-game-side-w);
-    align-items: center;
+    align-items: start;
     gap: var(--hf-space-8);
+  }
+
+  /* The panel can be taller than the window (a power card, teammates' cards): the plant stays in view
+     beside whatever part of it is being used. */
+  .pits-board > .pits-stage {
+    position: sticky;
+    top: calc(var(--pp-nav-h) + var(--hf-space-4));
   }
 
   .pits-side .pits-hand {
