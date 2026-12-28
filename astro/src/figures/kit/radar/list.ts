@@ -33,3 +33,4 @@ export { default as r2026_12_23_makegood } from './2026-12-23-makegood';
 export { default as r2026_12_24_redhand } from './2026-12-24-redhand';
 export { default as r2026_12_25_verilog2lean } from './2026-12-25-verilog2lean';
 export { default as r2026_12_26_hoelder_budget_kernels } from './2026-12-26-hoelder-budget-kernels';
+export { default as r2026_12_27_goodfence } from './2026-12-27-goodfence';
