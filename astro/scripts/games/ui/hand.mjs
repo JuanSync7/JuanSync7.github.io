@@ -81,7 +81,8 @@ export function hand({ phone, tick }) {
           // The card's button says which file goes to which address.
           const file = (await card.locator(om('write-mail')).first().getAttribute('data-file')) ?? '';
           const to = (await card.locator(om('write-mail')).first().getAttribute('data-to')) ?? '';
-          await tab('mail');
+          // The card's own press opens a new mail; the colleague and the file are still chosen here by hand.
+          await press('write-mail');
           await phone.locator(om('mail-to')).selectOption(to);
           await phone.locator(om('mail-file')).selectOption(file);
           await phone.locator(om('mail-send')).click();
@@ -131,7 +132,8 @@ export function hand({ phone, tick }) {
         if (await has('start-group')) {
           const name = (await card.locator(om('start-group')).first().getAttribute('data-group')) ?? '';
           const members = JSON.parse((await card.locator(om('start-group')).first().getAttribute('data-members')) ?? '[]');
-          await tab('chat');
+          // The card's own press opens a new group; its name and colleagues are still set here by hand.
+          await press('start-group');
           await phone.locator(om('group-name')).fill(name);
           for (const address of members) await phone.locator(om('group-member', attr('data-address', address))).locator('input').check();
           await phone.locator(om('group-create')).click();

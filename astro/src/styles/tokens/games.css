@@ -134,4 +134,35 @@
   /* A game's page (GameLayout): the head and the board apart, and the head's own lines. */
   --pp-game-page-gap: var(--hf-space-12);
   --pp-game-head-gap: var(--hf-space-3);
+
+  /* Officemania's screens: open paper under single rule lines. Between the sections of a screen, from a
+     section's rule line to its first line, between the lines of a section or a card, a list row's own
+     room, and a label to the thing it names. */
+  --pp-om-screen-gap: var(--hf-space-10);
+  --pp-om-section-pad: var(--hf-space-6);
+  --pp-om-stack: var(--hf-space-4);
+  --pp-om-row-pad: var(--hf-space-3);
+  --pp-om-tight: var(--hf-space-2);
+  /* Keys in a row, fields in the settings, and the lanes of the biscuit jar (five to a narrow phone). */
+  --pp-om-key-gap: var(--hf-space-4);
+  --pp-om-field-gap: var(--hf-space-6);
+  --pp-om-lane-gap: var(--hf-space-2);
+  /* The phone: its parts apart, a task card's room under its rule line, how far a card that waits on
+     its owner stands in from the margin line, and the phone's own column beside the office screen. */
+  --pp-om-phone-gap: var(--hf-space-6);
+  --pp-om-card-pad: var(--hf-space-6);
+  --pp-om-card-inset: var(--hf-space-4);
+  --pp-om-side-gap: var(--hf-space-12);
+  /* The narrowest a way in, a column of a list, a setting's field and a place side by side get. */
+  --pp-om-way-min: 256px;
+  --pp-om-col-min: 224px;
+  --pp-om-field-min: 144px;
+  --pp-om-place-min: 96px;
+  --pp-om-junction-w: 224px;
+  /* The CEO meter's track on a phone and on the office screen, and the tick box. */
+  --pp-om-meter-h: var(--hf-space-2);
+  --pp-om-meter-big: var(--hf-space-6);
+  --pp-om-tick: var(--hf-space-5);
+  /* The office news at its tallest, before it scrolls. */
+  --pp-om-news-h: 224px;
 }

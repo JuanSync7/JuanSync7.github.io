@@ -16,6 +16,12 @@ export const TAG = {
 /** The two sides of a practice office, where the page is too narrow to show both. */
 export const SIDE = { group: 'Which screen to show', office: 'Office screen', phone: HEARD.phone, seat: (n: number): string => `Phone ${n}` } as const;
 
+/** A practice office holds both screens of the game in one page: a short label over each says whose it is. */
+export const REGION = { office: 'Office screen: what everyone sees', phone: `${HEARD.phone}: what only you see`, phones: 'The phones: what only each colleague sees' } as const;
+
+/** The press that shows the office news from before the newest. */
+export const earlierNews = (n: number): string => `Earlier news (${n})`;
+
 /** Why the page offers practice only, when the site has no server for offices. */
 export const NOT_OPEN = {
   lead: 'Offices for phones are not open yet.',

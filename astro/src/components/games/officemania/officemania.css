@@ -1,11 +1,13 @@
 /* Officemania on the site: the door, the office screen and what both it and the phone share.
-   Hairline panels on the page ground, mono labels, and the one signal for what is live: the thing
-   to press next, a warning, a meter that is ahead. The phone and its jobs are in officemania-phone.css. */
+   Open paper: a section is the page's ground under one rule line, never a box. Mono labels, five
+   sizes of type, and the one signal for what is live: the thing to press next, a warning, a meter
+   that is ahead. Only what is pressed or typed into has an outline. Sizes are the --pp-om-* tokens
+   (styles/tokens/games.css); the phone and its tasks are in officemania-phone.css. */
 .om-game {
   container: om-game / inline-size;
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-6);
+  gap: var(--pp-om-screen-gap);
   color: var(--pp-ink);
   font-size: var(--pp-fs-body);
   line-height: var(--pp-lh-body);
@@ -39,16 +41,16 @@
 /* The door: each way in under its own rule line. */
 .om-start {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--hf-space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pp-om-way-min)), 1fr));
+  gap: var(--pp-om-screen-gap) var(--pp-om-side-gap);
 }
 
 .om-way {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--hf-space-3);
-  padding-top: var(--hf-space-4);
+  gap: var(--pp-om-stack);
+  padding-top: var(--pp-om-section-pad);
   border-top: 1px solid var(--pp-rule);
 }
 
@@ -88,48 +90,42 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--hf-space-4);
-  padding-top: var(--hf-space-4);
+  gap: var(--pp-om-stack);
+  padding-top: var(--pp-om-section-pad);
   border-top: 1px solid var(--pp-rule);
 }
 
+/* A section of a screen: the paper under one rule line. */
 .om-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-3);
-  padding: var(--hf-space-5);
-  border: 1px solid var(--pp-rule);
-  border-radius: var(--pp-radius-lg);
+  gap: var(--pp-om-stack);
+  padding-top: var(--pp-om-section-pad);
+  border-top: 1px solid var(--pp-rule);
 }
 
-/* A warning, or something the office refused: the signal round it. */
+/* A warning, or something the office refused: the signal down its side, as the notepad's margin line. */
 .om-note {
-  padding: var(--hf-space-2) var(--hf-space-3);
-  border: 1px solid var(--pp-signal);
-  border-radius: var(--pp-radius-md);
+  padding-left: var(--pp-om-row-pad);
+  border-left: var(--nt-quote-rule-w) solid var(--pp-signal);
   color: var(--pp-ink-strong);
 }
 
-/* Something this screen knows and must say, or good news: a slip of paper in the typewriter's hand. */
+/* Something this screen knows and must say, or good news: the typewriter's hand, marked in ink. */
 .om-memo {
-  padding: var(--hf-space-2) var(--hf-space-3);
-  border: 1px solid var(--pp-outline);
-  border-radius: var(--pp-radius-md);
-  background: var(--pp-art-paper);
+  padding-left: var(--pp-om-row-pad);
+  border-left: var(--nt-quote-rule-w) solid var(--pp-face-line);
   color: var(--pp-ink-strong);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-small);
 }
 
 .om-game .om-plain {
-  padding-left: var(--hf-space-3);
   list-style: none;
 }
 
-/* Advice is not a warning: quiet ink, marked down its side. */
+/* Advice is not a warning: quiet ink and nothing else. */
 .om-advice {
-  padding-left: var(--hf-space-3);
-  border-left: var(--pp-game-ring) solid var(--pp-outline);
   color: var(--pp-ink-muted);
   font-size: var(--pp-fs-small);
 }
@@ -139,25 +135,21 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--hf-space-2) var(--hf-space-3);
+  gap: var(--pp-om-tight) var(--pp-om-key-gap);
 }
 
 .om-picks,
 .om-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--hf-space-2);
-}
-
-.om-actions {
-  gap: var(--hf-space-4);
+  gap: var(--pp-om-key-gap);
 }
 
 /* A small key: everything pressed that is not the one thing to do next. */
 .om-key {
   min-width: var(--nt-hit);
   min-height: var(--nt-hit);
-  padding: 0 var(--hf-space-3);
+  padding: 0 var(--pp-om-stack);
   border: 1px solid var(--pp-outline);
   border-radius: var(--pp-radius-md);
   background: transparent;
@@ -210,7 +202,7 @@
   flex: 1;
   min-width: 0;
   min-height: var(--nt-hit);
-  padding: 0 var(--hf-space-3);
+  padding: 0 var(--pp-om-row-pad);
   border: 1px solid var(--pp-face-line);
   border-radius: var(--pp-radius-md);
   background: var(--pp-ground);
@@ -239,7 +231,7 @@
 .om-field {
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-1);
+  gap: var(--pp-om-tight);
 }
 
 .om-field > span,
@@ -250,31 +242,32 @@
 }
 
 .om-checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--hf-space-5);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--pp-om-col-min)), 1fr));
+  gap: 0 var(--pp-om-field-gap);
 }
 
 .om-checks label {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--hf-space-2);
+  gap: var(--pp-om-row-pad);
   min-height: var(--nt-hit);
   cursor: pointer;
 }
 
 .om-checks input {
-  width: 1.2em;
-  height: 1.2em;
+  flex: none;
+  width: var(--pp-om-tick);
+  height: var(--pp-om-tick);
   margin: 0;
   accent-color: var(--pp-signal);
 }
 
-/* Tabs: mono words on a rule line, the one on show underlined in the signal. */
+/* Tabs: mono words in a row, the one on show underlined in the signal. No rule line under the row:
+   what follows it brings its own. */
 .om-tabs {
   display: flex;
   flex-wrap: wrap;
-  border-bottom: 1px solid var(--pp-rule);
 }
 
 .om-tabs button {
@@ -296,25 +289,29 @@
   color: var(--pp-ink-strong);
 }
 
+.om-tabs-small {
+  gap: 0 var(--pp-om-key-gap);
+}
+
 .om-tabs-small button {
   flex: 0 1 auto;
-  padding: 0 var(--hf-space-3);
+  min-width: var(--nt-hit);
 }
 
 /* The CEO meter: a ruled track, filled in ink while the office is behind and in the signal once it is ahead. */
 .om-meter {
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-2);
+  gap: var(--pp-om-tight);
 }
 
 .om-meter-words {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--hf-space-4);
+  gap: 0 var(--pp-om-stack);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
-  color: var(--pp-ink);
+  color: var(--pp-ink-muted);
 }
 
 .om-meter-count {
@@ -324,10 +321,9 @@
 
 .om-bar {
   position: relative;
-  height: var(--hf-space-3);
+  height: var(--pp-om-meter-h);
   overflow: hidden;
   border: 1px solid var(--pp-face-line);
-  border-radius: var(--pp-radius-sm);
 }
 
 .om-fill {
@@ -347,20 +343,24 @@
   background: var(--pp-ink-strong);
 }
 
+.om-meter[data-big] {
+  gap: var(--pp-om-stack);
+}
+
 .om-meter[data-big] .om-meter-words {
   align-items: baseline;
   justify-content: space-between;
-  font-size: var(--pp-fs-label);
 }
 
 .om-meter[data-big] .om-meter-count {
   flex-basis: 100%;
+  order: -1;
   font-size: var(--pp-fs-h2);
   line-height: var(--pp-lh-h2);
 }
 
 .om-meter[data-big] .om-bar {
-  height: var(--hf-space-8);
+  height: var(--pp-om-meter-big);
 }
 
 /* The office screen. */
@@ -368,7 +368,7 @@
   container: om-office / inline-size;
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-5);
+  gap: var(--pp-om-screen-gap);
   min-width: 0;
 }
 
@@ -377,7 +377,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--hf-space-3);
+  gap: var(--pp-om-row-pad);
 }
 
 .om-office-head h2 {
@@ -408,20 +408,11 @@
   list-style: none;
 }
 
+/* Who is at which desk: short lines in columns, with room and no rules between them. */
 .om-desks {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 0 var(--hf-space-6);
-}
-
-.om-desks li,
-.om-topics li,
-.om-quarters > li,
-.om-credit li,
-.om-work li,
-.om-awards li {
-  padding-block: var(--hf-space-2);
-  border-bottom: 1px solid var(--pp-rule);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--pp-om-col-min)), 1fr));
+  gap: var(--pp-om-row-pad) var(--pp-om-field-gap);
 }
 
 .om-desks [data-away] {
@@ -429,31 +420,47 @@
 }
 
 .om-desk-no {
-  margin-right: var(--hf-space-2);
+  margin-right: var(--pp-om-tight);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
   color: var(--pp-ink-muted);
 }
 
-.om-settings {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-  gap: var(--hf-space-3);
+/* A list read across, a name and its figure: a rule line under each row. */
+.om-quarters > li,
+.om-credit li,
+.om-work li,
+.om-awards li {
+  padding-block: var(--pp-om-row-pad);
+  border-bottom: 1px solid var(--pp-rule);
 }
 
+.om-quarters > li:first-child,
+.om-credit li:first-child,
+.om-work li:first-child,
+.om-awards li:first-child {
+  padding-top: 0;
+}
+
+.om-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--pp-om-field-min)), 1fr));
+  gap: var(--pp-om-stack) var(--pp-om-field-gap);
+}
+
+/* A group of settings under its own name: room above it, and no line. */
 .om-set {
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-2);
+  gap: var(--pp-om-tight);
   min-width: 0;
   margin: 0;
-  padding: var(--hf-space-2) 0 0;
+  padding: var(--pp-om-tight) 0 0;
   border: 0;
-  border-top: 1px solid var(--pp-rule);
 }
 
 .om-set legend {
-  padding: 0 var(--hf-space-2) 0 0;
+  padding: 0;
 }
 
 .om-topics li,
@@ -462,20 +469,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--hf-space-3);
+  gap: var(--pp-om-row-pad);
 }
 
 .om-open {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--hf-space-3);
+  gap: var(--pp-om-stack);
 }
 
 .om-year {
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-5);
+  gap: var(--pp-om-screen-gap);
 }
 
 .om-verdict {
@@ -484,7 +491,7 @@
 }
 
 .om-game .om-by-kind {
-  padding: 0;
+  padding: var(--pp-om-tight) 0 0;
   columns: 2;
   list-style: none;
   color: var(--pp-ink-muted);
@@ -492,18 +499,21 @@
 }
 
 .om-ticker {
-  max-height: 14em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-om-row-pad);
+  max-height: var(--pp-om-news-h);
   overflow: auto;
-  font-family: var(--pp-mono);
   font-size: var(--pp-fs-small);
-}
-
-.om-ticker li {
-  padding-block: var(--hf-space-1);
+  color: var(--pp-ink-muted);
 }
 
 .om-ticker li:first-child {
   color: var(--pp-ink-strong);
+}
+
+.om-ending {
+  gap: var(--pp-om-section-pad);
 }
 
 .om-outcome {
@@ -517,7 +527,7 @@
 }
 
 .om-credit li > :first-child::before {
-  margin-right: var(--hf-space-2);
+  margin-right: var(--pp-om-tight);
   font-family: var(--pp-mono);
   font-size: var(--pp-fs-caption);
   color: var(--pp-ink-muted);
@@ -531,12 +541,18 @@
   color: var(--pp-ink-strong);
 }
 
+/* The press for the earlier news starts where the news does. */
+.om-news > .om-link {
+  align-self: flex-start;
+}
+
 /* A wide office screen sets the quarters beside the news, under the meter. */
 @container om-office (min-width: 760px) {
   .om-year {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
+    column-gap: var(--pp-om-side-gap);
   }
 
   .om-year-top {
@@ -550,8 +566,110 @@
 
 /* An office for phones is read from across a room, on a television: the code, the meter and the clock
    in the page's largest figures, and every line the room reads (the news, the desks, the quarters, where
-   to join) a size up. The host's own settings stay the size of a hand. */
-@container om-game (min-width: 960px) {
+   to join) a size up. The host's own settings stay the size of a hand. Its sizes are set with the wide
+   practice page's, at the foot of this file. */
+/* The practice office: both screens of the game on one page, each under a short label that says whose
+   it is, so what is done on the phone is seen to land on the office screen (the CEO meter, the news).
+   Side by side when there is room. On a narrow screen the phone has the page and the office screen
+   stands over it as a band, the CEO meter and the newest line of the news; the whole office screen is
+   one press away, on the row above. Company setup is the office screen's alone. A table of phones is
+   the same page with a phone for every desk. */
+.om-practice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-om-screen-gap);
+}
+
+.om-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-om-stack);
+  min-width: 0;
+}
+
+.om-region {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+/* The office screen stands beside the phone, so the phone does not say the CEO meter twice. */
+.om-practice .om-phone .om-meter {
+  display: none;
+}
+
+.om-seats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pp-om-way-min)), 1fr));
+  align-items: start;
+  gap: var(--pp-om-screen-gap) var(--pp-om-side-gap);
+  min-width: 0;
+}
+
+.om-seat {
+  min-width: 0;
+}
+
+.om-practice[data-side='office'] > [data-is='phones'],
+.om-seat:not([data-shown]) {
+  display: none;
+}
+
+@container om-game not (min-width: 900px) {
+  /* The band: of the office screen, only what the phone's owner looks up for. */
+  .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] :is(.om-past, .om-at-desks, .om-news > :not(.om-ticker), .om-ticker > :not(:first-child), .om-ending > :not(p)) {
+    display: none;
+  }
+
+  /* A year that ended with nobody to name leaves the band nothing the phone does not say itself. */
+  .om-practice[data-side='phone'] > [data-is='office']:has(.om-ending:not(:has(> p))) {
+    display: none;
+  }
+
+  /* The company's name is still read out, and still heads what follows it. */
+  .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] .om-office-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] :is(.om-office, .om-year) {
+    gap: var(--pp-om-stack);
+  }
+
+  .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] .om-news {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+@container om-game (min-width: 900px) {
+  .om-practice {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--pp-om-screen-gap) var(--pp-om-side-gap);
+  }
+
+  .om-practice[data-table] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .om-practice > .om-sides {
+    display: none;
+  }
+
+  .om-practice[data-side] > .om-side {
+    display: flex;
+  }
+
+  .om-practice .om-seat {
+    display: block;
+  }
+
   .om-screen .om-office-head h2 {
     font-size: var(--pp-fs-hero);
     line-height: var(--nt-lh-tight);
@@ -591,63 +709,6 @@
   }
 
   .om-screen .om-desks {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  }
-}
-
-/* The practice office: the office screen and your phone side by side when there is room; on a
-   narrow screen one at a time, chosen on the row above. A table of phones is the same page with a
-   phone for every desk: one at a time on a narrow screen, and in a row under the office screen
-   when there is room, so a task can be read from both of its ends at once. */
-.om-practice {
-  display: flex;
-  flex-direction: column;
-  gap: var(--hf-space-5);
-}
-
-.om-seats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  align-items: start;
-  gap: var(--hf-space-5);
-  min-width: 0;
-}
-
-.om-seat {
-  min-width: 0;
-}
-
-.om-practice[data-side='office'] > .om-seats,
-.om-practice[data-side='phone'] > .om-office,
-.om-seat:not([data-shown]) {
-  display: none;
-}
-
-@container om-game (min-width: 900px) {
-  .om-practice {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: start;
-    gap: var(--hf-space-8);
-  }
-
-  .om-practice[data-table] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .om-practice > .om-sides {
-    display: none;
-  }
-
-  .om-practice[data-side] > .om-office {
-    display: flex;
-  }
-
-  .om-practice[data-side] > .om-seats {
-    display: grid;
-  }
-
-  .om-practice .om-seat {
-    display: block;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--nt-card-min)), 1fr));
   }
 }
