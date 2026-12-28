@@ -1,5 +1,7 @@
 # JuanSync7.github.io — Project Rules
 
+@AGENTS.md
+
 These rules apply to all code in this repo. They are enforced where possible by the toolchain (`tsconfig`, ESLint) and otherwise by review. **Future LLM contributions must follow them.**
 
 ## Architecture

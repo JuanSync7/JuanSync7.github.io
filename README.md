@@ -23,6 +23,7 @@ The site is a static Astro + React + TypeScript build styled as a chip datasheet
 │   └── public/
 ├── .github/workflows/           # astro.yml deploys to Pages; checks.yml and the others run the browser and figure checks
 ├── docs/                        # Design and internals notes
+├── AGENTS.md                    # The way in for any coding agent: which playbook to open first
 ├── CLAUDE.md                    # Project rules enforced on contributions
 └── README.md
 ```
