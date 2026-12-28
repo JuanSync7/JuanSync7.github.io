@@ -1,3 +1,4 @@
+import { options, playOf, powered, worthSwapping, type Option } from './bot-options';
 import { cardValue } from './deck';
 import type { Intent } from './protocol';
 import { LIMITS, type BotLevel, type Card, type GameState, type Pit, type Player, type Rng } from './types';
@@ -19,6 +20,8 @@ import { LIMITS, type BotLevel, type Card, type GameState, type Pit, type Player
  *       a rival's, up to a total a card it is still holding would finish. If a meltdown is then
  *       aimed at it, it has somewhere to send it. It builds sooner the easier its own core is
  *       to finish, and it plays its big cards first, because small ones finish cores.
+ *     - a power card is judged the same way, by where it leaves the core. A hard bot
+ *       swaps a poor one when it does not play it.
  *
  *  The levels differ only by the knobs in LEVELS, so a level is tuned by changing a number and
  *  running the tournament (`npm run games:bots:tune`). */
@@ -47,23 +50,19 @@ export interface Level {
   escape: number;
   /** How much it would rather play a big card than a small one: small cards finish cores. */
   keep: number;
+  /** How it plays power cards, at a table with them: how often it looks at the one it holds (0 to 1),
+   *  and whether it swaps a poor one it is not playing. */
+  powers: { look: number; swap: boolean };
 }
 
 /** The levels played by rule. The impossible bot thinks instead (think.ts). */
 export type RuleLevel = Exclude<BotLevel, 'impossible'>;
 
 export const LEVELS: Record<RuleLevel, Level> = {
-  easy: { noise: 70, pass: 0.5, aim: 'random', press: 0, change: false, weights: { own: 6, shared: 2, rival: 3 }, escape: 0, keep: 0 },
-  medium: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 }, escape: 0, keep: 0 },
-  hard: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 }, escape: 10, keep: 3 },
+  easy: { noise: 70, pass: 0.5, aim: 'random', press: 0, change: false, weights: { own: 6, shared: 2, rival: 3 }, escape: 0, keep: 0, powers: { look: 0.5, swap: false } },
+  medium: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 }, escape: 0, keep: 0, powers: { look: 1, swap: false } },
+  hard: { noise: 0, pass: 1, aim: 'weakest', press: 1, change: true, weights: { own: 6, shared: 2, rival: 3 }, escape: 10, keep: 3, powers: { look: 1, swap: true } },
 };
-
-interface Option {
-  card: Card;
-  pit: Pit;
-  ace: 1 | 11;
-  total: number;
-}
 
 /** How many of the thirteen ranks take a core from this total to exactly 21 in one card. */
 export function finishers(total: number, aceHigh: boolean): number {
@@ -71,16 +70,6 @@ export function finishers(total: number, aceHigh: boolean): number {
   if (need === 10) return 4;
   if (need === 1 || (need === 11 && aceHigh)) return 1;
   return need >= 2 && need <= 9 ? 1 : 0;
-}
-
-function options(s: GameState, me: Player): Option[] {
-  const out: Option[] = [];
-  for (const card of me.hand)
-    for (const pit of s.pits) {
-      const faces: (1 | 11)[] = card.rank === 'A' && s.settings.aceHigh ? [1, 11] : [1];
-      for (const ace of faces) out.push({ card, pit, ace, total: pit.total + cardValue(card.rank, ace) });
-    }
-  return out;
 }
 
 const livesOf = (s: GameState, id: string | null): number => s.players.find((p) => p.id === id)?.lives ?? 0;
@@ -124,14 +113,21 @@ function score(s: GameState, me: Player, o: Option, level: Level): number {
   return extra + w.rival * easy * (1 + level.press * low(o.pit.owner));
 }
 
-const playOf = (o: Option): Intent => ({ t: 'play', card: o.card.id, pit: o.pit.id, ace: o.ace });
+/** What a power card adds to a play besides where it leaves the core: a life gained, or a turn the next
+ *  player misses, which is worth a little more the easier the bot's own core is to finish. */
+function extra(s: GameState, me: Player, o: Option): number {
+  if (o.power?.kind === 'life') return 80;
+  if (o.power?.kind !== 'skip') return 0;
+  const own = o.pit.owner === me.id ? o.total : (s.pits.find((p) => p.owner === me.id)?.total ?? 0);
+  return 2 * (1 + finishers(own, s.settings.aceHigh));
+}
 
 /** Every play open to this player on its turn, best first as a level judges them (no noise). */
 export function ranked(s: GameState, pid: string, at: RuleLevel): Intent[] {
   const me = s.players.find((p) => p.id === pid);
   if (!me) return [];
-  return options(s, me)
-    .map((o) => ({ o, v: score(s, me, o, LEVELS[at]) }))
+  return [...options(s, me), ...powered(s, me)]
+    .map((o) => ({ o, v: score(s, me, o, LEVELS[at]) + extra(s, me, o) }))
     .sort((a, b) => b.v - a.v)
     .map(({ o }) => playOf(o));
 }
@@ -161,12 +157,14 @@ export function ruleMove(s: GameState, pid: string, rng: Rng, at: RuleLevel): In
   if (s.phase !== 'play' || s.players[s.turn]?.id !== pid) return null;
   let best: Option[] = [];
   let top = -Infinity;
-  for (const o of options(s, me)) {
-    const v = score(s, me, o, level) + jitter(rng, level.noise);
+  const look = level.powers.look >= 1 || (Boolean(s.powers) && rng(1000) < level.powers.look * 1000);
+  for (const o of look ? [...options(s, me), ...powered(s, me)] : options(s, me)) {
+    const v = score(s, me, o, level) + extra(s, me, o) + jitter(rng, level.noise);
     if (v > top) [top, best] = [v, [o]];
     else if (v === top) best.push(o);
   }
   const pick = best[rng(best.length)];
+  if (pick && !pick.power && level.powers.swap && worthSwapping(s, me)) return { t: 'swap' };
   return pick ? playOf(pick) : null;
 }
 

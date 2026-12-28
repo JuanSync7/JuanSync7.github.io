@@ -22,7 +22,7 @@ export default function RulesAsk({ view, shared, onAsk, onClose }: Props) {
   return (
     <section className="pits-panel pits-lobby" aria-label="Change the rules">
       <span className="pits-kicker">// change the rules</span>
-      <SettingsForm settings={draft} seated={view.seats.length} onChange={(next) => setDraft(cleanSettings(next))} />
+      <SettingsForm settings={draft} seated={view.seats.length} midRound onChange={(next) => setDraft(cleanSettings(next))} />
       <p className="pits-note" role="status">
         {changes.length ? `${changes.join(' · ')}.` : 'Nothing changed yet.'}
         {' New rules start with the next full turn of the table. Fewer decks wait for the next deal.'}

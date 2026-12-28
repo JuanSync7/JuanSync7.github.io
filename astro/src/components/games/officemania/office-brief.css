@@ -1,0 +1,92 @@
+/* Under Officemania's board: what the game is in one drawing, what a table needs, and where it
+   stands. Hairlines on the page's ground, the drawing on the paper itself, the signal only on what is live. */
+.office-brief {
+  margin-top: var(--pp-game-page-gap);
+  padding-top: var(--pp-om-screen-gap);
+  border-top: 1px solid var(--nt-line);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--pp-om-screen-gap) var(--pp-om-side-gap);
+  align-items: start;
+}
+
+.office-brief-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-om-section-pad);
+}
+
+.office-brief-label {
+  margin-bottom: var(--pp-om-stack);
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-meta);
+  color: var(--nt-signal-text);
+}
+
+.office-brief-words ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-2);
+  margin: 0;
+  padding-left: var(--hf-space-4);
+  color: var(--nt-ink-soft);
+  line-height: var(--nt-lh-body);
+}
+
+.office-brief-words p:not(.office-brief-label) {
+  color: var(--nt-ink-soft);
+  line-height: var(--nt-lh-body);
+}
+
+/* Every job in a line, under the brief: two columns of hairline rows. */
+.office-jobs {
+  grid-column: 1 / -1;
+}
+
+.office-jobs dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--pp-om-side-gap);
+  margin: 0;
+}
+
+.office-jobs dl > div {
+  padding: var(--pp-om-stack) 0;
+  border-top: 1px solid var(--nt-line);
+}
+
+.office-jobs dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hf-space-2);
+  color: var(--nt-ink);
+}
+
+.office-jobs dt span {
+  font-family: var(--nt-mono);
+  font-size: var(--nt-fs-caption);
+  color: var(--nt-signal-text);
+}
+
+.office-jobs dd {
+  margin: var(--hf-space-1) 0 0;
+  color: var(--nt-ink-soft);
+  line-height: var(--nt-lh-body);
+}
+
+.office-brief-words strong {
+  color: var(--nt-ink);
+}
+
+@media (max-width: 760px) {
+  .office-brief,
+  .office-jobs dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The drawing stands on the paper itself, with no frame round it. */
+.office-brief-art .rule-step-art {
+  border: 0;
+}

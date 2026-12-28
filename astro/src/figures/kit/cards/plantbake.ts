@@ -4,6 +4,8 @@ import { shipScene } from '../hiddenship';
 import { CORE, DECK } from './plantparts';
 import { MAST_TOP } from './plantcore';
 import { plantHidden, type PlantPoints } from './plantscene';
+import { teamHidden } from './teamscene';
+import type { HiddenScene } from '../hiddenline';
 import { PIPE } from './plantsite';
 import { binPlates, hidden, see, seen } from './plantsee';
 import type { CoreSpot, PlantSheet, Pt, TreeSheet, Weight } from './plantsheet';
@@ -36,19 +38,26 @@ function plates(b: Baked): Float32Array {
   return out;
 }
 
-export function bakePlant(players: number, shared = 2): PlantSheet {
+export const bakePlant = (players: number, shared = 2): PlantSheet =>
+  bakeSite(`plant for ${players} and ${shared} shared`, (got) => plantHidden(players, shared, got));
+
+/** The plant for a team battle: `teams` lines of `size` reactors and a health silo. */
+export const bakeTeams = (teams: number, size: number): PlantSheet =>
+  bakeSite(`plant for ${teams} teams of ${size}`, (got) => teamHidden(teams, size, got));
+
+function bakeSite(name: string, scene: (got: (p: PlantPoints) => void) => HiddenScene): PlantSheet {
   // Built and checked as every hidden-line scene is (kit/hiddenship.ts): clashes, cables, the frame,
   // lines a plate would show through, sunk details. Its still lines come back with every stretch a
   // still plate hides already removed, cut finely enough for the widest screen.
   const got: { points?: PlantPoints } = {};
   const { baked, findings } = shipScene(
-    plantHidden(players, shared, (p) => {
+    scene((p) => {
       got.points = p;
     }),
   );
-  if (findings.length) throw new Error(`plant for ${players} and ${shared} shared:\n  ${findings.join('\n  ')}`);
+  if (findings.length) throw new Error(`${name}:\n  ${findings.join('\n  ')}`);
   const { points } = got;
-  if (!points) throw new Error(`plant for ${players} and ${shared} shared: the scene gave no points`);
+  if (!points) throw new Error(`${name}: the scene gave no points`);
   const bins = binPlates(plates(baked));
   // The trees move, so the still drawing's cull does not judge them: they, and any still line a
   // tree stands in front of, are cut against the plates as they stand.
@@ -148,6 +157,7 @@ export function bakePlant(players: number, shared = 2): PlantSheet {
       stack: put(waste.stack, waste.stack[1]),
     },
     shared: points.shared.map((core, i) => spot(core, points.seats.length + i)),
+    health: points.health.map((core, i) => spot(core, points.seats.length + points.shared.length + i)),
     store: put(points.store, DECK.top),
     control: put(points.control, 2),
     beacon: put(points.beacon, points.beacon[1]),

@@ -12,6 +12,7 @@
   --hf-space-5: 20px;
   --hf-space-6: 24px;
   --hf-space-8: 32px;
+  --hf-space-9: 36px;
   --hf-space-10: 40px;
   --hf-space-12: 48px;
   --hf-space-7: 28px;
@@ -35,6 +36,9 @@
   /* Viewer distance for 3D turns: a page turning on its hinge, a card flipping down. */
   --nt-perspective-page: 2400px;
   --nt-perspective-card: 1600px;
+
+  /* The rule down the left of a quote, a callout or a note. */
+  --nt-quote-rule-w: 2px;
 
   /* Radii */
   --hf-radius-xs: 2px;

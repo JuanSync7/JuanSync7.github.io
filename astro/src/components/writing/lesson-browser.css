@@ -11,7 +11,7 @@
 .lesson-selects button { cursor: pointer; color: var(--nt-signal-text); }
 .lesson-tag-picker { margin-top: var(--hf-space-6); }
 .lesson-browser summary { cursor: pointer; color: var(--nt-signal-text); }
-.lesson-browser :is(select, input, button, summary):focus-visible { outline: 2px solid var(--nt-signal); outline-offset: var(--hf-space-1); }
+.lesson-browser :is(select, input, button, summary):focus-visible { outline: var(--hf-focus-w) solid var(--nt-signal); outline-offset: var(--hf-space-1); }
 .lesson-tag-picker > p { margin-block: var(--hf-space-3); font-size: var(--nt-fs-small); }
 .lesson-tag-search { max-width: var(--nt-measure); margin-block: var(--hf-space-4); }
 .lesson-tag-types { display: flex; flex-direction: column; gap: var(--hf-space-5); }

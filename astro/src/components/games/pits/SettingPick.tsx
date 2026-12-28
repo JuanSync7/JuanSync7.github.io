@@ -5,7 +5,7 @@ import SettingInfo from './SettingInfo';
 interface Props<T extends string> {
   label: string;
   value: T;
-  options: readonly { value: T; label: string }[];
+  options: readonly { value: T; label: string; disabled?: boolean }[];
   /** The drawing behind the setting's "i". */
   info: SettingArt;
   onChange?: (v: T) => void;
@@ -24,7 +24,7 @@ export default function SettingPick<T extends string>({ label, value, options, i
           <InkKey
             key={o.value}
             aria-pressed={o.value === value}
-            disabled={!onChange}
+            disabled={!onChange || o.disabled}
             onClick={() => onChange?.(o.value)}
           >
             {o.label}

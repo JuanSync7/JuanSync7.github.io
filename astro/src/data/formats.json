@@ -1,6 +1,6 @@
 {
  "schema": "formats-public/1",
- "summary": "54 families: 40 built, 2 planned, 12 outside. 37 vault page types.",
+ "summary": "100 families: 86 built, 2 planned, 12 outside. 44 vault page types.",
  "areas": [
   {
    "id": "pages",
@@ -48,7 +48,7 @@
    "id": "page",
    "area": "pages",
    "what": "Front matter of a vault page, one type per kind of page (lesson, capture, slice, backlog-item, ...). Each type lists its required and optional fields per version.",
-   "version": "37 page types",
+   "version": "44 page types",
    "issuer": "vault",
    "status": "built",
    "defined_in": "_scripts/schemas/frontmatter.json",
@@ -1185,6 +1185,491 @@
        "required": "yes",
        "values": [],
        "notes": "of text — the folder's files the card lets the site show"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "creative-brief",
+   "area": "rules",
+   "what": "A creative brief: a short ask turned into every creative choice a drawing needs, handed to the playbook that draws the style.",
+   "version": "creative-brief/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "Playbooks/creative_agent/checks/check_brief.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# creative-brief/1",
+      "schema:       creative-brief/1",
+      "name:         id",
+      "ask:          text",
+      "source:       {…}",
+      "read_as:      [reading]",
+      "taste_loaded: bool",
+      "idea:         text",
+      "subject:      text",
+      "setting:      {…}",
+      "layout:       {…}",
+      "items:        [item]",
+      "accent:       {…}",
+      "motion:       {…}",
+      "mood:         text",
+      "detail:       text",
+      "avoid:        [text]",
+      "unexpected:   {…}",
+      "route:        {…}",
+      "taste:        [taste line]",
+      "roll:         {…}",
+      "references:   [text]",
+      "open:         [text]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "creative-brief/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "name",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "ask",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the owner's words, word for word"
+      },
+      {
+       "name": "source",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "kind (ask, keywords, article, image) and ref"
+      },
+      {
+       "name": "read_as",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of reading — each plain word read as a term"
+      },
+      {
+       "name": "taste_loaded",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": "true when the three taste notes were read, false when the project has none"
+      },
+      {
+       "name": "idea",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "one sentence saying what the picture shows"
+      },
+      {
+       "name": "subject",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "setting",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "place and why"
+      },
+      {
+       "name": "layout",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "id, description and camera"
+      },
+      {
+       "name": "items",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of item"
+      },
+      {
+       "name": "accent",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "on (an item's name), what and why: one accent"
+      },
+      {
+       "name": "motion",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "says, moves and loop, or none with the reason"
+      },
+      {
+       "name": "mood",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "detail",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "avoid",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text"
+      },
+      {
+       "name": "unexpected",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "choice and what it serves"
+      },
+      {
+       "name": "route",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "playbook, style, why and hand_over (the receiving playbook's own input fields)"
+      },
+      {
+       "name": "taste",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of taste line"
+      },
+      {
+       "name": "roll",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "seed, kept and overruled (each with its reason)"
+      },
+      {
+       "name": "references",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text"
+      },
+      {
+       "name": "open",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text — what is left for the owner to decide"
+      }
+     ]
+    },
+    {
+     "name": "reading",
+     "skeleton": [
+      "# creative-brief/1 · reading",
+      "said:     text",
+      "term:     text",
+      "playbook: id"
+     ],
+     "fields": [
+      {
+       "name": "said",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "term",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "playbook",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "item",
+     "skeleton": [
+      "# creative-brief/1 · item",
+      "name: text",
+      "is:   text",
+      "does: text",
+      "why:  text",
+      "from: reuse | create",
+      "ref?: text"
+     ],
+     "fields": [
+      {
+       "name": "name",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "is",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "does",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "why",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "from",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "reuse",
+        "create"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "ref",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "what a reused item reuses"
+      }
+     ]
+    },
+    {
+     "name": "taste line",
+     "skeleton": [
+      "# creative-brief/1 · taste line",
+      "from:    text",
+      "kind:    stated | inferred",
+      "applied: text"
+     ],
+     "fields": [
+      {
+       "name": "from",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "stated",
+        "inferred"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "applied",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "creative-roll",
+   "area": "rules",
+   "what": "What the creative agent's seeded generator answers: a keyword sample, a rolled setting, layout, item count and twist, reuse-or-create decisions, or a term lookup.",
+   "version": "creative-roll/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "Playbooks/creative_agent/kernel/roll.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# creative-roll/1",
+      "schema:    creative-roll/1",
+      "seed?:     text",
+      "reading?:  {…}",
+      "keywords?: {…}",
+      "short?:    {…}",
+      "setting?:  {…}",
+      "layout?:   {…}",
+      "density?:  {…}",
+      "twist?:    {…}",
+      "reuse?:    [reuse decision]",
+      "asked?:    text",
+      "found?:    [object]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "creative-roll/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "seed",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "the same seed gives the same answer"
+      },
+      {
+       "name": "reading",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": "words read, distinct words, and the pool kept"
+      },
+      {
+       "name": "keywords",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": "things, actions, qualities, places and wildcards"
+      },
+      {
+       "name": "short",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": "how many words each group is short of its count"
+      },
+      {
+       "name": "setting",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "layout",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "density",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "twist",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "reuse",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "of reuse decision"
+      },
+      {
+       "name": "asked",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "found",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "of object — the terms and routes a lookup found, best first"
+      }
+     ]
+    },
+    {
+     "name": "reuse decision",
+     "skeleton": [
+      "# creative-roll/1 · reuse decision",
+      "component: text",
+      "matches:   number",
+      "decision:  reuse | create",
+      "forced:    bool"
+     ],
+     "fields": [
+      {
+       "name": "component",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "matches",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "decision",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "reuse",
+        "create"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "forced",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": "true when nothing matched, so it had to be made new"
       }
      ]
     }
@@ -3697,6 +4182,1147 @@
    ]
   },
   {
+   "id": "radar-public",
+   "area": "knowledge",
+   "what": "What the site gets of the repo radar: the published days and the radar's memory lists, from the listed fields only.",
+   "version": "radar-public/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/repo_radar.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# radar-public/1",
+      "schema:    radar-public/1",
+      "days:      [day]",
+      "catalogue: [catalogue row]",
+      "seen:      [seen row]",
+      "featured:  [featured row]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "radar-public/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "days",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of day"
+      },
+      {
+       "name": "catalogue",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of catalogue row"
+      },
+      {
+       "name": "seen",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of seen row"
+      },
+      {
+       "name": "featured",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of featured row"
+      }
+     ]
+    },
+    {
+     "name": "day",
+     "skeleton": [
+      "# radar-public/1 · day",
+      "day:       date",
+      "focus:     text",
+      "main:      id",
+      "search?:   id",
+      "subs:      [id]",
+      "sources:   [source]",
+      "picks:     [pick]",
+      "followUps: [follow-up]"
+     ],
+     "fields": [
+      {
+       "name": "day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "focus",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "main",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": "the day's main piece"
+      },
+      {
+       "name": "search",
+       "type": "id",
+       "required": "no",
+       "values": [],
+       "notes": "the search report, null when it is not published"
+      },
+      {
+       "name": "subs",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of id"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of source"
+      },
+      {
+       "name": "picks",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of pick"
+      },
+      {
+       "name": "followUps",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of follow-up"
+      }
+     ]
+    },
+    {
+     "name": "source",
+     "skeleton": [
+      "# radar-public/1 · source",
+      "name:       text",
+      "reached:    bool",
+      "candidates: number",
+      "picks:      number"
+     ],
+     "fields": [
+      {
+       "name": "name",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "reached",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "candidates",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "picks",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "pick",
+     "skeleton": [
+      "# radar-public/1 · pick",
+      "repo:         text",
+      "url:          text",
+      "what:         text",
+      "language:     text",
+      "license:      text",
+      "stars:        number",
+      "lastActivity: date",
+      "area:         text",
+      "fit:          number",
+      "fitWhy:       text",
+      "verdict:      use | study | watch | skip",
+      "caution?:     text",
+      "featured:     bool"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "url",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "what",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "language",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "license",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "stars",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "lastActivity",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "area",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "a row of config repo_radar.areas"
+      },
+      {
+       "name": "fit",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": "0 to config repo_radar.max_fit"
+      },
+      {
+       "name": "fitWhy",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "use",
+        "study",
+        "watch",
+        "skip"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "caution",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "featured",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "follow-up",
+     "skeleton": [
+      "# radar-public/1 · follow-up",
+      "repo: text",
+      "note: text"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "note",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "catalogue row",
+     "skeleton": [
+      "# radar-public/1 · catalogue row",
+      "repo:      text",
+      "url:       text",
+      "what:      text",
+      "area:      text",
+      "verdict:   use | study",
+      "firstSeen: date"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "owner/name"
+      },
+      {
+       "name": "url",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "what",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "area",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "use",
+        "study"
+       ],
+       "notes": "config repo_radar.catalogue_verdicts"
+      },
+      {
+       "name": "firstSeen",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "seen row",
+     "skeleton": [
+      "# radar-public/1 · seen row",
+      "repo: text",
+      "day:  date"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": "the day it was first picked"
+      }
+     ]
+    },
+    {
+     "name": "featured row",
+     "skeleton": [
+      "# radar-public/1 · featured row",
+      "repo: text",
+      "day:  date",
+      "id:   id"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": "the day's main piece"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radar-seen",
+   "area": "knowledge",
+   "what": "The repo radar's memory over every day, published or not: what a run reads before it searches.",
+   "version": "radar-seen/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/repo_radar.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# radar-seen/1",
+      "schema:    radar-seen/1",
+      "catalogue: [catalogue row]",
+      "seen:      [seen row]",
+      "featured:  [featured row]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "radar-seen/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "catalogue",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of catalogue row"
+      },
+      {
+       "name": "seen",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of seen row"
+      },
+      {
+       "name": "featured",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of featured row"
+      }
+     ]
+    },
+    {
+     "name": "catalogue row",
+     "skeleton": [
+      "# radar-seen/1 · catalogue row",
+      "repo:      text",
+      "url:       text",
+      "what:      text",
+      "area:      text",
+      "verdict:   use | study",
+      "firstSeen: date"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "owner/name"
+      },
+      {
+       "name": "url",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "what",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "area",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "use",
+        "study"
+       ],
+       "notes": "config repo_radar.catalogue_verdicts"
+      },
+      {
+       "name": "firstSeen",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "seen row",
+     "skeleton": [
+      "# radar-seen/1 · seen row",
+      "repo: text",
+      "day:  date"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": "the day it was first picked"
+      }
+     ]
+    },
+    {
+     "name": "featured row",
+     "skeleton": [
+      "# radar-seen/1 · featured row",
+      "repo: text",
+      "day:  date",
+      "id:   id"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": "the day's main piece"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo-pool",
+   "area": "knowledge",
+   "what": "The answer to a repo pool query: counts over every match and the rows up to the cap.",
+   "version": "repo-pool/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "Playbooks/repo_pool/kernel/pool.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# repo-pool/1",
+      "schema:    repo-pool/1",
+      "as_of?:    date",
+      "total:     number",
+      "days:      number",
+      "first_day: date",
+      "last_day:  date",
+      "matched:   number",
+      "shown:     number",
+      "states:    {…}",
+      "reviewed:  number",
+      "rows:      [row]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "repo-pool/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "as_of",
+       "type": "date",
+       "required": "no",
+       "values": [],
+       "notes": "the day the question is asked, null when not given"
+      },
+      {
+       "name": "total",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "days",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "first_day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "last_day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "matched",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "shown",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "states",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "reviewed",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "rows",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of row"
+      }
+     ]
+    },
+    {
+     "name": "row",
+     "skeleton": [
+      "# repo-pool/1 · row",
+      "repo:           text",
+      "url:            text",
+      "what:           text",
+      "language:       text",
+      "license:        text",
+      "stars:          number",
+      "last_activity:  date",
+      "area:           text",
+      "categories:     [id]",
+      "tags:           [id]",
+      "verdict:        use | study | watch | skip",
+      "fit:            number",
+      "fit_why:        text",
+      "caution?:       text",
+      "first_seen:     date",
+      "last_seen:      date",
+      "seen_days_ago?: number",
+      "days:           [path]",
+      "featured_on:    [date]",
+      "follow_ups:     [object]",
+      "entry?:         id",
+      "record?:        path",
+      "state:          endorsed | tried | examined | saved | not-captured | archived",
+      "reviews:        number",
+      "latest_review?: {…}",
+      "review_on?:     date",
+      "links:          [object]",
+      "articles:       [object]"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "url",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "what",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "language",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "license",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "stars",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "last_activity",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "area",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "categories",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of id"
+      },
+      {
+       "name": "tags",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of id"
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "use",
+        "study",
+        "watch",
+        "skip"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "fit",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "fit_why",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "caution",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "first_seen",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "last_seen",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "seen_days_ago",
+       "type": "number",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "days",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path"
+      },
+      {
+       "name": "featured_on",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of date"
+      },
+      {
+       "name": "follow_ups",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      },
+      {
+       "name": "entry",
+       "type": "id",
+       "required": "no",
+       "values": [],
+       "notes": "the Library entry, null when not captured"
+      },
+      {
+       "name": "record",
+       "type": "path",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "state",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "endorsed",
+        "tried",
+        "examined",
+        "saved",
+        "not-captured",
+        "archived"
+       ],
+       "notes": "kernel/pool.json state_order"
+      },
+      {
+       "name": "reviews",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "latest_review",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "review_on",
+       "type": "date",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "links",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      },
+      {
+       "name": "articles",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo-pool-neighbours",
+   "area": "knowledge",
+   "what": "The repos whose Library entry links to a page one repo's entry links to.",
+   "version": "repo-pool-neighbours/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "Playbooks/repo_pool/kernel/pool.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# repo-pool-neighbours/1",
+      "schema:    repo-pool-neighbours/1",
+      "as_of?:    date",
+      "total:     number",
+      "days:      number",
+      "first_day: date",
+      "last_day:  date",
+      "of:        {…}",
+      "matched:   number",
+      "shown:     number",
+      "rows:      [row]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "repo-pool-neighbours/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "as_of",
+       "type": "date",
+       "required": "no",
+       "values": [],
+       "notes": "the day the question is asked, null when not given"
+      },
+      {
+       "name": "total",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "days",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "first_day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "last_day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "of",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "repo, entry, state and links of the repo asked about"
+      },
+      {
+       "name": "matched",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "shown",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "rows",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of row — a repo pool row plus shares, the pages both link to"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "repo-pool-day",
+   "area": "knowledge",
+   "what": "One repo radar run day as the pool reads it.",
+   "version": "repo-pool-day/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "Playbooks/repo_pool/kernel/pool.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# repo-pool-day/1",
+      "schema:     repo-pool-day/1",
+      "day:        date",
+      "focus:      text",
+      "note:       path",
+      "pieces:     [object]",
+      "sources:    [object]",
+      "picks:      [object]",
+      "follow_ups: [object]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "repo-pool-day/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "day",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "focus",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "note",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "pieces",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      },
+      {
+       "name": "picks",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      },
+      {
+       "name": "follow_ups",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "lesson-history-manifest",
    "area": "knowledge",
    "what": "The manifest of the lessons' history export.",
@@ -4518,6 +6144,1039 @@
    ]
   },
   {
+   "id": "release-manifest",
+   "area": "knowledge",
+   "what": "The items selected for release at exact versions, and the items held back with a reason.",
+   "version": "release-manifest/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# release-manifest/1",
+      "schema: release-manifest/1",
+      "items:  [items[]]",
+      "held:   [held[]]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "release-manifest/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "items",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of items[]"
+      },
+      {
+       "name": "held",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of held[]"
+      }
+     ]
+    },
+    {
+     "name": "items[]",
+     "skeleton": [
+      "# release-manifest/1 · items[]",
+      "id:      id",
+      "kind:    standard | playbook | rules",
+      "version: any"
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "standard",
+        "playbook",
+        "rules"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "version",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": "a positive integer for a standard; X.Y.Z semver text for a playbook or the rule package"
+      }
+     ]
+    },
+    {
+     "name": "held[]",
+     "skeleton": [
+      "# release-manifest/1 · held[]",
+      "id:     id",
+      "kind:   standard | playbook | rules",
+      "reason: text"
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "standard",
+        "playbook",
+        "rules"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "reason",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "non-empty reason for holding the item"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release-ledger",
+   "area": "knowledge",
+   "what": "What each release shipped: item versions, date, tags and the digest of the exported tree.",
+   "version": "release-ledger/2",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# release-ledger/2",
+      "schema:   release-ledger/2",
+      "releases: [releases[]]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "release-ledger/2"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "releases",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of releases[]"
+      }
+     ]
+    },
+    {
+     "name": "releases[]",
+     "skeleton": [
+      "# release-ledger/2 · releases[]",
+      "release: number",
+      "kit:     text",
+      "item:    id",
+      "kind:    standard | playbook | rules",
+      "version: any",
+      "date:    date",
+      "tag:     text",
+      "digest:  hash"
+     ],
+     "fields": [
+      {
+       "name": "release",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": "a whole number from 1; release numbers never go back"
+      },
+      {
+       "name": "kit",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "agent-kit's own version for this release, X.Y.Z; it rises with every release and is the same on every row of one release"
+      },
+      {
+       "name": "item",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "standard",
+        "playbook",
+        "rules"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "version",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": "a positive integer for a standard; X.Y.Z semver text for a playbook or the rule package"
+      },
+      {
+       "name": "date",
+       "type": "date",
+       "required": "yes",
+       "values": [],
+       "notes": "YYYY-MM-DD; dates never go back"
+      },
+      {
+       "name": "tag",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the item tag from config release.tags"
+      },
+      {
+       "name": "digest",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "the exported tree SHA-256, 64 lowercase hex characters"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release-versions",
+   "area": "knowledge",
+   "what": "Each version every released item has had, with the digest of the files it ships: check fails on a change that kept its version, and bump raises it.",
+   "version": "release-versions/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# release-versions/1",
+      "schema:   release-versions/1",
+      "versions: [versions[]]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "release-versions/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "versions",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of versions[]"
+      }
+     ]
+    },
+    {
+     "name": "versions[]",
+     "skeleton": [
+      "# release-versions/1 · versions[]",
+      "item:    id",
+      "kind:    standard | playbook | rules",
+      "version: any",
+      "digest:  hash"
+     ],
+     "fields": [
+      {
+       "name": "item",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "standard",
+        "playbook",
+        "rules"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "version",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": "a positive integer for a standard; X.Y.Z semver text for a playbook or the rule package; an item's rows rise"
+      },
+      {
+       "name": "digest",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "SHA-256 over the files that version ships (path in the item, mode, bytes), 64 lowercase hex characters"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release-consumers",
+   "area": "knowledge",
+   "what": "Which repository holds which released item version.",
+   "version": "release-consumers/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# release-consumers/1",
+      "schema:    release-consumers/1",
+      "consumers: [consumers[]]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "release-consumers/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "consumers",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of consumers[]"
+      }
+     ]
+    },
+    {
+     "name": "consumers[]",
+     "skeleton": [
+      "# release-consumers/1 · consumers[]",
+      "repo:    text",
+      "item:    id",
+      "kind:    standard | playbook | rules",
+      "version: any"
+     ],
+     "fields": [
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "non-empty consumer repository name"
+      },
+      {
+       "name": "item",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "standard",
+        "playbook",
+        "rules"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "version",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": "a positive integer for a standard; X.Y.Z semver text for a playbook or the rule package"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release-accepted",
+   "area": "runs",
+   "what": "Accepted scan hits tied to a release path, the exact file hash and each hit line id, with a reason.",
+   "version": "release-accepted/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# release-accepted/1",
+      "schema:   release-accepted/1",
+      "accepted: [accepted[]]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "release-accepted/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "accepted",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of accepted[]"
+      }
+     ]
+    },
+    {
+     "name": "accepted[]",
+     "skeleton": [
+      "# release-accepted/1 · accepted[]",
+      "path:   path",
+      "sha256: hash",
+      "hits:   [accepted[].hits[]]",
+      "reason: text"
+     ],
+     "fields": [
+      {
+       "name": "path",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": "the file path inside the release"
+      },
+      {
+       "name": "sha256",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "the exact file SHA-256; the reader requires 64 characters"
+      },
+      {
+       "name": "hits",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of accepted[].hits[] — non-empty; only prose-pattern hit kinds can be accepted"
+      },
+      {
+       "name": "reason",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "non-empty reason for accepting these hits"
+      }
+     ]
+    },
+    {
+     "name": "accepted[].hits[]",
+     "skeleton": [
+      "# release-accepted/1 · accepted[].hits[]",
+      "kind: label | path | ip | host-port | host",
+      "line: hash"
+     ],
+     "fields": [
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "label",
+        "path",
+        "ip",
+        "host-port",
+        "host"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "line",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "the first 16 characters of the line text SHA-256 (line_id)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release-scan",
+   "area": "runs",
+   "what": "The scan result for an exported tree, with accepted and cleared counts and the inputs it was judged by.",
+   "version": "release-scan/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# release-scan/1",
+      "schema:    release-scan/1",
+      "digest:    hash",
+      "files:     number",
+      "hits:      number",
+      "accepted:  number",
+      "cleared:   {…}",
+      "passed:    bool",
+      "judged_by: {…}"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "release-scan/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "digest",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "the exported tree SHA-256"
+      },
+      {
+       "name": "files",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": "number of exported files scanned"
+      },
+      {
+       "name": "hits",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": "number of remaining findings"
+      },
+      {
+       "name": "accepted",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": "number of hits accepted by release-accepted/1"
+      },
+      {
+       "name": "cleared",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "counts by clearing rule; only rules that cleared a hit are present"
+      },
+      {
+       "name": "passed",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": "true exactly when no findings remain"
+      },
+      {
+       "name": "judged_by",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "cleared",
+     "skeleton": [
+      "# release-scan/1 · cleared",
+      "host:identifier?:    number",
+      "path:system?:        number",
+      "ip:loopback?:        number",
+      "host-port:loopback?: number"
+     ],
+     "fields": [
+      {
+       "name": "host:identifier",
+       "type": "number",
+       "required": "no",
+       "values": [],
+       "notes": "number of hits cleared by this rule"
+      },
+      {
+       "name": "path:system",
+       "type": "number",
+       "required": "no",
+       "values": [],
+       "notes": "number of hits cleared by this rule"
+      },
+      {
+       "name": "ip:loopback",
+       "type": "number",
+       "required": "no",
+       "values": [],
+       "notes": "number of hits cleared by this rule"
+      },
+      {
+       "name": "host-port:loopback",
+       "type": "number",
+       "required": "no",
+       "values": [],
+       "notes": "number of hits cleared by this rule"
+      }
+     ]
+    },
+    {
+     "name": "judged_by",
+     "skeleton": [
+      "# release-scan/1 · judged_by",
+      "host_class:   company | personal",
+      "confidential: text",
+      "deny:         text",
+      "accepted:     hash",
+      "hosts:        hash",
+      "rules:        hash"
+     ],
+     "fields": [
+      {
+       "name": "host_class",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "company",
+        "personal"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "confidential",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the confidential list SHA-256, or not read (personal host)"
+      },
+      {
+       "name": "deny",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the deny file SHA-256, or absent on a personal host without that file"
+      },
+      {
+       "name": "accepted",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "SHA-256 of the acceptances record"
+      },
+      {
+       "name": "hosts",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "SHA-256 of the sorted combined allowed-host lists serialized as JSON"
+      },
+      {
+       "name": "rules",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "SHA-256 of the release-scan-rules/5 state"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "release-scan-rules",
+   "area": "runs",
+   "what": "The state serialized and hashed by rules_digest to bind a scan to its exact clearing rules and settings.",
+   "version": "release-scan-rules/5",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# release-scan-rules/5",
+      "version:   release-scan-rules/5",
+      "lists:     {…}",
+      "gate:      {…}",
+      "pii:       {…}",
+      "builtins:  {…}",
+      "constants: [objects, lists and text]",
+      "source:    text"
+     ],
+     "fields": [
+      {
+       "name": "version",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "release-scan-rules/5"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "lists",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "the release settings named by SCAN_LIST_KEYS"
+      },
+      {
+       "name": "gate",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "the public gate settings the rules read"
+      },
+      {
+       "name": "pii",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "the PII, secret and PII-allow patterns"
+      },
+      {
+       "name": "builtins",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "config release.scan_builtins, keyed by language"
+      },
+      {
+       "name": "constants",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of objects, lists and text — the ordered language maps, path restrictions, patterns and keywords from rules_digest"
+      },
+      {
+       "name": "source",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "rules_source(): release.py from RULES_HEAD to def scan"
+      }
+     ]
+    },
+    {
+     "name": "lists",
+     "skeleton": [
+      "# release-scan-rules/5 · lists",
+      "scan_code_suffixes:   [text]",
+      "scan_file_suffixes:   [text]",
+      "scan_binary_suffixes: [text]",
+      "scan_system_roots:    [text]"
+     ],
+     "fields": [
+      {
+       "name": "scan_code_suffixes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text — config release.scan_code_suffixes"
+      },
+      {
+       "name": "scan_file_suffixes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text — config release.scan_file_suffixes"
+      },
+      {
+       "name": "scan_binary_suffixes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text — config release.scan_binary_suffixes"
+      },
+      {
+       "name": "scan_system_roots",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text — config release.scan_system_roots"
+      }
+     ]
+    },
+    {
+     "name": "gate",
+     "skeleton": [
+      "# release-scan-rules/5 · gate",
+      "public_patterns:      {…}",
+      "public_file_suffixes: [text]"
+     ],
+     "fields": [
+      {
+       "name": "public_patterns",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "config public_patterns"
+      },
+      {
+       "name": "public_file_suffixes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text — config public_file_suffixes"
+      }
+     ]
+    },
+    {
+     "name": "pii",
+     "skeleton": [
+      "# release-scan-rules/5 · pii",
+      "pii_patterns:    {…}",
+      "secret_patterns: {…}",
+      "pii_allow_regex: {…}"
+     ],
+     "fields": [
+      {
+       "name": "pii_patterns",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "config pii_patterns"
+      },
+      {
+       "name": "secret_patterns",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "config secret_patterns"
+      },
+      {
+       "name": "pii_allow_regex",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "config pii_allow_regex"
+      }
+     ]
+    },
+    {
+     "name": "builtins",
+     "skeleton": [
+      "# release-scan-rules/5 · builtins",
+      "python:     [identifier text]",
+      "js:         [identifier text]",
+      "powershell: [identifier text]"
+     ],
+     "fields": [
+      {
+       "name": "python",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of identifier text"
+      },
+      {
+       "name": "js",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of identifier text"
+      },
+      {
+       "name": "powershell",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of identifier text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agent-kit",
+   "area": "knowledge",
+   "what": "The exported catalogue of released items, their paths, tags, descriptions and licences.",
+   "version": "agent-kit/2",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/release.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# agent-kit/2",
+      "schema:  agent-kit/2",
+      "repo:    text",
+      "version: text",
+      "items:   [items[]]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "agent-kit/2"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "repo",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "config release.repo"
+      },
+      {
+       "name": "version",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "agent-kit's own version, X.Y.Z, raised by the largest change among its items"
+      },
+      {
+       "name": "items",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of items[]"
+      }
+     ]
+    },
+    {
+     "name": "items[]",
+     "skeleton": [
+      "# agent-kit/2 · items[]",
+      "id:         id",
+      "kind:       standard | playbook | rules",
+      "version:    any",
+      "path:       path",
+      "tag:        text",
+      "tag_prefix: text",
+      "title:      text",
+      "line:       text",
+      "licences:   [text]"
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "standard",
+        "playbook",
+        "rules"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "version",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": "a positive integer for a standard; X.Y.Z semver text for a playbook or the rule package"
+      },
+      {
+       "name": "path",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": "the item folder inside the release"
+      },
+      {
+       "name": "tag",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the item tag from config release.tags"
+      },
+      {
+       "name": "tag_prefix",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the tag pattern before its version"
+      },
+      {
+       "name": "title",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "line",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the item description"
+      },
+      {
+       "name": "licences",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text — licence names from config release.licences for the file kinds present"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "maintenance-policy",
    "area": "knowledge",
    "what": "A scoped, dated local maintenance action.",
@@ -4695,18 +7354,27 @@
      "name": "",
      "skeleton": [
       "# entity-row (no version yet)",
-      "id:          text",
-      "kind:        text",
-      "name:        text",
-      "aliases:     […]",
-      "path:        text",
-      "status?:     text",
-      "parent?:     text",
-      "links_in?:   number",
-      "links_out?:  number",
-      "written_by?: text",
-      "evidence:    text",
-      "line?:       number"
+      "id:             text",
+      "kind:           text",
+      "name:           text",
+      "aliases:        […]",
+      "path:           text",
+      "status?:        text",
+      "parent?:        text",
+      "links_in?:      number",
+      "links_out?:     number",
+      "written_by?:    text",
+      "evidence:       text",
+      "line?:          number",
+      "topics?:        […]",
+      "domain?:        […]",
+      "tags?:          […]",
+      "summary?:       text",
+      "body_hash?:     text",
+      "supersedes?:    […]",
+      "superseded_by?: text",
+      "session_write?: text",
+      "catalog_id?:    text"
      ],
      "fields": [
       {
@@ -4792,6 +7460,2486 @@
        "required": "no",
        "values": [],
        "notes": "may be null (unknown)"
+      },
+      {
+       "name": "topics",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "domain",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "tags",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "summary",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "body_hash",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "supersedes",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "superseded_by",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "session_write",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      },
+      {
+       "name": "catalog_id",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "may be null (unknown)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vocabulary",
+   "area": "pages",
+   "what": "The vocabulary catalog: every closed list of the vault, one facet a block, with where its values live and the page fields it binds.",
+   "version": "vocabulary/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/schemas/vocabulary.json",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# vocabulary/1",
+      "schema:   vocabulary/1",
+      "coverage: [{path, pointer}]",
+      "facets:   [facet]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "vocabulary/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "coverage",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {path, pointer} — other files whose closed lists the catalog must cover"
+      },
+      {
+       "name": "facets",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of facet — each with id, label, about, closed, owner (owner, site, config, schema or catalog), cardinality, source, values (null on a pointer facet), binds and copies"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-question",
+   "area": "pages",
+   "what": "One question the page finder is measured with, and the pages that answer it.",
+   "version": "unversioned",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/schemas/find-questions.json",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# find-question (no version yet)",
+      "id:    id",
+      "query: text",
+      "pages: [path]",
+      "area:  path",
+      "split: dev | held"
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "query",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "pages",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path"
+      },
+      {
+       "name": "area",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "split",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "dev",
+        "held"
+       ],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zone",
+   "area": "pages",
+   "what": "One zone of the vault's map: a named area, the folders it holds, its starting page and the features it carries.",
+   "version": "unversioned",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/schemas/zones.json",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# zone (no version yet)",
+      "id:       id",
+      "name:     text",
+      "area:     text",
+      "holds:    text",
+      "root:     path",
+      "folders:  [path glob]",
+      "features: [text]",
+      "sources?: [{label, kind, path, holds}]"
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "name",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "area",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "holds",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "root",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "folders",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path glob"
+      },
+      {
+       "name": "features",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of text"
+      },
+      {
+       "name": "sources",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "of {label, kind, path, holds} — the sources the root zone reads: chat caches and files"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vocab-drift",
+   "area": "runs",
+   "what": "The baseline of page values that are off their facet's list, so only new drift fails.",
+   "version": "vocab-drift/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/vocab.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# vocab-drift/1",
+      "schema: vocab-drift/1",
+      "drift:  [{facet, type, field, value, uses}]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "vocab-drift/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "drift",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {facet, type, field, value, uses}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "note-trust-check",
+   "area": "runs",
+   "what": "What note_trust.py check prints: whether every endorsed note is pinned to its exact bytes and every confirmed deck row is renewed.",
+   "version": "note-trust-check/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/note_trust.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# note-trust-check/1",
+      "format:   note-trust-check/1",
+      "notes:    number",
+      "pins:     number",
+      "problems: [{path, reason, rule?}]",
+      "verdict:  pass | refused"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "note-trust-check/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "notes",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": "notes audited"
+      },
+      {
+       "name": "pins",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "problems",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {path, reason, rule?}"
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "pass",
+        "refused"
+       ],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confirmed-rows",
+   "area": "rules",
+   "what": "The list of every confirmed ([stated] or [adopted]) deck row and its hash, renewed by a session in the landing that changes one.",
+   "version": "confirmed-rows/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/note_trust.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# confirmed-rows/1",
+      "format:     confirmed-rows/1",
+      "renewed_by: text",
+      "rows:       {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "confirmed-rows/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "renewed_by",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "session <id>"
+      },
+      {
+       "name": "rows",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "deck path -> rule id -> hash of the row"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-plan",
+   "area": "knowledge",
+   "what": "A session's plan of typed bits for a session ingest, resolved with no model against the registry at a pinned main commit.",
+   "version": "ingest-plan/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/schemas/ingest.schema.json",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-plan/1",
+      "schema:         ingest-plan/1",
+      "provider:       value (open list)",
+      "session_id:     text",
+      "main_sha:       text",
+      "plan_hash:      text",
+      "declared_empty: bool",
+      "empty_reason:   text",
+      "bits:           [bit]",
+      "unplaced:       [unplaced]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-plan/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "open",
+       "required": "yes",
+       "values": [],
+       "notes": "a value of the vocabulary facet session_provider"
+      },
+      {
+       "name": "session_id",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "a session"
+      },
+      {
+       "name": "main_sha",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "a sha1, may be null"
+      },
+      {
+       "name": "plan_hash",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "a sha256, may be null"
+      },
+      {
+       "name": "declared_empty",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "empty_reason",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "a text, may be null"
+      },
+      {
+       "name": "bits",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of bit"
+      },
+      {
+       "name": "unplaced",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of unplaced"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-plan-check",
+   "area": "runs",
+   "what": "What ingest_plan.py check prints for a plan: its effects, counts and every problem.",
+   "version": "ingest-plan-check/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_plan.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-plan-check/1",
+      "format:   ingest-plan-check/1",
+      "mode:     text",
+      "plan?:    path",
+      "pinned:   id",
+      "head:     id",
+      "effects:  […]",
+      "counts:   {…}",
+      "problems: [{bit, reason, detail}]",
+      "verdict:  pass | refused"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-plan-check/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "mode",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "pinned",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "head",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "effects",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "counts",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "bits, unplaced, resolutions"
+      },
+      {
+       "name": "problems",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {bit, reason, detail}"
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "pass",
+        "refused"
+       ],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-plan-resolve",
+   "area": "runs",
+   "what": "What ingest_plan.py resolve prints: the plan it wrote, its hash and the main commit it resolved against.",
+   "version": "ingest-plan-resolve/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_plan.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-plan-resolve/1",
+      "format:      ingest-plan-resolve/1",
+      "plan:        path",
+      "plan_hash:   hash",
+      "main_sha:    id",
+      "written:     bool",
+      "counts:      {…}",
+      "other_plans: [path]"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-plan-resolve/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan_hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "main_sha",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "written",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "counts",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "other_plans",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-decompose-check",
+   "area": "runs",
+   "what": "What the decompose step prints when it checks a session's draft bits.",
+   "version": "ingest-decompose-check/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/decompose_session.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-decompose-check/1",
+      "format:     ingest-decompose-check/1",
+      "provider:   text",
+      "session_id: id",
+      "verdict:    pass | refused",
+      "problems:   [{bit, reason, detail}]"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-decompose-check/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "pass",
+        "refused"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "problems",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {bit, reason, detail}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-decompose-record",
+   "area": "runs",
+   "what": "The kept answer of the one capped model call that turns a session into draft bits, so a rerun asks nothing.",
+   "version": "ingest-decompose-record/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/decompose_session.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-decompose-record/1",
+      "format: ingest-decompose-record/1",
+      "hash:   hash",
+      "data:   {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-decompose-record/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "the record key: ingest-decompose-key/1, the model and the payload"
+      },
+      {
+       "name": "data",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "the model's draft bits"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-decompose-key",
+   "area": "runs",
+   "what": "The version string at the head of every decompose record key; it changes when the prompt or the record's meaning does.",
+   "version": "ingest-decompose-key/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/decompose_session.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-decompose-key/1",
+      "key: ingest-decompose-key/1"
+     ],
+     "fields": [
+      {
+       "name": "key",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-decompose-key/1"
+       ],
+       "notes": "hashed with the model name and the payload, never written alone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-judge-record",
+   "area": "runs",
+   "what": "The kept ruling of the capped model call on one shortlisted bit of an ingest plan.",
+   "version": "ingest-judge-record/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_judge.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-judge-record/1",
+      "format: ingest-judge-record/1",
+      "hash:   hash",
+      "data:   {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-judge-record/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": "the record key: ingest-judge-key/1, the model and the question"
+      },
+      {
+       "name": "data",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "the resolution, the target id, the confidence and a one-line reason"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-judge-key",
+   "area": "runs",
+   "what": "The version string at the head of every judge record key; it changes when the question or the record's meaning does.",
+   "version": "ingest-judge-key/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_judge.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-judge-key/1",
+      "key: ingest-judge-key/1"
+     ],
+     "fields": [
+      {
+       "name": "key",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-judge-key/1"
+       ],
+       "notes": "hashed with the model name and the payload, never written alone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-summary-record",
+   "area": "runs",
+   "what": "The kept one-line summary of a page, asked once for the judge's shortlist.",
+   "version": "ingest-summary-record/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_judge.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-summary-record/1",
+      "format: ingest-summary-record/1",
+      "hash:   hash",
+      "data:   {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-summary-record/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "data",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{summary}: one line"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-gate",
+   "area": "runs",
+   "what": "What the write scope gate prints for a branch: the paths it changed and every path refused.",
+   "version": "ingest-gate/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_gate.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-gate/1",
+      "format:        ingest-gate/1",
+      "base:          id",
+      "head:          id",
+      "plan?:         path",
+      "paths:         number",
+      "history_paths: number",
+      "counts:        {…}",
+      "problems:      [{path, reason, detail}]",
+      "verdict:       pass | refused"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-gate/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "base",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "head",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "paths",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "history_paths",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "counts",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "problems",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {path, reason, detail}"
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "pass",
+        "refused"
+       ],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-write",
+   "area": "runs",
+   "what": "What ingest_pack.py write mode prints: the pages it wrote for a plan and every refusal.",
+   "version": "ingest-write/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_pack.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-write/1",
+      "format:    ingest-write/1",
+      "plan_hash: hash",
+      "pages:     [{bit, path, ...}]",
+      "problems:  [{bit, reason, detail}]",
+      "verdict:   pass | refused"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-write/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "plan_hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "pages",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {bit, path, ...}"
+      },
+      {
+       "name": "problems",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {bit, reason, detail}"
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "pass",
+        "refused"
+       ],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-pii",
+   "area": "runs",
+   "what": "The PII step over a packed branch's range: scanned clean, held on a finding, or marked unscanned.",
+   "version": "ingest-pii/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_pack.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-pii/1",
+      "format:             ingest-pii/1",
+      "host_class?:        text",
+      "host_class_source?: text",
+      "range:              {…}",
+      "status:             clean | finding | unscanned | unscanned_personal",
+      "mark:               PII_CLEAN | PII_HELD | PII_UNSCANNED | PII_UNSCANNED (personal host)",
+      "pushable:           bool",
+      "patterns?:          {…}",
+      "scanner_exit?:      number"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-pii/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "host_class",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "host_class_source",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "range",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{base, tip}"
+      },
+      {
+       "name": "status",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "clean",
+        "finding",
+        "unscanned",
+        "unscanned_personal"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "mark",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "PII_CLEAN",
+        "PII_HELD",
+        "PII_UNSCANNED",
+        "PII_UNSCANNED (personal host)"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "pushable",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "patterns",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "scanner_exit",
+       "type": "number",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-adopt",
+   "area": "runs",
+   "what": "The proposals of a packed plan that take their backlog ids, feedback rows and library records at landing.",
+   "version": "ingest-adopt/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_pack.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-adopt/1",
+      "format:   ingest-adopt/1",
+      "plan:     path",
+      "items:    […]",
+      "feedback: […]",
+      "library:  […]"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-adopt/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "items",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "feedback",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "library",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-begin",
+   "area": "runs",
+   "what": "What ingest.py begin prints: the session's branch and worktree and what already saw the session.",
+   "version": "ingest-begin/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-begin/1",
+      "format:       ingest-begin/1",
+      "provider:     text",
+      "session_id:   id",
+      "branch:       text",
+      "worktree:     path",
+      "base:         text",
+      "base_sha:     id",
+      "created:      bool",
+      "nightly_lock: any",
+      "seen:         {…}",
+      "freshness:    {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-begin/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "worktree",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "base",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "base_sha",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "created",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "nightly_lock",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "seen",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{plans, pages, inbox}"
+      },
+      {
+       "name": "freshness",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{status (fresh | unknown), detail}: the cache entry against this host's transcript, by stat; unknown when the host holds no transcript"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-sessions",
+   "area": "runs",
+   "what": "What ingest.py sessions prints: whether a door has already seen a session.",
+   "version": "ingest-sessions/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-sessions/1",
+      "format:     ingest-sessions/1",
+      "provider:   text",
+      "session_id: id",
+      "base:       text",
+      "base_sha:   id",
+      "seen:       {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-sessions/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "base",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "base_sha",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "seen",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{plans, pages, inbox}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-run",
+   "area": "runs",
+   "what": "What ingest.py run prints: the plan the decompose step wrote and what it cost.",
+   "version": "ingest-run/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-run/1",
+      "format:      ingest-run/1",
+      "provider:    text",
+      "session_id:  id",
+      "branch:      text",
+      "worktree:    path",
+      "plan:        path",
+      "plan_hash:   hash",
+      "main_sha:    id",
+      "written:     bool",
+      "counts:      {…}",
+      "other_plans: [path]",
+      "decompose:   {…}",
+      "freshness:   {…}",
+      "spend:       {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-run/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "worktree",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan_hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "main_sha",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "written",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "counts",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "other_plans",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path"
+      },
+      {
+       "name": "decompose",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "asked, messages, bits, unplaced"
+      },
+      {
+       "name": "freshness",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{status (fresh | unknown), detail}: the cache entry against this host's transcript, by stat; unknown when the host holds no transcript"
+      },
+      {
+       "name": "spend",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-pack",
+   "area": "runs",
+   "what": "What ingest.py pack prints: the commits, pages and checks of the branch it packed, and the pull request body. It never pushes.",
+   "version": "ingest-pack/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-pack/1",
+      "format:     ingest-pack/1",
+      "provider:   text",
+      "session_id: id",
+      "branch:     text",
+      "worktree:   path",
+      "plan:       path",
+      "plan_hash:  hash",
+      "main_sha:   id",
+      "commits:    […]",
+      "pages:      […]",
+      "doors:      […]",
+      "proposals:  […]",
+      "questions:  […]",
+      "links:      […]",
+      "unwritten:  […]",
+      "gate:       text",
+      "pii:        ingest-pii/1",
+      "review:     any",
+      "applied:    any",
+      "pushed:     False",
+      "verdict:    text",
+      "body:       path"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-pack/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "worktree",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan_hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "main_sha",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "commits",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "pages",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "doors",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "proposals",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "questions",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "links",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "unwritten",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "gate",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "pii",
+       "type": "format",
+       "required": "yes",
+       "values": [],
+       "notes": "of ingest-pii/1"
+      },
+      {
+       "name": "review",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "applied",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "pushed",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "False"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "verdict",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "body",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": "the pull request body file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-apply",
+   "area": "runs",
+   "what": "What ingest.py apply prints after the reviewed fixes of a plan are applied.",
+   "version": "ingest-apply/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-apply/1",
+      "format:     ingest-apply/1",
+      "provider:   text",
+      "session_id: id",
+      "branch:     text",
+      "plan:       path",
+      "plan_hash:  hash",
+      "reviewed:   any",
+      "tip:        id",
+      "applied:    […]",
+      "commit?:    id",
+      "check:      text",
+      "gate:       text"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-apply/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan_hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "reviewed",
+       "type": "any",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "tip",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "applied",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "commit",
+       "type": "id",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "check",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "gate",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-restart",
+   "area": "runs",
+   "what": "What ingest.py restart prints: the commits it dropped and the files it reset to start a session again.",
+   "version": "ingest-restart/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-restart/1",
+      "format:     ingest-restart/1",
+      "provider:   text",
+      "session_id: id",
+      "branch:     text",
+      "worktree:   path",
+      "from:       id",
+      "to:         id",
+      "dropped:    […]",
+      "reset:      [path]",
+      "removed:    [path]",
+      "kept_plans: [path]"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-restart/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "worktree",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "from",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "to",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "dropped",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "reset",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path"
+      },
+      {
+       "name": "removed",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path"
+      },
+      {
+       "name": "kept_plans",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of path"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-landing",
+   "area": "runs",
+   "what": "The ingest check a landing runs: whether the branch is an ingest and, if so, its gate and plan verdicts.",
+   "version": "ingest-landing/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-landing/1",
+      "format:  ingest-landing/1",
+      "branch:  text",
+      "base:    id",
+      "merged:  id",
+      "ingest:  bool",
+      "why?:    text",
+      "gate?:   ingest-gate/1",
+      "plan?:   ingest-plan-check/1",
+      "verdict: pass | refused"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-landing/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "base",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "merged",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "ingest",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "why",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "gate",
+       "type": "format",
+       "required": "no",
+       "values": [],
+       "notes": "of ingest-gate/1"
+      },
+      {
+       "name": "plan",
+       "type": "format",
+       "required": "no",
+       "values": [],
+       "notes": "of ingest-plan-check/1"
+      },
+      {
+       "name": "verdict",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "pass",
+        "refused"
+       ],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-verdict",
+   "area": "knowledge",
+   "what": "The review verdict of a session ingest, written by a reviewer of the other model family.",
+   "version": "ingest-verdict/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/schemas/ingest_verdict.schema.json",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-verdict/1",
+      "schema:    ingest-verdict/1",
+      "plan_hash: text",
+      "tip:       text",
+      "verdict:   value (open list)",
+      "reason:    text",
+      "reviewer:  {…}",
+      "bits:      [object]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-verdict/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "plan_hash",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "tip",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "verdict",
+       "type": "open",
+       "required": "yes",
+       "values": [],
+       "notes": "a value of the vocabulary facet review_verdict"
+      },
+      {
+       "name": "reason",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "may be null"
+      },
+      {
+       "name": "reviewer",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "bits",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of object"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-review",
+   "area": "runs",
+   "what": "What ingest.py review prints after it checks and keeps a verdict.",
+   "version": "ingest-review/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/ingest_review.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-review/1",
+      "format:       ingest-review/1",
+      "provider:     text",
+      "session_id:   id",
+      "plan:         path",
+      "plan_hash:    hash",
+      "tip:          id",
+      "verdict?:     text",
+      "family?:      text",
+      "attestation?: text",
+      "supersedes:   […]"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-review/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "provider",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "the chat provider the session came from"
+      },
+      {
+       "name": "session_id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan_hash",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "tip",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "verdict",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "family",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "attestation",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "supersedes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ingest-checks",
+   "area": "runs",
+   "what": "What the ingest playbook's run_all prints: every check a session loops on, and one verdict.",
+   "version": "ingest-checks/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "Playbooks/ingest/checks/run_all.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# ingest-checks/1",
+      "format:  ingest-checks/1",
+      "branch:  text",
+      "tip?:    id",
+      "plan:    path",
+      "checks:  {…}",
+      "verdict: text"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "ingest-checks/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "tip",
+       "type": "id",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "plan",
+       "type": "path",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "checks",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "check name -> its result"
+      },
+      {
+       "name": "verdict",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage-a-report",
+   "area": "runs",
+   "what": "The nightly stage A report: how many of stage A's bits resolve with no model against the registry, and what the judge would be asked.",
+   "version": "stage-a-report/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/stage_a_bits.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# stage-a-report/1",
+      "format:         stage-a-report/1",
+      "main_sha:       id",
+      "export:         {…}",
+      "bits:           number",
+      "repeated:       number",
+      "not_bits:       number",
+      "unfit:          number",
+      "unmatchable:    number",
+      "steps:          {…}",
+      "hit_rate:       {…}",
+      "by_kind:        {…}",
+      "top_targets:    [{id, bits}]",
+      "intake_overlap: {…}"
+     ],
+     "fields": [
+      {
+       "name": "format",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "stage-a-report/1"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "main_sha",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "export",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "path, sha256, units, fragments"
+      },
+      {
+       "name": "bits",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "repeated",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "not_bits",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "unfit",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "unmatchable",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "steps",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "hit_rate",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "by_kind",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "top_targets",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of {id, bits}"
+      },
+      {
+       "name": "intake_overlap",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": ""
       }
      ]
     }
@@ -4897,7 +10045,9 @@
       "runlog.owner:               text",
       "runlog.retention:           text",
       "cleanup.nightly_hosts?:     any",
-      "kernel_clone:               text"
+      "kernel_clone:               text",
+      "links?:                     any",
+      "work_hours?:                any"
      ],
      "fields": [
       {
@@ -5020,6 +10170,20 @@
        "required": "yes",
        "values": [],
        "notes": "an answer the owner gives"
+      },
+      {
+       "name": "links",
+       "type": "any",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "work_hours",
+       "type": "any",
+       "required": "no",
+       "values": [],
+       "notes": ""
       }
      ]
     }
@@ -6111,8 +11275,8 @@
       "reasons:        [reason]",
       "source:         {…}",
       "targets:        [target]",
-      "tests:          any",
-      "checks:         any"
+      "tests:          {…}",
+      "checks:         {…}"
      ],
      "fields": [
       {
@@ -6171,17 +11335,17 @@
       },
       {
        "name": "tests",
-       "type": "any",
+       "type": "object",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "a counts, may be null"
       },
       {
        "name": "checks",
-       "type": "any",
+       "type": "object",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "may be null"
       }
      ]
     }
@@ -7301,6 +12465,163 @@
    ]
   },
   {
+   "id": "diagram-graph",
+   "area": "architecture",
+   "what": "The graph a flow chart is drawn from: lanes left to right, boxes in lanes and the lines between them. The diagram layout kernel places it and writes a layout.",
+   "version": "unversioned",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/diagram_layout.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "graph",
+     "skeleton": [
+      "# diagram-graph (no version yet) · graph",
+      "lanes: [lane]",
+      "boxes: [box]",
+      "lines: [line]"
+     ],
+     "fields": [
+      {
+       "name": "lanes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of lane"
+      },
+      {
+       "name": "boxes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of box"
+      },
+      {
+       "name": "lines",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "of line"
+      }
+     ]
+    },
+    {
+     "name": "lane",
+     "skeleton": [
+      "# diagram-graph (no version yet) · lane",
+      "id:   id",
+      "role: flow | stack | shared"
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "role",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "flow",
+        "stack",
+        "shared"
+       ],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "box",
+     "skeleton": [
+      "# diagram-graph (no version yet) · box",
+      "id:    id",
+      "lane:  id",
+      "kind:  text",
+      "text?: text"
+     ],
+     "fields": [
+      {
+       "name": "id",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "lane",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": "a lane's id, or top for the row above the lanes"
+      },
+      {
+       "name": "kind",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": "gives the box its size and colours"
+      },
+      {
+       "name": "text",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    },
+    {
+     "name": "line",
+     "skeleton": [
+      "# diagram-graph (no version yet) · line",
+      "from:   id",
+      "to:     id",
+      "kind:   flow | reads | loop | jump",
+      "label?: text"
+     ],
+     "fields": [
+      {
+       "name": "from",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "to",
+       "type": "id",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "kind",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "flow",
+        "reads",
+        "loop",
+        "jump"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "label",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "board-box",
    "area": "architecture",
    "what": "A box on a board that drives work. Config only, never drawing: id (stable), owner, drives (the doc it pins to), parent (what it nests in), side (own or external), intent (planned or wanted, until code exists), milestone, serves. Its build state is computed from code and checks, never typed. When Jarvis drives the project, the box is the node's id and every other field is read from the node.",
@@ -7567,19 +12888,22 @@
   },
   {
    "id": "backlog-item",
-   "version": "backlog-item/2",
+   "version": "backlog-item/3",
    "what": "One backlog item: what, evidence, proof it can fail.",
    "home": "Notes/Backlog/Items/",
    "skeleton": [
-    "# backlog-item/2",
-    "schema:       backlog-item/2",
-    "type:         backlog-item",
-    "added:        text",
-    "id:           text",
-    "status:       proposed | accepted | in-progress | done | dropped",
-    "up:           text",
-    "section?:     text",
-    "status_note?: text"
+    "# backlog-item/3",
+    "schema:         backlog-item/3",
+    "type:           backlog-item",
+    "added:          text",
+    "id:             text",
+    "status:         proposed | accepted | in-progress | done | dropped",
+    "up:             text",
+    "aliases?:       text",
+    "section?:       text",
+    "status_note?:   text",
+    "superseded_by?: text",
+    "supersedes?:    text"
    ],
    "fields": [
     {
@@ -7587,7 +12911,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "backlog-item/2"
+      "backlog-item/3"
      ],
      "notes": ""
     },
@@ -7635,6 +12959,13 @@
      "notes": ""
     },
     {
+     "name": "aliases",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
      "name": "section",
      "type": "text",
      "required": "no",
@@ -7647,25 +12978,45 @@
      "required": "no",
      "values": [],
      "notes": ""
+    },
+    {
+     "name": "superseded_by",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "supersedes",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
     }
    ]
   },
   {
    "id": "capture",
-   "version": "capture/2",
+   "version": "capture/3",
    "what": "A confirmed account of a decision or lesson, written with /capture.",
    "home": "Notes/Captures/",
    "skeleton": [
-    "# capture/2",
-    "schema:         capture/2",
+    "# capture/3",
+    "schema:         capture/3",
     "type:           capture",
     "date:           text",
     "domain:         text",
     "topics:         text",
+    "summary:        text",
+    "aliases?:       text",
+    "analogies?:     text",
     "authority?:     approved | stated | inferred | unreviewed",
+    "dimensions?:    text",
     "evidence_kind?: stated | inferred | observed | mixed | unknown",
     "project?:       text",
-    "session?:       text"
+    "session?:       text",
+    "superseded_by?: text",
+    "supersedes?:    text"
    ],
    "fields": [
     {
@@ -7673,7 +13024,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "capture/2"
+      "capture/3"
      ],
      "notes": ""
     },
@@ -7708,6 +13059,27 @@
      "notes": ""
     },
     {
+     "name": "summary",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "aliases",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "analogies",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
      "name": "authority",
      "type": "closed",
      "required": "no",
@@ -7717,6 +13089,13 @@
       "inferred",
       "unreviewed"
      ],
+     "notes": ""
+    },
+    {
+     "name": "dimensions",
+     "type": "text",
+     "required": "no",
+     "values": [],
      "notes": ""
     },
     {
@@ -7741,6 +13120,20 @@
     },
     {
      "name": "session",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "superseded_by",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "supersedes",
      "type": "text",
      "required": "no",
      "values": [],
@@ -7985,6 +13378,69 @@
    ]
   },
   {
+   "id": "pointer",
+   "version": "pointer/1",
+   "what": "What is left at the path of a generated page that a hand-written page still links to: what replaced it.",
+   "home": "Chats/Features/, Chats/Wiki/",
+   "skeleton": [
+    "# pointer/1",
+    "schema:        pointer/1",
+    "type:          pointer",
+    "pointer_of:    text",
+    "former_title:  text",
+    "former_names?: text",
+    "fragments?:    text"
+   ],
+   "fields": [
+    {
+     "name": "schema",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "pointer/1"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "type",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "pointer"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "pointer_of",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "former_title",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "former_names",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "fragments",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    }
+   ]
+  },
+  {
    "id": "rule-deck-draft",
    "version": "rule-deck-draft/1",
    "what": "A rule deck I am still drafting, kept apart from the decks agents load.",
@@ -8025,12 +13481,12 @@
   },
   {
    "id": "feature",
-   "version": "feature/2",
+   "version": "feature/3",
    "what": "One work item: why, what, how, decisions, lessons.",
    "home": "Chats/Features/",
    "skeleton": [
-    "# feature/2",
-    "schema:       feature/2",
+    "# feature/3",
+    "schema:       feature/3",
     "type:         feature",
     "domain:       text",
     "first:        text",
@@ -8042,7 +13498,8 @@
     "tags:         text",
     "topics:       text",
     "up:           text",
-    "domain_from?: text"
+    "domain_from?: text",
+    "fragments?:   text"
    ],
    "fields": [
     {
@@ -8050,7 +13507,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "feature/2"
+      "feature/3"
      ],
      "notes": ""
     },
@@ -8135,6 +13592,13 @@
     },
     {
      "name": "domain_from",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "fragments",
      "type": "text",
      "required": "no",
      "values": [],
@@ -8520,18 +13984,21 @@
   },
   {
    "id": "knowledge",
-   "version": "knowledge/3",
+   "version": "knowledge/4",
    "what": "The owner's own account of a topic, or a worked example.",
    "home": "Notes/Me/Knowledge/, Notes/Examples/",
    "skeleton": [
-    "# knowledge/3",
-    "schema:          knowledge/3",
+    "# knowledge/4",
+    "schema:          knowledge/4",
     "type:            knowledge",
+    "aliases?:        text",
     "authority?:      approved | stated | inferred | unreviewed",
     "domain?:         text",
     "evidence_kind?:  stated | inferred | observed | mixed | unknown",
     "generated_from?: text",
     "status?:         text",
+    "superseded_by?:  text",
+    "supersedes?:     text",
     "tags?:           text",
     "topics?:         text",
     "updated?:        text"
@@ -8542,7 +14009,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "knowledge/3"
+      "knowledge/4"
      ],
      "notes": ""
     },
@@ -8553,6 +14020,13 @@
      "values": [
       "knowledge"
      ],
+     "notes": ""
+    },
+    {
+     "name": "aliases",
+     "type": "text",
+     "required": "no",
+     "values": [],
      "notes": ""
     },
     {
@@ -8602,6 +14076,20 @@
      "notes": ""
     },
     {
+     "name": "superseded_by",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "supersedes",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
      "name": "tags",
      "type": "text",
      "required": "no",
@@ -8626,27 +14114,30 @@
   },
   {
    "id": "lesson",
-   "version": "lesson/1",
+   "version": "lesson/2",
    "what": "One lesson: its title and why by hand, then links to its sources, the rules it fed and the lessons it builds on, written by lessons.py index.",
    "home": "Notes/Lessons/<year-month>/",
    "skeleton": [
-    "# lesson/1",
-    "schema:     lesson/1",
-    "type:       lesson",
-    "date:       text",
-    "tag:        text",
-    "themes:     text",
-    "domain:     text",
-    "stance:     stated | observed | inferred",
-    "published:  site | vault",
-    "builds_on?: text",
-    "feeds?:     text",
-    "rules?:     text",
-    "site_file?: text",
-    "sources?:   text",
-    "tags?:      text",
-    "topics?:    text",
-    "traced?:    high | medium | low | none"
+    "# lesson/2",
+    "schema:         lesson/2",
+    "type:           lesson",
+    "date:           text",
+    "tag:            text",
+    "themes:         text",
+    "domain:         text",
+    "stance:         stated | observed | inferred",
+    "published:      site | vault",
+    "aliases?:       text",
+    "builds_on?:     text",
+    "feeds?:         text",
+    "rules?:         text",
+    "site_file?:     text",
+    "sources?:       text",
+    "superseded_by?: text",
+    "supersedes?:    text",
+    "tags?:          text",
+    "topics?:        text",
+    "traced?:        high | medium | low | none"
    ],
    "fields": [
     {
@@ -8654,7 +14145,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "lesson/1"
+      "lesson/2"
      ],
      "notes": ""
     },
@@ -8717,6 +14208,13 @@
      "notes": ""
     },
     {
+     "name": "aliases",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
      "name": "builds_on",
      "type": "text",
      "required": "no",
@@ -8746,6 +14244,20 @@
     },
     {
      "name": "sources",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "superseded_by",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "supersedes",
      "type": "text",
      "required": "no",
      "values": [],
@@ -9211,6 +14723,179 @@
    ]
   },
   {
+   "id": "registry-view",
+   "version": "registry-view/1",
+   "what": "A generated view of the registry (registry_views.py): the wanted pages worklist, one page's backlinks (System/Registry/Links here/<page name> - links here.md), or one name two entities claim (System/Registry/Disambiguation/<key> - disambiguation.md). Its own links are not read into the link graph.",
+   "home": "System/Registry/",
+   "skeleton": [
+    "# registry-view/1",
+    "schema:  registry-view/1",
+    "type:    registry-view",
+    "view:    wanted_pages | links_here | disambiguation",
+    "summary: text",
+    "up:      text",
+    "entity?: text",
+    "key?:    text"
+   ],
+   "fields": [
+    {
+     "name": "schema",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "registry-view/1"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "type",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "registry-view"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "view",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "wanted_pages",
+      "links_here",
+      "disambiguation"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "summary",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "up",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "entity",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "key",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "section-hub",
+   "version": "section-hub/1",
+   "what": "A generated section hub (section_hubs.py): the hub of one section folder, System/Sections/<folder, each / written \" - \"> (section).md, with its page types, front matter fields, grep lines, subsections and pages, or one category page of a large section (<hub stem> - <value>.md). Its own links are not read into the link graph.",
+   "home": "System/Sections/",
+   "skeleton": [
+    "# section-hub/1",
+    "schema:  section-hub/1",
+    "type:    section-hub",
+    "hub:     hub | category",
+    "folder:  text",
+    "summary: text",
+    "up:      text",
+    "pages:   text",
+    "facet?:  text",
+    "value?:  text",
+    "part?:   text"
+   ],
+   "fields": [
+    {
+     "name": "schema",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "section-hub/1"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "type",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "section-hub"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "hub",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "hub",
+      "category"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "folder",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "summary",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "up",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "pages",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "facet",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "value",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "part",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    }
+   ]
+  },
+  {
    "id": "research",
    "version": "research/2",
    "what": "A research note: a question, what was read, what it found.",
@@ -9360,14 +15045,18 @@
   },
   {
    "id": "rule-deck",
-   "version": "rule-deck/1",
+   "version": "rule-deck/3",
    "what": "A deck of rules for one kind of job.",
    "home": "Notes/Decks/",
    "skeleton": [
-    "# rule-deck/1",
-    "schema: rule-deck/1",
-    "type:   rule-deck",
-    "status: text"
+    "# rule-deck/3",
+    "schema:         rule-deck/3",
+    "type:           rule-deck",
+    "status:         text",
+    "id:             text",
+    "aliases:        text",
+    "superseded_by?: text",
+    "supersedes?:    text"
    ],
    "fields": [
     {
@@ -9375,7 +15064,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "rule-deck/1"
+      "rule-deck/3"
      ],
      "notes": ""
     },
@@ -9392,6 +15081,34 @@
      "name": "status",
      "type": "text",
      "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "id",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "aliases",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "superseded_by",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "supersedes",
+     "type": "text",
+     "required": "no",
      "values": [],
      "notes": ""
     }
@@ -9550,6 +15267,69 @@
      "name": "up",
      "type": "text",
      "required": "yes",
+     "values": [],
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "skill",
+   "version": "skill/1",
+   "what": "An executable skill: when to use it and the steps an agent follows.",
+   "home": "Playbooks/",
+   "skeleton": [
+    "# skill/1",
+    "schema:                    skill/1",
+    "type:                      skill",
+    "name:                      text",
+    "description:               text",
+    "disable-model-invocation?: text",
+    "level_split?:              text"
+   ],
+   "fields": [
+    {
+     "name": "schema",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "skill/1"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "type",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "skill"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "disable-model-invocation",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "level_split",
+     "type": "text",
+     "required": "no",
      "values": [],
      "notes": ""
     }
@@ -9967,6 +15747,491 @@
      "name": "up",
      "type": "text",
      "required": "yes",
+     "values": [],
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "job",
+   "version": "job/1",
+   "what": "Anything that runs without a terminal: a service, a timer, an autostart entry, a scheduled script, a container, an agent's long process.",
+   "home": "Outside the vault, on the artifact itself: `X-Tend-<Key>=` in a systemd unit or desktop entry, `# tend-meta: <key>: <value>` in a script, `tend.<key>` labels on a container, an entry of a machine's inventory file",
+   "skeleton": [
+    "# job/1",
+    "schema:     job/1",
+    "type:       job",
+    "id:         text",
+    "purpose:    text",
+    "owner:      text",
+    "added:      text",
+    "status:     active | planned | disabled | retired",
+    "job_kind:   service | timer | on-demand | app | tool | setting",
+    "undo:       text",
+    "docs_ref?:  text",
+    "lifecycle?: persistent | short-lived | one-shot | static",
+    "starts?:    boot | login | timer | socket | on-demand | manual | …",
+    "scope?:     system | user",
+    "unit?:      text",
+    "expect?:    text",
+    "health?:    text",
+    "depends?:   text",
+    "logs?:      text",
+    "state?:     text",
+    "cache?:     text",
+    "temp?:      text",
+    "retention?: text"
+   ],
+   "fields": [
+    {
+     "name": "schema",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "job/1"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "type",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "job"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "id",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "purpose",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "owner",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "added",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "status",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "active",
+      "planned",
+      "disabled",
+      "retired"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "job_kind",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "service",
+      "timer",
+      "on-demand",
+      "app",
+      "tool",
+      "setting"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "undo",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "docs_ref",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "lifecycle",
+     "type": "closed",
+     "required": "no",
+     "values": [
+      "persistent",
+      "short-lived",
+      "one-shot",
+      "static"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "starts",
+     "type": "closed",
+     "required": "no",
+     "values": [
+      "boot",
+      "login",
+      "timer",
+      "socket",
+      "on-demand",
+      "manual",
+      "n/a"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "scope",
+     "type": "closed",
+     "required": "no",
+     "values": [
+      "system",
+      "user"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "unit",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "expect",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "health",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "depends",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "logs",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "state",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "cache",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "temp",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "retention",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "setup-script",
+   "version": "setup-script/1",
+   "what": "A script that changes a machine: installs, configures or removes something, and says how to undo it.",
+   "home": "Outside the vault, on the artifact itself: `# tend-meta: <key>: <value>` in a script",
+   "skeleton": [
+    "# setup-script/1",
+    "schema:     setup-script/1",
+    "type:       setup-script",
+    "id:         text",
+    "purpose:    text",
+    "owner:      text",
+    "added:      text",
+    "status:     active | planned | disabled | retired",
+    "run:        text",
+    "changes:    text",
+    "idempotent: yes | no",
+    "undo:       text",
+    "docs_ref?:  text",
+    "requires?:  text",
+    "applied?:   text",
+    "inventory?: text"
+   ],
+   "fields": [
+    {
+     "name": "schema",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "setup-script/1"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "type",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "setup-script"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "id",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "purpose",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "owner",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "added",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "status",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "active",
+      "planned",
+      "disabled",
+      "retired"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "run",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "changes",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "idempotent",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "yes",
+      "no"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "undo",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "docs_ref",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "requires",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "applied",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "inventory",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "id": "standard",
+   "version": "standard/1",
+   "what": "One standard: an exact shape that code in more than one repo must match, with the conformance test that says pass or fail on a repo. One page per standard folder, Standards/STD-<n>-<slug>/STD-<n> · <Title>.md, beside the standard's spec and checks.",
+   "home": "Standards/",
+   "skeleton": [
+    "# standard/1",
+    "schema:      standard/1",
+    "type:        standard",
+    "id:          text",
+    "title:       text",
+    "aliases:     text",
+    "version:     text",
+    "status:      draft | adopted | retired",
+    "domain:      text",
+    "up:          text",
+    "playbook?:   text",
+    "supersedes?: text",
+    "consumers?:  text",
+    "reveal?:     text"
+   ],
+   "fields": [
+    {
+     "name": "schema",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "standard/1"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "type",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "standard"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "id",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "aliases",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "version",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "status",
+     "type": "closed",
+     "required": "yes",
+     "values": [
+      "draft",
+      "adopted",
+      "retired"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "domain",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "up",
+     "type": "text",
+     "required": "yes",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "playbook",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "supersedes",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "consumers",
+     "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "reveal",
+     "type": "text",
+     "required": "no",
      "values": [],
      "notes": ""
     }

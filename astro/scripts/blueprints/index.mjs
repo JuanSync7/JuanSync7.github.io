@@ -67,34 +67,19 @@ const WITHOUT = {
   'PaperLayout.astro': 'the page chrome; measured through every page template',
   'PageTurn.astro': 'two fixed, empty layers the page turn moves during a swap; they have no layout to measure',
   'NightLayout.astro': 'the figure bench only (/figures), not a public page',
-  'Layout.astro': 'legacy',
   'page-curl.ts': 'the page-swap motion script for every public page; it lays nothing out',
   'land-on-hash.ts': 'keeps a #name link on its target while the page settles; it lays nothing out',
   'island-unmount.ts': 'holds a React island\'s unmount until it has hydrated, for PaperLayout; it lays nothing out',
   'site-search.ts': 'the search\'s keys and loading; it lays nothing out (the field is part 11 of paper-nav)',
   'search-results.ts': 'builds the search\'s result rows inside the sheet, which opens only on demand; it lays nothing out',
 };
-const LEGACY = [
-  'CubeSwapDemo',
-  'ZoomSwapDemo',
-  'KineticWord',
-  'LofiFooterFade',
-  'NebulaStars',
-  'NeonText',
-  'NotGateDivider',
-  'Placeholder',
-  'PurpleSkyTransition',
-  'SegmentedBar',
-  'StarfieldStage',
-  'StrikeThrough',
-]; // the design system's legacy gallery
 const covered = ALL.flatMap((b) => b.source.map((f) => f.split('/').pop()));
 const shared = [
   ...readdirSync(join(ROOT, 'src/components/ui')).filter((f) => /\.(astro|tsx)$/.test(f)),
   ...readdirSync(join(ROOT, 'src/components/layout')),
   ...readdirSync(join(ROOT, 'src/layouts')),
 ];
-const missing = shared.filter((f) => !covered.includes(f) && !WITHOUT[f] && !LEGACY.includes(f.replace(/\.\w+$/, '')));
+const missing = shared.filter((f) => !covered.includes(f) && !WITHOUT[f]);
 // The renderers draw from measurements alone (R-BP-4): no component's selector in them.
 const RENDERERS = ['drawing.ts', 'overlay.ts', 'sheet.ts', 'view.ts', 'measure.ts', 'sizing.ts', 'dom.ts'];
 const named = RENDERERS.filter((f) =>

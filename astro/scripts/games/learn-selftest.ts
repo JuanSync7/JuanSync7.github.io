@@ -8,7 +8,8 @@ import { seededRng } from '../../src/lib/games/pits/deck';
 import { play } from '../../src/lib/games/pits/engine';
 import { freshMemory, HINTS, pickHint } from '../../src/lib/games/pits/hints';
 import { cleanSettings } from '../../src/lib/games/pits/protocol';
-import { openRoom, start, viewFor } from '../../src/lib/games/pits/room';
+import { openRoom, start } from '../../src/lib/games/pits/room';
+import { viewFor } from '../../src/lib/games/pits/room-view';
 import type { Card, GameState, Rank } from '../../src/lib/games/pits/types';
 import { cardOf, expect, failures, load, rigged } from './rig';
 

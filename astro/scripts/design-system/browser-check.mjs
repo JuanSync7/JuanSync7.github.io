@@ -71,7 +71,7 @@ try {
   await page.goto(`${base}/design-system/`);
   await page.waitForFunction(() => document.querySelector('[data-design-system]')?.dataset.ready === 'true');
   assert.equal(await page.locator('h1').count(), 1);
-  assert.equal(await page.locator('section[data-ds-section]').count(), 9);
+  assert.equal(await page.locator('section[data-ds-section]').count(), 8);
   await page.screenshot({ path: join(out, 'desktop.png') });
   for (const id of ['foundations', 'components']) {
     await page.locator(`#${id}`).evaluate((section) => section.scrollIntoView({ block: 'start' }));
@@ -103,13 +103,8 @@ try {
     (await readFile(join(site, 'src/components/ui/SectionHead.astro'), 'utf8')).trim(),
   );
 
-  // Open the preserved library with the keyboard. Reduced motion keeps its timers off.
-  const legacy = page.locator('details.ds-legacy');
-  await legacy.locator(':scope > summary').focus();
-  await page.keyboard.press('Enter');
-  await page.locator('.ds-motion-preview').first().scrollIntoViewIfNeeded();
-  await page.locator('.ds-motion-preview .ds-note').first().waitFor();
-  assert.equal(await legacy.locator('canvas').count(), 0);
+  // The legacy library was removed on 27 December 2026; nothing of it may come back unnoticed.
+  assert.equal(await page.locator('details.ds-legacy, .ds-motion-preview').count(), 0);
 
   // Astro navigation must reattach copy handlers when returning to the reference.
   await page.locator('header').getByRole('link', { name: 'Juan Kok, home' }).click();

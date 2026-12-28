@@ -9,25 +9,25 @@
 .cat.encoder{color:var(--muted)}
 
 /* headline metric — plain muted mono text, no chip */
-.metric{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--muted);margin:0 0 16px}
+.metric{font-family:var(--mono);font-size:var(--nt-fs-caption);letter-spacing:.02em;color:var(--muted);margin:0 0 var(--hf-space-4)}
 
 /* modal pipeline section heading + perf accent (quiet line, not violet) */
 .sect.pipe h4{color:var(--muted)}
 .sect.pipe .perf{border-left-color:var(--line)}
 
 /* key-facts — flat labeled key/value, transparent cells + hairlines */
-.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0;
-  border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:10px;overflow:hidden}
-.fact{background:transparent;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:13px 15px}
-.fact .fk{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-.fact .fv{font-size:14px;color:var(--txt);margin-top:5px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--nt-thumb-min),1fr));gap:0;
+  border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:var(--pp-radius-lg);overflow:hidden}
+.fact{background:transparent;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:var(--hf-space-3) var(--hf-space-4)}
+.fact .fk{font-family:var(--mono);font-size:var(--hf-fs-xs);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.fact .fv{font-size:var(--nt-fs-small);color:var(--txt);margin-top:var(--hf-space-1)}
 
 /* in-the-pipeline list — same flat separator grid as .uc/.uccard */
-.pipeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0;
-  border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:12px;overflow:hidden}
-.pipecard{background:transparent;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:20px 22px;
-  transition:background .15s var(--ease)}
+.pipeline{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--nt-card-min),1fr));gap:0;
+  border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:var(--hf-radius-lg);overflow:hidden}
+.pipecard{background:transparent;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:var(--hf-space-5) var(--hf-space-6);
+  transition:background var(--nt-dur-hover) var(--ease)}
 .pipecard:hover{background:var(--hover)}
-.pipecard .pq{font-weight:500;font-size:16px;margin-bottom:10px;color:var(--txt);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pipecard .ptag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.pipecard .pa{color:var(--muted);font-size:15px;line-height:1.6}
+.pipecard .pq{font-weight:500;font-size:var(--nt-fs-body);margin-bottom:var(--hf-space-2);color:var(--txt);display:flex;align-items:center;gap:var(--hf-space-2);flex-wrap:wrap}
+.pipecard .ptag{font-family:var(--mono);font-size:var(--hf-fs-xs);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.pipecard .pa{color:var(--muted);font-size:var(--nt-fs-ui);line-height:1.6}

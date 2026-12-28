@@ -1,0 +1,224 @@
+{
+  "players": {
+    "min": 3,
+    "max": 12
+  },
+  "tray_size": 3,
+  "refill_pause_seconds": 4,
+  "drop_wait_seconds": 10,
+  "review_seconds": 30,
+  "strikes_to_fold": 2,
+  "carry_over_share": 0.5,
+  "lengths": {
+    "10": {
+      "quarters": 3,
+      "quarter_seconds": 170
+    },
+    "15": {
+      "quarters": 4,
+      "quarter_seconds": 195
+    },
+    "20": {
+      "quarters": 5,
+      "quarter_seconds": 210
+    },
+    "30": {
+      "quarters": 5,
+      "quarter_seconds": 330
+    }
+  },
+  "difficulty": {
+    "chill": {
+      "first_share": 0.26,
+      "last_share": 0.31
+    },
+    "normal": {
+      "first_share": 0.36,
+      "last_share": 0.46
+    },
+    "hard": {
+      "first_share": 0.42,
+      "last_share": 0.52
+    }
+  },
+  "bonus": {
+    "chore": 0.75,
+    "anywhere": 1.25,
+    "together": 1.5,
+    "chain": 1.5,
+    "timed": 1.5
+  },
+  "timed": {
+    "first_share": 0.1,
+    "last_share": 0.33,
+    "clock_factor": 3,
+    "fail_cost_share": 0.5
+  },
+  "selfish": {
+    "credit_factor": 2,
+    "quiet_seconds": 60,
+    "max_in_tray": 1,
+    "dwell_seconds": 5
+  },
+  "chain": {
+    "min_people": 2,
+    "max_people": 5
+  },
+  "pattern_weight": {
+    "knower_doer": 3,
+    "eyes_hands": 2,
+    "same_answer": 2,
+    "carry": 3,
+    "chain": 2,
+    "halves": 2,
+    "message": 3,
+    "chore": 2,
+    "selfish": 1
+  },
+  "icebreaker": {
+    "same_answer_weight": 8,
+    "max_topics": 10,
+    "topic_length": 40
+  },
+  "default_topics": [
+    "a hobby",
+    "the last holiday",
+    "a favourite food"
+  ],
+  "mail": {
+    "subject_length": 80,
+    "body_length": 500,
+    "attachment_length": 60,
+    "max_per_player": 200
+  },
+  "chat": {
+    "name_length": 30,
+    "text_length": 300,
+    "max_groups_per_player": 10,
+    "max_members": 12,
+    "max_posts_per_group": 500
+  },
+  "answer_length": 60,
+  "ticker_length": 20,
+  "told_seconds": 8,
+  "defaults": {
+    "length": 15,
+    "difficulty": "normal",
+    "place": "room",
+    "selfish": true,
+    "icebreaker": false,
+    "names": "random",
+    "first_day": true
+  },
+  "sim": {
+    "find_seconds": [
+      6,
+      18
+    ],
+    "noise": [
+      1,
+      1.5
+    ],
+    "selfish_rate": 0.15
+  },
+  "tuning": {
+    "games": 40,
+    "players": 8,
+    "length": "15",
+    "bands": {
+      "chill": [
+        0.9,
+        1
+      ],
+      "normal": [
+        0.4,
+        0.8
+      ],
+      "hard": [
+        0.1,
+        0.5
+      ]
+    }
+  },
+  "room": {
+    "code_length": 5,
+    "code_alphabet": "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
+    "seat_key_length": [
+      16,
+      64
+    ],
+    "tick_ms": 1000,
+    "ping_seconds": 20,
+    "ready_timeout_seconds": 6,
+    "retry_seconds": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "retry_for_seconds": 300,
+    "max_guests": 12,
+    "max_bytes": {
+      "host": 262144,
+      "guest": 8192
+    }
+  },
+  "bots": {
+    "selfish_rate": 0.4,
+    "answers": [
+      "Climbing",
+      "Lisbon",
+      "Noodles",
+      "Chess",
+      "Kyoto",
+      "Baking",
+      "Cycling",
+      "Pancakes"
+    ],
+    "step_seconds": [
+      1,
+      2
+    ],
+    "pace": {
+      "slow": 8.5,
+      "steady": 6,
+      "quick": 2.8
+    },
+    "default_pace": "steady",
+    "solo_bots": 3,
+    "work_share": 0.6,
+    "work_jitter": [
+      0.7,
+      1.3
+    ],
+    "call_wait_seconds": [
+      3,
+      6
+    ],
+    "timed_share": 0.6
+  },
+  "window": {
+    "jar_lanes": 5,
+    "max_cups": 3,
+    "route_moves": [
+      "L",
+      "S",
+      "R"
+    ],
+    "press_keys": [
+      "pull_jam",
+      "swap_toner",
+      "load_paper",
+      "close_tray",
+      "print"
+    ]
+  },
+  "tray_guest_extra": 1,
+  "first_day_seconds": 75,
+  "pair_lead_limit": 3,
+  "page": {
+    "late_seconds": 10,
+    "table_phones": 3,
+    "chat_recent": 10
+  }
+}

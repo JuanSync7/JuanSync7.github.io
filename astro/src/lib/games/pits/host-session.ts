@@ -3,7 +3,8 @@ import { secureRng } from './deck';
 import { parseIntent, type HostMessage, type Intent } from './protocol';
 import { askRules } from './ballot';
 import { beat } from './flow';
-import { act, expire, join, leave, setSettings, start, tidy, toLobby, viewFor, type Room } from './room';
+import { act, expire, join, leave, setSettings, setTeam, start, tidy, toLobby, type Room } from './room';
+import { viewFor } from './room-view';
 import { Store, type Session, type SessionState } from './session';
 import { saveRoom } from './storage';
 import type { HostLink, Link } from './transport';
@@ -120,8 +121,12 @@ export class HostSession implements Session {
     this.publish(result.ok ? null : result.error);
   }
 
-  play(card: string, pit: string, ace: 1 | 11): void {
-    this.mine({ t: 'play', card, pit, ace });
+  play(card: string, pit: string, ace: 1 | 11, boost?: number): void {
+    this.mine({ t: 'play', card, pit, ace, ...(boost === undefined ? {} : { boost }) });
+  }
+
+  swapPower(): void {
+    this.mine({ t: 'swap' });
   }
 
   choose(victim: string): void {
@@ -142,6 +147,11 @@ export class HostSession implements Session {
 
   withdraw(): void {
     this.mine({ t: 'withdraw' });
+  }
+
+  setTeam(team: number, pid = this.room.hostId): void {
+    const result = setTeam(this.room, pid, team);
+    this.publish(result.ok ? null : result.error);
   }
 
   askRules(next: unknown): void {

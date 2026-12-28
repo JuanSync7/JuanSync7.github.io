@@ -24,4 +24,6 @@ export { default as p2026_12_22_what_a_hash_proves } from './2026-12-22-what-a-h
 export { default as p2026_12_22_where_the_gpu_memory_goes } from './2026-12-22-where-the-gpu-memory-goes';
 export { default as p2026_12_24_hatching_for_depth } from './2026-12-24-hatching-for-depth';
 export { default as p2026_12_25_the_60_30_10_palette_measured } from './2026-12-25-the-60-30-10-palette-measured';
+export { default as p2026_12_27_a_painting_that_never_ends } from './2026-12-27-a-painting-that-never-ends';
+export { default as p2026_12_27_drawing_with_dice_and_noise } from './2026-12-27-drawing-with-dice-and-noise';
 export { default as p2026_12_28_the_cream_that_looked_white } from './2026-12-28-the-cream-that-looked-white';
