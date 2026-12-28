@@ -30,7 +30,10 @@ export default function PracticeOffice({ code, mode, onNew, onLeave }: Props) {
   const [side, setSide] = useState(0);
   const setup = view === null || view.phase === 'lobby';
   useEffect(() => setSide(setup ? 0 : 1), [setup]);
-  useDrawn(Boolean(error) || view !== null);
+  // The office is drawn when its screen and every phone of the page are: a phone that came a frame later
+  // would push the foot down in sight.
+  const [phones, setPhones] = useState(0);
+  useDrawn(Boolean(error) || (view !== null && phones >= mode.phones));
   if (error) return <p className="om-note">{error}</p>;
   if (!view || !host.current) return <p role="status">{SAY.opening}</p>;
   const seats = Array.from({ length: mode.phones }, (_x, i) => i + 1);
@@ -80,6 +83,7 @@ export default function PracticeOffice({ code, mode, onNew, onLeave }: Props) {
                 named={many}
                 join={() => rooms.join(code)}
                 onLeave={onLeave}
+                onDrawn={() => setPhones((n) => n + 1)}
               />
             </div>
           ))}
