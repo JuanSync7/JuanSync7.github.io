@@ -541,6 +541,11 @@
   color: var(--pp-ink-strong);
 }
 
+/* The press for the earlier news starts where the news does. */
+.om-news > .om-link {
+  align-self: flex-start;
+}
+
 /* A wide office screen sets the quarters beside the news, under the meter. */
 @container om-office (min-width: 760px) {
   .om-year {
