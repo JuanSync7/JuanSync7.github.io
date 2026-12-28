@@ -6,6 +6,7 @@ import { OWN } from './hooks';
 import type { Mode } from './modes';
 import Office from './Office';
 import Seat from './Seat';
+import { useDrawn } from './useDrawn';
 import { REGION, SIDE } from './words';
 
 interface Props {
@@ -29,6 +30,7 @@ export default function PracticeOffice({ code, mode, onNew, onLeave }: Props) {
   const [side, setSide] = useState(0);
   const setup = view === null || view.phase === 'lobby';
   useEffect(() => setSide(setup ? 0 : 1), [setup]);
+  useDrawn(Boolean(error) || view !== null);
   if (error) return <p className="om-note">{error}</p>;
   if (!view || !host.current) return <p role="status">{SAY.opening}</p>;
   const seats = Array.from({ length: mode.phones }, (_x, i) => i + 1);

@@ -13,7 +13,8 @@ export function roomsBase(): string | null {
   return raw.replace(/^http/, 'ws').replace(/\/+$/, '');
 }
 
-const ROOM = 'office';
+/** The name a join link carries its office code under. */
+export const ROOM = 'office';
 
 /** The office code a join link carries (`?office=CODE`), or null. */
 export function codeInAddress(): string | null {
@@ -49,7 +50,8 @@ export function officeCode(key: string, fresh = false): string {
 }
 
 export type Screen = 'start' | 'practice' | 'table' | 'host';
-const SCREEN = 'officemania:screen';
+/** Where this browser keeps the screen it was on. */
+export const SCREEN = 'officemania:screen';
 
 /** The screen this browser was on, so a reload keeps the office it was in. */
 export function keptScreen(): Screen {
@@ -58,3 +60,13 @@ export function keptScreen(): Screen {
 }
 
 export const keepScreen = (screen: Screen): void => localStorage.setItem(SCREEN, screen);
+
+/** The mark on <html> (`data-om-kept`) that the page's first script leaves when this browser was in an
+ *  office. The door is drawn at build, where no browser can be asked, so with the mark the door is kept
+ *  out of sight and a window of room is held until the office is drawn (officemania.css, useDrawn). */
+export const KEPT_MARK = 'omKept';
+
+/** Takes the mark off: this browser is at the door after all, or has walked back to it. */
+export function dropKeptMark(): void {
+  delete document.documentElement.dataset[KEPT_MARK];
+}
