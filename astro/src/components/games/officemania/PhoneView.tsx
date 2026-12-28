@@ -143,13 +143,13 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
           ))}
         </ul>
       )}
-      {/* Last in the phone and stuck to the bottom of the window, so it moves nothing when it comes and goes. */}
+      {/* Last in the phone, in its own room at the foot: it covers nothing, and moves nothing above it when it comes and goes. */}
       {view.told && (
         <p className={view.told.good ? 'om-memo om-told' : 'om-note om-told'} role="status" data-om={H.told}>
           {view.told.line}
         </p>
       )}
-      {/* A lost line is said where the thumb is, on every tab, for as long as it lasts. */}
+      {/* A lost line is said in the same place, on every tab, for as long as it lasts. */}
       {status.s === 'waiting' && (
         <p className="om-note om-told" role="status" data-om={H.waiting}>
           {status.why}

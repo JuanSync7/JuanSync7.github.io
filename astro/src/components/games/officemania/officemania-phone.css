@@ -267,14 +267,13 @@
   align-self: flex-start;
 }
 
-/* How the last task closed, and a lost line: stuck to the bottom of the window. It lies over the
-   page, so it alone has a ground and an edge of its own. */
+/* How the last task closed, and a lost line: a slip with an edge of its own, the last thing in the
+   phone and in the phone's own flow. It takes its room at the foot, under every card, so it lies over no
+   word and no control, and its coming and going moves nothing above it. (It was stuck to the bottom of
+   the window, and lay over the card that was there.) */
 .om-told {
-  position: sticky;
-  bottom: var(--pp-om-row-pad);
   padding: var(--pp-om-row-pad) var(--pp-om-stack);
   border: 1px solid var(--pp-face-line);
-  background: var(--pp-ground);
   font-weight: var(--pp-w-heading);
 }
 
