@@ -125,7 +125,7 @@ export function wordProblems(game: ReadonlyMap<string, string>, screens: Readonl
 }
 
 /** The scripts that play the page in a browser. They find a control by its hook, never by its words. */
-const PLAYERS = ['scripts/games/officemania-page.mjs', 'scripts/games/officemania-cards.mjs', 'scripts/games/ui/office-table.mjs', 'scripts/games/ui/hand.mjs', 'scripts/games/ui/card-offices.mjs', 'scripts/games/ui/hooks.mjs', 'scripts/games/ui/access.mjs', 'scripts/games/ui/keys.mjs'];
+const PLAYERS = ['scripts/games/officemania-page.mjs', 'scripts/games/officemania-cards.mjs', 'scripts/games/ui/office-table.mjs', 'scripts/games/ui/hand.mjs', 'scripts/games/ui/card-offices.mjs', 'scripts/games/ui/hooks.mjs', 'scripts/games/ui/access.mjs', 'scripts/games/ui/keys.mjs', 'scripts/games/ui/shift.mjs'];
 
 /** Everything wrong with the scripts that play the page: a label of the game held in one of them. */
 export function playerProblems(game: ReadonlyMap<string, string>, players: ReadonlyMap<string, string>): string[] {

@@ -224,7 +224,12 @@ glossary bans: `scripts/games/officemania-words.ts` says what each misses) and `
 fails on a console error or anything wider than the screen. On every screen it stops at it also reads both themes
 (`scripts/games/ui/access.mjs`: each text against its ground at WCAG 2.2 AA, everything pressed at `--nt-hit`, the
 order of the headings, words on a meter) and walks the door, the lobby and a quarter with Tab alone
-(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip|mute|bare` proves each (`mute`: the table, a phone whose answers are lost; `bare`: chat lines with no fact).
+(`ui/keys.mjs`); `--plant=wide|error|dim|small|ring|skip|mute|bare|jump` proves each (`mute`: the table, a phone whose answers are lost; `bare`: chat lines with no fact; `jump`: a block that arrives at the head of the board a frame late).
+The door is drawn at build (`<OfficeGame client:load />`), so it is on the page before the game's script, and nothing under it moves when the script arrives. The build cannot ask a browser what it kept, so
+`OfficeGame` draws the door first and reads the kept screen and the code in the address in an effect; the page's first script (in `officemania.astro`) marks a browser that was in an office (`data-om-kept` on `<html>`),
+and with the mark the door stays out of sight and a window of room is held until that office is drawn. Never read `window` or `localStorage` in a first render there. The play-through reads how far the page jumps
+(layout shift, `scripts/games/ui/shift.mjs`) from its open until it is drawn and its script has the door, before anything is pressed, for a new visitor and again at the end for the returning player with a practice office kept,
+and fails above 0.02. `open` of `ui/draw.mjs` waits for the script to take over the screen the build drew, so no script presses a button that does nothing yet.
 The play-through is dealt the same game on every run, on a quick machine and a slow one: `scripts/games/ui/draw.mjs` alone holds the draw
 (the page's clock starts at one fixed moment and moves only by the seconds the script gives it, the browser's dice are fixed from it, and
 the page is opened by its `open`), says what the fixed draw deals and what it cannot find, and `--draw=fresh` (or `DRAW=fresh`) plays a game

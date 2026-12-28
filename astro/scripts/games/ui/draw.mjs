@@ -11,8 +11,8 @@
 //     only by the seconds the script gives it (`page.clock.runFor`);
 //   - the dice (`crypto.getRandomValues`, and `Math.random` for anything else on the page) give the
 //     same numbers for one draw;
-//   - the page is opened with `open`, which waits in real time for the page to draw and for its fonts,
-//     while the game's clock stands still.
+//   - the page is opened with `open`, which waits in real time for the page to draw, for its script to
+//     take over the screen the build drew, and for its fonts, while the game's clock stands still.
 // `--draw=fresh` (or DRAW=fresh) starts the clock at the time of day, for a game nobody has seen. Every
 // run prints where its clock started, and `--draw=<that number>` plays the same game again.
 //
@@ -74,13 +74,32 @@ export async function holdDraw(page, at) {
   console.log(`the draw: the page's clock starts at ${at} and moves only when this script moves it. --draw=${at} plays this game again, --draw=fresh another.`);
 }
 
+/** Runs in the page: waits until it has drawn two more frames. The browser's own drawing tells it, since
+ *  the page's timers stand still with its clock. */
+async function twoFrames() {
+  const frame = () =>
+    new Promise((done) => {
+      const seen = new IntersectionObserver(() => {
+        seen.disconnect();
+        done(undefined);
+      });
+      seen.observe(document.documentElement);
+    });
+  await frame();
+  await frame();
+}
+
 /**
- * Opens an address and waits until the page has drawn `first`, a selector, and its fonts are in. The
- * page arrives over the network in real time; the game's clock stands still meanwhile, so however long
- * the machine takes, the game has had no second yet.
+ * Opens an address and waits until the page has drawn `first`, a selector, its script has taken over the
+ * screen the build drew (Astro takes `ssr` off an island once it answers presses), its fonts are in, and
+ * two frames have been drawn since. The page arrives over the network in real time; the game's clock
+ * stands still meanwhile, so however long the machine takes, the game has had no second yet. A press
+ * before the script has the screen would land on a button that does nothing, so every script opens here.
  */
 export async function open(page, url, first) {
   await page.goto(url);
   await page.locator(first).first().waitFor({ timeout: 30000 });
+  await page.locator(`astro-island[ssr]:has(${first})`).first().waitFor({ state: 'detached', timeout: 30000 });
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.evaluate(twoFrames);
 }
