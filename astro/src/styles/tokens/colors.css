@@ -2,6 +2,10 @@
    Add new colors here, never inline raw hex/rgb in component CSS. */
 
 :root {
+  /* Two hues of the older palette that the terminal theme still reads (os-theme/gen/palette.mjs). */
+  --cp-eda: #6ec8e6;
+  --lofi-accent: #b08cd8;
+
   /* Night system (2026 redesign): near-black ground, cool greys, one orange signal (teal until 18 Nov 2026).
      Mirrored in palette.ts as `night`; figures read colours only through that object. */
   /* Tabletop-room material and lighting palette (colour mode only). */

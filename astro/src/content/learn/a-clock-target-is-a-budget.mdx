@@ -11,7 +11,7 @@ tags: ["sta","eda","teams"]
 related: ["how-inference-chips-are-built"]
 ---
 
-A chip's clock speed reads like a single fact on a spec sheet: 2.6 GHz. Inside the project, it's a slice of time, the same few hundred picoseconds, and several things all have to happen inside it on every path in the design, on every chip that comes off the line, at every temperature and voltage it's sold for. Each of those things is owned by a different part of the team. Get the split wrong and the chip runs slower than promised, or not at all.
+A chip's clock speed reads like a single fact on a spec sheet: 2.6 GHz. Inside the project, that number sets a slice of time for single-cycle register-to-register paths in one clock domain: data must get from one register to the next within one tick of their shared clock. Several things have to fit in those few hundred picoseconds on every chip that comes off the line, across the temperatures and voltages the chip is sold for. Each of those things is owned by a different part of the team. Get the split wrong and the chip runs slower than promised, or not at all.
 
 Airports have the same problem, and they solved it with a number they publish: the minimum connection time. Say it's 45 minutes. Inside those 45 minutes, your first plane has to taxi to the gate and open its doors, you have to walk to the next gate, and you have to get there before boarding closes, which is well before the second plane leaves. And the airport has to leave room for what it can't control: a plane that lands a few minutes late, or a busy day that slows everyone's walk. Nobody owns the whole 45 minutes. Everybody owns a piece of it.
 
@@ -29,7 +29,7 @@ The period is just one over the frequency:
 period = 1 / 2.6 GHz = 1 / 2,600,000,000 s ≈ 384.6 ps
 ```
 
-So every path in the core gets about 385 picoseconds. In that time, light travels about 11.5 centimetres.
+So a single-cycle register-to-register path in this 2.6 GHz clock domain gets about 385 picoseconds. False paths, multicycle paths and crossings between clock domains need separate treatment: some paths are excluded from timing checks, some are allowed more than one cycle, and crossings need analysis of how data passes between clocks. In 385 picoseconds, light travels about 11.5 centimetres.
 
 ## What the data has to do in that time
 
@@ -45,7 +45,7 @@ If that were all, the rule would be simple: clock-to-q plus logic plus setup mus
 
 Three things eat into the period from the clock's side.
 
-**Jitter** is the clock source being slightly early or late from one edge to the next. A PLL that's meant to tick every 384.6 ps doesn't tick at exactly that every time. If one cycle comes up short, the data has less time. That's the first plane landing a few minutes late.
+**Jitter** is the clock source being slightly early or late from one edge to the next. A phase-locked loop (PLL), a circuit that keeps a generated clock in step with a reference clock, doesn't tick at exactly 384.6 ps every time. If one cycle comes up short, the data has less time. That's the first plane landing a few minutes late.
 
 **Skew** is the same clock edge reaching different flip-flops at different times, because the clock tree that carries it to millions of flip-flops can't make every wire the same length. If the capture flip-flop gets its edge earlier than the launch flip-flop, the period shrinks for that path. That's the clock at your next gate running a few minutes fast, so boarding closes earlier than your watch says.
 
@@ -69,9 +69,9 @@ period             385 ps  █████████████████�
   left for logic   275 ps  ████████████████████████████
 ```
 
-At an illustrative 15 ps per gate, 275 ps is about 18 gates in a row. That number, how deep the logic between two flip-flops can be, is what the RTL designer actually works with. Every picosecond spent elsewhere comes out of it.
+At an illustrative 15 ps per gate, 275 ps is about 18 gates in a row. That number, how deep the logic between two flip-flops can be, is what the designer works with in RTL (register-transfer level), the code that describes registers and the logic between them. Every picosecond spent elsewhere comes out of it.
 
-In the constraint file that the tools read, the period and the clock's share of the margin are written down directly:
+In a Synopsys Design Constraints (SDC) file, which tells timing tools the clocks and timing requirements, the period and the clock's share of the margin are written down directly:
 
 ```
 # SDC: time in ns
