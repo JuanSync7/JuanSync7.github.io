@@ -1,0 +1,21 @@
+import type { Fact } from '../../../../lib/games/officemania/src/engine/facts';
+import type { Action } from '../../../../lib/games/officemania/src/engine/types';
+import type { SeatView } from '../../../../lib/games/officemania/src/engine/views';
+
+export interface TaskProps {
+  item: SeatView['tray'][number];
+  now: number;
+  act: (action: Action) => void;
+  /** Posts a line in the group everyone is in, with what it says as data beside it. */
+  say: (text: string, fact: Fact | undefined) => void;
+  /** Opens mail or chat. A group's id opens chat on that group. */
+  go: (tab: 'mail' | 'chat', group?: number | null) => void;
+}
+
+/** What a button holds as plain data beside its hook. */
+export type GameData = Readonly<Record<`data-${string}`, string | number | undefined>>;
+
+const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null;
+
+/** One named field of a thing a task's view lists, or null. */
+export const field = (x: unknown, key: string): unknown => (isRecord(x) && key in x ? x[key] : null);

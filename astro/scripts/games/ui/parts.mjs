@@ -30,6 +30,16 @@ export const PARTS = {
       await figs.nth(i).scrollIntoViewIfNeeded();
       out.push(...(await drawingProblems(figs.nth(i), `How to play, step ${i + 1}`, 2)));
     }
+    // Officemania's rulebook is drawn in the same hand and held to the same rules.
+    await page.goto(`${url}/games/officemania/`);
+    await page.addStyleTag({ content: PROBE });
+    await page.getByRole('button', { name: 'How to play' }).click();
+    const office = page.locator('.paper-dialog .rule-step-art');
+    if ((await office.count()) === 0) out.push('Officemania: its rulebook shows no drawing');
+    for (let i = 0; i < (await office.count()); i++) {
+      await office.nth(i).scrollIntoViewIfNeeded();
+      out.push(...(await drawingProblems(office.nth(i), `Officemania, how to play, step ${i + 1}`, 2)));
+    }
     return out;
   },
   pops: (open, url) => popProblems(open, url, lobby),
