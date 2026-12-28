@@ -12,13 +12,22 @@ disable-model-invocation: true
 
 You are making one figure for juansync.dev: a small drawing that shows its subject as a
 thing, in one stroke family and one signal colour, that moves only when the motion means
-something. It lives in one file, `astro/src/figures/<id>.ts`, and it is done when
+something. A live figure lives in one file, `astro/src/figures/<id>.ts`, and it is done when
 `npm run figure -- <id>` exits 0 **and** you have read its sheet.
 
-You write one thing: the figure file. The kit (`src/figures/kit/`), the clock
+For a live figure, you write one thing: the figure file. The kit (`src/figures/kit/`), the clock
 (`src/hooks/useFigureLoop.ts`), the bench and the audit (`astro/scripts/figures/`) are fixed.
 If one of them seems to be in your way, the figure is wrong; change the figure. If the kit
 truly lacks something three figures would need, say so and stop: that is a separate change.
+
+## Live or baked
+
+Use the live workflow below for a figure drawn at runtime. For a look too heavy to draw live,
+follow R-FIG-33 in `references/rules.md`: use the owning playbook's kernel to bake it from the site's tokens,
+with no colour literals. Register it with the manifest the kernel writes: sources per theme and
+scale, the tokens and their digest, and anchors from the drawing constants. Show it only by id
+with `<FigurePlate id="<id>" />`, never by an image path. Place live overlays by its anchors.
+Run the same `npm run figures:audit`; a changed token must fail the plate as stale. Inspect the result.
 
 ## The one idea
 
@@ -28,7 +37,7 @@ package whose layers lift apart; a terminal is a grid of cells with a cursor. If
 needs words to be understood, it is a diagram, and a diagram is a DOM layout with real
 text (like the system map on the home page), not a figure.
 
-## Workflow
+## Live figure workflow
 
 Work in this order. Stop where it says stop.
 
@@ -47,7 +56,7 @@ Work in this order. Stop where it says stop.
    `labbench`, `labkit`, `labwall`, `labcart`, `labcoat`), never one long one.
 3. **Pick the style.** If the brief names a style or a look, use it. Otherwise pick the one
    that suits the subject; `references/styles.md` has the catalogue. A style may repeat within a group.
-   One limit: a post cover must not share the style of the post before it by date
+   One limit: a post cover must differ in style from both neighbouring posts by date
    (`npm run figures:check -- --list` prints every figure by group and style). A brief for a
    "3D isometric hidden-line drawing, monoline" is a `three` scene drawn with the drawing
    kernel's pen (R-FIG-28; `references/styles.md`, "hidden-line").
@@ -116,7 +125,7 @@ passed" without reading the sheet is not done. Never describe a figure you did n
 | using `Math.random()` in `draw` | sample `noise` at `(x, t)`, or draw from the seeded `rng` once in `setup` |
 | adding a timer, listener or `requestAnimationFrame` | read `t`, `dt`, `pointer`, `hover`, `pulses` from the frame |
 | making the motion "just look alive" | make it say the idea, or make the figure `still` |
-| picking the style you used last time | read `--list`; take a style this group lacks |
+| picking the style you used last time | take the style the brief names, or the one that suits the subject; for a post cover read `--list` and differ from the covers next to it by date (R-FIG-16) |
 | drawing boxes and arrows | find the object whose working is the idea; or build a DOM diagram with real text |
 | building a scene from a one-word brief | propose the inventory, camera, signal and motion, and wait (R-FIG-27) |
 | drawing a three.js scene's lines with `EdgesGeometry` | the drawing kernel's `monoline` pen: hard edges plus the view's silhouette (R-FIG-28) |
@@ -128,10 +137,13 @@ passed" without reading the sheet is not done. Never describe a figure you did n
 | filling the frame edge to edge with ink | leave ground: coverage over 40% warns, over 50% fails |
 | tuning a threshold in `thresholds.json` to pass | the figure is wrong; change the figure |
 | saying it looks right without reading the sheet | run the loop and read `figures-out/<id>.png` |
+| letting a heavy scene work out its lines on every visit, or pop in late | bake its lines at the build, build it ahead and let it draw itself in by the rest time (WEB-PERF-4, WEB-PERF-6) |
+| drawing in after the scene has moved | draw in first, then move: a trace the scene plots itself (a chart, a curve) has the last word, or the motion check sees two equal frames |
+| reading 403s for `/@fs/…` files in the audit's console | `node_modules` is reached through a link outside the project; give the checkout its own (`npm ci`, or a hard-linked copy) |
 
 ## Files
 
-- `references/rules.md`: the rules, generated from the vault's Making figures deck (R-FIG-14 to 26 are the audit's thirteen, R-FIG-1 to 13 the rules for real things, seeds and judging, R-FIG-27 to 32 the brief and hidden-line scenes). Never edit it.
+- `references/rules.md`: the rules, generated from the vault's Making figures deck (R-FIG-14 to 26 are the audit's thirteen, R-FIG-1 to 13 the rules for real things, seeds and judging, R-FIG-27 to 32 the brief and hidden-line scenes, R-FIG-33 live or baked figures). Never edit it.
 - `references/styles.md`: the nine styles, when each suits a subject, and the recipe in kit calls.
 - `references/look.md`: what the sheet shows and the questions only eyes can answer.
 - `references/kit.md`: every kit call, the frame you are given, and the clock's guarantees.

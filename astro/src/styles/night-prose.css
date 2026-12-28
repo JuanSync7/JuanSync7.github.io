@@ -120,7 +120,7 @@
 .night .prose blockquote {
   margin: var(--hf-space-8) 0 0;
   padding-left: var(--hf-space-5);
-  border-left: 2px solid var(--nt-signal);
+  border-left: var(--nt-quote-rule-w) solid var(--nt-signal);
   color: var(--nt-ink);
 }
 

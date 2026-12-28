@@ -11,7 +11,7 @@
 .atlas p { margin: 0; color: var(--nt-ink-soft); }
 .atlas button, .atlas input { font: inherit; }
 .atlas button { cursor: pointer; }
-.atlas button:focus-visible, .atlas input:focus-visible { outline: 2px solid var(--nt-signal); outline-offset: var(--hf-space-1); }
+.atlas button:focus-visible, .atlas input:focus-visible { outline: var(--hf-focus-w) solid var(--nt-signal); outline-offset: var(--hf-space-1); }
 .atlas-controls { display: grid; gap: var(--hf-space-4); margin-block: var(--hf-space-2); }
 .atlas-controls fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .atlas-controls legend, .atlas-search > span { display: block; padding: 0; margin-bottom: var(--hf-space-2); font: var(--nt-fs-caption)/var(--nt-lh-body) var(--nt-mono); color: var(--nt-ink-muted); }

@@ -14,10 +14,14 @@ under `astro/src/`.
 | `styles/tokens/buttons.css` | paper actions: face, ink, printed edge, step | `--pa-*` |
 | `styles/tokens/presentation.css` | reading roles and measures for guides and slides | `--pr-*` |
 | `styles/tokens/blueprint.css` | the drafting look of the component blueprints | `--bp-*` |
+| `styles/tokens/games.css` | the games shelf: card line weights, table sizes, the plant's drawing and its timings | `--pp-game-*` |
+| `styles/tokens/trackers.css` | tracker pages: the sizes the dashboards, release articles and hub share that the site scale has no step for. Their colours and fonts are the paper tokens | `--pp-tracker-*` |
 | `styles/tokens/index.css` | the entry point; the import order matters | |
 | `styles/tokens/palette.ts` | the colour values JavaScript needs, and the `night` mirror figures draw with | |
 | `data/contrast-pairs.ts` | every colour pair that must be read, with its need (`text`, `large`, `decorative`) | |
-| `lib/design-tokens.ts` | publishes the tokens at `/tokens/` (W3C Design Tokens), read from the CSS | |
+| `lib/site-tokens.ts` | publishes the tokens at `/tokens/` (W3C Design Tokens), read from the CSS | |
+| `data/token-export.ts` | the names the export carries: its files, the resolver's name, the `$extensions` key | |
+| `lib/tokens/` | the code that reads, exports and measures tokens: a synced copy of `@juansync7/design-tokens`, never edited here | |
 | `styles/theme/figure-filters.ts` | fits the matrix that recolours night figures to the paper page, at build | |
 | `pages/design-system.astro` | the ledger: every token and shared component, shown live | |
 

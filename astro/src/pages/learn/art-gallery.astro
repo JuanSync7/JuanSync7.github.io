@@ -38,58 +38,106 @@ const spaces = [
 ] as const;
 ---
 <TrackerLayout title="Article art · system">
-  <article class="release-article" style="max-width:900px">
+  <article class="release-article gal-head">
     <a class="back" href={LIBRARY.articles}><span class="arr">←</span> back to field guides</a>
     <div class="eyebrow">Template concept</div>
     <h1>Article art</h1>
     <p class="sub">Two layers, composed per article: a <b>main art</b> (the subject) and an optional <b>3D background</b> (the space). Rule: if the main art already emulates a 3D object, it gets no background. Pure ink line-work, one solid accent, seeded by slug.</p>
   </article>
 
-  <section style="max-width:900px;margin:40px auto 0">
-    <h2 class="section" style="font-family:var(--display);font-size:24px;margin:0 0 4px">Main art</h2>
-    <p style="color:var(--muted);font-size:14px;margin:0 0 20px">The subject, shown with no background.</p>
-    <div style="display:grid;gap:48px">
+  <section class="gal gal-first">
+    <h2 class="section gal-title">Main art</h2>
+    <p class="gal-note">The subject, shown with no background.</p>
+    <div class="gal-list">
       {arts.map((x) => (
         <div>
           <ArticleArt seed={`gal-${x.m}`} motif={x.m} space="none" height={260} />
-          <div style="margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em"><b style="color:var(--txt)">{x.m}</b> · {x.note}</div>
+          <div class="gal-cap"><b>{x.m}</b> · {x.note}</div>
         </div>
       ))}
     </div>
   </section>
 
-  <section style="max-width:900px;margin:56px auto 0">
-    <h2 class="section" style="font-family:var(--display);font-size:24px;margin:0 0 4px">Relationships (hub)</h2>
-    <p style="color:var(--muted);font-size:14px;margin:0 0 20px">One <code>hub</code> motif, four <code>variant</code>s: many-to-many, many-to-one, one-to-many, and chains.</p>
-    <div style="display:grid;gap:48px">
+  <section class="gal">
+    <h2 class="section gal-title">Relationships (hub)</h2>
+    <p class="gal-note">One <code>hub</code> motif, four <code>variant</code>s: many-to-many, many-to-one, one-to-many, and chains.</p>
+    <div class="gal-list">
       {relations.map((x) => (
         <div>
           <ArticleArt seed={`gal-hub-${x.v}`} motif="hub" variant={x.v} space="none" height={260} />
-          <div style="margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em"><b style="color:var(--txt)">{x.v}</b> · {x.note}</div>
+          <div class="gal-cap"><b>{x.v}</b> · {x.note}</div>
         </div>
       ))}
     </div>
   </section>
 
-  <section style="max-width:900px;margin:56px auto 0">
-    <h2 class="section" style="font-family:var(--display);font-size:24px;margin:0 0 4px">3D backgrounds</h2>
-    <p style="color:var(--muted);font-size:14px;margin:0 0 20px">The space layer, shown on its own. Sits behind flat main arts only.</p>
-    <div style="display:grid;gap:48px">
+  <section class="gal">
+    <h2 class="section gal-title">3D backgrounds</h2>
+    <p class="gal-note">The space layer, shown on its own. Sits behind flat main arts only.</p>
+    <div class="gal-list">
       {spaces.map((x) => (
         <div>
           <ArticleArt seed={`gal-bg-${x.s}`} motif="none" space={x.s} height={240} />
-          <div style="margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em"><b style="color:var(--txt)">{x.s}</b> · {x.note}</div>
+          <div class="gal-cap"><b>{x.s}</b> · {x.note}</div>
         </div>
       ))}
     </div>
   </section>
 
-  <section style="max-width:900px;margin:56px auto 0">
-    <h2 class="section" style="font-family:var(--display);font-size:24px;margin:0 0 4px">Composed</h2>
-    <p style="color:var(--muted);font-size:14px;margin:0 0 20px">Flat main art + auto background (how it ships on an article).</p>
-    <div style="display:grid;gap:48px">
-      <div><ArticleArt seed="inference-end-to-end" motif="flow" height={280} /><div style="margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted)">flow + auto space</div></div>
-      <div><ArticleArt seed="how-inference-chips-are-built" motif="lattice" height={280} /><div style="margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted)">lattice (3D → no background)</div></div>
+  <section class="gal">
+    <h2 class="section gal-title">Composed</h2>
+    <p class="gal-note">Flat main art + auto background (how it ships on an article).</p>
+    <div class="gal-list">
+      <div><ArticleArt seed="inference-end-to-end" motif="flow" height={280} /><div class="gal-cap gal-cap-plain">flow + auto space</div></div>
+      <div><ArticleArt seed="how-inference-chips-are-built" motif="lattice" height={280} /><div class="gal-cap gal-cap-plain">lattice (3D → no background)</div></div>
     </div>
   </section>
 </TrackerLayout>
+
+<style>
+  .release-article.gal-head,
+  .gal {
+    max-width: var(--pp-tracker-art-w);
+  }
+
+  .gal {
+    margin: var(--hf-space-14) auto 0;
+  }
+
+  .gal.gal-first {
+    margin-top: var(--hf-space-10);
+  }
+
+  .gal h2.section.gal-title {
+    margin: 0 0 var(--hf-space-1);
+    font-family: var(--display);
+    font-size: var(--nt-fs-h3);
+  }
+
+  .gal-note {
+    margin: 0 0 var(--hf-space-5);
+    color: var(--muted);
+    font-size: var(--nt-fs-small);
+  }
+
+  .gal-list {
+    display: grid;
+    gap: var(--hf-space-12);
+  }
+
+  .gal-cap {
+    margin-top: var(--hf-space-2);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: var(--nt-fs-caption);
+    letter-spacing: 0.04em;
+  }
+
+  .gal-cap.gal-cap-plain {
+    letter-spacing: normal;
+  }
+
+  .gal-cap b {
+    color: var(--txt);
+  }
+</style>

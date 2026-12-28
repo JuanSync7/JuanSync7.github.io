@@ -1,0 +1,32 @@
+/* Tracker pages (/trackers/**): the sizes the dashboards, release articles and the hub share.
+   The rail, its gap and the main panel's width are in paper.css (--pp-tracker-rail-w, -gap,
+   -main-w), with the page frame they are measured against. Colours and fonts are the paper
+   tokens; a tracker has no palette of its own. */
+
+:root {
+  /* Type that the site scale has no step for: the page title, an article's title and the
+     figures in the stat bar, and the second-level heads (a sheet's title, an article's h2). */
+  --pp-tracker-fs-h1: 44px;
+  --pp-tracker-fs-title: 36px;
+  --pp-tracker-fs-head: 27px;
+  /* The reading column of a release article, and of the sheet a card opens. */
+  --pp-tracker-article-w: 760px;
+  /* The hub's row of cards: a wider column, with no rail beside it. */
+  --pp-tracker-hub-w: 980px;
+  /* The article-art sheet: as wide as the art runs before its frame crops a label. */
+  --pp-tracker-art-w: 900px;
+  /* The narrowest a comparison table gets before its wrapper scrolls. */
+  --pp-tracker-table-min: 560px;
+  /* The narrowest a use-case or pipeline card gets in its auto-filling grid. */
+  --pp-tracker-card-min: 300px;
+  /* The question column beside a full-width answer, and the narrowest a hub card gets. */
+  --pp-tracker-label-w: 260px;
+  /* A date column, and a version's card when the rail lies flat on a phone. */
+  --pp-tracker-date-w: 150px;
+  /* The dot on the version rail: odd, so the hairline runs through its centre. */
+  --pp-tracker-dot: 9px;
+  /* The room above a section heading. */
+  --pp-tracker-section-y: 72px;
+  /* The page behind an open sheet. */
+  --pp-tracker-veil: color-mix(in srgb, var(--pp-ink-shadow) 82%, transparent);
+}

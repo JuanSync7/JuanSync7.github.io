@@ -27,7 +27,7 @@ const shelves = await libraryShelves();
       </nav>
     </section>
     <section class="room" aria-label="The archive">
-      <LibraryArchive client:load shelves={shelves} />
+      <LibraryArchive client:idle shelves={shelves} />
       <noscript>
         {shelves.map((s) => (
           <section class="plain">
