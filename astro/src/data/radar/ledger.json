@@ -5252,6 +5252,424 @@
           "note": "2026-12-26 follow-up: 13 stars and the last push on 13 December."
         }
       ]
+    },
+    {
+      "day": "2026-12-27",
+      "focus": "follow-up",
+      "main": "2026-12-27-goodfence",
+      "search": "2026-12-27-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 340,
+          "picks": 3
+        },
+        {
+          "name": "catalogue sweep",
+          "reached": true,
+          "candidates": 108,
+          "picks": 1
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 8,
+          "picks": 3
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "st-n/goodfence",
+          "url": "https://github.com/st-n/goodfence",
+          "what": "A merge check that judges a change by the rules on the target branch, with a stop hook for coding agents. Release 0.18.0 fixes a case where the hook reported a problem and the agent stopped all the same.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 2,
+          "lastActivity": "2026-12-27",
+          "area": "Coding-agent ecosystem",
+          "fit": 5,
+          "fitWhy": "The profile names hooks, harnesses and deterministic checks. The release shows how a correct finding can still fail to block, and how to test for that.",
+          "verdict": "study",
+          "caution": "Two weeks old with 2 stars. The account of how Claude Code reads a hook's error text is the project's own and was not reproduced. It installs hooks, so it needs a security review before use. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "pavangupta352/stalegreen",
+          "url": "https://github.com/pavangupta352/stalegreen",
+          "what": "Hooks that record every test run by a coding agent with its exit status and block a claim of success when the run is old, failed or hidden behind a pipe.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 4,
+          "lastActivity": "2026-09-04",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile names hooks and deterministic checks. The verdict comes from a recorded exit status and file edits, not from a second model.",
+          "verdict": "study",
+          "caution": "4 stars and no push since 4 September. It rewrites commands before they run, so it needs a security review before use. Its measurements on session logs are the author's own. Only the start of the README was read.",
+          "featured": false
+        },
+        {
+          "repo": "jellive/false-green",
+          "url": "https://github.com/jellive/false-green",
+          "what": "A stop hook that blocks a coding agent from finishing when the code that depends on its change was never run by the tests.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-09-21",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile asks for checks over prompts. The author measured that written rules changed nothing on its test cases and replaced them with a check.",
+          "verdict": "study",
+          "caution": "No stars and three commits. The benchmark is small and the author's own. The README read here is in Korean. It installs a hook, so it needs a security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "tsurutanmen/verifygate",
+          "url": "https://github.com/tsurutanmen/verifygate",
+          "what": "A command that hands work to a coding agent only with a check that fails before the work starts, then looks for ways the check was satisfied without the work.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-09-30",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile asks for deterministic checks. It requires the check to be red first, which tells a passing result apart from a check that never could fail.",
+          "verdict": "study",
+          "caution": "No stars and seven commits. It runs an agent and a verify command from a work order, so it needs a security review first. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Eriemon/LogicSAT",
+          "url": "https://github.com/Eriemon/LogicSAT",
+          "what": "A checker that proves two hardware designs give the same outputs, or shows the first cycle and signal where they differ.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 2,
+          "lastActivity": "2026-12-25",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile names RTL and verification. A counterexample with a named cycle is a result a reader can replay.",
+          "verdict": "study",
+          "caution": "Five days old with 2 stars. It ships a prebuilt binary, so it needs a security review before use. Its proofs were not rerun. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Infinity-AI-Institute/specbench",
+          "url": "https://github.com/Infinity-AI-Institute/specbench",
+          "what": "A benchmark that measures speculative decoding on long coding-agent sessions with up to 256 users at once.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 3,
+          "lastActivity": "2026-12-22",
+          "area": "Inference engines and inference silicon",
+          "fit": 4,
+          "fitWhy": "The profile names inference engines. It reports the point where a speed-up turns into a slow-down.",
+          "verdict": "study",
+          "caution": "Five days old with 3 stars. One card type, one model and one build of the server, and the figures were not rerun. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "mizchi/excalictl",
+          "url": "https://github.com/mizchi/excalictl",
+          "what": "A command-line tool that keeps one diagram as an Excalidraw scene, so a person and a coding agent can take turns editing it.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 10,
+          "lastActivity": "2026-12-20",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "The profile lists diagrams. It checks that boxes and links survive a change of format.",
+          "verdict": "watch",
+          "caution": "Eight days old with 10 stars. It installs a browser to convert and check drawings and can ship as an agent skill, so it needs a security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": [
+        {
+          "repo": "st-n/goodfence",
+          "note": "2026-12-27 follow-up: release 0.18.0 on 24 December fixes a stop hook on Claude Code that reported a finding and let the agent stop, and one started through PowerShell that never held it. It is written up today."
+        },
+        {
+          "repo": "erkamyaman/rust-anything",
+          "note": "2026-12-27 follow-up: releases 6.4.0 and 6.4.1. The changelog and a commit of 23 December record security fixes that keep a crafted repository inside the project folder."
+        },
+        {
+          "repo": "itsthecsguy/ratchet",
+          "note": "2026-12-27 follow-up: releases 0.5.0 to 0.8.1 in four days. The 0.8 releases say rules may now stop commands they let through before, and fix many of those gaps."
+        },
+        {
+          "repo": "githubnext/pdd-kit",
+          "note": "2026-12-27 follow-up: releases 0.0.19 and 0.0.20 on 26 December. A TLA+ model that was passed when the checker had explored nothing is now marked unchecked, which can turn a passing run into a failing one."
+        },
+        {
+          "repo": "NVIDIA/SkillEvaluator",
+          "note": "2026-12-27 follow-up: no new tag. A commit of 21 December gives an incomplete security scan with no findings its own exit code, 3."
+        },
+        {
+          "repo": "alpkeskin/makegood",
+          "note": "2026-12-27 follow-up: release 0.4.0 on 23 December adds a list of what each agent may run, a stop switch and daily limits, with two breaking changes."
+        },
+        {
+          "repo": "hkust-zhiyao/LeanHardware",
+          "note": "2026-12-27 follow-up: an MIT licence was added on 23 December. There was none before."
+        },
+        {
+          "repo": "alexeyw/lot-map",
+          "note": "2026-12-27 follow-up: releases 0.16.2 and 0.16.3 on 23 December."
+        },
+        {
+          "repo": "Dodaios/ste80-humanizer",
+          "note": "2026-12-27 follow-up: release 4.2.0 on 21 December."
+        },
+        {
+          "repo": "axelered/papyrus",
+          "note": "2026-12-27 follow-up: release 0.8.0 on 21 December."
+        },
+        {
+          "repo": "mvplab-ai/agentdream",
+          "note": "2026-12-27 follow-up: release 0.2.0 on 21 December."
+        },
+        {
+          "repo": "eliransu/enterplace",
+          "note": "2026-12-27 follow-up: release 1.0.4 on 24 December."
+        },
+        {
+          "repo": "jwkim04/tesseract-npu",
+          "note": "2026-12-27 follow-up: two new tagged versions of its basis part on 22 and 23 December."
+        },
+        {
+          "repo": "inboxpraveen/relock",
+          "note": "2026-12-27 follow-up: release 0.6.0 on 24 December."
+        },
+        {
+          "repo": "vitorsilverio/pdfsift",
+          "note": "2026-12-27 follow-up: release 1.4.0 on 21 December moves the agent evaluation runners to a separate repository, and a security policy was added."
+        },
+        {
+          "repo": "senna-lang/gokaiju",
+          "note": "2026-12-27 follow-up: release 0.3.0 on 22 December."
+        },
+        {
+          "repo": "KerpetenSH/kerpeten",
+          "note": "2026-12-27 follow-up: release 0.16.1 on 21 December."
+        },
+        {
+          "repo": "beastrog/aethens",
+          "note": "2026-12-27 follow-up: releases 0.4.0 and 0.4.1 by 25 December."
+        },
+        {
+          "repo": "Felix140/tritone",
+          "note": "2026-12-27 follow-up: releases 0.8.0 to 0.10.0 between 21 and 24 December."
+        },
+        {
+          "repo": "lou1sxluv2302/trust-the-exit-code",
+          "note": "2026-12-27 follow-up: many tagged versions up to 0.9.4 on 23 December, with fixes to how its vulnerability scan reports that it did not scan."
+        },
+        {
+          "repo": "petar-nauka/project-harness",
+          "note": "2026-12-27 follow-up: releases 0.3.1 and 0.4.0 on 22 and 24 December."
+        },
+        {
+          "repo": "claix-dev/claix-core",
+          "note": "2026-12-27 follow-up: releases 0.4.0 and 0.4.1 on 25 and 26 December."
+        },
+        {
+          "repo": "ai4icer/ic-design-agent-skills",
+          "note": "2026-12-27 follow-up: first tagged release, 0.1.0, on 25 December."
+        },
+        {
+          "repo": "AmaLS367/AmaFloat",
+          "note": "2026-12-27 follow-up: release 0.3.0 on 26 December and GitHub stars at 75."
+        },
+        {
+          "repo": "Hugohong258/difftape",
+          "note": "2026-12-27 follow-up: release 1.1.0 on 22 December."
+        },
+        {
+          "repo": "fonecc/skill-trigger",
+          "note": "2026-12-27 follow-up: releases 0.3.0 to 0.3.2 between 22 and 26 December."
+        },
+        {
+          "repo": "alphauslabs/jennah",
+          "note": "2026-12-27 follow-up: about twenty new tags, up to 0.20.0 on 27 December."
+        },
+        {
+          "repo": "DeltaRAG-Studio/DeltaRAG",
+          "note": "2026-12-27 follow-up: releases 0.3.9 and 0.3.10 on 24 December. The search API would not answer for it, so stars and licence are unconfirmed."
+        },
+        {
+          "repo": "yonetomo113/memory-doctor",
+          "note": "2026-12-27 follow-up: no commit since 20 December. The search API would not answer for it, so stars and licence are unconfirmed."
+        },
+        {
+          "repo": "yulongwu-x/BriefCheck",
+          "note": "2026-12-27 follow-up: still cannot be read from this host, so it may be renamed, private or removed. Unconfirmed."
+        }
+      ]
+    },
+    {
+      "day": "2026-12-28",
+      "focus": "agent skills and playbooks",
+      "main": "2026-12-28-skillrouter",
+      "search": "2026-12-28-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 157,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 5,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "tqagxtqagx-sys/skillrouter",
+          "url": "https://github.com/tqagxtqagx-sys/skillrouter",
+          "what": "A local server that keeps a skill library outside a coding agent's own folders and hands over one skill when the agent searches for it.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-20",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "The profile asks for progressive disclosure and for skills that reliably fire. It ships the script behind its token figure, so the figure can be read apart.",
+          "verdict": "study",
+          "caution": "No stars. Its halved token count compares two of its own releases, with no run without a router. Its evaluation page and guide disagree on whether the search can answer with nothing. Setup downloads a program and edits agent settings, so it needs a security review. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "tdesc/SkillGraph",
+          "url": "https://github.com/tdesc/SkillGraph",
+          "what": "A compiler that turns a written procedure into a bounded graph of steps, so that code picks the next step and a model is asked only for what is left.",
+          "language": "HTML",
+          "license": "custom MIT-style, excludes Anthropic",
+          "stars": 4,
+          "lastActivity": "2026-12-23",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile prefers deterministic kernels over prompts. The author compares the same cases run from text and from the graph.",
+          "verdict": "study",
+          "caution": "4 stars and a week old. The licence is not a standard one and shuts out one company. The comparison is the author's own on built cases, one run each. It runs local operators without a sandbox, so it needs a security review. Only the start of the README and the licence were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "AJambla/agent-migrations",
+          "url": "https://github.com/AJambla/agent-migrations",
+          "what": "Two skills for framework upgrades, each with a read-only scan, a verification script and before and after sample projects.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 5,
+          "lastActivity": "2026-12-26",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile asks for playbooks with deterministic checks. The sample projects make the scripts fail and pass in a known way.",
+          "verdict": "study",
+          "caution": "5 stars and a week old. Two upgrade paths only. It runs scripts and codemods on a repository, so it needs a security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "rfaguiar/ai-architecture-skills",
+          "url": "https://github.com/rfaguiar/ai-architecture-skills",
+          "what": "A dozen skills for building AI systems, each tried on a task with and without the skill and graded blind.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-24",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile asks how skills are evaluated. Each skill keeps its trial scenarios beside it.",
+          "verdict": "study",
+          "caution": "No stars and days old. The author reports one run per arm graded by a model and calls it a signal, not proof. It ships scripts and can attack an application under test, so it needs a security review. Only parts of the README were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "kianooshaz/skillup",
+          "url": "https://github.com/kianooshaz/skillup",
+          "what": "A terminal program that lists, installs, updates and removes skills for many coding agents and marks the ones changed on disk.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 5,
+          "lastActivity": "2026-12-25",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "The profile lists skill registries. It compares a folder hash with a lock file to show what has drifted.",
+          "verdict": "watch",
+          "caution": "5 stars and days old. It fetches skills from outside sources and needs a security review, as does anything it installs. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "dhirendra1729/every-skill",
+          "url": "https://github.com/dhirendra1729/every-skill",
+          "what": "A router that holds a large set of pinned skills in an unlinked folder and shows the agent a single entry skill.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-12-22",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "The profile names one agent with many playbooks. It reports routing tests that include cases where no skill should be chosen.",
+          "verdict": "watch",
+          "caution": "2 stars and a week old. Its routing figures are its own and were not rerun. It bundles many outside skills and installs hooks, so it needs a security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -6002,7 +6420,7 @@
     {
       "repo": "st-n/goodfence",
       "url": "https://github.com/st-n/goodfence",
-      "what": "A merge check that judges a change by the rules on the target branch, so one pull request cannot loosen a rule and break it at once. It also offers agent stop hooks.",
+      "what": "A merge check that judges a change by the rules on the target branch, with a stop hook for coding agents. Release 0.18.0 fixes a case where the hook reported a problem and the agent stopped all the same.",
       "area": "Coding-agent ecosystem",
       "verdict": "study",
       "firstSeen": "2026-12-24"
@@ -6118,6 +6536,78 @@
       "area": "Static-site and design tooling for an Astro site",
       "verdict": "study",
       "firstSeen": "2026-12-26"
+    },
+    {
+      "repo": "pavangupta352/stalegreen",
+      "url": "https://github.com/pavangupta352/stalegreen",
+      "what": "Hooks that record every test run by a coding agent with its exit status and block a claim of success when the run is old, failed or hidden behind a pipe.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-27"
+    },
+    {
+      "repo": "jellive/false-green",
+      "url": "https://github.com/jellive/false-green",
+      "what": "A stop hook that blocks a coding agent from finishing when the code that depends on its change was never run by the tests.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-27"
+    },
+    {
+      "repo": "tsurutanmen/verifygate",
+      "url": "https://github.com/tsurutanmen/verifygate",
+      "what": "A command that hands work to a coding agent only with a check that fails before the work starts, then looks for ways the check was satisfied without the work.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-27"
+    },
+    {
+      "repo": "Eriemon/LogicSAT",
+      "url": "https://github.com/Eriemon/LogicSAT",
+      "what": "A checker that proves two hardware designs give the same outputs, or shows the first cycle and signal where they differ.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2026-12-27"
+    },
+    {
+      "repo": "Infinity-AI-Institute/specbench",
+      "url": "https://github.com/Infinity-AI-Institute/specbench",
+      "what": "A benchmark that measures speculative decoding on long coding-agent sessions with up to 256 users at once.",
+      "area": "Inference engines and inference silicon",
+      "verdict": "study",
+      "firstSeen": "2026-12-27"
+    },
+    {
+      "repo": "tqagxtqagx-sys/skillrouter",
+      "url": "https://github.com/tqagxtqagx-sys/skillrouter",
+      "what": "A local server that keeps a skill library outside a coding agent's own folders and hands over one skill when the agent searches for it.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "repo": "tdesc/SkillGraph",
+      "url": "https://github.com/tdesc/SkillGraph",
+      "what": "A compiler that turns a written procedure into a bounded graph of steps, so that code picks the next step and a model is asked only for what is left.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "repo": "AJambla/agent-migrations",
+      "url": "https://github.com/AJambla/agent-migrations",
+      "what": "Two skills for framework upgrades, each with a read-only scan, a verification script and before and after sample projects.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "repo": "rfaguiar/ai-architecture-skills",
+      "url": "https://github.com/rfaguiar/ai-architecture-skills",
+      "what": "A dozen skills for building AI systems, each tried on a task with and without the skill and graded blind.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
     }
   ],
   "seen": [
@@ -7036,6 +7526,54 @@
     {
       "repo": "merfolk-js/mermaid-kit",
       "day": "2026-12-26"
+    },
+    {
+      "repo": "pavangupta352/stalegreen",
+      "day": "2026-12-27"
+    },
+    {
+      "repo": "jellive/false-green",
+      "day": "2026-12-27"
+    },
+    {
+      "repo": "tsurutanmen/verifygate",
+      "day": "2026-12-27"
+    },
+    {
+      "repo": "Eriemon/LogicSAT",
+      "day": "2026-12-27"
+    },
+    {
+      "repo": "Infinity-AI-Institute/specbench",
+      "day": "2026-12-27"
+    },
+    {
+      "repo": "mizchi/excalictl",
+      "day": "2026-12-27"
+    },
+    {
+      "repo": "tqagxtqagx-sys/skillrouter",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "tdesc/SkillGraph",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "AJambla/agent-migrations",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "rfaguiar/ai-architecture-skills",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "kianooshaz/skillup",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "dhirendra1729/every-skill",
+      "day": "2026-12-28"
     }
   ],
   "featured": [
@@ -7198,6 +7736,16 @@
       "repo": "Leejinhoe/hoelder-budget-kernels",
       "day": "2026-12-26",
       "id": "2026-12-26-hoelder-budget-kernels"
+    },
+    {
+      "repo": "st-n/goodfence",
+      "day": "2026-12-27",
+      "id": "2026-12-27-goodfence"
+    },
+    {
+      "repo": "tqagxtqagx-sys/skillrouter",
+      "day": "2026-12-28",
+      "id": "2026-12-28-skillrouter"
     }
   ]
 }
