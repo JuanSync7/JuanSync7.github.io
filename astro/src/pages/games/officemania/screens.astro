@@ -1,0 +1,126 @@
+---
+import NightPage from '../../../layouts/NightPage.astro';
+import NightNav from '../../../components/layout/NightNav.astro';
+import NightFooter from '../../../components/layout/NightFooter.astro';
+import Office from '../../../components/games/officemania/Office.tsx';
+import PhoneChat from '../../../components/games/officemania/PhoneChat.tsx';
+import PhoneMail from '../../../components/games/officemania/PhoneMail.tsx';
+import PhoneView from '../../../components/games/officemania/PhoneView.tsx';
+import Start from '../../../components/games/officemania/Start.tsx';
+import Task from '../../../components/games/officemania/tasks/Task.tsx';
+import { specimen } from '../../../components/games/officemania/specimen';
+import { REGION } from '../../../components/games/officemania/words';
+import { OFFICEMANIA } from '../../../data/officemania';
+import '../../../components/ui/pixel-button.css';
+import '../../../components/games/game-page.css';
+import '../../../components/games/officemania/officemania.css';
+import '../../../components/games/officemania/officemania-phone.css';
+import '../../../components/games/officemania/screens.css';
+
+/** Every screen of Officemania at rest, dealt by the game itself from one fixed draw at the build
+ *  (components/games/officemania/specimen.ts). Nothing here can be pressed: it is the page its
+ *  blueprints are measured on, and where the whole game can be read at once. */
+const s = await specimen();
+const still = (): void => undefined;
+const phone = (view: typeof s.lobby.seat) => ({ view, status: { s: 'joined' as const }, refusal: null, send: still });
+const office = (view: typeof s.lobby.office, joinUrl: string | null = null) => ({ view, code: s.code, host: s.host, joinUrl, onNew: still });
+const read = { first: null, seen: {}, read: still };
+---
+
+<NightPage title="Officemania, every screen · Games · Juan Kok" description="Every screen of Officemania at rest, as its blueprints measure them." noindex>
+  <NightNav current="games" />
+  <main class="nt-wrap nt-section game-page om-screens" inert>
+    <header class="game-head">
+      <a class="game-label" href="/games/officemania/">// games · {OFFICEMANIA.title.toLowerCase()}</a>
+      <h1>Every screen, at rest</h1>
+      <p>One year of the game, dealt at the build with nobody pressing anything. Its blueprints are measured here.</p>
+    </header>
+
+    <section class="om-shown" id="door">
+      <h2 class="om-shown-label">// the door</h2>
+      <div class="om-game"><Start rooms={false} onJoin={still} onPractice={still} onTable={still} onHost={still} /></div>
+    </section>
+
+    <section class="om-shown" id="setup">
+      <h2 class="om-shown-label">// company setup</h2>
+      <div class="om-game">
+        <div class="om-practice" data-side="office">
+          <section class="om-side" data-is="office">
+            <p class="om-region">{REGION.office}</p>
+            <Office {...office(s.lobby.office)} />
+          </section>
+          <section class="om-side" data-is="phones">
+            <p class="om-region">{REGION.phone}</p>
+            <div class="om-seats"><div class="om-seat" data-shown><PhoneView phone={phone(s.lobby.seat)} onLeave={still} /></div></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-shown" id="quarter">
+      <h2 class="om-shown-label">// a quarter</h2>
+      <div class="om-game">
+        <div class="om-practice" data-side="phone">
+          <section class="om-side" data-is="office">
+            <p class="om-region">{REGION.office}</p>
+            <Office {...office(s.quarter.office)} />
+          </section>
+          <section class="om-side" data-is="phones">
+            <p class="om-region">{REGION.phone}</p>
+            <div class="om-seats"><div class="om-seat" data-shown><PhoneView phone={phone(s.quarter.seat)} onLeave={still} /></div></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-shown" id="office-screen">
+      <h2 class="om-shown-label">// the office screen, whole</h2>
+      <div class="om-game"><Office {...office(s.quarter.office)} /></div>
+    </section>
+
+    <section class="om-shown" id="mail-and-chat">
+      <h2 class="om-shown-label">// mail and chat</h2>
+      <div class="om-game">
+        <div class="om-seats">
+          <div class="om-seat" data-shown><div class="om-phone"><PhoneMail view={s.ended.seat} send={still} /></div></div>
+          <div class="om-seat" data-shown><div class="om-phone"><PhoneMail view={s.quarter.seat} send={still} draft={{}} /></div></div>
+          <div class="om-seat" data-shown><div class="om-phone"><PhoneChat view={s.quarter.seat} send={still} {...read} /></div></div>
+          <div class="om-seat" data-shown><div class="om-phone"><PhoneChat view={s.quarter.seat} send={still} {...read} draft={{}} /></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-shown" id="cards">
+      <h2 class="om-shown-label">// the cards this year dealt</h2>
+      <div class="om-game">
+        <div class="om-seats">
+          {s.cards.map(({ card, now }) => (
+            <div class="om-seat" data-shown><div class="om-phone"><Task item={card} now={now} act={still} say={still} go={still} /></div></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="om-shown" id="ending">
+      <h2 class="om-shown-label">// the ending</h2>
+      <div class="om-game">
+        <div class="om-practice" data-side="phone">
+          <section class="om-side" data-is="office">
+            <p class="om-region">{REGION.office}</p>
+            <Office {...office(s.ended.office)} />
+          </section>
+          <section class="om-side" data-is="phones">
+            <p class="om-region">{REGION.phone}</p>
+            <div class="om-seats"><div class="om-seat" data-shown><PhoneView phone={phone(s.ended.seat)} onLeave={still} /></div></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="om-shown" id="for-phones">
+      <h2 class="om-shown-label">// an office for phones, on a television</h2>
+      <div class="om-game"><div class="om-screen"><Office {...office(s.quarter.office, '/games/officemania/')} /></div></div>
+    </section>
+  </main>
+  <NightFooter />
+</NightPage>

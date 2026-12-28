@@ -21,7 +21,7 @@ export default function Office(p: OfficeProps) {
       </header>
       {view.phase === 'lobby' ? <OfficeLobby {...p} /> : view.phase === 'ended' ? <OfficeEnding view={view} onNew={p.onNew} onAgain={() => p.host.again()} /> : <OfficeYear view={view} />}
       {view.phase !== 'lobby' && (
-        <section className="om-panel">
+        <section className="om-panel om-at-desks">
           <h3 className="om-kicker">{HEAD.desks}</h3>
           <ul className="om-desks">
             {view.desks.map((d) => {

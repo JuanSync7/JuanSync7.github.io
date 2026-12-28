@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import '../ui/pixel-button.css';
+import './game-button.css';
 
 interface Props {
   children: ReactNode;

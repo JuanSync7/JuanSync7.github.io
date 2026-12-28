@@ -107,17 +107,6 @@
   width: 100%;
 }
 
-.game-button {
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.game-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .pits-actions {
   display: flex;
   flex-wrap: wrap;
@@ -389,11 +378,6 @@
 
 .pits-verdict .pits-kicker {
   margin-bottom: 0;
-}
-
-/* The label carries its face's colour itself, so its contrast is measured against what it sits on. */
-.game-button .pb-label {
-  background: var(--pb-face);
 }
 
 /* A beginner hint: a line on how to play, by the hand, until it is dismissed or its moment passes. */

@@ -1,33 +1,23 @@
 /* Under Officemania's board: what the game is in one drawing, what a table needs, and where it
-   stands. Hairlines on the page's ground, the signal only on what is live. */
+   stands. Hairlines on the page's ground, the drawing on the paper itself, the signal only on what is live. */
 .office-brief {
   margin-top: var(--pp-game-page-gap);
-  padding-top: var(--hf-space-8);
+  padding-top: var(--pp-om-screen-gap);
   border-top: 1px solid var(--nt-line);
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: var(--hf-space-8);
+  gap: var(--pp-om-screen-gap) var(--pp-om-side-gap);
   align-items: start;
-}
-
-.office-brief-art {
-  --pp-ground: var(--nt-panel);
-  --pp-rule: var(--nt-line);
-  --pp-ink-strong: var(--nt-ink);
-  --pp-signal: var(--nt-signal);
-  --pp-signal-text: var(--nt-signal-text);
-  background: var(--nt-panel);
-  border-radius: var(--hf-radius-2xl);
 }
 
 .office-brief-words {
   display: flex;
   flex-direction: column;
-  gap: var(--hf-space-5);
+  gap: var(--pp-om-section-pad);
 }
 
 .office-brief-label {
-  margin-bottom: var(--hf-space-2);
+  margin-bottom: var(--pp-om-stack);
   font-family: var(--nt-mono);
   font-size: var(--nt-fs-meta);
   color: var(--nt-signal-text);
@@ -56,12 +46,12 @@
 .office-jobs dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--hf-space-8);
+  gap: 0 var(--pp-om-side-gap);
   margin: 0;
 }
 
 .office-jobs dl > div {
-  padding: var(--hf-space-3) 0;
+  padding: var(--pp-om-stack) 0;
   border-top: 1px solid var(--nt-line);
 }
 
@@ -94,4 +84,9 @@
   .office-jobs dl {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The drawing stands on the paper itself, with no frame round it. */
+.office-brief-art .rule-step-art {
+  border: 0;
 }

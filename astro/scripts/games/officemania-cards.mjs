@@ -11,11 +11,11 @@
 // It prints a table of kind, end, width and where each was met, and fails when a kind or an end an
 // office was opened for was never met. The clock and the dice are held as the play-through's are
 // (ui/draw.mjs), so every run is dealt the same games: it cannot fail on the draw.
-// --plant=lane, wide, back, dim or blind plants a fault first, to prove the run fails on it:
+// --plant=lane, wide, dim or blind plants a fault first, to prove the run fails on it:
 //   lane   a lane of the biscuit jar 43 px wide          wide   a card wider than its phone
-//   back   the lanes' gap as it was before the fix        dim    a card's words too faint by night
+//   dim    a card's words too faint by night
 //   blind  the biscuit jar is passed over as if never dealt (a fault of the run, not of the page)
-// Usage: node scripts/games/officemania-cards.mjs [--url=http://127.0.0.1:4400] [--width=390] [--office=pairs|together|single|mess|chains] [--side=practice|table] [--add=<n>] [--seconds=<n>] [--draw=fresh|<number>] [--plant=lane|wide|back|dim|blind]
+// Usage: node scripts/games/officemania-cards.mjs [--url=http://127.0.0.1:4400] [--width=390] [--office=pairs|together|single|mess|chains] [--side=practice|table] [--add=<n>] [--seconds=<n>] [--draw=fresh|<number>] [--plant=lane|wide|dim|blind]
 // With --office or --side only that part is opened, and only what it was opened for is held to be met.
 // --add opens each office once, on the run's draw plus n, and --seconds watches no longer than n: the two
 // are for finding a draw that deals an office what it wants (ui/card-offices.mjs says which were chosen).
@@ -35,7 +35,6 @@ const WIDTH = Number(arg('width') ?? 390);
 const STYLES = {
   lane: '.om-game .om-lane { flex: none; width: 43px; }',
   wide: '.om-game .om-task { min-width: 40rem; }',
-  back: '.om-game .om-lanes { gap: var(--hf-space-2); }',
   dim: '@media (prefers-color-scheme: dark) { .om-game .om-task > p { color: #555a62; } }',
 };
 const plant = arg('plant');

@@ -36,7 +36,7 @@ export default function TaskBody(p: TaskProps) {
     case 'approve':
       return main(H.approve, W.BUTTON.approve, () => act({ a: 'approve' }));
     case 'send_file':
-      if (lead) return v.sent === true ? <p>{W.SAY.sent}</p> : main(H.write_mail, W.BUTTON.write_mail, () => go('mail'), { 'data-file': str(v.file) ?? undefined, 'data-to': str(v.to) ?? undefined });
+      if (lead) return v.sent === true ? <p>{W.SAY.sent}</p> : main(H.write_mail, W.BUTTON.write_mail, () => go('mail', null, { to: str(v.to), file: str(v.file) }), { 'data-file': str(v.file) ?? undefined, 'data-to': str(v.to) ?? undefined });
       return num(v.arrived) === null ? <p>{W.SAY.nothing_arrived}</p> : main(H.open_inbox, W.BUTTON.in_inbox, () => go('mail'));
     case 'introduce':
       if (v.typed === true) return <p>{W.SAY.typed_yours}</p>;
@@ -74,7 +74,7 @@ export default function TaskBody(p: TaskProps) {
         </>
       );
     case 'start_group':
-      if (lead && v.started !== true) return main(H.start_group, W.BUTTON.start_group, () => go('chat'), { 'data-group': str(v.name) ?? undefined, 'data-members': JSON.stringify(strs(v.members)) });
+      if (lead && v.started !== true) return main(H.start_group, W.BUTTON.start_group, () => go('chat', null, { group: str(v.name), members: strs(v.members) }), { 'data-group': str(v.name) ?? undefined, 'data-members': JSON.stringify(strs(v.members)) });
       if (lead) return <p>{W.waitingReply(strs(v.waiting))}</p>;
       return v.replied === true ? <p>{W.SAY.replied}</p> : main(H.reply_in_chat, W.BUTTON.reply_in_chat, () => go('chat', num(v.group)), { 'data-group': str(v.name) ?? undefined });
     case 'expense_claim': {
