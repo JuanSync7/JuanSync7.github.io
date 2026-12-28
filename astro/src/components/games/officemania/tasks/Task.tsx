@@ -2,6 +2,7 @@ import { CONFIG } from '../../../../lib/games/officemania/src/engine/config';
 import { clock, str } from '../../../../lib/games/officemania/web/src/read';
 import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
 import { HOOK as H } from '../../../../lib/games/officemania/web/src/hooks';
+import GameButton from '../../GameButton';
 import TaskBody from './TaskBody';
 import type { TaskProps } from './task-props';
 
@@ -23,9 +24,9 @@ export default function Task(p: TaskProps) {
       {item.presence === 'together' && item.with.length > 0 && <p className="om-advice">{W.sitWith(item.with)}</p>}
       <TaskBody {...p} />
       {say && (
-        <button type="button" className="om-key om-say" data-om={H.say} data-fact={item.view.fact ? JSON.stringify(item.view.fact) : undefined} onClick={() => p.say(W.sayTo(item.with[0] ?? '', say), item.view.fact)}>
+        <GameButton hook={H.say} variant="outline" data={{ 'data-fact': item.view.fact ? JSON.stringify(item.view.fact) : undefined }} onClick={() => p.say(W.sayTo(item.with[0] ?? '', say), item.view.fact)}>
           {W.BUTTON.say}
-        </button>
+        </GameButton>
       )}
     </article>
   );
