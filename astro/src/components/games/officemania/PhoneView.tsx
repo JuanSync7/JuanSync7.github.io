@@ -10,6 +10,7 @@ import PhoneChat from './PhoneChat';
 import PhoneEnding from './PhoneEnding';
 import PhoneMail from './PhoneMail';
 import Task from './tasks/Task';
+import type { Draft } from './tasks/task-props';
 import { useAnnounce } from './useAnnounce';
 import { unreadIn, type Seen } from './words';
 
@@ -35,6 +36,7 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
   const [tab, setTab] = useState<Tab>('desk');
   const [seen, setSeen] = useState<Seen>({});
   const [first, setFirst] = useState<number | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
   const read = useCallback((group: number, post: number) => setSeen((s) => ({ ...s, [group]: post })), []);
   const { view, status, send } = phone;
   const heard = useAnnounce(view);
@@ -62,8 +64,9 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
     chat: W.chatTab(view.groups.reduce((n, g) => n + unreadIn(g, seen, me), 0)),
     staff: W.BUTTON.staff,
   };
-  const open = (next: Tab, group: number | null = null): void => {
+  const open = (next: Tab, group: number | null = null, asked: Draft | null = null): void => {
     setFirst(group);
+    setDraft(asked);
     setTab(next);
   };
   return (
@@ -78,7 +81,14 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
       </header>
       {view.meter && <Meter meter={view.meter} strikes={view.strikes} />}
       {/* Always here, so what it comes to say is heard: a new task, the year moving on. */}
-      <p className="nt-sr" role="status" data-om={H.heard} data-said={heard.said} data-tasks={JSON.stringify(heard.tasks)} data-phase={heard.phase}>
+      <p
+        className="nt-sr"
+        role="status"
+        data-om={H.heard}
+        data-said={heard.said}
+        data-tasks={JSON.stringify(heard.tasks)}
+        data-phase={heard.phase}
+      >
         {heard.line}
       </p>
       {phone.refusal && (
@@ -97,7 +107,9 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
         <>
           {view.phase === 'lobby' && <p data-om={H.welcome}>{W.welcome(view.company)}</p>}
           {view.phase === 'first_day' && view.tray.length === 0 && <p>{W.SAY.met}</p>}
-          {view.phase === 'review' && <p>{W.review(view.review_ms_left === null ? null : clock(view.review_ms_left))}</p>}
+          {view.phase === 'review' && (
+            <p>{W.review(view.review_ms_left === null ? null : clock(view.review_ms_left))}</p>
+          )}
           {view.phase === 'ended' && <PhoneEnding view={view} />}
           {view.phase === 'quarter' && view.tray.length === 0 && <p>{W.SAY.tray_empty}</p>}
           {view.tray.map((item) => (
@@ -108,14 +120,15 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
               act={(action) => send({ t: 'act', task: item.id, action })}
               go={open}
               say={(text, fact) => {
-                if (everyone) send({ t: 'chat.post', group: everyone.id, text, parent: null, ...(fact ? { fact } : {}) });
+                if (everyone)
+                  send({ t: 'chat.post', group: everyone.id, text, parent: null, ...(fact ? { fact } : {}) });
               }}
             />
           ))}
         </>
       )}
-      {tab === 'mail' && <PhoneMail view={view} send={send} />}
-      {tab === 'chat' && <PhoneChat view={view} send={send} first={first} seen={seen} read={read} />}
+      {tab === 'mail' && <PhoneMail view={view} send={send} draft={draft} />}
+      {tab === 'chat' && <PhoneChat view={view} send={send} first={first} seen={seen} read={read} draft={draft} />}
       {tab === 'staff' && (
         <ul className="om-staff">
           {view.staff.map((s) => (

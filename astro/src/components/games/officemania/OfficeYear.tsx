@@ -1,13 +1,21 @@
+import { useState } from 'react';
 import type { OfficeView } from '../../../lib/games/officemania/src/engine/views';
 import { clock } from '../../../lib/games/officemania/web/src/read';
 import * as W from '../../../lib/games/officemania/web/src/words/office';
 import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import Meter from './Meter';
+import { OWN } from './hooks';
 import NewsLine from './NewsLine';
+import { earlierNews } from './words';
 
-/** The year in play on the office screen: the CEO meter, the quarters so far and the office news. */
+/** How many lines of the office news stand open: the rest are a press away. */
+const NEWEST = 4;
+
+/** The year in play on the office screen: the CEO meter, the office news and the quarters so far. */
 export default function OfficeYear({ view }: { view: OfficeView }) {
+  const [all, setAll] = useState(false);
   const last = view.reviews[view.reviews.length - 1];
+  const news = [...view.news].reverse();
   return (
     <div className="om-year">
       <section className="om-panel om-year-top">
@@ -26,7 +34,21 @@ export default function OfficeYear({ view }: { view: OfficeView }) {
           </p>
         )}
       </section>
-      <section className="om-panel">
+      {/* The newest of the news is the line to read; what came before it is one press away. */}
+      <section className="om-panel om-news">
+        <h3 className="om-kicker">{W.HEAD.news}</h3>
+        <ul className="om-ticker" data-om={H.news} aria-label={W.HEAD.news}>
+          {news.map((n, i) => (
+            <NewsLine key={news.length - i} news={n} hidden={!all && i >= NEWEST} />
+          ))}
+        </ul>
+        {!all && news.length > NEWEST && (
+          <button type="button" className="om-link" data-om={OWN.news_earlier} onClick={() => setAll(true)}>
+            {earlierNews(news.length - NEWEST)}
+          </button>
+        )}
+      </section>
+      <section className="om-panel om-past">
         <h3 className="om-kicker">{W.HEAD.quarters}</h3>
         {view.reviews.length === 0 ? (
           <p className="om-about">{W.SAY.none_finished}</p>
@@ -47,14 +69,6 @@ export default function OfficeYear({ view }: { view: OfficeView }) {
             ))}
           </ul>
         )}
-      </section>
-      <section className="om-panel">
-        <h3 className="om-kicker">{W.HEAD.news}</h3>
-        <ul className="om-ticker" data-om={H.news} tabIndex={0} aria-label={W.HEAD.news}>
-          {[...view.news].reverse().map((n, i) => (
-            <NewsLine key={i} news={n} />
-          ))}
-        </ul>
       </section>
     </div>
   );

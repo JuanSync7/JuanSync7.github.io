@@ -6,7 +6,7 @@ import { OWN } from './hooks';
 import type { Mode } from './modes';
 import Office from './Office';
 import Seat from './Seat';
-import { SIDE } from './words';
+import { REGION, SIDE } from './words';
 
 interface Props {
   code: string;
@@ -34,25 +34,55 @@ export default function PracticeOffice({ code, mode, onNew, onLeave }: Props) {
   const seats = Array.from({ length: mode.phones }, (_x, i) => i + 1);
   const many = mode.phones > 1;
   return (
-    <div className="om-practice" data-side={side === 0 ? 'office' : 'phone'} data-table={many || undefined}>
+    <div
+      className="om-practice"
+      data-side={side === 0 ? 'office' : 'phone'}
+      data-setup={setup || undefined}
+      data-table={many || undefined}
+    >
       <div className="om-tabs om-sides" role="group" aria-label={SIDE.group}>
         <button type="button" data-om={OWN.side_office} aria-pressed={side === 0} onClick={() => setSide(0)}>
           {SIDE.office}
         </button>
         {seats.map((n) => (
-          <button type="button" key={n} data-om={OWN.side_phone} data-seat={n} aria-pressed={side === n} onClick={() => setSide(n)}>
+          <button
+            type="button"
+            key={n}
+            data-om={OWN.side_phone}
+            data-seat={n}
+            aria-pressed={side === n}
+            onClick={() => setSide(n)}
+          >
             {many ? SIDE.seat(n) : SIDE.phone}
           </button>
         ))}
       </div>
-      <Office view={view} code={code} host={host.current} joinUrl={null} onNew={onNew} />
-      <div className="om-seats">
-        {seats.map((n) => (
-          <div className="om-seat" key={n} data-shown={side === n || undefined}>
-            <Seat kept={`${mode.kept}-seat${n === 1 ? '' : `-${n}`}`} seat={n} named={many} join={() => rooms.join(code)} onLeave={onLeave} />
-          </div>
-        ))}
-      </div>
+      {/* Both screens of the game on one page. Where there is no room beside the phone, the office screen
+          stands over it as a band: the CEO meter and the newest of the news. */}
+      <section className="om-side" data-is="office" aria-label={SIDE.office}>
+        <p className="om-region" aria-hidden="true">
+          {REGION.office}
+        </p>
+        <Office view={view} code={code} host={host.current} joinUrl={null} onNew={onNew} />
+      </section>
+      <section className="om-side" data-is="phones" aria-label={many ? REGION.phones : SIDE.phone}>
+        <p className="om-region" aria-hidden="true">
+          {many ? REGION.phones : REGION.phone}
+        </p>
+        <div className="om-seats">
+          {seats.map((n) => (
+            <div className="om-seat" key={n} data-shown={side === n || undefined}>
+              <Seat
+                kept={`${mode.kept}-seat${n === 1 ? '' : `-${n}`}`}
+                seat={n}
+                named={many}
+                join={() => rooms.join(code)}
+                onLeave={onLeave}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

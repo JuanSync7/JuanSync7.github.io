@@ -8,8 +8,16 @@ export interface TaskProps {
   act: (action: Action) => void;
   /** Posts a line in the group everyone is in, with what it says as data beside it. */
   say: (text: string, fact: Fact | undefined) => void;
-  /** Opens mail or chat. A group's id opens chat on that group. */
-  go: (tab: 'mail' | 'chat', group?: number | null) => void;
+  /** Opens mail or chat. A group's id opens chat on that group; a draft opens a new mail or a new group with what the card names filled in. */
+  go: (tab: 'mail' | 'chat', group?: number | null, draft?: Draft) => void;
+}
+
+/** What a card names for the mail or the group it asks for, as its view holds it. */
+export interface Draft {
+  to?: string | null;
+  file?: string | null;
+  group?: string | null;
+  members?: string[];
 }
 
 /** What a button holds as plain data beside its hook. */

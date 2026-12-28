@@ -10,6 +10,11 @@ export const OWN = {
   // Which side of a practice office shows, where the page is too narrow for both. A phone's carries `data-seat`.
   side_office: 'side-office',
   side_phone: 'side-phone',
+  // The third of the mail's tabs and the last of the chat's: a new mail, a new group. The game's own page keeps both forms open under the lists.
+  mail_new: 'mail-new',
+  group_new: 'group-new',
+  // The office news from before the newest, which the office screen folds away.
+  news_earlier: 'news-earlier',
 } as const;
 
 export type OwnHook = (typeof OWN)[keyof typeof OWN];
