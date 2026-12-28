@@ -1,7 +1,7 @@
 # ISO 3098 lettering
 
 Lettering for engineering drawings, ISO 3098 type B, vertical. The characters are pen strokes
-drawn from the standard's construction rules, not traced from any existing font, so it carries
+drawn from the standard's construction rules, not traced from any existing font and not certified against the standard's figures, so it carries
 no other font's licence. This folder is the one source: it lives in the experience vault's
 playbook `Playbooks/lettering`, and each project holds a synced copy it never edits (R-LET-4).
 

@@ -47,10 +47,10 @@
     },
     "design-system": {
       ".claude/skills/design-system/SKILL.md": "879f12d5ba8a6296e1a531f5cdeb5c3c43d3c0cf324ac0c9641ce79eec2f4ba8",
-      ".claude/skills/design-system/references/checks.md": "c65a9f81612a7312b8541fadef939d6ed32320a192ff8855a6cba1131d4b5eb2",
+      ".claude/skills/design-system/references/checks.md": "fca0ab85ca8f8ccb324a0de4013e9e3f22de3faffe5b48e6aca592bd5c88d742",
       ".claude/skills/design-system/references/look.md": "0546d513f1f2304b42fe10072a1dbd2b9c2e96dc4503061127358d19cd638cb5",
       ".claude/skills/design-system/references/rules.md": "f44d214a9dc41e57d80989de32828f85e61c5d7718b1816719cf5b20d73c368a",
-      ".claude/skills/design-system/references/tokens.md": "0212ff010b279d74a8d73ab4b99218fe635d37673c762bc921a7abd697195a28"
+      ".claude/skills/design-system/references/tokens.md": "d2b0d3c79ac41f4d3fe9f25bc930b09dcb4170140f733daca5b771c2d85c24b7"
     },
     "drawing": {
       ".claude/skills/drawing/LOOK.md": "26fc887267cb28e8b5a345786d6efdb2c39edbffbe56ccfd24e0aaa41c483bb0",
@@ -76,11 +76,11 @@
       "astro/src/figures/kit/drawing/views.ts": "abb50ad0df30f576328100eeca8e8a1a9d2e12d9141ab02d22327748c1cde915"
     },
     "figure": {
-      ".claude/skills/figure/SKILL.md": "5c987451a39c5a3c5f719da4fd2fcf63b4e9ddadbb5c80796cbcd32ea8783d7d",
+      ".claude/skills/figure/SKILL.md": "65ad44a8ee5874a3dd8ba909d7335f3bfe4afff2ff8d99940a372466070edd4a",
       ".claude/skills/figure/references/kit.md": "ccc99d6bf181d7000c4e77f48d7d22da0f75b67822ff665169700053753f5319",
       ".claude/skills/figure/references/look.md": "f721379f0e8d5664ff9e58fe4b6997ba83ca4624ea92ecd6f3dd824c7904454c",
       ".claude/skills/figure/references/rules.md": "d33af7bdecdcaa54d6e4825df559e23ab244e7455771d4c03601b992e62a6fe6",
-      ".claude/skills/figure/references/styles.md": "71ce33ce7af7df3453a1575861800cead59b706fc014a584287ddfcbea629419"
+      ".claude/skills/figure/references/styles.md": "c032ac983ca779b18aa6e4939f7ec30e13688e0d1b9787c6f15e71aeed12aafb"
     },
     "graphite-pencil": {
       ".claude/skills/graphite-pencil/SKILL.md": "ab6c4659e85087d882b338a26ed0b317d6dff8ac6bc75697587e37a2232e033d",
@@ -192,7 +192,7 @@
     "lettering": {
       "astro/scripts/lettering/build.mjs": "f539839e527e9572515bc9a33fabca575dd8201de4cf3561a4a9e7ee395ed556",
       "astro/scripts/lettering/specimen.mjs": "b815804ba0d5813797defdf59166fdd46d3e74dc46f131a750a6a303530c6062",
-      "astro/src/lib/lettering/README.md": "cd44aa2005d7273320976d4d0cbba6b57fcf3f8a28848c97eac19010e324e1bc",
+      "astro/src/lib/lettering/README.md": "02adb38a7f191b517e04f0d52d7e864d69a6657534023812778104d7ed478e1d",
       "astro/src/lib/lettering/font.ts": "e9be0228487d92a52032ec55f3a16a3b399ab14b0868fb831168cd9e938e8ade",
       "astro/src/lib/lettering/glyphs.ts": "c1803a626b68b7b0dc7f984063429f682f6c627a38fbbfc7ef243f510a63cc1e",
       "astro/src/lib/lettering/index.ts": "e8cbc182083452f124532ccde8fad95c7f9fbb7f299f0f526e6ed3da58f66f12",
