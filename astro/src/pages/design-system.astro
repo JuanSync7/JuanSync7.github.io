@@ -26,7 +26,6 @@ import { libraryCards } from '../data/library-cards';
 import CodeExample from '../components/design-system/CodeExample.astro';
 import BlueprintView from '../components/design-system/BlueprintView.astro';
 import SourceFiles from '../components/design-system/SourceFiles.astro';
-import LegacyGallery from '../components/design-system/LegacyGallery.astro';
 import ContrastTable from '../components/design-system/ContrastTable.astro';
 import TokenExport from '../components/design-system/TokenExport.astro';
 import { tokens, tokenFiles as foundationTokenFiles, colorGroups, source, pageRecipe, readingRecipe, figureRecipe, trackerRecipe } from '../components/design-system/reference';
@@ -65,7 +64,7 @@ const paletteGroups = [
   ...colorGroups,
 ];
 const sizes = tokens('typography').filter((t) => t.name.startsWith('--nt-fs'));
-const sections = [ ['overview', 'Overview'], ['foundations', 'Foundations'], ['standards', 'Standards'], ['type', 'Typography'], ['layout', 'Layout & motion'], ['patterns', 'Page patterns'], ['paper', 'Paper system'], ['components', 'Components'], ['legacy', 'Legacy library'] ];
+const sections = [ ['overview', 'Overview'], ['foundations', 'Foundations'], ['standards', 'Standards'], ['type', 'Typography'], ['layout', 'Layout & motion'], ['patterns', 'Page patterns'], ['paper', 'Paper system'], ['components', 'Components'] ];
 const paperRaw = tokens('paper');
 const paperColours = ['ground', 'ink-strong', 'ink', 'ink-muted', 'rule', 'outline', 'arrow', 'signal', 'signal-shadow', 'on-signal', 'signal-2', 'signal-2-text', 'sheet', 'strip'].map((n) => {
   const value = paperRaw.find((t) => t.name === `--pp-${n}`)?.value ?? '';
@@ -236,14 +235,9 @@ import SlideIcon from '../components/ui/SlideIcon';
   <SlideIcon id="processor" tone="night" accent={true} />
 </div>`} /><SourceFiles paths={['components/ui/SlideIcon.tsx']} /><p class="ds-note">Dependencies: figures/kit/slides/ and data/slide-icons.ts. <a href="/lab/slide-icons/">Simple slide marks and the complete export set</a></p></article>
           <article class="ds-component"><div class="ds-component-head"><h3>PostGrid</h3><span class="ds-badge">React · client:visible</span></div><p>The same filter pills, hairline cards, pointer spotlight and live covers used on writing and learn. These are the two newest real posts.</p><div class="ds-post-grid"><PostGrid posts={posts} labels={CATEGORY_LABEL} client:visible /></div><CodeExample title="PostGrid · usage with real post data" code={postRecipe} /><SourceFiles paths={['components/writing/PostGrid.tsx','components/writing/post-grid.css']} /><p class="ds-note">Dependencies: writing/types.ts, FigureCanvas and its registry. Filters expose aria-pressed; cards remain links without JavaScript.</p></article>
-        </section>
-
-        <section id="legacy" data-ds-section class="ds-section">
-          <SectionHead label="// 07 · legacy library" title="Keep the old parts findable." lead="The earlier lime, typewriter, cockpit and lofi system is preserved here. Use the night system above for current pages; this library documents the existing older components." />
-          <details class="ds-disclosure ds-legacy"><summary>Open legacy component previews & source</summary><LegacyGallery /></details>
-          <details class="ds-disclosure"><summary>Legacy colour tokens · {colors.filter((t) => !t.name.startsWith('--nt-')).length} variables</summary><div class="ds-swatches">{colors.filter((t) => !t.name.startsWith('--nt-')).map((t) => <button type="button" class="ds-swatch" data-copy-token={`var(${t.name})`}><span class="ds-chip" style={`background: var(${t.name})`} aria-hidden="true"></span><span class="ds-token-name">{t.name}</span><span class="ds-token-value">{t.value}</span><span class="ds-copy-hint">Copy variable</span></button>)}</div></details>
           <div class="ds-callout"><span class="nt-label">Keeping this current</span><p>Token inventories and source panels are generated from the same files the site builds with. Add a live preview here whenever a new shared component is introduced, and link page-specific systems to their production pages.</p></div>
         </section>
+
         <div class="ds-end"><span class="nt-label">// end of reference</span><a class="ds-text-link" href="#overview">Back to overview ↑</a></div>
       </div>
     </div>
