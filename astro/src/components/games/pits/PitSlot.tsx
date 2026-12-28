@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { CoreSpot, PlantSheet } from '../../../figures/kit/cards/plantsheet';
 import type { Pit } from '../../../lib/games/pits/types';
 import { LIMITS } from '../../../lib/games/pits/types';
+import { isShared } from '../../../lib/games/pits/teams';
 import { sharedLetter } from './describe';
 
 interface Props {
@@ -9,9 +10,11 @@ interface Props {
   name: string;
   spot: CoreSpot;
   sheet: PlantSheet;
-  /** The total the picked card would make here, or null if no card may be played here now. */
-  after: number | null;
+  /** The total the picked card would make here ('ask' while a blank's number is not said), or null if no card may be played here now. */
+  after: number | 'ask' | null;
   onPlay: () => void;
+  /** This player's own health silo: 21 here gives a life. */
+  healing?: boolean;
   /** The owner's name tag, which stands under the gauge so a reactor's total and whose it is read together. */
   plate?: ReactNode;
 }
@@ -21,8 +24,9 @@ const cqw = (n: number): string => `${n}cqw`;
 /** The fluid in a vessel: it stands as high as the core's total is near 21, and sinks away when
  *  the control room drains the core. It is one block the shape of the whole vessel, slid down
  *  inside the vessel's outline, so it moves by transform alone. At 21 the vessel is full to the
- *  brim, its whole top filled, in solid orange. */
-export function Fluid({ total, spot, r }: { total: number; spot: CoreSpot; r: number }) {
+ *  brim, its whole top filled, in solid orange. A health silo's
+ *  is the site's blue: what it holds is lives, not waste. */
+export function Fluid({ total, spot, r, health = false }: { total: number; spot: CoreSpot; r: number; health?: boolean }) {
   const tall = spot.floor[1] - spot.top[1];
   const whole = tall + r;
   const full = total >= LIMITS.target;
@@ -38,6 +42,7 @@ export function Fluid({ total, spot, r }: { total: number; spot: CoreSpot; r: nu
         height: cqw(whole),
         borderRadius: `50% / ${(r / 2 / whole) * 100}%`,
       }}
+      data-health={health || undefined}
       data-empty={total === 0 || undefined}
       data-near={total >= LIMITS.target - 3 || undefined}
       data-full={full || undefined}
@@ -57,9 +62,9 @@ export function Fluid({ total, spot, r }: { total: number; spot: CoreSpot; r: nu
  *  gauge reads the core's total (21 breaks it), and only the total: the cards played into it are
  *  in the log. Its owner's name tag stands under the gauge. With a card picked the gauge says what
  *  that card would make of the core. */
-export default function PitSlot({ pit, name, spot, sheet, after, onPlay, plate }: Props) {
-  const fate = after === null ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
-  const label = `${name}: ${pit.total}${after === null ? '' : `. Your card would make ${after}${fate === 'hit' ? ', a meltdown' : fate === 'bust' ? ', an overload' : ''}`}`;
+export default function PitSlot({ pit, name, spot, sheet, after, onPlay, healing = false, plate }: Props) {
+  const fate = after === null || after === 'ask' ? undefined : after === LIMITS.target ? 'hit' : after > LIMITS.target ? 'bust' : 'safe';
+  const label = `${name}: ${pit.total}${after === null ? '' : after === 'ask' ? '. Your blank makes what you choose' : `. Your card would make ${after}${fate === 'hit' ? (healing ? ', a life for your team' : ', a meltdown') : fate === 'bust' ? ', an overload' : ''}`}`;
   const [x, top, floor] = [spot.floor[0], spot.top[1], spot.floor[1]];
   return (
     <button
@@ -73,7 +78,8 @@ export default function PitSlot({ pit, name, spot, sheet, after, onPlay, plate }
       }}
       data-pit={pit.id}
       data-fate={fate}
-      data-shared={pit.owner === null || undefined}
+      data-shared={isShared(pit) || undefined}
+      data-health={pit.team !== undefined || undefined}
       data-full={pit.total === LIMITS.target || undefined}
       disabled={after === null}
       onClick={onPlay}
@@ -82,8 +88,8 @@ export default function PitSlot({ pit, name, spot, sheet, after, onPlay, plate }
       <span className="pits-pit-ring" style={{ height: cqw(sheet.foot) }} />
       <span className="pits-readout">
         <span className="pits-gauge">
-          {after === null ? pit.total : <em>→ {after}</em>}
-          <small>{pit.owner === null ? ` shared ${sharedLetter(pit.id) ?? ''}` : `/${LIMITS.target}`}</small>
+          {after === null ? pit.total : <em>→ {after === 'ask' ? '?' : after}</em>}
+          <small>{isShared(pit) ? ` shared ${sharedLetter(pit.id) ?? ''}` : pit.owner === null ? ' health' : `/${LIMITS.target}`}</small>
         </span>
         {plate}
       </span>

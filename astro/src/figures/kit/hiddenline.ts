@@ -4,6 +4,7 @@ import { SMALL } from './hiddenscenes';
 import type { Small } from './hiddenshared';
 import type { Frame } from './hiddenview';
 import { plantHidden } from './cards/plantscene';
+import { teamHidden } from './cards/teamscene';
 import { labRoom } from './labroom';
 import { LAB_FRAME } from './labshell';
 import { RADAR_SCENES } from './radar';
@@ -62,4 +63,6 @@ export const HIDDEN: Record<string, HiddenScene> = {
   // Meltdown's plant (figures/meltdown-plant.ts) at a four-player table with two shared reactors.
   // The game bakes every other table through the same checks (kit/cards/plantbake.ts).
   'meltdown-plant': plantHidden(4, 2),
+  // Its square plant for team battles (figures/meltdown-teams.ts): four teams of two.
+  'meltdown-teams': teamHidden(4, 2),
 };

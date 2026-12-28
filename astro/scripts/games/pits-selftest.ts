@@ -4,7 +4,8 @@ import { auditShoe, buildShoe, seededRng, shuffle } from '../../src/lib/games/pi
 import { actFor } from '../../src/lib/games/pits/auto';
 import { choose, newGame, play, removePlayer } from '../../src/lib/games/pits/engine';
 import { cleanCode, cleanSettings, makeCode, parseIntent } from '../../src/lib/games/pits/protocol';
-import { act, join, openRoom, start, viewFor } from '../../src/lib/games/pits/room';
+import { act, join, openRoom, start } from '../../src/lib/games/pits/room';
+import { viewFor } from '../../src/lib/games/pits/room-view';
 import { cardOf, expect, failures, load, rigged, seats } from './rig';
 import { DEFAULT_SETTINGS, type Card, type GameState, type Rank, type Settings } from '../../src/lib/games/pits/types';
 

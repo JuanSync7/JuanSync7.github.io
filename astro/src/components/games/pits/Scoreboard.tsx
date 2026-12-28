@@ -1,5 +1,7 @@
 import type { RoomView } from '../../../lib/games/pits/protocol';
+import { byTeam } from './by-team';
 import Lives from './Lives';
+import TeamChip from './TeamChip';
 
 interface Props {
   view: RoomView;
@@ -11,6 +13,8 @@ interface Props {
  *  since the room opened. */
 export default function Scoreboard({ view, onKick }: Props) {
   const turn = view.table?.turn;
+  const teams = view.settings.teams > 0;
+  const mine = view.seats.find((s) => s.id === view.you)?.team;
   return (
     <div className="pits-score-wrap">
       <table className="pits-score">
@@ -25,6 +29,11 @@ export default function Scoreboard({ view, onKick }: Props) {
             <th scope="col" title="Cores pushed past 21">
               Over
             </th>
+            {teams && (
+              <th scope="col" title="Lives given from the health silo">
+                Healed
+              </th>
+            )}
             <th scope="col" title="Rounds lost since the room opened">
               Lost
             </th>
@@ -35,9 +44,10 @@ export default function Scoreboard({ view, onKick }: Props) {
           </tr>
         </thead>
         <tbody>
-          {view.seats.map((s) => (
+          {byTeam(view.seats).map((s) => (
             <tr key={s.id} data-turn={s.id === turn || undefined} data-out={s.out || undefined}>
               <th scope="row">
+                {s.team !== null && <TeamChip team={s.team} mine={s.team === mine} />}
                 {s.name}
                 {s.id === view.you ? ' (you)' : ''}
                 {s.host ? ' · host' : ''}
@@ -46,6 +56,7 @@ export default function Scoreboard({ view, onKick }: Props) {
               <td>{s.playing ? s.out ? 'out' : <Lives left={s.lives} of={view.settings.lives} /> : 'next round'}</td>
               <td>{s.stats.hits}</td>
               <td>{s.stats.busts}</td>
+              {teams && <td>{s.stats.healed}</td>}
               <td>{s.lost}</td>
               <td>{s.won}</td>
               {onKick && (

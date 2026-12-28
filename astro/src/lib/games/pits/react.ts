@@ -1,5 +1,6 @@
 import { cardValue } from './deck';
 import { clearPit, endTurn, hurt, note, refill } from './flow';
+import { heals, sameTeam } from './teams';
 import { LIMITS, type GameState, type Outcome, type Pit, type Player, type Rng } from './types';
 
 /** A meltdown in flight. A pit has reached exactly 21 and is aimed at a player, who has a short
@@ -31,7 +32,7 @@ export function land(s: GameState, rng: Rng): Outcome {
   s.phase = 'play';
   if (pit) clearPit(s, pit);
   if (victim && by && !victim.out) {
-    if (victim !== by) by.stats.hits += 1;
+    if (victim !== by && !sameTeam(victim, by)) by.stats.hits += 1;
     // A chain reaction costs one life, or (if the host says so) one for every meltdown in it.
     hurt(s, victim, by, r.pit, s.settings.chainCost === 'each' ? s.chain : 1);
   }
@@ -56,7 +57,8 @@ export function deflect(s: GameState, pid: string, cardId: string, pitId: string
   const pit = s.pits.find((x) => x.id === pitId);
   if (!p || !card || !pit) return { ok: false, error: 'That card or core is not on the table.' };
   const value = cardValue(card.rank, aceAs === 11 && s.settings.aceHigh ? 11 : 1);
-  if (pit.id === r.pit || pit.owner === pid || pit.total + value !== LIMITS.target) return { ok: false, error: REFUSED };
+  // Their own team's health silo saves a life, it does not move a meltdown.
+  if (pit.id === r.pit || pit.owner === pid || heals(pit, p.team) || pit.total + value !== LIMITS.target) return { ok: false, error: REFUSED };
   p.hand.splice(at, 1);
   pit.cards.push({ ...card, value, by: pid });
   pit.total += value;

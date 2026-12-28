@@ -1,4 +1,6 @@
 import type { RoomView, Tally } from '../../../lib/games/pits/protocol';
+import { byTeam } from './by-team';
+import TeamChip from './TeamChip';
 
 const COLUMNS: readonly { key: keyof Tally; head: string; most: string }[] = [
   { key: 'started', head: 'Started', most: 'Starts the most' },
@@ -10,6 +12,7 @@ const COLUMNS: readonly { key: keyof Tally; head: string; most: string }[] = [
  *  most in each column is marked, and named under the table. */
 export default function MeltdownTally({ view }: { view: RoomView }) {
   const top = (key: keyof Tally): number => Math.max(0, ...view.seats.map((s) => s.tally[key]));
+  const mine = view.seats.find((s) => s.id === view.you)?.team;
   const leaders = (key: keyof Tally): string =>
     view.seats
       .filter((s) => top(key) > 0 && s.tally[key] === top(key))
@@ -30,9 +33,10 @@ export default function MeltdownTally({ view }: { view: RoomView }) {
           </tr>
         </thead>
         <tbody>
-          {view.seats.map((s) => (
+          {byTeam(view.seats).map((s) => (
             <tr key={s.id}>
               <th scope="row">
+                {s.team !== null && <TeamChip team={s.team} mine={s.team === mine} />}
                 {s.name}
                 {s.id === view.you ? ' (you)' : ''}
               </th>

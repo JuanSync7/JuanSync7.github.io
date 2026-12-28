@@ -1,4 +1,5 @@
 import { auditShoe } from './deck';
+import { auditPowers } from './powers';
 import { cleanSettings } from './protocol';
 import type { Room, Seat } from './room';
 import { DEFAULT_SETTINGS, NO_STATS, type GameState } from './types';
@@ -73,7 +74,7 @@ export function parseRoom(u: unknown): Room | null {
   if (u.game !== null) {
     if (!isGame(u.game)) return null;
     try {
-      if (auditShoe(u.game).length) return null;
+      if (auditShoe(u.game).length || auditPowers(u.game).length) return null;
     } catch {
       return null;
     }

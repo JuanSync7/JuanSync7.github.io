@@ -1,0 +1,57 @@
+---
+import PowerCard from './cards/PowerCard';
+import { POWER_LIST, POWER_TOTAL } from '../../data/power-words';
+---
+
+<section class="power-legend" aria-labelledby="power-legend-head">
+  <h3 id="power-legend-head">The power cards</h3>
+  <p>{POWER_TOTAL} cards in a deck of their own, for when the host turns them on.</p>
+  <ul>
+    {
+      POWER_LIST.map((p) => (
+        <li>
+          <PowerCard kind={p.card.kind} n={p.card.n} name={p.name} />
+          <div>
+            <strong>{p.name}</strong> <span>×{p.of} in the deck</span>
+            <p>{p.rule}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .power-legend {
+    padding: var(--hf-space-4) 0;
+    border-top: 1px solid var(--pp-rule);
+    color: var(--pp-ink);
+    line-height: var(--nt-lh-body);
+  }
+  .power-legend h3 {
+    font-size: var(--pp-fs-lead);
+    color: var(--pp-ink-strong);
+  }
+  .power-legend ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pp-game-legend-min)), 1fr));
+    gap: var(--hf-space-4) var(--hf-space-6);
+    margin: var(--hf-space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .power-legend li {
+    display: grid;
+    grid-template-columns: var(--pp-game-legend-card) minmax(0, 1fr);
+    gap: var(--hf-space-4);
+    align-items: start;
+  }
+  .power-legend strong {
+    color: var(--pp-ink-strong);
+  }
+  .power-legend span {
+    font-family: var(--pp-mono);
+    font-size: var(--pp-fs-caption);
+    color: var(--pp-ink-muted);
+  }
+</style>

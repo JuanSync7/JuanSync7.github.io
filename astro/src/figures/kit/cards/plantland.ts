@@ -8,7 +8,7 @@ export { GATE } from './plantgate';
  *  stands toward or away from the viewer, so the picture grows taller and never wider. */
 
 /** A tree, drawn about its foot as a moving part: the game sways it in the breeze. */
-function tree(k: Sketch, name: string, at: V3, s: number): void {
+export function tree(k: Sketch, name: string, at: V3, s: number): void {
   k.moving(name, at, () => {
     k.cyl(0, 0, 0, 0.16 * s, 1.1 * s, { n: 6, tier: 'soft' });
     k.cyl(0, 1.1 * s, 0, 1.05 * s, 1.5 * s, { r2: 0.6 * s, n: 10 });
@@ -100,10 +100,14 @@ export function plantLand(k: Sketch, fence: number, gantry: V3[] | null = null):
     [-21, -36, 0.9],
   ];
   woods.forEach(([x, z, s], i) => tree(k, `tree-${i}`, [x, 0, z], s));
-  // The line leaves the back of the site and carries on out of the picture, its wires sagging
-  // between the pylons.
-  const line: V3[] = [-35, -43, -51].map((z): V3 => [-13, 0, z]);
-  line.forEach((at, i) => pylon(k, `pylon-${i}`, at));
+  powerLine(k, -13, [-35, -43, -51], gantry);
+}
+
+/** The line that leaves the back of the site and carries on out of the picture, its wires sagging
+ *  between the pylons: `x` is where it runs and `at` where each pylon stands along it. */
+export function powerLine(k: Sketch, x: number, at: readonly number[], gantry: V3[] | null): void {
+  const line: V3[] = at.map((z): V3 => [x, 0, z]);
+  line.forEach((p, i) => pylon(k, `pylon-${i}`, p));
   // Three wires: one from each end of the arms and the earth wire along the tops.
   for (const [dx, y] of [
     [-ARM.half, ARM.y],
@@ -125,7 +129,7 @@ export function plantLand(k: Sketch, fence: number, gantry: V3[] | null = null):
         wire.push(p);
       }
     }
-    line.forEach(([x, , z], i) => {
+    line.forEach(([, , z], i) => {
       const next = line[i + 1];
       wire.push([x + dx, y, z]);
       if (next) for (const t of [0.25, 0.5, 0.75]) wire.push([x + dx, y - 3.2 * t * (1 - t), z + (next[2] - z) * t]);

@@ -27,6 +27,32 @@ async function follow(page, press, selectors) {
   return seen.map((v) => v.filter((x, i) => i === 0 || x !== v[i - 1]).length - 1);
 }
 
+const teams = (page, n) =>
+  page.getByRole('group', { name: 'Teams' }).getByRole('button', { name: n, exact: true }).click();
+
+/** The preview's tags for every number of teams: in the window, and none over another. */
+async function previewProblems(page, name) {
+  const out = [];
+  for (const n of ['2', '3', '4']) {
+    await teams(page, n);
+    await page.waitForFunction((t) => document.querySelectorAll('.pits-preview-tag[data-health]').length === Number(t), n);
+    const bad = await page.evaluate(() => {
+      const tags = [...document.querySelectorAll('.pits-preview-tag')].map((el) => [el.textContent.trim(), el.getBoundingClientRect()]);
+      const found = tags.filter(([, r]) => r.left < 0 || r.right > innerWidth).map(([t]) => `the preview tag "${t}" runs off the window`);
+      tags.forEach(([t, a], i) =>
+        tags.slice(i + 1).forEach(([u, b]) => {
+          if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1)
+            found.push(`the preview tags "${t}" and "${u}" overlap`);
+        }),
+      );
+      return found;
+    });
+    out.push(...bad.map((b) => `${name}, ${n} teams: ${b}`));
+  }
+  await teams(page, 'None');
+  return out;
+}
+
 export async function lobbyProblems(page, name) {
   const out = [];
   const presses = [
@@ -35,6 +61,8 @@ export async function lobbyProblems(page, name) {
     ['Fewer shared reactors', () => page.getByRole('button', { name: 'Fewer shared reactors' }).click()],
     ['Add a bot', () => page.getByRole('button', { name: 'Add a bot' }).click()],
     ['Hard', () => page.getByRole('button', { name: 'Hard', exact: true }).click()],
+    ['4 teams', () => teams(page, '4')],
+    ['no teams', () => teams(page, 'None')],
   ];
   for (const [what, press] of presses) {
     const [frame, rules] = await follow(page, press, ['.pits-preview-frame', '.pits-settings']);
@@ -108,5 +136,6 @@ export async function lobbyProblems(page, name) {
       })
     ).map((p) => `${name}: ${p}`),
   );
+  out.push(...(await previewProblems(page, name)));
   return out;
 }
