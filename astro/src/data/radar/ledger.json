@@ -5532,6 +5532,144 @@
           "note": "2026-12-27 follow-up: still cannot be read from this host, so it may be renamed, private or removed. Unconfirmed."
         }
       ]
+    },
+    {
+      "day": "2026-12-28",
+      "focus": "agent skills and playbooks",
+      "main": "2026-12-28-skillrouter",
+      "search": "2026-12-28-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 157,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 5,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "tqagxtqagx-sys/skillrouter",
+          "url": "https://github.com/tqagxtqagx-sys/skillrouter",
+          "what": "A local server that keeps a skill library outside a coding agent's own folders and hands over one skill when the agent searches for it.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-20",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 5,
+          "fitWhy": "The profile asks for progressive disclosure and for skills that reliably fire. It ships the script behind its token figure, so the figure can be read apart.",
+          "verdict": "study",
+          "caution": "No stars. Its halved token count compares two of its own releases, with no run without a router. Its evaluation page and guide disagree on whether the search can answer with nothing. Setup downloads a program and edits agent settings, so it needs a security review. Nothing was run. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "tdesc/SkillGraph",
+          "url": "https://github.com/tdesc/SkillGraph",
+          "what": "A compiler that turns a written procedure into a bounded graph of steps, so that code picks the next step and a model is asked only for what is left.",
+          "language": "HTML",
+          "license": "custom MIT-style, excludes Anthropic",
+          "stars": 4,
+          "lastActivity": "2026-12-23",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile prefers deterministic kernels over prompts. The author compares the same cases run from text and from the graph.",
+          "verdict": "study",
+          "caution": "4 stars and a week old. The licence is not a standard one and shuts out one company. The comparison is the author's own on built cases, one run each. It runs local operators without a sandbox, so it needs a security review. Only the start of the README and the licence were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "AJambla/agent-migrations",
+          "url": "https://github.com/AJambla/agent-migrations",
+          "what": "Two skills for framework upgrades, each with a read-only scan, a verification script and before and after sample projects.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 5,
+          "lastActivity": "2026-12-26",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile asks for playbooks with deterministic checks. The sample projects make the scripts fail and pass in a known way.",
+          "verdict": "study",
+          "caution": "5 stars and a week old. Two upgrade paths only. It runs scripts and codemods on a repository, so it needs a security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "rfaguiar/ai-architecture-skills",
+          "url": "https://github.com/rfaguiar/ai-architecture-skills",
+          "what": "A dozen skills for building AI systems, each tried on a task with and without the skill and graded blind.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-24",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 4,
+          "fitWhy": "The profile asks how skills are evaluated. Each skill keeps its trial scenarios beside it.",
+          "verdict": "study",
+          "caution": "No stars and days old. The author reports one run per arm graded by a model and calls it a signal, not proof. It ships scripts and can attack an application under test, so it needs a security review. Only parts of the README were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "kianooshaz/skillup",
+          "url": "https://github.com/kianooshaz/skillup",
+          "what": "A terminal program that lists, installs, updates and removes skills for many coding agents and marks the ones changed on disk.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 5,
+          "lastActivity": "2026-12-25",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "The profile lists skill registries. It compares a folder hash with a lock file to show what has drifted.",
+          "verdict": "watch",
+          "caution": "5 stars and days old. It fetches skills from outside sources and needs a security review, as does anything it installs. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "dhirendra1729/every-skill",
+          "url": "https://github.com/dhirendra1729/every-skill",
+          "what": "A router that holds a large set of pinned skills in an unlinked folder and shows the agent a single entry skill.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 2,
+          "lastActivity": "2026-12-22",
+          "area": "Agent skills, playbooks and their evaluation",
+          "fit": 3,
+          "fitWhy": "The profile names one agent with many playbooks. It reports routing tests that include cases where no skill should be chosen.",
+          "verdict": "watch",
+          "caution": "2 stars and a week old. Its routing figures are its own and were not rerun. It bundles many outside skills and installs hooks, so it needs a security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -6438,6 +6576,38 @@
       "area": "Inference engines and inference silicon",
       "verdict": "study",
       "firstSeen": "2026-12-27"
+    },
+    {
+      "repo": "tqagxtqagx-sys/skillrouter",
+      "url": "https://github.com/tqagxtqagx-sys/skillrouter",
+      "what": "A local server that keeps a skill library outside a coding agent's own folders and hands over one skill when the agent searches for it.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "repo": "tdesc/SkillGraph",
+      "url": "https://github.com/tdesc/SkillGraph",
+      "what": "A compiler that turns a written procedure into a bounded graph of steps, so that code picks the next step and a model is asked only for what is left.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "repo": "AJambla/agent-migrations",
+      "url": "https://github.com/AJambla/agent-migrations",
+      "what": "Two skills for framework upgrades, each with a read-only scan, a verification script and before and after sample projects.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
+    },
+    {
+      "repo": "rfaguiar/ai-architecture-skills",
+      "url": "https://github.com/rfaguiar/ai-architecture-skills",
+      "what": "A dozen skills for building AI systems, each tried on a task with and without the skill and graded blind.",
+      "area": "Agent skills, playbooks and their evaluation",
+      "verdict": "study",
+      "firstSeen": "2026-12-28"
     }
   ],
   "seen": [
@@ -7380,6 +7550,30 @@
     {
       "repo": "mizchi/excalictl",
       "day": "2026-12-27"
+    },
+    {
+      "repo": "tqagxtqagx-sys/skillrouter",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "tdesc/SkillGraph",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "AJambla/agent-migrations",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "rfaguiar/ai-architecture-skills",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "kianooshaz/skillup",
+      "day": "2026-12-28"
+    },
+    {
+      "repo": "dhirendra1729/every-skill",
+      "day": "2026-12-28"
     }
   ],
   "featured": [
@@ -7547,6 +7741,11 @@
       "repo": "st-n/goodfence",
       "day": "2026-12-27",
       "id": "2026-12-27-goodfence"
+    },
+    {
+      "repo": "tqagxtqagx-sys/skillrouter",
+      "day": "2026-12-28",
+      "id": "2026-12-28-skillrouter"
     }
   ]
 }
