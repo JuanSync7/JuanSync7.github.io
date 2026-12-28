@@ -38,6 +38,19 @@
   align-self: flex-start;
 }
 
+/* A browser that was in an office (the page's first script marks it): the door the build drew is not
+   its screen. Until its office is drawn (useDrawn takes the mark off in that frame) a window of room is
+   held, and the door, the foot and what stands under the game are kept out of sight in their places. So
+   nothing in sight moves when the office takes the room: what was hidden is only then shown, wherever
+   the window stands after a reload. */
+[data-om-kept] .om-game {
+  min-height: 100svh;
+}
+
+[data-om-kept] :is(.om-start, .om-foot, .office-brief) {
+  visibility: hidden;
+}
+
 /* The door: each way in under its own rule line. */
 .om-start {
   display: grid;
