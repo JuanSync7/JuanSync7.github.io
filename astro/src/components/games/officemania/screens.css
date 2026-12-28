@@ -1,0 +1,14 @@
+/* Officemania's screens at rest (/games/officemania/screens/): each under its own label. */
+.om-shown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-6);
+}
+
+.om-shown-label {
+  margin: 0;
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  font-weight: var(--pp-w-label);
+  color: var(--pp-ink-muted);
+}
