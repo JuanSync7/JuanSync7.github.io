@@ -35,3 +35,4 @@ export { default as r2026_12_25_verilog2lean } from './2026-12-25-verilog2lean';
 export { default as r2026_12_26_hoelder_budget_kernels } from './2026-12-26-hoelder-budget-kernels';
 export { default as r2026_12_27_goodfence } from './2026-12-27-goodfence';
 export { default as r2026_12_28_skillrouter } from './2026-12-28-skillrouter';
+export { default as r2026_12_29_cascading_forgetting } from './2026-12-29-cascading-forgetting';

@@ -5670,6 +5670,144 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-29",
+      "focus": "memory, knowledge graphs and RAG",
+      "main": "2026-12-29-cascading-forgetting",
+      "search": "2026-12-29-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 215,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 5,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "IIshikiII/cascading-forgetting",
+          "url": "https://github.com/IIshikiII/cascading-forgetting",
+          "what": "A study and demo of whether forgetting a source also removes what was built from it, when some of the recorded links between memories are missing.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 0,
+          "lastActivity": "2026-12-24",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 5,
+          "fitWhy": "The profile asks for memory that can be checked. The study counts what still reaches a prompt after a source is revoked, and ships the counts.",
+          "verdict": "study",
+          "caution": "No stars and written by one author in a few commits of one day. The records are synthetic and the search rules fit them. The full data sits behind a preview link shared separately. Nothing from the repository was run, and its code needs a security review before use. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "govinargo-labs/multi-agent-memory-poisoning",
+          "url": "https://github.com/govinargo-labs/multi-agent-memory-poisoning",
+          "what": "A repeatable story in which a forged ticket is deleted from the shared memory of four agents, and four memories are compared on what survives.",
+          "language": "HTML",
+          "license": "Apache-2.0",
+          "stars": 0,
+          "lastActivity": "2026-12-18",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile asks how memory is corrected. The same agents and attack are run against each memory and the model calls are saved.",
+          "verdict": "study",
+          "caution": "No stars. The story was written by the author of one of the four memories, and each pair of model and memory ran twice. It starts services in containers and needs a security review. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "QCLyu/agentforgetbench",
+          "url": "https://github.com/QCLyu/agentforgetbench",
+          "what": "A benchmark that compares deleting a single fact, a whole event or a whole group from agent memory, counting what stays stale and what is lost with it.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-20",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile asks for memory tools judged by measurement. It scores the neighbours lost by a delete as well as the fact removed.",
+          "verdict": "study",
+          "caution": "3 stars. Its results are its own and were not reproduced. Some test data carries licences that limit reuse, one of them to non-commercial use. It can send data to a model service, so it needs a security review. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "ozeripek84/Agent-Memory-RAG",
+          "url": "https://github.com/ozeripek84/Agent-Memory-RAG",
+          "what": "A measured comparison of plain search over old conversations with a memory of extracted facts that can replace and forget them.",
+          "language": "Jupyter Notebook",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-26",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 4,
+          "fitWhy": "The profile asks for retrieval evaluation. It reports that the memory of facts did not beat plain search overall, and says where each one fails.",
+          "verdict": "study",
+          "caution": "1 star. One small local model and a hand-made split of questions, measured by the author. It calls model services if asked to and needs a security review. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "phanindrasai27/trueline",
+          "url": "https://github.com/phanindrasai27/trueline",
+          "what": "A check that records which questions a folder of documents can answer and fails a build when a change stops one from being answered.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-28",
+          "area": "RAG and document ingestion",
+          "fit": 4,
+          "fitWhy": "The profile asks for drift detection and checks over prompts. It runs without a model or a key.",
+          "verdict": "study",
+          "caution": "1 star and days old. It scores retrieval, not answers. Its README says a change that breaks only a few questions can pass. It runs in a build pipeline, so it needs a security review. Only parts of the README were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Avenue1972/kairos-memory-benchmark",
+          "url": "https://github.com/Avenue1972/kairos-memory-benchmark",
+          "what": "Three small controls that test whether a score for an agent's memory can come from the judge, from a shortcut or from swapped names.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-26",
+          "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+          "fit": 3,
+          "fitWhy": "The profile asks how memory is evaluated. Each control is a way for a memory score to mislead.",
+          "verdict": "watch",
+          "caution": "No stars and days old. The bundled run uses a rule-based reader and made-up cases, and the study it points to is not peer reviewed. It needs a security review before use. Only the README was read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -6608,6 +6746,46 @@
       "area": "Agent skills, playbooks and their evaluation",
       "verdict": "study",
       "firstSeen": "2026-12-28"
+    },
+    {
+      "repo": "IIshikiII/cascading-forgetting",
+      "url": "https://github.com/IIshikiII/cascading-forgetting",
+      "what": "A study and demo of whether forgetting a source also removes what was built from it, when some of the recorded links between memories are missing.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "repo": "govinargo-labs/multi-agent-memory-poisoning",
+      "url": "https://github.com/govinargo-labs/multi-agent-memory-poisoning",
+      "what": "A repeatable story in which a forged ticket is deleted from the shared memory of four agents, and four memories are compared on what survives.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "repo": "QCLyu/agentforgetbench",
+      "url": "https://github.com/QCLyu/agentforgetbench",
+      "what": "A benchmark that compares deleting a single fact, a whole event or a whole group from agent memory, counting what stays stale and what is lost with it.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "repo": "ozeripek84/Agent-Memory-RAG",
+      "url": "https://github.com/ozeripek84/Agent-Memory-RAG",
+      "what": "A measured comparison of plain search over old conversations with a memory of extracted facts that can replace and forget them.",
+      "area": "Agent memory, knowledge graphs and personal or company knowledge vaults",
+      "verdict": "study",
+      "firstSeen": "2026-12-29"
+    },
+    {
+      "repo": "phanindrasai27/trueline",
+      "url": "https://github.com/phanindrasai27/trueline",
+      "what": "A check that records which questions a folder of documents can answer and fails a build when a change stops one from being answered.",
+      "area": "RAG and document ingestion",
+      "verdict": "study",
+      "firstSeen": "2026-12-29"
     }
   ],
   "seen": [
@@ -7574,6 +7752,30 @@
     {
       "repo": "dhirendra1729/every-skill",
       "day": "2026-12-28"
+    },
+    {
+      "repo": "IIshikiII/cascading-forgetting",
+      "day": "2026-12-29"
+    },
+    {
+      "repo": "govinargo-labs/multi-agent-memory-poisoning",
+      "day": "2026-12-29"
+    },
+    {
+      "repo": "QCLyu/agentforgetbench",
+      "day": "2026-12-29"
+    },
+    {
+      "repo": "ozeripek84/Agent-Memory-RAG",
+      "day": "2026-12-29"
+    },
+    {
+      "repo": "phanindrasai27/trueline",
+      "day": "2026-12-29"
+    },
+    {
+      "repo": "Avenue1972/kairos-memory-benchmark",
+      "day": "2026-12-29"
     }
   ],
   "featured": [
@@ -7746,6 +7948,11 @@
       "repo": "tqagxtqagx-sys/skillrouter",
       "day": "2026-12-28",
       "id": "2026-12-28-skillrouter"
+    },
+    {
+      "repo": "IIshikiII/cascading-forgetting",
+      "day": "2026-12-29",
+      "id": "2026-12-29-cascading-forgetting"
     }
   ]
 }

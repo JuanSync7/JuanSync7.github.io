@@ -1,6 +1,6 @@
 // One source: JuanSync7/frontend-kit, hidden-parts/src (@juansync7/hidden-parts). A project's copy is synced from it, never edited.
 import { act, rides } from '../actions.ts';
-import { definePart, toneOf } from '../part.ts';
+import { definePart, num, toneOf } from '../part.ts';
 import type { V3 } from '../pen.ts';
 import { drawerFront, padlock, slatsX } from './pieces.ts';
 
@@ -15,13 +15,19 @@ export const drawerStore = definePart({
   stands: 'floor',
   front: 'x',
   from: '2026-12-09-garmr',
-  box: () => [-0.21, 0, -0.22, 0.211, 0.4, 0.22],
+  params: { handles: { default: 0, min: 0, max: 1, means: '1 puts a bar handle on each drawer front' } },
+  box: (p) => [-0.21, 0, -0.22, num(p, 'handles') ? 0.236 : 0.211, 0.4, 0.22],
   foot: () => [-0.21, -0.22, 0.21, 0.22],
   anchors: () => ({ port: { at: [-0.21, 0.1, 0], kind: 'port', means: 'a lead into its back' } }),
-  build(k) {
+  build(k, p) {
     k.object('body', () => {
+      const handles = num(p, 'handles');
       k.box(-0.21, 0, -0.22, 0.21, 0.4, 0.22);
-      for (let i = 0; i < 3; i++) k.rect('x', 0.211, 0.06 + i * 0.1, -0.16, 0.14 + i * 0.1, 0.16, 'faint');
+      for (let i = 0; i < 3; i++) {
+        const y = 0.06 + i * 0.1;
+        k.rect('x', 0.211, y, -0.16, y + 0.08, 0.16, handles ? 'soft' : 'faint');
+        if (handles) k.box(0.212, y + 0.03, -0.06, 0.236, y + 0.05, 0.06);
+      }
     });
   },
 });
