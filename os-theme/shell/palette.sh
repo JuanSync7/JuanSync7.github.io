@@ -13,6 +13,7 @@ _js_palette_night() {
   JS_HEX_signal=ff5a1f; JS_256_signal=202
   JS_HEX_signalFill=ff5a1f; JS_256_signalFill=202
   JS_HEX_signalShade=a8340c; JS_256_signalShade=130
+  JS_HEX_cursor=ff5a1f; JS_256_cursor=202
   JS_HEX_onSignal=1a0800; JS_256_onSignal=232
   JS_HEX_signal2=7498ff; JS_256_signal2=105
   JS_HEX_red=ff5f56; JS_256_red=203
@@ -51,6 +52,7 @@ _js_palette_day() {
   JS_HEX_signal=a8340c; JS_256_signal=130
   JS_HEX_signalFill=f04a0e; JS_256_signalFill=202
   JS_HEX_signalShade=a8340c; JS_256_signalShade=130
+  JS_HEX_cursor=e9490e; JS_256_cursor=166
   JS_HEX_onSignal=1a0800; JS_256_onSignal=232
   JS_HEX_signal2=3d5ec3; JS_256_signal2=61
   JS_HEX_red=a94541; JS_256_red=131

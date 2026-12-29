@@ -25,6 +25,31 @@ clean() { env -i PATH="$PATH" HOME="$1" TERM=xterm-256color LANG=C.UTF-8 "${@:2}
 echo 'generator'
 check 'generated files match the tokens and every text colour meets AA' node "$HERE/generate.mjs" --check
 
+cursors() { # every theme file's cursor is the palette's, and it can be seen on the ground (3:1)
+  node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    const [here, plant] = process.argv.slice(1);
+    const { contrast } = await import(`${here}/gen/palette.mjs`);
+    const p = JSON.parse(readFileSync(`${here}/share/palette.json`, "utf8"));
+    let bad = 0;
+    for (const [name, Name] of [["day", "Day"], ["night", "Night"]]) {
+      const files = [`themes/kitty/juansync-${name}.conf`, `themes/alacritty/juansync-${name}.toml`, "themes/ptyxis/juansync.palette",
+        `themes/wezterm/Juansync ${Name}.toml`, `themes/bat/Juansync ${Name}.tmTheme`, `vscode/juansync-theme/themes/juansync-${name}-color-theme.json`];
+      const want = plant || p[name].cursor;
+      for (const f of files) {
+        let s = readFileSync(`${here}/${f}`, "utf8");
+        if (f.includes("ptyxis")) s = s.split("[Dark]")[name === "day" ? 0 : 1];
+        const got = [...s.matchAll(/(?:^cursor +|^cursor = "|cursor_bg = "|cursor_border = "|^Cursor=|Cursor\.foreground": "|<key>caret<\/key><string>)(#[0-9a-f]{6})/gm)].map((m) => m[1]);
+        if (!got.length || got.some((h) => h !== want)) { console.log(`${f}: cursor ${got} is not ${want}`); bad = 1; }
+      }
+      if (contrast(want, p[name].bg) < 3) { console.log(`${name}: cursor ${want} is ${contrast(want, p[name].bg).toFixed(2)}:1`); bad = 1; }
+    }
+    process.exit(bad);' "$HERE" "$@"
+}
+check 'the cursor can be seen in every theme file (3:1)' cursors
+raw_cursor() { cursors '#f04a0e' | grep -q '^day: cursor #f04a0e is 2\.8[0-9]:1'; }
+check 'the site orange as the day cursor is refused' raw_cursor
+
 echo 'values live in one config file (R-CODE-3)'
 literals() {
   grep -rnE '1\.1\.1\.1|example\.com|speed\.cloudflare\.com|github\.com/google/fonts|count=16384|-mmin \+10|-mtime \+60' \

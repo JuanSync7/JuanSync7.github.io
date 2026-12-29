@@ -48,9 +48,9 @@ Changing the paper broke another colour. The theme has a second accent, a blue. 
 
 On the code box cream that blue scored 5.0. On the strip it drops to 4.3, under the 4.5 a word needs. The script caught it, because it measures every word again whenever the paper changes, and it darkened the blue to 4.55.
 
-The script didn't catch the cursor. That only came out when the numbers were run again for this post. The cursor is the small block that marks where you're typing, and it is my orange. It isn't a word, so the script never measures it. On the code box cream it scored 3.4, and on the strip it scores 2.9, just under the 3 it needs.
+The script didn't catch the cursor. That only came out when the numbers were run again for this post. The cursor is the small block that marks where you're typing, and it is my orange. It isn't a word, so the script never measured it. On the code box cream it scored 3.4, and on the strip it scored 2.9, just under the 3 it needs.
 
-The cursor can be added to the script. I don't know how to add the other thing. The theme can now report which background the terminal is drawing, but no check I have can say whether a cream looks like cream. All I know to do is put a colour up at the size it will be used, in the place it will be used, and look. That is one pair of eyes, on one screen, on one day.
+The cursor is in the script now, and a touch darker. I don't know how to add the other thing. The theme can now report which background the terminal is drawing, but no check I have can say whether a cream looks like cream. All I know to do is put a colour up at the size it will be used, in the place it will be used, and look. That is one pair of eyes, on one screen, on one day.
 
 If you want to try this on your own colours, there is a tool that builds a palette [in the lab on this site](/lab/palette/), and [The 60/30/10 palette, measured](/library/the-60-30-10-palette-measured/) goes through the method step by step.
 

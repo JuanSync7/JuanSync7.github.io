@@ -5,7 +5,7 @@ foreground = "#33383f"
 bright_foreground = "#16191e"
 
 [colors.cursor]
-cursor = "#f04a0e"
+cursor = "#e9490e"
 text = "#1a0800"
 
 [colors.selection]
