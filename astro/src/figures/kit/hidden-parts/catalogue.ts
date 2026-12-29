@@ -20,7 +20,7 @@ import { canaryCage, tippingSkip } from './parts/mining.ts';
 import { boundaryFence, laneStop } from './parts/stops.ts';
 import { npuChassis } from './parts/accelerator.ts';
 import { gloveBox } from './parts/quarantine.ts';
-import { pageForme } from './parts/printing.ts';
+import { pageForme, typeCabinet } from './parts/printing.ts';
 import { figureProofDesk } from './parts/proofing.ts';
 import { stampPress } from './parts/stamping.ts';
 import { witnessBoard } from './parts/witness.ts';
@@ -48,6 +48,8 @@ import { cordSwitchboard } from './parts/exchange.ts';
 import { highJump } from './parts/athletics.ts';
 import { grainBin } from './parts/farm.ts';
 import { mooringBollard, quayGate } from './parts/quay.ts';
+import { handScroll } from './parts/painting.ts';
+import { diceTray } from './parts/dice.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -103,6 +105,7 @@ export const PARTS: readonly Part[] = [
   npuChassis,
   gloveBox,
   pageForme,
+  typeCabinet,
   sewingFrame,
   leverFrame,
   semaphoreSignal,
@@ -138,6 +141,8 @@ export const PARTS: readonly Part[] = [
   grainBin,
   quayGate,
   mooringBollard,
+  handScroll,
+  diceTray,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);

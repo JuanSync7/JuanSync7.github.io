@@ -1,0 +1,288 @@
+/* Officemania's phone: one player's desk. A column of open paper: who they are, the CEO meter, the
+   tabs, and each task under its own rule line with its own controls. On the practice page it stands
+   beside the office screen, and a table holds several in a row. */
+.om-phone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-om-phone-gap);
+  width: 100%;
+  max-width: var(--pp-game-panel-w);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.om-phone-head {
+  display: flex;
+  flex-direction: column;
+  color: var(--pp-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  overflow-wrap: anywhere;
+}
+
+.om-phone-head h2 {
+  margin-bottom: var(--hf-space-1);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-sans);
+  font-size: var(--pp-fs-lead);
+  font-weight: var(--pp-w-title);
+}
+
+/* A task: the paper under one rule line. */
+.om-task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-om-stack);
+  padding-top: var(--pp-om-card-pad);
+  border-top: 1px solid var(--pp-rule);
+}
+
+/* The tasks waiting on this phone's owner: the notepad's margin line down the card's side. */
+.om-task[data-move] {
+  padding-left: var(--pp-om-card-inset);
+  border-left: var(--pp-margin-line-w) solid var(--pp-signal);
+}
+
+.om-task > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hf-space-1) var(--pp-om-stack);
+  color: var(--pp-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.om-task > header h3 {
+  width: 100%;
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-sans);
+  font-size: var(--pp-fs-lead);
+  font-weight: var(--pp-w-title);
+}
+
+.om-move {
+  color: var(--pp-signal-text);
+}
+
+.om-timer {
+  color: var(--pp-signal-text);
+  font-weight: var(--pp-w-title);
+}
+
+/* A timed task in its last seconds: the one filled mark on the card. */
+.om-task[data-late] .om-timer {
+  padding: 0 var(--hf-space-1);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+}
+
+.om-stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-om-tight);
+}
+
+.om-stepper output {
+  min-width: 2ch;
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  text-align: center;
+}
+
+/* The lanes stand close, as lanes do, so five are each a thumb wide in a table's narrow phone. */
+.om-lanes {
+  display: flex;
+  gap: var(--pp-om-lane-gap);
+}
+
+.om-lane {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.om-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pp-om-tight);
+}
+
+.om-route span {
+  min-width: 2ch;
+  text-align: center;
+}
+
+.om-route [data-at='on'] {
+  background: var(--pp-ink-strong);
+  color: var(--pp-ground);
+}
+
+.om-route [data-at='past'] {
+  color: var(--pp-ink-muted);
+}
+
+/* The places things go, as a ruled list: a cabinet is a stack of drawers; ports and chart boxes sit
+   side by side. An empty place is quiet ink, a held one strong. */
+.om-game .om-places {
+  display: grid;
+  gap: 0 var(--pp-om-stack);
+  padding: 0;
+  list-style: none;
+}
+
+.om-places[data-kind='wires'],
+.om-places[data-kind='org_chart'] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pp-om-place-min)), 1fr));
+}
+
+.om-place {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--pp-om-row-pad);
+  padding-block: var(--pp-om-row-pad);
+  border-top: 1px solid var(--pp-rule);
+  color: var(--pp-ink-muted);
+  font-size: var(--pp-fs-small);
+}
+
+.om-place[data-held] {
+  border-top-color: var(--pp-face-line);
+  color: var(--pp-ink-strong);
+}
+
+.om-places[data-kind='wires'] .om-place,
+.om-places[data-kind='org_chart'] .om-place {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.om-place-no {
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+  white-space: nowrap;
+}
+
+.om-places[data-kind='filing'] .om-place-held {
+  text-align: right;
+}
+
+.om-junction {
+  width: min(100%, var(--pp-om-junction-w));
+  margin-inline: auto;
+}
+
+/* What the printer's little screen says: the typewriter's hand inside the one outline on the card
+   that is not pressed. */
+.om-game .om-printer-screen {
+  padding: var(--pp-om-row-pad) var(--pp-om-stack);
+  border: 1px solid var(--pp-face-line);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-small);
+}
+
+.om-game .om-mails,
+.om-game .om-posts,
+.om-game .om-staff {
+  padding: 0;
+  list-style: none;
+}
+
+.om-mails li,
+.om-posts > li {
+  padding-block: var(--pp-om-row-pad);
+  border-bottom: 1px solid var(--pp-rule);
+  font-size: var(--pp-fs-small);
+  overflow-wrap: anywhere;
+}
+
+/* The staff: who is who, with room between and no rules. */
+.om-staff {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-om-stack);
+  font-size: var(--pp-fs-small);
+  overflow-wrap: anywhere;
+}
+
+.om-mails button {
+  width: 100%;
+  min-height: var(--nt-hit);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.om-mails [data-unread] button {
+  color: var(--pp-ink-strong);
+  font-weight: var(--pp-w-title);
+}
+
+.om-game .om-posts ul {
+  padding-left: var(--pp-om-stack);
+  list-style: none;
+}
+
+.om-posts ul li {
+  padding-top: var(--pp-om-tight);
+}
+
+/* A word pressed inside a running line: as tall as a thumb needs, without pushing the lines apart. */
+.om-posts .om-link {
+  min-height: 0;
+  padding-block: var(--hf-space-3);
+  margin-block: calc(-1 * var(--hf-space-3));
+}
+
+/* A line that names this phone's owner: the notepad's margin line down its side. */
+.om-posts > [data-for-me] {
+  padding-left: var(--pp-om-row-pad);
+  border-left: var(--pp-margin-line-w) solid var(--pp-signal);
+}
+
+/* A new mail, a new group: one field to a row, each the phone's width, the press under them. */
+.om-compose {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--pp-om-stack);
+}
+
+.om-compose .om-input {
+  flex: none;
+  width: 100%;
+}
+
+.om-compose .om-checks {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.om-compose .om-key {
+  align-self: flex-start;
+}
+
+/* How the last task closed, and a lost line: stuck to the bottom of the window. It lies over the
+   page, so it alone has a ground and an edge of its own. */
+.om-told {
+  position: sticky;
+  bottom: var(--pp-om-row-pad);
+  padding: var(--pp-om-row-pad) var(--pp-om-stack);
+  border: 1px solid var(--pp-face-line);
+  background: var(--pp-ground);
+  font-weight: var(--pp-w-heading);
+}
+
+.om-note.om-told {
+  border-left: var(--pp-margin-line-w) solid var(--pp-signal);
+}
+
+/* A drawing on a card stands on the paper itself, with no frame round it. */
+.om-junction .rule-step-art {
+  border: 0;
+}

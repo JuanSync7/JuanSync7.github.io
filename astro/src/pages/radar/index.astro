@@ -35,7 +35,7 @@ const prepaint = `try{var d=document.documentElement,s=localStorage;` +
     <RadarHero days={rows.length} pieces={pieces.length} since={rows[rows.length - 1]?.day} />
     <script is:inline set:html={prepaint} />
     <script is:inline type="application/json" {...{ [RADAR_INDEX_ATTR]: '' }} set:html={index} />
-    <RadarTimeline client:load initial={rows.slice(0, RADAR_FIRST)} days={rows.length} labels={labels} />
+    <RadarTimeline client:idle initial={rows.slice(0, RADAR_FIRST)} days={rows.length} labels={labels} />
     <noscript>
       <style>
         .radar-shell {

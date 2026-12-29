@@ -2,7 +2,7 @@
  *  pops as a life is lost. */
 export default function Lives({ left, of, lost = false }: { left: number; of: number; lost?: boolean }) {
   return (
-    <span className="pits-lives" role="img" aria-label={`${left} of ${of} lives`}>
+    <span className="pits-lives" role="img" aria-label={left > of ? `${left} lives` : `${left} of ${of} lives`}>
       <b aria-hidden="true">{left}</b>
       <span className="pits-heart" data-lost={lost || undefined} aria-hidden="true">
         ♥

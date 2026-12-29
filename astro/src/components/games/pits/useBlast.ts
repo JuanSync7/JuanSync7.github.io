@@ -8,6 +8,8 @@ export interface Blast {
   word: 'MELTDOWN' | 'OVERLOAD' | null;
   /** Who the blast lands on, once it lands. A meltdown still in flight has nobody yet. */
   victim: string | null;
+  /** A team's health silo filled for its own side: `victim` gains a life and nothing blows. */
+  gain?: boolean;
 }
 
 const SHOWN_MS = 2300;
@@ -26,10 +28,13 @@ export function useBlast(log: readonly LogEntry[]): Blast | null {
     seen.current = newest;
     if (since === null || newest < since) return;
     const fresh = log.filter((e) => e.n > since);
+    const healed = fresh.filter((e) => e.kind === 'heal').pop();
     const landed = fresh.filter((e) => e.kind === 'hit').pop();
     const went = fresh.filter((e) => e.kind === 'twentyone').pop();
     const word = fresh.some((e) => e.kind === 'bust') ? 'OVERLOAD' : went ? 'MELTDOWN' : null;
     if (landed?.pit && landed.target) setBlast({ n: landed.n, pit: landed.pit, word, victim: landed.target });
+    else if (healed?.pit && healed.target)
+      setBlast({ n: healed.n, pit: healed.pit, word: null, victim: healed.target, gain: true });
     else if (went?.pit) setBlast({ n: went.n, pit: went.pit, word: 'MELTDOWN', victim: null });
   }, [log, newest]);
 

@@ -1,0 +1,17 @@
+/* GameButton: the site's PixelButton as a real button. A button brings an edge and a ground of its
+   own, which the pixel button draws itself. */
+.game-button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.game-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The label carries its face's colour itself, so its contrast is measured against what it sits on. */
+.game-button .pb-label {
+  background: var(--pb-face);
+}

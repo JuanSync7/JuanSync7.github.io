@@ -284,7 +284,7 @@ const smears = Array.from({ length: 38 }, () => ({
   .pp-erv {
     position: absolute;
     inset: 0;
-    mask-image: radial-gradient(ellipse closest-side at 50% 50%, var(--pp-mask) 50%, transparent 100%);
+    mask-image: var(--pp-grad-mask-oval);
   }
 
   .pp-smear {
@@ -297,7 +297,7 @@ const smears = Array.from({ length: 38 }, () => ({
     transform: rotate(var(--r));
     filter: blur(var(--b));
     opacity: var(--o);
-    background-image: linear-gradient(90deg, transparent, currentcolor 25%, currentcolor 70%, transparent);
+    background-image: var(--pp-grad-stroke);
   }
 
   .pp-erl {
@@ -359,7 +359,7 @@ const smears = Array.from({ length: 38 }, () => ({
 
     .pp-crumple {
       animation-name: var(--pp-anim-rip);
-      animation-duration: 1ms;
+      animation-duration: var(--nt-dur-instant);
       animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.7);
       animation-fill-mode: both;
       animation-timeline: view();
@@ -374,7 +374,7 @@ const smears = Array.from({ length: 38 }, () => ({
 
     .pp-erz {
       animation-name: var(--pp-anim-lift);
-      animation-duration: 1ms;
+      animation-duration: var(--nt-dur-instant);
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();

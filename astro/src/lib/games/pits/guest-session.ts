@@ -80,8 +80,12 @@ export class GuestSession implements Session {
     this.link?.send(intent);
   }
 
-  play(card: string, pit: string, ace: 1 | 11): void {
-    this.send({ t: 'play', card, pit, ace });
+  play(card: string, pit: string, ace: 1 | 11, boost?: number): void {
+    this.send({ t: 'play', card, pit, ace, ...(boost === undefined ? {} : { boost }) });
+  }
+
+  swapPower(): void {
+    this.send({ t: 'swap' });
   }
 
   choose(victim: string): void {
@@ -102,6 +106,10 @@ export class GuestSession implements Session {
 
   withdraw(): void {
     this.send({ t: 'withdraw' });
+  }
+
+  setTeam(team: number): void {
+    this.send({ t: 'team', team });
   }
 
   askRules(): void {}

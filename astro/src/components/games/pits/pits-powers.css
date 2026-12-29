@@ -1,0 +1,107 @@
+/* Power cards: the one you hold, under your hand; the numbers a blank may count for; a teammate's; and the
+   sign that rises over a reactor when one is played. */
+
+.pits-power {
+  display: grid;
+  grid-template-columns: minmax(0, var(--pp-game-power-card)) minmax(0, 1fr);
+  gap: var(--hf-space-4);
+  align-items: center;
+  width: 100%;
+  max-width: var(--pp-game-panel-w);
+  margin: 0 auto;
+  padding-top: var(--hf-space-4);
+  border-top: 1px solid var(--pp-rule);
+}
+
+.pits-power-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hf-space-1);
+  color: var(--pp-ink-strong);
+}
+
+.pits-power-text .pits-kicker {
+  margin-bottom: 0;
+}
+
+.pits-power-text .game-button {
+  margin-block: var(--hf-space-2);
+}
+
+.pits-blank {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--hf-space-2);
+  width: 100%;
+}
+
+.pits-blank-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--nt-hit);
+  padding: var(--hf-space-1) 0;
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-face);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  cursor: pointer;
+}
+
+.pits-blank-key small {
+  font-size: var(--pp-fs-caption);
+  color: var(--pp-ink-muted);
+}
+
+.pits-blank-key[data-fate] {
+  border-color: var(--pp-signal);
+}
+
+.pits-blank-key[data-fate] small {
+  color: var(--pp-signal-text);
+}
+
+.pits-mate-cards[data-power] {
+  grid-template-columns: repeat(5, minmax(0, var(--pp-game-mate-card)));
+}
+
+.pits-power-pop {
+  position: absolute;
+  padding: 0 var(--hf-space-2);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-game-fx-word);
+  font-weight: var(--pp-w-title);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: pits-power-pop var(--pp-game-fx-sign) ease-out both;
+}
+
+@keyframes pits-power-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.6);
+  }
+  20%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -120%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -180%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-power-pop {
+    animation: none;
+  }
+}

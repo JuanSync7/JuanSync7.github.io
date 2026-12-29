@@ -13,6 +13,10 @@ import { SECTION_HEAD } from './section-head';
 import { PAPER_DIALOG } from './paper-dialog';
 import { INFO_POP } from './info-pop';
 import { GAME_PAGE } from './game-page';
+import { OFFICEMANIA_LOBBY } from './officemania-lobby';
+import { OFFICEMANIA_OFFICE } from './officemania-office';
+import { OFFICEMANIA_PHONE } from './officemania-phone';
+import { OFFICEMANIA_TASK } from './officemania-task';
 import { STICKER } from './sticker';
 import { TRACKER } from './tracker';
 import { VAULT_GUIDE } from './vault-guide';
@@ -39,6 +43,10 @@ export const ALL: Blueprint[] = [
   VAULT_GUIDE,
   TRACKER,
   GAME_PAGE,
+  OFFICEMANIA_LOBBY,
+  OFFICEMANIA_OFFICE,
+  OFFICEMANIA_PHONE,
+  OFFICEMANIA_TASK,
   LAB,
   RADAR,
 ];

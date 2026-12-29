@@ -1,4 +1,5 @@
 import type { Mark } from './geometry';
+import { POWER_STEPS } from './powersteps';
 import { arrow, blast, card, clock, ground, groundUnder, moving, reactor, type Label } from './tutorialparts';
 
 /** The rulebook's drawings, one a step: what is drawn, and the words set over it. Each is a sheet
@@ -150,6 +151,45 @@ export const TUTORIAL = {
       { at: [80, UNDER], text: '●○○' },
     ],
   },
+  teams: {
+    art: [
+      ground(groundUnder(BASE)),
+      ...reactor(11, BASE, 0.3, true),
+      ...reactor(29, BASE, 0.5, true),
+      ...reactor(50, BASE, 0.2),
+      ...reactor(71, BASE, 0.4),
+      ...reactor(89, BASE, 0.6),
+    ],
+    labels: [
+      { at: [11, NAME], text: 'you', hot: true },
+      { at: [29, NAME], text: 'mate', hot: true },
+      { at: [50, NAME], text: 'shared' },
+      { at: [71, NAME], text: 'Ana' },
+      { at: [89, NAME], text: 'Ben' },
+      { at: [11, GAUGE], text: '1st', boxed: true },
+      { at: [29, GAUGE], text: '3rd', boxed: true },
+      { at: [71, GAUGE], text: '2nd', boxed: true },
+      { at: [89, GAUGE], text: '4th', boxed: true },
+    ],
+  },
+  health: {
+    art: [
+      ground(groundUnder(BASE)),
+      ...reactor(20, BASE, 1, true, 0.62),
+      ...moving(arrow([29, 22], [44, 22], true, -0.2), { kind: 'late' }),
+      ...reactor(66, BASE, 1, false, 0.62),
+      ...moving(blast(88, 22, 6), { kind: 'pop' }),
+    ],
+    labels: [
+      { at: [20, NAME], text: 'your health silo', hot: true },
+      { at: [20, GAUGE], text: '21', boxed: true },
+      { at: [50, 22], text: '+1 ♥', hot: true, move: { kind: 'late' } },
+      { at: [66, NAME], text: 'theirs' },
+      { at: [66, GAUGE], text: '21', boxed: true },
+      { at: [88, 40], text: '−1 ♥', move: { kind: 'late' } },
+    ],
+  },
+  ...POWER_STEPS,
 } satisfies Record<string, Drawing>;
 
 export type TutorialStep = keyof typeof TUTORIAL;

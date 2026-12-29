@@ -140,25 +140,25 @@ const SESSION = `try{if(sessionStorage.getItem('sj-drawn'))document.documentElem
   /* The draw-in. Both nets take the same time, so they leave the top pin together and
      arrive at the bottom pin together, whatever their lengths: timing-matched routes. */
   .sj:not([data-intro='none']) .pin.top {
-    animation: pin-land 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: pin-land calc(var(--nt-dur-beat) * 16) cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   .sj:not([data-intro='none']) .net {
-    animation: net-route 0.72s cubic-bezier(0.65, 0, 0.35, 1) 0.18s both;
+    animation: net-route calc(var(--nt-dur-beat) * 36) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--nt-dur-beat) * 9) both;
   }
 
   .sj:not([data-intro='none']) .pin.end {
     animation:
-      pin-land 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both,
-      pin-take 0.6s ease-out 0.9s;
+      pin-land calc(var(--nt-dur-beat) * 16) cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--nt-dur-beat) * 3) both,
+      pin-take calc(var(--nt-dur-beat) * 30) ease-out calc(var(--nt-dur-beat) * 45);
   }
 
   .sj:not([data-intro='none']) .t1 {
-    animation: tie-drop 0.22s ease-out 0.86s both;
+    animation: tie-drop calc(var(--nt-dur-beat) * 11) ease-out calc(var(--nt-dur-beat) * 43) both;
   }
 
   .sj:not([data-intro='none']) .t2 {
-    animation: tie-drop 0.22s ease-out 0.96s both;
+    animation: tie-drop calc(var(--nt-dur-beat) * 11) ease-out calc(var(--nt-dur-beat) * 48) both;
   }
 
   /* Later pages of the same visit show the finished mark. Only the draw-in parts are
@@ -172,20 +172,20 @@ const SESSION = `try{if(sessionStorage.getItem('sj-drawn'))document.documentElem
   :global(a:hover) .sj .packet,
   :global(a:focus-visible) .sj .packet,
   .sj:hover .packet {
-    animation: packet-run 0.7s cubic-bezier(0.45, 0, 0.25, 1) both;
+    animation: packet-run calc(var(--nt-dur-beat) * 35) cubic-bezier(0.45, 0, 0.25, 1) both;
   }
 
   :global(a:hover) .sj .halo,
   :global(a:focus-visible) .sj .halo,
   .sj:hover .halo {
-    animation: halo-ping 0.7s ease-out 0.5s both;
+    animation: halo-ping calc(var(--nt-dur-beat) * 35) ease-out calc(var(--nt-dur-beat) * 25) both;
   }
 
   :global(a:hover) .sj .tie,
   :global(a:focus-visible) .sj .tie,
   .sj:hover .tie {
     stroke: var(--nt-signal-line);
-    transition: stroke 0.3s ease-out 0.2s;
+    transition: stroke var(--nt-dur-hover) ease-out calc(var(--nt-dur-beat) * 10);
   }
 
   .halo {

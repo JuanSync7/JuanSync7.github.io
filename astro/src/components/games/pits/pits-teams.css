@@ -1,0 +1,175 @@
+/* Team battles: a line of reactors along each edge, a health silo at its end, and who is on which team. */
+
+/* Words for a screen reader only. */
+.pits-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pits-team-chip {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--pp-game-chip);
+  height: var(--pp-game-chip);
+  border: 1px solid var(--pp-ink-strong);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+  font-weight: var(--pp-w-title);
+}
+
+.pits-team-chip[data-mine] {
+  border-color: var(--pp-signal);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+}
+
+.pits-score .pits-team-chip {
+  margin-right: var(--hf-space-2);
+}
+
+/* Tags in a line lean out of the table, each clear of the next by the half step the line takes. A
+   front line's hang under its gauges. */
+.pits-plate[data-side='top-left'],
+.pits-preview-tag[data-side='top-left'] {
+  transform: translate(-100%, -100%);
+}
+
+.pits-plate[data-side='top-right'],
+.pits-preview-tag[data-side='top-right'] {
+  transform: translate(0, -100%);
+}
+
+.pits-plate[data-side='bottom-left'],
+.pits-preview-tag[data-side='bottom-left'] {
+  transform: translate(-100%, 0);
+}
+
+.pits-plate[data-side='bottom-right'],
+.pits-preview-tag[data-side='bottom-right'] {
+  transform: translate(0, 0);
+}
+
+.pits-plate[data-side^='bottom-'] {
+  margin-top: calc(0.6 * var(--pp-game-total));
+}
+
+.pits-stage[data-lined] .pits-plate-line {
+  flex-wrap: nowrap;
+}
+
+.pits-health-tag b,
+.pits-health-tag .pits-plate-name {
+  font-size: var(--pp-game-plate-fs);
+  color: var(--pp-game-health-text);
+}
+
+/* In a line the preview's tags are the table's: small, unboxed words that clear the next one. */
+.pits-preview[data-lined] .pits-preview-tag {
+  border-width: 0;
+  background: color-mix(in srgb, var(--pp-ground) var(--pp-game-tag-veil), transparent);
+  font-size: var(--pp-game-plate-fs);
+  line-height: var(--nt-lh-heading);
+}
+
+.pits-preview-tag[data-health] {
+  border-color: var(--pp-game-health);
+  color: var(--pp-game-health-text);
+}
+
+.pits-fluid[data-health] i {
+  background: var(--pp-game-health);
+}
+
+.pits-pit[data-health] .pits-gauge {
+  border-color: var(--pp-game-health);
+}
+
+/* A life given: the heart swells once. */
+.pits-plate[data-hit='gain'] {
+  animation: none;
+}
+
+.pits-plate[data-hit='gain'] .pits-heart {
+  animation: pits-heart-out var(--pp-game-fx-blast) ease-out both;
+}
+
+/* Teammates' cards, small, beside your own. */
+.pits-mates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(4 * var(--pp-game-mate-card)), 1fr));
+  gap: var(--hf-space-3) var(--hf-space-6);
+}
+
+.pits-mates > .pits-kicker {
+  grid-column: 1 / -1;
+}
+
+.pits-mate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hf-space-1);
+}
+
+.pits-mate[data-out] {
+  color: var(--pp-ink-muted);
+}
+
+.pits-mate-name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--hf-space-2);
+  font-size: var(--pp-fs-small);
+  color: var(--pp-ink-strong);
+}
+
+.pits-mate-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, var(--pp-game-mate-card)));
+  gap: var(--hf-space-1);
+}
+
+.pits-mate-cards svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The waiting room's list by team. */
+.pits-team + .pits-team {
+  margin-top: var(--hf-space-4);
+}
+
+.pits-team-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hf-space-2);
+  padding-top: var(--hf-space-2);
+  font-size: var(--pp-fs-small);
+  font-weight: var(--pp-w-heading);
+  color: var(--pp-ink-strong);
+}
+
+.pits-team-pick {
+  min-height: var(--nt-hit);
+  padding-inline: var(--hf-space-2);
+  border: 1px solid var(--pp-outline);
+  border-radius: var(--hf-radius-sm);
+  background: var(--pp-ground);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pits-plate[data-hit='gain'] .pits-heart {
+    animation: none;
+  }
+}

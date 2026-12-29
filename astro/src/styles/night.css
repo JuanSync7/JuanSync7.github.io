@@ -131,8 +131,8 @@ body.night {
   .night *,
   .night *::before,
   .night *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: var(--nt-dur-instant) !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: var(--nt-dur-instant) !important;
   }
 }

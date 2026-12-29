@@ -108,7 +108,7 @@
   scroll-snap-align: start;
   padding-left: var(--hf-space-5);
   border-left: 1px solid var(--nt-line-2);
-  transition: border-color 0.3s;
+  transition: border-color var(--nt-dur-hover);
 }
 
 .log-card.is-on {

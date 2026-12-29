@@ -6,7 +6,7 @@ import type { Card } from './types';
  *  them, a turn that is taking a while. It comes sometimes, not every turn, and the same one is not
  *  shown twice running. */
 
-export type HintKind = 'small' | 'big' | 'turn' | 'fire' | 'slow';
+export type HintKind = 'small' | 'big' | 'turn' | 'power' | 'fire' | 'slow';
 
 export const HINTS: Record<HintKind, readonly string[]> = {
   small: [
@@ -22,6 +22,11 @@ export const HINTS: Record<HintKind, readonly string[]> = {
     'A reactor on 11 is the easiest to finish: any ten or face card does it. Try not to leave your own there.',
     'Try to remember how many small cards have gone. It tells you which totals are safe.',
     'Leaving a rival’s reactor one card short of 21 sets it up for whoever plays next.',
+  ],
+  power: [
+    'A power card goes with a card, not instead of one. Tap it first, then play your card.',
+    'A power card can change what a reactor reads. Check the gauge with it on and with it off.',
+    'A used power card is replaced at once, so there is little to gain by saving one.',
   ],
   fire: [
     'A meltdown is aimed at you. A card that takes another reactor to exactly 21 passes it on.',
@@ -39,6 +44,8 @@ export interface HintMoment {
   drawn: readonly Card[];
   /** It is now this player's turn (and was not a moment ago). */
   turn: boolean;
+  /** They hold a power card they may use. */
+  power?: boolean;
   /** A meltdown has just been aimed at this player. */
   fire: boolean;
   /** This player's turn has run long. */
@@ -77,7 +84,7 @@ export function pickHint(m: HintMoment, mem: HintMemory, roll: number): { text: 
   const urgent = kind === 'fire' || kind === 'slow';
   // The first turn always gets one; after that, only some turns, and never two close together.
   if (!urgent && mem.shown > 0 && (mem.quiet < GAP || roll >= CHANCE)) return { text: null, mem: { ...mem, quiet: mem.quiet + 1 } };
-  const lines = HINTS[kind].filter((t) => t !== mem.last);
+  const lines = (m.power && kind === 'turn' ? [...HINTS.power, ...HINTS.turn] : HINTS[kind]).filter((t) => t !== mem.last);
   const text = lines[Math.floor(roll * lines.length) % lines.length] ?? HINTS[kind][0] ?? '';
   return { text, mem: { quiet: 0, last: text, shown: mem.shown + 1 } };
 }
