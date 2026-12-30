@@ -5808,6 +5808,144 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-30",
+      "focus": "platform plumbing",
+      "main": "2026-12-30-croncierge",
+      "search": "2026-12-30-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 402,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 8,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": true,
+          "candidates": 11,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "jlowin/croncierge",
+          "url": "https://github.com/jlowin/croncierge",
+          "what": "A server that keeps agents' alarms, tasks, messages and monitors and sends an idle agent an event that starts its next turn.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 3,
+          "lastActivity": "2026-12-30",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 5,
+          "fitWhy": "The profile asks for MCP servers and agent orchestration. It turns waiting into stored state that plain code watches, with no model needed for a clock.",
+          "verdict": "study",
+          "caution": "3 stars and about a week old. One server is one shared space, so every connected client can read and change everything. Claude Code's side of it is a beta behind a setting and a paid plan. Some monitors use a model or an agent, and added plugins run with the server's rights. Nothing from it was run, and it needs a security review before use. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "gldkru/locktender",
+          "url": "https://github.com/gldkru/locktender",
+          "what": "A self-hosted merge queue that tests several agents' branches together on warm worktrees and lands only the combinations that passed.",
+          "language": "Rust",
+          "license": "MIT OR Apache-2.0",
+          "stars": 5,
+          "lastActivity": "2026-12-22",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile asks for deterministic checks and multi-agent orchestration. A batch that fails is bisected by the queue and no model decides what lands.",
+          "verdict": "study",
+          "caution": "5 stars. Its README calls it alpha and says one production monorepo runs it, which was not checked. It runs test commands and pushes to the target branch, so it needs a security review. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "doomedramen/qrun",
+          "url": "https://github.com/doomedramen/qrun",
+          "what": "A one-machine queue that runs the heavy commands of several coding agents one at a time and returns each its own result.",
+          "language": "Rust",
+          "license": "MIT",
+          "stars": 0,
+          "lastActivity": "2026-12-29",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile values low upkeep and deterministic tools. It is one program with no service to set up.",
+          "verdict": "study",
+          "caution": "No stars and days old. Its timing table is one run by the author. It runs commands in the background and its installer pipes a script into a shell, so it needs a security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "vouchagent/VS-Agent-Runtime",
+          "url": "https://github.com/vouchagent/VS-Agent-Runtime",
+          "what": "A durable execution runtime that journals each step so a crashed or waiting job carries on where it stopped.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-29",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile asks for platform plumbing. It keeps state in SQLite or PostgreSQL and waits without holding a worker.",
+          "verdict": "watch",
+          "caution": "1 star and days old. A wide feature list from a young project, none of it tried. It stores inputs and results, so it needs a security review. Only parts of the README were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "junyeong-nero/torii",
+          "url": "https://github.com/junyeong-nero/torii",
+          "what": "A local proxy that checks a coding agent's tool calls and outbound connections once it has read untrusted text.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-26",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile asks for guardrails and hooks. The checks are rules in one program rather than a prompt.",
+          "verdict": "watch",
+          "caution": "1 star. A proxy sees all the traffic sent through it, model requests included, and its logs can hold sensitive arguments. It does not cover programs that skip the proxy. It needs a security review before use. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "SingularityX-Evolution/hybridbox",
+          "url": "https://github.com/SingularityX-Evolution/hybridbox",
+          "what": "A self-hosted platform that pools machines a team already owns into microVM sandboxes for coding agents.",
+          "language": "Go",
+          "license": "MIT",
+          "stars": 27,
+          "lastActivity": "2026-12-29",
+          "area": "LLM gateways and platform plumbing",
+          "fit": 3,
+          "fitWhy": "The profile asks for platform plumbing. It is broad for one developer to keep running.",
+          "verdict": "watch",
+          "caution": "27 stars. It offers a hosted console in beta and an installer piped into a shell. Its isolation claims were not tested and it needs a security review before use. Only parts of the README were read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -6786,6 +6924,30 @@
       "area": "RAG and document ingestion",
       "verdict": "study",
       "firstSeen": "2026-12-29"
+    },
+    {
+      "repo": "jlowin/croncierge",
+      "url": "https://github.com/jlowin/croncierge",
+      "what": "A server that keeps agents' alarms, tasks, messages and monitors and sends an idle agent an event that starts its next turn.",
+      "area": "LLM gateways and platform plumbing",
+      "verdict": "study",
+      "firstSeen": "2026-12-30"
+    },
+    {
+      "repo": "gldkru/locktender",
+      "url": "https://github.com/gldkru/locktender",
+      "what": "A self-hosted merge queue that tests several agents' branches together on warm worktrees and lands only the combinations that passed.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-30"
+    },
+    {
+      "repo": "doomedramen/qrun",
+      "url": "https://github.com/doomedramen/qrun",
+      "what": "A one-machine queue that runs the heavy commands of several coding agents one at a time and returns each its own result.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-30"
     }
   ],
   "seen": [
@@ -7776,6 +7938,30 @@
     {
       "repo": "Avenue1972/kairos-memory-benchmark",
       "day": "2026-12-29"
+    },
+    {
+      "repo": "jlowin/croncierge",
+      "day": "2026-12-30"
+    },
+    {
+      "repo": "gldkru/locktender",
+      "day": "2026-12-30"
+    },
+    {
+      "repo": "doomedramen/qrun",
+      "day": "2026-12-30"
+    },
+    {
+      "repo": "vouchagent/VS-Agent-Runtime",
+      "day": "2026-12-30"
+    },
+    {
+      "repo": "junyeong-nero/torii",
+      "day": "2026-12-30"
+    },
+    {
+      "repo": "SingularityX-Evolution/hybridbox",
+      "day": "2026-12-30"
     }
   ],
   "featured": [
@@ -7953,6 +8139,11 @@
       "repo": "IIshikiII/cascading-forgetting",
       "day": "2026-12-29",
       "id": "2026-12-29-cascading-forgetting"
+    },
+    {
+      "repo": "jlowin/croncierge",
+      "day": "2026-12-30",
+      "id": "2026-12-30-croncierge"
     }
   ]
 }

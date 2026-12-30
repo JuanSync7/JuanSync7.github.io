@@ -48,6 +48,7 @@ import { cordSwitchboard } from './parts/exchange.ts';
 import { highJump } from './parts/athletics.ts';
 import { grainBin } from './parts/farm.ts';
 import { mooringBollard, quayGate } from './parts/quay.ts';
+import { cueGong } from './parts/gong.ts';
 import { strawberryGlasshouse } from './parts/greenhouse.ts';
 import { handScroll } from './parts/painting.ts';
 import { diceTray } from './parts/dice.ts';
@@ -145,6 +146,7 @@ export const PARTS: readonly Part[] = [
   strawberryGlasshouse,
   handScroll,
   diceTray,
+  cueGong,
 ];
 
 export const partOf = (id: string): Part | undefined => PARTS.find((p) => p.id === id);
