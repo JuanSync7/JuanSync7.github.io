@@ -293,7 +293,7 @@ if ((do_terminal)); then
       run gsettings set "$p" palette "$palette"
       run gsettings set "$p" bold-is-bright false
       run gsettings set "$p" cursor-colors-set true
-      run gsettings set "$p" cursor-background-color "'$(pal "$theme" signalFill)'"
+      run gsettings set "$p" cursor-background-color "'$(pal "$theme" cursor)'"
       run gsettings set "$p" cursor-foreground-color "'$(pal "$theme" onSignal)'"
       run gsettings set "$p" highlight-colors-set true
       run gsettings set "$p" highlight-background-color "'$(pal "$theme" selection)'"
