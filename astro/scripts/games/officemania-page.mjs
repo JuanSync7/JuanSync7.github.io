@@ -10,6 +10,10 @@
 // a quarter are walked with Tab alone (ui/keys.mjs). The door and the office are opened from the keyboard.
 // Before it, the table of phones is played by one pair of hands (ui/office-table.mjs): every phone
 // through its first day, then one task finished from both of its ends, each screen read the same way.
+// From the page's open until it has drawn and its script has taken over the door, before anything is
+// pressed, it reads how far the page jumped (layout shift, ui/shift.mjs) and fails above 0.02; after the
+// game it opens the page again as the returning player it now is, with a practice office kept, and reads
+// the same.
 // The page's clock is held and driven from here, and its dice are fixed, so every run is dealt the same
 // game on a quick machine and a slow one, and a ten-minute game takes about a minute (ui/draw.mjs: the
 // one place the draw is held, what it deals, and what a fixed draw cannot find). --draw=fresh plays a
@@ -21,8 +25,8 @@
 // The cards this one game never deals are measured by officemania-cards.mjs (npm run officemania:cards).
 // officemania:check fails a label of the game typed here, a regular expression, and a read of the
 // page's words anywhere but inside a line that only prints them.
-// --plant=wide, error, dim, small, ring, skip, mute or bare plants a fault first, to prove the run fails on it.
-// Usage: node scripts/games/officemania-page.mjs [--url=http://127.0.0.1:4400] [--width=390] [--dark] [--shots=<folder>] [--draw=fresh|<number>] [--plant=wide|error|dim|small|ring|skip|mute|bare]
+// --plant=wide, error, dim, small, ring, skip, mute, bare or jump plants a fault first, to prove the run fails on it.
+// Usage: node scripts/games/officemania-page.mjs [--url=http://127.0.0.1:4400] [--width=390] [--dark] [--shots=<folder>] [--draw=fresh|<number>] [--plant=wide|error|dim|small|ring|skip|mute|bare|jump]
 // With no --url it serves the built site (npm run build first).
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
@@ -34,6 +38,7 @@ import { attr, om } from './ui/hooks.mjs';
 import { keys } from './ui/keys.mjs';
 import { playTable } from './ui/office-table.mjs';
 import { serve } from './ui/serve.mjs';
+import { shiftFault, shiftSoFar, watchShift } from './ui/shift.mjs';
 
 const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
 const WIDTH = Number(arg('width') ?? 390);
@@ -67,6 +72,25 @@ const PLANTS = {
   skip: () => new MutationObserver(() => document.querySelectorAll('.om-key:not([tabindex])').forEach((b) => b.setAttribute('tabindex', '-1'))).observe(document, { childList: true, subtree: true }),
   // Chat shows every line with no fact beside it, as a page that dropped the facts would.
   bare: () => new MutationObserver(() => document.querySelectorAll('[data-om="post"][data-fact]').forEach((p) => p.removeAttribute('data-fact'))).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-fact'] }),
+  // The board gains a tall block at its head one frame after it is first drawn, as a screen that arrives
+  // with its script does: what stands under it is pushed down in sight. Nothing here waits on the page's
+  // timers, which stand still: the browser's own drawing tells it a frame has gone by.
+  jump: () => {
+    const after = (el, then) => {
+      const seen = new IntersectionObserver(() => {
+        seen.disconnect();
+        then();
+      });
+      seen.observe(el);
+    };
+    const wait = new MutationObserver(() => {
+      const board = document.querySelector('.game-board');
+      if (!board) return;
+      wait.disconnect();
+      after(board, () => after(board, () => board.prepend(Object.assign(document.createElement('div'), { style: 'height: 40vh' }))));
+    });
+    wait.observe(document, { childList: true, subtree: true });
+  },
   // The second phone of a table takes nothing typed into it: what it sends never leaves it.
   mute: () =>
     document.addEventListener(
@@ -132,10 +156,14 @@ let ended = false;
 let again = false;
 let fault = null;
 let table = { problems: ['the table of phones was never reached'], said: '' };
+/** How far the page jumped while it loaded, for a new visitor and for a returning one. */
+const jumps = [];
 try {
   await holdDraw(page, START);
+  await watchShift(page);
   // The board is an island: it arrives over the network, in real time, while the game's clock stands still.
   await open(page, `${server.url}/games/officemania/`, om('home'));
+  jumps.push(['a new visitor', await shiftSoFar(page)]);
   await measure('start');
   hard.push(...(await keys(page, 'start')));
   // First the table of phones, then back through the door to the practice office.
@@ -213,12 +241,15 @@ try {
     await page.locator(om('again')).click();
     await tick();
     await side('side-office');
-    const open = page.locator(om('open-office'));
-    if (await open.count()) {
-      await open.click();
+    const door = page.locator(om('open-office'));
+    if (await door.count()) {
+      await door.click();
       for (let i = 0; i < 100; i++) await tick();
       again = (await office.locator(om('meter')).count()) > 0 && (await names()) === staff;
     }
+    // The same browser comes back: it kept a practice office, so the page must go straight to it.
+    await open(page, `${server.url}/games/officemania/`, om('back'));
+    jumps.push(['a returning player with a practice office kept', await shiftSoFar(page)]);
   }
 } catch (e) {
   fault = e;
@@ -233,6 +264,7 @@ console.log('the person heard a colleague\'s line:', person.count.heard, 'times;
 console.log('kinds of task dealt to the person:', Object.keys(waited).sort().join(', '));
 console.log('cards that closed while the person reached for them:', closedUnderHand);
 if (table.said) console.log(table.said);
+for (const [who, shift] of jumps) console.log(`layout shift while the page loaded for ${who}: ${shift.sum.toFixed(4)}${shift.moved.length ? ` (${shift.moved.join('; ')})` : ''}`);
 const problems = [];
 if (fault) problems.push(`the script stopped: ${fault.message.split('\n')[0]}`);
 problems.push(...table.problems);
@@ -242,9 +274,14 @@ if (ended && person.count.heard === 0) problems.push('the person never heard a c
 if (person.count.bare > 0) problems.push(`${person.count.bare} line(s) the person said from a card reached chat without the fact the card promised: a bot colleague cannot read them`);
 else if (ended && person.count.withFact === 0) problems.push('no line the person said from a card was found in chat with its fact');
 for (const k of stuck) problems.push(`a ${k} job sat on the desk and could not be played`);
+if (jumps.length === 0) problems.push('the layout shift of the page was never read');
+for (const [who, shift] of jumps) {
+  const jumped = shiftFault(shift, who);
+  if (jumped) problems.push(jumped);
+}
 for (const e of errors) problems.push(`console error: ${e}`);
 for (const w of wide) problems.push(`wider than ${WIDTH}px, ${w}`);
 for (const h of new Set(hard)) problems.push(`access, ${h}`);
 for (const p of problems) console.error(`officemania:page: ${p}`);
-console.log(problems.length ? `officemania:page: exit 1: ${problems.length} problem(s)` : `officemania:page: exit 0 OK: one person played every phone of the table through the first day and finished a task from both of its ends, and a whole practice game was played on the page at ${WIDTH}px, with no console error, nothing wider than the screen, every screen read in both themes and the door, the lobby and a quarter walked with Tab alone`);
+console.log(problems.length ? `officemania:page: exit 1: ${problems.length} problem(s)` : `officemania:page: exit 0 OK: one person played every phone of the table through the first day and finished a task from both of its ends, and a whole practice game was played on the page at ${WIDTH}px, with no console error, no jump while the page loaded, nothing wider than the screen, every screen read in both themes and the door, the lobby and a quarter walked with Tab alone`);
 process.exit(problems.length ? 1 : 0);

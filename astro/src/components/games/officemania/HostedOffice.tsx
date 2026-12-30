@@ -7,6 +7,7 @@ import * as W from '../../../lib/games/officemania/web/src/words/start';
 import GameButton from '../GameButton';
 import { joinLink } from './edge';
 import Office from './Office';
+import { useDrawn } from './useDrawn';
 
 interface Props {
   code: string;
@@ -18,6 +19,7 @@ interface Props {
 /** An office open for phones: this browser holds the game, and the room server only passes messages. */
 export default function HostedOffice({ code, base, onNew }: Props) {
   const { view, host, error, lost } = useHost(code, () => hostOver(base, code, keptKey(`officemania:host-key:${code}`)));
+  useDrawn(Boolean(error) || lost !== null || view !== null);
   // Trying again comes first: this screen still holds the office, and a new office would leave its staff behind.
   if (error)
     return (

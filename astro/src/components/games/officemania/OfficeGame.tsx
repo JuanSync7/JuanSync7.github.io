@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BUTTON } from '../../../lib/games/officemania/web/src/words/phone';
 import { HOOK as H } from '../../../lib/games/officemania/web/src/hooks';
 import GameButton from '../GameButton';
-import { clearAddress, codeInAddress, keepScreen, keptScreen, putInAddress, roomsBase, type Screen } from './edge';
+import { clearAddress, codeInAddress, dropKeptMark, keepScreen, keptScreen, putInAddress, roomsBase, type Screen } from './edge';
 import HostScreen from './HostScreen';
 import JoinedPhone from './JoinedPhone';
 import { SOLO, table } from './modes';
@@ -16,8 +16,17 @@ import './officemania-phone.css';
  *  or a phone joined by its code. The game's own rules and room run underneath, unchanged (lib/games/officemania). */
 export default function OfficeGame() {
   const base = roomsBase();
-  const [joined, setJoined] = useState(() => (base ? codeInAddress() : null));
-  const [screen, setScreen] = useState<Screen>(keptScreen);
+  const [joined, setJoined] = useState<string | null>(null);
+  const [screen, setScreen] = useState<Screen>('start');
+  // The door is drawn at build, where there is no browser to ask. What this browser kept (a screen, a
+  // code in its address) is read once it is here, so the first draw is the one the build made.
+  useEffect(() => {
+    const code = base ? codeInAddress() : null;
+    const kept = keptScreen();
+    setJoined(code);
+    setScreen(kept);
+    if (!code && kept === 'start') dropKeptMark();
+  }, [base]);
   const go = (next: Screen): void => {
     keepScreen(next);
     setScreen(next);
@@ -29,6 +38,7 @@ export default function OfficeGame() {
   const leave = (): void => {
     clearAddress();
     setJoined(null);
+    dropKeptMark();
     go('start');
   };
   if (base && joined)
