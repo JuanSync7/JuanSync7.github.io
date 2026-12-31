@@ -5946,6 +5946,144 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2026-12-31",
+      "focus": "the coding-agent ecosystem",
+      "main": "2026-12-31-pinback",
+      "search": "2026-12-31-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 405,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 10,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "VW602/pinback",
+          "url": "https://github.com/VW602/pinback",
+          "what": "Claude Code hooks that re-inject rules a person pinned after the conversation is compacted and write a receipt of which ones the summary kept.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-19",
+          "area": "Coding-agent ecosystem",
+          "fit": 5,
+          "fitWhy": "The profile asks for hooks and prefers deterministic kernels over prompts. It is small, calls no model and has no runtime dependencies.",
+          "verdict": "study",
+          "caution": "3 stars, with no push since 2026-12-19. The receipt matches words and not meaning. Its default hook command runs npx -y pinback, which may fetch the package from the registry. The pins file is re-injected as user policy, so whoever can edit it can steer the agent. Nothing from it was run, and it needs a security review before use. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "PathGuided/modulator",
+          "url": "https://github.com/PathGuided/modulator",
+          "what": "Event-driven rules, completion gates and isolated review that step into a coding agent's loop only when something happens.",
+          "language": "JavaScript",
+          "license": "Apache-2.0",
+          "stars": 472,
+          "lastActivity": "2026-12-31",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile asks for hooks, harnesses and reviewer agents. It holds completion until a check passes on the current revision.",
+          "verdict": "study",
+          "caution": "472 stars at about 11 days old, which nothing that was read explains. It can block tool calls and change their inputs, and its reviews start extra model sessions that cost money. Its study results were not checked. Only parts of the README were read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "matthewdbaldwin/bugbait",
+          "url": "https://github.com/matthewdbaldwin/bugbait",
+          "what": "A runner that applies named or generated mutants to code and reports which ones the tests did not catch.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-24",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile asks for mutation testing. It can check an agent's edits from a Stop hook with fixed rules for Python.",
+          "verdict": "study",
+          "caution": "3 stars. Its README says it is not a sandbox and that a remote worker runs the code it is sent. The JavaScript and TypeScript path uses a model. Only parts of the README were read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "chinnac52/Rebill-Graph",
+          "url": "https://github.com/chinnac52/Rebill-Graph",
+          "what": "A local profiler that shows which parts of a coding agent's transcript are sent again and again.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 38,
+          "lastActivity": "2026-12-30",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile asks for coding-agent tooling with low upkeep. It reads transcripts that already exist and the README says it makes no network calls.",
+          "verdict": "watch",
+          "caution": "38 stars. It calls itself alpha and its token counts are estimates unless the transcript carries usage. Transcripts can hold secrets. Only the start of the README was read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Karavil/herd",
+          "url": "https://github.com/Karavil/herd",
+          "what": "A shared board that pushes each parallel coding agent's notes to the others after their next tool call.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-31",
+          "area": "Coding-agent ecosystem",
+          "fit": 3,
+          "fitWhy": "The profile asks for multi-agent orchestration. Notes move without the parent agent having to relay them.",
+          "verdict": "watch",
+          "caution": "3 stars and about a day old. The speed gain it reports is the author's own job and was not checked. One agent's note enters another's context, and the install command pipes a script into a shell. Only parts of the README were read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "konandesignsin/rectlint",
+          "url": "https://github.com/konandesignsin/rectlint",
+          "what": "A linter that measures a rendered page's boxes and contrast in a headless browser and reports layout faults to a coding agent.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 3,
+          "lastActivity": "2026-12-27",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "The profile asks for design tooling and deterministic checks. It uses geometry and contrast maths with no vision model.",
+          "verdict": "watch",
+          "caution": "3 stars. Its README still carried unresolved merge conflict markers when read. It can install skills into agent folders, which need their own security review. Only the start of the README was read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -6712,7 +6850,15 @@
     {
       "repo": "matthewdbaldwin/bugbait",
       "url": "https://github.com/matthewdbaldwin/bugbait",
-      "what": "A runner that makes small deliberate breaks in code, one at a time, and reports whether the tests notice. It can check an agent's edits from a stop hook.",
+      "what": "A runner that applies named or generated mutants to code and reports which ones the tests did not catch.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-24"
+    },
+    {
+      "repo": "PathGuided/modulator",
+      "url": "https://github.com/PathGuided/modulator",
+      "what": "Event-driven rules, completion gates and isolated review that step into a coding agent's loop only when something happens.",
       "area": "Coding-agent ecosystem",
       "verdict": "study",
       "firstSeen": "2026-12-24"
@@ -6948,6 +7094,14 @@
       "area": "Coding-agent ecosystem",
       "verdict": "study",
       "firstSeen": "2026-12-30"
+    },
+    {
+      "repo": "VW602/pinback",
+      "url": "https://github.com/VW602/pinback",
+      "what": "Claude Code hooks that re-inject rules a person pinned after the conversation is compacted and write a receipt of which ones the summary kept.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2026-12-31"
     }
   ],
   "seen": [
@@ -7962,6 +8116,22 @@
     {
       "repo": "SingularityX-Evolution/hybridbox",
       "day": "2026-12-30"
+    },
+    {
+      "repo": "VW602/pinback",
+      "day": "2026-12-31"
+    },
+    {
+      "repo": "chinnac52/Rebill-Graph",
+      "day": "2026-12-31"
+    },
+    {
+      "repo": "Karavil/herd",
+      "day": "2026-12-31"
+    },
+    {
+      "repo": "konandesignsin/rectlint",
+      "day": "2026-12-31"
     }
   ],
   "featured": [
@@ -8144,6 +8314,11 @@
       "repo": "jlowin/croncierge",
       "day": "2026-12-30",
       "id": "2026-12-30-croncierge"
+    },
+    {
+      "repo": "VW602/pinback",
+      "day": "2026-12-31",
+      "id": "2026-12-31-pinback"
     }
   ]
 }

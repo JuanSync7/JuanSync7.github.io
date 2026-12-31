@@ -52,6 +52,7 @@ import { cueGong } from './parts/gong.ts';
 import { strawberryGlasshouse } from './parts/greenhouse.ts';
 import { handScroll } from './parts/painting.ts';
 import { diceTray } from './parts/dice.ts';
+import { cabinBag, packedSuitcase } from './parts/luggage.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -146,6 +147,8 @@ export const PARTS: readonly Part[] = [
   strawberryGlasshouse,
   handScroll,
   diceTray,
+  packedSuitcase,
+  cabinBag,
   cueGong,
 ];
 
