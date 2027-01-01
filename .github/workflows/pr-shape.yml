@@ -1,0 +1,21 @@
+name: Pull request shape
+
+# Reports the pull request's size and description against the pull-request deck. It never fails.
+on:
+  pull_request:
+
+jobs:
+  pr-shape:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Size and description (report only)
+        working-directory: astro
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/pr/shape.mjs --base=${{ github.event.pull_request.base.sha }}

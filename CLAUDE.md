@@ -292,6 +292,7 @@ not a free-text category in one file. `npm run lessons:check` checks the whole c
 
 - Branch off `main` and merge back through a pull request when the work is shippable.
 - Conventional-commit-ish prefixes (`feat:`, `fix:`, `refactor:`, `chore:`, `docs:`) keep history scannable.
+- A pull request follows the experience vault's `Notes/Decks/Pull requests.md` (R-PR-*, a trial deck). CI's `pr-shape` job (`npm run pr:shape -- --base=<ref>`, `scripts/pr/shape.mjs`) reports hand-written lines and files against the deck's cap, with synced copies and generated files left out, and a description with no Checks section. It reports and never fails; `pr:shape:selftest` is in `npm run check`.
 
 ## Doing the work
 
