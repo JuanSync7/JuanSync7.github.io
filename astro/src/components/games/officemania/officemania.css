@@ -606,6 +606,12 @@
   color: var(--pp-ink-muted);
 }
 
+/* The first step of a practice office, over both of its screens. */
+.om-first {
+  grid-column: 1 / -1;
+  color: var(--pp-ink-strong);
+}
+
 /* The office screen stands beside the phone, so the phone does not say the CEO meter twice. */
 .om-practice .om-phone .om-meter {
   display: none;

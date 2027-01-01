@@ -8,9 +8,11 @@ import OfficeSettings from './OfficeSettings';
 import type { OfficeProps } from './office-props';
 import { cut } from './words';
 
-/** Company setup: who is at which desk, the bots, the settings, and the button that opens the office. */
+/** Company setup: who is at which desk, the bots, the button that opens the office, and under it the settings. */
 export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) {
+  // What the office refused: a press on the desks or the open button is answered beside them, a setting under the settings.
   const [said, setSaid] = useState<string | null>(null);
+  const [unset, setUnset] = useState<string | null>(null);
   const staff = view.desks.length;
   return (
     <>
@@ -48,19 +50,25 @@ export default function OfficeLobby({ view, host, code, joinUrl }: OfficeProps) 
             </button>
           </span>
         </div>
+        {/* The one press a first game needs stands with the desks, in the first window: the settings under it are for later games. */}
+        <div className="om-open">
+          <GameButton hook={H.open_office} disabled={staff < CONFIG.players.min} onClick={() => setSaid(host.start())}>
+            {W.BUTTON.open}
+          </GameButton>
+          {staff < CONFIG.players.min && <p className="om-note">{W.officeNeeds(CONFIG.players.min)}</p>}
+          {said && (
+            <p className="om-note" role="status">
+              {notDone(said)}
+            </p>
+          )}
+        </div>
       </section>
-      <OfficeSettings view={view} host={host} said={setSaid} />
-      <div className="om-open">
-        <GameButton hook={H.open_office} disabled={staff < CONFIG.players.min} onClick={() => setSaid(host.start())}>
-          {W.BUTTON.open}
-        </GameButton>
-        {staff < CONFIG.players.min && <p className="om-note">{W.officeNeeds(CONFIG.players.min)}</p>}
-        {said && (
-          <p className="om-note" role="status">
-            {notDone(said)}
-          </p>
-        )}
-      </div>
+      <OfficeSettings view={view} host={host} said={setUnset} />
+      {unset && (
+        <p className="om-note" role="status">
+          {notDone(unset)}
+        </p>
+      )}
     </>
   );
 }

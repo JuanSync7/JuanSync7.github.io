@@ -37,6 +37,8 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
   const [seen, setSeen] = useState<Seen>({});
   const [first, setFirst] = useState<number | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
+  // The cards whose line was said from this phone, by the task's id: kept here, so a look at chat does not forget it.
+  const [spoke, setSpoke] = useState<readonly number[]>([]);
   const read = useCallback((group: number, post: number) => setSeen((s) => ({ ...s, [group]: post })), []);
   const { view, status, send } = phone;
   const heard = useAnnounce(view);
@@ -119,7 +121,9 @@ export default function PhoneView({ phone, seat, name, onLeave }: Props) {
               now={view.clock}
               act={(action) => send({ t: 'act', task: item.id, action })}
               go={open}
+              said={spoke.includes(item.id)}
               say={(text, fact) => {
+                setSpoke((ids) => (ids.includes(item.id) ? ids : [...ids, item.id]));
                 if (everyone)
                   send({ t: 'chat.post', group: everyone.id, text, parent: null, ...(fact ? { fact } : {}) });
               }}

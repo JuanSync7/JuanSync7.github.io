@@ -8,6 +8,8 @@ export interface TaskProps {
   act: (action: Action) => void;
   /** Posts a line in the group everyone is in, with what it says as data beside it. */
   say: (text: string, fact: Fact | undefined) => void;
+  /** Whether this card's line was already said from this phone. */
+  said?: boolean;
   /** Opens mail or chat. A group's id opens chat on that group; a draft opens a new mail or a new group with what the card names filled in. */
   go: (tab: 'mail' | 'chat', group?: number | null, draft?: Draft) => void;
 }
