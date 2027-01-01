@@ -33,7 +33,7 @@ export function useHints(table: TableView, you: string, on: boolean): [string | 
   const mem = useRef<HintMemory>(freshMemory());
   const hand = useRef<Set<string>>(new Set(table.hand.map((c) => c.id)));
   const myTurn = table.phase === 'play' && table.turn === you;
-  const fire = table.phase === 'react' && table.react?.victim === you && !table.react.yielded;
+  const fire = table.phase === 'react' && table.react?.victim === you;
 
   const offer = (m: Parameters<typeof pickHint>[0]) => {
     const got = pickHint(m, mem.current, Math.random());
@@ -46,7 +46,7 @@ export function useHints(table: TableView, you: string, on: boolean): [string | 
     if (!on || !myTurn) return;
     const drawn = table.hand.filter((c) => !hand.current.has(c.id));
     hand.current = new Set(table.hand.map((c) => c.id));
-    offer({ drawn, turn: true, fire: false, slow: false });
+    offer({ drawn, turn: true, power: table.power !== null, fire: false, slow: false });
     const slow = setTimeout(() => offer({ drawn: [], turn: false, fire: false, slow: true }), SLOW_MS);
     return () => clearTimeout(slow);
     // Only the start of the turn counts: the hand changes inside it are the player's own.

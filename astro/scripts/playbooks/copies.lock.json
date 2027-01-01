@@ -3,18 +3,18 @@
   "copies": {
     "art-render": {
       ".claude/skills/art-render/SKILL.md": "13bf8e9f6b4c77d46022b202fd1b09c866dac5804bbd687e3777e951de694cd5",
-      ".claude/skills/art-render/references/kernel.md": "e15f2c1ce8a7c2f3139afcb52e950e100fb7410fcc072099561cd7bfb446fb93",
+      ".claude/skills/art-render/references/kernel.md": "639485c58fa3e987fb799a098c99781713ac46dab763949880246d4041b80c19",
       ".claude/skills/art-render/references/look.md": "d48aee4bd5af74de9b16258fe554af42457c43dc67ba8775fd94f3131da8b8b4",
-      ".claude/skills/art-render/references/rules.md": "f0c3a05550762dac0d9be9d2be3158ae6f4c5c3a2bd366b12bd5ebd1a910b98a"
+      ".claude/skills/art-render/references/rules.md": "7622f422f008fc961bea49bba577f3482b4f5306a2414912d198d04d407fae1e"
     },
     "art-render code": {
       "astro/scripts/library-art/checks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "astro/scripts/library-art/checks/check_render.py": "199b4d5a2e6116146ed83ae683e24a7b0e069d6a559993047598b9fb2ac45cf3",
-      "astro/scripts/library-art/checks/common.py": "8f842cd5d6ddfae21ad0d864efdd0cc51d785b90d2a4ffa31868631f65c2d09c",
-      "astro/scripts/library-art/kernel/render.py": "321026d12b66a9d93d013741e12a5a5a485fed35ea984799485306233215d5ee"
+      "astro/scripts/library-art/checks/check_render.py": "c2197819bf30654952e21bf8e8633a50d46749181054e7e31d7b9239fd453af0",
+      "astro/scripts/library-art/checks/common.py": "d5d13047d1d62cdf70490e3ef3dcae315a99428c26953fa6348808c24f6ede50",
+      "astro/scripts/library-art/kernel/render.py": "893589110cb40b2a87e1fd3f88dc218246449d2f82398558bbc615eb0ad43037"
     },
     "blueprint": {
-      "astro/scripts/blueprints/run.mjs": "54910f7fc7d924b5d11252d3a70a80e0c58955d88181acce97f916ccea6cb0ac",
+      "astro/scripts/blueprints/run.mjs": "ba87e2d221c5ab97d224f32489b636545cb39d4b3aa194098a2f5be26bd2bc5d",
       "astro/src/blueprints/catalogue.ts": "78ecf2bb251adbcdfee304e232cb2c8eaff8041ede84d6c33c8699c791f20623",
       "astro/src/blueprints/dom.ts": "116e56a6656b749602f6d08bbf11e2378ee62bf99fc1b230e8e5cdf4952f98d9",
       "astro/src/blueprints/drawing.ts": "7241fa46a7d3ce25ea86a12bd63af2c1e5e6dd2f5bf92176ac3b5c5d2ebbef5d",
@@ -47,10 +47,10 @@
     },
     "design-system": {
       ".claude/skills/design-system/SKILL.md": "879f12d5ba8a6296e1a531f5cdeb5c3c43d3c0cf324ac0c9641ce79eec2f4ba8",
-      ".claude/skills/design-system/references/checks.md": "c65a9f81612a7312b8541fadef939d6ed32320a192ff8855a6cba1131d4b5eb2",
+      ".claude/skills/design-system/references/checks.md": "fca0ab85ca8f8ccb324a0de4013e9e3f22de3faffe5b48e6aca592bd5c88d742",
       ".claude/skills/design-system/references/look.md": "0546d513f1f2304b42fe10072a1dbd2b9c2e96dc4503061127358d19cd638cb5",
       ".claude/skills/design-system/references/rules.md": "f44d214a9dc41e57d80989de32828f85e61c5d7718b1816719cf5b20d73c368a",
-      ".claude/skills/design-system/references/tokens.md": "0212ff010b279d74a8d73ab4b99218fe635d37673c762bc921a7abd697195a28"
+      ".claude/skills/design-system/references/tokens.md": "d2b0d3c79ac41f4d3fe9f25bc930b09dcb4170140f733daca5b771c2d85c24b7"
     },
     "drawing": {
       ".claude/skills/drawing/LOOK.md": "26fc887267cb28e8b5a345786d6efdb2c39edbffbe56ccfd24e0aaa41c483bb0",
@@ -76,11 +76,11 @@
       "astro/src/figures/kit/drawing/views.ts": "abb50ad0df30f576328100eeca8e8a1a9d2e12d9141ab02d22327748c1cde915"
     },
     "figure": {
-      ".claude/skills/figure/SKILL.md": "5c987451a39c5a3c5f719da4fd2fcf63b4e9ddadbb5c80796cbcd32ea8783d7d",
+      ".claude/skills/figure/SKILL.md": "65ad44a8ee5874a3dd8ba909d7335f3bfe4afff2ff8d99940a372466070edd4a",
       ".claude/skills/figure/references/kit.md": "ccc99d6bf181d7000c4e77f48d7d22da0f75b67822ff665169700053753f5319",
       ".claude/skills/figure/references/look.md": "f721379f0e8d5664ff9e58fe4b6997ba83ca4624ea92ecd6f3dd824c7904454c",
       ".claude/skills/figure/references/rules.md": "d33af7bdecdcaa54d6e4825df559e23ab244e7455771d4c03601b992e62a6fe6",
-      ".claude/skills/figure/references/styles.md": "71ce33ce7af7df3453a1575861800cead59b706fc014a584287ddfcbea629419"
+      ".claude/skills/figure/references/styles.md": "c032ac983ca779b18aa6e4939f7ec30e13688e0d1b9787c6f15e71aeed12aafb"
     },
     "graphite-pencil": {
       ".claude/skills/graphite-pencil/SKILL.md": "ab6c4659e85087d882b338a26ed0b317d6dff8ac6bc75697587e37a2232e033d",
@@ -89,7 +89,7 @@
       ".claude/skills/graphite-pencil/references/rules.md": "da5b84f1c6aba1cfc9b7a8b1836f0353e6520f21c0161116923f3fb75251cdd0"
     },
     "graphite-pencil code": {
-      "astro/scripts/library-art/checks/check_graphite.py": "9e0a85664d6e76e1eba83283160b5966c8f506b04a42ef1c2e0a9f4209f822d3",
+      "astro/scripts/library-art/checks/check_graphite.py": "5da119c319278fef39e5b5ef0c255f244aa4332a42731503c6b4c827fece7d3a",
       "astro/scripts/library-art/kernel/graphite.py": "6ee002e1ef63663d25a6612461a6b14c58434719159c6b35acc7b645c8ab7da7"
     },
     "hardware-atlas": {
@@ -105,7 +105,7 @@
       "astro/src/figures/kit/hidden-parts/actions.ts": "79bb449489dfaf1eafadab32ac2ac15fb2a328d98d8f4d140682d919bef24fd6",
       "astro/src/figures/kit/hidden-parts/audit.ts": "57082cc04cd70447af095a4dbabcbac5fe6fc6d30ffcec1f57a10a7adc80c639",
       "astro/src/figures/kit/hidden-parts/cables.ts": "688bbbd60b89d716e2090d70c3a3717cba2d95927f43a2cca3539eccd9ae8ac0",
-      "astro/src/figures/kit/hidden-parts/catalogue.ts": "72a6286eaf8440abc80989517fccf10d3fa997b9e9c102c817e67a4c9814160f",
+      "astro/src/figures/kit/hidden-parts/catalogue.ts": "95b125197799db9aeb72b197e40d5df3204011f7cbab45d825100142470427e8",
       "astro/src/figures/kit/hidden-parts/coherence.ts": "3215137a58e7c1269ab6419f2fc2f42b2614e2090a86e113f480a8da5f752439",
       "astro/src/figures/kit/hidden-parts/compose.ts": "bee5775c402a104ab3f846bba3bc51a99f23d70bd413122a36803288cd7c178b",
       "astro/src/figures/kit/hidden-parts/composition.ts": "e6ef7c61a5c3d6d5d1e2ccfd89c3aebb2d80a167ae38a333c1db6d2bc135585e",
@@ -124,29 +124,37 @@
       "astro/src/figures/kit/hidden-parts/parts/clinic.ts": "1db7b12c83d47b35dfded1574a7a31f2430239682e30648ef839cddb27f1f5b9",
       "astro/src/figures/kit/hidden-parts/parts/devices.ts": "c1df3364fc09211b77683fbb1b85a6a52ece5dab0782cd479c26da783396b589",
       "astro/src/figures/kit/hidden-parts/parts/diagramming.ts": "8b3f867e036a2329106e5136f116ed8f1a19ae4bbfc4cc90d63fe19c2e619e76",
+      "astro/src/figures/kit/hidden-parts/parts/dice.ts": "ef12ca41e369b93e65051cdf7c7c8efb5e682dc11eb3ade4c999684d13419255",
       "astro/src/figures/kit/hidden-parts/parts/exchange.ts": "cbf360b4d769e8c5fdc9e02ed5624a8ce705c573ef4b857069fca581390201c2",
       "astro/src/figures/kit/hidden-parts/parts/factory.ts": "e05fc2a5848129b4bee5d9eea4cde2110afc40ca22117107ffe2165a7d385779",
+      "astro/src/figures/kit/hidden-parts/parts/farm.ts": "5ad1f09080fb9047c9e9900f8e34ac39816d0f25f8878586b5569ba514ada969",
       "astro/src/figures/kit/hidden-parts/parts/fixtures.ts": "cbae3a009317191ac21db6a7d8c0d554a81a958bda2447916d0c71c16957fd08",
       "astro/src/figures/kit/hidden-parts/parts/flow.ts": "5b0fdf53ec9493c42e7726e18e6de57cbee1b1e1394a28f464413262f389eb86",
       "astro/src/figures/kit/hidden-parts/parts/freight.ts": "28f3a6bd2d7e70650434887f58b472b0a3342e95f3c8b5c030ca6b2267d3dabd",
       "astro/src/figures/kit/hidden-parts/parts/furniture.ts": "790f7e72d00d3b81511928c3d45fe51bcc1cea2dfa601499108514ff85a836f4",
       "astro/src/figures/kit/hidden-parts/parts/games.ts": "ce1f4b09849075822d1b2f9d2b11a3a22b30223f5e5725bb26240a974de8f74d",
       "astro/src/figures/kit/hidden-parts/parts/gauges.ts": "9ff97c2c33f3f69bba6fc91816c68f361755e06a9748735ef56f02d21bb2ec43",
+      "astro/src/figures/kit/hidden-parts/parts/gong.ts": "83ced9b59cf90b30dd07c495a12d334dd6bec45a5afe9700b003b4e04b1598df",
+      "astro/src/figures/kit/hidden-parts/parts/greenhouse.ts": "8251293f2ee9492870a6529f9b2dd406a898b74801fe91ab6b79c8ccfe3773c6",
       "astro/src/figures/kit/hidden-parts/parts/hardware.ts": "a19a83c5d5cf2acdac9ac015f22327eccfbc3eec9bb54982ec67cdb4f1e20bad",
       "astro/src/figures/kit/hidden-parts/parts/jigs.ts": "0bfed74446c81b9c8aa9da4d312b7a2d144f5c1156dabb6934918a37b25a2a00",
       "astro/src/figures/kit/hidden-parts/parts/kitchen.ts": "478f25512e41e675b3a986ebef645bb64e0b3a3b84af3ee9b039ad0d00429047",
+      "astro/src/figures/kit/hidden-parts/parts/lecture.ts": "5a6f2672d8be58f0f662b6d95fbb8b727900eb3e361faa24cdadf85d9d314175",
       "astro/src/figures/kit/hidden-parts/parts/library.ts": "561538b0b0fb923a5655ed709426ddf05ae2fd18d0b4bdb4c0c557bb52d091be",
+      "astro/src/figures/kit/hidden-parts/parts/luggage.ts": "1c7892dc1dbc40217d9398343b8cd342958ae8784ad478456fddb87ec4cc083b",
       "astro/src/figures/kit/hidden-parts/parts/machines.ts": "4c8c5b7ade55f6214d5a737620326b7de0368d1bb33a0e824a860d7a812fb213",
       "astro/src/figures/kit/hidden-parts/parts/mining.ts": "e1635ffef6d3e97bd1e840ba890c2f62417738834e1d6ce100d2b425385bbfe2",
       "astro/src/figures/kit/hidden-parts/parts/music.ts": "419fa8716e85538e5a54ec2e0c875fba2159a8b54f66af0cffbf025b6a03bafe",
+      "astro/src/figures/kit/hidden-parts/parts/painting.ts": "da359bc0e950c47d4cf63491aec172dd4642e942d7985b5f73e10f38e57b245e",
       "astro/src/figures/kit/hidden-parts/parts/paper.ts": "95a800af01f8fca1263ca53cd5d9cdaac49c49588ae0b37070cf6e4c00afe42d",
       "astro/src/figures/kit/hidden-parts/parts/photography.ts": "5818fcc478601555e0bd49e28ecf223e4778e67fcbfb627376ff66554834cfd4",
       "astro/src/figures/kit/hidden-parts/parts/piano.ts": "38e348b568e89b760e517f878b5a7842048ae6a34949d2556a50a4c0fcddae0b",
       "astro/src/figures/kit/hidden-parts/parts/pieces.ts": "a14e674c02faa87a15a84f271973414d28afbdb7481c60374028d32bd5bdcd81",
-      "astro/src/figures/kit/hidden-parts/parts/printing.ts": "285b25b6783cbcd8d4524bf7ecd63c803d3e6f36b7261a0ca60ed1110e31fe0c",
+      "astro/src/figures/kit/hidden-parts/parts/printing.ts": "38e6bae5e59a09ba60d2d74b7bc978e158d75160369d4d818c282b2799929380",
       "astro/src/figures/kit/hidden-parts/parts/proofing.ts": "1be49a44957665dc15bbc87b66263ccd99f3421270e9e9a24b6a7e93673461ee",
       "astro/src/figures/kit/hidden-parts/parts/punchcards.ts": "4fb75ffc546a39c5d04248191647af473c8a8f0a6b10cef6f8b7403961ec1d7d",
       "astro/src/figures/kit/hidden-parts/parts/quarantine.ts": "e53286cc56460d8e23176597950b0d2e4f0bbf499700ce404dd4a0cb7212fdd7",
+      "astro/src/figures/kit/hidden-parts/parts/quay.ts": "f1d9ac123c3e5d63bcbab265782ccea79455be072bb51d8da28f3b905aeefd3b",
       "astro/src/figures/kit/hidden-parts/parts/railway.ts": "b36f9bc788521d2d0d73c990ca7b38c63d8536506a68b672f36033ffe12207ab",
       "astro/src/figures/kit/hidden-parts/parts/recording.ts": "42274bd8609c94278918cbcb459ebdf5514b32b749d2354389f06691c45f98e8",
       "astro/src/figures/kit/hidden-parts/parts/records.ts": "3961963689b1bcdcb0c126f39a04113f77ee1f8741e059de14f4ef152c01ff01",
@@ -155,7 +163,7 @@
       "astro/src/figures/kit/hidden-parts/parts/signals.ts": "4e58e6cc205c20af325940f7a17569fe54e4e4f5c5223addeb49e161aa5729ee",
       "astro/src/figures/kit/hidden-parts/parts/stamping.ts": "dd99f83f537521ce5ad08c5a48246de29670fe3be84eb79c1ff6817181574254",
       "astro/src/figures/kit/hidden-parts/parts/stops.ts": "96420d3a7079a52d62001d721ef669ea17719f4addd32ad87be13fdce8673f86",
-      "astro/src/figures/kit/hidden-parts/parts/storage.ts": "bb9094002de98808422824bb05f449c3d32b97bf855a513c2ad4fc08153fbf0f",
+      "astro/src/figures/kit/hidden-parts/parts/storage.ts": "2d97c5f167606659400a950c8bbbf0544c131baf2ff3f662a9788b69a22bb83f",
       "astro/src/figures/kit/hidden-parts/parts/tower.ts": "d2bc2b12d3a333fd354e9458c40ccd905d3c28ba804dd5bc7320e55b63e20d03",
       "astro/src/figures/kit/hidden-parts/parts/typing.ts": "6a3910df9acf108c9b34fbb6d9a264a2fd3b08058aa573bfd8e4dc4d0af9868e",
       "astro/src/figures/kit/hidden-parts/parts/weighing.ts": "4c76dacd5a354a6c35e6f27bed6d014b1f99ca2737755e6eb2fcd3ca02ecf1b7",
@@ -172,14 +180,14 @@
       "astro/src/figures/kit/hidden-parts/words.ts": "ec3100000b485aa3c2b6acc26657a0989f80598e93c5321b5f03199918fb93f5"
     },
     "lego": {
-      ".claude/skills/lego/LOOK.md": "17cce3490b3fe9081e7ff4e5485114cf48592209308c4acf014e3a5356ce1251",
+      ".claude/skills/lego/LOOK.md": "a9cc4db54f27401d806ee124e18ef5b0a4ed620e8a7e27469828afc6fa784c92",
       ".claude/skills/lego/RULES.md": "483890772aac6ae3b4545074c7328f01e381545c246aae6b54f1f600ba5a0d27",
       ".claude/skills/lego/SKILL.md": "413cba964bcfcc031668c4a8e115534b80587bf6fb27a15ca158ef18fcd9af3b",
       ".claude/skills/lego/checks/README.md": "0ce68ab8e5dd8eeebc2f36c8f929a9cf2c24416a0cedcb4a6aea82886f710528",
       ".claude/skills/lego/drawing/LOOK.md": "fcec92f6c6264ecba97757830f7b5dc303ceccd1648a02ff5ddb155da3d53cea",
       ".claude/skills/lego/drawing/RULES.md": "2045592780830932fcd4832447fc47a91918767628fde2b6f91423c7657a44ec",
-      ".claude/skills/lego/drawing/SKILL.md": "9227cf27b5cb87552c94aaca1c0dacd553b025b1d8273bf3d75dadccc05f5c26",
-      ".claude/skills/lego/drawing/checks/README.md": "a2425a350c5531670014501bea9e5fd41e18a0965822477ed458d005953811f9",
+      ".claude/skills/lego/drawing/SKILL.md": "4b1620c84a0353dc2acaec77ce66d120d9ed3262ae0e33a33cdb3838aff5fb54",
+      ".claude/skills/lego/drawing/checks/README.md": "f150d45e6ae480b3dddbf355dc58327daba1579e396c7595dd670a38c104db9a",
       ".claude/skills/lego/drawing/examples/README.md": "b9520420065dc4ce1b9c4d9de90fe3d0d4893962c83de4a736fdd34523c1ec97",
       ".claude/skills/lego/drawing/kernel/INDEX.md": "bdea1203f0391d0a555c932dc53768edd19b73bc37dd1bb38f1c4bb74490440b",
       ".claude/skills/lego/kernel/INDEX.md": "c124f92cb1e10b311d215f1b64163923ff5dda0eff14ce633d7a507fde9ba604"
@@ -187,7 +195,7 @@
     "lettering": {
       "astro/scripts/lettering/build.mjs": "f539839e527e9572515bc9a33fabca575dd8201de4cf3561a4a9e7ee395ed556",
       "astro/scripts/lettering/specimen.mjs": "b815804ba0d5813797defdf59166fdd46d3e74dc46f131a750a6a303530c6062",
-      "astro/src/lib/lettering/README.md": "cd44aa2005d7273320976d4d0cbba6b57fcf3f8a28848c97eac19010e324e1bc",
+      "astro/src/lib/lettering/README.md": "02adb38a7f191b517e04f0d52d7e864d69a6657534023812778104d7ed478e1d",
       "astro/src/lib/lettering/font.ts": "e9be0228487d92a52032ec55f3a16a3b399ab14b0868fb831168cd9e938e8ade",
       "astro/src/lib/lettering/glyphs.ts": "c1803a626b68b7b0dc7f984063429f682f6c627a38fbbfc7ef243f510a63cc1e",
       "astro/src/lib/lettering/index.ts": "e8cbc182083452f124532ccde8fad95c7f9fbb7f299f0f526e6ed3da58f66f12",
@@ -195,36 +203,36 @@
       "astro/src/lib/lettering/outline.ts": "1f3196468da08ffd110cff4206ac6aa1b523b5531ca2cd9aadf41a0f1cd71d21"
     },
     "pen-and-ink": {
-      ".claude/skills/pen-and-ink/SKILL.md": "5a088610ff923127737bbb9bc2cdc78059dd77e1aa62cb26ab7679091e620236",
-      ".claude/skills/pen-and-ink/references/kernel.md": "e1847ad7a46fb1ad787a09cec6c034fefb17c77165e3bcd469e7a96c7608b60d",
+      ".claude/skills/pen-and-ink/SKILL.md": "08909d9ce846156ed51f89a9d14034535026a6d7780c18d650c9674c640456dc",
+      ".claude/skills/pen-and-ink/references/kernel.md": "b89206f65ce3f7f7cae3f5baa23ca33226588aad884b20ea7169130af6f1a084",
       ".claude/skills/pen-and-ink/references/look.md": "cbc36f8456ea5da4e780d1dd50917d45b5612a3e65948e22ad6feb2b84fa177a",
-      ".claude/skills/pen-and-ink/references/rules.md": "d3bc8c07abd8fa35f54e0f1bd3416e15ff1b2547bcd8118caf94a4ba8a18cd35"
+      ".claude/skills/pen-and-ink/references/rules.md": "6979c4cc60fc89efaae2ac1efb70a44a7ed6245c9fe7a326032a2145c6121885"
     },
     "pen-and-ink code": {
-      "astro/scripts/pen-and-ink/checks/check_ink.py": "db3a763ab7996a0afa7abc25d99e092e81d77edbab572e2483c12a23a26934bd",
-      "astro/scripts/pen-and-ink/examples/gpu_card.py": "813d8daac7fdfa4dbd28fc3f9667835b21322674ed04d2dbc7318e95f7b42a61",
+      "astro/scripts/pen-and-ink/checks/check_ink.py": "f72a35adee2a6c666be612f62feba23ea364dc495ad8996d184aefc3c8446e79",
+      "astro/scripts/pen-and-ink/examples/gpu_card.py": "8501ac0c1f2aad97d3589c234e60ab5e7c431a9033c9ef6939fd8e25c6b3dc08",
       "astro/scripts/pen-and-ink/kernel/__init__.py": "c36f8aa006d0952249d9efb9a1a89de958b7893c05656ef2095c1a13eaa96230",
       "astro/scripts/pen-and-ink/kernel/detail.py": "f570029413809a9a340250f4d71f8cef23401f800ea894c93aab56d5235f871d",
       "astro/scripts/pen-and-ink/kernel/geom.py": "cf8f014e8d020f96c316b90194e83d6e6a4188daa7e4755f292d1455956761cc",
       "astro/scripts/pen-and-ink/kernel/iso.py": "ca696283047d37bd323d87fd538f69fdc3aeaa3fe2443c715ea1cb7f3693f693",
       "astro/scripts/pen-and-ink/kernel/palette.json": "2c8a05cf2c28a7b0ac2926bc9b4bf04468ae5c7d0ab2cc20e2156090ae1781ba",
-      "astro/scripts/pen-and-ink/kernel/scene.py": "946c6d56178f7a8bcd35291828945d5991d637a343c746a9965212e588a3af5d",
-      "astro/scripts/pen-and-ink/kernel/shade.py": "90e677f66a611daa25e088fee28c0e30f80a8f0967a3a7e4a5444b164427625a"
+      "astro/scripts/pen-and-ink/kernel/scene.py": "4de265da9a6686485c8e0f5e0f8324d192f0e90d94fa63ca950e55488bbe5468",
+      "astro/scripts/pen-and-ink/kernel/shade.py": "6df5b452db119cf0adf80bb217b8e2bb41d8d1cada8905b9cd5b505efbf82d89"
     },
     "pen-and-wash": {
-      ".claude/skills/pen-and-wash/SKILL.md": "a97ecac73040a1b3911c10facec8022ad0cd1dc35351f8484aaf1a5e95fdff99",
-      ".claude/skills/pen-and-wash/references/kernel.md": "34f5baead0d79de19a34c5cf73f3e0cc8603b5fa8e26cba0bf91a46f861b97a2",
+      ".claude/skills/pen-and-wash/SKILL.md": "cb090aedc987b5b992ddcc7f39e81bffde374a451a5fe43c85617df941e9c807",
+      ".claude/skills/pen-and-wash/references/kernel.md": "6b73efa46152acbdbb2235f8f3aac2f2a5b627d9210f68aeb6924cd495bc58dc",
       ".claude/skills/pen-and-wash/references/look.md": "efb09f5b7439fd4e68ab53f3263b5be7efeebf53cc06d46c031725c236bbdb8a",
-      ".claude/skills/pen-and-wash/references/rules.md": "78e6c0eb901581b1f46dbbb888e98b1c2b29898e4fabf6ad72964122316259d9"
+      ".claude/skills/pen-and-wash/references/rules.md": "01a01bfd81d33e992e32a6dfb72a87658b0019d864b51a9adc04f7f6460994e5"
     },
     "pen-and-wash code": {
-      "astro/scripts/library-art/checks/check_penwash.py": "052db97f982ac9c022e87bca4c544b0d1ad2e10ced031995f6188bcff1aed1b1",
+      "astro/scripts/library-art/checks/check_penwash.py": "8f901532db371a0ff5f193fc0a9e3c0ec294ca20e6c8a65cd554a5d9144ba2c9",
       "astro/scripts/library-art/kernel/__init__.py": "341c7c22edd957866450716062fc10412b3ac1d15d43c61d94a9ea4487bf93a8",
-      "astro/scripts/library-art/kernel/hatching.py": "c3859e429df41ea9a339ffa821768664af24a93f3d95900e2773bbb6dddd823a",
+      "astro/scripts/library-art/kernel/hatching.py": "b0fc15c3aebf75a75129083a7d4ef123a24ba968512f45542233e4613f8a1b01",
       "astro/scripts/library-art/kernel/penpicture.py": "d9e1ade21b1993b96e413152262c970a12a237cd43446a498b53873bc52969bc",
-      "astro/scripts/library-art/kernel/penwash.py": "06045554b5b21bb9cf071c4e91ae7e1a700370518d63b4888d87f99aba42b6be",
+      "astro/scripts/library-art/kernel/penwash.py": "ddf289bd251029189c82707797aa4e7b5b916a9a3427d2546a5cc21c685e08c4",
       "astro/scripts/library-art/kernel/primitives.py": "5f7d1b96775b693f38b824d8c4dc74b77e4a15b508ede449d4c424f36906b17a",
-      "astro/scripts/library-art/kernel/tokens.py": "835959193b899a26544ac94a8f953220c6615e1f34ff8d3c2f94acc4b7a73418"
+      "astro/scripts/library-art/kernel/tokens.py": "da7192a2b5efee5722eb35cf83628b5dcb05c607529ba554b6119737180e1e50"
     },
     "site-taste": {
       ".claude/skills/site-taste/SKILL.md": "492c84588451200e08b231ddb6a26d896354c107e7e7b2b6b2b81cf5ed001505"
@@ -278,20 +286,20 @@
       ".claude/skills/web-design-agent/SKILL.md": "4393162e941a08d39b73c271749779746566dbea9712f5f9a6124cc971f57e9a",
       ".claude/skills/web-design-agent/SYSTEM.md": "4376a5e27f6ead04627ef206af8ff9ad76848d5ec6df9978f0f9889031791224",
       ".claude/skills/web-design-agent/checks/README.md": "a93647fa7cebc4140b01bfc6487d18297296c099a2332f762ec700e62c8485d4",
-      ".claude/skills/web-design-agent/checks/perf/README.md": "5acd2078198b89bd9e2a1a642bd09d55a1f1b7dabfca455754394914a5d87106",
-      ".claude/skills/web-design-agent/checks/perf/block.mjs": "88b56896b97f58978eacf38f73c6758d495548b8edb7a357b1debb24f7612309",
+      ".claude/skills/web-design-agent/checks/perf/README.md": "1e07afd460333ecd11075e8c9160388cf236a088b0dbeff67298a95cb376437e",
+      ".claude/skills/web-design-agent/checks/perf/block.mjs": "312e60d5462449f0cef5d9cccf1b0258e1ec77bc727092d1cee975ca9151eb8a",
       ".claude/skills/web-design-agent/checks/perf/lag.mjs": "834748ca23dfef7b60b4dd06542fe38875075334232ef608120912ef0781012e",
       ".claude/skills/web-design-agent/checks/perf/lib.mjs": "897ffe10c5e2a2dec5a9d6a9c1c2a4de77ccd1b1b40107c794922a0b1c9a40c5",
       ".claude/skills/web-design-agent/checks/perf/smooth.mjs": "01ab0987cbc8335e3fb9c08e2ac54f1d8df819511e58fe827621853723f104af",
       ".claude/skills/web-design-agent/examples/README.md": "f3525c4c0ee7aeeb0298bb7850af290e5ed4b68d44985db6c427559e3b84866b",
       ".claude/skills/web-design-agent/examples/prompt.md": "50a3e655938947c90afb2d0ff1f8aeb2d1d49a52e2e249c9a96ca0fc9af56b0a",
       ".claude/skills/web-design-agent/kernel/INDEX.md": "e715fda8dc9e0dff36044818a981907ffafaddd5215c01026f38c97bec848198",
-      ".claude/skills/web-design-agent/playbooks/figures.md": "86536893310eddeef800c1ea196742424980d8903a4147f2443c1ee7efbecd5e",
+      ".claude/skills/web-design-agent/playbooks/figures.md": "e98fc1b9215e56f84dfcb9b1c79d80ad135eac86a0d544307cff6cc1999d581e",
       ".claude/skills/web-design-agent/playbooks/lighting.md": "dfb3c837b988622253b92bbe9bf62091f6f361c09ea49cff8ef04a7576bfd92e",
-      ".claude/skills/web-design-agent/playbooks/motion.md": "9e07f4008d06a36ef858d7ca3c339cf0069c505003bf00cb17eebe183d906c45",
+      ".claude/skills/web-design-agent/playbooks/motion.md": "6ff1b267eec561993b9042085dcf284f053c70fb8936640744f6f703247231d8",
       ".claude/skills/web-design-agent/playbooks/page-design.md": "1cca8df25e267e1bb362875c2bdeec6a0a33d4ea546905c0a8fbf144c95e7236",
       ".claude/skills/web-design-agent/playbooks/page-transitions/RULES.md": "1dd6ad9905cfc960dbfb92eddd14148167fec93b468226e542082594de9ebe1d",
-      ".claude/skills/web-design-agent/playbooks/page-transitions/SKILL.md": "44db54173dcde03e3561fa4b15a62befec48c5bfbf2247635b91df0ea74f8232",
+      ".claude/skills/web-design-agent/playbooks/page-transitions/SKILL.md": "86316d066c5c7bae52418f9e9c1cd68a16bea23354923b54fa27a19b86838944",
       ".claude/skills/web-design-agent/playbooks/page-transitions/checks/flap-colour.mjs": "47810e203f4efe2738c97b08d995ad9629cdd8d0ea0a5c31080058cd99a18a28",
       ".claude/skills/web-design-agent/playbooks/page-transitions/checks/shots.mjs": "69fcc807ff1fb16dae693f83236fe88e71b3dcec29247410f11acc77477afa0c",
       ".claude/skills/web-design-agent/playbooks/page-transitions/recipes/page-turn.md": "1cc60f5a35c10048cc72dbc0a11b298ea5cd9be3e4f728f6e811d65628970002",

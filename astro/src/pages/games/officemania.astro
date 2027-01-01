@@ -1,0 +1,50 @@
+---
+import GameLayout from '../../layouts/GameLayout.astro';
+import RuleStep from '../../components/games/RuleStep.astro';
+import OfficeGame from '../../components/games/officemania/OfficeGame.tsx';
+import OfficeBrief from '../../components/games/officemania/OfficeBrief.astro';
+import { OFFICE_TUTORIAL } from '../../figures/kit/office/tutorial';
+import { OFFICEMANIA, OFFICE_RULES, OFFICE_STEPS } from '../../data/officemania';
+import { KEPT_MARK, ROOM, SCREEN, roomsBase } from '../../components/games/officemania/edge';
+import { CONFIG } from '../../lib/games/officemania/src/engine/config';
+import '../../components/games/officemania/rulebook.css';
+
+// The door is drawn here, at build, so it is on the page before the game's script arrives. A browser
+// that was in an office (a kept screen, a code in its address) must not be shown the door first: this
+// script runs before the door is painted and leaves a mark, and the styles keep the door out of sight
+// and hold a window of room until the game draws that office. The game reads the same two places with
+// the game's own rules and takes the mark off if it finds the door is right after all.
+const kept = { mark: KEPT_MARK, key: SCREEN, param: ROOM, rooms: roomsBase() !== null, length: CONFIG.room.code_length };
+---
+
+<GameLayout title="Officemania · Games · Juan Kok" description={OFFICEMANIA.description} name={OFFICEMANIA.title} lead={OFFICEMANIA.lead}>
+  <script is:inline data-astro-rerun define:vars={{ kept }}>
+    try {
+      const screen = localStorage.getItem(kept.key);
+      const code = new URLSearchParams(location.search).get(kept.param);
+      if (screen === 'practice' || screen === 'table' || (kept.rooms && (screen === 'host' || (code !== null && code.length === kept.length)))) document.documentElement.dataset[kept.mark] = '';
+    } catch {
+      // A browser with no store has kept nothing: the door is right.
+    }
+  </script>
+  <OfficeGame client:load />
+  <OfficeBrief />
+  <Fragment slot="rules">
+    <ol class="game-steps">
+      {OFFICE_STEPS.map((step, i) => <RuleStep n={i + 1} title={step.title} text={step.text} drawing={OFFICE_TUTORIAL[step.art]} />)}
+    </ol>
+    <details class="game-fine-print">
+      <summary>Every rule, in words</summary>
+      <dl>
+        {
+          OFFICE_RULES.map((r) => (
+            <div>
+              <dt>{r.title}</dt>
+              <dd>{r.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </details>
+  </Fragment>
+</GameLayout>

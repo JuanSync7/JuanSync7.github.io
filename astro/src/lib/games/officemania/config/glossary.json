@@ -1,0 +1,73 @@
+{
+  "about": "The one word for each thing a player reads, and the words that must not stand in for it. test/words.test.ts holds every sentence the page, the engine, the room and the bots can show to this list. A banned word is matched whole, in any case, with its plural. An allow entry lets one phrase through, and says why.",
+  "terms": [
+    {
+      "use": "task",
+      "means": "One piece of work on a desk's tray.",
+      "not": ["job"],
+      "allow": [
+        { "text": "keep your jobs", "why": "Employment, not a task: what the staff keep when the company lasts the year." },
+        { "text": "their first job", "why": "Employment, not a task: the example of a get-to-know-you question." }
+      ]
+    },
+    {
+      "use": "desk",
+      "means": "A player's place in the office, and the phone that is it.",
+      "not": ["seat"],
+      "allow": []
+    },
+    {
+      "use": "office",
+      "means": "The game space a code opens, before and after it opens for work.",
+      "not": ["lobby", "room"],
+      "allow": [
+        { "text": "Talk across the room", "why": "The real room the players sit in." },
+        { "text": "room", "whole": true, "why": "The engine's name for the setting 'everyone is in one real room', shown as an option beside 'online'." },
+        { "text": "stock room", "why": "A door name in config/names.json: a room of the made-up building." },
+        { "text": "server room", "why": "A door name in config/names.json." },
+        { "text": "post room", "why": "A door name in config/names.json." },
+        { "text": "meeting room 4", "why": "A door name in config/names.json." },
+        { "text": "print room", "why": "A door name in config/names.json." }
+      ]
+    },
+    {
+      "use": "office screen",
+      "means": "The shared screen that holds the office and that everyone can read.",
+      "not": [],
+      "allow": []
+    },
+    {
+      "use": "CEO meter",
+      "means": "What the office has delivered this quarter against the CEO's target.",
+      "not": ["meter"],
+      "allow": [
+        { "text": "meter +", "why": "The short score mark on a task card ('meter +40', 'meter +0, pays only you'). It was like this in 0.22.0 and is left for the owner to decide." }
+      ]
+    },
+    {
+      "use": "connection",
+      "means": "What joins a phone or the office screen to the office over the network.",
+      "not": ["line"],
+      "allow": [
+        { "text": "the torn chart's lines", "why": "The lines drawn on the org chart, which say who reports to whom." },
+        { "text": "the half with the lines", "why": "The lines drawn on the org chart." }
+      ]
+    },
+    {
+      "use": "colleague",
+      "means": "Another player, as the game speaks of them.",
+      "not": ["coworker", "co-worker", "teammate", "workmate"],
+      "allow": []
+    },
+    {
+      "use": "quarter",
+      "means": "One timed stretch of the year, with its own target.",
+      "not": ["round"],
+      "allow": []
+    }
+  ],
+  "punctuation": {
+    "about": "Whole sentences end with a full stop. A heading, a button and a label do not. Text listed here breaks that today and is left as it is until the owner decides.",
+    "known": []
+  }
+}

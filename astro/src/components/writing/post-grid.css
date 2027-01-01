@@ -56,8 +56,8 @@
   background: var(--nt-ground);
   box-shadow: 1px 0 0 var(--nt-line), 0 1px 0 var(--nt-line);
   color: var(--nt-ink);
-  animation: deal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  transition: background 0.35s ease;
+  animation: deal var(--nt-dur-enter) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: background var(--nt-dur-hover) ease;
 }
 
 .card:hover {
@@ -74,7 +74,7 @@
   opacity: 0;
   pointer-events: none;
   transform: translate(calc(var(--mx, 50%) - 50%), calc(var(--my, 0px) - 50%));
-  transition: opacity 0.35s ease;
+  transition: opacity var(--nt-dur-hover) ease;
 }
 
 .card:hover .card-spot,
@@ -126,7 +126,7 @@
 .card-go {
   font-size: var(--nt-fs-meta);
   color: var(--nt-ink-muted);
-  transition: transform 0.3s ease, color 0.3s ease;
+  transition: transform var(--nt-dur-hover) ease, color var(--nt-dur-hover) ease;
 }
 
 .card:hover .card-go {

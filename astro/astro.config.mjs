@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import rehypeCodeHang from './src/plugins/rehype-code-hang.mjs';
+import rehypeImageSize from './src/plugins/rehype-image-size.mjs';
 import rehypeTableLabels from './src/plugins/rehype-table-labels.mjs';
 import siteIndex from './src/integrations/site-index.ts';
 
@@ -37,7 +38,7 @@ export default defineConfig({
   // Code carries both Shiki themes as CSS variables, so the terminal window follows the page's
   // light or dark theme (night-prose.css picks one with light-dark()).
   markdown: {
-    rehypePlugins: [rehypeTableLabels, rehypeCodeHang],
+    rehypePlugins: [rehypeTableLabels, rehypeCodeHang, rehypeImageSize],
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
   },
   vite: {

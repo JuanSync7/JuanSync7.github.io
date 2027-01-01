@@ -40,7 +40,7 @@ function named(data: unknown): unknown {
 export default defineCanvasFigure<State>({
   id: 'flip-book',
   title: 'Flip-book',
-  alt: 'A small booklet stapled along one edge. The pages still to come are lifted by their free edge and bend as one stack in a smooth curve, one page is falling onto the block of pages below, and each page holds the same drawing moved a little, so the drawing moves as the pages fall.',
+  alt: 'A small booklet stapled along one edge. The pages still to come are lifted by their free edge and bend as one stack in a smooth curve, a page is falling from under it onto the block of pages below, and the top page of the block holds a drawing that changes a little with each page that lands.',
   idea: 'A stapled booklet whose pages fall one at a time, each drawing a little different from the last: the drawing moves only because the page changes.',
   style: 'hairline',
   motion: 'ambient',
@@ -65,25 +65,19 @@ export default defineCanvasFigure<State>({
         : turning(strip, t);
     const pad = padFor(w, h);
     const left = 1 - page / strip.pages;
-    // While a page is in the air the pile still shows the page before it; the falling page brings the new one.
-    const before = strip.loop ? (page - 1 + strip.pages) % strip.pages : page - 1;
-    const inAir = air >= 0 && before >= 0;
-    const down = inAir ? before : page;
+    // The drawing is only ever on the top page of the block, and changes with the page count. The page in the
+    // air is an outline: an opaque sheet with its own copy of the drawing showed every mark twice, a little apart.
     drawPile(ctx, pad, left);
     const through = still ? 1 : hover;
     if (through > 0.02)
       for (const back of [2, 1]) {
-        const i = strip.loop ? (down - back + strip.pages) % strip.pages : down - back;
+        const i = strip.loop ? (page - back + strip.pages) % strip.pages : page - back;
         if (i >= 0)
           drawMarks(ctx, pad, flat(pad), pages[i] ?? [], strip.look, state.noise, through * (back === 1 ? 1 : 0.6));
       }
-    drawMarks(ctx, pad, flat(pad), pages[down] ?? [], strip.look, state.noise);
-    drawHeld(ctx, pad, left);
-    if (inAir) {
-      const sheet = falling(pad, air);
-      plate(ctx, sheet, ink.line(0.7));
-      drawMarks(ctx, pad, sheet, pages[page] ?? [], strip.look, state.noise);
-    }
+    drawMarks(ctx, pad, flat(pad), pages[page] ?? [], strip.look, state.noise);
+    if (air >= 0) plate(ctx, falling(pad, air, hover), ink.line(0.45), false);
+    drawHeld(ctx, pad, left, hover);
     return thumb ? `page ${page + 1}/${strip.pages}` : 'rest';
   },
 });

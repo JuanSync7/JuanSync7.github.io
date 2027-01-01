@@ -77,9 +77,11 @@ export function boiled(s: Strip, seed: number): Mark[][] {
     const j = (k: number): number => (rng() - 0.5) * 2 * LIMITS.boil * k;
     out.push(
       s.page(i).map((m) => {
-        const dx = j(1);
-        const dy = j(1);
-        return { ...m, pts: m.pts.map(([x, y]): Pt => [x + dx + j(0.35), y + dy + j(0.35)]) };
+        // A mark that does not move is drawn again too, but held closer: a wandering horizon reads as flicker.
+        const hold = m.fixed ? 0.3 : 1;
+        const dx = j(hold);
+        const dy = j(hold);
+        return { ...m, pts: m.pts.map(([x, y]): Pt => [x + dx + j(0.35 * hold), y + dy + j(0.35 * hold)]) };
       }),
     );
   }

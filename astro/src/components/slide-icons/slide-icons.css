@@ -9,7 +9,7 @@
 .slide-segments button + button { border-left: 1px solid var(--nt-line-2); }
 .slide-segments button[aria-pressed='true'] { color: var(--nt-signal-text); background: var(--nt-panel-signal); }
 .slide-library button { cursor: pointer; font: var(--nt-fs-meta)/var(--nt-lh-body) var(--nt-mono); }
-.slide-library button:focus-visible, .slide-library input:focus-visible, .slide-library a:focus-visible { outline: 2px solid var(--nt-signal); outline-offset: var(--hf-space-1); }
+.slide-library button:focus-visible, .slide-library input:focus-visible, .slide-library a:focus-visible { outline: var(--hf-focus-w) solid var(--nt-signal); outline-offset: var(--hf-space-1); }
 .slide-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hf-space-2); font: var(--nt-fs-meta)/var(--nt-lh-body) var(--nt-mono); }
 .slide-filters button { min-height: var(--nt-hit); border: 1px solid transparent; padding: var(--hf-space-2) var(--hf-space-3); color: var(--nt-ink-muted); background: transparent; }
 .slide-filters button[aria-pressed='true'] { border-color: var(--nt-signal-line); color: var(--nt-signal-text); background: var(--nt-panel-signal); }

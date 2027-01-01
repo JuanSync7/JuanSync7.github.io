@@ -4,7 +4,8 @@ import { auditShoe, buildShoe, seededRng, shuffle } from '../../src/lib/games/pi
 import { actFor } from '../../src/lib/games/pits/auto';
 import { choose, newGame, play, removePlayer } from '../../src/lib/games/pits/engine';
 import { cleanCode, cleanSettings, makeCode, parseIntent } from '../../src/lib/games/pits/protocol';
-import { act, join, openRoom, start, viewFor } from '../../src/lib/games/pits/room';
+import { act, join, openRoom, start } from '../../src/lib/games/pits/room';
+import { viewFor } from '../../src/lib/games/pits/room-view';
 import { cardOf, expect, failures, load, rigged, seats } from './rig';
 import { DEFAULT_SETTINGS, type Card, type GameState, type Rank, type Settings } from '../../src/lib/games/pits/types';
 
@@ -86,10 +87,8 @@ play(g, 'p0', cardOf(g, '5').id, 'p1', 1, rng);
 const yieldRoom = { ...openRoom('ABCDE', 'p0', 'P0'), game: g };
 yieldRoom.seats.push({ id: 'p1', name: 'P1', connected: true, lost: 0, won: 0 }, { id: 'p2', name: 'P2', connected: true, lost: 0, won: 0 });
 act(yieldRoom, 'p1', { t: 'yield' }, rng);
-expect('choosing to take it shows to nobody else, and nothing lands yet', g.phase === 'react' && viewFor(yieldRoom, 'p1').table?.react?.yielded === true && viewFor(yieldRoom, 'p2').table?.react?.yielded === false);
-expect('having chosen to take it, you cannot pass it on after all', !play(g, 'p1', late.id, 'p2', 1, rng).ok);
-actFor(g, rng);
-expect('it lands when the clock runs out', g.players[1]?.lives === 4);
+expect('taking the hit lands it at once, with the clock still running', g.phase === 'play' && g.react === null && g.players[1]?.lives === 4 && g.turn === 1 && auditShoe(g).length === 0);
+expect('nobody else can take it for them, and it is only taken once', !act(yieldRoom, 'p1', { t: 'yield' }, rng).ok && g.players[1]?.lives === 4);
 
 g = rigged({}, 2, ['A', 'K', '2', '3']);
 load(g, 'p1', ['K']);

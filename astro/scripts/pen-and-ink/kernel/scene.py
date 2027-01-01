@@ -52,7 +52,8 @@ def _fmt(pts):
 
 
 class Scene(object):
-    def __init__(self, iso=None, light=LIGHT, palette=None, seed=7):
+    def __init__(self, iso=None, light=LIGHT, palette=None, seed=7, key=None, subject=None, fall=0.35, ao=0.1,
+                 ao_reach=12.0):
         self.iso = iso or Iso()
         self.P = self.iso.P
         self.light = light
@@ -61,6 +62,9 @@ class Scene(object):
         self.outline = self.palette["outline"]
         self.deep = self.palette["deep"]
         self.ht = Hatcher(self.P, seed, self.palette)
+        if key is not None:                                # the key light, placed in the scene (R-INK-16)
+            d0 = math.sqrt(sum((key[i] - subject[i]) ** 2 for i in range(3)))
+            self.ht.key = {"pos": tuple(key), "d0": d0, "fall": fall, "ao": ao, "ao_reach": ao_reach}
         self.items = []
         self.clips = []
         self.passes = set()
@@ -334,12 +338,55 @@ class Scene(object):
         self.mark("micro")
         return "".join(out)
 
-    def ground_shadow(self, p0, a, b, near=0.95, far=0.3):
-        """A cast shadow on the ground: strokes along a, stepping along b away from the object, dark and
-        cross-hatched at the contact line, fading outward."""
-        t = (near + far) / 2.0
-        self.hatch(p0, a, b, t, grad=far - near, gap=(4, 10))
-        self.add(self.flush())
+    def ground_shadow(self, p0, a, b, near=0.78, far=0.2, along=0.45):
+        """A cast shadow on the ground, lighter than the face that casts it. Long strokes run along a (the body's
+        edge) and step along b away from it. Across, the tone holds near the body and falls off toward the outer
+        edge; along, it lightens by `along` from a's start to its end. Both ends of the shadow are straight,
+        sloped lines that open with the distance from the body (the penumbra), and every stroke fades out by ink
+        and width as it reaches them. A second direction crosses the strokes about 45 degrees off on screen, only
+        where the tone passes T_SX, fading in and out by ink along its length: no staggered stops, no wavy edge."""
+        from .shade import S_MAX, T_FADE, X_FADE, spacing, _smooth, end_play
+        T_SX = 0.62
+        ht = self.ht
+        ht._begin()
+        La = math.sqrt(sum(c * c for c in a)) or 1.0
+        Lb = math.sqrt(sum(c * c for c in b)) or 1.0
+        tone_at = lambda sv, fv: (near + (far - near) * fv ** 1.6) * (1.0 - along * sv)  # noqa: E731
+        W3 = lambda sv, fv: self.P(*[p0[j] + a[j] * sv + b[j] * fv for j in range(3)])   # noqa: E731
+        u, ts = 0.0, []
+        while u < Lb:
+            fu = u / Lb
+            tu = tone_at(0.0, fu)
+            if tu < T_FADE:
+                break
+            # Both ends are straight, sloped lines: strokes further from the body are shorter, so each end of the
+            # shadow tapers in length as well as in shade. Each stroke fades in and out over a stretch that grows
+            # with its tone, so the dark (back) end blends as softly as the light (front) end does.
+            s0, s1 = 0.06 * fu, 1.0 - 0.06 * fu
+            ss = [s0 + (s1 - s0) * i / 40.0 for i in range(41)]
+            fin = 0.06 + 0.14 * tone_at(0.0, fu)               # a darker end needs a longer run to fade in
+            fout = 0.06 + 0.14 * tone_at(1.0, fu)
+            fades = [_smooth(0.0, fin, sv - s0) * _smooth(0.0, fout, s1 - sv) for sv in ss]
+            ht.ribbon([W3(sv, fu) for sv in ss], [tone_at(sv, fu) for sv in ss], taper=(1.0, 1.0), fades=fades,
+                      wmul=0.6)
+            ts.append(tu)
+            u += min(spacing(tu), S_MAX) * 0.55                # finer and closer: the shadow blends into a tone
+        slope = 1.5 * Lb / La                              # s gained per unit of u: ~45 degrees off on screen
+        sv = 0.0
+        while sv < 1.0:
+            fvs = [i / 9.0 for i in range(10)]
+            pts = [(min(1.0, sv + slope * fv), fv) for fv in fvs]
+            tones = [tone_at(x, fv) - 0.12 for x, fv in pts]
+            fades = [_smooth(T_SX - X_FADE, T_SX + X_FADE, tk + 0.12) * _smooth(0.0, 0.18, x) for (x, fv), tk in
+                     zip(pts, tones)]                          # the crossing fades in at the back end too
+            if max(fades) > 0.02:
+                ht.ribbon([W3(x, fv) for x, fv in pts], tones, taper=(1.0, 1.0), fades=fades, wmul=0.55)
+            sv += min(spacing(tone_at(sv, 0.0)), S_MAX) * 0.6 / La
+        o, pa_, pb_ = self.P(*p0), self.P(*[p0[j] + a[j] for j in range(3)]), self.P(*[p0[j] + b[j] for j in range(3)])
+        area = abs((pa_[0] - o[0]) * (pb_[1] - o[1]) - (pa_[1] - o[1]) * (pb_[0] - o[0]))
+        ht._end("face", sum(ts) / len(ts) if ts else far, area)
+        self.add(ht.flush())
+        self.mark("tone")
         self.mark("contact")
 
     # ---- output ----------------------------------------------------------------------------------------------------

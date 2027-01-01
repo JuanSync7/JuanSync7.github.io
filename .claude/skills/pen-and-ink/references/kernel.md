@@ -12,7 +12,7 @@ x = 465 looking toward +X, with plane points `(u, v) = (y, z)`. For `"y"` it is 
 
 | Call | What it does | Gotcha |
 |---|---|---|
-| `Scene(iso=None, light=shade.LIGHT, palette=None, seed=7)` | a drawing with a 2:1 camera, one light and one palette | change the light once per drawing, never per part; a site passes its tokens as the palette |
+| `Scene(iso=None, light=shade.LIGHT, palette=None, seed=7, key=None, subject=None, fall=0.35, ao=0.1)` | a drawing with a 2:1 camera, one light and one palette; `key` places the key light at a world point aimed at `subject` | place the key (R-INK-16): every face then takes its gradient from it, centred so the face keeps its tone, and `grad` is no longer used; `fall` is how strongly the tone changes with distance from the key (the server uses 1.0) |
 | `s.P(x, y, z)`, `s.W(points3)` | screen point(s) of world point(s) | |
 | `s.body(name, plan, z0, z1, edges)` | declares a solid by its plan; its top becomes a fastener host | `edges` is `bevel`, `round` or `sharp:<reason>`; marks *silhouette* and *edges* |
 | `s.layer(body, plan, z0, z1)` | declares a layer of a body (board, backplate) | draw it on the body's plan: H5 compares them |
@@ -29,7 +29,7 @@ x = 465 looking toward +X, with plane points `(u, v) = (y, z)`. For `"y"` it is 
 | `s.tube(path3, radius=5.5)` | a round tube: shadow, outline from one side, shading, highlight | pass world points; repeated points are dropped |
 | `s.fastener(host, at, r=3.6)` | a screw seated on its host: countersink, shadow, head, slot | raises `ValueError` when it would float or overhang an edge |
 | `s.teeth(axis, level, u0, u1, v0, v1, pitch=4.4, w=2.4)` | a row of dark contacts | widen pitch and w until they read at the drawing's size |
-| `s.ground_shadow(p0, a, b, near=0.95, far=0.3)` | a cast shadow, dark and cross-hatched at the contact, fading out | b points away from the object |
+| `s.ground_shadow(p0, a, b, near=0.78, far=0.2, along=0.45)` | a cast shadow lighter than the face that casts it: fine, close strokes along a, darkest at the contact, a finer second direction only near it, lighter by `along` from a's start to its end, both ends graded in length and shade (R-INK-22) | b points away from the object; start p0 on the contact line, not off it |
 | `s.ink(t)`, `s.paper`, `s.outline`, `s.deep` | the palette's stroke colour at tone t, and its named inks | never type a colour: take it from here |
 | `s.poly`, `s.line`, `s.lines`, `s.clip`, `s.group`, `s.add` | raw shapes and grouping | a raw shape carries no pass and no tone: prefer the calls above |
 | `s.svg(label, wobble=1.3)` | the finished SVG, view box fitted, passes recorded | `wobble=0` for a clean CAD line |

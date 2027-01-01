@@ -1,3 +1,4 @@
+import { POWER_SETTING } from './powersteps';
 import { arrow, blast, card, clock, ground, groundUnder, moving, reactor } from './tutorialparts';
 import type { Drawing } from './tutorial';
 
@@ -15,6 +16,24 @@ const stack = (x: number, y: number, n = 3, hot = false) =>
   Array.from({ length: n }, (_, i) => card(x + i * 1.6, y - i * 1.6, hot && i === n - 1)).flat();
 
 export const SETTING_ART = {
+  teams: {
+    art: [
+      ground(groundUnder(BASE)),
+      ...reactor(11, BASE, 0.3, true),
+      ...reactor(30, BASE, 0.5, true),
+      ...reactor(49, BASE, 0.7, true),
+      ...reactor(70, BASE, 0.2),
+      ...reactor(89, BASE, 0.4),
+    ],
+    labels: [
+      { at: [11, NAME], text: 'you' },
+      { at: [30, NAME], text: 'Ana' },
+      { at: [49, NAME], text: '+ health' },
+      { at: [70, NAME], text: 'shared' },
+      { at: [89, NAME], text: 'team 2' },
+      { at: [30, GAUGE], text: 'your team, in a line', hot: true },
+    ],
+  },
   players: {
     art: [
       ground(groundUnder(BASE)),
@@ -162,6 +181,15 @@ export const SETTING_ART = {
       { at: [58, 40], text: 'Bot 1 played 3 on you', hot: true },
     ],
   },
+  voteShuffle: {
+    art: [...stack(20, 28, 3), ...arrow([36, 26], [60, 26], true, -0.2), ...stack(74, 28, 4, true)],
+    labels: [
+      { at: [23, 50], text: 'cards left' },
+      { at: [48, 8], text: 'yes · yes · yes', hot: true },
+      { at: [78, 50], text: 'reshuffled', hot: true },
+    ],
+  },
+  powers: POWER_SETTING,
 } satisfies Record<string, Drawing>;
 
 export type SettingArt = keyof typeof SETTING_ART;

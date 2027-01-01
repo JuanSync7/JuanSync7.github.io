@@ -19,7 +19,10 @@ export interface PlantPoints {
   /** The middle of each reactor's floor: the players', then the shared ones. */
   seats: V3[];
   shared: V3[];
-  /** The way a drained core's waste takes to the waste yard, for each seat then each shared core. */
+  /** The teams' health silos, in a team battle (teamscene.ts). */
+  health: V3[];
+  /** The way a drained core's waste takes to the waste yard, for each seat, each shared core, then
+   *  each health silo. */
   drains: V3[][];
   waste: WastePoints;
   /** The mouth of every cooling tower. */
@@ -43,12 +46,12 @@ function arc(r: number, a: number, b: number): V3[] {
 export const seatStep = (players: number): number => (players >= 5 ? 1 : 2);
 
 /** How far a reactor's own stretch of feed runs out from its foot: the valve stands on it. */
-const STUB = 0.6;
+export const STUB = 0.6;
 
 /** A reactor and its feed pipe, which leaves square toward the ring main through a flange in the
  *  foot and past its valve. The vessel is drawn in a frame turned to its feed, so the box the clash
  *  check gives it is square to the pipe. */
-function plot(k: Sketch, name: string, at: V3, deg: number, shared: boolean): V3 {
+export function plot(k: Sketch, name: string, at: V3, deg: number, shared: boolean): V3 {
   const out = shared ? 1 : -1;
   k.at(at, -rad(deg), () => {
     reactor(k, name, [0, 0, 0], shared, FRONT - deg);
@@ -209,6 +212,7 @@ export function plantScene(k: Sketch, players: number, sharedCount = 2): PlantPo
   return {
     seats,
     shared,
+    health: [],
     drains,
     waste,
     towers: built.towers,

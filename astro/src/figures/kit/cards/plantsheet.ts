@@ -46,6 +46,8 @@ export interface PlantSheet {
   towers: Pt[];
   /** The shared reactors, A to D. */
   shared: CoreSpot[];
+  /** The teams' health silos; none but in a team battle. */
+  health: CoreSpot[];
   /** One metre on the ground, in sheet units. */
   metre: number;
   /** The trees, which sway; the road's lanes, each the way a car drives it; and the ways people
@@ -91,6 +93,8 @@ export function isPlantSheet(v: unknown): v is PlantSheet {
     Array.isArray(v.shared) &&
     v.shared.length >= 1 &&
     v.shared.every(isSpot) &&
+    Array.isArray(v.health) &&
+    v.health.every(isSpot) &&
     Array.isArray(v.trees) &&
     v.trees.every(isTree) &&
     Array.isArray(v.lanes) &&

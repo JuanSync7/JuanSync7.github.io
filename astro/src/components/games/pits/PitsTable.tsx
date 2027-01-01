@@ -1,17 +1,25 @@
 import { useEffect, useState } from 'react';
-import { cardValue } from '../../../lib/games/pits/deck';
 import type { RoomView, TableView } from '../../../lib/games/pits/protocol';
 import type { Session } from '../../../lib/games/pits/session';
-import { LIMITS, type Pit } from '../../../lib/games/pits/types';
+import { heals } from '../../../lib/games/pits/teams';
+import type { Pit } from '../../../lib/games/pits/types';
 import GameButton from '../GameButton';
 import AcePrompt from './AcePrompt';
+import BlankPrompt from './BlankPrompt';
 import { describe, namer } from './describe';
 import Hand from './Hand';
+import MateHands from './MateHands';
+import MeltdownTally from './MeltdownTally';
+import { planPass, planTurn, type Plan } from './plan-card';
+import PowerSlot from './PowerSlot';
+import RulesAsk from './RulesAsk';
 import Scoreboard from './Scoreboard';
-import Stage, { type Plan } from './Stage';
-import TurnBanner, { type TurnState } from './TurnBanner';
+import Stage from './Stage';
+import { bannerFor } from './table-banner';
+import TurnBanner from './TurnBanner';
 import TurnTimer from './TurnTimer';
 import Verdict from './Verdict';
+import VoteCard from './VoteCard';
 import { useHints, useHintsOn } from './useHints';
 
 interface Props {
@@ -28,90 +36,76 @@ const LOG_SHOWN = 6;
 /** The table and everything a player does at it: the plant, their hand, the clock, and what the
  *  table is waiting on. On a wide screen the hand and the buttons stand in a panel beside the plant,
  *  so everything a move needs is in one place; on a phone they follow the plant. A card is played on your turn; while a meltdown is aimed at you, the only
- *  card you may play is one that passes it on. */
+ *  card you may play is one that passes it on. A power card is armed first, then goes with that card. */
 export default function PitsTable({ view, table, session, host, notice }: Props) {
   const [picked, setPicked] = useState<string | null>(null);
-  const [ace, setAce] = useState<{ card: string; pit: string } | null>(null);
-  const { who, pit: pitName } = namer(view.seats, view.you);
+  const [asked, setAsked] = useState<{ card: string; pit: string } | null>(null);
+  const [armed, setArmed] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const names = namer(view.seats, view.you);
   const [hintsOn, setHintsOn] = useHintsOn();
   const [hint, dismissHint] = useHints(table, view.you, hintsOn);
 
   const myTurn = table.phase === 'play' && table.turn === view.you;
   const fire = table.phase === 'react' ? table.react : null;
   const underFire = fire?.victim === view.you;
-  const canPlay = myTurn || (underFire && !fire?.yielded);
+  const canPlay = myTurn || underFire;
   const card = canPlay ? table.hand.find((c) => c.id === picked) : undefined;
-  const acePit = myTurn && ace ? table.pits.find((p) => p.id === ace.pit) : undefined;
+  const askPit = myTurn && asked ? table.pits.find((p) => p.id === asked.pit) : undefined;
+  const power = armed && myTurn && !table.swapped ? (table.power ?? undefined) : undefined;
 
   /** What the picked card would do on a core, or null if it may not be played there. */
   const plan = (pit: Pit, cardId = card?.id): Plan | null => {
     const c = table.hand.find((x) => x.id === cardId);
     if (!c || !canPlay) return null;
-    const flexible = c.rank === 'A' && view.settings.aceHigh;
-    if (!underFire) return { after: pit.total + cardValue(c.rank), ace: 1, ask: flexible };
-    if (pit.id === fire?.pit || pit.owner === view.you) return null;
-    const need = LIMITS.target - pit.total;
-    if (flexible && need === 11) return { after: LIMITS.target, ace: 11, ask: false };
-    return cardValue(c.rank) === need ? { after: LIMITS.target, ace: 1, ask: false } : null;
+    return fire ? planPass(pit, c, view, fire.pit) : planTurn(pit, c, view.settings.aceHigh, power);
   };
 
   // A pick does not outlive the moment it was made in.
   useEffect(() => {
     if (canPlay) return;
     setPicked(null);
-    setAce(null);
+    setAsked(null);
+    setArmed(false);
   }, [canPlay]);
 
-  /** A card lands on a core, by a tap or at the end of a drag. An ace that may count 11 asks first. */
+  /** The card goes, and the armed power card with it: `boost` is what a blank counts for. */
+  const send = (cardId: string, pitId: string, as: 1 | 11, boost = 0) => {
+    session.play(cardId, pitId, as, power ? boost : undefined);
+    setAsked(null);
+    setArmed(false);
+  };
+
+  /** A card lands on a core, by a tap or at the end of a drag. An ace that may count 11, or a blank, asks first. */
   const playOn = (pitId: string, cardId = card?.id) => {
     const pit = table.pits.find((p) => p.id === pitId);
     const todo = pit && plan(pit, cardId);
     if (!cardId || !todo) return;
     setPicked(null);
-    if (todo.ask) return setAce({ card: cardId, pit: pitId });
-    session.play(cardId, pitId, todo.ace);
+    if (todo.ask) return setAsked({ card: cardId, pit: pitId });
+    send(cardId, pitId, todo.ace);
   };
 
-  const naming = (id: string | null): string => who(id ?? undefined);
+  /** What an ace, or a blank, counts for. */
+  const prompt = (cardId: string, pit: Pit) => {
+    const words = { pit: names.pit(pit.id), healing: heals(pit, names.teamOf(view.you)), onCancel: () => setAsked(null) };
+    if (power?.kind === 'blank') return <BlankPrompt {...words} total={pit.total} onPlay={(n) => send(cardId, pit.id, 1, n)} />;
+    return <AcePrompt {...words} total={plan(pit, cardId)?.from ?? pit.total} onPlay={(as) => send(cardId, pit.id, as)} />;
+  };
+
   // Cards in a reactor stay there until it goes, so a reshuffle brings back only the cleared ones.
   const inCores = table.pits.reduce((n, p) => n + p.cards.length, 0);
-  const banner: { state: TurnState; head: string; line: string } =
-    table.phase === 'over'
-      ? { state: 'over', head: 'Round over', line: 'The round is over.' }
-      : fire
-        ? underFire
-          ? fire.yielded
-            ? { state: 'braced', head: 'Taking the blame', line: 'It lands when the clock runs out.' }
-            : {
-                state: 'alarm',
-                head: 'Meltdown aimed at you',
-                line: 'Pass the blame with a card that makes 21 on another core, or take it.',
-              }
-          : { state: 'theirs', head: `${naming(fire.victim)} is under fire`, line: 'They can pass the blame on.' }
-        : table.phase === 'choose'
-          ? table.chooser === view.you
-            ? { state: 'mine', head: 'Your call', line: 'You melted down a shared core. Choose who is blamed.' }
-            : {
-                state: 'theirs',
-                head: `${naming(table.chooser)} is choosing`,
-                line: 'They melted down a shared core and choose who is blamed.',
-              }
-          : myTurn
-            ? {
-                state: 'mine',
-                head: 'Your turn',
-                line: card ? 'Drop it on a reactor, or tap the reactor.' : 'Play a card into any reactor.',
-              }
-            : { state: 'theirs', head: `${naming(table.turn)}'s turn`, line: 'Wait for their card.' };
+  const banner = bannerFor(table, view.you, Boolean(card), names);
+  const rules = view.settings;
+  const limit = (table.phase === 'react' ? rules.reactSeconds : rules.turnSeconds) * 1000;
+  // With nobody else to ask, a vote is only this player's word.
+  const people = view.seats.filter((s) => s.connected && !s.bot).length;
 
   return (
     <div className="pits-game">
       <TurnBanner {...banner} />
       {table.timeLeft !== null && table.phase !== 'over' && (
-        <TurnTimer
-          ms={table.timeLeft}
-          moment={`${view.round}:${table.log[table.log.length - 1]?.n ?? 0}:${table.phase}`}
-        />
+        <TurnTimer key={table.moment} ms={table.timeLeft} of={limit} />
       )}
       {table.chain > 1 && (
         <p className="pits-chain" role="status">
@@ -134,31 +128,36 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
               picked={card?.id ?? null}
               onPick={setPicked}
               onDrop={(c, p) => playOn(p, c)}
-              active={Boolean(canPlay) && !acePit}
+              active={canPlay && !askPit}
             />
           )}
-          {ace && acePit && (
-            <AcePrompt
-              pit={pitName(acePit.id)}
-              total={acePit.total}
-              onCancel={() => setAce(null)}
-              onPlay={(as) => {
-                session.play(ace.card, ace.pit, as);
-                setAce(null);
-              }}
-            />
+          {asked && askPit && prompt(asked.card, askPit)}
+          {table.phase !== 'over' && (
+            <PowerSlot table={table} active={myTurn && !askPit} armed={Boolean(power)} onArm={setArmed} onSwap={() => session.swapPower()} />
           )}
+          {table.phase !== 'over' && <MateHands view={view} />}
           {notice && <p className="pits-status">{notice}</p>}
           <div className="pits-actions">
-            {underFire && !fire?.yielded && (
+            {underFire && (
               <GameButton variant="outline" onClick={() => session.yield()}>
                 Take the hit
+              </GameButton>
+            )}
+            {rules.voteShuffle && table.phase !== 'over' && (
+              <GameButton variant="outline" onClick={() => session.askShuffle()} disabled={!view.mayShuffle}>
+                {people > 1 ? 'Vote to reshuffle' : 'Reshuffle now'}
+              </GameButton>
+            )}
+            {host && table.phase !== 'over' && (
+              <GameButton variant="outline" onClick={() => setAsking(!asking)} disabled={view.ballot !== null}>
+                Change the rules
               </GameButton>
             )}
             <GameButton variant="outline" onClick={() => setHintsOn(!hintsOn)} pressed={hintsOn}>
               {hintsOn ? 'Beginner hints: on' : 'Beginner hints: off'}
             </GameButton>
           </div>
+          <VoteCard view={view} session={session} host={host} />
           {hint && (
             <p className="pits-coach" role="status">
               <span className="pits-kicker">// hint</span> {hint}
@@ -174,11 +173,23 @@ export default function PitsTable({ view, table, session, host, notice }: Props)
           </p>
         </div>
       </div>
+      {asking && host && table.phase !== 'over' && !view.ballot && (
+        <RulesAsk
+          view={view}
+          shared={people > 1}
+          onClose={() => setAsking(false)}
+          onAsk={(next) => {
+            session.askRules(next);
+            setAsking(false);
+          }}
+        />
+      )}
       <Scoreboard view={view} onKick={host ? (pid) => session.kick(pid) : undefined} />
+      <MeltdownTally view={view} />
       <ol className="pits-log" aria-label="What just happened">
         {table.log
-          // Off, the play-by-play keeps the moments (meltdowns, blame, reshuffles), not each card.
-          .filter((e) => view.settings.playByPlay || e.kind !== 'play')
+          // Off, the play-by-play keeps the moments (meltdowns, blame, reshuffles), not each card or swap.
+          .filter((e) => view.settings.playByPlay || (e.kind !== 'play' && e.kind !== 'swap'))
           .slice(-LOG_SHOWN)
           .reverse()
           .map((e) => (

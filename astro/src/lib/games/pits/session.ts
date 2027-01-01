@@ -14,12 +14,23 @@ export interface SessionState {
 export interface Session {
   get(): SessionState;
   subscribe(fn: () => void): () => void;
-  play(card: string, pit: string, ace: 1 | 11): void;
+  /** `boost` plays your power card with it (protocol.ts). */
+  play(card: string, pit: string, ace: 1 | 11, boost?: number): void;
+  /** Swap your power card for another; the new one waits for your next turn. */
+  swapPower(): void;
   choose(victim: string): void;
   /** Take the meltdown aimed at you instead of passing it on. */
   yield(): void;
+  /** Ask everyone for a reshuffle now; answer the vote being taken; take back one's own. */
+  askShuffle(): void;
+  vote(n: number, yes: boolean): void;
+  withdraw(): void;
+  /** Between rounds, in a team battle: play for this team. The host may move anyone. */
+  setTeam(team: number, pid?: string): void;
   /** Host only; a guest's do nothing. */
   setSettings(next: unknown): void;
+  /** Mid-round: ask everyone to agree to new rules. */
+  askRules(next: unknown): void;
   start(): void;
   toLobby(): void;
   kick(pid: string): void;

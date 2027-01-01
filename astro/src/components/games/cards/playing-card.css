@@ -40,6 +40,11 @@
   stroke-width: var(--pp-game-line-hair);
 }
 
+/* Pieces of one fading stroke meet end to end: round ends would overlap as dots. */
+.pc .pc-fade {
+  stroke-linecap: butt;
+}
+
 .pc .pc-frame {
   stroke-width: var(--pp-game-line-thin);
 }

@@ -11,7 +11,9 @@ the page to click through to. Set `CHROME` to a Chrome binary to use it instead 
 | `smooth.mjs` | How many pictures a real turn shows and its longest gap, with the landing page building as normal. | Not a gate: compare old and new on the same machine (WEB-PERF-7) |
 
 ```sh
-npm run build && npx astro preview --port 4321 &
+npm run build                        # in <site>/astro; let it finish
+npx astro preview --port 4321 &      # in <site>/astro
+# wait until http://localhost:4321 answers, then run the probes from this folder
 node block.mjs <site>/astro http://localhost:4321 /about/ /lab/
 node lag.mjs <site>/astro http://localhost:4321 /about/ /#work
 node smooth.mjs <site>/astro http://localhost:4321 /about/ /vault/

@@ -1,7 +1,8 @@
 import { auditShoe } from './deck';
+import { auditPowers } from './powers';
 import { cleanSettings } from './protocol';
 import type { Room, Seat } from './room';
-import type { GameState } from './types';
+import { DEFAULT_SETTINGS, NO_STATS, type GameState } from './types';
 
 /** What a tab remembers: who it is, and (for a host) the room, so a reload does not end the game.
  *  Storage can be blocked; every read and write may quietly do nothing. */
@@ -59,6 +60,11 @@ function isGame(u: unknown): u is GameState {
   return lists && isRecord(u.settings) && typeof u.turn === 'number' && typeof u.phase === 'string' && typeof u.seq === 'number' && typeof u.chain === 'number';
 }
 
+/** Rules agreed before the reload still start when they were going to; a vote being taken is dropped. */
+function agreedIn(u: unknown): Room['agreed'] {
+  return isRecord(u) && typeof u.lap === 'number' ? { settings: cleanSettings(u.settings), lap: u.lap } : null;
+}
+
 /** A saved room is only taken back if it is whole: right shape, and a shoe that passes its audit. */
 export function parseRoom(u: unknown): Room | null {
   if (!isRecord(u) || u.v !== 1 || typeof u.code !== 'string' || typeof u.hostId !== 'string') return null;
@@ -68,14 +74,19 @@ export function parseRoom(u: unknown): Room | null {
   if (u.game !== null) {
     if (!isGame(u.game)) return null;
     try {
-      if (auditShoe(u.game).length) return null;
+      if (auditShoe(u.game).length || auditPowers(u.game).length) return null;
     } catch {
       return null;
     }
-    game = u.game;
+    // A round saved by an earlier version lacks the rules and counts added since.
+    game = {
+      ...u.game,
+      settings: { ...DEFAULT_SETTINGS, ...u.game.settings },
+      players: u.game.players.map((p) => ({ ...p, stats: { ...NO_STATS, ...p.stats } })),
+    };
   }
   const seats = u.seats.map((s) => ({ ...s, connected: s.id === u.hostId || s.bot === true }));
-  return { v: 1, code: u.code, hostId: u.hostId, settings: cleanSettings(u.settings), seats, round: u.round, scored: u.scored, deadline: null, game };
+  return { v: 1, code: u.code, hostId: u.hostId, settings: cleanSettings(u.settings), seats, round: u.round, scored: u.scored, deadline: null, game, agreed: agreedIn(u.agreed) };
 }
 
 export function savedRoom(code: string, hostId: string): Room | null {

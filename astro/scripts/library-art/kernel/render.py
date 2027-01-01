@@ -73,7 +73,7 @@ def bake_picture(svg, pid, x, y, w, h, start, end, scale=PICTURE_SCALE):
     doc = head + root_defs + _defs_for(svg, pid) + svg[start:end] + "</svg>"
     with tempfile.TemporaryDirectory() as td:
         sp, pp = os.path.join(td, "p.svg"), os.path.join(td, "p.png")
-        open(sp, "w").write(doc)
+        open(sp, "w", encoding="utf-8").write(doc)
         rsvg(sp, scale, pp)
         buf = io.BytesIO()
         Image.open(pp).convert("RGB").save(buf, "WEBP", quality=WEBP_QUALITY, method=6)
@@ -122,6 +122,8 @@ def rasters(src_svg, out_base, background=None):
 
 
 def export(src_svg, out_dir, name, tile_width, background=None):
+    if not name or name in (".", "..") or os.path.basename(name) != name:
+        raise ValueError("name must be a single non-empty path component, excluding '.' and '..'")
     os.makedirs(out_dir, exist_ok=True)
     svg = open(src_svg, encoding="utf-8").read()
     files = {}
@@ -129,7 +131,7 @@ def export(src_svg, out_dir, name, tile_width, background=None):
     for fname, data in files.items():
         open(os.path.join(out_dir, f"{name}-{fname}"), "wb").write(data)
         lite_svg = lite_svg.replace(f'href="{fname}"', f'href="{name}-{fname}"')
-    open(os.path.join(out_dir, f"{name}-print.svg"), "w").write(lite_svg)
+    open(os.path.join(out_dir, f"{name}-print.svg"), "w", encoding="utf-8").write(lite_svg)
     r = rasters(src_svg, os.path.join(out_dir, name), background)
     return {"print": os.path.join(out_dir, f"{name}-print.svg"), "far": r[1], "normal": r[2], "near": r[4]}
 

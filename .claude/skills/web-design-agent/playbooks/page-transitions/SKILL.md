@@ -1,7 +1,16 @@
+---
+type: skill
+schema: skill/1
+name: page-transitions
+description: Use when a page-to-page transition is built or changed, such as the page turn or a new one (a tear, a slide).
+# Reached through web-design-agent > Motion and performance > page transitions, not listed on its own.
+disable-model-invocation: true
+---
+
 # Page transitions
 
 Use when a page-to-page transition is built or changed: the page turn, or a new one (a tear, a
-slide). Reached through [motion and performance](../motion.md). The rules are TRN-1 to 9 in
+slide). Reached through [motion and performance](../motion.md). The rules are TRN-1 to 10 in
 `RULES.md`, on top of WEB-PERF-1 to 7. Each transition is a recipe in `recipes/`, and what every
 transition shares is in the steps and rules here.
 
@@ -20,7 +29,7 @@ transition shares is in the steps and rules here.
 5. **Check it.** `block.mjs` passes on a light and a heavy page, `flap-colour.mjs` and its
    `--selftest` pass, and `shots.mjs` at 25, 50 and 75 % forward, back, from a scrolled page, in the night
    theme and on a phone, laid beside the reference. Reduced motion swaps the page with no
-   transition (TRN-9).
+   transition (TRN-9). A swap to an address with `#name` ends on that part, the same on a direct load and after a turn (TRN-10); this folder has no check for it, so load both and compare where the page lands.
 6. **Hand over** the before and after numbers and the screenshots in the pull request.
 
 ## Checks

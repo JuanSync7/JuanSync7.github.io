@@ -2,9 +2,11 @@
 // sixteen ANSI colours, the syntax roles and the reading scale. Every colour starts at a token; the
 // ones the tokens hold for the dark page only (the terminal dots, the chart blues) are carried to the
 // cream page by darkening them until they meet WCAG AA against its ground, and the check below
-// measures every text colour against the ground it is read on.
+// measures every text colour, and the cursor, against the ground it is on.
 
 const AA = 4.5;
+// WCAG 1.4.11: a thing that must be seen but is not read, such as the cursor.
+const AA_SHAPE = 3;
 
 function parseTokens(css) {
   const map = new Map();
@@ -104,6 +106,8 @@ function theme(get, scheme) {
     muted: ink(t('--pp-term-muted')),
     signal: ink(t('--pp-signal-text')),
     signalFill: t('--pp-signal'),
+    // The signal orange is under 3:1 on the punched strip, so the day cursor takes a shade of it that can be seen.
+    cursor: reach(t('--pp-signal'), bg, scheme === 'day' ? darkest : lightest, AA_SHAPE),
     signalShade: t('--pp-signal-shadow'),
     onSignal: t('--pp-on-signal'),
     signal2: ink(t('--pp-signal-2-text')),
@@ -176,7 +180,11 @@ export function buildPalette(css) {
       worst = Math.min(worst, r);
       if (r < AA) failures.push(`${name} ${role} ${hex} on ${th.bg} is ${r.toFixed(2)}:1`);
     }
-    report.push(`${name}: ground ${th.bg}, lowest text contrast ${worst.toFixed(2)}:1 (AA ${AA}:1)`);
+    const cursor = contrast(th.cursor, th.bg);
+    if (cursor < AA_SHAPE) failures.push(`${name} cursor ${th.cursor} on ${th.bg} is ${cursor.toFixed(2)}:1`);
+    const under = contrast(th.onSignal, th.cursor);
+    if (under < AA) failures.push(`${name} letter under the cursor ${th.onSignal} on ${th.cursor} is ${under.toFixed(2)}:1`);
+    report.push(`${name}: ground ${th.bg}, lowest text contrast ${worst.toFixed(2)}:1 (AA ${AA}:1), cursor ${cursor.toFixed(2)}:1 (AA ${AA_SHAPE}:1)`);
   }
   const pad = (sc) => ({
     rule: get('--pp-rule', sc), strip: get('--pp-strip', sc), hole: get('--pp-hole-edge', sc), art: get('--pp-art-ink', sc),

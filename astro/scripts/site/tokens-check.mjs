@@ -7,7 +7,7 @@
 //     cannot be used there), and so are files no page reaches (see reach.mjs).
 //  2. Zero list: shared components (components/ui), the page chrome (components/layout, layouts)
 //     and every file a component blueprint names in its `source` hold no colour or pixel literal
-//     at all. LEGACY files are named with their reason.
+//     at all.
 //  3. One palette: a colour that differs by theme is one light-dark(day, night) token in
 //     tokens/paper.css, never a second value in a night block; the two night blocks (system
 //     setting and theme button) hold only non-colour values and say the same thing.
@@ -26,18 +26,6 @@ const KINDS = {
   time: /(?<![\w.#-])\d+(?:\.\d+)?m?s\b(?![\w-])/g,
 };
 const STRICT = ['colour', 'px', 'small'];
-// Shown only in the design system's legacy gallery, kept as they were; they leave with it.
-const LEGACY = new Set(
-  [
-    'cube-swap.css',
-    'zoom-swap.css',
-    'KineticWord.tsx',
-    'Placeholder.tsx',
-    'PurpleSkyTransition.tsx',
-    'StarfieldStage.tsx',
-  ].map((f) => `src/components/ui/${f}`),
-);
-
 /** Counts each kind in a file's text. CSS is read whole; in .astro only its <style> blocks and
  *  style attributes; time is not counted in TSX, where numbers are often milliseconds of code. */
 export function count(file, raw) {
@@ -105,7 +93,7 @@ const named = readdirSync(join(ROOT, 'src/blueprints'))
   .flatMap((t) =>
     [...(/source:\s*\[([\s\S]*?)\],?\s*(?:\/\/[^\n]*)?\n/.exec(t)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]),
   );
-const zero = (f) => !LEGACY.has(f) && (/^src\/(components\/(ui|layout)|layouts)\//.test(f) || named.includes(f));
+const zero = (f) => (/^src\/(components\/(ui|layout)|layouts)\//.test(f) || named.includes(f));
 const counts = {};
 for (const f of files) {
   const c = count(f, readFileSync(join(ROOT, f), 'utf8'));

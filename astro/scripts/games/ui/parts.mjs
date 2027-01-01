@@ -2,7 +2,7 @@ import { drawingProblems } from './art.mjs';
 import { lobbyProblems } from './lobby.mjs';
 import { popProblems, WINDOWS } from './pops.mjs';
 import { lobby } from './serve.mjs';
-import { deal, TABLES, tableProblems } from './table.mjs';
+import { deal, nameOf, TABLES, tableProblems } from './table.mjs';
 
 const PROBE =
   '.rule-step-art[data-ink-probe] { border-color: transparent !important; } astro-dev-toolbar { display: none !important; }';
@@ -30,6 +30,16 @@ export const PARTS = {
       await figs.nth(i).scrollIntoViewIfNeeded();
       out.push(...(await drawingProblems(figs.nth(i), `How to play, step ${i + 1}`, 2)));
     }
+    // Officemania's rulebook is drawn in the same hand and held to the same rules.
+    await page.goto(`${url}/games/officemania/`);
+    await page.addStyleTag({ content: PROBE });
+    await page.getByRole('button', { name: 'How to play' }).click();
+    const office = page.locator('.paper-dialog .rule-step-art');
+    if ((await office.count()) === 0) out.push('Officemania: its rulebook shows no drawing');
+    for (let i = 0; i < (await office.count()); i++) {
+      await office.nth(i).scrollIntoViewIfNeeded();
+      out.push(...(await drawingProblems(office.nth(i), `Officemania, how to play, step ${i + 1}`, 2)));
+    }
     return out;
   },
   pops: (open, url) => popProblems(open, url, lobby),
@@ -50,7 +60,7 @@ export const PARTS = {
         const page = await open({ viewport: { width, height } });
         await lobby(page, url);
         await deal(page, t);
-        out.push(...(await tableProblems(page, `${name}, ${t.seats} seats`)));
+        out.push(...(await tableProblems(page, `${name}, ${nameOf(t)}`)));
       }
     return out;
   },
@@ -74,6 +84,7 @@ export const FAULTS = [
     css: '.pits-key { --ink-drop: 6px !important; } .pits-key > .ink-bevel { overflow: visible !important; }',
     finds: [/hatching outside it/],
   },
+  { part: 'lobby', css: '.pits-preview-tag { font-size: 24px !important; }', finds: [/preview tags .* overlap/] },
   { part: 'lobby', css: '.pits-pick, .pits-stepper { gap: 2px !important; }', finds: [/px apart/] },
   { part: 'lobby', css: '.pits-add { padding-top: 0 !important; margin-top: -2px; }', finds: [/from a rule line/] },
   { part: 'table', css: '.pits-plate[data-side] { translate: -45cqw 0; }', finds: [/runs off the drawing|overlap/] },

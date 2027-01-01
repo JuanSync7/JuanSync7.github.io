@@ -5,7 +5,12 @@ export default function Marks({ marks }: { marks: readonly Mark[] }) {
   return (
     <>
       {marks.map((m, i) => (
-        <path key={i} d={m.d} className={`pc-${m.role}${m.accent ? ' pc-accent' : ''}`} />
+        <path
+          key={i}
+          d={m.d}
+          strokeOpacity={m.ink}
+          className={`pc-${m.role}${m.accent ? ' pc-accent' : ''}${m.ink ? ' pc-fade' : ''}`}
+        />
       ))}
     </>
   );

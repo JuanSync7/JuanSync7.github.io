@@ -1,6 +1,8 @@
 ---
 name: lego-drawing
 description: Use when a real object, or a part of one, is to be researched, sketched or drawn as an engineering drawing before it is built in LEGO, or when a sketch, its drawing sheet or the lab's LEGO page is changed.
+# Reached through web-design-agent > Figures and drawings > lego, not listed on its own.
+disable-model-invocation: true
 ---
 
 # Draw the real thing before the LEGO
@@ -47,6 +49,6 @@ Commands run in `astro/` with the dev server up. Each stage ends with its sheet 
 
 ## When to ask
 
-Ask before drawing when the object, the part or the scale is unclear, or when the only source
-is a photograph whose use is in doubt. Do not ask about line types, layout or scale: the kernel
+Ask before drawing when the object, the part or the parent model's scale (metres per stud) is unclear, or when the only source
+is a photograph whose use is in doubt. Do not ask about line types, layout or the sheet's scale: the kernel
 decides them.

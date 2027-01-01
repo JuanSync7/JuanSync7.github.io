@@ -2,7 +2,7 @@
 architectural components (raised panel, candle sconce, laurel crest with the SJ mark).
 
 Call order for every drawing: build parts with a D(P) writer -> wrap(P, body, w, h, chalk)
-(wrap runs washify, which pairs every hatched shape with a soft tone and masks its lines).
+(wrap runs washify, which turns every pattern-filled rect or polygon into ruled hatching in its tone tier).
 """
 import re
 import math
@@ -12,16 +12,17 @@ from .primitives import D, SW, BASE_LIGHT, BASE_DARK
 LIGHT = dict(BASE_LIGHT, shadeK="1", led="0", halo="0")
 DARK = dict(BASE_DARK, shadeK="1.9", led="0", halo="0")
 _CLIP = [0]
+TILE_WIDTH = 760      # drawing px of the tile the hatch periods divide
 
 
 def defs(P, extra=""):
     h, h2 = P["hatch"], P["hatch2"]
-    s1 = 760 / (100 * 2 ** 0.5)          # 5.374: lines meet exactly at the 760 tile edges
+    s1 = TILE_WIDTH / (100 * 2 ** 0.5)   # 5.374: lines meet exactly at the tile edges
     s2 = s1 / 2                          # 2.687: dense hatch for deep shadow
     def lines(pid, sp, col, w, ang):
         return (f'<pattern id="{pid}" width="{sp:.4f}" height="{sp:.4f}" patternUnits="userSpaceOnUse" patternTransform="rotate({ang})">'
                 f'<line x1="0" y1="-1" x2="0" y2="{sp + 1:.4f}" stroke="{col}" stroke-width="{w}" stroke-linecap="butt"/></pattern>')
-    # Two tiers at tile-safe spacings (hatching kernel TONES 2 and 4), the deeper closer and finer.
+    # Two fills at tile-safe spacings, the deeper closer and finer; washify redraws them as tiers (ROOM_TONE).
     return (f'<defs>'
             + lines("hatch", s1, h, 0.7, 45)
             + lines("hatch2", s2, h2, 0.55, 45)
@@ -67,7 +68,6 @@ def chalk_filter():
 
 ROOM_TONE = {"hatch": 3, "hatch2": 4, "xhatch": 5}   # the pattern fills a drawing names, as tone tiers
 ROOM_INK = "hatch2"                                    # the room recedes behind its pictures: its hatching in the deep hatch tone
-TILE = 760                                             # the wall unit's width: ruled sets run on across it
 LIGHT_TOWARDS = (-0.7, -0.7)
 
 
@@ -86,11 +86,12 @@ def _pts(tag):
     return None
 
 
-def washify(P, body, tile=TILE):
+def washify(P, body, tile=TILE_WIDTH):
     """Shade every hatched shape, R-BAKE-1 and 16: a rect or polygon becomes ruled hatching in its
     tone tier, clean, on the plate's own grid (so it runs on across tile edges), feathered towards
     the light when it is a small form, with no wash under it (a shadow is hatched or washed, never
-    both). A curved path keeps the soft tone and masked pattern, the old way, since its outline is
+    both). Only the outline of the shape is read: draw its stroke, its opacity or a turned copy as a
+    shape of its own. A curved path keeps the soft tone and masked pattern, the old way, since its outline is
     not a polygon."""
     import re
     from .hatching import hatch
@@ -105,7 +106,7 @@ def washify(P, body, tile=TILE):
             xs = [p[0] for p in pts]
             inside = not tile or (min(xs) >= 0 and max(xs) <= tile)          # a shape that crosses a tile edge stays even
             d = D(P)
-            hatch(d, pts, ROOM_TONE[pid], ang=45, hand="ruled", colour=ROOM_INK, wash=False, clean=True, tile=tile or TILE,
+            hatch(d, pts, ROOM_TONE[pid], ang=45, hand="ruled", colour=ROOM_INK, wash=False, clean=True, tile=tile or TILE_WIDTH,
                   feather=(0.7, *LIGHT_TOWARDS) if inside else None)
             return "".join(d.o)
         n[0] += 1
@@ -119,7 +120,7 @@ def washify(P, body, tile=TILE):
 
 
 def wrap(P, body, w, h, chalk):
-    body = washify(P, body, tile=TILE if w == TILE else 0)
+    body = washify(P, body, tile=TILE_WIDTH if w == TILE_WIDTH else 0)
     g = '<g filter="url(#chalk)">' if chalk else "<g>"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
             f'{defs(P, chalk_filter() if chalk else "")}{g}\n{body}\n</g></svg>')

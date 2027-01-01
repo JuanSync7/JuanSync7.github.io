@@ -32,7 +32,7 @@ To use the kit without installing it, run `source os-theme/shell/juansync.sh` in
 | Part | Where it comes from in the design system |
 | --- | --- |
 | **Palette.** Night is the gunmetal code window (`--pp-term-ground #0f1216`). Day is the notepad's punched strip (`--pp-strip #ece2cd`): the code window's cream read as white filling a screen. | The paper system (`tokens/paper.css`) and the terminal dots (`--nt-term-*`). |
-| **The 16 ANSI colours.** Red, amber and green are the macOS window dots. Blue is the second accent, cyan is `--cp-eda` and magenta is `--lofi-accent`. | On the cream ground, each is darkened until it reads at WCAG AA (4.5:1). The generator measures every text colour in both themes. |
+| **The 16 ANSI colours.** Red, amber and green are the macOS window dots. Blue is the second accent, cyan is `--cp-eda` and magenta is `--lofi-accent`. | On the cream ground, each is darkened until it reads at WCAG AA (4.5:1). The generator measures every text colour in both themes, and the cursor at 3:1, so the day cursor is a slightly deeper orange than the signal. |
 | **Syntax roles.** Keywords are the signal orange. Function calls are the second accent. Strings are green, numbers amber and types cyan. Comments are the muted ink, in italics. | The site has one orange accent and one blue "sliver" (the 60/30/10 rule). |
 | **Fonts.** JetBrains Mono for code. Manrope for the interface. | `--pp-mono` and `--pp-sans`. |
 | **Size.** 12 pt in the terminal and 16 px in VS Code. | `--nt-fs-body` is 16 px, which is 12 pt at 96 dpi. |

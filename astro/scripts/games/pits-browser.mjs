@@ -59,7 +59,7 @@ await host.getByRole('button', { name: 'Fewer lives' }).click({ clickCount: 3 })
 await shot(host, '2-lobby-host');
 await shot(guests[0], '2-lobby-phone');
 await host.getByRole('button', { name: /Deal for/ }).click();
-for (const p of pages) await p.locator('.pits-plant').waitFor({ timeout: 20000 });
+for (const p of pages) await p.locator('.pits-plant').first().waitFor({ timeout: 20000 });
 await shot(host, '3-table-host');
 await shot(guests[0], '3-table-phone');
 if (guests[1]) await shot(guests[1], '3-table-dark');
@@ -84,14 +84,14 @@ while (moves < 400 && Date.now() - started < 240000) {
   for (const p of pages) {
     // After a reload the plant is fetched again; nothing can be played on it until it is drawn.
     if (!(await p.locator('.pits-plant').count())) continue;
-    // A meltdown aimed at this player: take it, and watch it land when the clock runs out.
+    // A meltdown aimed at this player: take it, and watch it land at once.
     const take = p.getByRole('button', { name: 'Take the hit' });
     if (await take.count()) {
       if (!fired) await shot(p, '6-under-fire');
       await take.click();
       fired += 1;
       if (fired === 1) {
-        await p.locator('.pits-fx-burst').waitFor({ timeout: 14000 }).catch(() => problems.push('the blast was not shown when the meltdown landed'));
+        await p.locator('.pits-fx-burst').waitFor({ timeout: 2500 }).catch(() => problems.push('the meltdown did not land at once when it was taken'));
         await p.waitForTimeout(650);
         await shot(p, '6-blast');
         await p.locator('.pits-drain').waitFor({ timeout: 4000 }).catch(() => problems.push('the drain to the waste yard was not shown'));
@@ -115,7 +115,8 @@ while (moves < 400 && Date.now() - started < 240000) {
       const all = p.locator('.pits-pit');
       const target = all.nth((moves * 7) % (await all.count()));
       await target.scrollIntoViewIfNeeded();
-      const from = await pick.boundingBox();
+      // The turn can end between the count above and this line: then look at the table again.
+      const from = await pick.boundingBox({ timeout: 2000 }).catch(() => null);
       const to = await target.boundingBox();
       if (!from || !to) continue;
       await p.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
@@ -129,7 +130,7 @@ while (moves < 400 && Date.now() - started < 240000) {
       await p.mouse.up();
       drags += 1;
     } else {
-      await pick.click();
+      if (!(await pick.click({ timeout: 2000 }).then(() => true, () => false))) continue;
       if (moves === 4) await shot(p, '4-card-picked');
       const pits = p.locator('.pits-pit:not([disabled])');
       await pits.first().waitFor({ timeout: 3000 }).catch(() => {});

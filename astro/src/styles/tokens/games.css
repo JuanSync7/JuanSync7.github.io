@@ -31,7 +31,19 @@
   --pp-game-fluid-near: 0.85;
   --pp-game-fluid-full: 1;
   --pp-game-beacon: 1.4cqw;
-  --pp-game-tag-veil: 78%;
+  /* A team battle: what is in a health silo is lives, so it is the site's blue, never the waste's
+     orange; a teammate's cards beside the plant, and the chip with a team's number. */
+  --pp-game-health: var(--pp-signal-2);
+  --pp-game-health-text: var(--pp-signal-2-text);
+  --pp-game-mate-card: 44px;
+  --pp-game-chip: 20px;
+  --pp-game-tag-veil: 92%;
+  /* Power cards: yours beside its words, one in the rulebook's list and how wide a line of that list
+     is, and how long the sign of one just played hangs over its reactor. */
+  --pp-game-power-card: 96px;
+  --pp-game-legend-card: 64px;
+  --pp-game-legend-min: 260px;
+  --pp-game-fx-sign: 1.8s;
   /* A core goes: the cloud over it, the cooling towers' plumes and a wreck's wisp (a puff's size and
      how long it rises), the drained pipes, and the waste in the yard's tank. */
   --pp-game-cloud: 6cqw;
@@ -122,4 +134,35 @@
   /* A game's page (GameLayout): the head and the board apart, and the head's own lines. */
   --pp-game-page-gap: var(--hf-space-12);
   --pp-game-head-gap: var(--hf-space-3);
+
+  /* Officemania's screens: open paper under single rule lines. Between the sections of a screen, from a
+     section's rule line to its first line, between the lines of a section or a card, a list row's own
+     room, and a label to the thing it names. */
+  --pp-om-screen-gap: var(--hf-space-10);
+  --pp-om-section-pad: var(--hf-space-6);
+  --pp-om-stack: var(--hf-space-4);
+  --pp-om-row-pad: var(--hf-space-3);
+  --pp-om-tight: var(--hf-space-2);
+  /* Keys in a row, fields in the settings, and the lanes of the biscuit jar (five to a narrow phone). */
+  --pp-om-key-gap: var(--hf-space-4);
+  --pp-om-field-gap: var(--hf-space-6);
+  --pp-om-lane-gap: var(--hf-space-2);
+  /* The phone: its parts apart, a task card's room under its rule line, how far a card that waits on
+     its owner stands in from the margin line, and the phone's own column beside the office screen. */
+  --pp-om-phone-gap: var(--hf-space-6);
+  --pp-om-card-pad: var(--hf-space-6);
+  --pp-om-card-inset: var(--hf-space-4);
+  --pp-om-side-gap: var(--hf-space-12);
+  /* The narrowest a way in, a column of a list, a setting's field and a place side by side get. */
+  --pp-om-way-min: 256px;
+  --pp-om-col-min: 224px;
+  --pp-om-field-min: 144px;
+  --pp-om-place-min: 96px;
+  --pp-om-junction-w: 224px;
+  /* The CEO meter's track on a phone and on the office screen, and the tick box. */
+  --pp-om-meter-h: var(--hf-space-2);
+  --pp-om-meter-big: var(--hf-space-6);
+  --pp-om-tick: var(--hf-space-5);
+  /* The office news at its tallest, before it scrolls. */
+  --pp-om-news-h: 224px;
 }

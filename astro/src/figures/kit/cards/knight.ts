@@ -1,3 +1,4 @@
+import { castSlab, castTurned, type Caster } from './cast';
 import { pathOf, type Mark, type Poly } from './geometry';
 import { extrude, frontFace } from './slab';
 import { BASE, CX, FOOT, S, sized, turned, type Profile } from './turned';
@@ -101,9 +102,13 @@ const SHADE = 18;
 const PLINTH: Profile = sized([...FOOT, [12, 10.5], [13.5, 10.5]]);
 const RIMS = [3, 8, 10, 12].map((h) => h * S);
 
+/** The head's size and thickness, and where it stands on the plinth. */
+const [size, thick] = [27, 0.26];
+const [cx, cy] = [CX, BASE - 13.5 * S - size + 1];
+
+export const knightCast = (): Caster[] => [castTurned(PLINTH), ...castSlab([HEAD], cx, cy, size, thick, 13.5 * S - 1)];
+
 export function knight(accent: boolean): Mark[] {
-  const [size, thick] = [27, 0.26];
-  const [cx, cy] = [CX, BASE - 13.5 * S - size + 1];
   const face = (shape: Poly): string => pathOf(frontFace(shape, cx, cy, size, thick));
   const line = (shape: Poly): string => pathOf(frontFace(shape, cx, cy, size, thick), false);
   return [

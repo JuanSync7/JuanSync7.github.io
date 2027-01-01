@@ -1,10 +1,10 @@
-import { king, queen } from './courts';
+import { castShadow, castTurned, type Caster } from './cast';
+import { FOOT_REACH, king, kingCast, queen, queenCast } from './courts';
 import { crown } from './crown';
 import type { Mark } from './geometry';
-import { knight } from './knight';
+import { knight, knightCast } from './knight';
 import { ballProfile, disc, onAxis, rounded, sawCut } from './rounded';
-import { shadow } from './slab';
-import { ball, BASE, FOOT, S, sized, turned } from './turned';
+import { ball, FOOT, S, sized, turned } from './turned';
 
 export const PIECES = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'] as const;
 export type PieceId = (typeof PIECES)[number];
@@ -56,15 +56,32 @@ function pawn(accent: boolean): Mark[] {
   return [
     ...turned(PAWN, rims(2.6, 6.9, 8.6), accent),
     ...disc(27 * S, 29 * S, 8 * S, accent),
-    ...rounded(ballProfile(29.4 * S, 7.6 * S), accent),
+    ...rounded(HEAD_BALL, accent),
   ];
 }
 
 const DRAW: Record<PieceId, (accent: boolean) => Mark[]> = { king, queen, rook, bishop, knight, pawn };
 
+const HEAD_BALL = ballProfile(29.4 * S, 7.6 * S);
+const band = (foot: number, top: number, r: number): Caster =>
+  castTurned(
+    sized([
+      [foot, r],
+      [top, r],
+    ]),
+  );
+const CAST: Record<PieceId, () => Caster[]> = {
+  king: kingCast,
+  queen: queenCast,
+  rook: () => [castTurned(ROOK), band(31, 33.5, 9.2), band(36, 47, 11.4)],
+  bishop: () => [castTurned(BISHOP), band(39, 41.5, 8.6), castTurned(MITRE), band(58.5, 62.5, 2.2)],
+  knight: knightCast,
+  pawn: () => [castTurned(PAWN), band(27, 29, 8), castTurned(HEAD_BALL)],
+};
+
 /** One chess piece standing on the sheet: the dark side in ink, the light side in the signal, as
  *  the court cards show them. */
 export function pieceArt(piece: PieceId, side: 'dark' | 'light'): Mark[] {
-  const half = piece === 'pawn' ? 23 : 27;
-  return [shadow(47, BASE + 3, half), ...DRAW[piece](side === 'light')];
+  const reach = piece === 'pawn' ? FOOT_REACH * 0.86 : FOOT_REACH;
+  return [...castShadow(CAST[piece](), reach), ...DRAW[piece](side === 'light')];
 }

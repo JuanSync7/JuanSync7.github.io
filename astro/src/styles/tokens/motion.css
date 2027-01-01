@@ -7,6 +7,18 @@
   --nt-dur-morph: 460ms;
   /* A row's hairline turning signal on hover. */
   --nt-dur-hover: 250ms;
+  /* Something arriving in its place: a section rising in, a sheet opening, a card dealt. */
+  --nt-dur-enter: 500ms;
+  /* One pass of the dashes along a live wire (the system map, a learn diagram). */
+  --nt-dur-flow: 1s;
+  /* How long the featured book rests on a page before it turns (FeaturedBook.tsx waits the same). */
+  --nt-dur-dwell: 8s;
+  /* One beat of a drawn-in sequence (the monogram): each part's time and delay is a whole number
+     of beats, so the sequence keeps its proportions and is retimed here. */
+  --nt-dur-beat: 20ms;
+  /* A duration in name only: what every duration collapses to under prefers-reduced-motion, and
+     what a scroll-driven animation carries (its timeline sets the pace, but it must not be zero). */
+  --nt-dur-instant: 1ms;
   /* One mark's turn in the accent when a row of marks takes it in sequence (the lab's slide icons). */
   --nt-dur-cycle-step: 1.4s;
   /* A slow drift across a large drawing shown in a small window (the lab's blueprint sheet). */

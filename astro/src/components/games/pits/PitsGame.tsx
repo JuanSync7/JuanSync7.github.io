@@ -4,15 +4,19 @@ import Entry from './Entry';
 import Lobby from './Lobby';
 import PitsTable from './PitsTable';
 import { usePitsRoom } from './usePitsRoom';
+import { useSoundtrack } from './useSoundtrack';
 import './pits.css';
 import './pits-table.css';
 import './pits-fx.css';
+import './pits-teams.css';
+import './pits-powers.css';
 
 /** Meltdown, start to finish: the door, the waiting room, then the table. */
 export default function PitsGame() {
   const room = usePitsRoom();
   const { session, state } = room;
   const view = state.view;
+  const [sound, setSound] = useSoundtrack(view?.table ?? null);
 
   if (!session || !view) {
     if (session && state.status !== 'closed')
@@ -26,6 +30,11 @@ export default function PitsGame() {
 
   return (
     <div className="pits-room">
+      <div className="pits-sound">
+        <GameButton variant="outline" onClick={() => setSound(!sound)} pressed={sound}>
+          {sound ? 'Sound: on' : 'Sound: off'}
+        </GameButton>
+      </div>
       {state.status === 'reconnecting' && (
         <p className="pits-status pits-banner" role="status">
           Connection lost. Trying to get back to the table…

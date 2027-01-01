@@ -1,4 +1,4 @@
-/* Documentation uses the production night tokens; legacy previews are scoped separately. */
+/* Documentation uses the production night tokens. */
 .ds-page {
   --ds-rail: var(--nt-thumb-min);
 }
@@ -131,8 +131,7 @@
 }
 .ds-page-grid,
 .ds-fonts,
-.ds-reading-pair,
-.ds-legacy-grid {
+.ds-reading-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--hf-space-4);
@@ -169,7 +168,7 @@
   font: var(--nt-fs-caption)/var(--nt-lh-body) var(--nt-mono);
 }
 .ds-callout {
-  border-left: 2px solid var(--nt-signal-line-2);
+  border-left: var(--nt-quote-rule-w) solid var(--nt-signal-line-2);
   padding: var(--hf-space-2) var(--hf-space-6);
   display: grid;
   gap: var(--hf-space-3);
@@ -541,32 +540,6 @@
 .ds-post-grid {
   min-width: 0;
 }
-.ds-legacy-grid {
-  margin-bottom: var(--hf-space-6);
-}
-.ds-legacy-stage {
-  min-height: var(--nt-thumb-min);
-  padding: var(--hf-space-4);
-  font-family: var(--hf-mono);
-  background: var(--hf-bg);
-  color: var(--hf-ink);
-}
-.ds-preview-StarfieldStage,
-.ds-preview-PurpleSkyTransition,
-.ds-preview-LofiFooterFade,
-.ds-preview-NebulaStars {
-  height: var(--nt-thumb-min);
-}
-.ds-legacy-stage .hf-purple-sky {
-  height: 100%;
-}
-.ds-legacy-stage .hf-scene-trans {
-  height: 100%;
-}
-.ds-legacy-stage .hf-term-nebula {
-  position: absolute;
-  inset: 0;
-}
 .ds-card .ds-code summary {
   font-size: var(--nt-fs-caption);
 }
@@ -652,8 +625,7 @@
   }
   .ds-page-grid,
   .ds-fonts,
-  .ds-reading-pair,
-  .ds-legacy-grid {
+  .ds-reading-pair {
     grid-template-columns: minmax(0, 1fr);
   }
   .ds-stage,
@@ -681,13 +653,6 @@
   display: grid;
   gap: var(--hf-space-3);
   min-width: 0;
-}
-.ds-motion-preview {
-  height: 100%;
-}
-.ds-motion-preview .hf-starfield-stage {
-  width: 100%;
-  height: 100%;
 }
 
 @media (max-width: 640px) {

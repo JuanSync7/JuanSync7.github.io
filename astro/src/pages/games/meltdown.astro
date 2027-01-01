@@ -1,6 +1,7 @@
 ---
 import GameLayout from '../../layouts/GameLayout.astro';
 import PitsGame from '../../components/games/pits/PitsGame.tsx';
+import PowerLegend from '../../components/games/PowerLegend.astro';
 import RuleStep from '../../components/games/RuleStep.astro';
 import { TUTORIAL } from '../../figures/kit/cards/tutorial';
 import { RULES, STEPS, STRATEGY } from '../../data/games';
@@ -17,6 +18,7 @@ import { RULES, STEPS, STRATEGY } from '../../data/games';
     <ol class="game-steps">
       {STEPS.map((step, i) => <RuleStep n={i + 1} title={step.title} text={step.text} drawing={TUTORIAL[step.art]} />)}
     </ol>
+    <PowerLegend />
     <section class="game-strategy" aria-labelledby="game-strategy-head">
       <h3 id="game-strategy-head">Playing it well</h3>
       <ul>

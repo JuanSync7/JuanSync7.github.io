@@ -14,11 +14,27 @@ const url = (args.find((a) => a.startsWith('--url=')) ?? '--url=http://127.0.0.1
 const id = args.find((a) => !a.startsWith('--'));
 const browser = await chromium.launch();
 
-// Every blueprint's id, read from its spec file; one page each keeps a run from timing out.
-const allIds = () =>
-  readdirSync('src/blueprints')
-    .map((f) => /\bid: '([\w-]+)',\s*kind:/.exec(readFileSync(`src/blueprints/${f}`, 'utf8'))?.[1])
-    .filter(Boolean);
+// Every blueprint's id, read from its spec file; one page each keeps a run from timing out. A file that declares
+// a blueprint this cannot read, or no blueprint at all, ends the run: one that is skipped would count as measured.
+const SPECS = 'src/blueprints';
+function allIds() {
+  const ids = [];
+  for (const f of readdirSync(SPECS).filter((n) => n.endsWith('.ts'))) {
+    const text = readFileSync(`${SPECS}/${f}`, 'utf8');
+    const declared = [...text.matchAll(/\bkind:\s*['"`](?:component|template)['"`]\s*[,}]/g)].length;
+    const found = [...text.matchAll(/\bid:\s*(['"`])([\w-]+)\1\s*[,}]/g)].map((m) => m[2]);
+    const typed = /:\s*Blueprint\s*=\s*\{/.test(text);
+    if (found.length !== declared || (typed && !declared))
+      stop(`${SPECS}/${f}: ${declared} blueprint(s) and ${found.length} id(s) read; give each its own \`id\` and \`kind\` as text`);
+    ids.push(...found);
+  }
+  if (!ids.length) stop(`no blueprint found in ${SPECS}; run it from the site's folder`);
+  return ids;
+}
+function stop(why) {
+  console.error(`blueprint: ${why}`);
+  process.exit(1);
+}
 
 async function results(query) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -27,6 +43,7 @@ async function results(query) {
   await page.waitForSelector('#bp-results[data-done]', { timeout: 180000 });
   const r = JSON.parse(await page.textContent('#bp-results'));
   await page.close();
+  if (!r.length) stop(`nothing was measured for ?${query}; is the blueprint in ${SPECS}/index.ts?`);
   return r;
 }
 
@@ -41,8 +58,13 @@ if (args.includes('--selftest')) {
     'tables under the drawing while the foot has room',
   ];
   let missed = 0;
+  const target = (name) => (name.includes('template') || name.includes('column') ? 'blog-post' : 'paper-action');
+  // Unbroken, each target must match its spec: a problem it already has would pass for the planted one.
+  for (const only of new Set(names.map(target)))
+    for (const x of await results(`only=${only}`))
+      if (x.problems.length) stop(`selftest: ${only} (${x.view}) fails before anything is broken: ${x.problems[0]}`);
   for (const name of names) {
-    const only = name.includes('template') || name.includes('column') ? 'blog-post' : 'paper-action';
+    const only = target(name);
     const sheets = name.startsWith('tables') ? '&sheets' : ''; // a sheet's fault shows only when sheets are drawn
     const r = await results(`only=${only}&break=${encodeURIComponent(name)}${sheets}`);
     const found = r.some((x) => x.problems.length > 0);
