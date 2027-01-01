@@ -83,6 +83,7 @@ export type Action =
   | { a: "answer"; text: string }
   | { a: "claim"; receipt: number }
   | { a: "sign" }
+  /** Choose one of a field's choices. A card with one list to choose from (a diary, a row of plants) is field 0. */
   | { a: "pick"; field: number; choice: number }
   | { a: "approve" }
   /** Put one item in one slot: a folder in a drawer, a cable in a port. */

@@ -66,11 +66,11 @@
   },
   "pattern_weight": {
     "knower_doer": 3,
-    "eyes_hands": 2,
-    "same_answer": 2,
+    "eyes_hands": 3,
+    "same_answer": 3,
     "carry": 3,
-    "chain": 2,
-    "halves": 2,
+    "chain": 3,
+    "halves": 3,
     "message": 3,
     "chore": 2,
     "selfish": 1
@@ -211,7 +211,34 @@
       "load_paper",
       "close_tray",
       "print"
-    ]
+    ],
+    "grid_moves": [
+      "U",
+      "L",
+      "R",
+      "D"
+    ],
+    "stock_room": {
+      "side": [
+        3,
+        4,
+        4
+      ],
+      "crates": [
+        1,
+        3,
+        5
+      ],
+      "tries": 20
+    }
+  },
+  "parcel": {
+    "code_digits": 3,
+    "step_seconds": 15
+  },
+  "plants": { "most_days": 9 },
+  "meeting": {
+    "extra_free_share": 0.5
   },
   "tray_guest_extra": 1,
   "first_day_seconds": 75,

@@ -224,5 +224,45 @@
     "Network cable",
     "Audio cable",
     "DisplayPort cable"
+  ],
+  "parcels": [
+    "desk fan",
+    "box of toner",
+    "new keyboard",
+    "coffee beans",
+    "name badges",
+    "box of pens",
+    "wall clock",
+    "first aid kit",
+    "spare monitor",
+    "fruit basket",
+    "box of envelopes",
+    "coat stand"
+  ],
+  "plants": [
+    "Fern",
+    "Cactus",
+    "Rubber plant",
+    "Spider plant",
+    "Peace lily",
+    "Desk palm"
+  ],
+  "devices": [
+    "Monitor",
+    "Keyboard",
+    "Mouse",
+    "Desk phone",
+    "Webcam",
+    "Desk lamp"
+  ],
+  "meeting_times": [
+    "9:00",
+    "10:00",
+    "11:00",
+    "12:00",
+    "13:00",
+    "14:00",
+    "15:00",
+    "16:00"
   ]
 }

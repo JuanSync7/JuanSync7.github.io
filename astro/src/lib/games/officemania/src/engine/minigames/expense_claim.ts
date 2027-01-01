@@ -1,7 +1,6 @@
-import { CONFIG } from "../config.ts";
 import { int, shuffled } from "../rng.ts";
 import { fullName } from "../staff.ts";
-import { same, type MiniGame } from "./kit.ts";
+import { chainPeople, same, type MiniGame } from "./kit.ts";
 
 export interface ExpenseClaim {
   kind: "expense_claim";
@@ -22,10 +21,7 @@ export const expenseClaim: MiniGame<ExpenseClaim> = {
   pattern: "chain",
   presence: "anywhere",
   surface: "tasks",
-  people(tier, staff) {
-    const most = Math.min(CONFIG.chain.max_people, Math.max(CONFIG.chain.min_people, Math.floor(staff / 2)));
-    return Math.min(most, tier + 1);
-  },
+  people: chainPeople,
   seconds: (_tier, people) => STEP_SECONDS * people,
   create({ people, rng }) {
     const amount = 20 + int(rng, 180);

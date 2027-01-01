@@ -1,3 +1,4 @@
+import { CONFIG } from "../config.ts";
 import { pick, type Rng } from "../rng.ts";
 import type { Fact } from "../facts.ts";
 import type { Intent, Pattern, Person, Presence, Surface, TaskEvent, Tier } from "../types.ts";
@@ -82,4 +83,10 @@ export function freeName(list: string[], taken: string[], rng: Rng): string {
   let n = 2;
   while (taken.includes(`${base} ${n}`)) n += 1;
   return `${base} ${n}`;
+}
+
+/** How many people a chain takes: one more than its tier, at most half the staff, inside the chain's own limits. */
+export function chainPeople(tier: Tier, staff: number): number {
+  const most = Math.min(CONFIG.chain.max_people, Math.max(CONFIG.chain.min_people, Math.floor(staff / 2)));
+  return Math.min(most, tier + 1);
 }

@@ -4,15 +4,20 @@ import { coffeeOrder, filing, orgChart, wires, type CoffeeOrder, type Filing, ty
 import { introduce, type Introduce } from "./introduce.ts";
 import { printer, type Printer } from "./printer.ts";
 import { biscuitJar, type BiscuitJar } from "./biscuit_jar.ts";
+import { cables, type Cables } from "./cables.ts";
 import { coffeeRun, type CoffeeRun } from "./coffee_run.ts";
 import { doorCode, type DoorCode } from "./door_code.ts";
 import { expenseClaim, type ExpenseClaim } from "./expense_claim.ts";
+import { forklift, type Forklift } from "./forklift.ts";
 import type { CreateCtx, MiniGame, OnCtx, RoleView, Step, SystemMail } from "./kit.ts";
+import { meetingTime, type MeetingTime } from "./meeting_time.ts";
+import { parcel, type Parcel } from "./parcel.ts";
 import { polishProfile, type PolishProfile } from "./polish_profile.ts";
 import { sameAnswer, type SameAnswer } from "./same_answer.ts";
 import { sendFile, type SendFile } from "./send_file.ts";
 import { startGroup, type StartGroup } from "./start_group.ts";
 import { timesheet, type Timesheet } from "./timesheet.ts";
+import { waterPlants, type WaterPlants } from "./water_plants.ts";
 
 export type TaskData =
   | Timesheet
@@ -30,7 +35,12 @@ export type TaskData =
   | CoffeeRun
   | OrgChart
   | Printer
-  | Introduce;
+  | Introduce
+  | Parcel
+  | MeetingTime
+  | Forklift
+  | WaterPlants
+  | Cables;
 export type Kind = TaskData["kind"];
 
 /** Every mini-game, by kind. Adding one means a file, a line here and a case in `bound`. */
@@ -51,6 +61,11 @@ export const GAMES: { [K in Kind]: MiniGame<Extract<TaskData, { kind: K }>> } = 
   org_chart: orgChart,
   printer,
   introduce,
+  parcel,
+  meeting_time: meetingTime,
+  forklift,
+  water_plants: waterPlants,
+  cables,
 };
 export const KINDS = Object.keys(GAMES) as Kind[];
 
@@ -108,6 +123,16 @@ export function bound(data: TaskData): Bound {
       return bind(printer, data);
     case "introduce":
       return bind(introduce, data);
+    case "parcel":
+      return bind(parcel, data);
+    case "meeting_time":
+      return bind(meetingTime, data);
+    case "forklift":
+      return bind(forklift, data);
+    case "water_plants":
+      return bind(waterPlants, data);
+    case "cables":
+      return bind(cables, data);
   }
 }
 

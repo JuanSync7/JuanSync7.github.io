@@ -38,7 +38,7 @@ export const doorCode: MiniGame<DoorCode> = {
     const [knower, doer] = people;
     if (role === 0) {
       return {
-        teach: `${doer ? fullName(doer) : "A colleague"} needs the ${data.room} code. It is in your mail.`,
+        teach: `${doer ? fullName(doer) : "A colleague"} needs the ${data.room} code. Tell them: it is below, and in your mail.`,
         room: data.room,
         code: data.code,
         say: `the ${data.room} code is ${data.code}.`,

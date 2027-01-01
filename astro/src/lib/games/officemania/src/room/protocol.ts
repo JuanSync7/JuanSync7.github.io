@@ -61,7 +61,8 @@ function parseAction(raw: unknown): Action | null {
     case "pour":
       return { a: "pour" };
     case "drive":
-      return text(raw.move, 1) && CONFIG.window.route_moves.includes(raw.move) ? { a: "drive", move: raw.move } : null;
+      // A turn of the coffee run or a move of the forklift. Each mini-game takes only its own.
+      return text(raw.move, 1) && (CONFIG.window.route_moves.includes(raw.move) || CONFIG.window.grid_moves.includes(raw.move)) ? { a: "drive", move: raw.move } : null;
     case "press":
       return text(raw.key, 20) && CONFIG.window.press_keys.includes(raw.key) ? { a: "press", key: raw.key } : null;
     case "sign":

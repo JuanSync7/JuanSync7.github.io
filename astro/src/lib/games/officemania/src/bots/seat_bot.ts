@@ -16,15 +16,17 @@ export interface BotMemory {
   answers: Record<number, string>;
   /** The last door code it tried for each task, so a wrong code is not tried twice. */
   tried: Record<number, string>;
-  /** The lane it last called for each biscuit jar, so a lane is called once. */
+  /** What it last called out for a task whose call changes as the task goes (a jar's lane, a parcel's step, a forklift's way), so each is called once. */
   called: Record<number, number>;
+  /** For a forklift steered by a line a person typed: the line, and how many of its moves the bot has driven. A room stored before 0.33.0 holds none. */
+  driven?: Record<number, { post: number; moves: number }>;
   /** The task it is working on. It gives a task its time before its first move, and one task at a time. */
   /** Tasks the bot has already taken its time over. The time is paid once a task, not each time it comes back to one. */
   studied: number[];
 }
 
 export function newBotMemory(): BotMemory {
-  return { busy_until: 0, said: [], declined: [], answers: {}, tried: {}, called: {}, studied: [] };
+  return { busy_until: 0, said: [], declined: [], answers: {}, tried: {}, called: {}, studied: [], driven: {} };
 }
 
 type Item = SeatView["tray"][number];
@@ -82,6 +84,34 @@ function numberFor(lines: Line[], name: string): number | null {
   return null;
 }
 
+/** The kinds whose call changes as the task goes. `calling` says what each calls now, and nothing of theirs is said when the task is dealt. */
+const CALLED_AS_IT_GOES = ["biscuit_jar", "parcel", "forklift"];
+
+/**
+ * What a seat must call out again each time it changes, as a number that changes when the call does. Null when
+ * the card has nothing of the kind: the jar's lane under the tin, the step at which this seat holds a parcel,
+ * and the move count at which the forklift would reach the bay on the way last called (a driver who leaves
+ * that way changes it).
+ */
+function calling(item: Item): number | null {
+  const v = item.view;
+  if (item.kind === "biscuit_jar") return item.role === 0 ? num(v.tin) : null;
+  if (item.kind === "parcel") return v.holding === true ? num(v.step) : null;
+  if (item.kind === "forklift") return v.fact?.f === "way" ? v.fact.moved + v.fact.moves.length : null;
+  return null;
+}
+
+/** The way a spotter last called for a forklift, and how many of its moves are already driven. */
+function wayCalled(item: Item, view: SeatView, mem: BotMemory): { moves: string[]; done: number; post: number | null } | null {
+  const called = newest(saidBy(view, item.with[0] ?? "", item.opened_at), (l) => ((text) => (text !== null ? typed.wayIn(text).length > 0 : l.fact?.f === "way"))(byHand(l)));
+  if (called === null) return null;
+  const text = byHand(called);
+  // A line with a fact says how far the forklift had come when it was said. A typed line does not, so the bot keeps count.
+  if (text === null) return called.fact?.f === "way" ? { moves: called.fact.moves, done: (num(item.view.moved) ?? 0) - called.fact.moved, post: null } : null;
+  const kept = mem.driven?.[item.id];
+  return { moves: typed.wayIn(text), done: kept?.post === called.id ? kept.moves : 0, post: called.id };
+}
+
 /** What the bot says aloud when a task is dealt: in a room it would say it, here it posts it to everyone. */
 function opening(item: Item, mem: BotMemory, rng: Rng): { text: string; fact?: Fact; answer?: string } | null {
   const partner = item.with[0];
@@ -98,9 +128,10 @@ function opening(item: Item, mem: BotMemory, rng: Rng): { text: string; fact?: F
     const answer = mem.answers[item.id] ?? pick(rng, CONFIG.bots.answers);
     return { text: `${partner}, about ${topic}: ${answer}`, fact: { f: "answer", to: partner, topic, text: answer }, answer };
   }
-  // The one with the plan or the view reads it out. The jar's lane is called as it moves, not here.
+  // The one with the plan or the view reads it out, and so does everyone with a number or a diary of their own.
+  // What changes as the task goes (`calling`) is called as it changes, not here.
   const say = str(v.say);
-  if (say && (item.role === 0 || item.kind === "introduce") && item.kind !== "biscuit_jar") return { text: `${partner}, ${say}`, fact: v.fact };
+  if (say && (item.role === 0 || item.kind === "introduce" || item.kind === "meeting_time") && !CALLED_AS_IT_GOES.includes(item.kind)) return { text: `${partner}, ${say}`, fact: v.fact };
   return null;
 }
 
@@ -231,6 +262,57 @@ function intentFor(item: Item, view: SeatView, mem: BotMemory): Intent | null {
       const move = route[num(v.at) ?? 0];
       return move === undefined ? null : act({ a: "drive", move });
     }
+    case "parcel": {
+      if (v.turn !== true) return null;
+      if (num(v.step) === 0) return act({ a: "sign" });
+      // Whoever holds the parcel says its code. They may hold other parcels: only a code for this one, of this length, counts.
+      const digits = num(v.digits) ?? 0;
+      const parcel = str(v.item) ?? "";
+      const heard = saidBy(view, str(v.with) ?? "", item.opened_at).flatMap((l) => {
+        const text = byHand(l);
+        if (text !== null) return typed.handoverIn(text, parcel, digits) ?? [];
+        return l.fact?.f === "handover" && l.fact.parcel === parcel && l.fact.code.length === digits ? [l.fact.code] : [];
+      });
+      const code = heard[heard.length - 1];
+      return code === undefined || mem.tried[item.id] === code ? null : act({ a: "keypad", code });
+    }
+    case "meeting_time": {
+      if (num(v.picked) !== null) return null;
+      const diary = list(v.diary).flatMap((d) => (typeof d === "object" && d !== null && "time" in d && "free" in d && typeof d.time === "string" ? [{ time: d.time, free: d.free === true }] : []));
+      const times = diary.map((d) => d.time);
+      // Each colleague's newest line about their diary. Until every one of them has said theirs, the bot waits.
+      const theirs = item.with.map((name) => {
+        const said = newest(saidBy(view, name, item.opened_at), (l) => ((text) => (text !== null ? typed.timesIn(text, times).length > 0 : l.fact?.f === "free"))(byHand(l)));
+        const text = said === null ? null : byHand(said);
+        return said === null ? null : text !== null ? typed.timesIn(text, times) : said.fact?.f === "free" ? said.fact.times : null;
+      });
+      const choice = diary.findIndex((d) => d.free && theirs.every((t) => t !== null && t.includes(d.time)));
+      return choice < 0 ? null : act({ a: "pick", field: 0, choice });
+    }
+    case "forklift": {
+      if (item.role === 0) return null;
+      const way = wayCalled(item, view, mem);
+      const move = way?.moves[way.done];
+      return move === undefined ? null : act({ a: "drive", move });
+    }
+    case "water_plants": {
+      // The driest plant still to do: the card gives each its days.
+      const days = list(v.plants).map((p) => (typeof p === "object" && p !== null && "days" in p && "watered" in p && p.watered === false ? (num(p.days) ?? 0) : -1));
+      const most = Math.max(-1, ...days);
+      return most < 0 ? null : act({ a: "pick", field: 0, choice: days.indexOf(most) });
+    }
+    case "cables": {
+      if (item.role === 0) return null;
+      // The colleague says the row each cable leaves their half at. This half says which port each row ends in.
+      const heard = saidBy(view, partner, item.opened_at);
+      const devices = list(v.devices).flatMap((d) => str(d) ?? []);
+      const ends = list(v.ends);
+      const got = list(v.got);
+      const port = (device: string) => ((row) => (row === null ? null : num(ends[row - 1])))(numberFor(heard, device));
+      const n = devices.findIndex((d, at) => got[at] === null && port(d) !== null && mem.tried[item.id] !== `${at}:${port(d)}`);
+      const slot = n < 0 ? null : port(devices[n] ?? "");
+      return slot === null ? null : act({ a: "place", item: n, slot });
+    }
     case "polish_profile": {
       if (view.clock < (num(v.ready_at) ?? 0)) return null;
       const field = list(v.fields).findIndex((f) => typeof f === "object" && f !== null && "picked" in f && f.picked === null);
@@ -252,6 +334,7 @@ export function botStep(view: SeatView, before: BotMemory, rng: Rng, slow = 1): 
     answers: { ...before.answers },
     tried: { ...before.tried },
     called: { ...before.called },
+    driven: { ...before.driven },
   };
   const intents: Intent[] = [];
   if (view.phase !== "quarter" && view.phase !== "first_day") return { intents, mem };
@@ -271,16 +354,16 @@ export function botStep(view: SeatView, before: BotMemory, rng: Rng, slow = 1): 
 
   const [lo, hi] = CONFIG.bots.call_wait_seconds as [number, number];
   for (const item of view.tray) {
-    if (item.kind !== "biscuit_jar") continue;
-    const tin = num(item.view.tin);
-    if (item.role === 0 && tin !== null && mem.called[item.id] !== tin && everyone) {
-      // The tin moved: call the new lane, then give the colleague time to move the jar before pouring.
-      mem.called[item.id] = tin;
-      intents.push(post(everyone.id, `${item.with[0] ?? ""}, ${str(item.view.say) ?? ""}`, item.view.fact));
-      mem.busy_until = view.clock + between(rng, lo, hi) * 1000;
+    const call = calling(item);
+    if (call !== null && mem.called[item.id] !== call && everyone) {
+      // What this seat calls out has changed (the tin moved, the parcel reached it, the forklift left the way): it is said again.
+      mem.called[item.id] = call;
+      intents.push(post(everyone.id, `${str(item.view.fact?.to) ?? item.with[0] ?? ""}, ${str(item.view.say) ?? ""}`, item.view.fact));
+      // After a lane, the colleague is given time to move the jar before the pour.
+      if (item.kind === "biscuit_jar") mem.busy_until = view.clock + between(rng, lo, hi) * 1000;
     }
     // The one holding the jar moves it as soon as a lane is called.
-    const move = item.role === 1 ? intentFor(item, view, mem) : null;
+    const move = item.kind === "biscuit_jar" && item.role === 1 ? intentFor(item, view, mem) : null;
     if (move) intents.push(move);
   }
 
@@ -308,6 +391,10 @@ export function botStep(view: SeatView, before: BotMemory, rng: Rng, slow = 1): 
     if (intent.t === "act" && intent.action.a === "keypad") mem.tried[item.id] = intent.action.code;
     if (intent.t === "act" && intent.action.a === "serve") mem.tried[item.id] = intent.action.counts.join();
     if (intent.t === "act" && intent.action.a === "place") mem.tried[item.id] = `${intent.action.item}:${intent.action.slot}`;
+    if (intent.t === "act" && intent.action.a === "drive" && item.kind === "forklift") {
+      const way = wayCalled(item, view, mem);
+      if (way && way.post !== null) mem.driven = { ...mem.driven, [item.id]: { post: way.post, moves: way.done + 1 } };
+    }
     intents.push(intent);
     const [a, b] = CONFIG.bots.step_seconds as [number, number];
     mem.busy_until = view.clock + between(rng, a, b) * 1000;
