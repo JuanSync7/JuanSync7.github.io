@@ -170,6 +170,13 @@ not one written round; a change to `copies.lock.json` is read in review, and onl
 the vault, compares a copy with its original. A new sync uses `mustReveal` and `record`
 (`scripts/playbooks/copies.mjs`) or `syncPlaybook`.
 
+`npm run sync:check -- --vault <vault> --kit <frontend-kit> [--officemania <officemania>]`
+(`scripts/sync/all.mjs`) runs every sync in compare mode in one go and writes nothing: each copy is the same,
+differs (with that sync's own last line) or was not compared because its source was not given. Run it at the
+start of work that uses a copy and before a pull request that syncs one. A new `<name>:sync` script is added to
+`SYNCS` there; `sync:selftest` (in `npm run check`) fails one that is not. CI never reads the vault, so this
+is run by a session that has the checkouts.
+
 The skills and agents this site made for itself (`site-taste`, `tabletop-room`, `hardware-atlas`,
 `slide-icons`, `lego`, and the `deepdive-agent`, `voxel-agent` and `web-design-agent` skills with their
 `.claude/agents/<name>.md`) are copies too: `npm run skills:sync -- <vault> [--check] [name]`
