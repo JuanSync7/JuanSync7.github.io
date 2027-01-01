@@ -27,6 +27,21 @@ jobs:
             cp scripts/slides/checks/guard.py "$SLIDE_GUARD_PATH"
           fi
           python3 "$SLIDE_GUARD_PATH" --base "$SLIDE_BASE" --mode maintainer
+  pr-shape:
+    # Reports the pull request's size and description against the pull-request deck. It never fails.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Size and description (report only)
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/pr/shape.mjs --base=${{ github.event.pull_request.base.sha }}
   checks:
     # Pinned: ubuntu-latest moved to Ubuntu 26 on 19 Oct 2026, and Playwright 1.56's
     # --with-deps only knows Ubuntu up to 24.04, so the Chromium install fails there.
