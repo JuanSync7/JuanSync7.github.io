@@ -159,6 +159,8 @@
   --pp-om-field-min: 144px;
   --pp-om-place-min: 96px;
   --pp-om-junction-w: 224px;
+  /* A square of the stock room at its widest, and a third of the driver's pad. */
+  --pp-om-square: 72px;
   /* The CEO meter's track on a phone and on the office screen, and the tick box. */
   --pp-om-meter-h: var(--hf-space-2);
   --pp-om-meter-big: var(--hf-space-6);

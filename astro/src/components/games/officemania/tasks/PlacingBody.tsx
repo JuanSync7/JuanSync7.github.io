@@ -1,7 +1,7 @@
 import { list, num, nums, strs, type Fields } from '../../../../lib/games/officemania/web/src/read';
 import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
-import { HOOK as H } from '../../../../lib/games/officemania/web/src/hooks';
 import Numbers from './Numbers';
+import PlaceRows from './PlaceRows';
 import Places from './Places';
 import type { TaskProps } from './task-props';
 
@@ -40,22 +40,7 @@ export default function PlacingBody({ item, act }: TaskProps) {
     <>
       {tries}
       <Places kind={item.kind} slots={slots} items={items} where={got.map((g) => num(g))} />
-      {items.map((it, i) => (
-        <div className="om-row" key={it} data-om={H.row} data-item={it}>
-          <span data-om={H.row_label}>{it}</span>
-          {got[i] !== null ? (
-            <span>{W.inPlace(num(got[i]))}</span>
-          ) : (
-            <span className="om-picks">
-              {Array.from({ length: slots }, (_x, s) => (
-                <button type="button" className="om-key" key={s} data-om={H.place} data-slot={s + 1} aria-label={W.itemTo(it, s + 1)} onClick={() => act({ a: 'place', item: i, slot: s + 1 })}>
-                  {s + 1}
-                </button>
-              ))}
-            </span>
-          )}
-        </div>
-      ))}
+      <PlaceRows items={items} slots={slots} got={got} act={act} />
     </>
   );
 }

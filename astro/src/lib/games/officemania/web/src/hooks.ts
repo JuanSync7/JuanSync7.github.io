@@ -139,8 +139,26 @@ export const HOOK = {
   lane: "lane",
   // Carries `data-at`, counted from 0.
   junction: "junction",
-  // Carries `data-move`.
+  // Carries `data-move`: a turn of the coffee run, or a move of the forklift.
   drive: "drive",
+  // A parcel's chain. It carries `data-parcel` (what is in it) and `data-holder` (who has it now).
+  parcel: "parcel",
+  book_out: "book-out",
+  // A diary. It carries `data-free`, a JSON list of its own free times, and `data-people`, a JSON list of the
+  // colleagues who have the other diaries. A time that can be picked carries `data-time`, and `data-on` once it is this person's pick.
+  diary: "diary",
+  slot: "slot",
+  // The stock room, on the spotter's card. It carries `data-side`, `data-at`, `data-bay` and `data-crates` (a
+  // JSON list): squares counted from 0 along each row from the top left.
+  floor: "floor",
+  // The forklift's count, on both cards. It carries `data-moved` and `data-bumps`.
+  moved: "moved",
+  // Carries `data-days`: how long the plant has been dry.
+  water: "water",
+  // A half of the cables. The first carries `data-rows` (a JSON list: the row each device's cable leaves at, in
+  // the order of the devices). The second carries `data-ends` (a JSON list: the port each row ends in). Both from 1.
+  cable_rows: "cable-rows",
+  cable_ends: "cable-ends",
 } as const;
 
 export type Hook = (typeof HOOK)[keyof typeof HOOK];

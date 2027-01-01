@@ -7,7 +7,7 @@ import type { Mode } from './modes';
 import Office from './Office';
 import Seat from './Seat';
 import { useDrawn } from './useDrawn';
-import { REGION, SIDE } from './words';
+import { FIRST, REGION, SIDE } from './words';
 
 interface Props {
   code: string;
@@ -45,6 +45,12 @@ export default function PracticeOffice({ code, mode, onNew, onLeave }: Props) {
       data-setup={setup || undefined}
       data-table={many || undefined}
     >
+      {/* A newcomer is the host here and nothing else says so: the one press that starts the game is named first. */}
+      {setup && (
+        <p className="om-first">
+          <strong>{FIRST.lead}</strong> {many ? FIRST.phones : FIRST.phone}
+        </p>
+      )}
       <div className="om-tabs om-sides" role="group" aria-label={SIDE.group}>
         <button type="button" data-om={OWN.side_office} aria-pressed={side === 0} onClick={() => setSide(0)}>
           {SIDE.office}

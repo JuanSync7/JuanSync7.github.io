@@ -56,3 +56,20 @@ export const aboutRoute = (text: string): boolean => about(text, "route");
 export function routeAfter(text: string): string[] {
   return routeIn(text.replace(/^.*route/i, ""));
 }
+
+/** The hand-over code for one parcel in a line that names what is in it. Null for a line about anything else. */
+export function handoverIn(text: string, parcel: string, digits: number): string | null {
+  return about(text, parcel) ? codeIn(text, digits) : null;
+}
+
+/** The times of a diary that a line names, as the diary writes them: "10:00", or the hour alone ("10"). */
+export function timesIn(text: string, times: string[]): string[] {
+  return times.filter((t) => new RegExp(`(?<![\\d:])${t.split(":")[0]}(:00)?(?![\\d:])`).test(text));
+}
+
+const WAYS: Record<string, string> = { u: "U", up: "U", forward: "U", d: "D", down: "D", back: "D", l: "L", left: "L", r: "R", right: "R" };
+
+/** The forklift's moves called in a line, as letters or as words. */
+export function wayIn(text: string): string[] {
+  return text.toLowerCase().split(/[^a-z]+/).flatMap((w) => WAYS[w] ?? []);
+}

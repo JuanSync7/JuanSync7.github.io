@@ -8,6 +8,8 @@ export interface TaskProps {
   act: (action: Action) => void;
   /** Posts a line in the group everyone is in, with what it says as data beside it. */
   say: (text: string, fact: Fact | undefined) => void;
+  /** Whether this card's line was already said from this phone. */
+  said?: boolean;
   /** Opens mail or chat. A group's id opens chat on that group; a draft opens a new mail or a new group with what the card names filled in. */
   go: (tab: 'mail' | 'chat', group?: number | null, draft?: Draft) => void;
 }
@@ -27,3 +29,6 @@ const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'obj
 
 /** One named field of a thing a task's view lists, or null. */
 export const field = (x: unknown, key: string): unknown => (isRecord(x) && key in x ? x[key] : null);
+
+/** A thing a task's view lists, as its fields: empty when it is no such thing. */
+export const fields = (x: unknown): Record<string, unknown> => (isRecord(x) ? x : {});

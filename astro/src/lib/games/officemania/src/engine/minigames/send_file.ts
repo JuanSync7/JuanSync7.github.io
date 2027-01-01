@@ -48,7 +48,7 @@ export const sendFile: MiniGame<SendFile> = {
       };
     }
     return {
-      teach: `${sender ? fullName(sender) : "A colleague"} is mailing you the ${data.file}. Open it.`,
+      teach: `${sender ? fullName(sender) : "A colleague"} is mailing you the ${data.file}. Open it in your mail when it arrives.`,
       file: data.file,
       arrived: data.mail,
     };

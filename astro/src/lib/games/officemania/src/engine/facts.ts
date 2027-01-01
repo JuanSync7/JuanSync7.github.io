@@ -21,10 +21,16 @@ export type Fact =
   /** "jar to lane 3." The lane is counted from 0, as the card's `tin` and `jar` are, so the sentence's 3 is 2 here. */
   | { f: "lane"; to: string; lane: number }
   /** "Route: L S R" */
-  | { f: "route"; to: string; route: string[] };
+  | { f: "route"; to: string; route: string[] }
+  /** "the hand-over code for the desk fan is 482." The code that takes one parcel from whoever holds it. */
+  | { f: "handover"; to: string; parcel: string; code: string }
+  /** "I am free at 10:00 and 14:00." The times of the speaker's own diary, as the card writes them. */
+  | { f: "free"; to: string; times: string[] }
+  /** "Forklift: up, up, right." The moves from where the forklift stood when it had made `moved` moves. */
+  | { f: "way"; to: string; moves: string[]; moved: number };
 
-/** The most entries a fact lists: the widest plan or route any mini-game makes fits well inside it. */
-const MOST_LISTED = 12;
+/** The most entries a fact lists: the widest plan, route, diary or way any mini-game makes fits inside it. */
+export const MOST_LISTED = 12;
 
 function isRecord(x: unknown): x is Record<string, unknown> {
   return typeof x === "object" && x !== null && !Array.isArray(x);
@@ -70,6 +76,12 @@ export function readFact(raw: unknown): Fact | null {
       return count(raw.lane) ? { f: "lane", to, lane: raw.lane } : null;
     case "route":
       return texts(raw.route) && raw.route.every((m) => CONFIG.window.route_moves.includes(m)) ? { f: "route", to, route: [...raw.route] } : null;
+    case "handover":
+      return text(raw.parcel) && text(raw.code) ? { f: "handover", to, parcel: raw.parcel, code: raw.code } : null;
+    case "free":
+      return texts(raw.times) ? { f: "free", to, times: [...raw.times] } : null;
+    case "way":
+      return texts(raw.moves) && raw.moves.every((m) => CONFIG.window.grid_moves.includes(m)) && count(raw.moved) ? { f: "way", to, moves: [...raw.moves], moved: raw.moved } : null;
     default:
       return null;
   }

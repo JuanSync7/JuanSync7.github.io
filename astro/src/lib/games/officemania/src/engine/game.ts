@@ -242,7 +242,7 @@ function finish(g: Game, task: Task, rng: Rng): void {
     return;
   }
   if (task.kind === "introduce") say(g, `${names(g, task)} have met.`, { kind: "met", seats: [...task.seats] });
-  else say(g, `${GAMES[task.kind].title}: ${names(g, task)}, +${task.value}.`, { kind: "delivered", task: task.kind, seats: [...task.seats], value: task.value });
+  else say(g, `Done: ${GAMES[task.kind].title}, by ${names(g, task)}, +${task.value}.`, { kind: "delivered", task: task.kind, seats: [...task.seats], value: task.value });
 }
 
 /** Tells every open task about something that happened, and finishes the ones it completes. */

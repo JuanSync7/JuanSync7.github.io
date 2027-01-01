@@ -22,6 +22,15 @@ export default function OfficeEnding({ view, onNew, onAgain }: Props) {
           <strong>{view.award}</strong>
         </p>
       )}
+      {/* What to do next stands with the result, in the first window; the tables under it are for reading. */}
+      <div className="om-actions">
+        <GameButton hook={H.again} onClick={onAgain}>
+          {W.BUTTON.again}
+        </GameButton>
+        <GameButton hook={H.open_new} variant="outline" onClick={onNew}>
+          {C.BUTTON.open_new}
+        </GameButton>
+      </div>
       {view.credit && (
         <ol className="om-credit">
           {view.credit.map((c) => (
@@ -47,14 +56,6 @@ export default function OfficeEnding({ view, onNew, onAgain }: Props) {
           <Counted key={w.title} name={w.title} n={w.n} />
         ))}
       </ul>
-      <div className="om-actions">
-        <GameButton hook={H.again} onClick={onAgain}>
-          {W.BUTTON.again}
-        </GameButton>
-        <GameButton hook={H.open_new} variant="outline" onClick={onNew}>
-          {C.BUTTON.open_new}
-        </GameButton>
-      </div>
     </section>
   );
 }

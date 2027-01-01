@@ -2,8 +2,13 @@ import { clock, list, num, nums, str, strs, type Fields } from '../../../../lib/
 import * as W from '../../../../lib/games/officemania/web/src/words/tasks';
 import { HOOK as H } from '../../../../lib/games/officemania/web/src/hooks';
 import GameButton from '../../GameButton';
+import CablesBody from './CablesBody';
+import DiaryBody from './DiaryBody';
+import ForkliftBody from './ForkliftBody';
 import Numbers from './Numbers';
+import ParcelBody from './ParcelBody';
 import PlacingBody from './PlacingBody';
+import PlantsBody from './PlantsBody';
 import PrinterBox from './PrinterBox';
 import Typed from './Typed';
 import WindowBody from './WindowBody';
@@ -138,6 +143,16 @@ export default function TaskBody(p: TaskProps) {
     case 'biscuit_jar':
     case 'coffee_run':
       return <WindowBody {...p} />;
+    case 'parcel':
+      return <ParcelBody {...p} />;
+    case 'meeting_time':
+      return <DiaryBody {...p} />;
+    case 'forklift':
+      return <ForkliftBody {...p} />;
+    case 'water_plants':
+      return <PlantsBody {...p} />;
+    case 'cables':
+      return <CablesBody {...p} />;
     default:
       return null;
   }

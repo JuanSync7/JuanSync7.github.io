@@ -1,4 +1,5 @@
 import type { SeatView } from '../../../lib/games/officemania/src/engine/views';
+import { BUTTON } from '../../../lib/games/officemania/web/src/words/office';
 import { HEARD } from '../../../lib/games/officemania/web/src/words/phone';
 
 /** The site's own words for Officemania's screens: only what the game's page does not say. Every
@@ -18,6 +19,13 @@ export const SIDE = { group: 'Which screen to show', office: 'Office screen', ph
 
 /** A practice office holds both screens of the game in one page: a short label over each says whose it is. */
 export const REGION = { office: 'Office screen: what everyone sees', phone: `${HEARD.phone}: what only you see`, phones: 'The phones: what only each colleague sees' } as const;
+
+/** The first thing to do in a practice office, said over both screens until the office is open. The press is named by the game's own word for it. */
+export const FIRST = {
+  lead: 'Start here.',
+  phone: `Press ${BUTTON.open}. ${HEARD.phone} then gets its first task.`,
+  phones: `Press ${BUTTON.open}. Every phone then gets its first task.`,
+} as const;
 
 /** The press that shows the office news from before the newest. */
 export const earlierNews = (n: number): string => `Earlier news (${n})`;

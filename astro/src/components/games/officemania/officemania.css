@@ -606,6 +606,12 @@
   color: var(--pp-ink-muted);
 }
 
+/* The first step of a practice office, over both of its screens. */
+.om-first {
+  grid-column: 1 / -1;
+  color: var(--pp-ink-strong);
+}
+
 /* The office screen stands beside the phone, so the phone does not say the CEO meter twice. */
 .om-practice .om-phone .om-meter {
   display: none;
@@ -629,13 +635,14 @@
 }
 
 @container om-game not (min-width: 900px) {
-  /* The band: of the office screen, only what the phone's owner looks up for. */
-  .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] :is(.om-past, .om-at-desks, .om-news > :not(.om-ticker), .om-ticker > :not(:first-child), .om-ending > :not(p)) {
+  /* The band: of the office screen, only the CEO meter, and a finished year's presses, which no phone has.
+     Fresh readers took the newest of the news for their own task (two rounds, with and without its heading), so
+     the news is on the office side only; the two labels go too, since the pressed side already says which it is. */
+  .om-practice[data-side='phone']:not([data-setup]) > .om-side > .om-region {
     display: none;
   }
 
-  /* A year that ended with nobody to name leaves the band nothing the phone does not say itself. */
-  .om-practice[data-side='phone'] > [data-is='office']:has(.om-ending:not(:has(> p))) {
+  .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] :is(.om-past, .om-at-desks, .om-news, .om-ending > :not(p, .om-actions)) {
     display: none;
   }
 
@@ -651,11 +658,6 @@
 
   .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] :is(.om-office, .om-year) {
     gap: var(--pp-om-stack);
-  }
-
-  .om-practice[data-side='phone']:not([data-setup]) > [data-is='office'] .om-news {
-    padding-top: 0;
-    border-top: 0;
   }
 }
 

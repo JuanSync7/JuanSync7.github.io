@@ -10,13 +10,14 @@ export function hand({ phone, tick }) {
   const tab = (name) => phone.locator(om(`tab-${name}`)).click();
   /** Lines of a colleague heard with their fact; lines said from a card found in chat with their fact, and without it. */
   const count = { heard: 0, withFact: 0, bare: 0 };
-  /** What a colleague last said of one kind (`code`, `staff_no`, `answer`, `plan`, `lane`, `route`): the fact
-   *  their line carries beside its words (`data-fact`), or null. They may have said other things since. */
-  async function heard(partner, kind) {
+  /** What a colleague last said of one kind (`code`, `staff_no`, `answer`, `plan`, `lane`, `route`, `handover`,
+   *  `free`, `way`): the fact their line carries beside its words (`data-fact`), or null. They may have said
+   *  other things since, and the same kind of thing for another card: `fits` says which facts are this card's. */
+  async function heard(partner, kind, fits = () => true) {
     await tab('chat');
     const facts = await phone.locator(om('post', attr('data-by', partner))).evaluateAll((els) => els.map((e) => (e.dataset.fact ? JSON.parse(e.dataset.fact) : null)));
     await tab('desk');
-    const fact = facts.filter((f) => f !== null && f.f === kind).pop() ?? null;
+    const fact = facts.filter((f) => f !== null && f.f === kind && fits(f)).pop() ?? null;
     if (fact) count.heard += 1;
     return fact;
   }
@@ -219,6 +220,68 @@ export function hand({ phone, tick }) {
         const route = (await heard(partner, 'route'))?.route ?? [];
         const move = route[Number((await card.locator(om('junction')).first().getAttribute('data-at')) ?? 0)];
         return Boolean(move && (await press('drive', attr('data-move', move))));
+      }
+      case 'parcel': {
+        // The first desk books it out; whoever has it says its code once; the next desk types the code heard
+        // from the desk the chain marks (`data-holder`), for this parcel and no other (`data-parcel`).
+        if (await press('book-out')) return true;
+        if (c.says) return sayOnce().then(() => true);
+        if (!(await has('typed'))) return false;
+        const chain = card.locator(om('parcel')).first();
+        const thing = await chain.getAttribute('data-parcel');
+        const code = (await heard((await chain.getAttribute('data-holder')) ?? '', 'handover', (f) => f.parcel === thing))?.code;
+        if (!code || said.has(c.id + code)) return false;
+        said.add(c.id + code);
+        return type(code);
+      }
+      case 'meeting_time': {
+        // Says its own free times, then picks the one time every colleague of the diary has said too.
+        await sayOnce();
+        const diary = card.locator(om('diary')).first();
+        const people = JSON.parse((await diary.getAttribute('data-people')) ?? '[]');
+        let free = JSON.parse((await diary.getAttribute('data-free')) ?? '[]');
+        for (const name of people) {
+          // A colleague can hold another diary too: a line counts when it is said to someone of this one.
+          const theirs = await heard(name, 'free', (f) => f.to === c.me || people.includes(f.to));
+          free = theirs ? free.filter((t) => theirs.times.includes(t)) : [];
+        }
+        if (free.length !== 1 || (await has('slot', '[data-on]')) || said.has(c.id + free[0])) return false;
+        // A time is tried once: picks that differ are cleared, and the same answer from the same lines would differ again.
+        said.add(c.id + free[0]);
+        return press('slot', attr('data-time', free[0]));
+      }
+      case 'forklift': {
+        if (c.says) {
+          // The spotter calls the way, and again when the driver has left it: the fact says how far the
+          // forklift had come and the moves still to go, so their sum changes only then.
+          const fact = JSON.parse((await card.locator(om('say')).first().getAttribute('data-fact')) ?? 'null');
+          return sayOnce(`${c.id}:${fact ? fact.moved + fact.moves.length : ''}`).then(() => true);
+        }
+        const way = await heard(partner, 'way');
+        if (!way) return false;
+        const moved = Number((await card.locator(om('moved')).first().getAttribute('data-moved')) ?? 0);
+        const move = way.moves[moved - way.moved];
+        return Boolean(move && (await press('drive', attr('data-move', move))));
+      }
+      case 'water_plants': {
+        // Each plant still dry says its days on its key: the driest is the one to press.
+        const days = await card.locator(om('water')).evaluateAll((els) => els.map((e) => Number(e.dataset.days)));
+        return days.length > 0 && press('water', attr('data-days', String(Math.max(...days))));
+      }
+      case 'cables': {
+        if (c.says) return sayOnce().then(() => true);
+        // The colleague says the row each device's cable leaves at; this half says the port each row ends in.
+        const rows = card.locator(om('row'));
+        const items = await rows.evaluateAll((els) => els.map((e) => e.dataset.item));
+        const plan = await heard(partner, 'plan', (f) => items.every((item) => f.items.includes(item)));
+        if (!plan) return false;
+        const ends = JSON.parse((await card.locator(om('cable-ends')).first().getAttribute('data-ends')) ?? '[]');
+        for (let i = 0; i < items.length; i++) {
+          const port = ends[(plan.plan[plan.items.indexOf(items[i])] ?? 0) - 1];
+          const b = rows.nth(i).locator(om('place', attr('data-slot', String(port))));
+          if (port !== undefined && (await b.count())) await b.click();
+        }
+        return true;
       }
       default:
         return false;

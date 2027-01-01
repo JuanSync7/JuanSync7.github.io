@@ -234,9 +234,9 @@ A game's page: its name, one line and the rulebook button, then the board.
 | 2 Head | title, intro | widest width | `--nt-measure` | src/styles/tokens/spacing.css:29 | 640px | section-head, presentation, lab, read in 37 files |
 | 4 Board | game, table, lobby | least height | `--pp-game-board-min` | src/styles/tokens/games.css:133 | 60vh | - |
 
-## Officemania company setup (`officemania-lobby`, JS-TP-0012 rev A)
+## Officemania company setup (`officemania-lobby`, JS-TP-0012 rev B)
 
-The office screen before the year opens: the desks, the settings and the press that opens the office.
+The office screen before the year opens: the desks, the press that opens the office, then the settings.
 
 | Part | Also called | Size | Token | Defined at | Resolves to | Also changes |
 |---|---|---|---|---|---|---|
@@ -254,7 +254,7 @@ The screen everyone sees: the company, the CEO meter, the news, the quarters and
 |---|---|---|---|---|---|---|
 | 1 Office screen | office, the big screen | gap | `--pp-om-screen-gap` | src/styles/tokens/games.css:141 | var(--hf-space-10) → 40px | officemania-lobby, read in 2 files |
 | 3 CEO meter | target, quarter clock | padding down | `--pp-om-section-pad` | src/styles/tokens/games.css:142 | var(--hf-space-6) → 24px | officemania-lobby, read in 2 files |
-| 4 Meter bar | bar, progress | height | `--pp-om-meter-big` | src/styles/tokens/games.css:164 | var(--hf-space-6) → 24px | - |
+| 4 Meter bar | bar, progress | height | `--pp-om-meter-big` | src/styles/tokens/games.css:166 | var(--hf-space-6) → 24px | - |
 | 5 Office news | news, ticker | padding down | `--pp-om-section-pad` | src/styles/tokens/games.css:142 | var(--hf-space-6) → 24px | officemania-lobby, read in 2 files |
 | 5 Office news | news, ticker | gap | `--pp-om-stack` | src/styles/tokens/games.css:143 | var(--hf-space-4) → 16px | officemania-lobby, officemania-task, read in 3 files |
 | 1 Office screen | office, the big screen | gap | `--pp-om-side-gap` | src/styles/tokens/games.css:155 | var(--hf-space-12) → 48px | read in 2 files |

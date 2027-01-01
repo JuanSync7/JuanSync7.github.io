@@ -15,7 +15,7 @@
 //   lane   a lane of the biscuit jar 43 px wide          wide   a card wider than its phone
 //   dim    a card's words too faint by night
 //   blind  the biscuit jar is passed over as if never dealt (a fault of the run, not of the page)
-// Usage: node scripts/games/officemania-cards.mjs [--url=http://127.0.0.1:4400] [--width=390] [--office=pairs|together|single|mess|chains] [--side=practice|table] [--add=<n>] [--seconds=<n>] [--draw=fresh|<number>] [--plant=lane|wide|dim|blind]
+// Usage: node scripts/games/officemania-cards.mjs [--url=http://127.0.0.1:4400] [--width=390] [--office=pairs|calls|together|single|mess|chains] [--side=practice|table] [--add=<n>] [--seconds=<n>] [--draw=fresh|<number>] [--plant=lane|wide|dim|blind]
 // With --office or --side only that part is opened, and only what it was opened for is held to be met.
 // --add opens each office once, on the run's draw plus n, and --seconds watches no longer than n: the two
 // are for finding a draw that deals an office what it wants (ui/card-offices.mjs says which were chosen).
