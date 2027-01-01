@@ -7,8 +7,9 @@ import math
 
 _R5 = math.sqrt(5.0)
 
-# Direction toward the viewer, in world units. A face is visible when its normal points toward it.
-VIEW = (0.5, 0.5, 0.707)
+# Direction toward the viewer, in world units: the one the projection below maps to a single point, (1, 1, 2/sqrt(5))
+# at unit length. A face is visible when its normal points toward it.
+VIEW = tuple(c / math.sqrt(2.0 + 4.0 / 5.0) for c in (1.0, 1.0, 2.0 / _R5))
 
 
 class Iso(object):

@@ -42,7 +42,7 @@ green: a kernel change is its own reviewed change, made here and synced to the s
    three-quarter, each shaped then shaded at the one picture angle, free hand, no wash (R-BAKE-15 to 17). A new
    scene is a function in `penpicture.SCENES` with its far and near boxes in `BANDS`.
 6. **Both themes, one drawing:** `wrap(LIGHT, ..., chalk=False)` and `wrap(DARK, ..., chalk=True)`, no glow
-   (R-BAKE-4). Tile at the unit width, with a part that crosses the edge drawn at both edges (R-BAKE-3).
+   (R-BAKE-4). Tile at the unit width (`wrap(..., tile=W)` when it is not 760), with a part that crosses the edge drawn at both edges (R-BAKE-3).
 7. **Anchors.** Name in constants where every live part will stand (rows, plaque, rest, spot, flames) and draw
    with those constants, so the manifest's anchors and the drawing are one source (R-FIG-33).
 7b. **Look at 1x and 2x** (R-BAKE-20), the sizes the page shows, before any zoomed sheet.

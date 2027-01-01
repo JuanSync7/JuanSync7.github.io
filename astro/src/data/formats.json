@@ -1,6 +1,6 @@
 {
  "schema": "formats-public/1",
- "summary": "100 families: 86 built, 2 planned, 12 outside. 44 vault page types.",
+ "summary": "102 families: 88 built, 2 planned, 12 outside. 44 vault page types.",
  "areas": [
   {
    "id": "pages",
@@ -734,31 +734,33 @@
      "name": "",
      "skeleton": [
       "# catalog-record/1",
-      "id:            id",
-      "schema:        text",
-      "kind:          agent | worker-profile | playbook | approach | rule-deck | rule-pack | …",
-      "name:          text",
-      "description:   text",
-      "owner:         text",
-      "files:         [path]",
-      "domain:        software-engineering | orchestration | agent-building | vault-ops | docs | rag | …",
-      "artifact:      test-suite | testbench | design-doc | spec-doc | rtl-check-report | filelist | …",
-      "operation:     author | generate | check | triage | close | review | …",
-      "output_shape:  verdict-exit-code | markdown-report | json-record | code-change | file-tree | generated-page",
-      "check_ids:     [text]",
-      "lang:          [text]",
-      "tool:          [text]",
-      "stage:         text",
-      "gate:          text",
-      "level:         text",
-      "boundary:      permission | data-silo | owner | audience",
-      "serves:        test-suite | testbench | design-doc | spec-doc | rtl-check-report | filelist | …",
-      "agent:         id",
-      "installs:      text",
-      "uses_template: [id]",
-      "rulings:       text",
-      "package:       text",
-      "evidence:      measured | inferred"
+      "id:             id",
+      "schema:         text",
+      "kind:           agent | worker-profile | playbook | approach | rule-deck | rule-pack | …",
+      "name:           text",
+      "description:    text",
+      "owner:          text",
+      "files:          [path]",
+      "domain?:        software-engineering | orchestration | agent-building | vault-ops | docs | rag | …",
+      "artifact?:      test-suite | testbench | design-doc | spec-doc | rtl-check-report | filelist | …",
+      "operation?:     author | generate | check | triage | close | review | …",
+      "output_shape?:  verdict-exit-code | markdown-report | json-record | code-change | file-tree | generated-page",
+      "check_ids?:     [text]",
+      "lang?:          [text]",
+      "tool?:          [text]",
+      "stage?:         text",
+      "gate?:          text",
+      "level?:         text",
+      "boundary?:      permission | data-silo | owner | audience",
+      "serves?:        test-suite | testbench | design-doc | spec-doc | rtl-check-report | filelist | …",
+      "agent?:         id",
+      "installs?:      [object]",
+      "uses_template?: [id]",
+      "rulings?:       [object]",
+      "package?:       {…}",
+      "evidence:       measured | inferred",
+      "written_by?:    seed",
+      "unjudged?:      similarity | near-copy"
      ],
      "fields": [
       {
@@ -831,7 +833,7 @@
       {
        "name": "domain",
        "type": "closed",
-       "required": "yes",
+       "required": "no",
        "values": [
         "software-engineering",
         "orchestration",
@@ -847,12 +849,12 @@
         "web-design",
         "security"
        ],
-       "notes": ""
+       "notes": "required on playbook, script, check, rule-deck"
       },
       {
        "name": "artifact",
        "type": "closed",
-       "required": "yes",
+       "required": "no",
        "values": [
         "test-suite",
         "testbench",
@@ -865,12 +867,12 @@
         "ui-design",
         "frontend"
        ],
-       "notes": ""
+       "notes": "required on playbook, script, check"
       },
       {
        "name": "operation",
        "type": "closed",
-       "required": "yes",
+       "required": "no",
        "values": [
         "author",
         "generate",
@@ -880,12 +882,12 @@
         "review",
         "migrate"
        ],
-       "notes": ""
+       "notes": "required on playbook, script, check"
       },
       {
        "name": "output_shape",
        "type": "closed",
-       "required": "yes",
+       "required": "no",
        "values": [
         "verdict-exit-code",
         "markdown-report",
@@ -894,66 +896,66 @@
         "file-tree",
         "generated-page"
        ],
-       "notes": ""
+       "notes": "required on playbook, script, check"
       },
       {
        "name": "check_ids",
        "type": "list",
-       "required": "yes",
+       "required": "no",
        "values": [],
-       "notes": "of text"
+       "notes": "of text — required on playbook"
       },
       {
        "name": "lang",
        "type": "list",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": "of text"
       },
       {
        "name": "tool",
        "type": "list",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": "of text"
       },
       {
        "name": "stage",
        "type": "text",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "gate",
        "type": "text",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "level",
        "type": "text",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "boundary",
        "type": "closed",
-       "required": "yes",
+       "required": "no",
        "values": [
         "permission",
         "data-silo",
         "owner",
         "audience"
        ],
-       "notes": ""
+       "notes": "required on agent"
       },
       {
        "name": "serves",
        "type": "closed",
-       "required": "yes",
+       "required": "no",
        "values": [
         "test-suite",
         "testbench",
@@ -966,40 +968,40 @@
         "ui-design",
         "frontend"
        ],
-       "notes": "a list of these"
+       "notes": "a list of these, required on rule-pack"
       },
       {
        "name": "agent",
        "type": "id",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "installs",
-       "type": "text",
-       "required": "yes",
+       "type": "list",
+       "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "of object"
       },
       {
        "name": "uses_template",
        "type": "list",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": "of id"
       },
       {
        "name": "rulings",
-       "type": "text",
-       "required": "yes",
+       "type": "list",
+       "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "of object"
       },
       {
        "name": "package",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
        "notes": ""
       },
@@ -1012,6 +1014,25 @@
         "inferred"
        ],
        "notes": ""
+      },
+      {
+       "name": "written_by",
+       "type": "closed",
+       "required": "no",
+       "values": [
+        "seed"
+       ],
+       "notes": ""
+      },
+      {
+       "name": "unjudged",
+       "type": "closed",
+       "required": "no",
+       "values": [
+        "similarity",
+        "near-copy"
+       ],
+       "notes": "a list of these"
       }
      ]
     }
@@ -1031,12 +1052,13 @@
      "name": "",
      "skeleton": [
       "# playbook/1",
-      "schema: playbook/1",
-      "id:     id",
-      "commit: hash",
-      "digest: hash",
-      "files:  {…}",
-      "rules:  {…}"
+      "schema:   playbook/1",
+      "id:       id",
+      "commit:   hash",
+      "version?: text",
+      "digest:   hash",
+      "files:    {…}",
+      "rules:    {…}"
      ],
      "fields": [
       {
@@ -1061,6 +1083,13 @@
        "required": "yes",
        "values": [],
        "notes": "the vault commit the render ran at"
+      },
+      {
+       "name": "version",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "the content version X.Y.Z, kept across renders"
       },
       {
        "name": "digest",
@@ -3973,7 +4002,7 @@
       "entry:         text",
       "evidence:      [source]",
       "id:            text",
-      "outcome:       None | success | failure | mixed | inconclusive",
+      "outcome:       null | success | failure | mixed | inconclusive",
       "previous:      text",
       "reason:        text",
       "review_on:     text",
@@ -4029,7 +4058,7 @@
        "type": "closed",
        "required": "yes",
        "values": [
-        "None",
+        "null",
         "success",
         "failure",
         "mixed",
@@ -5530,16 +5559,17 @@
      "name": "receipt",
      "skeleton": [
       "# briefing/1 · receipt",
-      "schema:    briefing/1",
-      "id:        text",
-      "date:      text",
-      "route:     project | writing | site | research",
-      "stage:     plan | build | review",
-      "project:   text",
-      "task:      text",
-      "routing:   {…}",
-      "entries:   [object]",
-      "assertion: assembled-only"
+      "schema:      briefing/1",
+      "id:          text",
+      "date:        text",
+      "route:       project | writing | site | research",
+      "stage:       plan | build | review",
+      "project:     text",
+      "task:        text",
+      "routing:     {…}",
+      "entries:     [object]",
+      "assertion:   assembled-only",
+      "superseded?: [object]"
      ],
      "fields": [
       {
@@ -5624,6 +5654,13 @@
         "assembled-only"
        ],
        "notes": ""
+      },
+      {
+       "name": "superseded",
+       "type": "list",
+       "required": "no",
+       "values": [],
+       "notes": "of object"
       }
      ]
     }
@@ -6308,7 +6345,8 @@
       "version: any",
       "date:    date",
       "tag:     text",
-      "digest:  hash"
+      "digest:  hash",
+      "copy?:   hash"
      ],
      "fields": [
       {
@@ -6370,6 +6408,13 @@
        "required": "yes",
        "values": [],
        "notes": "the exported tree SHA-256, 64 lowercase hex characters"
+      },
+      {
+       "name": "copy",
+       "type": "hash",
+       "required": "no",
+       "values": [],
+       "notes": "the SHA-256 of the item's published folder, paths in the release included, which check compares with what the next build would ship. Optional, so the ledger stays release-ledger/2: a row written before it is still valid and is not judged; making it required would take a new version"
       }
      ]
     }
@@ -7351,30 +7396,30 @@
    "copied_from": "",
    "records": [
     {
-     "name": "",
+     "name": "row",
      "skeleton": [
-      "# entity-row (no version yet)",
-      "id:             text",
-      "kind:           text",
-      "name:           text",
-      "aliases:        […]",
-      "path:           text",
-      "status?:        text",
-      "parent?:        text",
-      "links_in?:      number",
-      "links_out?:     number",
-      "written_by?:    text",
-      "evidence:       text",
-      "line?:          number",
-      "topics?:        […]",
-      "domain?:        […]",
-      "tags?:          […]",
-      "summary?:       text",
-      "body_hash?:     text",
-      "supersedes?:    […]",
-      "superseded_by?: text",
-      "session_write?: text",
-      "catalog_id?:    text"
+      "# entity-row (no version yet) · row",
+      "id:            text",
+      "kind:          text",
+      "name:          text",
+      "aliases:       […]",
+      "path:          text",
+      "status:        text",
+      "parent:        text",
+      "links_in:      number",
+      "links_out:     number",
+      "written_by:    text",
+      "evidence:      text",
+      "line:          number",
+      "topics:        […]",
+      "domain:        […]",
+      "tags:          […]",
+      "summary:       text",
+      "body_hash:     text",
+      "supersedes:    […]",
+      "superseded_by: text",
+      "session_write: text",
+      "catalog_id:    text"
      ],
      "fields": [
       {
@@ -7415,35 +7460,35 @@
       {
        "name": "status",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "parent",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "links_in",
        "type": "number",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "links_out",
        "type": "number",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "written_by",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
@@ -7457,72 +7502,88 @@
       {
        "name": "line",
        "type": "number",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "topics",
        "type": "list",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "domain",
        "type": "list",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "tags",
        "type": "list",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "summary",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "body_hash",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "supersedes",
        "type": "list",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "superseded_by",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "session_write",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
       },
       {
        "name": "catalog_id",
        "type": "text",
-       "required": "no",
+       "required": "yes",
        "values": [],
        "notes": "may be null (unknown)"
+      }
+     ]
+    },
+    {
+     "name": "closing line",
+     "skeleton": [
+      "# entity-row (no version yet) · closing line",
+      "registry_rows: number"
+     ],
+     "fields": [
+      {
+       "name": "registry_rows",
+       "type": "number",
+       "required": "yes",
+       "values": [],
+       "notes": ""
       }
      ]
     }
@@ -7978,15 +8039,16 @@
      "name": "",
      "skeleton": [
       "# ingest-plan-check/1",
-      "format:   ingest-plan-check/1",
-      "mode:     text",
-      "plan?:    path",
-      "pinned:   id",
-      "head:     id",
-      "effects:  […]",
-      "counts:   {…}",
-      "problems: [{bit, reason, detail}]",
-      "verdict:  pass | refused"
+      "format:     ingest-plan-check/1",
+      "mode:       text",
+      "plan?:      path",
+      "pinned?:    id",
+      "head?:      id",
+      "effects:    checked | unchecked",
+      "counts:     {…}",
+      "set_aside?: {…}",
+      "problems:   [{bit, reason, detail}]",
+      "verdict:    pass | refused"
      ],
      "fields": [
       {
@@ -8015,23 +8077,26 @@
       {
        "name": "pinned",
        "type": "id",
-       "required": "yes",
+       "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "the main commit the plan resolved against; null when it did not resolve"
       },
       {
        "name": "head",
        "type": "id",
-       "required": "yes",
+       "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "the commit the effects were checked against; null without one"
       },
       {
        "name": "effects",
-       "type": "list",
+       "type": "closed",
        "required": "yes",
-       "values": [],
-       "notes": ""
+       "values": [
+        "checked",
+        "unchecked"
+       ],
+       "notes": "whether the declared effects were checked against a head"
       },
       {
        "name": "counts",
@@ -8039,6 +8104,13 @@
        "required": "yes",
        "values": [],
        "notes": "bits, unplaced, resolutions"
+      },
+      {
+       "name": "set_aside",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": "{count, ids, pinned, head} the registry builds left out; null when no registry was built"
       },
       {
        "name": "problems",
@@ -8081,6 +8153,7 @@
       "main_sha:    id",
       "written:     bool",
       "counts:      {…}",
+      "set_aside:   {…}",
       "other_plans: [path]"
      ],
      "fields": [
@@ -8129,6 +8202,13 @@
        "notes": ""
       },
       {
+       "name": "set_aside",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{count, ids, pinned, head} the registry builds left out; head is null, no commit being checked"
+      },
+      {
        "name": "other_plans",
        "type": "list",
        "required": "yes",
@@ -8156,7 +8236,7 @@
       "format:     ingest-decompose-check/1",
       "provider:   text",
       "session_id: id",
-      "verdict:    pass | refused",
+      "verdict:    refused | held | stopped",
       "problems:   [{bit, reason, detail}]"
      ],
      "fields": [
@@ -8188,8 +8268,9 @@
        "type": "closed",
        "required": "yes",
        "values": [
-        "pass",
-        "refused"
+        "refused",
+        "held",
+        "stopped"
        ],
        "notes": ""
       },
@@ -8578,15 +8659,20 @@
      "name": "",
      "skeleton": [
       "# ingest-pii/1",
-      "format:             ingest-pii/1",
-      "host_class?:        text",
-      "host_class_source?: text",
-      "range:              {…}",
-      "status:             clean | finding | unscanned | unscanned_personal",
-      "mark:               PII_CLEAN | PII_HELD | PII_UNSCANNED | PII_UNSCANNED (personal host)",
-      "pushable:           bool",
-      "patterns?:          {…}",
-      "scanner_exit?:      number"
+      "format:                ingest-pii/1",
+      "host_class?:           text",
+      "host_class_source?:    text",
+      "range:                 {…}",
+      "status:                clean | finding | unscanned | unscanned_personal",
+      "mark:                  PII_CLEAN | PII_HELD | PII_UNSCANNED | PII_UNSCANNED (personal host)",
+      "pushable:              bool",
+      "patterns?:             {…}",
+      "scanner_exit?:         number",
+      "reason?:               list_unreadable",
+      "packed?:               false",
+      "branch?:               text",
+      "body?:                 path",
+      "kept_status_replaced?: bool"
      ],
      "fields": [
       {
@@ -8603,14 +8689,14 @@
        "type": "text",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "on every scan; absent when the list cannot be read"
       },
       {
        "name": "host_class_source",
        "type": "text",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "on every scan; absent when the list cannot be read"
       },
       {
        "name": "range",
@@ -8663,6 +8749,45 @@
        "required": "no",
        "values": [],
        "notes": ""
+      },
+      {
+       "name": "reason",
+       "type": "closed",
+       "required": "no",
+       "values": [
+        "list_unreadable"
+       ],
+       "notes": "why nothing was scanned, when the list cannot be read"
+      },
+      {
+       "name": "packed",
+       "type": "closed",
+       "required": "no",
+       "values": [
+        "false"
+       ],
+       "notes": "written only when the list cannot be read: nothing was packed"
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": "from ingest.py pii: the branch scanned"
+      },
+      {
+       "name": "body",
+       "type": "path",
+       "required": "no",
+       "values": [],
+       "notes": "from ingest.py pii: the pull request body file; null when there is none to rewrite"
+      },
+      {
+       "name": "kept_status_replaced",
+       "type": "bool",
+       "required": "no",
+       "values": [],
+       "notes": "only when the confidential list cannot be read: whether git config now holds this refusal in place of the branch's earlier status; null when there is no branch"
       }
      ]
     }
@@ -8682,11 +8807,12 @@
      "name": "",
      "skeleton": [
       "# ingest-adopt/1",
-      "format:   ingest-adopt/1",
-      "plan:     path",
-      "items:    […]",
-      "feedback: […]",
-      "library:  […]"
+      "format:    ingest-adopt/1",
+      "plan:      path",
+      "items:     […]",
+      "skipped:   […]",
+      "feedback?: {…}",
+      "library:   […]"
      ],
      "fields": [
       {
@@ -8713,11 +8839,18 @@
        "notes": ""
       },
       {
-       "name": "feedback",
+       "name": "skipped",
        "type": "list",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "{bit, resolution} of each proposal that files nothing"
+      },
+      {
+       "name": "feedback",
+       "type": "object",
+       "required": "no",
+       "values": [],
+       "notes": "{status, path, bits} of the report handed over; null when the plan has no feedback door bit"
       },
       {
        "name": "library",
@@ -8934,10 +9067,11 @@
       "main_sha:    id",
       "written:     bool",
       "counts:      {…}",
+      "set_aside:   {…}",
       "other_plans: [path]",
       "decompose:   {…}",
       "freshness:   {…}",
-      "spend:       {…}"
+      "spend:       […]"
      ],
      "fields": [
       {
@@ -9013,6 +9147,13 @@
        "notes": ""
       },
       {
+       "name": "set_aside",
+       "type": "object",
+       "required": "yes",
+       "values": [],
+       "notes": "{count, ids, pinned, head} the registry builds left out; head is null, no commit being checked"
+      },
+      {
        "name": "other_plans",
        "type": "list",
        "required": "yes",
@@ -9035,10 +9176,10 @@
       },
       {
        "name": "spend",
-       "type": "object",
+       "type": "list",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "one row per model backend called; empty when none was"
       }
      ]
     }
@@ -9077,7 +9218,7 @@
       "pii:        ingest-pii/1",
       "review:     any",
       "applied:    any",
-      "pushed:     False",
+      "pushed:     false",
       "verdict:    text",
       "body:       path"
      ],
@@ -9222,7 +9363,7 @@
        "type": "closed",
        "required": "yes",
        "values": [
-        "False"
+        "false"
        ],
        "notes": ""
       },
@@ -9383,7 +9524,7 @@
       "worktree:   path",
       "from:       id",
       "to:         id",
-      "dropped:    […]",
+      "dropped:    number",
       "reset:      [path]",
       "removed:    [path]",
       "kept_plans: [path]"
@@ -9442,10 +9583,10 @@
       },
       {
        "name": "dropped",
-       "type": "list",
+       "type": "number",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "how many commits it dropped"
       },
       {
        "name": "reset",
@@ -9670,7 +9811,10 @@
       "verdict?:     text",
       "family?:      text",
       "attestation?: text",
-      "supersedes:   […]"
+      "supersedes:   […]",
+      "problems:     […]",
+      "written:      bool",
+      "result:       pass | refused"
      ],
      "fields": [
       {
@@ -9743,6 +9887,30 @@
        "type": "list",
        "required": "yes",
        "values": [],
+       "notes": ""
+      },
+      {
+       "name": "problems",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": "why the verdict is refused; empty when it is not"
+      },
+      {
+       "name": "written",
+       "type": "bool",
+       "required": "yes",
+       "values": [],
+       "notes": "whether this run changed the kept verdict"
+      },
+      {
+       "name": "result",
+       "type": "closed",
+       "required": "yes",
+       "values": [
+        "pass",
+        "refused"
+       ],
        "notes": ""
       }
      ]
@@ -9838,7 +10006,7 @@
       "export:         {…}",
       "bits:           number",
       "repeated:       number",
-      "not_bits:       number",
+      "not_bits:       {…}",
       "unfit:          number",
       "unmatchable:    number",
       "steps:          {…}",
@@ -9887,10 +10055,10 @@
       },
       {
        "name": "not_bits",
-       "type": "number",
+       "type": "object",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "field -> how many observations of it are not bits"
       },
       {
        "name": "unfit",
@@ -9960,11 +10128,11 @@
      "skeleton": [
       "# host-profile/1",
       "schema:            host-profile/1",
-      "host_label:        any",
+      "host_label:        text",
       "fingerprint:       text",
       "facts:             {…}",
       "roots:             {…}",
-      "leftover_baseline: any"
+      "leftover_baseline: {…}"
      ],
      "fields": [
       {
@@ -9978,10 +10146,10 @@
       },
       {
        "name": "host_label",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "a label"
       },
       {
        "name": "fingerprint",
@@ -10006,7 +10174,7 @@
       },
       {
        "name": "leftover_baseline",
-       "type": "any",
+       "type": "object",
        "required": "yes",
        "values": [],
        "notes": ""
@@ -10029,25 +10197,25 @@
      "name": "",
      "skeleton": [
       "# site-policy/1",
-      "schema:                     site-policy/1",
-      "shared_by_policy:           bool",
-      "containers.allowed:         bool",
-      "containers.protect_label:   text",
-      "cloud.allowed:              bool",
-      "cloud.spend_cap:            any",
-      "credentials_bound_to_host?: any",
-      "licence_reachable_from?:    any",
-      "farm.reachable_from?:       any",
-      "farm.agent_may_submit:      bool",
-      "farm.partition_batch:       text",
-      "farm.partition_interactive: text",
-      "farm.full_policy:           text",
-      "runlog.owner:               text",
-      "runlog.retention:           text",
-      "cleanup.nightly_hosts?:     any",
-      "kernel_clone:               text",
-      "links?:                     any",
-      "work_hours?:                any"
+      "schema:                      site-policy/1",
+      "shared_by_policy?:           {…}",
+      "containers.allowed?:         {…}",
+      "containers.protect_label?:   {…}",
+      "cloud.allowed?:              {…}",
+      "cloud.spend_cap?:            {…}",
+      "credentials_bound_to_host?:  {…}",
+      "licence_reachable_from?:     {…}",
+      "farm.reachable_from?:        {…}",
+      "farm.agent_may_submit?:      {…}",
+      "farm.partition_batch?:       {…}",
+      "farm.partition_interactive?: {…}",
+      "farm.full_policy?:           {…}",
+      "runlog.owner?:               {…}",
+      "runlog.retention?:           {…}",
+      "cleanup.nightly_hosts?:      {…}",
+      "kernel_clone?:               {…}",
+      "links?:                      {…}",
+      "work_hours?:                 {…}"
      ],
      "fields": [
       {
@@ -10061,129 +10229,129 @@
       },
       {
        "name": "shared_by_policy",
-       "type": "bool",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: bool or null"
       },
       {
        "name": "containers.allowed",
-       "type": "bool",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: bool or null"
       },
       {
        "name": "containers.protect_label",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: text or null"
       },
       {
        "name": "cloud.allowed",
-       "type": "bool",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: bool or null"
       },
       {
        "name": "cloud.spend_cap",
-       "type": "any",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: number or null"
       },
       {
        "name": "credentials_bound_to_host",
-       "type": "any",
+       "type": "object",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "an answer the owner gives: {value, evidence, date}; value: list or null"
       },
       {
        "name": "licence_reachable_from",
-       "type": "any",
+       "type": "object",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "an answer the owner gives: {value, evidence, date}; value: list or null"
       },
       {
        "name": "farm.reachable_from",
-       "type": "any",
+       "type": "object",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "an answer the owner gives: {value, evidence, date}; value: list or null"
       },
       {
        "name": "farm.agent_may_submit",
-       "type": "bool",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: bool or null"
       },
       {
        "name": "farm.partition_batch",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: text or null"
       },
       {
        "name": "farm.partition_interactive",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: text or null"
       },
       {
        "name": "farm.full_policy",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: text or null"
       },
       {
        "name": "runlog.owner",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: text or null"
       },
       {
        "name": "runlog.retention",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: text or null"
       },
       {
        "name": "cleanup.nightly_hosts",
-       "type": "any",
+       "type": "object",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "an answer the owner gives: {value, evidence, date}; value: list or null"
       },
       {
        "name": "kernel_clone",
-       "type": "text",
-       "required": "yes",
+       "type": "object",
+       "required": "no",
        "values": [],
-       "notes": "an answer the owner gives"
+       "notes": "an answer the owner gives: {value, evidence, date}; value: text or null"
       },
       {
        "name": "links",
-       "type": "any",
+       "type": "object",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "an answer the owner gives: {value, evidence, date}; value: object or null"
       },
       {
        "name": "work_hours",
-       "type": "any",
+       "type": "object",
        "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "an answer the owner gives: {value, evidence, date}; value: list or null"
       }
      ]
     }
@@ -10249,39 +10417,39 @@
      "name": "",
      "skeleton": [
       "# run-lease/1",
-      "schema:                    run-lease/1",
-      "kind:                      run | lane",
-      "run_id:                    text",
-      "lane_id:                   text",
-      "item:                      text",
-      "repo:                      text",
-      "branch:                    text",
-      "owner:                     {…}",
-      "host_label:                any",
-      "boot_id:                   text",
-      "pid_ns:                    text",
-      "user_ns:                   text",
-      "pid:                       number",
-      "pid_start:                 number",
-      "pgid:                      number",
-      "sessions:                  […]",
-      "pgids:                     […]",
-      "scratch_reserve_bytes:     number",
-      "scratch_wt_baseline_bytes: number",
-      "created:                   any",
-      "ttl_s:                     number",
-      "expires:                   any",
-      "paths:                     […]",
-      "farm_jobs:                 any",
-      "containers:                any",
-      "pods:                      any",
-      "volumes:                   any",
-      "networks:                  any",
-      "ports?:                    […]",
-      "keep?:                     {…}",
-      "state:                     open | ended",
-      "ended_by?:                 wrapper | landing | clean | owner",
-      "ended_at:                  any"
+      "schema:                     run-lease/1",
+      "kind:                       run | lane",
+      "run_id:                     text",
+      "lane_id:                    text",
+      "item?:                      text",
+      "repo:                       text",
+      "branch?:                    text",
+      "owner:                      {…}",
+      "host_label:                 text",
+      "boot_id:                    text",
+      "pid_ns:                     text",
+      "user_ns:                    text",
+      "pid:                        number",
+      "pid_start:                  number",
+      "pgid:                       number",
+      "sessions:                   […]",
+      "pgids:                      […]",
+      "scratch_reserve_bytes:      number",
+      "scratch_wt_baseline_bytes?: number",
+      "created:                    text",
+      "ttl_s:                      number",
+      "expires:                    text",
+      "paths:                      […]",
+      "farm_jobs?:                 […]",
+      "containers?:                […]",
+      "pods?:                      […]",
+      "volumes?:                   […]",
+      "networks?:                  […]",
+      "ports?:                     […]",
+      "keep?:                      {…}",
+      "state:                      open | ended",
+      "ended_by?:                  wrapper | landing | clean | owner",
+      "ended_at?:                  text"
      ],
      "fields": [
       {
@@ -10320,7 +10488,7 @@
       {
        "name": "item",
        "type": "text",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": "may be null"
       },
@@ -10334,7 +10502,7 @@
       {
        "name": "branch",
        "type": "text",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": "may be null"
       },
@@ -10347,10 +10515,10 @@
       },
       {
        "name": "host_label",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "a label"
       },
       {
        "name": "boot_id",
@@ -10418,16 +10586,16 @@
       {
        "name": "scratch_wt_baseline_bytes",
        "type": "number",
-       "required": "yes",
+       "required": "no",
        "values": [],
        "notes": "may be null"
       },
       {
        "name": "created",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "a ts"
       },
       {
        "name": "ttl_s",
@@ -10438,10 +10606,10 @@
       },
       {
        "name": "expires",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "a ts"
       },
       {
        "name": "paths",
@@ -10452,36 +10620,36 @@
       },
       {
        "name": "farm_jobs",
-       "type": "any",
-       "required": "yes",
+       "type": "list",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "containers",
-       "type": "any",
-       "required": "yes",
+       "type": "list",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "pods",
-       "type": "any",
-       "required": "yes",
+       "type": "list",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "volumes",
-       "type": "any",
-       "required": "yes",
+       "type": "list",
+       "required": "no",
        "values": [],
        "notes": ""
       },
       {
        "name": "networks",
-       "type": "any",
-       "required": "yes",
+       "type": "list",
+       "required": "no",
        "values": [],
        "notes": ""
       },
@@ -10523,10 +10691,10 @@
       },
       {
        "name": "ended_at",
-       "type": "any",
-       "required": "yes",
+       "type": "text",
+       "required": "no",
        "values": [],
-       "notes": ""
+       "notes": "a ts"
       }
      ]
     }
@@ -10558,13 +10726,13 @@
       "uid:            number",
       "agent?:         text",
       "session?:       text",
-      "host_label:     any",
+      "host_label:     text",
       "launch_key:     text",
       "argv_hash:      text",
-      "interpreter?:   any",
+      "interpreter?:   text",
       "placement?:     {…}",
       "where?:         {…}",
-      "load_at_start?: any",
+      "load_at_start?: number",
       "gentle?:        bool",
       "size?:          {…}",
       "lease:          text",
@@ -10577,9 +10745,9 @@
       "io?:            {…}",
       "receipt:        text",
       "run_ids:        […]",
-      "start_ts:       any",
-      "end_ts:         any",
-      "ts:             any"
+      "start_ts:       text",
+      "end_ts:         text",
+      "ts:             text"
      ],
      "fields": [
       {
@@ -10674,10 +10842,10 @@
       },
       {
        "name": "host_label",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": ""
+       "notes": "a label"
       },
       {
        "name": "launch_key",
@@ -10695,10 +10863,10 @@
       },
       {
        "name": "interpreter",
-       "type": "any",
+       "type": "text",
        "required": "no",
        "values": [],
-       "notes": "may be null, on start"
+       "notes": "a interp, may be null, on start"
       },
       {
        "name": "placement",
@@ -10716,7 +10884,7 @@
       },
       {
        "name": "load_at_start",
-       "type": "any",
+       "type": "number",
        "required": "no",
        "values": [],
        "notes": "may be null, on start"
@@ -10807,24 +10975,24 @@
       },
       {
        "name": "start_ts",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": "on start"
+       "notes": "a ts, on start"
       },
       {
        "name": "end_ts",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": "on end"
+       "notes": "a ts, on end"
       },
       {
        "name": "ts",
-       "type": "any",
+       "type": "text",
        "required": "yes",
        "values": [],
-       "notes": "on landing"
+       "notes": "a ts, on landing"
       }
      ]
     }
@@ -12765,6 +12933,150 @@
      ]
     }
    ]
+  },
+  {
+   "id": "land-queue-run",
+   "area": "runs",
+   "what": "What one batch of the landing queue did: each branch's outcome and the tests each gate ran.",
+   "version": "land-queue-run/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/land_queue.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# land-queue-run/1",
+      "schema:   text",
+      "remote:   text",
+      "branch:   text",
+      "main_sha: hash",
+      "tip_sha?: hash",
+      "phase:    text",
+      "outcome?: text",
+      "error?:   text",
+      "lanes:    […]",
+      "gates:    […]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "remote",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "branch",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "main_sha",
+       "type": "hash",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "tip_sha",
+       "type": "hash",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "phase",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "outcome",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "error",
+       "type": "text",
+       "required": "no",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "lanes",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "gates",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "land-backstop",
+   "area": "runs",
+   "what": "What the backstop remembers: the green commits of main it saw and the reverts it asked for.",
+   "version": "land-backstop/1",
+   "issuer": "vault",
+   "status": "built",
+   "defined_in": "_scripts/land_backstop.py",
+   "copied_from": "",
+   "records": [
+    {
+     "name": "",
+     "skeleton": [
+      "# land-backstop/1",
+      "schema:   text",
+      "greens:   […]",
+      "reverted: […]"
+     ],
+     "fields": [
+      {
+       "name": "schema",
+       "type": "text",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "greens",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      },
+      {
+       "name": "reverted",
+       "type": "list",
+       "required": "yes",
+       "values": [],
+       "notes": ""
+      }
+     ]
+    }
+   ]
   }
  ],
  "page_types": [
@@ -12781,7 +13093,7 @@
     "area?:    text",
     "project?: text",
     "status?:  text",
-    "updated?: text"
+    "updated?: date"
    ],
    "fields": [
     {
@@ -12832,7 +13144,7 @@
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -12849,7 +13161,7 @@
     "schema:  backlog-index/1",
     "type:    backlog-index",
     "status:  text",
-    "updated: text"
+    "updated: date"
    ],
    "fields": [
     {
@@ -12879,7 +13191,7 @@
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -12895,15 +13207,15 @@
     "# backlog-item/3",
     "schema:         backlog-item/3",
     "type:           backlog-item",
-    "added:          text",
+    "added:          date",
     "id:             text",
     "status:         proposed | accepted | in-progress | done | dropped",
     "up:             text",
-    "aliases?:       text",
+    "aliases?:       […]",
     "section?:       text",
-    "status_note?:   text",
+    "status_note?:   any",
     "superseded_by?: text",
-    "supersedes?:    text"
+    "supersedes?:    […]"
    ],
    "fields": [
     {
@@ -12926,7 +13238,7 @@
     },
     {
      "name": "added",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -12960,7 +13272,7 @@
     },
     {
      "name": "aliases",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -12974,7 +13286,7 @@
     },
     {
      "name": "status_note",
-     "type": "text",
+     "type": "any",
      "required": "no",
      "values": [],
      "notes": ""
@@ -12988,7 +13300,7 @@
     },
     {
      "name": "supersedes",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13004,19 +13316,19 @@
     "# capture/3",
     "schema:         capture/3",
     "type:           capture",
-    "date:           text",
-    "domain:         text",
-    "topics:         text",
+    "date:           date",
+    "domain:         […]",
+    "topics:         […]",
     "summary:        text",
-    "aliases?:       text",
-    "analogies?:     text",
+    "aliases?:       […]",
+    "analogies?:     […]",
     "authority?:     approved | stated | inferred | unreviewed",
-    "dimensions?:    text",
+    "dimensions?:    {…}",
     "evidence_kind?: stated | inferred | observed | mixed | unknown",
     "project?:       text",
     "session?:       text",
     "superseded_by?: text",
-    "supersedes?:    text"
+    "supersedes?:    […]"
    ],
    "fields": [
     {
@@ -13039,21 +13351,21 @@
     },
     {
      "name": "date",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "topics",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13067,14 +13379,14 @@
     },
     {
      "name": "aliases",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "analogies",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13093,7 +13405,7 @@
     },
     {
      "name": "dimensions",
-     "type": "text",
+     "type": "object",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13134,7 +13446,7 @@
     },
     {
      "name": "supersedes",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13150,8 +13462,8 @@
     "# day/1",
     "schema: day/1",
     "type:   day",
-    "date:   text",
-    "tags:   text"
+    "date:   date",
+    "tags:   […]"
    ],
    "fields": [
     {
@@ -13174,14 +13486,14 @@
     },
     {
      "name": "date",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13245,10 +13557,10 @@
     "schema:   doc/1",
     "type:     doc",
     "doc_kind: text",
-    "parts:    text",
+    "parts:    number",
     "path:     text",
     "project:  text",
-    "tags:     text",
+    "tags:     […]",
     "up:       text"
    ],
    "fields": [
@@ -13279,7 +13591,7 @@
     },
     {
      "name": "parts",
-     "type": "text",
+     "type": "number",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13300,7 +13612,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13324,7 +13636,7 @@
     "schema:   draft/1",
     "type:     draft",
     "status:   text",
-    "updated:  text",
+    "updated:  date",
     "backlog?: text",
     "kind?:    text"
    ],
@@ -13356,7 +13668,7 @@
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13388,8 +13700,8 @@
     "type:          pointer",
     "pointer_of:    text",
     "former_title:  text",
-    "former_names?: text",
-    "fragments?:    text"
+    "former_names?: […]",
+    "fragments?:    […]"
    ],
    "fields": [
     {
@@ -13426,14 +13738,14 @@
     },
     {
      "name": "former_names",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "fragments",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13481,25 +13793,26 @@
   },
   {
    "id": "feature",
-   "version": "feature/3",
+   "version": "feature/4",
    "what": "One work item: why, what, how, decisions, lessons.",
    "home": "Chats/Features/",
    "skeleton": [
-    "# feature/3",
-    "schema:       feature/3",
+    "# feature/4",
+    "schema:       feature/4",
     "type:         feature",
-    "domain:       text",
-    "first:        text",
+    "domain:       […]",
+    "first:        date",
     "freshness:    text",
     "kind:         text",
-    "last:         text",
+    "last:         date",
     "project:      text",
     "status:       text",
-    "tags:         text",
-    "topics:       text",
+    "tags:         […]",
+    "topics:       […]",
     "up:           text",
     "domain_from?: text",
-    "fragments?:   text"
+    "fragments?:   […]",
+    "themes?:      […]"
    ],
    "fields": [
     {
@@ -13507,7 +13820,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "feature/3"
+      "feature/4"
      ],
      "notes": ""
     },
@@ -13522,14 +13835,14 @@
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "first",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13550,7 +13863,7 @@
     },
     {
      "name": "last",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13571,14 +13884,14 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "topics",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13599,7 +13912,14 @@
     },
     {
      "name": "fragments",
-     "type": "text",
+     "type": "list",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "themes",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13617,7 +13937,7 @@
     "type:    file",
     "path:    text",
     "project: text",
-    "tags:    text"
+    "tags:    […]"
    ],
    "fields": [
     {
@@ -13654,7 +13974,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13670,7 +13990,7 @@
     "# growth/1",
     "schema: growth/1",
     "type:   growth",
-    "tags:   text"
+    "tags:   […]"
    ],
    "fields": [
     {
@@ -13693,7 +14013,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -13749,23 +14069,23 @@
     "schema:            index/4",
     "type:              index",
     "authority?:        approved | stated | inferred | unreviewed",
-    "built?:            text",
-    "carried_over?:     text",
-    "deferred?:         text",
-    "evidence_through?: text",
-    "faulted?:          text",
-    "focus?:            text",
+    "built?:            date",
+    "carried_over?:     number",
+    "deferred?:         number",
+    "evidence_through?: date",
+    "faulted?:          number",
+    "focus?:            bool",
     "generator?:        text",
     "month?:            text",
-    "order?:            text",
+    "order?:            number",
     "status?:           text",
     "summary?:          text",
-    "tags?:             text",
+    "tags?:             […]",
     "theme?:            text",
     "title?:            text",
-    "triaged_on?:       text",
+    "triaged_on?:       date",
     "up?:               text",
-    "updated?:          text"
+    "updated?:          date"
    ],
    "fields": [
     {
@@ -13800,42 +14120,42 @@
     },
     {
      "name": "built",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "carried_over",
-     "type": "text",
+     "type": "number",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "deferred",
-     "type": "text",
+     "type": "number",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "evidence_through",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "faulted",
-     "type": "text",
+     "type": "number",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "focus",
-     "type": "text",
+     "type": "bool",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13856,7 +14176,7 @@
     },
     {
      "name": "order",
-     "type": "text",
+     "type": "number",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13877,7 +14197,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13898,7 +14218,7 @@
     },
     {
      "name": "triaged_on",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13912,7 +14232,7 @@
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13929,9 +14249,9 @@
     "schema:    intake-reply/1",
     "type:      intake-reply",
     "project:   text",
-    "date?:     text",
+    "date?:     date",
     "form?:     text",
-    "received?: text"
+    "received?: date"
    ],
    "fields": [
     {
@@ -13961,7 +14281,7 @@
     },
     {
      "name": "date",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13975,7 +14295,7 @@
     },
     {
      "name": "received",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -13991,17 +14311,17 @@
     "# knowledge/4",
     "schema:          knowledge/4",
     "type:            knowledge",
-    "aliases?:        text",
+    "aliases?:        […]",
     "authority?:      approved | stated | inferred | unreviewed",
-    "domain?:         text",
+    "domain?:         […]",
     "evidence_kind?:  stated | inferred | observed | mixed | unknown",
     "generated_from?: text",
     "status?:         text",
     "superseded_by?:  text",
-    "supersedes?:     text",
-    "tags?:           text",
-    "topics?:         text",
-    "updated?:        text"
+    "supersedes?:     […]",
+    "tags?:           […]",
+    "topics?:         […]",
+    "updated?:        date"
    ],
    "fields": [
     {
@@ -14024,7 +14344,7 @@
     },
     {
      "name": "aliases",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14043,10 +14363,10 @@
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "evidence_kind",
@@ -14084,28 +14404,28 @@
     },
     {
      "name": "supersedes",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "topics",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14121,22 +14441,22 @@
     "# lesson/2",
     "schema:         lesson/2",
     "type:           lesson",
-    "date:           text",
+    "date:           date",
     "tag:            text",
-    "themes:         text",
-    "domain:         text",
+    "themes:         […]",
+    "domain:         […]",
     "stance:         stated | observed | inferred",
     "published:      site | vault",
-    "aliases?:       text",
-    "builds_on?:     text",
-    "feeds?:         text",
-    "rules?:         text",
+    "aliases?:       […]",
+    "builds_on?:     […]",
+    "feeds?:         […]",
+    "rules?:         […]",
     "site_file?:     text",
-    "sources?:       text",
+    "sources?:       […]",
     "superseded_by?: text",
-    "supersedes?:    text",
-    "tags?:          text",
-    "topics?:        text",
+    "supersedes?:    […]",
+    "tags?:          […]",
+    "topics?:        […]",
     "traced?:        high | medium | low | none"
    ],
    "fields": [
@@ -14160,7 +14480,7 @@
     },
     {
      "name": "date",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -14174,17 +14494,17 @@
     },
     {
      "name": "themes",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "stance",
@@ -14209,28 +14529,28 @@
     },
     {
      "name": "aliases",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "builds_on",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "feeds",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "rules",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14244,7 +14564,7 @@
     },
     {
      "name": "sources",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14258,21 +14578,21 @@
     },
     {
      "name": "supersedes",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "topics",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14417,7 +14737,7 @@
     "# playbook/1",
     "schema: playbook/1",
     "type:   playbook",
-    "tags:   text"
+    "tags:   […]"
    ],
    "fields": [
     {
@@ -14440,7 +14760,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -14457,7 +14777,7 @@
     "schema: principle/1",
     "type:   principle",
     "source: text",
-    "tags:   text"
+    "tags:   […]"
    ],
    "fields": [
     {
@@ -14487,7 +14807,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -14503,8 +14823,8 @@
     "# profile/1",
     "schema:   profile/1",
     "type:     profile",
-    "tags:     text",
-    "updated?: text"
+    "tags:     […]",
+    "updated?: date"
    ],
    "fields": [
     {
@@ -14527,14 +14847,14 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14543,22 +14863,23 @@
   },
   {
    "id": "project",
-   "version": "project/1",
+   "version": "project/2",
    "what": "A project hub: purpose, architecture, evolution.",
    "home": "Chats/Projects/",
    "skeleton": [
-    "# project/1",
-    "schema:                  project/1",
+    "# project/2",
+    "schema:                  project/2",
     "type:                    project",
-    "builds_on:               text",
-    "docs:                    text",
-    "domain:                  text",
-    "features:                text",
-    "tags:                    text",
-    "code_last_commit?:       text",
-    "commits_since_evidence?: text",
-    "evidence_last?:          text",
-    "pillars?:                text"
+    "builds_on:               […]",
+    "docs:                    number",
+    "domain:                  […]",
+    "features:                number",
+    "tags:                    […]",
+    "code_last_commit?:       date",
+    "commits_since_evidence?: number",
+    "evidence_last?:          date",
+    "pillars?:                […]",
+    "themes?:                 […]"
    ],
    "fields": [
     {
@@ -14566,7 +14887,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "project/1"
+      "project/2"
      ],
      "notes": ""
     },
@@ -14581,63 +14902,70 @@
     },
     {
      "name": "builds_on",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "docs",
-     "type": "text",
+     "type": "number",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "features",
-     "type": "text",
+     "type": "number",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "code_last_commit",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "commits_since_evidence",
-     "type": "text",
+     "type": "number",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "evidence_last",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "pillars",
-     "type": "text",
+     "type": "list",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "themes",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14653,7 +14981,7 @@
     "# prompting/1",
     "schema: prompting/1",
     "type:   prompting",
-    "tags:   text"
+    "tags:   […]"
    ],
    "fields": [
     {
@@ -14676,7 +15004,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -14810,10 +15138,10 @@
     "folder:  text",
     "summary: text",
     "up:      text",
-    "pages:   text",
+    "pages:   number",
     "facet?:  text",
     "value?:  text",
-    "part?:   text"
+    "part?:   number"
    ],
    "fields": [
     {
@@ -14867,7 +15195,7 @@
     },
     {
      "name": "pages",
-     "type": "text",
+     "type": "number",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -14888,7 +15216,7 @@
     },
     {
      "name": "part",
-     "type": "text",
+     "type": "number",
      "required": "no",
      "values": [],
      "notes": ""
@@ -14907,17 +15235,17 @@
     "status:      text",
     "audience?:   text",
     "authority?:  approved | stated | inferred | unreviewed",
-    "date?:       text",
-    "domain?:     text",
+    "date?:       date",
+    "domain?:     […]",
     "kind?:       text",
     "origin?:     text",
-    "researched?: text",
-    "sources?:    text",
+    "researched?: any",
+    "sources?:    […]",
     "stance?:     text",
     "summary?:    text",
-    "topics?:     text",
-    "triaged_on?: text",
-    "updated?:    text"
+    "topics?:     […]",
+    "triaged_on?: date",
+    "updated?:    date"
    ],
    "fields": [
     {
@@ -14966,17 +15294,17 @@
     },
     {
      "name": "date",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "kind",
@@ -14994,14 +15322,14 @@
     },
     {
      "name": "researched",
-     "type": "text",
+     "type": "any",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "sources",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15022,21 +15350,21 @@
     },
     {
      "name": "topics",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "triaged_on",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15054,9 +15382,9 @@
     "type:           rule-deck",
     "status:         text",
     "id:             text",
-    "aliases:        text",
+    "aliases:        […]",
     "superseded_by?: text",
-    "supersedes?:    text"
+    "supersedes?:    […]"
    ],
    "fields": [
     {
@@ -15093,7 +15421,7 @@
     },
     {
      "name": "aliases",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15107,7 +15435,7 @@
     },
     {
      "name": "supersedes",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15126,7 +15454,7 @@
     "base:      text",
     "changelog: text",
     "skill:     text",
-    "started:   text"
+    "started:   any"
    ],
    "fields": [
     {
@@ -15170,7 +15498,7 @@
     },
     {
      "name": "started",
-     "type": "text",
+     "type": "any",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15187,12 +15515,12 @@
     "schema:  session/1",
     "type:    session",
     "cwd:     text",
-    "first:   text",
+    "first:   date",
     "id:      text",
-    "last:    text",
+    "last:    date",
     "origin:  text",
     "project: text",
-    "tags:    text",
+    "tags:    […]",
     "up:      text"
    ],
    "fields": [
@@ -15223,7 +15551,7 @@
     },
     {
      "name": "first",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15237,7 +15565,7 @@
     },
     {
      "name": "last",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15258,7 +15586,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15283,7 +15611,7 @@
     "type:                      skill",
     "name:                      text",
     "description:               text",
-    "disable-model-invocation?: text",
+    "disable-model-invocation?: bool",
     "level_split?:              text"
    ],
    "fields": [
@@ -15321,7 +15649,7 @@
     },
     {
      "name": "disable-model-invocation",
-     "type": "text",
+     "type": "bool",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15347,7 +15675,7 @@
     "area:     text",
     "status:   text",
     "backlog?: text",
-    "started?: text"
+    "started?: any"
    ],
    "fields": [
     {
@@ -15391,7 +15719,7 @@
     },
     {
      "name": "started",
-     "type": "text",
+     "type": "any",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15408,7 +15736,7 @@
     "schema:   system/1",
     "type:     system",
     "status?:  text",
-    "updated?: text"
+    "updated?: date"
    ],
    "fields": [
     {
@@ -15438,7 +15766,7 @@
     },
     {
      "name": "updated",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15540,7 +15868,7 @@
     "# vision/1",
     "schema: vision/1",
     "type:   vision",
-    "tags:   text"
+    "tags:   […]"
    ],
    "fields": [
     {
@@ -15563,7 +15891,7 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15572,26 +15900,27 @@
   },
   {
    "id": "wiki",
-   "version": "wiki/2",
+   "version": "wiki/3",
    "what": "A topic page: what it is, the owner's take, how it is used, lessons.",
    "home": "Chats/Wiki/",
    "skeleton": [
-    "# wiki/2",
-    "schema:        wiki/2",
+    "# wiki/3",
+    "schema:        wiki/3",
     "type:          wiki",
     "category:      text",
-    "domain:        text",
-    "features:      text",
+    "domain:        […]",
+    "features:      number",
     "freshness:     text",
-    "tags:          text",
-    "aliases?:      text",
+    "tags:          […]",
+    "aliases?:      […]",
     "experience?:   text",
-    "first?:        text",
-    "last?:         text",
-    "note_updated?: text",
+    "first?:        date",
+    "last?:         date",
+    "note_updated?: date",
     "stance?:       text",
     "summary?:      text",
-    "up?:           text"
+    "up?:           text",
+    "themes?:       […]"
    ],
    "fields": [
     {
@@ -15599,7 +15928,7 @@
      "type": "closed",
      "required": "yes",
      "values": [
-      "wiki/2"
+      "wiki/3"
      ],
      "notes": ""
     },
@@ -15621,14 +15950,14 @@
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "features",
-     "type": "text",
+     "type": "number",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15642,14 +15971,14 @@
     },
     {
      "name": "tags",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "aliases",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15663,21 +15992,21 @@
     },
     {
      "name": "first",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "last",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "note_updated",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15699,6 +16028,13 @@
     {
      "name": "up",
      "type": "text",
+     "required": "no",
+     "values": [],
+     "notes": ""
+    },
+    {
+     "name": "themes",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15764,7 +16100,7 @@
     "id:         text",
     "purpose:    text",
     "owner:      text",
-    "added:      text",
+    "added:      date",
     "status:     active | planned | disabled | retired",
     "job_kind:   service | timer | on-demand | app | tool | setting",
     "undo:       text",
@@ -15775,7 +16111,7 @@
     "unit?:      text",
     "expect?:    text",
     "health?:    text",
-    "depends?:   text",
+    "depends?:   […]",
     "logs?:      text",
     "state?:     text",
     "cache?:     text",
@@ -15824,7 +16160,7 @@
     },
     {
      "name": "added",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -15929,7 +16265,7 @@
     },
     {
      "name": "depends",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
@@ -15983,15 +16319,15 @@
     "id:         text",
     "purpose:    text",
     "owner:      text",
-    "added:      text",
+    "added:      date",
     "status:     active | planned | disabled | retired",
     "run:        text",
     "changes:    text",
     "idempotent: yes | no",
     "undo:       text",
     "docs_ref?:  text",
-    "requires?:  text",
-    "applied?:   text",
+    "requires?:  […]",
+    "applied?:   date",
     "inventory?: text"
    ],
    "fields": [
@@ -16036,7 +16372,7 @@
     },
     {
      "name": "added",
-     "type": "text",
+     "type": "date",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -16093,14 +16429,14 @@
     },
     {
      "name": "requires",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "applied",
-     "type": "text",
+     "type": "date",
      "required": "no",
      "values": [],
      "notes": ""
@@ -16125,15 +16461,15 @@
     "type:        standard",
     "id:          text",
     "title:       text",
-    "aliases:     text",
-    "version:     text",
+    "aliases:     […]",
+    "version:     number",
     "status:      draft | adopted | retired",
-    "domain:      text",
+    "domain:      […]",
     "up:          text",
     "playbook?:   text",
-    "supersedes?: text",
-    "consumers?:  text",
-    "reveal?:     text"
+    "supersedes?: […]",
+    "consumers?:  […]",
+    "reveal?:     […]"
    ],
    "fields": [
     {
@@ -16170,14 +16506,14 @@
     },
     {
      "name": "aliases",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
      "notes": ""
     },
     {
      "name": "version",
-     "type": "text",
+     "type": "number",
      "required": "yes",
      "values": [],
      "notes": ""
@@ -16195,10 +16531,10 @@
     },
     {
      "name": "domain",
-     "type": "text",
+     "type": "list",
      "required": "yes",
      "values": [],
-     "notes": ""
+     "notes": "may be null"
     },
     {
      "name": "up",
@@ -16216,21 +16552,21 @@
     },
     {
      "name": "supersedes",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "consumers",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""
     },
     {
      "name": "reveal",
-     "type": "text",
+     "type": "list",
      "required": "no",
      "values": [],
      "notes": ""

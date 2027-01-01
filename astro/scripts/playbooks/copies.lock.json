@@ -9,17 +9,17 @@
     },
     "art-render code": {
       "astro/scripts/library-art/checks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "astro/scripts/library-art/checks/check_render.py": "c2197819bf30654952e21bf8e8633a50d46749181054e7e31d7b9239fd453af0",
+      "astro/scripts/library-art/checks/check_render.py": "bac4a51a8c60b8e7b0e47a4d7200cae01908a870ceeb51ebb263fc6fa2003be9",
       "astro/scripts/library-art/checks/common.py": "d5d13047d1d62cdf70490e3ef3dcae315a99428c26953fa6348808c24f6ede50",
       "astro/scripts/library-art/kernel/render.py": "893589110cb40b2a87e1fd3f88dc218246449d2f82398558bbc615eb0ad43037"
     },
     "blueprint": {
-      "astro/scripts/blueprints/run.mjs": "ba87e2d221c5ab97d224f32489b636545cb39d4b3aa194098a2f5be26bd2bc5d",
+      "astro/scripts/blueprints/run.mjs": "2baa97adaa3b141a63f88545d082c89c324356fa7ba087ff9cbe1478a995c355",
       "astro/src/blueprints/catalogue.ts": "78ecf2bb251adbcdfee304e232cb2c8eaff8041ede84d6c33c8699c791f20623",
       "astro/src/blueprints/dom.ts": "116e56a6656b749602f6d08bbf11e2378ee62bf99fc1b230e8e5cdf4952f98d9",
       "astro/src/blueprints/drawing.ts": "7241fa46a7d3ce25ea86a12bd63af2c1e5e6dd2f5bf92176ac3b5c5d2ebbef5d",
       "astro/src/blueprints/harness.ts": "16fa5355bdc65a41ca4fe47a5f2d1458cd7b485bd7cca99a04bf94bcf1d21566",
-      "astro/src/blueprints/measure.ts": "1c66d2fbb003efa714ffee86af639afbfba5efce2e2e32b99cc22d72c59a55e4",
+      "astro/src/blueprints/measure.ts": "019bb74689e963b62f7ae4537dfe460515f47c53940121c836290d1e4841c6e6",
       "astro/src/blueprints/overlay.ts": "c7747422326ee3abd26b50b729db3479a3452932100fd2f61348f91921ddf5bc",
       "astro/src/blueprints/sizing.ts": "10d1b76293d56a3d95fe14b6c24de5dad76c7ee2c6ed11af172dcb90f6f91980",
       "astro/src/blueprints/types.ts": "518de5dd21ead84b44ce1132457290b252535bcdd07124a525c1b8e4e9e3e792",
@@ -212,25 +212,25 @@
       "astro/scripts/pen-and-ink/checks/check_ink.py": "f72a35adee2a6c666be612f62feba23ea364dc495ad8996d184aefc3c8446e79",
       "astro/scripts/pen-and-ink/examples/gpu_card.py": "8501ac0c1f2aad97d3589c234e60ab5e7c431a9033c9ef6939fd8e25c6b3dc08",
       "astro/scripts/pen-and-ink/kernel/__init__.py": "c36f8aa006d0952249d9efb9a1a89de958b7893c05656ef2095c1a13eaa96230",
-      "astro/scripts/pen-and-ink/kernel/detail.py": "f570029413809a9a340250f4d71f8cef23401f800ea894c93aab56d5235f871d",
+      "astro/scripts/pen-and-ink/kernel/detail.py": "4f647e1e153cddc6f22046b65df7ef750ec317b9ee5b1d5adcec00afee7e6ae3",
       "astro/scripts/pen-and-ink/kernel/geom.py": "cf8f014e8d020f96c316b90194e83d6e6a4188daa7e4755f292d1455956761cc",
-      "astro/scripts/pen-and-ink/kernel/iso.py": "ca696283047d37bd323d87fd538f69fdc3aeaa3fe2443c715ea1cb7f3693f693",
+      "astro/scripts/pen-and-ink/kernel/iso.py": "f53b9c48f442b0e695af4079a9ff56203ace5a942835ccb1ae7c09311ccbc330",
       "astro/scripts/pen-and-ink/kernel/palette.json": "2c8a05cf2c28a7b0ac2926bc9b4bf04468ae5c7d0ab2cc20e2156090ae1781ba",
-      "astro/scripts/pen-and-ink/kernel/scene.py": "4de265da9a6686485c8e0f5e0f8324d192f0e90d94fa63ca950e55488bbe5468",
-      "astro/scripts/pen-and-ink/kernel/shade.py": "6df5b452db119cf0adf80bb217b8e2bb41d8d1cada8905b9cd5b505efbf82d89"
+      "astro/scripts/pen-and-ink/kernel/scene.py": "8f1fdc32f0096be589c92c32dc2ba8721a5c1247bc3a210f0b7877b602cd478b",
+      "astro/scripts/pen-and-ink/kernel/shade.py": "d6b2e57a1f90310fd74065a8c77b30c6d40c7f8c18cf111ff46d289632d3c884"
     },
     "pen-and-wash": {
-      ".claude/skills/pen-and-wash/SKILL.md": "cb090aedc987b5b992ddcc7f39e81bffde374a451a5fe43c85617df941e9c807",
+      ".claude/skills/pen-and-wash/SKILL.md": "cbae26d84a3e674c7858b11485b1762b233adec8e3f026257c0b6a9ffb5dff56",
       ".claude/skills/pen-and-wash/references/kernel.md": "6b73efa46152acbdbb2235f8f3aac2f2a5b627d9210f68aeb6924cd495bc58dc",
       ".claude/skills/pen-and-wash/references/look.md": "efb09f5b7439fd4e68ab53f3263b5be7efeebf53cc06d46c031725c236bbdb8a",
       ".claude/skills/pen-and-wash/references/rules.md": "01a01bfd81d33e992e32a6dfb72a87658b0019d864b51a9adc04f7f6460994e5"
     },
     "pen-and-wash code": {
-      "astro/scripts/library-art/checks/check_penwash.py": "8f901532db371a0ff5f193fc0a9e3c0ec294ca20e6c8a65cd554a5d9144ba2c9",
+      "astro/scripts/library-art/checks/check_penwash.py": "4e6232266a150d4b285ce0cfb4ad3b0313bd14ce8b9e4523c0a9c4353e8993e5",
       "astro/scripts/library-art/kernel/__init__.py": "341c7c22edd957866450716062fc10412b3ac1d15d43c61d94a9ea4487bf93a8",
-      "astro/scripts/library-art/kernel/hatching.py": "b0fc15c3aebf75a75129083a7d4ef123a24ba968512f45542233e4613f8a1b01",
+      "astro/scripts/library-art/kernel/hatching.py": "6fae1464fdd8b3ff7b081ae6debf61621bd2a769f17cfdc6cc6102eecdfc2175",
       "astro/scripts/library-art/kernel/penpicture.py": "d9e1ade21b1993b96e413152262c970a12a237cd43446a498b53873bc52969bc",
-      "astro/scripts/library-art/kernel/penwash.py": "ddf289bd251029189c82707797aa4e7b5b916a9a3427d2546a5cc21c685e08c4",
+      "astro/scripts/library-art/kernel/penwash.py": "df9277d448de3f4c55f283a2e40f08b713c90a532004a2b26a7152e3dc6f9d0b",
       "astro/scripts/library-art/kernel/primitives.py": "5f7d1b96775b693f38b824d8c4dc74b77e4a15b508ede449d4c424f36906b17a",
       "astro/scripts/library-art/kernel/tokens.py": "da7192a2b5efee5722eb35cf83628b5dcb05c607529ba554b6119737180e1e50"
     },

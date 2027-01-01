@@ -75,6 +75,7 @@ def main():
     ap.add_argument("--background", default=GROUND)
     ap.add_argument("--export", action="store_true")
     a = ap.parse_args()
+    a.out_dir = os.path.abspath(a.out_dir)  # rsvg-convert runs inside it, with paths that start with it
     if a.export:
         try:
             R.export(a.src, a.out_dir, a.name, a.tile_width, a.background)

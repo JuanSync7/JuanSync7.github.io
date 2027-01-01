@@ -8,6 +8,7 @@ import re
 import math
 import random
 from .primitives import D, SW, BASE_LIGHT, BASE_DARK
+from .hatching import tile_safe
 
 LIGHT = dict(BASE_LIGHT, shadeK="1", led="0", halo="0")
 DARK = dict(BASE_DARK, shadeK="1.9", led="0", halo="0")
@@ -15,22 +16,27 @@ _CLIP = [0]
 TILE_WIDTH = 760      # drawing px of the tile the hatch periods divide
 
 
-def defs(P, extra=""):
+def defs(P, extra="", tile=0):
+    """tile is the width the patterns must meet themselves across; TILE_WIDTH when not given."""
     h, h2 = P["hatch"], P["hatch2"]
-    s1 = TILE_WIDTH / (100 * 2 ** 0.5)   # 5.374: lines meet exactly at the tile edges
+    tile = tile or TILE_WIDTH
+    s1 = tile_safe(TILE_WIDTH / (100 * 2 ** 0.5), tile)   # 5.374 on the usual tile: lines meet exactly at the edges
+    k = tile / (40 * max(1, round(tile / 40)))            # the damask repeat, stretched to divide the tile
+    stretch = "" if k == 1 else f' patternTransform="scale({k:.6f},1)"'
     s2 = s1 / 2                          # 2.687: dense hatch for deep shadow
+    places = 4 if tile == TILE_WIDTH else 6      # another tile needs more, or rounding leaves a seam
     def lines(pid, sp, col, w, ang):
-        return (f'<pattern id="{pid}" width="{sp:.4f}" height="{sp:.4f}" patternUnits="userSpaceOnUse" patternTransform="rotate({ang})">'
-                f'<line x1="0" y1="-1" x2="0" y2="{sp + 1:.4f}" stroke="{col}" stroke-width="{w}" stroke-linecap="butt"/></pattern>')
+        return (f'<pattern id="{pid}" width="{sp:.{places}f}" height="{sp:.{places}f}" patternUnits="userSpaceOnUse" patternTransform="rotate({ang})">'
+                f'<line x1="0" y1="-1" x2="0" y2="{sp + 1:.{places}f}" stroke="{col}" stroke-width="{w}" stroke-linecap="butt"/></pattern>')
     # Two fills at tile-safe spacings, the deeper closer and finer; washify redraws them as tiers (ROOM_TONE).
     return (f'<defs>'
             + lines("hatch", s1, h, 0.7, 45)
             + lines("hatch2", s2, h2, 0.55, 45)
-            + f'<pattern id="xhatch" width="{s2:.4f}" height="{s2:.4f}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-              f'<line x1="0" y1="-1" x2="0" y2="{s2 + 1:.4f}" stroke="{h2}" stroke-width="0.7"/>'
-              f'<line x1="-1" y1="0" x2="{s2 + 1:.4f}" y2="0" stroke="{h}" stroke-width="0.6"/></pattern>'
+            + f'<pattern id="xhatch" width="{s2:.{places}f}" height="{s2:.{places}f}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+              f'<line x1="0" y1="-1" x2="0" y2="{s2 + 1:.{places}f}" stroke="{h2}" stroke-width="0.7"/>'
+              f'<line x1="-1" y1="0" x2="{s2 + 1:.{places}f}" y2="0" stroke="{h}" stroke-width="0.6"/></pattern>'
             + f'<pattern id="hlines" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0,2.5 H8" stroke="{h}" stroke-width="0.8"/></pattern>'
-            f'<pattern id="damask" width="40" height="56" patternUnits="userSpaceOnUse">'
+            f'<pattern id="damask" width="40" height="56" patternUnits="userSpaceOnUse"{stretch}>'
             f'<path d="M0,0 L20,28 L0,56 M40,0 L20,28 L40,56" fill="none" stroke="{h}" stroke-width="0.6"/>'
             f'<path d="M20,20 q4,4 0,8 q-4,-4 0,-8Z M20,36 q4,-4 0,-8 q-4,4 0,8Z M12,28 q4,-4 8,0 q-4,4 -8,0Z M28,28 q-4,-4 -8,0 q4,4 8,0Z" fill="none" stroke="{h}" stroke-width="0.6"/>'
             f'<circle cx="0" cy="0" r="1.6" fill="{h}"/><circle cx="40" cy="0" r="1.6" fill="{h}"/><circle cx="0" cy="56" r="1.6" fill="{h}"/><circle cx="40" cy="56" r="1.6" fill="{h}"/></pattern>'
@@ -119,11 +125,13 @@ def washify(P, body, tile=TILE_WIDTH):
     return re.sub(r'<(?:rect|polygon|path)\b[^>]*fill="url\(#(hatch2?|xhatch)\)"[^>]*/>', dup, body)
 
 
-def wrap(P, body, w, h, chalk):
-    body = washify(P, body, tile=TILE_WIDTH if w == TILE_WIDTH else 0)
+def wrap(P, body, w, h, chalk, tile=0):
+    """The finished SVG. tile is the width of a repeating tile the hatching must meet itself across; a plate
+    TILE_WIDTH wide is one without saying so."""
+    body = washify(P, body, tile=tile or (TILE_WIDTH if w == TILE_WIDTH else 0))
     g = '<g filter="url(#chalk)">' if chalk else "<g>"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-            f'{defs(P, chalk_filter() if chalk else "")}{g}\n{body}\n</g></svg>')
+            f'{defs(P, chalk_filter() if chalk else "", tile)}{g}\n{body}\n</g></svg>')
 
 
 def scaled(d, cx, cy, k, fn):

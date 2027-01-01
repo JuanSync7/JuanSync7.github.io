@@ -1,13 +1,14 @@
 """Checks for the pen-and-wash playbook.
 
 python3 checks/check_penwash.py LIGHT.svg DARK.svg --tile-width 760
-python3 checks/check_penwash.py --selftest LIGHT.svg   (a drawing with a pen picture: P8 to P11 each catch a planted fault)
+python3 checks/check_penwash.py --selftest LIGHT.svg   (a drawing with a pen picture: P5 and P8 to P11 each catch a planted fault)
 
 P1 monoline weights: every stroke-width sits in the tiers WEIGHTS spans (hairline, line, accent).
 P2 palette: every colour a mark, a style sheet, a filter or an animation names is a hex of the kernel palettes or mask white;
    a colour written any other way (a name, rgb(), hsl()) is off the palette.
 P3 shadow + hatching: every hatched shape is masked by its own shadow and has a soft tone just before it.
-P4 tile-safe hatching: hatch spacing makes lines meet exactly at the tile edges.
+P4 tile-safe hatching: the spacing of the patterns and of the ruled lines drawn for a tile makes them meet exactly at
+the tile edges.
 P5 shadows behind: every offset drop shadow is drawn before the shape that casts it.
 P6 seamless tile: rendered right edge continues into the left edge like any interior column.
 P7 theme parity: light and dark exports have the same structure.
@@ -144,6 +145,8 @@ def hatch_groups(svg):
         out.append({
             "id": m.group(3), "tier": m.group(1), "hand": m.group(2),
             "widths": sorted({float(w) for w in re.findall(r'<(?:polyline|path)[^>]*stroke-width="([\d.]+)"', inner)}),
+            "periods": [float(v) for v in re.findall(r'<path [^>]*data-period="([\d.]+)"', inner)],
+            "unmeasured": sum("data-period=" not in tag for tag in re.findall(r"<(?:polyline|path)\b[^>]*>", inner)),
             "points": [len(p.split()) for p in re.findall(r'<polyline points="([^"]+)"', inner)]
                       + [len(sub.split("L")) for dd in re.findall(r'<path d="([^"]+)"', inner) for sub in dd.split("M") if sub],
             "wash": f'data-wash="{m.group(3)}"' in inner,
@@ -192,7 +195,10 @@ def picture_depth(path, svg, theme):
         far, near = named[pid]
 
         def band(x0, y0, x1, y1):
-            top, bottom, left, right = (int(PICTURE_ZOOM * v) for v in (y + h * y0, y + h * y1, x + w * x0, x + w * x1))
+            edges = zip((y + h * y0, y + h * y1, x + w * x0, x + w * x1), (img.shape[0],) * 2 + (img.shape[1],) * 2)
+            top, bottom, left, right = (max(0, min(int(PICTURE_ZOOM * v), size)) for v, size in edges)
+            if top >= bottom or left >= right:
+                raise ValueError(f"picture {pid} has a band with no pixel inside the drawing")
             r = img[top:bottom, left:right]
             return float(np.abs(r - paper).mean())
         out.append((pid, theme, band(*far), band(*near)))
@@ -212,7 +218,7 @@ def main():
     ap.add_argument("light")
     ap.add_argument("dark", nargs="?")
     ap.add_argument("--tile-width", type=tile_width, default=0, help="width of a repeating tile; 0 = not tiled")
-    ap.add_argument("--selftest", action="store_true", help="plant a fault for each of P8 to P11 in LIGHT and catch it")
+    ap.add_argument("--selftest", action="store_true", help="plant a fault for P5 and each of P8 to P11 in LIGHT and catch it")
     a = ap.parse_args()
     if a.selftest:
         selftest(a.light)
@@ -246,17 +252,18 @@ def main():
             n = a.tile_width / period
             if abs(n - round(n)) > 1e-3:
                 bad_p.append(f"{pid}: {n:.3f} periods")
-        rep.add("P4 tile-safe hatching", not bad_p, "; ".join(bad_p) or f"all hatch periods divide {a.tile_width:g}")
+        ruled = [g for g in hatch_groups(L) if g["hand"] == "ruled" and g["tier"] != "scumble"]
+        drawn = [(g["id"], v) for g in ruled for v in g["periods"]]
+        bad_p += [f"{gid}: {a.tile_width / v:.3f} periods" for gid, v in drawn if abs(a.tile_width / v - round(a.tile_width / v)) > 1e-3]
+        bad_p += [f"{g['id']}: {g['unmeasured']} ruled sets not drawn for a tile" for g in ruled if g["unmeasured"]]
+        rep.add("P4 tile-safe hatching", not bad_p,
+                "; ".join(bad_p[:5]) or f"all hatch periods divide {a.tile_width:g}, {len(drawn)} ruled sets measured")
     else:
         rep.add("P4 tile-safe hatching", True, "not a tile, skipped")
 
-    late = []
-    for m in re.finditer(r'<g transform="translate\([\d. ]+\)"><path d="([^"]+)"', body):
-        d = m.group(1)
-        nxt = body.find(f'd="{d}"', m.end())
-        if nxt == -1:
-            late.append(d[:24])
-    rep.add("P5 shadows behind", not late, f"{len(late)} drop shadows without a later casting shape" if late else "all drop shadows precede their shape")
+    judged, late = drop_shadows(body)
+    rep.add("P5 shadows behind", not late, f"{judged} drop shadows, {len(late)} without a later casting shape" if late
+            else f"{judged} drop shadows, all precede their shape")
 
     if a.tile_width:
         img = luminance(render(a.light, 1.0, background=palette("light")["ground"]))
@@ -293,6 +300,17 @@ def main():
     sys.exit(1 if rep.print() else 0)
 
 
+def drop_shadows(body):
+    """-> (the drop shadows judged, the path starts of those whose casting shape is not drawn after them). A shadow is
+    a translated group that opens with its path, behind the mask washify gives a hatched one."""
+    judged, late = 0, []
+    for m in re.finditer(r'<g transform="translate\([\d. ]+\)">(?:<mask\b.*?</mask>)?<path d="([^"]+)"', body, flags=re.S):
+        judged += 1
+        if body.find(f'd="{m.group(1)}"', _close(body, m.start())) == -1:
+            late.append(m.group(1)[:24])
+    return judged, late
+
+
 def off_tier(g):
     """The line widths of a hatch group that are not its tier's."""
     return [w for w in g["widths"] if abs(w - TONES[int(g["tier"])][1]) > SAME_WIDTH]
@@ -303,7 +321,7 @@ def wrong_hand(g):
 
 
 def selftest(light):
-    """P8 to P11 each still catch the drawing they exist to stop: a tier drawn at another width, a room hatch laid
+    """P5 and P8 to P11 each still catch the drawing they exist to stop: a shadow drawn after its shape, a tier drawn at another width, a room hatch laid
     over a wash, a picture redrawn ruled, and a picture whose far band is its near one."""
     svg = read(light)
     lines = [g for g in hatch_groups(svg) if g["tier"] != "scumble"]
@@ -323,7 +341,9 @@ def selftest(light):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(swapped)
         depth = picture_depth(path, swapped, "light")
+    late = '<g transform="translate(4 4)"><mask id="late"><path d="M0,0 H1 V1Z"/></mask><path d="M0,0.5 H1.5 V1Z"/></g>'
     cases = {
+        "P5 a shadow drawn after its shape": drop_shadows('<path d="M0,0.5 H1.5 V1Z"/>' + late)[1],
         "P8 a tier at another width": off_tier(groups(r'stroke-width="[\d.]+"', 'stroke-width="0.9"', pic)),
         "P9 a hatch laid over a wash": groups(">", f'><polygon points="0,0 1,0 1,1" data-wash="{room}"/>', room)["wash"],
         "P10 a picture drawn ruled": wrong_hand(groups('data-hand="free"', 'data-hand="ruled"', pic)),
