@@ -6084,6 +6084,144 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2027-01-01",
+      "focus": "chip design",
+      "main": "2027-01-01-abut",
+      "search": "2027-01-01-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 606,
+          "picks": 6
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "github trending",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "kevintownsend/abut",
+          "url": "https://github.com/kevintownsend/abut",
+          "what": "A command line tool that adds feedthrough ports and wires to SystemVerilog from a routes file, for chip blocks placed edge to edge.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-30",
+          "area": "AI for chip design",
+          "fit": 5,
+          "fitWhy": "The profile asks for RTL and flow automation and prefers deterministic tools. It calls no model and is meant to stop with an error instead of guessing.",
+          "verdict": "study",
+          "caution": "1 star and about a week old. It does not choose paths or check pins that touch with no gap. Its OpenTitan test uses random routes with no floorplan or simulation. Nothing from it was run, and it needs a security review before use. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "Maniir/OpenLATCH",
+          "url": "https://github.com/Maniir/OpenLATCH",
+          "what": "A compiler that builds small latch-array memories as hard macros for the SKY130 open process design kit.",
+          "language": "Rust",
+          "license": "BSD-3-Clause",
+          "stars": 17,
+          "lastActivity": "2026-12-24",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile asks for EDA flow automation. It places and wires the cells itself and leaves the checking to outside layout tools.",
+          "verdict": "study",
+          "caution": "17 stars. Its size and timing figures are its own and were not rerun, and no silicon result was seen. Layout and checks need outside tools and the process files. Only parts of the README were read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "alienx-tech/Niroopi",
+          "url": "https://github.com/alienx-tech/Niroopi",
+          "what": "Contract blocks added to SystemVerilog, turned into assertions and proved one module at a time with open tools.",
+          "language": "Go",
+          "license": "Apache-2.0",
+          "stars": 2,
+          "lastActivity": "2026-12-29",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile asks for verification and lint. A parent module is proved against its child's contract, and the report lists what is trusted.",
+          "verdict": "study",
+          "caution": "2 stars. A proof covers what the contract says and no more, and some results can stay bounded. Only parts of the README were read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "yash-agrawal20/dram-controller-dv",
+          "url": "https://github.com/yash-agrawal20/dram-controller-dv",
+          "what": "A small DRAM controller with a UVM testbench, assertions, formal proofs and mutation testing on open tools.",
+          "language": "SystemVerilog",
+          "license": "MIT",
+          "stars": 1,
+          "lastActivity": "2026-12-27",
+          "area": "AI for chip design",
+          "fit": 4,
+          "fitWhy": "The profile asks for verification, and the project tests its own checkers with planted bugs.",
+          "verdict": "study",
+          "caution": "1 star. Its results are the author's own and were not rerun. It says the controller is not standard compliant and has no silicon. Only parts of the README were read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "bofadesium/proven-testbench",
+          "url": "https://github.com/bofadesium/proven-testbench",
+          "what": "An agent that turns a circuit's function table into SystemVerilog tests whose answer key is proved.",
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "lastActivity": "2026-12-30",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The profile asks for verification agents. A model's answer counts only after a person, a proof checker or a simulator confirms it.",
+          "verdict": "watch",
+          "caution": "1 star. It calls a hosted paid model from an outside provider with an API key, so designs leave the machine. Its bug counts were not rerun. Only parts of the README were read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "czechiuu/gds-process-3d",
+          "url": "https://github.com/czechiuu/gds-process-3d",
+          "what": "An agent skill that turns a GDSII chip layout and a process record into an editable 3D model.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 4,
+          "lastActivity": "2026-12-29",
+          "area": "AI for chip design",
+          "fit": 3,
+          "fitWhy": "The profile asks for agent skills and chip design tools. The skill audits the layout and flags missing process evidence before it models anything.",
+          "verdict": "watch",
+          "caution": "4 stars. A skill runs inside an agent with its access, so it needs a security review before use. It needs KLayout and Blender. Only the start of the README and the skill file were read. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -7102,6 +7240,38 @@
       "area": "Coding-agent ecosystem",
       "verdict": "study",
       "firstSeen": "2026-12-31"
+    },
+    {
+      "repo": "kevintownsend/abut",
+      "url": "https://github.com/kevintownsend/abut",
+      "what": "A command line tool that adds feedthrough ports and wires to SystemVerilog from a routes file, for chip blocks placed edge to edge.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2027-01-01"
+    },
+    {
+      "repo": "Maniir/OpenLATCH",
+      "url": "https://github.com/Maniir/OpenLATCH",
+      "what": "A compiler that builds small latch-array memories as hard macros for the SKY130 open process design kit.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2027-01-01"
+    },
+    {
+      "repo": "alienx-tech/Niroopi",
+      "url": "https://github.com/alienx-tech/Niroopi",
+      "what": "Contract blocks added to SystemVerilog, turned into assertions and proved one module at a time with open tools.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2027-01-01"
+    },
+    {
+      "repo": "yash-agrawal20/dram-controller-dv",
+      "url": "https://github.com/yash-agrawal20/dram-controller-dv",
+      "what": "A small DRAM controller with a UVM testbench, assertions, formal proofs and mutation testing on open tools.",
+      "area": "AI for chip design",
+      "verdict": "study",
+      "firstSeen": "2027-01-01"
     }
   ],
   "seen": [
@@ -8132,6 +8302,30 @@
     {
       "repo": "konandesignsin/rectlint",
       "day": "2026-12-31"
+    },
+    {
+      "repo": "kevintownsend/abut",
+      "day": "2027-01-01"
+    },
+    {
+      "repo": "Maniir/OpenLATCH",
+      "day": "2027-01-01"
+    },
+    {
+      "repo": "alienx-tech/Niroopi",
+      "day": "2027-01-01"
+    },
+    {
+      "repo": "yash-agrawal20/dram-controller-dv",
+      "day": "2027-01-01"
+    },
+    {
+      "repo": "bofadesium/proven-testbench",
+      "day": "2027-01-01"
+    },
+    {
+      "repo": "czechiuu/gds-process-3d",
+      "day": "2027-01-01"
     }
   ],
   "featured": [
@@ -8319,6 +8513,11 @@
       "repo": "VW602/pinback",
       "day": "2026-12-31",
       "id": "2026-12-31-pinback"
+    },
+    {
+      "repo": "kevintownsend/abut",
+      "day": "2027-01-01",
+      "id": "2027-01-01-abut"
     }
   ]
 }

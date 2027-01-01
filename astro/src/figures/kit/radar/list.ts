@@ -38,3 +38,4 @@ export { default as r2026_12_28_skillrouter } from './2026-12-28-skillrouter';
 export { default as r2026_12_29_cascading_forgetting } from './2026-12-29-cascading-forgetting';
 export { default as r2026_12_30_croncierge } from './2026-12-30-croncierge';
 export { default as r2026_12_31_pinback } from './2026-12-31-pinback';
+export { default as r2027_01_01_abut } from './2027-01-01-abut';
