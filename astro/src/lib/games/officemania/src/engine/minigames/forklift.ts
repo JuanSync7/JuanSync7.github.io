@@ -115,7 +115,7 @@ export const forklift: MiniGame<Forklift> = {
       const way = wayToBay(data, data.at) ?? [];
       const to = driver ? fullName(driver) : "";
       return {
-        teach: `You can see the stock room. Tell ${driver ? fullName(driver) : "your driver"} each move to the loading bay. Keep off the crates.`,
+        teach: `You see the stock room. Tell ${driver ? fullName(driver) : "your driver"} each move (up, down, left, right, as drawn) to the Bay. Keep off the crates.`,
         side: data.side,
         at: data.at,
         bay: data.bay,
@@ -126,7 +126,7 @@ export const forklift: MiniGame<Forklift> = {
       };
     }
     return {
-      teach: `You drive the forklift and cannot see the stock room. Ask ${spotter ? fullName(spotter) : "your spotter"} for each move.`,
+      teach: `You drive the forklift and cannot see the stock room. Ask ${spotter ? fullName(spotter) : "your spotter"} for each move. A bump into a wall or crate moves nothing.`,
       moves: CONFIG.window.grid_moves,
       ...progress,
     };

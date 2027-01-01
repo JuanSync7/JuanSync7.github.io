@@ -56,8 +56,8 @@ export const parcel: MiniGame<Parcel> = {
     const where = { item: data.item, chain: people.map(fullName), step: data.step, with: name(holder), for: name(last), turn: role === data.step, holding: data.step > 0 && role === holder };
     const whose = role === last ? "you" : name(last);
     if (data.step === 0) {
-      if (role === 0) return { teach: `The ${data.item} for ${whose} is in the post room. Book it out, then hand it to ${name(1)}.`, ...where };
-      return { teach: `The ${data.item} for ${whose} is in the post room. It comes to you from ${name(role - 1)}.`, ...where };
+      if (role === 0) return { teach: `The ${data.item} for ${whose} is in the post room. Book it out. You then get a hand-over code to tell ${name(1)}.`, ...where };
+      return { teach: `The ${data.item} for ${whose} is in the post room. Wait: ${name(role - 1)} brings it, with a code for you to type.`, ...where };
     }
     if (role === holder) {
       const code = data.codes[holder] ?? "";
@@ -68,7 +68,7 @@ export const parcel: MiniGame<Parcel> = {
       return { teach: `${name(holder)} has the ${data.item} for ${whose}. Ask for the hand-over code and type it.`, digits: (data.codes[holder] ?? "").length, tries: data.tries, ...where };
     }
     if (role < holder) return { teach: `You passed the ${data.item} on. It is with ${name(holder)} now.`, ...where };
-    return { teach: `The ${data.item} for ${whose} is with ${name(holder)}. It comes to you from ${name(role - 1)}.`, ...where };
+    return { teach: `The ${data.item} for ${whose} is with ${name(holder)}. Wait: ${name(role - 1)} brings it, with a code for you to type.`, ...where };
   },
   // Only whoever holds the parcel is shown its code. A code is three digits, which can turn up in a count by
   // chance, so what is hidden is the sentence that says it. The engine test reads the field as well.
