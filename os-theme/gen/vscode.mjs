@@ -16,7 +16,7 @@ function colors(th, day) {
     foreground: th.fg,
     'selection.background': th.selection,
     'textLink.foreground': th.link,
-    'textLink.activeForeground': th.signalFill,
+    'textLink.activeForeground': th.link,
     'editor.background': th.bg,
     'editor.foreground': th.fg,
     'editorCursor.foreground': th.cursor,

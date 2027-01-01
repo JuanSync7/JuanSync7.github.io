@@ -50,6 +50,27 @@ check 'the cursor can be seen in every theme file (3:1)' cursors
 raw_cursor() { cursors '#f04a0e' | grep -q '^day: cursor #f04a0e is 2\.8[0-9]:1'; }
 check 'the site orange as the day cursor is refused' raw_cursor
 
+links() { # a VS Code link reads at AA on every ground it is set on, at rest and while hovered or pressed
+  node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    const [here, plant] = process.argv.slice(1);
+    const { contrast } = await import(`${here}/gen/palette.mjs`);
+    let bad = 0;
+    for (const name of ["day", "night"]) {
+      const c = JSON.parse(readFileSync(`${here}/vscode/juansync-theme/themes/juansync-${name}-color-theme.json`, "utf8")).colors;
+      if (plant) c["textLink.activeForeground"] = plant;
+      for (const link of ["textLink.foreground", "textLink.activeForeground"])
+        for (const ground of ["editor.background", "editorWidget.background", "sideBar.background"]) {
+          const r = contrast(c[link], c[ground]);
+          if (!(r >= 4.5)) { console.log(`${name}: ${link} ${c[link]} on ${ground} is ${r.toFixed(2)}:1`); bad = 1; }
+        }
+    }
+    process.exit(bad);' "$HERE" "$@"
+}
+check 'VS Code links read at AA, at rest and pressed' links
+raw_link() { links '#f04a0e' | grep -q '^day: textLink.activeForeground #f04a0e on editor.background is 2\.8[0-9]:1'; }
+check 'the site orange as the day link is refused' raw_link
+
 echo 'values live in one config file (R-CODE-3)'
 literals() {
   grep -rnE '1\.1\.1\.1|example\.com|speed\.cloudflare\.com|github\.com/google/fonts|count=16384|-mmin \+10|-mtime \+60' \
