@@ -168,6 +168,165 @@
   text-align: right;
 }
 
+/* A parcel's way: the desks it passes through, one under the other in order. The desk that has it is
+   marked in ink, the desks it has left are quiet. */
+.om-game .om-chain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--pp-om-tight);
+  padding: 0;
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-small);
+  list-style: decimal inside;
+}
+
+.om-chain [data-at='on'] span {
+  padding: 0 var(--pp-om-tight);
+  background: var(--pp-ink-strong);
+  color: var(--pp-ground);
+}
+
+.om-chain [data-at='past'] {
+  color: var(--pp-ink-muted);
+}
+
+/* A diary: two columns of times. A free time is a key; a busy one is read and cannot be pressed. */
+.om-game .om-diary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pp-om-tight) var(--pp-om-key-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.om-diary .om-key {
+  width: 100%;
+}
+
+.om-busy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--nt-hit);
+  color: var(--pp-ink-muted);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-label);
+}
+
+/* The stock room from above: a square each. The forklift is the one filled mark in the signal, a crate is
+   solid ink, the loading bay an open dashed square, and free floor a quiet outline. */
+.om-floor {
+  display: grid;
+  gap: var(--pp-om-lane-gap);
+  width: 100%;
+  margin-inline: auto;
+}
+
+.om-square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid var(--pp-rule);
+  color: var(--pp-ink-strong);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-caption);
+}
+
+.om-square[data-what='fork'] {
+  border-color: var(--pp-signal);
+  background: var(--pp-signal);
+  color: var(--pp-on-signal);
+  font-weight: var(--pp-w-title);
+}
+
+.om-square[data-what='bay'] {
+  border: var(--nt-quote-rule-w) dashed var(--pp-ink-strong);
+}
+
+.om-square[data-what='crate'] {
+  border-color: var(--pp-ink-strong);
+  background: var(--pp-ink-strong);
+  color: var(--pp-ground);
+}
+
+/* The driver's four moves, laid out as they point. */
+.om-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pp-om-lane-gap);
+  width: min(100%, calc(3 * var(--pp-om-square)));
+  margin-inline: auto;
+}
+
+.om-pad .om-key {
+  padding: 0;
+}
+
+.om-pad [data-move='U'] {
+  grid-area: 1 / 2;
+}
+
+.om-pad [data-move='L'] {
+  grid-area: 2 / 1;
+}
+
+.om-pad [data-move='R'] {
+  grid-area: 2 / 3;
+}
+
+.om-pad [data-move='D'] {
+  grid-area: 3 / 2;
+}
+
+/* A half of the cables: a name a row down each side and the cables between them, on the paper itself.
+   The one edge drawn is the torn one, dashed, on the side the other phone sits. */
+.om-cables {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0 var(--pp-om-tight);
+  font-family: var(--pp-mono);
+  font-size: var(--pp-fs-small);
+  color: var(--pp-ink-strong);
+}
+
+.om-cables[data-torn='leaves'] {
+  padding-right: var(--pp-om-tight);
+  border-right: var(--nt-quote-rule-w) dashed var(--pp-face-line);
+}
+
+.om-cables[data-torn='arrives'] {
+  padding-left: var(--pp-om-tight);
+  border-left: var(--nt-quote-rule-w) dashed var(--pp-face-line);
+}
+
+.om-game .om-cables ul {
+  padding: 0;
+  list-style: none;
+}
+
+.om-cables li {
+  display: flex;
+  align-items: center;
+  height: var(--nt-hit);
+  white-space: nowrap;
+}
+
+.om-cables svg {
+  width: 100%;
+  height: 100%;
+}
+
+.om-cables path {
+  fill: none;
+  stroke: var(--pp-ink-strong);
+  stroke-width: var(--nt-quote-rule-w);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
 .om-junction {
   width: min(100%, var(--pp-om-junction-w));
   margin-inline: auto;

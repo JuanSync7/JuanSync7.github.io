@@ -29,3 +29,6 @@ const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'obj
 
 /** One named field of a thing a task's view lists, or null. */
 export const field = (x: unknown, key: string): unknown => (isRecord(x) && key in x ? x[key] : null);
+
+/** A thing a task's view lists, as its fields: empty when it is no such thing. */
+export const fields = (x: unknown): Record<string, unknown> => (isRecord(x) ? x : {});

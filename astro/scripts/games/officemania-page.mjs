@@ -259,7 +259,7 @@ try {
 }
 
 // Waiting on a colleague is part of the game, so only work done alone can be called stuck.
-const stuck = ['polish_profile', 'timesheet', 'printer', 'approve'].filter((k) => (waited[k] ?? 0) >= 10 && !acted[k]);
+const stuck = ['polish_profile', 'timesheet', 'printer', 'approve', 'water_plants'].filter((k) => (waited[k] ?? 0) >= 10 && !acted[k]);
 console.log('the person heard a colleague\'s line:', person.count.heard, 'times; said from a card and found in chat with its fact:', person.count.withFact, 'of', person.count.withFact + person.count.bare, 'looked for; acted on:', JSON.stringify(acted));
 console.log('kinds of task dealt to the person:', Object.keys(waited).sort().join(', '));
 console.log('cards that closed while the person reached for them:', closedUnderHand);

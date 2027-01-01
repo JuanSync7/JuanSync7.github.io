@@ -254,7 +254,7 @@ The screen everyone sees: the company, the CEO meter, the news, the quarters and
 |---|---|---|---|---|---|---|
 | 1 Office screen | office, the big screen | gap | `--pp-om-screen-gap` | src/styles/tokens/games.css:141 | var(--hf-space-10) → 40px | officemania-lobby, read in 2 files |
 | 3 CEO meter | target, quarter clock | padding down | `--pp-om-section-pad` | src/styles/tokens/games.css:142 | var(--hf-space-6) → 24px | officemania-lobby, read in 2 files |
-| 4 Meter bar | bar, progress | height | `--pp-om-meter-big` | src/styles/tokens/games.css:164 | var(--hf-space-6) → 24px | - |
+| 4 Meter bar | bar, progress | height | `--pp-om-meter-big` | src/styles/tokens/games.css:166 | var(--hf-space-6) → 24px | - |
 | 5 Office news | news, ticker | padding down | `--pp-om-section-pad` | src/styles/tokens/games.css:142 | var(--hf-space-6) → 24px | officemania-lobby, read in 2 files |
 | 5 Office news | news, ticker | gap | `--pp-om-stack` | src/styles/tokens/games.css:143 | var(--hf-space-4) → 16px | officemania-lobby, officemania-task, read in 3 files |
 | 1 Office screen | office, the big screen | gap | `--pp-om-side-gap` | src/styles/tokens/games.css:155 | var(--hf-space-12) → 48px | read in 2 files |
