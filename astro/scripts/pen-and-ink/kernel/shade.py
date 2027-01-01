@@ -84,8 +84,9 @@ def tone(n, light=LIGHT):
 
 
 def spacing(t):
-    """World units between strokes at tone t: about 8.5 lit, about 1.9 in the deepest shadow."""
-    return 8.5 - 6.6 * t
+    """World units between strokes at tone t: about 8.5 lit, about 1.9 in the deepest shadow. A tone past 1 (a key very near, a large grad) is as dark as 1:
+    a step of zero or less would never end a face."""
+    return 8.5 - 6.6 * min(t, 1.0)
 
 
 def width(t):

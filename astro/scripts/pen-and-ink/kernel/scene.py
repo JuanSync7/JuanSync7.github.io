@@ -6,6 +6,7 @@ level it sits at: ("x", 465) is the face x = 465 looking toward +X; points on it
 
 Every part that carries a pass marks it (detail.PASSES), and parts the checks read carry data- attributes.
 """
+import html
 import math
 import re
 
@@ -407,5 +408,5 @@ class Scene(object):
         return ('<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s" viewBox="%.0f %.0f %.0f %.0f" '
                 'data-passes="%s" style="width: 100%%; height: 100%%; display: block" stroke-linejoin="round" '
                 'stroke-linecap="round"><defs>%s%s</defs><g%s>%s</g></svg>'
-                % (label.replace('"', "'"), x0, y0, x1 - x0, y1 - y0, passes, "".join(self.clips), filt,
+                % (html.escape(label, quote=True), x0, y0, x1 - x0, y1 - y0, passes, "".join(self.clips), filt,
                    ' filter="url(#ink)"' if wobble else "", "".join(self.items)))

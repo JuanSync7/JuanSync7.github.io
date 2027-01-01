@@ -3,7 +3,8 @@
 //   npm run blueprint:check                every spec against its component or page, every view
 //   npm run blueprint:selftest             breaks specs and code on purpose; each must be caught
 //   npm run blueprint -- <id> [--store]    the A3 sheets, day and night: figures-out/blueprint-<id>[-phone][-night].png, or
-//                                          with --store public/blueprints/ (the design system's copy)
+//                                          with --store public/blueprints/ (the design system's copy); a view with
+//                                          a problem or no sheet fails the run and is not stored
 //   npm run blueprint -- all --store       every sheet
 // Options: --url=<server> (default http://127.0.0.1:4321). Needs Playwright's Chromium.
 import { chromium } from 'playwright';
@@ -90,11 +91,16 @@ const ids = id === 'all' ? allIds() : [id];
 const r = [];
 for (const k of ids) r.push(...(await results(`sheets&only=${k}`)));
 await browser.close();
-const dir = args.includes('--store') ? 'public/blueprints' : 'figures-out';
-mkdirSync(dir, { recursive: true });
+// A view with a problem or with no sheet is named and fails the run. Its sheet, if it has one, is written to
+// figures-out to be looked at, never over the stored copy.
 for (const x of r) {
+  const stored = args.includes('--store') && !x.problems.length;
+  if (!x.sheet) console.error(`  ${x.id} (${x.view}): no sheet`);
+  for (const p of x.problems) console.error(`  ${x.id} (${x.view}): ${p}`);
   if (!x.sheet) continue;
-  const stem = `${args.includes('--store') ? '' : 'blueprint-'}${x.id}${x.view === 'desktop' ? '' : `-${x.view}`}`;
+  const dir = stored ? 'public/blueprints' : 'figures-out';
+  mkdirSync(dir, { recursive: true });
+  const stem = `${stored ? '' : 'blueprint-'}${x.id}${x.view === 'desktop' ? '' : `-${x.view}`}`;
   // the day sheet as <stem>.png, the night sheet as <stem>-night.png
   for (const [name, data] of [
     [`${stem}.png`, x.sheet],
@@ -105,3 +111,4 @@ for (const x of r) {
     console.log(`wrote ${dir}/${name}${x.problems.length ? ` (with ${x.problems.length} problem(s))` : ''}`);
   }
 }
+process.exit(r.some((x) => x.problems.length || !x.sheet) ? 1 : 0);

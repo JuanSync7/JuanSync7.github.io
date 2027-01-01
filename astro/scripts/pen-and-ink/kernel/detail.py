@@ -3,6 +3,7 @@ review rounds to plan for, so the work stops when the level's passes and LOOK.md
 
 The Scene marks each pass itself when its parts are drawn (see scene.py), so a drawing cannot claim a pass it skipped.
 """
+import re
 
 # Each pass, in the order it is drawn, and the part of the Scene that marks it.
 PASSES = (
@@ -37,7 +38,7 @@ def level_for(request):
     """The level a request asks for, from its words; DEFAULT when it names none."""
     text = (request or "").lower()
     for level, words in _WORDS:
-        if any(w in text for w in words):
+        if any(re.search(r"\b%s\b" % re.escape(w), text) for w in words):
             return level
     return DEFAULT
 

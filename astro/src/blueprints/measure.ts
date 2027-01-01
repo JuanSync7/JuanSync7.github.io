@@ -100,7 +100,8 @@ function read(
     case 'edge-x':
     case 'edge-y': {
       const shadow = [...cs.boxShadow.matchAll(/(-?[\d.]+)px/g)].map((x) => parseFloat(x[1] ?? '0'));
-      return { v: (m === 'edge-x' ? shadow[0] : shadow[1]) ?? 0, a: [B.x + B.w, B.y + B.h], b: null };
+      // no lengths is no edge at all, never an edge of 0
+      return { v: (m === 'edge-x' ? shadow[0] : shadow[1]) ?? NaN, a: [B.x + B.w, B.y + B.h], b: null };
     }
   }
 }
@@ -174,7 +175,9 @@ function measureRoot(root: HTMLElement | null, spec: Blueprint, view: View, size
     const driven = drives(s, el, root, ends, r.v, expected, pseudo);
     sizes.push({ ...s, actual: r.v, expected, driven, a: r.a, b: r.b });
     const where = `${s.measure} of ${spec.parts.find((p) => p.id === s.part)?.name ?? s.part}`;
-    if (!(Math.abs(r.v - expected) <= 0.5))
+    // a token that is gone reads as 0px, which an absent edge or border would match
+    if (!style(el).getPropertyValue(s.token).trim()) problems.push(`${where}: ${s.token} is not defined`);
+    else if (!(Math.abs(r.v - expected) <= 0.5))
       problems.push(`${where} is ${r.v.toFixed(1)}px, ${s.token} is ${expected.toFixed(1)}px`); // prettier-ignore
     else if (!driven) problems.push(`${where} matches ${s.token} but does not follow it: a literal sets it`);
   }

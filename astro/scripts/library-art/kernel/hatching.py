@@ -205,7 +205,9 @@ def hatch(d, shape, tone, ang=45, hand="ruled", seed=0, grade=None, colour="hatc
         # One path per set, a subpath per line: the same lines, a fraction of the markup.
         if lines:
             path = "".join("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in line) for line in lines)
-            d.o.append(f'<path d="{path}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
+            run = abs(math.sin(math.radians(a)))          # how far along x the set repeats; level lines meet any tile
+            period = f' data-period="{s / run if run > 1e-9 else tile:.6f}"' if tile else ""
+            d.o.append(f'<path d="{path}"{period} fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round"/>')
     d.o.append('</g>')
 
 
