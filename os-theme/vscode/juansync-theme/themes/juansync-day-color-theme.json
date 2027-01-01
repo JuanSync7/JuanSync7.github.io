@@ -9,7 +9,7 @@
     "foreground": "#33383f",
     "selection.background": "#d9cfbb",
     "textLink.foreground": "#a8340c",
-    "textLink.activeForeground": "#f04a0e",
+    "textLink.activeForeground": "#a8340c",
     "editor.background": "#ece2cd",
     "editor.foreground": "#33383f",
     "editorCursor.foreground": "#e9490e",
