@@ -34,8 +34,13 @@ export type Kind =
   | 'axle' // a cross axle along z
   | 'slope33' // 3 deep, 1 stud row then a 33 degree face, 3 plates tall
   | 'inv45' // inverted 45 degree slope, 2 deep: flat studded top, the underside rising away
+  | 'inv33' // inverted 33 degree slope, 3 deep: flat studded top, gentle 33 degree underside
   | 'curve3' // curved slope, 3 long, a brick tall (50950)
   | 'quarter' // 1 x 1 quarter-round tile: a rounded corner
+  | 'halfround' // 1 x 1 half-round D-tile (24246): sleepy eyes, rounded tabs, paw toes
+  | 'oval' // 1 x 2 plate with rounded ends (35480): ribbon loops, rounded paws, organic links
+  | 'ovaltile' // 1 x 2 smooth tile with rounded ends (1126): ribbon straps, rounded caps
+  | 'pyramid' // 1 x 1 x 2/3 quadruple convex pyramid slope (22388): cinched ribbon knots, spikes
   | 'roundtile' // round tile, 1 x 1 or 2 x 2: lights, wheel caps, a camera lens
   | 'cone' // 1 x 1 cone, 3 plates, an open stud on top
   | 'bar' // a bar 3.2 mm across standing in a hollow stud, h plates long (Bar 4L, 10 plates): antennas, stalks
@@ -43,7 +48,7 @@ export type Kind =
   | 'hinge' // a click hinge plate 2 x 1, its knuckle along its far side (local v = 1), one finger or two: see legopose
   | 'jumper'; // a 1 x 2 plate with one stud in its centre: what sits on it moves half a stud
 
-export const KINDS: Kind[] = ['brick', 'plate', 'tile', 'grille', 'technic', 'slope45', 'slope33', 'inv45', 'cheese', 'curve2', 'curve3', 'curve4', 'wedge', 'quarter', 'round', 'roundtile', 'cone', 'dome', 'bar', 'wheel', 'axle', 'bracket', 'hinge', 'jumper']; // prettier-ignore
+export const KINDS: Kind[] = ['brick', 'plate', 'tile', 'grille', 'technic', 'slope45', 'slope33', 'inv45', 'inv33', 'cheese', 'curve2', 'curve3', 'curve4', 'wedge', 'quarter', 'halfround', 'oval', 'ovaltile', 'pyramid', 'round', 'roundtile', 'cone', 'dome', 'bar', 'wheel', 'axle', 'bracket', 'hinge', 'jumper']; // prettier-ignore
 
 export interface Piece {
   kind: Kind;
@@ -71,6 +76,8 @@ export interface Piece {
   /** A piece of a sub-assembly: its name, and where its grid sits in the model's. */
   sub?: string;
   pose?: Pose;
+  /** Sub-assemblies built apart on the pad: [start, end] in 0..1 when the finished unit docks onto its parent joint. */
+  dock?: [number, number];
 }
 
 /** Plates per stud of height, and the height of a technic hole above the brick's bottom. */
@@ -78,7 +85,7 @@ export const PLATE = 0.4;
 export const HOLE_Y = 1.75;
 const WEDGE_TIP = 1; // as the real wing plates (41769, 41770): one stud wide at the tip
 // A jumper's one stud is off the grid (between its cells): it is a joint of its own (legojoint).
-const SMOOTH: Kind[] = ['jumper', 'tile', 'grille', 'cheese', 'curve2', 'curve3', 'curve4', 'dome', 'wheel', 'axle', 'quarter', 'roundtile', 'bar']; // prettier-ignore
+const SMOOTH: Kind[] = ['jumper', 'tile', 'grille', 'cheese', 'curve2', 'curve3', 'curve4', 'dome', 'wheel', 'axle', 'quarter', 'halfround', 'ovaltile', 'pyramid', 'roundtile', 'bar']; // prettier-ignore
 /** Ramps whose top carries studs only on their first row. */
 const STUD_ROW: Kind[] = ['slope45', 'slope33'];
 
@@ -183,7 +190,7 @@ export const socketsOf = (p: Piece): string[] =>
   p.kind === 'wheel' || p.kind === 'axle'
     ? []
     : footprint(p)
-        .fill.filter(([i]) => p.kind !== 'inv45' || i === 0)
+        .fill.filter(([i]) => (p.kind !== 'inv45' && p.kind !== 'inv33') || i === 0)
         .map(([i, j]) => {
           const [x, z] = cellOf(p, i, j);
           return key(x, p.y, z);

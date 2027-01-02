@@ -5,12 +5,14 @@ import NightFooter from '../../components/layout/NightFooter.astro';
 import FigureCanvas from '../../components/ui/FigureCanvas.tsx';
 import { AREA, draftLayout, titleFields } from '../../figures/kit/drawing/scene';
 import { build } from '../../figures/kit/legoswap';
+import { EEYORE, eeyoreQueue } from '../../figures/kit/legoeeyore';
 import { F1 } from '../../figures/kit/legoformula';
 
 // The drawing's text is DOM, set from the same layout the figure draws by, so it lines up.
 const layout = draftLayout('rearwing');
 const pct = (f: number): string => `${(f * 100).toFixed(2)}%`;
 const pieces = build(F1).length;
+const eeyorePieces = build(EEYORE, eeyoreQueue).length;
 const stud = Math.round(layout.sketch.scale * 1000);
 const steps = [
   ['Brief', 'Name the object and what makes it read as itself. Pick a scale: one stud is its real width over the studs you can spare.'],
@@ -100,6 +102,14 @@ npm run figure -- lego-f1                 # the build, audited`;
         grid. Below is the whole car, built and taken apart in the order a person would.
       </p>
       <div class="lg-stage"><FigureCanvas client:visible id="lego-f1" /></div>
+      <p>
+        The same rules hold for an organic character with no straight lines to lean on. Below is Eeyore ({eeyorePieces} pieces) in his slumped
+        sitting pose: upturned hind hooves splayed outside planted forelegs, a rounded pear-shaped torso and lavender-grey stitched belly,
+        three tiers of periwinkle coat shading, and hinged sub-assemblies (his oblong head, drooping spoon-shaped ears, and nailed-on tail with
+        its butterfly pink ribbon bow and streamers) that each assemble upright on the apron before arcing onto their hinges—so nothing ever
+        dangles in mid-air.
+      </p>
+      <div class="lg-stage"><FigureCanvas client:visible id="lego-eeyore" /></div>
     </section>
 
     <section class="lg-section" aria-labelledby="lg-playbook">
