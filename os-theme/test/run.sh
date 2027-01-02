@@ -71,6 +71,29 @@ check 'VS Code links read at AA, at rest and pressed' links
 raw_link() { links '#f04a0e' | grep -q '^day: textLink.activeForeground #f04a0e on editor.background is 2\.8[0-9]:1'; }
 check 'the site orange as the day link is refused' raw_link
 
+buttons() { # the words on a VS Code button read at AA, at rest and hovered, and hovering changes the fill
+  node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    const [here, plant] = process.argv.slice(1);
+    const { contrast } = await import(`${here}/gen/palette.mjs`);
+    let bad = 0;
+    for (const name of ["day", "night"]) {
+      const c = JSON.parse(readFileSync(`${here}/vscode/juansync-theme/themes/juansync-${name}-color-theme.json`, "utf8")).colors;
+      if (plant) c["button.hoverBackground"] = plant === "same" ? c["button.background"] : plant;
+      for (const fill of ["button.background", "button.hoverBackground"]) {
+        const r = contrast(c["button.foreground"], c[fill]);
+        if (!(r >= 4.5)) { console.log(`${name}: words on ${fill} ${c[fill]} are ${r.toFixed(2)}:1`); bad = 1; }
+      }
+      if (c["button.hoverBackground"] === c["button.background"]) { console.log(`${name}: hovering changes nothing`); bad = 1; }
+    }
+    process.exit(bad);' "$HERE" "$@"
+}
+check 'VS Code button words read at AA, at rest and hovered' buttons
+dark_hover() { buttons '#a8340c' | grep -q '^day: words on button.hoverBackground #a8340c are 2\.9[0-9]:1'; }
+check 'the dark orange under hovered button words is refused' dark_hover
+still_hover() { buttons same | grep -q '^day: hovering changes nothing'; }
+check 'a button that does not change when hovered is refused' still_hover
+
 echo 'values live in one config file (R-CODE-3)'
 literals() {
   grep -rnE '1\.1\.1\.1|example\.com|speed\.cloudflare\.com|github\.com/google/fonts|count=16384|-mmin \+10|-mtime \+60' \

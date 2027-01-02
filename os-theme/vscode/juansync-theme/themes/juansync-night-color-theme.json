@@ -90,7 +90,7 @@
     "input.foreground": "#d9d2c3",
     "button.background": "#ff5a1f",
     "button.foreground": "#1a0800",
-    "button.hoverBackground": "#a8340c",
+    "button.hoverBackground": "#fe7d4d",
     "badge.background": "#ff5a1f",
     "badge.foreground": "#1a0800",
     "progressBar.background": "#ff5a1f",

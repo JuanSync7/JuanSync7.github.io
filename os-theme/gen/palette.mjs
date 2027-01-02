@@ -7,6 +7,8 @@
 const AA = 4.5;
 // WCAG 1.4.11: a thing that must be seen but is not read, such as the cursor.
 const AA_SHAPE = 3;
+// How far a bright ANSI colour, or a hovered button, moves from its plain colour.
+const LIFT = 0.22;
 
 function parseTokens(css) {
   const map = new Map();
@@ -110,6 +112,8 @@ function theme(get, scheme) {
     cursor: reach(t('--pp-signal'), bg, scheme === 'day' ? darkest : lightest, AA_SHAPE),
     signalShade: t('--pp-signal-shadow'),
     onSignal: t('--pp-on-signal'),
+    // A hovered button keeps its near-black words (VS Code cannot recolour them), so its fill goes lighter, never darker.
+    signalHover: mix(t('--pp-signal'), lightest, LIFT),
     signal2: ink(t('--pp-signal-2-text')),
     red: ink(t('--nt-term-red')),
     amber: ink(t('--nt-term-amber')),
@@ -126,7 +130,7 @@ function theme(get, scheme) {
     body: ink(t('--pp-read-body')),
   };
   c.link = c.signal;
-  const bright = (hex) => ink(mix(hex, scheme === 'day' ? darkest : lightest, 0.22));
+  const bright = (hex) => ink(mix(hex, scheme === 'day' ? darkest : lightest, LIFT));
   c.selection = scheme === 'day' ? t('--pp-rule') : t('--pp-term-line');
   c.ansi = [
     scheme === 'day' ? strong : c.panel, c.red, c.green, c.amber, c.signal2, c.violet, c.cyan,
@@ -184,6 +188,8 @@ export function buildPalette(css) {
     if (cursor < AA_SHAPE) failures.push(`${name} cursor ${th.cursor} on ${th.bg} is ${cursor.toFixed(2)}:1`);
     const under = contrast(th.onSignal, th.cursor);
     if (under < AA) failures.push(`${name} letter under the cursor ${th.onSignal} on ${th.cursor} is ${under.toFixed(2)}:1`);
+    const hover = contrast(th.onSignal, th.signalHover);
+    if (hover < AA) failures.push(`${name} words on a hovered button ${th.onSignal} on ${th.signalHover} is ${hover.toFixed(2)}:1`);
     report.push(`${name}: ground ${th.bg}, lowest text contrast ${worst.toFixed(2)}:1 (AA ${AA}:1), cursor ${cursor.toFixed(2)}:1 (AA ${AA_SHAPE}:1)`);
   }
   const pad = (sc) => ({

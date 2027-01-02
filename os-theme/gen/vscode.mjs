@@ -82,7 +82,7 @@ function colors(th, day) {
     'input.foreground': th.fg,
     'button.background': th.signalFill,
     'button.foreground': th.onSignal,
-    'button.hoverBackground': th.signalShade,
+    'button.hoverBackground': th.signalHover,
     'badge.background': th.signalFill,
     'badge.foreground': th.onSignal,
     'progressBar.background': th.signalFill,
