@@ -54,6 +54,7 @@ import { handScroll } from './parts/painting.ts';
 import { diceTray } from './parts/dice.ts';
 import { cabinBag, packedSuitcase } from './parts/luggage.ts';
 import { terracedRow } from './parts/terrace.ts';
+import { waterCrossConnection } from './parts/plumbing.ts';
 import { holds, synonymsOf } from './words.ts';
 
 /** Every part of the library, once each. A new part is added to its file under parts/ and here, then
@@ -138,6 +139,7 @@ export const PARTS: readonly Part[] = [
   baler,
   prepBoard,
   copyStand,
+  waterCrossConnection,
   uprightPiano,
   typewriter,
   cordSwitchboard,

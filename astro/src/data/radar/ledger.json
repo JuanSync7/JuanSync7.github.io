@@ -6222,6 +6222,165 @@
         }
       ],
       "followUps": []
+    },
+    {
+      "day": "2027-01-02",
+      "focus": "inference and site tooling",
+      "main": "2027-01-02-dependency-cruiser",
+      "search": "2027-01-02-search",
+      "subs": [],
+      "sources": [
+        {
+          "name": "github search",
+          "reached": true,
+          "candidates": 653,
+          "picks": 3
+        },
+        {
+          "name": "named leads",
+          "reached": true,
+          "candidates": 19,
+          "picks": 4
+        },
+        {
+          "name": "github trending",
+          "reached": true,
+          "candidates": 29,
+          "picks": 0
+        },
+        {
+          "name": "web search",
+          "reached": true,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "gittrend.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "trendshift.io",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        },
+        {
+          "name": "hacker news",
+          "reached": false,
+          "candidates": 0,
+          "picks": 0
+        }
+      ],
+      "picks": [
+        {
+          "repo": "sverweij/dependency-cruiser",
+          "url": "https://github.com/sverweij/dependency-cruiser",
+          "what": "A checker for JavaScript and TypeScript that fails a run when one file imports another that the project's rules forbid.",
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 7608,
+          "lastActivity": "2027-01-01",
+          "area": "Coding-agent ecosystem",
+          "fit": 5,
+          "fitWhy": "The profile prefers deterministic checks. It holds a boundary on what an agent writes without asking a model.",
+          "verdict": "use",
+          "caution": "Established. Its starter rules mark circular imports as warnings only, its supported file types do not include Astro pages, and an agent that can edit the rules file can loosen them. Read from its documents and code, not installed or run, and it needs a security review before use. Stars measure attention.",
+          "featured": true
+        },
+        {
+          "repo": "mizchi/mutator",
+          "url": "https://github.com/mizchi/mutator",
+          "what": "Mutation testing that plants small faults in only the changed lines and reports which ones the tests miss.",
+          "language": "TypeScript",
+          "license": "MIT",
+          "stars": 270,
+          "lastActivity": "2026-12-25",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile asks for mutation testing, and testing only the change fits a loop that runs after every edit.",
+          "verdict": "study",
+          "caution": "New, created in October 2026. Most adapters beyond its main one are marked experimental by the author. Only the README was read, nothing was run, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable",
+          "what": "Design skills for coding agents with a rule-based detector for common page design faults.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 135206,
+          "lastActivity": "2027-01-02",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "The profile asks for design tooling, and the detector part judges pages with fixed rules and no model.",
+          "verdict": "study",
+          "caution": "Established. Its hook runs on its own even when a model's commands are refused, and may download its engine. It fetches design directions from its own site and asks before sending anonymous use data. Only the README was read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "webpro-nl/knip",
+          "url": "https://github.com/webpro-nl/knip",
+          "what": "Finds unused files, packages and exports in JavaScript and TypeScript projects and can remove them.",
+          "language": "TypeScript",
+          "license": "ISC",
+          "stars": 12938,
+          "lastActivity": "2027-01-01",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 4,
+          "fitWhy": "It is a fixed check for the leftovers an agent's edits can leave on a TypeScript site, and the project is long maintained.",
+          "verdict": "use",
+          "caution": "Established. It can delete code, so its findings want reading before any automatic fix. Only the README was read, nothing was run, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "Bil0000/Hill-Climb",
+          "url": "https://github.com/Bil0000/Hill-Climb",
+          "what": "A skill and a script that keep an agent's change only when a locked check scores it better, and undo it otherwise.",
+          "language": "Python",
+          "license": "MIT",
+          "stars": 167,
+          "lastActivity": "2026-11-12",
+          "area": "Coding-agent ecosystem",
+          "fit": 4,
+          "fitWhy": "The profile asks for harnesses and prefers scripts over prompts. The script, not the model, decides what is kept.",
+          "verdict": "study",
+          "caution": "New, and no push since mid November 2026. The author says the lock catches mistakes and not a determined cheat. A skill runs with the agent's access, so it needs a security review before use. Only the README was read. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "oy-ai/konyok",
+          "url": "https://github.com/oy-ai/konyok",
+          "what": "A local language model engine for Apple silicon Macs, written in Rust.",
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 819,
+          "lastActivity": "2026-12-30",
+          "area": "Inference engines and inference silicon",
+          "fit": 3,
+          "fitWhy": "The day's focus is inference. It publishes where it is slower as well as where it is faster.",
+          "verdict": "watch",
+          "caution": "New, less than two weeks old. Its speed figures are the authors' own on one machine, and they say some older Macs can be slower with it. Only the README was read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        },
+        {
+          "repo": "andreaskruszakin/Bonker",
+          "url": "https://github.com/andreaskruszakin/Bonker",
+          "what": "A browser driver for agents and tests that runs existing Playwright files and records page motion frame by frame.",
+          "language": "TypeScript",
+          "license": "Apache-2.0",
+          "stars": 111,
+          "lastActivity": "2027-01-01",
+          "area": "Static-site and design tooling for an Astro site",
+          "fit": 3,
+          "fitWhy": "The profile asks for site tooling, and motion checks matter for an animated static site.",
+          "verdict": "watch",
+          "caution": "New, about a week old. It can attach to a browser that is already open, logins included, so it belongs on a separate profile. Its speed figures are its own. Only parts of the README were read, and it needs a security review before use. Stars measure attention.",
+          "featured": false
+        }
+      ],
+      "followUps": []
     }
   ],
   "catalogue": [
@@ -7272,6 +7431,46 @@
       "area": "AI for chip design",
       "verdict": "study",
       "firstSeen": "2027-01-01"
+    },
+    {
+      "repo": "sverweij/dependency-cruiser",
+      "url": "https://github.com/sverweij/dependency-cruiser",
+      "what": "A checker for JavaScript and TypeScript that fails a run when one file imports another that the project's rules forbid.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "use",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "repo": "mizchi/mutator",
+      "url": "https://github.com/mizchi/mutator",
+      "what": "Mutation testing that plants small faults in only the changed lines and reports which ones the tests miss.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "what": "Design skills for coding agents with a rule-based detector for common page design faults.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "study",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "repo": "webpro-nl/knip",
+      "url": "https://github.com/webpro-nl/knip",
+      "what": "Finds unused files, packages and exports in JavaScript and TypeScript projects and can remove them.",
+      "area": "Static-site and design tooling for an Astro site",
+      "verdict": "use",
+      "firstSeen": "2027-01-02"
+    },
+    {
+      "repo": "Bil0000/Hill-Climb",
+      "url": "https://github.com/Bil0000/Hill-Climb",
+      "what": "A skill and a script that keep an agent's change only when a locked check scores it better, and undo it otherwise.",
+      "area": "Coding-agent ecosystem",
+      "verdict": "study",
+      "firstSeen": "2027-01-02"
     }
   ],
   "seen": [
@@ -8326,6 +8525,34 @@
     {
       "repo": "czechiuu/gds-process-3d",
       "day": "2027-01-01"
+    },
+    {
+      "repo": "sverweij/dependency-cruiser",
+      "day": "2027-01-02"
+    },
+    {
+      "repo": "mizchi/mutator",
+      "day": "2027-01-02"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "day": "2027-01-02"
+    },
+    {
+      "repo": "webpro-nl/knip",
+      "day": "2027-01-02"
+    },
+    {
+      "repo": "Bil0000/Hill-Climb",
+      "day": "2027-01-02"
+    },
+    {
+      "repo": "oy-ai/konyok",
+      "day": "2027-01-02"
+    },
+    {
+      "repo": "andreaskruszakin/Bonker",
+      "day": "2027-01-02"
     }
   ],
   "featured": [
@@ -8518,6 +8745,11 @@
       "repo": "kevintownsend/abut",
       "day": "2027-01-01",
       "id": "2027-01-01-abut"
+    },
+    {
+      "repo": "sverweij/dependency-cruiser",
+      "day": "2027-01-02",
+      "id": "2027-01-02-dependency-cruiser"
     }
   ]
 }
